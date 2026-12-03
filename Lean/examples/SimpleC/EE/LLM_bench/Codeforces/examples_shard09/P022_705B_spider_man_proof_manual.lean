@@ -10,8 +10,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P022_705B_spider_man_goal P022_705B_spider_man_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
 
 theorem proof_of_next_parity_return_wit_1_split_goal_1 : next_parity_return_wit_1_split_goal_1 := by
   intro par a h1 h2 h3 h4
@@ -35,10 +35,6 @@ theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_go
   change 0≤i ∧ i<0 at hi
   omega
 
-theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2 := by
-  intro added n out h1 h2 h3 h4
-  dump_pre_spatial
-  exact h3
 
 theorem proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial := by
   intro added n out h1 h2 h3 h4
@@ -53,10 +49,9 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   · exact proof_of_solver_entail_wit_1_split_goal_spatial added n out h1 h2 h3 h4
   · split_pures
     · exact proof_of_solver_entail_wit_1_split_goal_1 added n out h1 h2 h3 h4
-    · exact proof_of_solver_entail_wit_1_split_goal_2 added n out h1 h2 h3 h4
 
 theorem proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1 := by
-  intro added n written par i retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  intro added n written i par retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
   apply spider_prefix_state_extend__prefix_evolution added written par i retval 1
   · omega
   · intro j hj
@@ -69,14 +64,14 @@ theorem proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_spli
 theorem proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1 := by
   unfold solver_entail_wit_2_1
   right
-  intro added n written par i retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  intro added n written i par retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
   split_pure_spatial
   · cancel
   · dump_pre_spatial
-    exact proof_of_solver_entail_wit_2_1_split_goal_1 added n written par i retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+    exact proof_of_solver_entail_wit_2_1_split_goal_1 added n written i par retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
 
 theorem proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_goal_1 := by
-  intro added n written par i retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  intro added n written i par retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
   subst retval
   apply spider_prefix_state_extend__prefix_evolution added written par i 0 2
   · omega
@@ -89,16 +84,16 @@ theorem proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_spli
 theorem proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2 := by
   unfold solver_entail_wit_2_2
   right
-  intro added n written par i retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  intro added n written i par retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
   split_pure_spatial
   · cancel
   · dump_pre_spatial
-    exact proof_of_solver_entail_wit_2_2_split_goal_1 added n written par i retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+    exact proof_of_solver_entail_wit_2_2_split_goal_1 added n written i par retval h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1
   right
-  intro added n out written par i h1 h2 h3 h4 h5 h6 h7 h8
+  intro added n out written i par h1 h2 h3 h4 h5 h6 h7 h8
   have hi : i=n := by omega
   subst i
   rw [sublist_self added n h4] at h8
@@ -110,21 +105,21 @@ theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
       (fun j hj => (h5 j (by omega)).1) h8
 
 theorem proof_of_solver_partial_solve_wit_2_pure_split_goal_1 : solver_partial_solve_wit_2_pure_split_goal_1 := by
-  intro added addedPtr n out written par i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+  intro added addedPtr n out written i par h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
   dump_pre_spatial
   exact h14.2.1.1
 
 theorem proof_of_solver_partial_solve_wit_2_pure_split_goal_2 : solver_partial_solve_wit_2_pure_split_goal_2 := by
-  intro added addedPtr n out written par i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+  intro added addedPtr n out written i par h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
   dump_pre_spatial
   exact h14.2.1.2
 
 theorem proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure := by
   unfold solver_partial_solve_wit_2_pure
   right
-  intro added addedPtr n out written par i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+  intro added addedPtr n out written i par h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
   split_pures
-  · exact proof_of_solver_partial_solve_wit_2_pure_split_goal_1 added addedPtr n out written par i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
-  · exact proof_of_solver_partial_solve_wit_2_pure_split_goal_2 added addedPtr n out written par i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+  · exact proof_of_solver_partial_solve_wit_2_pure_split_goal_1 added addedPtr n out written i par h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+  · exact proof_of_solver_partial_solve_wit_2_pure_split_goal_2 added addedPtr n out written i par h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P022_705B_spider_man_proof_manual

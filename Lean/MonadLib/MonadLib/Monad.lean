@@ -51,10 +51,13 @@ scoped notation:61 c1:62 " ;; " c2:61 =>
 
 end MonadNotation
 
+initialize monadUnfoldExt : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `monad_unfold "Definitions unfolded by unfold_monad"
+
 macro "unfold_monad" : tactic =>
-  `(tactic| simp only [MonadLib.bind, MonadLib.ret, Monad.bind, Monad.ret])
+  `(tactic| simp only [monad_unfold, MonadLib.bind, MonadLib.ret, Monad.bind, Monad.ret])
 
 macro "unfold_monad" " in " loc:Lean.Parser.Tactic.locationHyp : tactic =>
-  `(tactic| simp only [MonadLib.bind, MonadLib.ret, Monad.bind, Monad.ret] at $loc)
+  `(tactic| simp only [monad_unfold, MonadLib.bind, MonadLib.ret, Monad.bind, Monad.ret] at $loc)
 
 end MonadLib

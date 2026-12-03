@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib.Spec */
 /*
  * Codeforces 1725/B - Basketball Together  (rating 1000, GREEDY)
  *
@@ -17,6 +20,8 @@
       (mono_noninc : list Z -> Prop)
 */
 /*@ Import Coq Require Import AUXLib.MonotonicList */
+/*@ Import Lean import AUXLib.MonotonicList */
+/*@ Printing Lean Name mono_noninc := AUXLib.mono_noninc */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib */
 /*@ Extern Coq
       (BasketballGreedyPrefix : list Z -> Z -> Z -> Z -> Prop)

@@ -9,7 +9,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
 
 private theorem cell_bound_le (limit f d w s : Int) (hc : f*2+d+1≤(limit+1)*2) (hw : 0≤w) (hs : s≤w) :
     (f*2+d)*w+s≤((limit+1)*2)*w := by
@@ -21,7 +21,7 @@ private theorem cell_bound_lt (limit f d w s : Int) (hc : f*2+d+1≤(limit+1)*2)
   nlinarith only [hm,hs]
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
-  intro commands n changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro n commands changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   subst changes_pre
   have PreH9 : n = n := rfl
   have previous_PreH3 : ((0 : Int) <= Zlength commands + 1) := by omega
@@ -29,7 +29,7 @@ theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_go
   simpa only [TurtleWidth,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.repeat_Z,AUXLib.«repeat»,Int.zero_mul,Int.zero_add,Int.mul_zero] using turtle_layer_zero_table__init_layer commands n ((n+1)*2*TurtleWidth commands) PreH4 (by omega) rfl
 
 theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2 := by
-  intro commands n changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro n commands changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   subst changes_pre
   have PreH9 : n = n := rfl
   have previous_PreH3 : ((0 : Int) <= Zlength commands + 1) := by omega
@@ -38,7 +38,7 @@ theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_go
   omega
 
 theorem proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3 := by
-  intro commands n changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro n commands changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   subst changes_pre
   have PreH9 : n = n := rfl
   have previous_PreH3 : ((0 : Int) <= Zlength commands + 1) := by omega
@@ -52,7 +52,7 @@ theorem proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_go
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   right
-  intro commands n changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro n commands changes_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   subst changes_pre
   have PreH9 : n = n := rfl
   have previous_PreH3 : ((0 : Int) <= Zlength commands + 1) := by omega
@@ -60,19 +60,23 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_1_split_goal_1 commands n n retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-      | exact proof_of_solver_entail_wit_1_split_goal_2 commands n n retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-      | exact proof_of_solver_entail_wit_1_split_goal_3 commands n n retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+      | exact proof_of_solver_entail_wit_1_split_goal_1 n commands n retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+      | exact proof_of_solver_entail_wit_1_split_goal_2 n commands n retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+      | exact proof_of_solver_entail_wit_1_split_goal_3 n commands n retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
 
 theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1 := by
-  intro commands n changes_pre spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro n commands changes_pre current_table_2 spare_table len W O i dp ndp PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH3 : n = n := rfl
   have previous_PreH2 : ((0:Int)<=(len+1)) := by omega
   simpa only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.repeat_Z,AUXLib.«repeat»,Int.zero_mul,Int.mul_zero] using turtle_next_zero_table__init_layer commands i n ((n+1)*2*(2*O+1))
 
 theorem proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2 := by
-  intro commands n changes_pre spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro n commands changes_pre current_table_2 spare_table len W O i dp ndp PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH3 : n = n := rfl
   have previous_PreH2 : ((0:Int)<=(len+1)) := by omega
@@ -80,16 +84,9 @@ theorem proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_go
   have hnonneg : 0≤(n+1)*2*(2*O+1) := by nlinarith
   omega
 
-theorem proof_of_solver_entail_wit_2_split_goal_3 : solver_entail_wit_2_split_goal_3 := by
-  intro commands n changes_pre spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-  subst changes_pre
-  have PreH3 : n = n := rfl
-  have previous_PreH2 : ((0:Int)<=(len+1)) := by omega
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   right
-  intro commands n changes_pre spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro n commands changes_pre current_table_2 spare_table len W O i dp ndp PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   subst changes_pre
   have PreH3 : n = n := rfl
   have previous_PreH2 : ((0:Int)<=(len+1)) := by omega
@@ -97,38 +94,34 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_2_split_goal_1 commands n n spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-      | exact proof_of_solver_entail_wit_2_split_goal_2 commands n n spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-      | exact proof_of_solver_entail_wit_2_split_goal_3 commands n n spare_table current_table_2 ndp dp i O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      | exact proof_of_solver_entail_wit_2_split_goal_1 n commands n current_table_2 spare_table len W O i dp ndp PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      | exact proof_of_solver_entail_wit_2_split_goal_2 n commands n current_table_2 spare_table len W O i dp ndp PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
 
 theorem proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : (2 * (((c * 2) + (0 : Int)) * ((2 * O) + 1)))=((4 * c) * W) := by nlinarith
   rw [he]
   exact PreH22
 
-theorem proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_3 : solver_entail_wit_3 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_3_split_goal_1 commands n n next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_solver_entail_wit_3_split_goal_2 commands n n next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_solver_entail_wit_3_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
 
 theorem proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : (2 * ((((c * 2) + dir) * ((2 * O) + 1)) + (0 : Int)))=(2 * (((c * 2) + dir) * W)) := by nlinarith
@@ -136,33 +129,30 @@ theorem proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_go
   exact PreH23
 
 theorem proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   apply cell_bound_le n c dir (2*O+1) 0
   all_goals omega
 
-theorem proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_4_split_goal_1 commands n n next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-      | exact proof_of_solver_entail_wit_4_split_goal_2 commands n n next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-      | exact proof_of_solver_entail_wit_4_split_goal_3 commands n n next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      | exact proof_of_solver_entail_wit_4_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      | exact proof_of_solver_entail_wit_4_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
 theorem proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1 := by
-  intro commands n changes_pre next_table current_table ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  intro n commands changes_pre current_table next_table len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH18 : n = n := rfl
   apply cell_bound_lt n c dir (2*O+1) pos
@@ -170,17 +160,19 @@ theorem proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_go
 
 theorem proof_of_solver_entail_wit_5 : solver_entail_wit_5 := by
   right
-  intro commands n changes_pre next_table current_table ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  intro n commands changes_pre current_table next_table len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
   subst changes_pre
   have PreH18 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_5_split_goal_1 commands n n next_table current_table ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+      | exact proof_of_solver_entail_wit_5_split_goal_1 n commands n current_table next_table len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
 
 theorem proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH10 : n = n := rfl
   have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
@@ -188,16 +180,9 @@ theorem proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_go
   rw [he]
   exact PreH35
 
-theorem proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
-  subst changes_pre
-  have PreH10 : n = n := rfl
-  have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
   subst changes_pre
   have PreH10 : n = n := rfl
   have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
@@ -205,18 +190,21 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_6_split_goal_1 commands n n next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
-      | exact proof_of_solver_entail_wit_6_split_goal_2 commands n n next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+      | exact proof_of_solver_entail_wit_6_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
 
 theorem proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH24 : n = n := rfl
   rw [binary_lxor_one__direction_bit dir (by omega)]
   omega
 
 theorem proof_of_solver_entail_wit_7_1_split_goal_2 : solver_entail_wit_7_1_split_goal_2 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH24 : n = n := rfl
   rw [binary_lxor_one__direction_bit dir (by omega)]
@@ -224,25 +212,29 @@ theorem proof_of_solver_entail_wit_7_1_split_goal_2 : solver_entail_wit_7_1_spli
 
 theorem proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
   subst changes_pre
   have PreH24 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_7_1_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
-      | exact proof_of_solver_entail_wit_7_1_split_goal_2 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+      | exact proof_of_solver_entail_wit_7_1_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+      | exact proof_of_solver_entail_wit_7_1_split_goal_2 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
 
 theorem proof_of_solver_entail_wit_7_2_split_goal_1 : solver_entail_wit_7_2_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH24 : n = n := rfl
   rw [binary_lxor_one__direction_bit dir (by omega)]
   omega
 
 theorem proof_of_solver_entail_wit_7_2_split_goal_2 : solver_entail_wit_7_2_split_goal_2 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH24 : n = n := rfl
   rw [binary_lxor_one__direction_bit dir (by omega)]
@@ -250,18 +242,20 @@ theorem proof_of_solver_entail_wit_7_2_split_goal_2 : solver_entail_wit_7_2_spli
 
 theorem proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
   subst changes_pre
   have PreH24 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_7_2_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
-      | exact proof_of_solver_entail_wit_7_2_split_goal_2 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+      | exact proof_of_solver_entail_wit_7_2_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+      | exact proof_of_solver_entail_wit_7_2_split_goal_2 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
 
 theorem proof_of_solver_entail_wit_8_1_split_goal_1 : solver_entail_wit_8_1_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -270,7 +264,7 @@ theorem proof_of_solver_entail_wit_8_1_split_goal_1 : solver_entail_wit_8_1_spli
 
 theorem proof_of_solver_entail_wit_8_1 : solver_entail_wit_8_1 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -278,10 +272,12 @@ theorem proof_of_solver_entail_wit_8_1 : solver_entail_wit_8_1 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_8_1_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_8_1_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
 
 theorem proof_of_solver_entail_wit_8_2_split_goal_1 : solver_entail_wit_8_2_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -290,7 +286,7 @@ theorem proof_of_solver_entail_wit_8_2_split_goal_1 : solver_entail_wit_8_2_spli
 
 theorem proof_of_solver_entail_wit_8_2 : solver_entail_wit_8_2 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -298,10 +294,12 @@ theorem proof_of_solver_entail_wit_8_2 : solver_entail_wit_8_2 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_8_2_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_8_2_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
 
 theorem proof_of_solver_entail_wit_8_3_split_goal_1 : solver_entail_wit_8_3_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -310,7 +308,7 @@ theorem proof_of_solver_entail_wit_8_3_split_goal_1 : solver_entail_wit_8_3_spli
 
 theorem proof_of_solver_entail_wit_8_3 : solver_entail_wit_8_3 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -318,10 +316,12 @@ theorem proof_of_solver_entail_wit_8_3 : solver_entail_wit_8_3 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_8_3_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+      | exact proof_of_solver_entail_wit_8_3_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
 
 theorem proof_of_solver_entail_wit_8_4_split_goal_1 : solver_entail_wit_8_4_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -330,7 +330,7 @@ theorem proof_of_solver_entail_wit_8_4_split_goal_1 : solver_entail_wit_8_4_spli
 
 theorem proof_of_solver_entail_wit_8_4 : solver_entail_wit_8_4 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -338,10 +338,12 @@ theorem proof_of_solver_entail_wit_8_4 : solver_entail_wit_8_4 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_8_4_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+      | exact proof_of_solver_entail_wit_8_4_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
 
 theorem proof_of_solver_entail_wit_8_5_split_goal_1 : solver_entail_wit_8_5_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -350,7 +352,7 @@ theorem proof_of_solver_entail_wit_8_5_split_goal_1 : solver_entail_wit_8_5_spli
 
 theorem proof_of_solver_entail_wit_8_5 : solver_entail_wit_8_5 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -358,10 +360,12 @@ theorem proof_of_solver_entail_wit_8_5 : solver_entail_wit_8_5 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_8_5_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+      | exact proof_of_solver_entail_wit_8_5_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
 
 theorem proof_of_solver_entail_wit_8_6_split_goal_1 : solver_entail_wit_8_6_split_goal_1 := by
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -370,7 +374,7 @@ theorem proof_of_solver_entail_wit_8_6_split_goal_1 : solver_entail_wit_8_6_spli
 
 theorem proof_of_solver_entail_wit_8_6 : solver_entail_wit_8_6 := by
   right
-  intro commands n changes_pre next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -378,10 +382,12 @@ theorem proof_of_solver_entail_wit_8_6 : solver_entail_wit_8_6 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_8_6_split_goal_1 commands n n next_table ndp dp current_table flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+      | exact proof_of_solver_entail_wit_8_6_split_goal_1 n commands n current_table next_table len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
 
 theorem proof_of_solver_entail_wit_9_1_split_goal_1 : solver_entail_wit_9_1_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -437,7 +443,9 @@ theorem proof_of_solver_entail_wit_9_1_split_goal_1 : solver_entail_wit_9_1_spli
   · rw [hw];omega
 
 theorem proof_of_solver_entail_wit_9_1_split_goal_2 : solver_entail_wit_9_1_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -448,7 +456,7 @@ theorem proof_of_solver_entail_wit_9_1_split_goal_2 : solver_entail_wit_9_1_spli
 
 theorem proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -456,11 +464,13 @@ theorem proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_1_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
-      | exact proof_of_solver_entail_wit_9_1_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_9_1_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_9_1_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
 
 theorem proof_of_solver_entail_wit_9_2_split_goal_1 : solver_entail_wit_9_2_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -519,7 +529,9 @@ theorem proof_of_solver_entail_wit_9_2_split_goal_1 : solver_entail_wit_9_2_spli
   · rw [hw];omega
 
 theorem proof_of_solver_entail_wit_9_2_split_goal_2 : solver_entail_wit_9_2_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -530,7 +542,7 @@ theorem proof_of_solver_entail_wit_9_2_split_goal_2 : solver_entail_wit_9_2_spli
 
 theorem proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -538,11 +550,13 @@ theorem proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_2_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
-      | exact proof_of_solver_entail_wit_9_2_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_9_2_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_9_2_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH3 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
 
 theorem proof_of_solver_entail_wit_9_3_split_goal_1 : solver_entail_wit_9_3_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -598,7 +612,9 @@ theorem proof_of_solver_entail_wit_9_3_split_goal_1 : solver_entail_wit_9_3_spli
   · rw [hw];omega
 
 theorem proof_of_solver_entail_wit_9_3_split_goal_2 : solver_entail_wit_9_3_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -609,7 +625,7 @@ theorem proof_of_solver_entail_wit_9_3_split_goal_2 : solver_entail_wit_9_3_spli
 
 theorem proof_of_solver_entail_wit_9_3 : solver_entail_wit_9_3 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -617,11 +633,13 @@ theorem proof_of_solver_entail_wit_9_3 : solver_entail_wit_9_3 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_3_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
-      | exact proof_of_solver_entail_wit_9_3_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_3_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_3_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
 
 theorem proof_of_solver_entail_wit_9_4_split_goal_1 : solver_entail_wit_9_4_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -680,7 +698,9 @@ theorem proof_of_solver_entail_wit_9_4_split_goal_1 : solver_entail_wit_9_4_spli
   · rw [hw];omega
 
 theorem proof_of_solver_entail_wit_9_4_split_goal_2 : solver_entail_wit_9_4_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -691,7 +711,7 @@ theorem proof_of_solver_entail_wit_9_4_split_goal_2 : solver_entail_wit_9_4_spli
 
 theorem proof_of_solver_entail_wit_9_4 : solver_entail_wit_9_4 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -699,11 +719,13 @@ theorem proof_of_solver_entail_wit_9_4 : solver_entail_wit_9_4 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_4_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
-      | exact proof_of_solver_entail_wit_9_4_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_4_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_4_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
 
 theorem proof_of_solver_entail_wit_9_5_split_goal_1 : solver_entail_wit_9_5_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -762,7 +784,9 @@ theorem proof_of_solver_entail_wit_9_5_split_goal_1 : solver_entail_wit_9_5_spli
   · rw [hw];omega
 
 theorem proof_of_solver_entail_wit_9_5_split_goal_2 : solver_entail_wit_9_5_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -773,7 +797,7 @@ theorem proof_of_solver_entail_wit_9_5_split_goal_2 : solver_entail_wit_9_5_spli
 
 theorem proof_of_solver_entail_wit_9_5 : solver_entail_wit_9_5 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -781,11 +805,13 @@ theorem proof_of_solver_entail_wit_9_5 : solver_entail_wit_9_5 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_5_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
-      | exact proof_of_solver_entail_wit_9_5_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_5_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_5_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
 
 theorem proof_of_solver_entail_wit_9_6_split_goal_1 : solver_entail_wit_9_6_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -845,7 +871,9 @@ theorem proof_of_solver_entail_wit_9_6_split_goal_1 : solver_entail_wit_9_6_spli
   · rw [hw];omega
 
 theorem proof_of_solver_entail_wit_9_6_split_goal_2 : solver_entail_wit_9_6_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -856,7 +884,7 @@ theorem proof_of_solver_entail_wit_9_6_split_goal_2 : solver_entail_wit_9_6_spli
 
 theorem proof_of_solver_entail_wit_9_6 : solver_entail_wit_9_6 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
   subst changes_pre
   have PreH31 : n = n := rfl
   have previous_PreH27 : ((0:Int)<=(len+1)) := by omega
@@ -864,11 +892,13 @@ theorem proof_of_solver_entail_wit_9_6 : solver_entail_wit_9_6 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_6_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
-      | exact proof_of_solver_entail_wit_9_6_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_6_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
+      | exact proof_of_solver_entail_wit_9_6_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH5 PreH6 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58
 
 theorem proof_of_solver_entail_wit_9_7_split_goal_1 : solver_entail_wit_9_7_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH24 : ((0:Int)<=(len+1)) := by omega
@@ -903,7 +933,7 @@ theorem proof_of_solver_entail_wit_9_7_split_goal_1 : solver_entail_wit_9_7_spli
 
 theorem proof_of_solver_entail_wit_9_7 : solver_entail_wit_9_7 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH24 : ((0:Int)<=(len+1)) := by omega
@@ -911,10 +941,12 @@ theorem proof_of_solver_entail_wit_9_7 : solver_entail_wit_9_7 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_7_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH2 PreH3 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_9_7_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH2 PreH3 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
 
 theorem proof_of_solver_entail_wit_9_8_split_goal_1 : solver_entail_wit_9_8_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH24 : ((0:Int)<=(len+1)) := by omega
@@ -947,7 +979,7 @@ theorem proof_of_solver_entail_wit_9_8_split_goal_1 : solver_entail_wit_9_8_spli
 
 theorem proof_of_solver_entail_wit_9_8 : solver_entail_wit_9_8 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   subst changes_pre
   have PreH28 : n = n := rfl
   have previous_PreH24 : ((0:Int)<=(len+1)) := by omega
@@ -955,10 +987,12 @@ theorem proof_of_solver_entail_wit_9_8 : solver_entail_wit_9_8 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_8_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH2 PreH3 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+      | exact proof_of_solver_entail_wit_9_8_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH2 PreH3 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
 
 theorem proof_of_solver_entail_wit_9_9_split_goal_1 : solver_entail_wit_9_9_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -993,7 +1027,7 @@ theorem proof_of_solver_entail_wit_9_9_split_goal_1 : solver_entail_wit_9_9_spli
 
 theorem proof_of_solver_entail_wit_9_9 : solver_entail_wit_9_9 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -1001,10 +1035,12 @@ theorem proof_of_solver_entail_wit_9_9 : solver_entail_wit_9_9 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_9_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+      | exact proof_of_solver_entail_wit_9_9_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
 
 theorem proof_of_solver_entail_wit_9_10_split_goal_1 : solver_entail_wit_9_10_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -1040,7 +1076,7 @@ theorem proof_of_solver_entail_wit_9_10_split_goal_1 : solver_entail_wit_9_10_sp
 
 theorem proof_of_solver_entail_wit_9_10 : solver_entail_wit_9_10 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
   subst changes_pre
   have PreH29 : n = n := rfl
   have previous_PreH25 : ((0:Int)<=(len+1)) := by omega
@@ -1048,10 +1084,12 @@ theorem proof_of_solver_entail_wit_9_10 : solver_entail_wit_9_10 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_10_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+      | exact proof_of_solver_entail_wit_9_10_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH3 PreH4 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
 
 theorem proof_of_solver_entail_wit_9_11_split_goal_1 : solver_entail_wit_9_11_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH3 : n = n := rfl
   have hw : TurtleWidth commands=W := by unfold TurtleWidth;omega
@@ -1077,17 +1115,19 @@ theorem proof_of_solver_entail_wit_9_11_split_goal_1 : solver_entail_wit_9_11_sp
 
 theorem proof_of_solver_entail_wit_9_11 : solver_entail_wit_9_11 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   subst changes_pre
   have PreH3 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_9_11_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+      | exact proof_of_solver_entail_wit_9_11_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
 
 theorem proof_of_solver_entail_wit_10_1_split_goal_1 : solver_entail_wit_10_1_split_goal_1 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : (2 * ((((c * 2) + dir) * ((2 * O) + 1)) + (pos + 1)))=((2 * ((((c * 2) + dir) * W) + pos)) + flip) := by nlinarith
@@ -1095,33 +1135,30 @@ theorem proof_of_solver_entail_wit_10_1_split_goal_1 : solver_entail_wit_10_1_sp
   exact PreH28
 
 theorem proof_of_solver_entail_wit_10_1_split_goal_2 : solver_entail_wit_10_1_split_goal_2 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   apply cell_bound_le n c dir (2*O+1) (pos+1)
   all_goals omega
 
-theorem proof_of_solver_entail_wit_10_1_split_goal_3 : solver_entail_wit_10_1_split_goal_3 := by
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_10_1 : solver_entail_wit_10_1 := by
   right
-  intro commands n changes_pre next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_10_1_split_goal_1 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-      | exact proof_of_solver_entail_wit_10_1_split_goal_2 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-      | exact proof_of_solver_entail_wit_10_1_split_goal_3 commands n n next_table_2 ndp dp current_table_2 flip pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+      | exact proof_of_solver_entail_wit_10_1_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+      | exact proof_of_solver_entail_wit_10_1_split_goal_2 n commands n current_table_2 next_table_2 len W O i c dir pos flip dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
 
 theorem proof_of_solver_entail_wit_10_2_split_goal_1 : solver_entail_wit_10_2_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH10 : n = n := rfl
   have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
@@ -1156,7 +1193,7 @@ theorem proof_of_solver_entail_wit_10_2_split_goal_1 : solver_entail_wit_10_2_sp
 
 theorem proof_of_solver_entail_wit_10_2 : solver_entail_wit_10_2 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
   subst changes_pre
   have PreH10 : n = n := rfl
   have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
@@ -1164,88 +1201,75 @@ theorem proof_of_solver_entail_wit_10_2 : solver_entail_wit_10_2 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_10_2_split_goal_1 commands n n next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+      | exact proof_of_solver_entail_wit_10_2_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
 
 theorem proof_of_solver_entail_wit_11_split_goal_1 : solver_entail_wit_11_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : (2 * (((c * 2) + (dir + 1)) * ((2 * O) + 1)))=(2 * ((((c * 2) + dir) * W) + pos)) := by nlinarith
   rw [he]
   exact PreH27
 
-theorem proof_of_solver_entail_wit_11_split_goal_2 : solver_entail_wit_11_split_goal_2 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_11 : solver_entail_wit_11 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_11_split_goal_1 commands n n next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-      | exact proof_of_solver_entail_wit_11_split_goal_2 commands n n next_table_2 current_table_2 ndp dp pos dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+      | exact proof_of_solver_entail_wit_11_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir pos dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
 theorem proof_of_solver_entail_wit_12_split_goal_1 : solver_entail_wit_12_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : ((4 * (c + 1)) * ((2 * O) + 1))=(2 * (((c * 2) + dir) * W)) := by nlinarith
   rw [he]
   exact PreH23
 
-theorem proof_of_solver_entail_wit_12_split_goal_2 : solver_entail_wit_12_split_goal_2 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_12 : solver_entail_wit_12 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_12_split_goal_1 commands n n next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-      | exact proof_of_solver_entail_wit_12_split_goal_2 commands n n next_table_2 current_table_2 ndp dp dir c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      | exact proof_of_solver_entail_wit_12_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dir dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
 theorem proof_of_solver_entail_wit_13_split_goal_1 : solver_entail_wit_13_split_goal_1 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : ((((n + 1) * 2) * ((2 * O) + 1)) * 2)=((4 * c) * W) := by nlinarith
   rw [he]
   exact PreH22
 
-theorem proof_of_solver_entail_wit_13_split_goal_2 : solver_entail_wit_13_split_goal_2 := by
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_13 : solver_entail_wit_13 := by
   right
-  intro commands n changes_pre next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro n commands changes_pre current_table_2 next_table_2 len W O i c dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_13_split_goal_1 commands n n next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_solver_entail_wit_13_split_goal_2 commands n n next_table_2 current_table_2 ndp dp c i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_solver_entail_wit_13_split_goal_1 n commands n current_table_2 next_table_2 len W O i c dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
 
 theorem proof_of_solver_entail_wit_14_split_goal_1 : solver_entail_wit_14_split_goal_1 := by
-  intro commands n changes_pre current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro n commands changes_pre current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH1 : n = n := rfl
   apply turtle_next_complete_layer__layer_swap commands i n next_table (by omega) (by omega)
@@ -1254,102 +1278,82 @@ theorem proof_of_solver_entail_wit_14_split_goal_1 : solver_entail_wit_14_split_
     rw [hw]
     exact PreH17
 
-theorem proof_of_solver_entail_wit_14_split_goal_2 : solver_entail_wit_14_split_goal_2 := by
-  intro commands n changes_pre current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-  subst changes_pre
-  have PreH1 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_14 : solver_entail_wit_14 := by
   right
-  intro commands n changes_pre current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro n commands changes_pre current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   subst changes_pre
   have PreH1 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_14_split_goal_1 commands n n current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-      | exact proof_of_solver_entail_wit_14_split_goal_2 commands n n current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+      | exact proof_of_solver_entail_wit_14_split_goal_1 n commands n current_table_2 next_table len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
 
 theorem proof_of_solver_entail_wit_15_split_goal_1 : solver_entail_wit_15_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 current_table ndp dp i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro n commands changes_pre current_table spare_table_2 len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : O=i := by nlinarith
   rw [he]
   exact PreH19
 
-theorem proof_of_solver_entail_wit_15_split_goal_2 : solver_entail_wit_15_split_goal_2 := by
-  intro commands n changes_pre spare_table_2 current_table ndp dp i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_15 : solver_entail_wit_15 := by
   right
-  intro commands n changes_pre spare_table_2 current_table ndp dp i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro n commands changes_pre current_table spare_table_2 len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_15_split_goal_1 commands n n spare_table_2 current_table ndp dp i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-      | exact proof_of_solver_entail_wit_15_split_goal_2 commands n n spare_table_2 current_table ndp dp i O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+      | exact proof_of_solver_entail_wit_15_split_goal_1 n commands n current_table spare_table_2 len W O i dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
 
 theorem proof_of_solver_entail_wit_16_split_goal_1 : solver_entail_wit_16_split_goal_1 := by
-  intro commands n changes_pre final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro n commands changes_pre final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH1 : n = n := rfl
   simpa only [Int.zero_mul,Int.mul_zero] using turtle_answer_prefix_zero__answer_init commands n
 
-theorem proof_of_solver_entail_wit_16_split_goal_2 : solver_entail_wit_16_split_goal_2 := by
-  intro commands n changes_pre final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
-  subst changes_pre
-  have PreH1 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_16 : solver_entail_wit_16 := by
   right
-  intro commands n changes_pre final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro n commands changes_pre final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   subst changes_pre
   have PreH1 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_16_split_goal_1 commands n n final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
-      | exact proof_of_solver_entail_wit_16_split_goal_2 commands n n final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+      | exact proof_of_solver_entail_wit_16_split_goal_1 n commands n final_table_2 spare_table_2 len W O dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
 
 theorem proof_of_solver_entail_wit_17_split_goal_1 : solver_entail_wit_17_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH3 : n = n := rfl
   have he : (((c * 2) + (0 : Int)) * ((2 * O) + 1))=((c * 2) * W) := by nlinarith
   rw [he]
   exact PreH21
 
-theorem proof_of_solver_entail_wit_17_split_goal_2 : solver_entail_wit_17_split_goal_2 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
-  subst changes_pre
-  have PreH3 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_17 : solver_entail_wit_17 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   subst changes_pre
   have PreH3 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_17_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
-      | exact proof_of_solver_entail_wit_17_split_goal_2 commands n n spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+      | exact proof_of_solver_entail_wit_17_split_goal_1 n commands n final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
 
 theorem proof_of_solver_entail_wit_18_split_goal_1 : solver_entail_wit_18_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : ((((c * 2) + d) * ((2 * O) + 1)) + (0 : Int))=(((c * 2) + d) * W) := by nlinarith
@@ -1357,33 +1361,30 @@ theorem proof_of_solver_entail_wit_18_split_goal_1 : solver_entail_wit_18_split_
   exact PreH23
 
 theorem proof_of_solver_entail_wit_18_split_goal_2 : solver_entail_wit_18_split_goal_2 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   apply cell_bound_le n c d (2*O+1) 0
   all_goals omega
 
-theorem proof_of_solver_entail_wit_18_split_goal_3 : solver_entail_wit_18_split_goal_3 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_18 : solver_entail_wit_18 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_18_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-      | exact proof_of_solver_entail_wit_18_split_goal_2 commands n n spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-      | exact proof_of_solver_entail_wit_18_split_goal_3 commands n n spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      | exact proof_of_solver_entail_wit_18_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      | exact proof_of_solver_entail_wit_18_split_goal_2 n commands n final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
 theorem proof_of_solver_entail_wit_19_split_goal_1 : solver_entail_wit_19_split_goal_1 := by
-  intro commands n changes_pre spare_table final_table ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  intro n commands changes_pre final_table spare_table len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH18 : n = n := rfl
   apply cell_bound_lt n c d (2*O+1) p
@@ -1391,17 +1392,19 @@ theorem proof_of_solver_entail_wit_19_split_goal_1 : solver_entail_wit_19_split_
 
 theorem proof_of_solver_entail_wit_19 : solver_entail_wit_19 := by
   right
-  intro commands n changes_pre spare_table final_table ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  intro n commands changes_pre final_table spare_table len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
   subst changes_pre
   have PreH18 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_19_split_goal_1 commands n n spare_table final_table ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+      | exact proof_of_solver_entail_wit_19_split_goal_1 n commands n final_table spare_table len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
 
 theorem proof_of_solver_entail_wit_20_1_split_goal_1 : solver_entail_wit_20_1_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1437,7 +1440,7 @@ theorem proof_of_solver_entail_wit_20_1_split_goal_1 : solver_entail_wit_20_1_sp
 
 theorem proof_of_solver_entail_wit_20_1 : solver_entail_wit_20_1 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1445,10 +1448,12 @@ theorem proof_of_solver_entail_wit_20_1 : solver_entail_wit_20_1 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_20_1_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+      | exact proof_of_solver_entail_wit_20_1_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
 theorem proof_of_solver_entail_wit_20_2_split_goal_1 : solver_entail_wit_20_2_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1488,7 +1493,7 @@ theorem proof_of_solver_entail_wit_20_2_split_goal_1 : solver_entail_wit_20_2_sp
 
 theorem proof_of_solver_entail_wit_20_2 : solver_entail_wit_20_2 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1496,10 +1501,12 @@ theorem proof_of_solver_entail_wit_20_2 : solver_entail_wit_20_2 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_20_2_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+      | exact proof_of_solver_entail_wit_20_2_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
 theorem proof_of_solver_entail_wit_20_3_split_goal_1 : solver_entail_wit_20_3_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1525,7 +1532,7 @@ theorem proof_of_solver_entail_wit_20_3_split_goal_1 : solver_entail_wit_20_3_sp
 
 theorem proof_of_solver_entail_wit_20_3 : solver_entail_wit_20_3 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1533,10 +1540,12 @@ theorem proof_of_solver_entail_wit_20_3 : solver_entail_wit_20_3 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_20_3_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+      | exact proof_of_solver_entail_wit_20_3_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
 theorem proof_of_solver_entail_wit_20_4_split_goal_1 : solver_entail_wit_20_4_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1566,7 +1575,7 @@ theorem proof_of_solver_entail_wit_20_4_split_goal_1 : solver_entail_wit_20_4_sp
 
 theorem proof_of_solver_entail_wit_20_4 : solver_entail_wit_20_4 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   subst changes_pre
   have PreH13 : n = n := rfl
   have previous_PreH12 : ((0:Int)<=(len+1)) := by omega
@@ -1574,10 +1583,12 @@ theorem proof_of_solver_entail_wit_20_4 : solver_entail_wit_20_4 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_20_4_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+      | exact proof_of_solver_entail_wit_20_4_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d p ans dp ndp retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH4 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
 theorem proof_of_solver_entail_wit_20_5_split_goal_1 : solver_entail_wit_20_5_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH10 : n = n := rfl
   have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
@@ -1605,7 +1616,7 @@ theorem proof_of_solver_entail_wit_20_5_split_goal_1 : solver_entail_wit_20_5_sp
 
 theorem proof_of_solver_entail_wit_20_5 : solver_entail_wit_20_5 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
   subst changes_pre
   have PreH10 : n = n := rfl
   have previous_PreH9 : ((0:Int)<=(len+1)) := by omega
@@ -1613,62 +1624,54 @@ theorem proof_of_solver_entail_wit_20_5 : solver_entail_wit_20_5 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_20_5_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+      | exact proof_of_solver_entail_wit_20_5_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH1 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
 
 theorem proof_of_solver_entail_wit_21_split_goal_1 : solver_entail_wit_21_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : (((c * 2) + (d + 1)) * ((2 * O) + 1))=((((c * 2) + d) * W) + p) := by nlinarith
   rw [he]
   exact PreH27
 
-theorem proof_of_solver_entail_wit_21_split_goal_2 : solver_entail_wit_21_split_goal_2 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_21 : solver_entail_wit_21 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_21_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-      | exact proof_of_solver_entail_wit_21_split_goal_2 commands n n spare_table_2 final_table_2 ndp dp ans p d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+      | exact proof_of_solver_entail_wit_21_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d p ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
 theorem proof_of_solver_entail_wit_22_1_split_goal_1 : solver_entail_wit_22_1_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   have he : (((c + 1) * 2) * ((2 * O) + 1))=(((c * 2) + d) * W) := by nlinarith
   rw [he]
   exact PreH23
 
-theorem proof_of_solver_entail_wit_22_1_split_goal_2 : solver_entail_wit_22_1_split_goal_2 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_22_1 : solver_entail_wit_22_1 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_22_1_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-      | exact proof_of_solver_entail_wit_22_1_split_goal_2 commands n n spare_table_2 final_table_2 ndp dp ans d c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      | exact proof_of_solver_entail_wit_22_1_split_goal_1 n commands n final_table_2 spare_table_2 len W O c d ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
 theorem proof_of_solver_entail_wit_22_2_split_goal_1 : solver_entail_wit_22_2_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH3 : n = n := rfl
   have hw : TurtleWidth commands=W := by unfold TurtleWidth;omega
@@ -1679,17 +1682,19 @@ theorem proof_of_solver_entail_wit_22_2_split_goal_1 : solver_entail_wit_22_2_sp
 
 theorem proof_of_solver_entail_wit_22_2 : solver_entail_wit_22_2 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   subst changes_pre
   have PreH3 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_22_2_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+      | exact proof_of_solver_entail_wit_22_2_split_goal_1 n commands n final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
 
 theorem proof_of_solver_entail_wit_23_split_goal_1 : solver_entail_wit_23_split_goal_1 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  have current_O_eq_len : O = len := by omega
+  try simp only [←current_O_eq_len]
   subst changes_pre
   have PreH2 : n = n := rfl
   apply turtle_answer_complete_spec__final_spec commands n final_table_2 ans
@@ -1700,26 +1705,19 @@ theorem proof_of_solver_entail_wit_23_split_goal_1 : solver_entail_wit_23_split_
   · have he : ((n+1)*2)*TurtleWidth commands=c*2*W := by unfold TurtleWidth;nlinarith
     rw [he];exact PreH20
 
-theorem proof_of_solver_entail_wit_23_split_goal_2 : solver_entail_wit_23_split_goal_2 := by
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-  subst changes_pre
-  have PreH2 : n = n := rfl
-  first | assumption | omega
-
 theorem proof_of_solver_entail_wit_23 : solver_entail_wit_23 := by
   right
-  intro commands n changes_pre spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro n commands changes_pre final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   subst changes_pre
   have PreH2 : n = n := rfl
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_23_split_goal_1 commands n n spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-      | exact proof_of_solver_entail_wit_23_split_goal_2 commands n n spare_table_2 final_table_2 ndp dp ans c O W len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      | exact proof_of_solver_entail_wit_23_split_goal_1 n commands n final_table_2 spare_table_2 len W O c ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
 
 theorem proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial := by
-  intro commands n s_pre changes_pre final_table spare_table len W O ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro n commands s_pre changes_pre final_table spare_table len W O ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   subst changes_pre
   have PreH1 : n = n := rfl
   have previous_PreH1 : ((0:Int)<=(len+1)) := by omega
@@ -1728,27 +1726,8 @@ theorem proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_sp
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   right
-  intro commands n s_pre changes_pre final_table spare_table len W O ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro n commands s_pre changes_pre final_table spare_table len W O ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   subst changes_pre
   have PreH1 : n = n := rfl
   have previous_PreH1 : ((0:Int)<=(len+1)) := by omega
-  exact proof_of_solver_return_wit_1_split_goal_spatial commands n s_pre n final_table spare_table len W O ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-
-theorem proof_of_solver_partial_solve_wit_1_pure_split_goal_1 : solver_partial_solve_wit_1_pure_split_goal_1 := by
-  intro commands n s_pre changes_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
-  subst changes_pre
-  have PreH8 : n = n := rfl
-  have previous_PreH3 : ((0 : Int) <= Zlength commands + 1) := by omega
-  dump_pre_spatial
-  first | assumption | omega
-
-theorem proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure := by
-  right
-  intro commands n s_pre changes_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
-  subst changes_pre
-  have PreH8 : n = n := rfl
-  have previous_PreH3 : ((0 : Int) <= Zlength commands + 1) := by omega
-  dump_pre_spatial
-  exact PreH7
-
-end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_proof_manual
+  exact proof_of_solver_return_wit_1_split_goal_spatial n commands s_pre n final_table spare_table len W O ans dp ndp PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16

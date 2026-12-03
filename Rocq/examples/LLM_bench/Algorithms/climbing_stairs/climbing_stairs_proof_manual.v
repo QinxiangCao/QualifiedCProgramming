@@ -14,7 +14,7 @@ Proof.
     apply ClimbingStairsCount_next; try lia; auto.
     replace (i - 2 + 1) with (i - 1) by lia. exact PreH9. }
   pose proof (ClimbingStairsCount_int_range_upto_45__loop_transition i (prev + curr) ltac:(lia) ltac:(lia) Hcount).
-  entailer!.
+  dump_pre_spatial. lia.
 Qed.
 Lemma proof_of_climbStairs_safety_wit_4_split_goal_2 : climbStairs_safety_wit_4_split_goal_2.
 Proof.
@@ -72,8 +72,8 @@ Qed.
 Lemma proof_of_climbStairs_return_wit_1_split_goal_1 : climbStairs_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (i = n_pre + 1) by lia.
-  replace n_pre with (i - 1) by lia.
+  assert (i = n + 1) by lia.
+  replace n with (i - 1) by lia.
   exact PreH9.
 Qed.
 

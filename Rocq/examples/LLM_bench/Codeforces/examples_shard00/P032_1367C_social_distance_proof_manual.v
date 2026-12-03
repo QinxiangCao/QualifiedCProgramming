@@ -13,7 +13,7 @@ Proof.
   destruct PreH20 as [Hlen Hsuffix].
   specialize (Hsuffix i ltac:(lia)).
   pose proof
-    (right_nearest_bounds__nearest_suffix seats k_pre i
+    (right_nearest_bounds__nearest_suffix seats k i
        (Znth i next_values 0) ltac:(lia) Hsuffix) as Hbounds.
   dump_pre_spatial.
   lia.
@@ -27,7 +27,7 @@ Proof.
   destruct PreH20 as [Hlen Hsuffix].
   specialize (Hsuffix i ltac:(lia)).
   pose proof
-    (right_nearest_bounds__nearest_suffix seats k_pre i
+    (right_nearest_bounds__nearest_suffix seats k i
        (Znth i next_values 0) ltac:(lia) Hsuffix) as Hbounds.
   dump_pre_spatial.
   lia.
@@ -44,9 +44,9 @@ Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (@nil Z).
-  replace (n_pre - 1 + 1) with n_pre by lia.
+  replace (n - 1 + 1) with n by lia.
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval n_pre).
+  - sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval n).
     rewrite IntArray.seg_empty.
     IntArray.ArraySimplify.
     cancel.
@@ -59,7 +59,7 @@ Proof.
       split; [lia |].
       left. split; [lia |].
       intros j Hj. lia.
-    + replace n_pre with (Zlength seats) by lia.
+    + replace n with (Zlength seats) by lia.
       apply right_nearest_suffix_empty__nearest_suffix.
       lia.
 Qed.
@@ -73,11 +73,11 @@ Proof.
     rewrite <- (app_Znth1 0 seats (0 :: nil) i) by lia.
     exact PreH1.
   }
-  Exists (i :: suffix_2).
+  Exists (i :: suffix).
   replace ((i - 1) + 1) with i by lia.
   split_pure_spatial.
   - rewrite IntArray.seg_unfold.
-    cancel (CharArray.full s_pre (n_pre + 1) (seats ++ 0 :: nil)).
+    cancel (CharArray.full s (n + 1) (seats ++ 0 :: nil)).
     cancel (IntArray.undef_seg next 0 i).
     cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -96,11 +96,11 @@ Proof.
     rewrite <- (app_Znth1 0 seats (0 :: nil) i) by lia.
     exact PreH1.
   }
-  Exists (nearest :: suffix_2).
+  Exists (nearest :: suffix).
   replace ((i - 1) + 1) with i by lia.
   split_pure_spatial.
   - rewrite IntArray.seg_unfold.
-    cancel (CharArray.full s_pre (n_pre + 1) (seats ++ 0 :: nil)).
+    cancel (CharArray.full s (n + 1) (seats ++ 0 :: nil)).
     cancel (IntArray.undef_seg next 0 i).
     cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -128,11 +128,11 @@ Proof.
   replace (-1 + 1) with 0 in * by lia.
   split_pure_spatial.
   - rewrite IntArray.undef_seg_empty.
-    sep_apply_l_atomic (IntArray.seg_to_full next 0 n_pre suffix).
+    sep_apply_l_atomic (IntArray.seg_to_full next 0 n suffix).
     IntArray.ArraySimplify.
-    cancel (CharArray.full s_pre (n_pre + 1) (seats ++ 0 :: nil)).
+    cancel (CharArray.full s (n + 1) (seats ++ 0 :: nil)).
     replace (next + 0 * sizeof(INT)) with next by lia.
-    replace (n_pre - 0) with n_pre by lia.
+    replace (n - 0) with n by lia.
     cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
 Qed.
@@ -144,16 +144,12 @@ Proof.
   exact PreH6.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_goal_1.
@@ -245,7 +241,7 @@ Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (prefix_placement_complete_spec__final_result
-    seats k_pre i last answer).
+    seats k i last answer).
   - lia.
   - assumption.
 Qed.
@@ -253,7 +249,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   assumption.
 Qed.

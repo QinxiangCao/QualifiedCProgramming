@@ -868,9 +868,6 @@ Proof. Admitted.
 Lemma proof_of_bcp_partial_solve_wit_123 : bcp_partial_solve_wit_123.
 Proof. Admitted.
 
-Lemma proof_of_bcp_partial_solve_wit_124_pure : bcp_partial_solve_wit_124_pure.
-Proof. Admitted.
-
 Lemma proof_of_bcp_partial_solve_wit_124 : bcp_partial_solve_wit_124.
 Proof. Admitted.
 

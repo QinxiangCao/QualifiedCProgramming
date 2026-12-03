@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_lib.Spec */
 /* Codeforces 1194/C - From S To T */
 // #include <stdio.h>
 #include "string.h"

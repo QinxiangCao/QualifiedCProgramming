@@ -55,8 +55,6 @@ Definition residual_prog_in_list_append_raw_M_call_1 (l2 : list Z) : list Z * Z 
     let '(l3, v) := r in
     return (l3 ++ (v :: l2)).
 
-Definition app : list Z -> list Z -> list Z := @List.app Z.
-
 Lemma list_append_raw_M_Hoare :
   forall (l1 l2 : list Z),
     Hoare ATrue (list_append_raw_M l1 l2) (fun r _ => r = app l1 l2).
@@ -72,7 +70,6 @@ Proof.
     eapply Hoare_bind.
     + apply list_tail_M_Hoare. discriminate.
     + intros [prefix last].
-      unfold app.
       prog_nf.
       apply Hoare_ret.
       intros _ Htail.

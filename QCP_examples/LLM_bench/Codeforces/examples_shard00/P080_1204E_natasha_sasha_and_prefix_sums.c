@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_lib.Spec */
 /* Codeforces 1204/E - Natasha, Sasha and the Prefix Sums */
 // #include <stdio.h>
 // #include <stdlib.h>

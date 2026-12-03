@@ -13,7 +13,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P003_1438A_specific_tastes_of_andre_goal P003_1438A_specific_tastes_of_andre_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem ones_of_nth (xs : List Int)
     (h : ∀ k, 0 ≤ k ∧ k < Zlength xs → Znth k xs 0 = 1) :
@@ -55,6 +55,18 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
     · exact proof_of_solver_entail_wit_1_split_goal_2 n hn hn'
 
 theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1 := by
+  intro n written i hi hn hn' hi0 hin hlen hall k hk
+  by_cases hki : k < i
+  · have he : Znth k (written ++ [1]) 0 = Znth k written 0 :=
+      ListLib.app_Znth1 0 written [1] k (by change 0 ≤ k ∧ k < Zlength written; omega)
+    rw [he]
+    exact hall k ⟨hk.1,hki⟩
+  · have he : k = Zlength written := by omega
+    subst k
+    rw [ListLib.app_Znth2 0 written [1] (Zlength written) (by omega), Int.sub_self]
+    rfl
+
+theorem proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2 := by
   intro n written i hi hn hn' hi0 hin hlen hall
   simp only [Zlength_app, Zlength_cons, Zlength_nil, hlen, Int.zero_add]
 
@@ -64,8 +76,10 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   intro n written i hi hn hn' hi0 hin hlen hall
   split_pure_spatial
   · cancel
-  · dump_pre_spatial
-    exact proof_of_solver_entail_wit_2_split_goal_1 n written i hi hn hn' hi0 hin hlen hall
+  · split_pures <;> dump_pre_spatial
+    · exact proof_of_solver_entail_wit_2_split_goal_1 n written i hi hn hn' hi0 hin hlen hall
+    · exact proof_of_solver_entail_wit_2_split_goal_2 n written i hi hn hn' hi0 hin hlen hall
+
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

@@ -82,22 +82,13 @@ Proof. Admitted.
 Lemma proof_of_solve_return_wit_1 : solve_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_solve_partial_solve_wit_1_pure : solve_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solve_partial_solve_wit_1 : solve_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_2 : solve_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_solve_partial_solve_wit_3_pure : solve_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_solve_partial_solve_wit_3 : solve_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_solve_partial_solve_wit_4_pure : solve_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_4 : solve_partial_solve_wit_4.
@@ -109,22 +100,13 @@ Proof. Admitted.
 Lemma proof_of_solve_partial_solve_wit_6 : solve_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_solve_partial_solve_wit_7_pure : solve_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_solve_partial_solve_wit_7 : solve_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_solve_partial_solve_wit_8_pure : solve_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_8 : solve_partial_solve_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_9 : solve_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_solve_partial_solve_wit_10_pure : solve_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_10 : solve_partial_solve_wit_10.
@@ -134,9 +116,6 @@ Lemma proof_of_solve_partial_solve_wit_11 : solve_partial_solve_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_12 : solve_partial_solve_wit_12.
-Proof. Admitted.
-
-Lemma proof_of_solve_partial_solve_wit_13_pure : solve_partial_solve_wit_13_pure.
 Proof. Admitted.
 
 Lemma proof_of_solve_partial_solve_wit_13 : solve_partial_solve_wit_13.

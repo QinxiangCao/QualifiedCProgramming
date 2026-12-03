@@ -722,7 +722,7 @@ Proof.
       sep_apply IntArray.seg_to_undef_seg.
       sep_apply (IntArray.undef_seg_merge_to_undef_seg p 0 1 capacity
         ltac:(lia)).
-      entailer!.
+      Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
     + rewrite !Zlength_cons in Hlength.
       pose proof (Zlength_nonneg values).
       lia.
@@ -754,9 +754,8 @@ Proof.
     (IntArray.undef_seg_merge_to_undef_seg
       p (size - 1) size capacity ltac:(lia)).
   replace (p + 0 * sizeof(INT)) with p by lia.
-  entailer!.
   replace (size - 1 - 0) with (size - 1) by lia.
-  cancel.
+  repeat progress cancel; reflexivity.
 Qed.
 
 Definition pop_replaced_values (size : Z) (values : list Z) : list Z :=

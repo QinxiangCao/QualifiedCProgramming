@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_lib.Spec */
 /* Codeforces 1729/F - Kirei and the Linear Function */
 // #include <stdio.h>
 // #include <stdlib.h>

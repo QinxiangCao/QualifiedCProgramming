@@ -1,5 +1,6 @@
 """Locate native QCP tools in the repository, then on PATH."""
 
+import os
 import platform
 import shutil
 import sys
@@ -49,15 +50,20 @@ def _find_binary(name, folder) -> Path:
 
 def find_binary(name) -> Path:
     """Prefer the native bundled tool; fall back to the user's PATH."""
+    if override := os.environ.get("QCP_BIN_DIR"):
+        filename = name + (".exe" if sys.platform == "win32" else "")
+        binary = Path(override).expanduser().resolve() / filename
+        if not binary.is_file():
+            raise FileNotFoundError(f"Requested generator is missing: {binary}")
+        return binary
     return _find_binary(name, native_folder())
 
 
 def find_binaries() -> Binaries:
     """Locate every QCP tool, failing immediately if any is unavailable."""
-    folder = native_folder()
     return Binaries(
-        symexec=_find_binary("symexec", folder),
-        strategy_check=_find_binary("StrategyCheck", folder),
-        lsp=_find_binary("lsp", folder),
-        mcp=_find_binary("mcp", folder),
+        symexec=find_binary("symexec"),
+        strategy_check=find_binary("StrategyCheck"),
+        lsp=find_binary("lsp"),
+        mcp=find_binary("mcp"),
     )

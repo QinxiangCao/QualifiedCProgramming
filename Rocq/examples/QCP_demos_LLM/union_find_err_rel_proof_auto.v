@@ -20,9 +20,6 @@ Proof. Admitted.
 Lemma proof_of_uf_find_c_partial_solve_wit_1 : uf_find_c_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_uf_find_c_partial_solve_wit_2_pure : uf_find_c_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_uf_find_c_partial_solve_wit_2 : uf_find_c_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -51,9 +48,6 @@ Lemma proof_of_uf_union_c_return_wit_3 : uf_union_c_return_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_uf_union_c_return_wit_4 : uf_union_c_return_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_uf_union_c_partial_solve_wit_1_pure : uf_union_c_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_uf_union_c_partial_solve_wit_1 : uf_union_c_partial_solve_wit_1.

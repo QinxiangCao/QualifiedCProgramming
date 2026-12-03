@@ -34,51 +34,47 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH3.
-  lia.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hstack_nonempty : stack_2 <> (@nil Z)).
-  { intro Hnil. subst stack_2. rewrite Zlength_nil in PreH12. lia. }
+  assert (Hstack_nonempty : stack <> (@nil Z)).
+  { intro Hnil. subst stack. rewrite Zlength_nil in PreH12. lia. }
   assert (Hprefix :
     sublist 0 (i + 1) text = sublist 0 i text ++ (Znth i text 0 :: nil)).
   { rewrite (sublist_split 0 (i + 1) i text) by lia.
     rewrite (sublist_single 0 i text) by lia. reflexivity. }
   assert (Hspec : Spec (sublist 0 (i + 1) text)
-    (sublist 0 (top - 1) stack_2)).
+    (sublist 0 (top - 1) stack)).
   { rewrite PreH12. rewrite Hprefix.
     apply Spec_extend_drop_equal__stack_transitions; try assumption.
     rewrite <- PreH12. exact PreH1. }
-  Exists (sublist 0 (top - 1) stack_2).
+  Exists (sublist 0 (top - 1) stack).
   split_pure_spatial.
-  - cancel (CharArray.full s_pre n_pre text).
+  - cancel (CharArray.full s n text).
     sep_apply_l_atomic
-      (CharArray.full_split_to_full out_pre (top - 1) top stack_2).
+      (CharArray.full_split_to_full out (top - 1) top stack).
     + dump_pre_spatial. lia.
     + sep_apply_l_atomic
         (CharArray.full_to_undef_full
-          (out_pre + (top - 1) * 1) (top - (top - 1))
-          (sublist (top - 1) top stack_2)).
+          (out + (top - 1) * 1) (top - (top - 1))
+          (sublist (top - 1) top stack)).
       replace (top - (top - 1)) with 1 by lia.
-      rewrite <- (CharArray.undef_seg_shift out_pre (top - 1) 0 1).
+      rewrite <- (CharArray.undef_seg_shift out (top - 1) 0 1).
       replace (top - 1 + 0) with (top - 1) by lia.
       replace (top - 1 + 1) with top by lia.
       sep_apply_l_atomic
-        (CharArray.undef_seg_merge_to_undef_seg out_pre (top - 1) top (n_pre + 1)).
+        (CharArray.undef_seg_merge_to_undef_seg out (top - 1) top (n + 1)).
       * dump_pre_spatial. lia.
       * cancel.
   - split_pures; dump_pre_spatial.
@@ -92,10 +88,10 @@ Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Htop : top = 0) by lia.
-  assert (stack_2 = (@nil Z)).
-  { destruct stack_2 as [|x xs]; [reflexivity|].
+  assert (stack = (@nil Z)).
+  { destruct stack as [|x xs]; [reflexivity|].
     rewrite Zlength_cons in PreH11. pose proof (Zlength_nonneg xs). lia. }
-  subst top. subst stack_2.
+  subst top. subst stack.
   rewrite (sublist_split 0 (i + 1) i text) by lia.
   rewrite (sublist_single 0 i text) by lia.
   apply Spec_extend_keep_distinct__stack_transitions.
@@ -147,7 +143,7 @@ Proof.
   Exists stack.
   split_pure_spatial.
   - cancel.
-    cancel (CharArray.full out_pre (Zlength stack + 1) (stack +:: 0)).
+    cancel (CharArray.full out (Zlength stack + 1) (stack +:: 0)).
   - split_pures.
     + dump_pre_spatial. exact PreH11.
     + dump_pre_spatial. lia.

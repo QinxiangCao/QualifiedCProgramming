@@ -8,349 +8,349 @@ From SimpleC.EE.QCP_demos_LLM Require Import avl_strategy_proof.
 (*----- Function update_height -----*)
 
 Definition update_height_safety_wit_1 :=
-forall (root_pre: Z),
+forall (root: Z) ,
   ((( &( "rh" ) )) # UChar  |->_)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-  **  (store_non_empty_tree root_pre )
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+  **  (store_non_empty_tree root )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition update_height_safety_wit_2 :=
-forall (root_pre: Z),
+forall (root: Z) ,
   ((( &( "lh" ) )) # UChar  |->_)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-  **  (store_non_empty_tree root_pre )
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+  **  (store_non_empty_tree root )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition update_height_safety_wit_3 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (tr = (make_tree (tr1) (tr2)))) (PreH4 : (root_pre <> 0)) (PreH5 : (0 <= 255)) (PreH6 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (tr = (make_tree (tr1) (tr2)))) (PreH4 : (root <> 0)) (PreH5 : (0 <= 255)) (PreH6 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition update_height_safety_wit_4 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root_pre <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition update_height_safety_wit_5 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (tr1 = empty)) (PreH2 : (l = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (root_pre <> 0)) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (tr1 = empty)) (PreH2 : (l = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (root <> 0)) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition update_height_safety_wit_6 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (0 > h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (0 > h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  ((( &( "rh" ) )) # UChar  |-> h_2)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ False ”
 .
 
 Definition update_height_safety_wit_7 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
-  (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
-  **  (single_tree_node l k_2 v_2 h l_2 r_2 )
-  **  (single_tree_node root_pre k v h_2 l r )
-  **  (store_tree r_3 tr2_3 )
-  **  (store_tree l_3 tr1_3 )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((( &( "rh" ) )) # UChar  |-> h_3)
-  **  ((( &( "lh" ) )) # UChar  |-> h)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ ((h + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (h + 1 )) ”
-.
-
-Definition update_height_safety_wit_8 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  ((( &( "rh" ) )) # UChar  |-> h_3)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+|--
+  “ ((h_2 + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (h_2 + 1 )) ”
+.
+
+Definition update_height_safety_wit_8 :=
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+  (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
+  **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_3 tr2_3 )
+  **  (store_tree l_3 tr1_3 )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
+  **  ((( &( "rh" ) )) # UChar  |-> h_3)
+  **  ((( &( "lh" ) )) # UChar  |-> h_2)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition update_height_safety_wit_9 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h > 0)) (PreH2 : (r = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
-  (single_tree_node l k_2 v_2 h l_2 r_2 )
-  **  (single_tree_node root_pre k v h_2 l r )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  (store_tree r tr2 )
-  **  ((( &( "rh" ) )) # UChar  |-> 0)
-  **  ((( &( "lh" ) )) # UChar  |-> h)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ ((h + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (h + 1 )) ”
-.
-
-Definition update_height_safety_wit_10 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 > 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 > 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+|--
+  “ ((h_2 + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (h_2 + 1 )) ”
+.
+
+Definition update_height_safety_wit_10 :=
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 > 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
+  **  (store_tree r tr2 )
+  **  ((( &( "rh" ) )) # UChar  |-> 0)
+  **  ((( &( "lh" ) )) # UChar  |-> h_2)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition update_height_safety_wit_11 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_3 <= h)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_3 <= 255)) (PreH7 : (h_3 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
-  (single_tree_node r k_3 v_3 h l_3 r_3 )
-  **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node root_pre k v h_2 l r )
-  **  (store_tree r_3 tr2_3 )
-  **  (store_tree l_3 tr1_3 )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((( &( "rh" ) )) # UChar  |-> h)
-  **  ((( &( "lh" ) )) # UChar  |-> h_3)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ ((h + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (h + 1 )) ”
-.
-
-Definition update_height_safety_wit_12 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  ((( &( "rh" ) )) # UChar  |-> h_3)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+|--
+  “ ((h_3 + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (h_3 + 1 )) ”
+.
+
+Definition update_height_safety_wit_12 :=
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+  (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
+  **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_3 tr2_3 )
+  **  (store_tree l_3 tr1_3 )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
+  **  ((( &( "rh" ) )) # UChar  |-> h_3)
+  **  ((( &( "lh" ) )) # UChar  |-> h_2)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition update_height_safety_wit_13 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (0 <= h)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h_2 <= 255)) (PreH9 : (h_2 >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
-  (single_tree_node r k_2 v_2 h l_2 r_2 )
-  **  (single_tree_node root_pre k v h_2 l r )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((( &( "rh" ) )) # UChar  |-> h)
-  **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ ((h + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (h + 1 )) ”
-.
-
-Definition update_height_safety_wit_14 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  ((( &( "rh" ) )) # UChar  |-> h_2)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+|--
+  “ ((h_2 + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (h_2 + 1 )) ”
+.
+
+Definition update_height_safety_wit_14 :=
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+  (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
+  **  ((( &( "rh" ) )) # UChar  |-> h_2)
+  **  ((( &( "lh" ) )) # UChar  |-> 0)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition update_height_safety_wit_15 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ ((0 + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 + 1 )) ”
 .
 
 Definition update_height_safety_wit_16 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition update_height_safety_wit_17 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root_pre <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ ((0 + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 + 1 )) ”
 .
 
 Definition update_height_safety_wit_18 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root_pre <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition update_height_return_wit_1 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v (unsigned_last_nbits ((h_2 + 1 )) (8)) l r )
+  **  (single_tree_node root k v (unsigned_last_nbits ((h_2 + 1 )) (8)) l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
-  (store_non_empty_tree root_pre )
+  (store_non_empty_tree root )
 .
 
 Definition update_height_return_wit_2 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (tr2 = empty)) (PreH2 : (h_2 > 0)) (PreH3 : (r = 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (l <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (tr2 = empty)) (PreH2 : (h_2 > 0)) (PreH3 : (r = 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (l <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v (unsigned_last_nbits ((h_2 + 1 )) (8)) l r )
+  **  (single_tree_node root k v (unsigned_last_nbits ((h_2 + 1 )) (8)) l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
-  (store_non_empty_tree root_pre )
+  (store_non_empty_tree root )
 .
 
 Definition update_height_return_wit_3 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v (unsigned_last_nbits ((h_3 + 1 )) (8)) l r )
+  **  (single_tree_node root k v (unsigned_last_nbits ((h_3 + 1 )) (8)) l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
-  (store_non_empty_tree root_pre )
+  (store_non_empty_tree root )
 .
 
 Definition update_height_return_wit_4 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v (unsigned_last_nbits ((h_2 + 1 )) (8)) l r )
+  **  (single_tree_node root k v (unsigned_last_nbits ((h_2 + 1 )) (8)) l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
-  (store_non_empty_tree root_pre )
+  (store_non_empty_tree root )
 .
 
 Definition update_height_return_wit_5 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (tr2 = empty)) (PreH2 : (h_2 <= 0)) (PreH3 : (r = 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (l <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (tr2 = empty)) (PreH2 : (h_2 <= 0)) (PreH3 : (r = 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (l <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v (0 + 1 ) l r )
+  **  (single_tree_node root k v (0 + 1 ) l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
-  (store_non_empty_tree root_pre )
+  (store_non_empty_tree root )
 .
 
 Definition update_height_return_wit_6 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (tr2 = empty)) (PreH2 : (r = 0)) (PreH3 : (tr1 = empty)) (PreH4 : (l = 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root_pre <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
-  (single_tree_node root_pre k v (0 + 1 ) l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (tr2 = empty)) (PreH2 : (r = 0)) (PreH3 : (tr1 = empty)) (PreH4 : (l = 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
+  (single_tree_node root k v (0 + 1 ) l r )
 |--
-  (store_non_empty_tree root_pre )
+  (store_non_empty_tree root )
 .
 
 Definition update_height_partial_solve_wit_1 :=
-forall (root_pre: Z),
-  (store_non_empty_tree root_pre )
+forall (root: Z) ,
+  (store_non_empty_tree root )
 |--
-  EX (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (k: Z)  (v: Z)  (h: Z)  (l: Z)  (r: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 .
 
 Definition update_height_partial_solve_wit_2 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (l <> 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (root_pre <> 0)) (PreH6 : (0 <= 255)) (PreH7 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (l <> 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (root <> 0)) (PreH6 : (0 <= 255)) (PreH7 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 |--
-  EX (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
   &&  “ (tr1 = (make_tree (tr1_2) (tr2_2))) ”
@@ -358,14 +358,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -377,9 +377,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_3 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root_pre <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -391,15 +391,15 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -410,9 +410,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_4 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root_pre <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (root <> 0)) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -424,14 +424,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -443,8 +443,8 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_5 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (l = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (root_pre <> 0)) (PreH6 : (0 <= 255)) (PreH7 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (l = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (root <> 0)) (PreH6 : (0 <= 255)) (PreH7 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 |--
@@ -453,26 +453,26 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
 .
 
 Definition update_height_partial_solve_wit_6 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (r <> 0)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (root_pre <> 0)) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (r <> 0)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (root <> 0)) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
 |--
-  EX (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
   &&  “ (tr2 = (make_tree (tr1_3) (tr2_3))) ”
@@ -484,14 +484,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -509,10 +509,10 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_7 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (root_pre <> 0)) (PreH13 : (0 <= 255)) (PreH14 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (root <> 0)) (PreH13 : (0 <= 255)) (PreH14 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -529,15 +529,15 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -554,11 +554,11 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_8 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (r <> 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root_pre <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r <> 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
 |--
-  EX (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
   &&  “ (tr2 = (make_tree (tr1_2) (tr2_2))) ”
@@ -568,14 +568,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -586,9 +586,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_9 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
@@ -601,15 +601,15 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -619,10 +619,10 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_10 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 > h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -640,14 +640,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -665,9 +665,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_11 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 > 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 > 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -682,14 +682,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -700,10 +700,10 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_12 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root_pre <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_2 <= h_3)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH5 : (r <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (root <> 0)) (PreH14 : (0 <= 255)) (PreH15 : (0 >= 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -721,14 +721,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -746,9 +746,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_13 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root_pre <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (0 <= h_2)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r <> 0)) (PreH6 : (tr1 = empty)) (PreH7 : (l = 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (root <> 0)) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
@@ -762,14 +762,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -780,9 +780,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_14 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root_pre <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 0)) (PreH2 : (r = 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (root <> 0)) (PreH11 : (0 <= 255)) (PreH12 : (0 >= 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -797,14 +797,14 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -815,8 +815,8 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition update_height_partial_solve_wit_15 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root_pre <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (root <> 0)) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
 |--
   “ (tr2 = empty) ”
@@ -826,20 +826,20 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
 .
 
 (*----- Function rotateR -----*)
 
 Definition rotateR_return_wit_1 :=
-forall (h: Z) (l: Z) (root_pre: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (root_pre <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (root_pre <> 0)),
+forall (l: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_3: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (root <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (root <> 0)),
   (store_non_empty_tree l )
 |--
   “ (l = l) ”
@@ -847,24 +847,24 @@ forall (h: Z) (l: Z) (root_pre: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (
 .
 
 Definition rotateR_partial_solve_wit_1 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (PreH1 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z)  (PreH1 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
 |--
-  EX (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (tr_2: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -876,9 +876,9 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (PreH1 : (root_pre <> 0)
 .
 
 Definition rotateR_partial_solve_wit_2 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root_pre <> 0)),
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -889,13 +889,13 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
   **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -906,9 +906,9 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
 .
 
 Definition rotateR_partial_solve_wit_3 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root_pre <> 0)),
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -919,12 +919,12 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -936,9 +936,9 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
 .
 
 Definition rotateR_partial_solve_wit_4 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root_pre <> 0)),
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h r_2 r )
+  **  (single_tree_node root k v h r_2 r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -949,13 +949,13 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> r_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> r_2)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
   **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -966,54 +966,54 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
 .
 
 Definition rotateR_partial_solve_wit_5 :=
-forall (h: Z) (v_2: Z) (k_2: Z) (r: Z) (l: Z) (root_pre: Z) (tr_2: tree) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root_pre <> 0)),
-  (single_tree_node l k v h_2 l_2 root_pre )
-  **  (single_tree_node root_pre k_2 v_2 h r_2 r )
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root <> 0)),
+  (single_tree_node l k_2 v_2 h_2 l_2 root )
+  **  (single_tree_node root k v h r_2 r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  (store_tree r tr_2 )
+  **  (store_tree r tr )
 |--
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (store_non_empty_tree root_pre )
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> root_pre)
+  &&  “ (root <> 0) ”
+  &&  (store_non_empty_tree root )
+  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> root)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
+  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree l_2 tr1 )
 .
 
 Definition rotateR_partial_solve_wit_6 :=
-forall (h: Z) (l: Z) (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root_pre <> 0)),
-  (single_tree_node l k v h_2 l_2 root_pre )
-  **  (store_non_empty_tree root_pre )
+forall (l: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k: Z) (v: Z) (h_2: Z) (l_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (root <> 0)),
+  (single_tree_node l k v h_2 l_2 root )
+  **  (store_non_empty_tree root )
   **  (store_tree l_2 tr1 )
 |--
-  EX (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (h_3: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1_2) (tr2_2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (root <> 0) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  (store_non_empty_tree l )
 .
 
 (*----- Function rotateL -----*)
 
 Definition rotateL_return_wit_1 :=
-forall (h: Z) (r: Z) (root_pre: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (root_pre <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (root_pre <> 0)),
+forall (r: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_3: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (root <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (root <> 0)),
   (store_non_empty_tree r )
 |--
   “ (r = r) ”
@@ -1021,24 +1021,24 @@ forall (h: Z) (r: Z) (root_pre: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (
 .
 
 Definition rotateL_partial_solve_wit_1 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (PreH1 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z)  (PreH1 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
 |--
-  EX (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (tr_2: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -1050,9 +1050,9 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (PreH1 : (root_pre <> 0)
 .
 
 Definition rotateL_partial_solve_wit_2 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root_pre <> 0)),
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root <> 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1063,13 +1063,13 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
   **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -1080,9 +1080,9 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
 .
 
 Definition rotateL_partial_solve_wit_3 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root_pre <> 0)),
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root <> 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1093,12 +1093,12 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -1110,9 +1110,9 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
 .
 
 Definition rotateL_partial_solve_wit_4 :=
-forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root_pre <> 0)),
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root <> 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l l_2 )
+  **  (single_tree_node root k v h l l_2 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1123,13 +1123,13 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> l_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> l_2)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
   **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -1140,69 +1140,69 @@ forall (h: Z) (v: Z) (k: Z) (r: Z) (l: Z) (root_pre: Z) (tr: tree) (tr_2: tree) 
 .
 
 Definition rotateL_partial_solve_wit_5 :=
-forall (h: Z) (v_2: Z) (k_2: Z) (r: Z) (l: Z) (root_pre: Z) (tr_2: tree) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root_pre <> 0)),
-  (single_tree_node r k v h_2 root_pre r_2 )
-  **  (single_tree_node root_pre k_2 v_2 h l l_2 )
+forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root <> 0)),
+  (single_tree_node r k_2 v_2 h_2 root r_2 )
+  **  (single_tree_node root k v h l l_2 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  (store_tree l tr_2 )
+  **  (store_tree l tr )
 |--
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (store_non_empty_tree root_pre )
+  &&  “ (root <> 0) ”
+  &&  (store_non_empty_tree root )
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> root_pre)
+  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> root)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
+  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
 .
 
 Definition rotateL_partial_solve_wit_6 :=
-forall (h: Z) (r: Z) (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root_pre <> 0)),
-  (single_tree_node r k v h_2 root_pre r_2 )
-  **  (store_non_empty_tree root_pre )
+forall (r: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k: Z) (v: Z) (h_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (root <> 0)),
+  (single_tree_node r k v h_2 root r_2 )
+  **  (store_non_empty_tree root )
   **  (store_tree r_2 tr2 )
 |--
-  EX (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (h_3: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1_2) (tr2_2))) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (root <> 0) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  (store_non_empty_tree r )
 .
 
 (*----- Function rotateRL -----*)
 
 Definition rotateRL_return_wit_1 :=
-forall (l1: Z) (h1: Z) (r: Z) (h: Z) (root_pre: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval: Z) (PreH1 : (retval = l1)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l1 <> 0)) (PreH6 : (retval_2 = l1)) (PreH7 : (h1 <= 255)) (PreH8 : (h1 >= 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (h_2 <= 255)) (PreH12 : (h_2 >= 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l1 <> 0)) (PreH15 : (root_pre <> 0)) (PreH16 : (r <> 0)),
+forall (h: Z) (r: Z) (h1: Z) (l1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_4: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_4 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l1 <> 0)) (PreH5 : (h1 <= 255)) (PreH6 : (h1 >= 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH12 : (l1 <> 0)) (PreH13 : (root <> 0)) (PreH14 : (r <> 0)),
   (store_non_empty_tree l1 )
 |--
-  “ (retval = l1) ”
+  “ (l1 = l1) ”
   &&  (store_non_empty_tree l1 )
 .
 
 Definition rotateRL_partial_solve_wit_1 :=
-forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (PreH1 : (root_pre <> 0)) (PreH2 : (r <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z) (root: Z)  (PreH1 : (root <> 0)) (PreH2 : (r <> 0)),
+  (single_tree_node root k v h l r )
   **  (single_tree_node r k1 v1 h1 l1 r1 )
   **  (store_tree_shape l )
   **  (store_non_empty_tree l1 )
   **  (store_tree_shape r1 )
 |--
-  EX (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (tr_2: tree)  (tr_3: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h1 <= 255) ”
   &&  “ (h1 >= 0) ”
   &&  “ (h <= 255) ”
@@ -1211,18 +1211,18 @@ forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (l1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (r <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r1)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l1)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h1)
   **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v1)
   **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k1)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l1)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -1234,24 +1234,10 @@ forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z
   **  (store_tree l tr )
 .
 
-Definition rotateRL_partial_solve_wit_2_pure :=
-forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (l1 <> 0)) (PreH9 : (root_pre <> 0)) (PreH10 : (r <> 0)),
+Definition rotateRL_partial_solve_wit_2 :=
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (l1 <> 0)) (PreH9 : (root <> 0)) (PreH10 : (r <> 0)),
   (single_tree_node l1 k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
-  **  (single_tree_node r k1 v1 h1 l1 r1 )
-  **  (store_tree r_2 tr2 )
-  **  (store_tree l_2 tr1 )
-  **  (store_tree r1 tr_2 )
-  **  (store_tree l tr )
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ (r <> 0) ”
-.
-
-Definition rotateRL_partial_solve_wit_2_aux :=
-forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (l1 <> 0)) (PreH9 : (root_pre <> 0)) (PreH10 : (r <> 0)),
-  (single_tree_node l1 k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (single_tree_node r k1 v1 h1 l1 r1 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
@@ -1267,48 +1253,45 @@ forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (l1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (r <> 0) ”
   &&  (single_tree_node r k1 v1 h1 l1 r1 )
   **  (store_non_empty_tree l1 )
   **  (store_tree_shape r1 )
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree l tr )
 .
 
-Definition rotateRL_partial_solve_wit_2 := rotateRL_partial_solve_wit_2_pure -> rotateRL_partial_solve_wit_2_aux.
-
 Definition rotateRL_partial_solve_wit_3 :=
-forall (l1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval: Z) (PreH1 : (retval = l1)) (PreH2 : (h1 <= 255)) (PreH3 : (h1 >= 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l1 <> 0)) (PreH10 : (root_pre <> 0)) (PreH11 : (r <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (h1: Z) (l1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (l1 <> 0)) (PreH9 : (root <> 0)) (PreH10 : (r <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_non_empty_tree l1 )
   **  (store_tree l tr )
 |--
-  EX (tr_3: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_4: tree)  (k_2: Z)  (v_2: Z)  (h_3: Z)  (l_2: Z)  (r_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_4 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (l1 <> 0) ”
-  &&  “ (retval = l1) ”
   &&  “ (h1 <= 255) ”
   &&  “ (h1 >= 0) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (l1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (r <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l1)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
@@ -1319,69 +1302,53 @@ forall (l1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tre
   **  (store_tree l tr )
 .
 
-Definition rotateRL_partial_solve_wit_4_pure :=
-forall (l1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval: Z) (tr_3: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l1 <> 0)) (PreH5 : (retval = l1)) (PreH6 : (h1 <= 255)) (PreH7 : (h1 >= 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH13 : (l1 <> 0)) (PreH14 : (root_pre <> 0)) (PreH15 : (r <> 0)),
-  ((( &( "temp" ) )) # Ptr  |->_)
-  **  (single_tree_node l1 k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l retval )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  (store_tree l tr )
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ (root_pre <> 0) ”
-.
-
-Definition rotateRL_partial_solve_wit_4_aux :=
-forall (l1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval: Z) (tr_3: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l1 <> 0)) (PreH5 : (retval = l1)) (PreH6 : (h1 <= 255)) (PreH7 : (h1 >= 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH13 : (l1 <> 0)) (PreH14 : (root_pre <> 0)) (PreH15 : (r <> 0)),
+Definition rotateRL_partial_solve_wit_4 :=
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (h1: Z) (l1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_4: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_4 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l1 <> 0)) (PreH5 : (h1 <= 255)) (PreH6 : (h1 >= 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH12 : (l1 <> 0)) (PreH13 : (root <> 0)) (PreH14 : (r <> 0)),
   (single_tree_node l1 k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l retval )
+  **  (single_tree_node root k v h l l1 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree l tr )
 |--
-  “ (root_pre <> 0) ”
+  “ (root <> 0) ”
   &&  “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_4 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (l1 <> 0) ”
-  &&  “ (retval = l1) ”
   &&  “ (h1 <= 255) ”
   &&  “ (h1 >= 0) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (l1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (r <> 0) ”
-  &&  (single_tree_node root_pre k v h l l1 )
+  &&  (single_tree_node root k v h l l1 )
   **  (store_tree_shape l )
   **  (store_non_empty_tree l1 )
 .
 
-Definition rotateRL_partial_solve_wit_4 := rotateRL_partial_solve_wit_4_pure -> rotateRL_partial_solve_wit_4_aux.
-
 (*----- Function rotateLR -----*)
 
 Definition rotateLR_return_wit_1 :=
-forall (r1: Z) (h1: Z) (l: Z) (h: Z) (root_pre: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval: Z) (PreH1 : (retval = r1)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (r1 <> 0)) (PreH6 : (retval_2 = r1)) (PreH7 : (h1 <= 255)) (PreH8 : (h1 >= 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (h_2 <= 255)) (PreH12 : (h_2 >= 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (r1 <> 0)) (PreH15 : (root_pre <> 0)) (PreH16 : (l <> 0)),
+forall (h: Z) (l: Z) (h1: Z) (r1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_4: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_4 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r1 <> 0)) (PreH5 : (h1 <= 255)) (PreH6 : (h1 >= 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH12 : (r1 <> 0)) (PreH13 : (root <> 0)) (PreH14 : (l <> 0)),
   (store_non_empty_tree r1 )
 |--
-  “ (retval = r1) ”
+  “ (r1 = r1) ”
   &&  (store_non_empty_tree r1 )
 .
 
 Definition rotateLR_partial_solve_wit_1 :=
-forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (PreH1 : (root_pre <> 0)) (PreH2 : (l <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z) (root: Z)  (PreH1 : (root <> 0)) (PreH2 : (l <> 0)),
+  (single_tree_node root k v h l r )
   **  (single_tree_node l k1 v1 h1 l1 r1 )
   **  (store_tree_shape r )
   **  (store_tree_shape l1 )
   **  (store_non_empty_tree r1 )
 |--
-  EX (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (tr_2: tree)  (tr_3: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h1 <= 255) ”
   &&  “ (h1 >= 0) ”
   &&  “ (h <= 255) ”
@@ -1390,18 +1357,18 @@ forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (r1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (l <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r1)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l1)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h1)
   **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v1)
   **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k1)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r1)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -1413,24 +1380,10 @@ forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z
   **  (store_tree r tr )
 .
 
-Definition rotateLR_partial_solve_wit_2_pure :=
-forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (r1 <> 0)) (PreH9 : (root_pre <> 0)) (PreH10 : (l <> 0)),
+Definition rotateLR_partial_solve_wit_2 :=
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (r1 <> 0)) (PreH9 : (root <> 0)) (PreH10 : (l <> 0)),
   (single_tree_node r1 k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
-  **  (single_tree_node l k1 v1 h1 l1 r1 )
-  **  (store_tree r_2 tr2 )
-  **  (store_tree l_2 tr1 )
-  **  (store_tree l1 tr_2 )
-  **  (store_tree r tr )
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ (l <> 0) ”
-.
-
-Definition rotateLR_partial_solve_wit_2_aux :=
-forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (r1 <> 0)) (PreH9 : (root_pre <> 0)) (PreH10 : (l <> 0)),
-  (single_tree_node r1 k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (single_tree_node l k1 v1 h1 l1 r1 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
@@ -1446,48 +1399,45 @@ forall (r1: Z) (l1: Z) (h1: Z) (v1: Z) (k1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z
   &&  “ (h_2 >= 0) ”
   &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (r1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (l <> 0) ”
   &&  (single_tree_node l k1 v1 h1 l1 r1 )
   **  (store_tree_shape l1 )
   **  (store_non_empty_tree r1 )
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr )
 .
 
-Definition rotateLR_partial_solve_wit_2 := rotateLR_partial_solve_wit_2_pure -> rotateLR_partial_solve_wit_2_aux.
-
 Definition rotateLR_partial_solve_wit_3 :=
-forall (r1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval: Z) (PreH1 : (retval = r1)) (PreH2 : (h1 <= 255)) (PreH3 : (h1 >= 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r1 <> 0)) (PreH10 : (root_pre <> 0)) (PreH11 : (l <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (h1: Z) (r1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h1 <= 255)) (PreH2 : (h1 >= 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH8 : (r1 <> 0)) (PreH9 : (root <> 0)) (PreH10 : (l <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_non_empty_tree r1 )
   **  (store_tree r tr )
 |--
-  EX (tr_3: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_4: tree)  (k_2: Z)  (v_2: Z)  (h_3: Z)  (l_2: Z)  (r_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_4 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (r1 <> 0) ”
-  &&  “ (retval = r1) ”
   &&  “ (h1 <= 255) ”
   &&  “ (h1 >= 0) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (r1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (l <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r1)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
@@ -1498,358 +1448,342 @@ forall (r1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tre
   **  (store_tree r tr )
 .
 
-Definition rotateLR_partial_solve_wit_4_pure :=
-forall (r1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval: Z) (tr_3: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r1 <> 0)) (PreH5 : (retval = r1)) (PreH6 : (h1 <= 255)) (PreH7 : (h1 >= 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH13 : (r1 <> 0)) (PreH14 : (root_pre <> 0)) (PreH15 : (l <> 0)),
-  ((( &( "temp" ) )) # Ptr  |->_)
-  **  (single_tree_node r1 k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node root_pre k v h retval r )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  (store_tree r tr )
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-|--
-  “ (root_pre <> 0) ”
-.
-
-Definition rotateLR_partial_solve_wit_4_aux :=
-forall (r1: Z) (h1: Z) (r: Z) (l: Z) (h: Z) (v: Z) (k: Z) (root_pre: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval: Z) (tr_3: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r1 <> 0)) (PreH5 : (retval = r1)) (PreH6 : (h1 <= 255)) (PreH7 : (h1 >= 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH13 : (r1 <> 0)) (PreH14 : (root_pre <> 0)) (PreH15 : (l <> 0)),
+Definition rotateLR_partial_solve_wit_4 :=
+forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (h1: Z) (r1: Z) (root: Z) (tr: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_4: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr_4 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r1 <> 0)) (PreH5 : (h1 <= 255)) (PreH6 : (h1 >= 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (tr_3 = (make_tree (tr1) (tr2)))) (PreH12 : (r1 <> 0)) (PreH13 : (root <> 0)) (PreH14 : (l <> 0)),
   (single_tree_node r1 k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node root_pre k v h retval r )
+  **  (single_tree_node root k v h r1 r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr )
 |--
-  “ (root_pre <> 0) ”
+  “ (root <> 0) ”
   &&  “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_4 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (r1 <> 0) ”
-  &&  “ (retval = r1) ”
   &&  “ (h1 <= 255) ”
   &&  “ (h1 >= 0) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
+  &&  “ (tr_3 = (make_tree (tr1) (tr2))) ”
   &&  “ (r1 <> 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  “ (l <> 0) ”
-  &&  (single_tree_node root_pre k v h r1 r )
+  &&  (single_tree_node root k v h r1 r )
   **  (store_non_empty_tree r1 )
   **  (store_tree_shape r )
 .
 
-Definition rotateLR_partial_solve_wit_4 := rotateLR_partial_solve_wit_4_pure -> rotateLR_partial_solve_wit_4_aux.
-
 (*----- Function balance_factor -----*)
 
 Definition balance_factor_safety_wit_1 :=
-forall (root_pre: Z),
+forall (root: Z) ,
   ((( &( "rh" ) )) # UChar  |->_)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-  **  (store_tree_shape root_pre )
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+  **  (store_tree_shape root )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_2 :=
-forall (root_pre: Z),
+forall (root: Z) ,
   ((( &( "lh" ) )) # UChar  |->_)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-  **  (store_tree_shape root_pre )
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+  **  (store_tree_shape root )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_3 :=
-forall (root_pre: Z),
+forall (root: Z) ,
   ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-  **  (store_tree_shape root_pre )
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+  **  (store_tree_shape root )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_4 :=
-forall (root_pre: Z) (PreH1 : (root_pre = 0)),
+forall (root: Z)  (PreH1 : (root = 0)),
   ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
-  **  (store_tree_shape root_pre )
+  **  ((( &( "root" ) )) # Ptr  |-> root)
+  **  (store_tree_shape root )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_5 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (tr = (make_tree (tr1) (tr2)))) (PreH4 : (0 <= 255)) (PreH5 : (0 >= 0)) (PreH6 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (tr = (make_tree (tr1) (tr2)))) (PreH4 : (0 <= 255)) (PreH5 : (0 >= 0)) (PreH6 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_6 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)) (PreH10 : (root_pre <> 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)) (PreH10 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> h_2)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_7 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (tr1 = empty)) (PreH2 : (l = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (0 <= 255)) (PreH7 : (0 >= 0)) (PreH8 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (tr1 = empty)) (PreH2 : (l = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (0 <= 255)) (PreH7 : (0 >= 0)) (PreH8 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_factor_safety_wit_8 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)) (PreH9 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)) (PreH9 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
   “ ((0 - 0 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 - 0 )) ”
 .
 
 Definition balance_factor_safety_wit_9 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (r = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)) (PreH11 : (root_pre <> 0)),
-  (single_tree_node l k_2 v_2 h l_2 r_2 )
-  **  (single_tree_node root_pre k v h_2 l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (r = 0)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)) (PreH11 : (root <> 0)),
+  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
   **  ((( &( "rh" ) )) # UChar  |-> 0)
-  **  ((( &( "lh" ) )) # UChar  |-> h)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "lh" ) )) # UChar  |-> h_2)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
-  “ ((h - 0 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (h - 0 )) ”
+  “ ((h_2 - 0 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (h_2 - 0 )) ”
 .
 
 Definition balance_factor_safety_wit_10 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)) (PreH12 : (root_pre <> 0)),
-  (single_tree_node r k_2 v_2 h l_2 r_2 )
-  **  (single_tree_node root_pre k v h_2 l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)) (PreH12 : (root <> 0)),
+  (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((( &( "rh" ) )) # UChar  |-> h)
+  **  ((( &( "rh" ) )) # UChar  |-> h_2)
   **  ((( &( "lh" ) )) # UChar  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
-  “ ((0 - h ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (0 - h )) ”
+  “ ((0 - h_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (0 - h_2 )) ”
 .
 
 Definition balance_factor_safety_wit_11 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h_3: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_2: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)) (PreH14 : (root_pre <> 0)),
-  (single_tree_node r k_3 v_3 h_2 l_3 r_3 )
-  **  (single_tree_node l k_2 v_2 h l_2 r_2 )
-  **  (single_tree_node root_pre k v h_3 l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)) (PreH14 : (root <> 0)),
+  (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
+  **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((( &( "rh" ) )) # UChar  |-> h_2)
-  **  ((( &( "lh" ) )) # UChar  |-> h)
-  **  ((( &( "root" ) )) # Ptr  |-> root_pre)
+  **  ((( &( "rh" ) )) # UChar  |-> h_3)
+  **  ((( &( "lh" ) )) # UChar  |-> h_2)
+  **  ((( &( "root" ) )) # Ptr  |-> root)
 |--
-  “ ((h - h_2 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (h - h_2 )) ”
+  “ ((h_2 - h_3 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (h_2 - h_3 )) ”
 .
 
 Definition balance_factor_return_wit_1 :=
-forall (root_pre: Z) (tr: tree) (k_4: Z) (v_4: Z) (h_6: Z) (l_4: Z) (r_4: Z) (tr1: tree) (tr2: tree) (k_5: Z) (v_5: Z) (h: Z) (l_5: Z) (r_5: Z) (tr1_2: tree) (tr2_2: tree) (k_6: Z) (v_6: Z) (h_2: Z) (l_6: Z) (r_6: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r_4 <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l_4 <> 0)) (PreH9 : (h_6 <= 255)) (PreH10 : (h_6 >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)) (PreH14 : (root_pre <> 0)),
-  (single_tree_node r_4 k_6 v_6 h_2 l_6 r_6 )
-  **  (single_tree_node l_4 k_5 v_5 h l_5 r_5 )
-  **  (single_tree_node root_pre k_4 v_4 h_6 l_4 r_4 )
-  **  (store_tree r_6 tr2_3 )
-  **  (store_tree l_6 tr1_3 )
-  **  (store_tree r_5 tr2_2 )
-  **  (store_tree l_5 tr1_2 )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)) (PreH14 : (root <> 0)),
+  (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
+  **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_3 tr2_3 )
+  **  (store_tree l_3 tr1_3 )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
 |--
-  (“ ((h - h_2 ) = 0) ”
-  &&  (store_tree_shape root_pre ))
+  (“ ((h_2 - h_3 ) = 0) ”
+  &&  (store_tree_shape root ))
   ||
-  (EX (k: Z) (v: Z) (h_3: Z) (l: Z) (r: Z),
-  “ ((h - h_2 ) >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k v h_3 l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r ))
+  (EX (k_4: Z)  (v_4: Z)  (h_4: Z)  (l_4: Z)  (r_4: Z) ,
+  “ ((h_2 - h_3 ) >= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_4 v_4 h_4 l_4 r_4 )
+  **  (store_non_empty_tree l_4 )
+  **  (store_tree_shape r_4 ))
   ||
-  (EX (k_2: Z) (v_2: Z) (h_4: Z) (l_2: Z) (r_2: Z),
-  “ ((h - h_2 ) <= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_2 v_2 h_4 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 ))
+  (EX (k_5: Z)  (v_5: Z)  (h_5: Z)  (l_5: Z)  (r_5: Z) ,
+  “ ((h_2 - h_3 ) <= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_5 v_5 h_5 l_5 r_5 )
+  **  (store_tree_shape l_5 )
+  **  (store_non_empty_tree r_5 ))
   ||
-  (EX (k_3: Z) (v_3: Z) (h_5: Z) (l_3: Z) (r_3: Z) (x: Z),
-  “ ((h - h_2 ) = x) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_3 v_3 h_5 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 ))
+  (EX (k_6: Z)  (v_6: Z)  (h_6: Z)  (l_6: Z)  (r_6: Z)  (x: Z) ,
+  “ ((h_2 - h_3 ) = x) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_6 v_6 h_6 l_6 r_6 )
+  **  (store_non_empty_tree l_6 )
+  **  (store_non_empty_tree r_6 ))
 .
 
 Definition balance_factor_return_wit_2 :=
-forall (root_pre: Z) (tr: tree) (k_4: Z) (v_4: Z) (h_5: Z) (l_4: Z) (r_4: Z) (tr1: tree) (tr2: tree) (k_5: Z) (v_5: Z) (h: Z) (l_5: Z) (r_5: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r_4 <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l_4 = 0)) (PreH7 : (h_5 <= 255)) (PreH8 : (h_5 >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)) (PreH12 : (root_pre <> 0)),
-  (single_tree_node r_4 k_5 v_5 h l_5 r_5 )
-  **  (single_tree_node root_pre k_4 v_4 h_5 l_4 r_4 )
-  **  (store_tree r_5 tr2_2 )
-  **  (store_tree l_5 tr1_2 )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)) (PreH12 : (root <> 0)),
+  (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
 |--
-  (“ ((0 - h ) = 0) ”
-  &&  (store_tree_shape root_pre ))
+  (“ ((0 - h_2 ) = 0) ”
+  &&  (store_tree_shape root ))
   ||
-  (EX (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z),
-  “ ((0 - h ) >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k v h_2 l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r ))
-  ||
-  (EX (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z),
-  “ ((0 - h ) <= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_2 v_2 h_3 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 ))
-  ||
-  (EX (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x: Z),
-  “ ((0 - h ) = x) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_3 v_3 h_4 l_3 r_3 )
+  (EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z) ,
+  “ ((0 - h_2 ) >= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_3 v_3 h_3 l_3 r_3 )
   **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 ))
+  **  (store_tree_shape r_3 ))
+  ||
+  (EX (k_4: Z)  (v_4: Z)  (h_4: Z)  (l_4: Z)  (r_4: Z) ,
+  “ ((0 - h_2 ) <= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_4 v_4 h_4 l_4 r_4 )
+  **  (store_tree_shape l_4 )
+  **  (store_non_empty_tree r_4 ))
+  ||
+  (EX (k_5: Z)  (v_5: Z)  (h_5: Z)  (l_5: Z)  (r_5: Z)  (x: Z) ,
+  “ ((0 - h_2 ) = x) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_5 v_5 h_5 l_5 r_5 )
+  **  (store_non_empty_tree l_5 )
+  **  (store_non_empty_tree r_5 ))
 .
 
 Definition balance_factor_return_wit_3 :=
-forall (root_pre: Z) (tr: tree) (k_4: Z) (v_4: Z) (h_5: Z) (l_4: Z) (r_4: Z) (tr1: tree) (tr2: tree) (k_5: Z) (v_5: Z) (h: Z) (l_5: Z) (r_5: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (r_4 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l_4 <> 0)) (PreH6 : (h_5 <= 255)) (PreH7 : (h_5 >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)) (PreH11 : (root_pre <> 0)),
-  (single_tree_node l_4 k_5 v_5 h l_5 r_5 )
-  **  (single_tree_node root_pre k_4 v_4 h_5 l_4 r_4 )
-  **  (store_tree r_5 tr2_2 )
-  **  (store_tree l_5 tr1_2 )
-  **  (store_tree r_4 tr2 )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (r = 0)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)) (PreH11 : (root <> 0)),
+  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
+  **  (single_tree_node root k v h l r )
+  **  (store_tree r_2 tr2_2 )
+  **  (store_tree l_2 tr1_2 )
+  **  (store_tree r tr2 )
 |--
-  (“ ((h - 0 ) = 0) ”
-  &&  (store_tree_shape root_pre ))
+  (“ ((h_2 - 0 ) = 0) ”
+  &&  (store_tree_shape root ))
   ||
-  (EX (k: Z) (v: Z) (h_2: Z) (l: Z) (r: Z),
-  “ ((h - 0 ) >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k v h_2 l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r ))
-  ||
-  (EX (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z),
-  “ ((h - 0 ) <= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_2 v_2 h_3 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 ))
-  ||
-  (EX (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x: Z),
-  “ ((h - 0 ) = x) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_3 v_3 h_4 l_3 r_3 )
+  (EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z) ,
+  “ ((h_2 - 0 ) >= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_3 v_3 h_3 l_3 r_3 )
   **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 ))
+  **  (store_tree_shape r_3 ))
+  ||
+  (EX (k_4: Z)  (v_4: Z)  (h_4: Z)  (l_4: Z)  (r_4: Z) ,
+  “ ((h_2 - 0 ) <= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_4 v_4 h_4 l_4 r_4 )
+  **  (store_tree_shape l_4 )
+  **  (store_non_empty_tree r_4 ))
+  ||
+  (EX (k_5: Z)  (v_5: Z)  (h_5: Z)  (l_5: Z)  (r_5: Z)  (x: Z) ,
+  “ ((h_2 - 0 ) = x) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_5 v_5 h_5 l_5 r_5 )
+  **  (store_non_empty_tree l_5 )
+  **  (store_non_empty_tree r_5 ))
 .
 
 Definition balance_factor_return_wit_4 :=
-forall (root_pre: Z) (tr: tree) (k_4: Z) (v_4: Z) (h_4: Z) (l_4: Z) (r_4: Z) (tr1: tree) (tr2: tree) (PreH1 : (r_4 = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l_4 = 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)) (PreH9 : (root_pre <> 0)),
-  (single_tree_node root_pre k_4 v_4 h_4 l_4 r_4 )
-  **  (store_tree r_4 tr2 )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r = 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)) (PreH9 : (root <> 0)),
+  (single_tree_node root k v h l r )
+  **  (store_tree r tr2 )
 |--
   (“ ((0 - 0 ) = 0) ”
-  &&  (store_tree_shape root_pre ))
+  &&  (store_tree_shape root ))
   ||
-  (EX (k: Z) (v: Z) (h: Z) (l: Z) (r: Z),
+  (EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z) ,
   “ ((0 - 0 ) >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k v h l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r ))
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_2 v_2 h_2 l_2 r_2 )
+  **  (store_non_empty_tree l_2 )
+  **  (store_tree_shape r_2 ))
   ||
-  (EX (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z),
+  (EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z) ,
   “ ((0 - 0 ) <= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_2 v_2 h_2 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 ))
-  ||
-  (EX (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (x: Z),
-  “ ((0 - 0 ) = x) ”
-  &&  “ (root_pre <> 0) ”
-  &&  (single_tree_node root_pre k_3 v_3 h_3 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_3 v_3 h_3 l_3 r_3 )
+  **  (store_tree_shape l_3 )
   **  (store_non_empty_tree r_3 ))
+  ||
+  (EX (k_4: Z)  (v_4: Z)  (h_4: Z)  (l_4: Z)  (r_4: Z)  (x: Z) ,
+  “ ((0 - 0 ) = x) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_4 v_4 h_4 l_4 r_4 )
+  **  (store_non_empty_tree l_4 )
+  **  (store_non_empty_tree r_4 ))
 .
 
 Definition balance_factor_return_wit_5 :=
-forall (root_pre: Z) (PreH1 : (root_pre = 0)),
-  (store_tree_shape root_pre )
+forall (root: Z)  (PreH1 : (root = 0)),
+  (store_tree_shape root )
 |--
   “ (0 = 0) ”
-  &&  (store_tree_shape root_pre )
+  &&  (store_tree_shape root )
 .
 
 Definition balance_factor_partial_solve_wit_1 :=
-forall (root_pre: Z) (PreH1 : (root_pre <> 0)),
-  (store_tree_shape root_pre )
+forall (root: Z)  (PreH1 : (root <> 0)),
+  (store_tree_shape root )
 |--
-  EX (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (k: Z)  (v: Z)  (h: Z)  (l: Z)  (r: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 .
 
 Definition balance_factor_partial_solve_wit_2 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (l <> 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (0 <= 255)) (PreH6 : (0 >= 0)) (PreH7 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (l <> 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (0 <= 255)) (PreH6 : (0 >= 0)) (PreH7 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 |--
-  EX (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
   &&  “ (tr1 = (make_tree (tr1_2) (tr2_2))) ”
@@ -1859,12 +1793,12 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -1876,9 +1810,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition balance_factor_partial_solve_wit_3 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)) (PreH10 : (root_pre <> 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)) (PreH10 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -1892,13 +1826,13 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -1909,9 +1843,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition balance_factor_partial_solve_wit_4 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)) (PreH10 : (root_pre <> 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (tr = (make_tree (tr1) (tr2)))) (PreH8 : (0 <= 255)) (PreH9 : (0 >= 0)) (PreH10 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -1925,12 +1859,12 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -1942,8 +1876,8 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition balance_factor_partial_solve_wit_5 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (l = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (0 <= 255)) (PreH6 : (0 >= 0)) (PreH7 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (l = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (0 <= 255)) (PreH6 : (0 >= 0)) (PreH7 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 |--
@@ -1954,24 +1888,24 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
 .
 
 Definition balance_factor_partial_solve_wit_6 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (r <> 0)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)) (PreH11 : (root_pre <> 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (r <> 0)) (PreH2 : (h_2 <= 255)) (PreH3 : (h_2 >= 0)) (PreH4 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH5 : (l <> 0)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (0 <= 255)) (PreH10 : (0 >= 0)) (PreH11 : (root <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
 |--
-  EX (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
   &&  “ (tr2 = (make_tree (tr1_3) (tr2_3))) ”
@@ -1985,12 +1919,12 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -2008,10 +1942,10 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition balance_factor_partial_solve_wit_7 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree) (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)) (PreH14 : (root_pre <> 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_3) (tr2_3)))) (PreH4 : (r <> 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr1 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (l <> 0)) (PreH9 : (h <= 255)) (PreH10 : (h >= 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (0 <= 255)) (PreH13 : (0 >= 0)) (PreH14 : (root <> 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -2030,13 +1964,13 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -2053,11 +1987,11 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition balance_factor_partial_solve_wit_8 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (r <> 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)) (PreH9 : (root_pre <> 0)),
-  (single_tree_node root_pre k v h l r )
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (r <> 0)) (PreH2 : (tr1 = empty)) (PreH3 : (l = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (tr = (make_tree (tr1) (tr2)))) (PreH7 : (0 <= 255)) (PreH8 : (0 >= 0)) (PreH9 : (root <> 0)),
+  (single_tree_node root k v h l r )
   **  (store_tree r tr2 )
 |--
-  EX (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
   &&  “ (tr2 = (make_tree (tr1_2) (tr2_2))) ”
@@ -2069,12 +2003,12 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
-  &&  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  “ (root <> 0) ”
+  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
@@ -2085,9 +2019,9 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 .
 
 Definition balance_factor_partial_solve_wit_9 :=
-forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)) (PreH12 : (root_pre <> 0)),
+forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (r <> 0)) (PreH5 : (tr1 = empty)) (PreH6 : (l = 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (0 <= 255)) (PreH11 : (0 >= 0)) (PreH12 : (root <> 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node root_pre k v h l r )
+  **  (single_tree_node root k v h l r )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 |--
@@ -2102,13 +2036,13 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  “ (root_pre <> 0) ”
+  &&  “ (root <> 0) ”
   &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root_pre)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root_pre)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root_pre)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root_pre)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root_pre)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
+  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
   **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
   **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
@@ -2120,12 +2054,12 @@ forall (root_pre: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (
 (*----- Function balance -----*)
 
 Definition balance_safety_wit_1 :=
-forall (p_pre: Z) (p_v: Z),
+forall (p: Z) (p_v: Z) ,
   ((( &( "rh" ) )) # Int  |->_)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 |--
   “ (0 <= INT_MAX) ”
@@ -2133,11 +2067,11 @@ forall (p_pre: Z) (p_v: Z),
 .
 
 Definition balance_safety_wit_2 :=
-forall (p_pre: Z) (p_v: Z),
+forall (p: Z) (p_v: Z) ,
   ((( &( "lh" ) )) # Int  |->_)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 |--
   “ (0 <= INT_MAX) ”
@@ -2145,21 +2079,21 @@ forall (p_pre: Z) (p_v: Z),
 .
 
 Definition balance_safety_wit_3 :=
-forall (p_pre: Z) (p_v: Z) (retval: Z) (PreH1 : (retval = 0)),
+forall (p: Z) (p_v: Z) (retval: Z)  (PreH1 : (retval = 0)),
   (store_tree_shape p_v )
   **  ((( &( "bf" ) )) # Int  |-> retval)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_4 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval >= 0)) (PreH2 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval >= 0)) (PreH2 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
@@ -2167,15 +2101,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_5 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval <= 0)) (PreH2 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval <= 0)) (PreH2 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
@@ -2183,15 +2117,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_6 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (PreH1 : (retval = x)) (PreH2 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (PreH1 : (retval = x)) (PreH2 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_non_empty_tree r )
@@ -2199,28 +2133,28 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_7 :=
-forall (p_pre: Z) (p_v: Z) (retval: Z) (PreH1 : (retval > 1)) (PreH2 : (retval = 0)),
+forall (p: Z) (p_v: Z) (retval: Z)  (PreH1 : (retval > 1)) (PreH2 : (retval = 0)),
   (store_tree_shape p_v )
   **  ((( &( "bf" ) )) # Int  |-> retval)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_8 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval > 1)) (PreH2 : (retval <= 0)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval > 1)) (PreH2 : (retval <= 0)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
@@ -2228,14 +2162,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_9 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH7 : (l <> 0)) (PreH8 : (retval > 1)) (PreH9 : (retval >= 0)) (PreH10 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH7 : (l <> 0)) (PreH8 : (retval > 1)) (PreH9 : (retval >= 0)) (PreH10 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_tree r tr )
@@ -2244,15 +2178,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_10 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2263,15 +2197,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_11 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
@@ -2282,15 +2216,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_12 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 = x)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 = x)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2301,15 +2235,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_13 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (h_3 <= 255)) (PreH7 : (h_3 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (r <> 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (l <> 0)) (PreH12 : (retval > 1)) (PreH13 : (retval = x)) (PreH14 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (h_3 <= 255)) (PreH7 : (h_3 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (r <> 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (l <> 0)) (PreH12 : (retval > 1)) (PreH13 : (retval = x)) (PreH14 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
@@ -2320,15 +2254,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_14 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2341,15 +2275,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_15 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2362,15 +2296,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_16 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 = x_2)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 = x_2)) (PreH2 : (l <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2383,15 +2317,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_17 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_tree r tr )
@@ -2400,14 +2334,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_18 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
@@ -2418,14 +2352,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_19 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
@@ -2436,14 +2370,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_20 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2456,14 +2390,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_21 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (l <> 0)) (PreH9 : (retval > 1)) (PreH10 : (retval >= 0)) (PreH11 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_tree r tr )
@@ -2472,15 +2406,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_22 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2491,15 +2425,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_23 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
@@ -2510,15 +2444,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_24 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = x)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = x)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2529,15 +2463,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_25 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
@@ -2548,15 +2482,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_26 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2569,15 +2503,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_27 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2590,15 +2524,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_28 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2611,15 +2545,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_29 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_tree r tr )
@@ -2628,14 +2562,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_30 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2646,14 +2580,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_31 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
@@ -2664,14 +2598,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_32 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -2684,14 +2618,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_33 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval = x)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval = x)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_non_empty_tree r )
@@ -2699,14 +2633,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition balance_safety_wit_34 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval <= 0)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval <= 0)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
@@ -2714,14 +2648,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition balance_safety_wit_35 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval >= 0)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval >= 0)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
@@ -2729,41 +2663,41 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition balance_safety_wit_36 :=
-forall (p_pre: Z) (p_v: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval = 0)),
+forall (p: Z) (p_v: Z) (retval: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval = 0)),
   (store_tree_shape p_v )
   **  ((( &( "bf" ) )) # Int  |-> retval)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition balance_safety_wit_37 :=
-forall (p_pre: Z) (p_v: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval = 0)),
+forall (p: Z) (p_v: Z) (retval: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval = 0)),
   (store_tree_shape p_v )
   **  ((( &( "bf" ) )) # Int  |-> retval)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_38 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval >= 0)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval >= 0)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
@@ -2771,15 +2705,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_39 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval <= 0)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval <= 0)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
@@ -2787,15 +2721,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_40 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (PreH1 : (retval <= 1)) (PreH2 : (retval = x)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (PreH1 : (retval <= 1)) (PreH2 : (retval = x)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_non_empty_tree r )
@@ -2803,28 +2737,28 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition balance_safety_wit_41 :=
-forall (p_pre: Z) (p_v: Z) (retval: Z) (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = 0)),
+forall (p: Z) (p_v: Z) (retval: Z)  (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = 0)),
   (store_tree_shape p_v )
   **  ((( &( "bf" ) )) # Int  |-> retval)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_42 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval >= 0)) (PreH4 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval >= 0)) (PreH4 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
@@ -2832,14 +2766,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_43 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH7 : (r <> 0)) (PreH8 : (retval < (-1))) (PreH9 : (retval <= 1)) (PreH10 : (retval <= 0)) (PreH11 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH7 : (r <> 0)) (PreH8 : (retval < (-1))) (PreH9 : (retval <= 1)) (PreH10 : (retval <= 0)) (PreH11 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
   **  (store_tree l tr )
@@ -2848,15 +2782,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_44 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2867,15 +2801,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_45 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
@@ -2886,15 +2820,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_46 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 = x)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 = x)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -2905,15 +2839,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_47 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (h_3 <= 255)) (PreH7 : (h_3 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (r <> 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (l <> 0)) (PreH12 : (retval < (-1))) (PreH13 : (retval <= 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (h_2 <= 255)) (PreH5 : (h_2 >= 0)) (PreH6 : (h_3 <= 255)) (PreH7 : (h_3 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH9 : (r <> 0)) (PreH10 : (tr = (make_tree (tr1) (tr2)))) (PreH11 : (l <> 0)) (PreH12 : (retval < (-1))) (PreH13 : (retval <= 1)) (PreH14 : (retval = x)) (PreH15 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
@@ -2924,15 +2858,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_48 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -2945,15 +2879,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_49 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -2966,15 +2900,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_50 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 = x_2)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 = x_2)) (PreH2 : (r <> 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -2987,15 +2921,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_51 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
   **  (store_tree l tr )
@@ -3004,14 +2938,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_52 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -3022,14 +2956,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_53 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
@@ -3040,14 +2974,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_54 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -3060,14 +2994,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_55 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH8 : (r <> 0)) (PreH9 : (retval < (-1))) (PreH10 : (retval <= 1)) (PreH11 : (retval <= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
   **  (store_tree l tr )
@@ -3076,15 +3010,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_56 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -3095,15 +3029,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_57 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
@@ -3114,15 +3048,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_58 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = x)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = x)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
@@ -3133,15 +3067,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_59 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = 0)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (h_2 <= 255)) (PreH6 : (h_2 >= 0)) (PreH7 : (h_3 <= 255)) (PreH8 : (h_3 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (r <> 0)) (PreH11 : (tr = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
@@ -3152,15 +3086,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_60 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -3173,15 +3107,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_61 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -3194,15 +3128,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_62 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -3215,15 +3149,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition balance_safety_wit_63 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
   **  (store_tree l tr )
@@ -3232,14 +3166,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_64 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
@@ -3250,14 +3184,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_65 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
@@ -3268,14 +3202,14 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_safety_wit_66 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -3288,467 +3222,467 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((( &( "rh" ) )) # Int  |-> 0)
   **  ((( &( "lh" ) )) # Int  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ False ”
 .
 
 Definition balance_return_wit_1 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_2 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_tree_shape r_2 )
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_3 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_4 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_5 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_6 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
   **  (store_non_empty_tree l_3 )
   **  (store_tree_shape r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_7 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
   **  (store_tree_shape l_3 )
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_8 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 <= 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
   **  (store_non_empty_tree l_3 )
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_9 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (r: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (l: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 = l)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (retval_2 > 0)) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 >= 0)) (PreH7 : (r <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (r <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval <= 0)) (PreH17 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (l: Z) (tr_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (retval_2 > 0)) (PreH4 : (retval_2 >= 0)) (PreH5 : (retval_2 >= 0)) (PreH6 : (r <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH12 : (r <> 0)) (PreH13 : (retval < (-1))) (PreH14 : (retval <= 1)) (PreH15 : (retval <= 0)) (PreH16 : (p_v <> 0)),
   (store_non_empty_tree l )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_10 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (r: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (l: Z) (r_2: Z) (x: Z) (retval_2: Z) (tr_2: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (retval_3: Z) (PreH1 : (retval_3 = l)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (r_2 <> 0)) (PreH8 : (retval_2 > 0)) (PreH9 : (retval_2 >= 0)) (PreH10 : (retval_2 = x)) (PreH11 : (r <> 0)) (PreH12 : (h <= 255)) (PreH13 : (h >= 0)) (PreH14 : (h_2 <= 255)) (PreH15 : (h_2 >= 0)) (PreH16 : (tr = (make_tree (tr1) (tr2)))) (PreH17 : (r <> 0)) (PreH18 : (retval < (-1))) (PreH19 : (retval <= 1)) (PreH20 : (retval <= 0)) (PreH21 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (l: Z) (r_2: Z) (x: Z) (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (h_4 <= 255)) (PreH4 : (h_4 >= 0)) (PreH5 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (r_2 <> 0)) (PreH7 : (retval_2 > 0)) (PreH8 : (retval_2 >= 0)) (PreH9 : (retval_2 = x)) (PreH10 : (r <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH16 : (r <> 0)) (PreH17 : (retval < (-1))) (PreH18 : (retval <= 1)) (PreH19 : (retval <= 0)) (PreH20 : (p_v <> 0)),
   (store_non_empty_tree l )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_11 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (l_2: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 = l_2)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (retval_2 > 0)) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 >= 0)) (PreH7 : (r <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (h_3 <= 255)) (PreH13 : (h_3 >= 0)) (PreH14 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH15 : (r <> 0)) (PreH16 : (tr = (make_tree (tr1) (tr2)))) (PreH17 : (l <> 0)) (PreH18 : (retval < (-1))) (PreH19 : (retval <= 1)) (PreH20 : (retval = x)) (PreH21 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (l_2: Z) (tr_3: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (retval_2 > 0)) (PreH4 : (retval_2 >= 0)) (PreH5 : (retval_2 >= 0)) (PreH6 : (r <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (h_3 <= 255)) (PreH12 : (h_3 >= 0)) (PreH13 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH14 : (r <> 0)) (PreH15 : (tr = (make_tree (tr1) (tr2)))) (PreH16 : (l <> 0)) (PreH17 : (retval < (-1))) (PreH18 : (retval <= 1)) (PreH19 : (retval = x)) (PreH20 : (p_v <> 0)),
   (store_non_empty_tree l_2 )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l_2)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_12 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (retval_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (retval_3: Z) (PreH1 : (retval_3 = l_2)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (h_5 <= 255)) (PreH5 : (h_5 >= 0)) (PreH6 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH7 : (r_2 <> 0)) (PreH8 : (retval_2 > 0)) (PreH9 : (retval_2 >= 0)) (PreH10 : (retval_2 = x_2)) (PreH11 : (r <> 0)) (PreH12 : (h <= 255)) (PreH13 : (h >= 0)) (PreH14 : (h_2 <= 255)) (PreH15 : (h_2 >= 0)) (PreH16 : (h_3 <= 255)) (PreH17 : (h_3 >= 0)) (PreH18 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH19 : (r <> 0)) (PreH20 : (tr = (make_tree (tr1) (tr2)))) (PreH21 : (l <> 0)) (PreH22 : (retval < (-1))) (PreH23 : (retval <= 1)) (PreH24 : (retval = x)) (PreH25 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (h_5 <= 255)) (PreH4 : (h_5 >= 0)) (PreH5 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH6 : (r_2 <> 0)) (PreH7 : (retval_2 > 0)) (PreH8 : (retval_2 >= 0)) (PreH9 : (retval_2 = x_2)) (PreH10 : (r <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (h_3 <= 255)) (PreH16 : (h_3 >= 0)) (PreH17 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH18 : (r <> 0)) (PreH19 : (tr = (make_tree (tr1) (tr2)))) (PreH20 : (l <> 0)) (PreH21 : (retval < (-1))) (PreH22 : (retval <= 1)) (PreH23 : (retval = x)) (PreH24 : (p_v <> 0)),
   (store_non_empty_tree l_2 )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l_2)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_13 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (r: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (r_2: Z) (retval_2: Z) (tr_2: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (retval_3: Z) (PreH1 : (retval_3 = r)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (r_2 <> 0)) (PreH8 : (retval_2 < 0)) (PreH9 : (retval_2 <= 0)) (PreH10 : (r <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (tr = (make_tree (tr1) (tr2)))) (PreH16 : (r <> 0)) (PreH17 : (retval < (-1))) (PreH18 : (retval <= 1)) (PreH19 : (retval <= 0)) (PreH20 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (r_2: Z) (tr_3: tree) (tr_4: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (h_4 <= 255)) (PreH4 : (h_4 >= 0)) (PreH5 : (tr_4 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (r_2 <> 0)) (PreH7 : (retval_2 < 0)) (PreH8 : (retval_2 <= 0)) (PreH9 : (r <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (h_2 <= 255)) (PreH13 : (h_2 >= 0)) (PreH14 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH15 : (r <> 0)) (PreH16 : (retval < (-1))) (PreH17 : (retval <= 1)) (PreH18 : (retval <= 0)) (PreH19 : (p_v <> 0)),
   (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_14 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (r: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (l: Z) (r_2: Z) (x: Z) (retval_2: Z) (tr_2: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (retval_3: Z) (PreH1 : (retval_3 = r)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (h_5 <= 255)) (PreH7 : (h_5 >= 0)) (PreH8 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH9 : (r_2 <> 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (l <> 0)) (PreH12 : (retval_2 < 0)) (PreH13 : (retval_2 = x)) (PreH14 : (r <> 0)) (PreH15 : (h <= 255)) (PreH16 : (h >= 0)) (PreH17 : (h_2 <= 255)) (PreH18 : (h_2 >= 0)) (PreH19 : (tr = (make_tree (tr1) (tr2)))) (PreH20 : (r <> 0)) (PreH21 : (retval < (-1))) (PreH22 : (retval <= 1)) (PreH23 : (retval <= 0)) (PreH24 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (l: Z) (r_2: Z) (x: Z) (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (tr_4: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (h_4 <= 255)) (PreH4 : (h_4 >= 0)) (PreH5 : (h_5 <= 255)) (PreH6 : (h_5 >= 0)) (PreH7 : (tr_4 = (make_tree (tr1_3) (tr2_3)))) (PreH8 : (r_2 <> 0)) (PreH9 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (l <> 0)) (PreH11 : (retval_2 < 0)) (PreH12 : (retval_2 = x)) (PreH13 : (r <> 0)) (PreH14 : (h <= 255)) (PreH15 : (h >= 0)) (PreH16 : (h_2 <= 255)) (PreH17 : (h_2 >= 0)) (PreH18 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH19 : (r <> 0)) (PreH20 : (retval < (-1))) (PreH21 : (retval <= 1)) (PreH22 : (retval <= 0)) (PreH23 : (p_v <> 0)),
   (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_15 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (r_2: Z) (retval_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (retval_3: Z) (PreH1 : (retval_3 = r)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (h_5 <= 255)) (PreH5 : (h_5 >= 0)) (PreH6 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH7 : (r_2 <> 0)) (PreH8 : (retval_2 < 0)) (PreH9 : (retval_2 <= 0)) (PreH10 : (r <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (h_3 <= 255)) (PreH16 : (h_3 >= 0)) (PreH17 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH18 : (r <> 0)) (PreH19 : (tr = (make_tree (tr1) (tr2)))) (PreH20 : (l <> 0)) (PreH21 : (retval < (-1))) (PreH22 : (retval <= 1)) (PreH23 : (retval = x)) (PreH24 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (r_2: Z) (tr_3: tree) (tr_4: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (h_5 <= 255)) (PreH4 : (h_5 >= 0)) (PreH5 : (tr_4 = (make_tree (tr1_3) (tr2_3)))) (PreH6 : (r_2 <> 0)) (PreH7 : (retval_2 < 0)) (PreH8 : (retval_2 <= 0)) (PreH9 : (r <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (h_2 <= 255)) (PreH13 : (h_2 >= 0)) (PreH14 : (h_3 <= 255)) (PreH15 : (h_3 >= 0)) (PreH16 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH17 : (r <> 0)) (PreH18 : (tr = (make_tree (tr1) (tr2)))) (PreH19 : (l <> 0)) (PreH20 : (retval < (-1))) (PreH21 : (retval <= 1)) (PreH22 : (retval = x)) (PreH23 : (p_v <> 0)),
   (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_16 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (retval_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (tr_4: tree) (h_6: Z) (tr1_4: tree) (tr2_4: tree) (retval_3: Z) (PreH1 : (retval_3 = r)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (h_5 <= 255)) (PreH5 : (h_5 >= 0)) (PreH6 : (h_6 <= 255)) (PreH7 : (h_6 >= 0)) (PreH8 : (tr_4 = (make_tree (tr1_4) (tr2_4)))) (PreH9 : (r_2 <> 0)) (PreH10 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH11 : (l_2 <> 0)) (PreH12 : (retval_2 < 0)) (PreH13 : (retval_2 = x_2)) (PreH14 : (r <> 0)) (PreH15 : (h <= 255)) (PreH16 : (h >= 0)) (PreH17 : (h_2 <= 255)) (PreH18 : (h_2 >= 0)) (PreH19 : (h_3 <= 255)) (PreH20 : (h_3 >= 0)) (PreH21 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH22 : (r <> 0)) (PreH23 : (tr = (make_tree (tr1) (tr2)))) (PreH24 : (l <> 0)) (PreH25 : (retval < (-1))) (PreH26 : (retval <= 1)) (PreH27 : (retval = x)) (PreH28 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (tr_4: tree) (h_6: Z) (tr1_4: tree) (tr2_4: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (h_5 <= 255)) (PreH4 : (h_5 >= 0)) (PreH5 : (h_6 <= 255)) (PreH6 : (h_6 >= 0)) (PreH7 : (tr_4 = (make_tree (tr1_4) (tr2_4)))) (PreH8 : (r_2 <> 0)) (PreH9 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH10 : (l_2 <> 0)) (PreH11 : (retval_2 < 0)) (PreH12 : (retval_2 = x_2)) (PreH13 : (r <> 0)) (PreH14 : (h <= 255)) (PreH15 : (h >= 0)) (PreH16 : (h_2 <= 255)) (PreH17 : (h_2 >= 0)) (PreH18 : (h_3 <= 255)) (PreH19 : (h_3 >= 0)) (PreH20 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH21 : (r <> 0)) (PreH22 : (tr = (make_tree (tr1) (tr2)))) (PreH23 : (l <> 0)) (PreH24 : (retval < (-1))) (PreH25 : (retval <= 1)) (PreH26 : (retval = x)) (PreH27 : (p_v <> 0)),
   (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_17 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_18 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_tree_shape r_2 )
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_19 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_20 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_21 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_22 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
   **  (store_non_empty_tree l_3 )
   **  (store_tree_shape r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_23 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
   **  (store_tree_shape l_3 )
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_24 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 >= 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v_2 k v h l r )
+  **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
   **  (store_non_empty_tree l_3 )
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_25 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (r: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 = r)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (retval_2 < 0)) (PreH5 : (retval_2 <= 0)) (PreH6 : (retval_2 <= 0)) (PreH7 : (l <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval >= 0)) (PreH16 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (r: Z) (tr_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (retval_2 < 0)) (PreH4 : (retval_2 <= 0)) (PreH5 : (retval_2 <= 0)) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH12 : (l <> 0)) (PreH13 : (retval > 1)) (PreH14 : (retval >= 0)) (PreH15 : (p_v <> 0)),
   (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_26 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (l_2: Z) (r: Z) (x: Z) (retval_2: Z) (tr_2: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (retval_3: Z) (PreH1 : (retval_3 = r)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (l_2 <> 0)) (PreH8 : (retval_2 < 0)) (PreH9 : (retval_2 <= 0)) (PreH10 : (retval_2 = x)) (PreH11 : (l <> 0)) (PreH12 : (h <= 255)) (PreH13 : (h >= 0)) (PreH14 : (h_2 <= 255)) (PreH15 : (h_2 >= 0)) (PreH16 : (tr = (make_tree (tr1) (tr2)))) (PreH17 : (l <> 0)) (PreH18 : (retval > 1)) (PreH19 : (retval >= 0)) (PreH20 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (l_2: Z) (r: Z) (x: Z) (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (h_4 <= 255)) (PreH4 : (h_4 >= 0)) (PreH5 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l_2 <> 0)) (PreH7 : (retval_2 < 0)) (PreH8 : (retval_2 <= 0)) (PreH9 : (retval_2 = x)) (PreH10 : (l <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH16 : (l <> 0)) (PreH17 : (retval > 1)) (PreH18 : (retval >= 0)) (PreH19 : (p_v <> 0)),
   (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_27 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (r_2: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 = r_2)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (retval_2 < 0)) (PreH5 : (retval_2 <= 0)) (PreH6 : (retval_2 <= 0)) (PreH7 : (l <> 0)) (PreH8 : (h <= 255)) (PreH9 : (h >= 0)) (PreH10 : (h_2 <= 255)) (PreH11 : (h_2 >= 0)) (PreH12 : (h_3 <= 255)) (PreH13 : (h_3 >= 0)) (PreH14 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH15 : (r <> 0)) (PreH16 : (tr = (make_tree (tr1) (tr2)))) (PreH17 : (l <> 0)) (PreH18 : (retval > 1)) (PreH19 : (retval = x)) (PreH20 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (r_2: Z) (tr_3: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (retval_2 < 0)) (PreH4 : (retval_2 <= 0)) (PreH5 : (retval_2 <= 0)) (PreH6 : (l <> 0)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (h_2 <= 255)) (PreH10 : (h_2 >= 0)) (PreH11 : (h_3 <= 255)) (PreH12 : (h_3 >= 0)) (PreH13 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH14 : (r <> 0)) (PreH15 : (tr = (make_tree (tr1) (tr2)))) (PreH16 : (l <> 0)) (PreH17 : (retval > 1)) (PreH18 : (retval = x)) (PreH19 : (p_v <> 0)),
   (store_non_empty_tree r_2 )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r_2)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_28 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (retval_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (retval_3: Z) (PreH1 : (retval_3 = r_2)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (h_5 <= 255)) (PreH5 : (h_5 >= 0)) (PreH6 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH7 : (l_2 <> 0)) (PreH8 : (retval_2 < 0)) (PreH9 : (retval_2 <= 0)) (PreH10 : (retval_2 = x_2)) (PreH11 : (l <> 0)) (PreH12 : (h <= 255)) (PreH13 : (h >= 0)) (PreH14 : (h_2 <= 255)) (PreH15 : (h_2 >= 0)) (PreH16 : (h_3 <= 255)) (PreH17 : (h_3 >= 0)) (PreH18 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH19 : (r <> 0)) (PreH20 : (tr = (make_tree (tr1) (tr2)))) (PreH21 : (l <> 0)) (PreH22 : (retval > 1)) (PreH23 : (retval = x)) (PreH24 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (h_5 <= 255)) (PreH4 : (h_5 >= 0)) (PreH5 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH6 : (l_2 <> 0)) (PreH7 : (retval_2 < 0)) (PreH8 : (retval_2 <= 0)) (PreH9 : (retval_2 = x_2)) (PreH10 : (l <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (h_3 <= 255)) (PreH16 : (h_3 >= 0)) (PreH17 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH18 : (r <> 0)) (PreH19 : (tr = (make_tree (tr1) (tr2)))) (PreH20 : (l <> 0)) (PreH21 : (retval > 1)) (PreH22 : (retval = x)) (PreH23 : (p_v <> 0)),
   (store_non_empty_tree r_2 )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> r_2)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_29 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (l_2: Z) (retval_2: Z) (tr_2: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (retval_3: Z) (PreH1 : (retval_3 = l)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH7 : (l_2 <> 0)) (PreH8 : (retval_2 > 0)) (PreH9 : (retval_2 >= 0)) (PreH10 : (l <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (tr = (make_tree (tr1) (tr2)))) (PreH16 : (l <> 0)) (PreH17 : (retval > 1)) (PreH18 : (retval >= 0)) (PreH19 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (l_2: Z) (tr_3: tree) (tr_4: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (h_4 <= 255)) (PreH4 : (h_4 >= 0)) (PreH5 : (tr_4 = (make_tree (tr1_2) (tr2_2)))) (PreH6 : (l_2 <> 0)) (PreH7 : (retval_2 > 0)) (PreH8 : (retval_2 >= 0)) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (h_2 <= 255)) (PreH13 : (h_2 >= 0)) (PreH14 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH15 : (l <> 0)) (PreH16 : (retval > 1)) (PreH17 : (retval >= 0)) (PreH18 : (p_v <> 0)),
   (store_non_empty_tree l )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_30 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (h_3: Z) (l_2: Z) (r: Z) (x: Z) (retval_2: Z) (tr_2: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (retval_3: Z) (PreH1 : (retval_3 = l)) (PreH2 : (h_3 <= 255)) (PreH3 : (h_3 >= 0)) (PreH4 : (h_4 <= 255)) (PreH5 : (h_4 >= 0)) (PreH6 : (h_5 <= 255)) (PreH7 : (h_5 >= 0)) (PreH8 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH9 : (r <> 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (l_2 <> 0)) (PreH12 : (retval_2 > 0)) (PreH13 : (retval_2 = x)) (PreH14 : (l <> 0)) (PreH15 : (h <= 255)) (PreH16 : (h >= 0)) (PreH17 : (h_2 <= 255)) (PreH18 : (h_2 >= 0)) (PreH19 : (tr = (make_tree (tr1) (tr2)))) (PreH20 : (l <> 0)) (PreH21 : (retval > 1)) (PreH22 : (retval >= 0)) (PreH23 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (h_3: Z) (l_2: Z) (r: Z) (x: Z) (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (tr_4: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_3 <= 255)) (PreH2 : (h_3 >= 0)) (PreH3 : (h_4 <= 255)) (PreH4 : (h_4 >= 0)) (PreH5 : (h_5 <= 255)) (PreH6 : (h_5 >= 0)) (PreH7 : (tr_4 = (make_tree (tr1_3) (tr2_3)))) (PreH8 : (r <> 0)) (PreH9 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH10 : (l_2 <> 0)) (PreH11 : (retval_2 > 0)) (PreH12 : (retval_2 = x)) (PreH13 : (l <> 0)) (PreH14 : (h <= 255)) (PreH15 : (h >= 0)) (PreH16 : (h_2 <= 255)) (PreH17 : (h_2 >= 0)) (PreH18 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH19 : (l <> 0)) (PreH20 : (retval > 1)) (PreH21 : (retval >= 0)) (PreH22 : (p_v <> 0)),
   (store_non_empty_tree l )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_31 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (l_2: Z) (retval_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (retval_3: Z) (PreH1 : (retval_3 = l)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (h_5 <= 255)) (PreH5 : (h_5 >= 0)) (PreH6 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH7 : (l_2 <> 0)) (PreH8 : (retval_2 > 0)) (PreH9 : (retval_2 >= 0)) (PreH10 : (l <> 0)) (PreH11 : (h <= 255)) (PreH12 : (h >= 0)) (PreH13 : (h_2 <= 255)) (PreH14 : (h_2 >= 0)) (PreH15 : (h_3 <= 255)) (PreH16 : (h_3 >= 0)) (PreH17 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH18 : (r <> 0)) (PreH19 : (tr = (make_tree (tr1) (tr2)))) (PreH20 : (l <> 0)) (PreH21 : (retval > 1)) (PreH22 : (retval = x)) (PreH23 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (l_2: Z) (tr_3: tree) (tr_4: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (h_5 <= 255)) (PreH4 : (h_5 >= 0)) (PreH5 : (tr_4 = (make_tree (tr1_3) (tr2_3)))) (PreH6 : (l_2 <> 0)) (PreH7 : (retval_2 > 0)) (PreH8 : (retval_2 >= 0)) (PreH9 : (l <> 0)) (PreH10 : (h <= 255)) (PreH11 : (h >= 0)) (PreH12 : (h_2 <= 255)) (PreH13 : (h_2 >= 0)) (PreH14 : (h_3 <= 255)) (PreH15 : (h_3 >= 0)) (PreH16 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH17 : (r <> 0)) (PreH18 : (tr = (make_tree (tr1) (tr2)))) (PreH19 : (l <> 0)) (PreH20 : (retval > 1)) (PreH21 : (retval = x)) (PreH22 : (p_v <> 0)),
   (store_non_empty_tree l )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_32 :=
-forall (p_pre: Z) (p_v_2: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (retval_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (tr_4: tree) (h_6: Z) (tr1_4: tree) (tr2_4: tree) (retval_3: Z) (PreH1 : (retval_3 = l)) (PreH2 : (h_4 <= 255)) (PreH3 : (h_4 >= 0)) (PreH4 : (h_5 <= 255)) (PreH5 : (h_5 >= 0)) (PreH6 : (h_6 <= 255)) (PreH7 : (h_6 >= 0)) (PreH8 : (tr_4 = (make_tree (tr1_4) (tr2_4)))) (PreH9 : (r_2 <> 0)) (PreH10 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH11 : (l_2 <> 0)) (PreH12 : (retval_2 > 0)) (PreH13 : (retval_2 = x_2)) (PreH14 : (l <> 0)) (PreH15 : (h <= 255)) (PreH16 : (h >= 0)) (PreH17 : (h_2 <= 255)) (PreH18 : (h_2 >= 0)) (PreH19 : (h_3 <= 255)) (PreH20 : (h_3 >= 0)) (PreH21 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH22 : (r <> 0)) (PreH23 : (tr = (make_tree (tr1) (tr2)))) (PreH24 : (l <> 0)) (PreH25 : (retval > 1)) (PreH26 : (retval = x)) (PreH27 : (p_v_2 <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (h_4: Z) (l_2: Z) (r_2: Z) (x_2: Z) (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (tr_4: tree) (h_6: Z) (tr1_4: tree) (tr2_4: tree)  (PreH1 : (h_4 <= 255)) (PreH2 : (h_4 >= 0)) (PreH3 : (h_5 <= 255)) (PreH4 : (h_5 >= 0)) (PreH5 : (h_6 <= 255)) (PreH6 : (h_6 >= 0)) (PreH7 : (tr_4 = (make_tree (tr1_4) (tr2_4)))) (PreH8 : (r_2 <> 0)) (PreH9 : (tr_3 = (make_tree (tr1_3) (tr2_3)))) (PreH10 : (l_2 <> 0)) (PreH11 : (retval_2 > 0)) (PreH12 : (retval_2 = x_2)) (PreH13 : (l <> 0)) (PreH14 : (h <= 255)) (PreH15 : (h >= 0)) (PreH16 : (h_2 <= 255)) (PreH17 : (h_2 >= 0)) (PreH18 : (h_3 <= 255)) (PreH19 : (h_3 >= 0)) (PreH20 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH21 : (r <> 0)) (PreH22 : (tr = (make_tree (tr1) (tr2)))) (PreH23 : (l <> 0)) (PreH24 : (retval > 1)) (PreH25 : (retval = x)) (PreH26 : (p_v <> 0)),
   (store_non_empty_tree l )
-  **  ((p_pre) # Ptr  |-> retval_3)
+  **  ((p) # Ptr  |-> l)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_33 :=
-forall (p_pre: Z) (p_v_2: Z) (retval: Z) (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = 0)),
-  (store_tree_shape p_v_2 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+forall (p: Z) (p_v: Z) (retval: Z)  (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = 0)),
+  (store_tree_shape p_v )
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition balance_return_wit_34 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval >= 0)) (PreH4 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r )
-  **  ((p_pre) # Ptr  |-> p_v_2)
-|--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
-.
-
-Definition balance_return_wit_35 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval <= 0)) (PreH4 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
-  **  (store_tree_shape l )
-  **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v_2)
-|--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
-.
-
-Definition balance_return_wit_36 :=
-forall (p_pre: Z) (p_v_2: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = x)) (PreH4 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
-  **  (store_non_empty_tree l )
-  **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v_2)
-|--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
-.
-
-Definition balance_partial_solve_wit_1 :=
-forall (p_pre: Z) (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
-|--
-  (store_tree_shape p_v )
-  **  ((p_pre) # Ptr  |-> p_v)
-.
-
-Definition balance_partial_solve_wit_2 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval > 1)) (PreH2 : (retval >= 0)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval >= 0)) (PreH4 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree),
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
+.
+
+Definition balance_return_wit_35 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval <= 0)) (PreH4 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
+  **  (store_tree_shape l )
+  **  (store_non_empty_tree r )
+  **  ((p) # Ptr  |-> p_v)
+|--
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
+.
+
+Definition balance_return_wit_36 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (PreH1 : (retval >= (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = x)) (PreH4 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
+  **  (store_non_empty_tree l )
+  **  (store_non_empty_tree r )
+  **  ((p) # Ptr  |-> p_v)
+|--
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
+.
+
+Definition balance_partial_solve_wit_1 :=
+forall (p: Z) (p_v: Z) ,
+  ((p) # Ptr  |-> p_v)
+  **  (store_tree_shape p_v )
+|--
+  (store_tree_shape p_v )
+  **  ((p) # Ptr  |-> p_v)
+.
+
+Definition balance_partial_solve_wit_2 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval > 1)) (PreH2 : (retval >= 0)) (PreH3 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
+  **  (store_non_empty_tree l )
+  **  (store_tree_shape r )
+  **  ((p) # Ptr  |-> p_v)
+|--
+  EX (tr: tree)  (tr_2: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
@@ -3771,17 +3705,17 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition balance_partial_solve_wit_3 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (retval > 1)) (PreH8 : (retval >= 0)) (PreH9 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (l <> 0)) (PreH7 : (retval > 1)) (PreH8 : (retval >= 0)) (PreH9 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
@@ -3799,17 +3733,17 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition balance_partial_solve_wit_4 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (PreH1 : (retval > 1)) (PreH2 : (retval = x)) (PreH3 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (PreH1 : (retval > 1)) (PreH2 : (retval = x)) (PreH3 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree)  (tr_2: tree)  (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
@@ -3842,19 +3776,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree l_3 tr1_2 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition balance_partial_solve_wit_5 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_3: Z) (v_3: Z) (h_2: Z) (l_3: Z) (r_3: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (h_3 <= 255)) (PreH6 : (h_3 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (r <> 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval = x)) (PreH13 : (p_v <> 0)),
-  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node l k_3 v_3 h_2 l_3 r_3 )
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (h_3 <= 255)) (PreH6 : (h_3 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (r <> 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval = x)) (PreH13 : (p_v <> 0)),
+  (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
+  **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  (store_tree r_3 tr2 )
-  **  (store_tree l_3 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  (store_tree r_3 tr2_2 )
+  **  (store_tree l_3 tr1_2 )
+  **  (store_tree r_2 tr2 )
+  **  (store_tree l_2 tr1 )
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
@@ -3875,50 +3809,32 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
   **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
+  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  **  (store_tree r_3 tr2_2 )
+  **  (store_tree l_3 tr1_2 )
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_6_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+Definition balance_partial_solve_wit_6 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_tree_shape r_2 )
   **  (store_tree r tr )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_6_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
-  **  (store_non_empty_tree l_2 )
-  **  (store_tree_shape r_2 )
-  **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (tr_4: tree)  (h_4: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
   &&  “ (h_4 <= 255) ”
   &&  “ (h_4 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_4 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (l_2 <> 0) ”
   &&  “ (retval_2 > 0) ”
   &&  “ (retval_2 >= 0) ”
@@ -3935,39 +3851,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   &&  (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_6 := balance_partial_solve_wit_6_pure -> balance_partial_solve_wit_6_aux.
-
-Definition balance_partial_solve_wit_7_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = x)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
+Definition balance_partial_solve_wit_7 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = x)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree r tr )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_7_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = x)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (l <> 0)) (PreH10 : (retval > 1)) (PreH11 : (retval >= 0)) (PreH12 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
-  **  (store_non_empty_tree l_2 )
-  **  (store_non_empty_tree r_2 )
-  **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (tr_4: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (tr_3: tree)  (h_4: Z)  (tr1_2: tree)  (tr2_2: tree)  (tr_4: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
@@ -3994,13 +3890,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   &&  (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_7 := balance_partial_solve_wit_7_pure -> balance_partial_solve_wit_7_aux.
-
-Definition balance_partial_solve_wit_8_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+Definition balance_partial_solve_wit_8 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -4008,35 +3902,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree_shape r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_8_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
-  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_tree_shape r_3 )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (tr_3: tree)  (tr_4: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_4 <= 255) ”
   &&  “ (h_4 >= 0) ”
   &&  “ (h_5 <= 255) ”
   &&  “ (h_5 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_3) (tr2_3))) ”
+  &&  “ (tr_4 = (make_tree (tr1_3) (tr2_3))) ”
   &&  “ (l_3 <> 0) ”
   &&  “ (retval_2 > 0) ”
   &&  “ (retval_2 >= 0) ”
@@ -4057,13 +3931,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   &&  (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_8 := balance_partial_solve_wit_8_pure -> balance_partial_solve_wit_8_aux.
-
-Definition balance_partial_solve_wit_9_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
+Definition balance_partial_solve_wit_9 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -4071,29 +3943,9 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_9_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (l <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval > 1)) (PreH15 : (retval = x)) (PreH16 : (p_v <> 0)),
-  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (tr_4: tree) (h_6: Z) (tr1_4: tree) (tr2_4: tree),
+  EX (tr_3: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree)  (tr_4: tree)  (h_6: Z)  (tr1_4: tree)  (tr2_4: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_4 <= 255) ”
   &&  “ (h_4 >= 0) ”
@@ -4124,39 +3976,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   &&  (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_tree_shape r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_9 := balance_partial_solve_wit_9_pure -> balance_partial_solve_wit_9_aux.
-
-Definition balance_partial_solve_wit_10_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
+Definition balance_partial_solve_wit_10 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree r tr )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (l <> 0) ”
-.
-
-Definition balance_partial_solve_wit_10_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 )
-  **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
+  EX (tr_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (l <> 0) ”
   &&  “ (h_3 <= 255) ”
@@ -4179,40 +4011,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  (store_tree_shape r )
   **  (store_tree_shape l_2 )
   **  (store_non_empty_tree r_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_10 := balance_partial_solve_wit_10_pure -> balance_partial_solve_wit_10_aux.
-
-Definition balance_partial_solve_wit_11_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
+Definition balance_partial_solve_wit_11 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree r tr )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (l <> 0) ”
-.
-
-Definition balance_partial_solve_wit_11_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval > 1)) (PreH12 : (retval >= 0)) (PreH13 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_2 v_2 h_3 l_2 r_2 )
-  **  (store_non_empty_tree l_2 )
-  **  (store_non_empty_tree r_2 )
-  **  (store_tree r tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (h_4: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (p_v <> 0) ”
   &&  “ (l <> 0) ”
   &&  “ (h_3 <= 255) ”
@@ -4239,13 +4050,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  (store_tree_shape r )
   **  (store_tree_shape l_2 )
   **  (store_non_empty_tree r_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_11 := balance_partial_solve_wit_11_pure -> balance_partial_solve_wit_11_aux.
-
-Definition balance_partial_solve_wit_12_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+Definition balance_partial_solve_wit_12 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -4253,29 +4062,9 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (l <> 0) ”
-.
-
-Definition balance_partial_solve_wit_12_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 <= 0)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
-  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
-  **  (store_tree_shape l_3 )
-  **  (store_non_empty_tree r_3 )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
+  EX (tr_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (l <> 0) ”
   &&  “ (h_4 <= 255) ”
@@ -4302,13 +4091,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree_shape r )
   **  (store_tree_shape l_3 )
   **  (store_non_empty_tree r_3 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_12 := balance_partial_solve_wit_12_pure -> balance_partial_solve_wit_12_aux.
-
-Definition balance_partial_solve_wit_13_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+Definition balance_partial_solve_wit_13 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
@@ -4316,30 +4103,9 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
-  **  ((( &( "lbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (l <> 0) ”
-.
-
-Definition balance_partial_solve_wit_13_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (h_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (l <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval > 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
-  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node l k_3 v_3 h_4 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 )
-  **  (store_tree r_2 tr2_2 )
-  **  (store_tree l_2 tr1_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (tr_3: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (l <> 0) ”
   &&  “ (h_4 <= 255) ”
@@ -4370,19 +4136,17 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree_shape r )
   **  (store_tree_shape l_3 )
   **  (store_non_empty_tree r_3 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_13 := balance_partial_solve_wit_13_pure -> balance_partial_solve_wit_13_aux.
-
 Definition balance_partial_solve_wit_14 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval <= 0)) (PreH4 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval <= 0)) (PreH4 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (tr_2: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
@@ -4406,17 +4170,17 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (PreH1
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition balance_partial_solve_wit_15 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (retval < (-1))) (PreH8 : (retval <= 1)) (PreH9 : (retval <= 0)) (PreH10 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH6 : (r <> 0)) (PreH7 : (retval < (-1))) (PreH8 : (retval <= 1)) (PreH9 : (retval <= 0)) (PreH10 : (p_v <> 0)),
   (single_tree_node r k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
@@ -4435,17 +4199,17 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition balance_partial_solve_wit_16 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = x)) (PreH4 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (PreH1 : (retval < (-1))) (PreH2 : (retval <= 1)) (PreH3 : (retval = x)) (PreH4 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_non_empty_tree l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr: tree)  (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z)  (tr1: tree)  (tr2: tree)  (tr_2: tree)  (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (h_2 <= 255) ”
@@ -4479,11 +4243,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree l_3 tr1_2 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition balance_partial_solve_wit_17 :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_2: tree) (tr2_2: tree) (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (h_3 <= 255)) (PreH6 : (h_3 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (r <> 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval = x)) (PreH14 : (p_v <> 0)),
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (k_3: Z) (v_3: Z) (h_3: Z) (l_3: Z) (r_3: Z) (tr1_2: tree) (tr2_2: tree)  (PreH1 : (h <= 255)) (PreH2 : (h >= 0)) (PreH3 : (h_2 <= 255)) (PreH4 : (h_2 >= 0)) (PreH5 : (h_3 <= 255)) (PreH6 : (h_3 >= 0)) (PreH7 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH8 : (r <> 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (l <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval = x)) (PreH14 : (p_v <> 0)),
   (single_tree_node r k_3 v_3 h_3 l_3 r_3 )
   **  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
@@ -4491,7 +4255,7 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree l_3 tr1_2 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
@@ -4520,43 +4284,25 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_18_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+Definition balance_partial_solve_wit_18 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_tree_shape l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree l tr )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_18_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 )
-  **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (tr_4: tree)  (h_4: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
   &&  “ (h_4 <= 255) ”
   &&  “ (h_4 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_4 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (r_2 <> 0) ”
   &&  “ (retval_2 < 0) ”
   &&  “ (retval_2 <= 0) ”
@@ -4574,39 +4320,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   &&  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_18 := balance_partial_solve_wit_18_pure -> balance_partial_solve_wit_18_aux.
-
-Definition balance_partial_solve_wit_19_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = x)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
+Definition balance_partial_solve_wit_19 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = x)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree l tr )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_19_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = x)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH9 : (r <> 0)) (PreH10 : (retval < (-1))) (PreH11 : (retval <= 1)) (PreH12 : (retval <= 0)) (PreH13 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (store_non_empty_tree l_2 )
-  **  (store_non_empty_tree r_2 )
-  **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree) (tr_4: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (tr_3: tree)  (h_4: Z)  (tr1_2: tree)  (tr2_2: tree)  (tr_4: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_3 <= 255) ”
   &&  “ (h_3 >= 0) ”
@@ -4634,13 +4360,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   &&  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_19 := balance_partial_solve_wit_19_pure -> balance_partial_solve_wit_19_aux.
-
-Definition balance_partial_solve_wit_20_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+Definition balance_partial_solve_wit_20 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -4648,35 +4372,15 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_20_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 <= 0)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
-  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
-  **  (store_tree_shape l_3 )
-  **  (store_non_empty_tree r_3 )
-  **  (store_tree r_2 tr2 )
-  **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (tr_3: tree)  (tr_4: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_4 <= 255) ”
   &&  “ (h_4 >= 0) ”
   &&  “ (h_5 <= 255) ”
   &&  “ (h_5 >= 0) ”
-  &&  “ (tr_3 = (make_tree (tr1_3) (tr2_3))) ”
+  &&  “ (tr_4 = (make_tree (tr1_3) (tr2_3))) ”
   &&  “ (r_3 <> 0) ”
   &&  “ (retval_2 < 0) ”
   &&  “ (retval_2 <= 0) ”
@@ -4698,13 +4402,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   &&  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_20 := balance_partial_solve_wit_20_pure -> balance_partial_solve_wit_20_aux.
-
-Definition balance_partial_solve_wit_21_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
+Definition balance_partial_solve_wit_21 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -4712,29 +4414,9 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-.
-
-Definition balance_partial_solve_wit_21_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = x_2)) (PreH3 : (r <> 0)) (PreH4 : (h <= 255)) (PreH5 : (h >= 0)) (PreH6 : (h_2 <= 255)) (PreH7 : (h_2 >= 0)) (PreH8 : (h_3 <= 255)) (PreH9 : (h_3 >= 0)) (PreH10 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH11 : (r <> 0)) (PreH12 : (tr = (make_tree (tr1) (tr2)))) (PreH13 : (l <> 0)) (PreH14 : (retval < (-1))) (PreH15 : (retval <= 1)) (PreH16 : (retval = x)) (PreH17 : (p_v <> 0)),
-  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 )
-  **  (store_tree r_2 tr2 )
-  **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree) (tr_4: tree) (h_6: Z) (tr1_4: tree) (tr2_4: tree),
+  EX (tr_3: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree)  (tr_4: tree)  (h_6: Z)  (tr1_4: tree)  (tr2_4: tree) ,
   “ (p_v <> 0) ”
   &&  “ (h_4 <= 255) ”
   &&  “ (h_4 >= 0) ”
@@ -4766,39 +4448,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   &&  (single_tree_node p_v k v h l r )
   **  (store_tree_shape l )
   **  (store_non_empty_tree r )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_21 := balance_partial_solve_wit_21_pure -> balance_partial_solve_wit_21_aux.
-
-Definition balance_partial_solve_wit_22_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
+Definition balance_partial_solve_wit_22 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_tree_shape r_2 )
   **  (store_tree l tr )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (r <> 0) ”
-.
-
-Definition balance_partial_solve_wit_22_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (store_non_empty_tree l_2 )
-  **  (store_tree_shape r_2 )
-  **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
+  EX (tr_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (r <> 0) ”
   &&  “ (h_3 <= 255) ”
@@ -4822,40 +4484,19 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  (store_tree_shape l )
   **  (store_non_empty_tree l_2 )
   **  (store_tree_shape r_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_22 := balance_partial_solve_wit_22_pure -> balance_partial_solve_wit_22_aux.
-
-Definition balance_partial_solve_wit_23_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
+Definition balance_partial_solve_wit_23 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (retval_2: Z) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
   **  (store_non_empty_tree l_2 )
   **  (store_non_empty_tree r_2 )
   **  (store_tree l tr )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (r <> 0) ”
-.
-
-Definition balance_partial_solve_wit_23_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: tree) (tr_2: tree) (h_2: Z) (tr1: tree) (tr2: tree) (k_2: Z) (v_2: Z) (h_3: Z) (l_2: Z) (r_2: Z) (x: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (tr_2 = (make_tree (tr1) (tr2)))) (PreH10 : (r <> 0)) (PreH11 : (retval < (-1))) (PreH12 : (retval <= 1)) (PreH13 : (retval <= 0)) (PreH14 : (p_v <> 0)),
-  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_2 v_2 h_3 l_2 r_2 )
-  **  (store_non_empty_tree l_2 )
-  **  (store_non_empty_tree r_2 )
-  **  (store_tree l tr )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_4: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (h_4: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (p_v <> 0) ”
   &&  “ (r <> 0) ”
   &&  “ (h_3 <= 255) ”
@@ -4883,13 +4524,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (retval: Z) (tr: t
   **  (store_tree_shape l )
   **  (store_non_empty_tree l_2 )
   **  (store_tree_shape r_2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_23 := balance_partial_solve_wit_23_pure -> balance_partial_solve_wit_23_aux.
-
-Definition balance_partial_solve_wit_24_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
+Definition balance_partial_solve_wit_24 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -4897,29 +4536,9 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree_shape r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (r <> 0) ”
-.
-
-Definition balance_partial_solve_wit_24_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 >= 0)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
-  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_tree_shape r_3 )
-  **  (store_tree r_2 tr2 )
-  **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
+  EX (tr_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (r <> 0) ”
   &&  “ (h_4 <= 255) ”
@@ -4947,13 +4566,11 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree_shape l )
   **  (store_non_empty_tree l_3 )
   **  (store_tree_shape r_3 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
-Definition balance_partial_solve_wit_24 := balance_partial_solve_wit_24_pure -> balance_partial_solve_wit_24_aux.
-
-Definition balance_partial_solve_wit_25_pure :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
+Definition balance_partial_solve_wit_25 :=
+forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (retval_2: Z) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z)  (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
   (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
   **  (single_tree_node p_v k v h l r )
   **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
@@ -4961,30 +4578,9 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_non_empty_tree r_3 )
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
-  **  ((( &( "rbf" ) )) # Int  |-> retval_2)
-  **  ((( &( "bf" ) )) # Int  |-> retval)
-  **  ((( &( "rh" ) )) # Int  |-> 0)
-  **  ((( &( "lh" ) )) # Int  |-> 0)
-  **  ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (p_v <> 0) ”
-  &&  “ (r <> 0) ”
-.
-
-Definition balance_partial_solve_wit_25_aux :=
-forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z) (tr: tree) (k_2: Z) (v_2: Z) (h_2: Z) (l_2: Z) (r_2: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_3: Z) (tr1_2: tree) (tr2_2: tree) (k_3: Z) (v_3: Z) (h_4: Z) (l_3: Z) (r_3: Z) (x_2: Z) (retval_2: Z) (PreH1 : (retval_2 > 0)) (PreH2 : (retval_2 >= 0)) (PreH3 : (retval_2 = x_2)) (PreH4 : (r <> 0)) (PreH5 : (h <= 255)) (PreH6 : (h >= 0)) (PreH7 : (h_2 <= 255)) (PreH8 : (h_2 >= 0)) (PreH9 : (h_3 <= 255)) (PreH10 : (h_3 >= 0)) (PreH11 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH12 : (r <> 0)) (PreH13 : (tr = (make_tree (tr1) (tr2)))) (PreH14 : (l <> 0)) (PreH15 : (retval < (-1))) (PreH16 : (retval <= 1)) (PreH17 : (retval = x)) (PreH18 : (p_v <> 0)),
-  (single_tree_node l k_2 v_2 h_2 l_2 r_2 )
-  **  (single_tree_node p_v k v h l r )
-  **  (single_tree_node r k_3 v_3 h_4 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 )
-  **  (store_tree r_2 tr2 )
-  **  (store_tree l_2 tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
-|--
-  EX (tr_3: tree) (h_5: Z) (tr1_3: tree) (tr2_3: tree),
+  EX (tr_3: tree)  (h_5: Z)  (tr1_3: tree)  (tr2_3: tree) ,
   “ (p_v <> 0) ”
   &&  “ (r <> 0) ”
   &&  “ (h_4 <= 255) ”
@@ -5016,20 +4612,18 @@ forall (p_pre: Z) (p_v: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (retval: Z)
   **  (store_tree_shape l )
   **  (store_non_empty_tree l_3 )
   **  (store_tree_shape r_3 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
-
-Definition balance_partial_solve_wit_25 := balance_partial_solve_wit_25_pure -> balance_partial_solve_wit_25_aux.
 
 (*----- Function insert -----*)
 
 Definition insert_safety_wit_1 :=
-forall (p_pre: Z) (key_pre: Z) (value_pre: Z) (p_v: Z),
+forall (p: Z) (key: Z) (value: Z) (p_v: Z) ,
   ((( &( "root" ) )) # Ptr  |-> p_v)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "key" ) )) # Int  |-> key_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "key" ) )) # Int  |-> key)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 |--
   “ (0 <= INT_MAX) ”
@@ -5037,119 +4631,119 @@ forall (p_pre: Z) (key_pre: Z) (value_pre: Z) (p_v: Z),
 .
 
 Definition insert_safety_wit_2 :=
-forall (p_pre: Z) (key_pre: Z) (value_pre: Z) (p_v: Z) (tr: tree) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key_pre)
+forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
+  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
   **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value_pre)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
   **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
   **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
   **  ((( &( "root" ) )) # Ptr  |-> retval)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "key" ) )) # Int  |-> key_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "key" ) )) # Int  |-> key)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition insert_safety_wit_3 :=
-forall (p_pre: Z) (key_pre: Z) (value_pre: Z) (p_v: Z) (tr: tree) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key_pre)
+forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
+  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
   **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value_pre)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
   **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |-> 0)
   **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
   **  ((( &( "root" ) )) # Ptr  |-> retval)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "key" ) )) # Int  |-> key_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "key" ) )) # Int  |-> key)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition insert_safety_wit_4 :=
-forall (p_pre: Z) (key_pre: Z) (value_pre: Z) (p_v: Z) (tr: tree) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key_pre)
+forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
+  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
   **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value_pre)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
   **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |-> 0)
   **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> retval)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "key" ) )) # Int  |-> key_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "key" ) )) # Int  |-> key)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  ((p) # Ptr  |-> p_v)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition insert_return_wit_1 :=
-forall (p_pre: Z) (key_pre: Z) (p_v_2: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (key_pre <= k)) (PreH2 : (key_pre >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v_2 <> 0)),
-  (single_tree_node p_v_2 k v h l r )
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (key <= k)) (PreH2 : (key >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
+  (single_tree_node p_v k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v_2)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition insert_return_wit_2 :=
-forall (p_pre: Z) (key_pre: Z) (value_pre: Z) (p_v_2: Z) (tr: tree) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v_2 = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key_pre)
+forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
+  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
   **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |-> 1)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value_pre)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
   **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |-> 0)
   **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |-> 0)
-  **  ((p_pre) # Ptr  |-> retval)
+  **  ((p) # Ptr  |-> retval)
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 .
 
 Definition insert_return_wit_3 :=
-forall (p_pre: Z) (key_pre: Z) (p_v_2: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_2: Z) (tr1_2: tree) (tr2_2: tree) (p_v_3: Z) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (p_v_2 <> 0)) (PreH5 : (key_pre < k)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (p_v_2 <> 0)),
-  ((p_pre) # Ptr  |-> p_v_3)
-  **  (store_tree_shape p_v_3 )
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1_2: tree) (tr2_2: tree) (p_v_2: Z)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (p_v <> 0)) (PreH5 : (key < k)) (PreH6 : (h <= 255)) (PreH7 : (h >= 0)) (PreH8 : (tr = (make_tree (tr1) (tr2)))) (PreH9 : (p_v <> 0)),
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_3: Z) ,
+  ((p) # Ptr  |-> p_v_3)
+  **  (store_tree_shape p_v_3 )
 .
 
 Definition insert_return_wit_4 :=
-forall (p_pre: Z) (key_pre: Z) (p_v_2: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (h_2: Z) (tr1_2: tree) (tr2_2: tree) (p_v_3: Z) (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr_2 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (p_v_2 <> 0)) (PreH5 : (key_pre > k)) (PreH6 : (key_pre >= k)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (p_v_2 <> 0)),
-  ((p_pre) # Ptr  |-> p_v_3)
-  **  (store_tree_shape p_v_3 )
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (tr_2: tree) (tr_3: tree) (h_2: Z) (tr1_2: tree) (tr2_2: tree) (p_v_2: Z)  (PreH1 : (h_2 <= 255)) (PreH2 : (h_2 >= 0)) (PreH3 : (tr_3 = (make_tree (tr1_2) (tr2_2)))) (PreH4 : (p_v <> 0)) (PreH5 : (key > k)) (PreH6 : (key >= k)) (PreH7 : (h <= 255)) (PreH8 : (h >= 0)) (PreH9 : (tr = (make_tree (tr1) (tr2)))) (PreH10 : (p_v <> 0)),
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )
 |--
-  EX (p_v: Z),
-  ((p_pre) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )
+  EX (p_v_3: Z) ,
+  ((p) # Ptr  |-> p_v_3)
+  **  (store_tree_shape p_v_3 )
 .
 
 Definition insert_partial_solve_wit_1 :=
-forall (p_pre: Z) (p_v: Z) (PreH1 : (p_v = 0)),
-  ((p_pre) # Ptr  |-> p_v)
+forall (p: Z) (p_v: Z)  (PreH1 : (p_v = 0)),
+  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 |--
-  EX (tr: tree),
+  EX (tr: tree) ,
   “ (tr = empty) ”
   &&  “ (p_v = 0) ”
-  &&  ((p_pre) # Ptr  |-> p_v)
+  &&  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_2 :=
-forall (p_pre: Z) (p_v: Z) (PreH1 : (p_v <> 0)),
-  ((p_pre) # Ptr  |-> p_v)
+forall (p: Z) (p_v: Z)  (PreH1 : (p_v <> 0)),
+  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 |--
-  EX (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree),
+  EX (tr: tree)  (k: Z)  (v: Z)  (h: Z)  (l: Z)  (r: Z)  (tr1: tree)  (tr2: tree) ,
   “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
@@ -5161,17 +4755,17 @@ forall (p_pre: Z) (p_v: Z) (PreH1 : (p_v <> 0)),
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_3 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (key_pre < k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (key < k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (key_pre < k) ”
+  “ (key < k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
@@ -5183,17 +4777,17 @@ forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_4 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (key_pre >= k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (key >= k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (key_pre >= k) ”
+  “ (key >= k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
@@ -5205,18 +4799,18 @@ forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_5 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree) (PreH1 : (key_pre > k)) (PreH2 : (key_pre >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2: tree)  (PreH1 : (key > k)) (PreH2 : (key >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
   (single_tree_node p_v k v h l r )
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (key_pre > k) ”
-  &&  “ (key_pre >= k) ”
+  “ (key > k) ”
+  &&  “ (key >= k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
@@ -5228,78 +4822,80 @@ forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (
   **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
   **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_6 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (r: Z) (tr1: tree) (tr2: tree) (p_v_2: Z) (PreH1 : (key_pre < k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (r: Z) (tr1: tree) (tr2: tree) (p_v_2: Z)  (PreH1 : (key < k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
   (single_tree_node p_v k v h p_v_2 r )
   **  (store_tree_shape p_v_2 )
   **  (store_tree r tr2 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (key_pre < k) ”
+  EX (tr_2: tree) ,
+  “ (key < k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
   &&  (store_non_empty_tree p_v )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_7 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (tr1: tree) (tr2: tree) (p_v_2: Z) (PreH1 : (key_pre > k)) (PreH2 : (key_pre >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (tr1: tree) (tr2: tree) (p_v_2: Z)  (PreH1 : (key > k)) (PreH2 : (key >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
   (single_tree_node p_v k v h l p_v_2 )
   **  (store_tree_shape p_v_2 )
   **  (store_tree l tr1 )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  “ (key_pre > k) ”
-  &&  “ (key_pre >= k) ”
+  EX (tr_2: tree) ,
+  “ (key > k) ”
+  &&  “ (key >= k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
   &&  (store_non_empty_tree p_v )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 .
 
 Definition insert_partial_solve_wit_8 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (PreH1 : (key_pre < k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (tr_2: tree)  (PreH1 : (key < k)) (PreH2 : (h <= 255)) (PreH3 : (h >= 0)) (PreH4 : (tr = (make_tree (tr1) (tr2)))) (PreH5 : (p_v <> 0)),
   (store_non_empty_tree p_v )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (tr_2: tree) (h_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (h_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (p_v <> 0) ”
-  &&  “ (key_pre < k) ”
+  &&  “ (key < k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
-  &&  ((p_pre) # Ptr  |-> p_v)
+  &&  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 .
 
 Definition insert_partial_solve_wit_9 :=
-forall (p_pre: Z) (key_pre: Z) (p_v: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (PreH1 : (key_pre > k)) (PreH2 : (key_pre >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
+forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (h: Z) (tr1: tree) (tr2: tree) (tr_2: tree)  (PreH1 : (key > k)) (PreH2 : (key >= k)) (PreH3 : (h <= 255)) (PreH4 : (h >= 0)) (PreH5 : (tr = (make_tree (tr1) (tr2)))) (PreH6 : (p_v <> 0)),
   (store_non_empty_tree p_v )
-  **  ((p_pre) # Ptr  |-> p_v)
+  **  ((p) # Ptr  |-> p_v)
 |--
-  EX (tr_2: tree) (h_2: Z) (tr1_2: tree) (tr2_2: tree),
+  EX (tr_3: tree)  (h_2: Z)  (tr1_2: tree)  (tr2_2: tree) ,
   “ (h_2 <= 255) ”
   &&  “ (h_2 >= 0) ”
-  &&  “ (tr_2 = (make_tree (tr1_2) (tr2_2))) ”
+  &&  “ (tr_3 = (make_tree (tr1_2) (tr2_2))) ”
   &&  “ (p_v <> 0) ”
-  &&  “ (key_pre > k) ”
-  &&  “ (key_pre >= k) ”
+  &&  “ (key > k) ”
+  &&  “ (key >= k) ”
   &&  “ (h <= 255) ”
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
-  &&  ((p_pre) # Ptr  |-> p_v)
+  &&  ((p) # Ptr  |-> p_v)
   **  (store_tree_shape p_v )
 .
 
@@ -5362,17 +4958,13 @@ Axiom proof_of_rotateL_partial_solve_wit_5 : rotateL_partial_solve_wit_5.
 Axiom proof_of_rotateL_partial_solve_wit_6 : rotateL_partial_solve_wit_6.
 Axiom proof_of_rotateRL_return_wit_1 : rotateRL_return_wit_1.
 Axiom proof_of_rotateRL_partial_solve_wit_1 : rotateRL_partial_solve_wit_1.
-Axiom proof_of_rotateRL_partial_solve_wit_2_pure : rotateRL_partial_solve_wit_2_pure.
 Axiom proof_of_rotateRL_partial_solve_wit_2 : rotateRL_partial_solve_wit_2.
 Axiom proof_of_rotateRL_partial_solve_wit_3 : rotateRL_partial_solve_wit_3.
-Axiom proof_of_rotateRL_partial_solve_wit_4_pure : rotateRL_partial_solve_wit_4_pure.
 Axiom proof_of_rotateRL_partial_solve_wit_4 : rotateRL_partial_solve_wit_4.
 Axiom proof_of_rotateLR_return_wit_1 : rotateLR_return_wit_1.
 Axiom proof_of_rotateLR_partial_solve_wit_1 : rotateLR_partial_solve_wit_1.
-Axiom proof_of_rotateLR_partial_solve_wit_2_pure : rotateLR_partial_solve_wit_2_pure.
 Axiom proof_of_rotateLR_partial_solve_wit_2 : rotateLR_partial_solve_wit_2.
 Axiom proof_of_rotateLR_partial_solve_wit_3 : rotateLR_partial_solve_wit_3.
-Axiom proof_of_rotateLR_partial_solve_wit_4_pure : rotateLR_partial_solve_wit_4_pure.
 Axiom proof_of_rotateLR_partial_solve_wit_4 : rotateLR_partial_solve_wit_4.
 Axiom proof_of_balance_factor_safety_wit_1 : balance_factor_safety_wit_1.
 Axiom proof_of_balance_factor_safety_wit_2 : balance_factor_safety_wit_2.
@@ -5506,41 +5098,25 @@ Axiom proof_of_balance_partial_solve_wit_2 : balance_partial_solve_wit_2.
 Axiom proof_of_balance_partial_solve_wit_3 : balance_partial_solve_wit_3.
 Axiom proof_of_balance_partial_solve_wit_4 : balance_partial_solve_wit_4.
 Axiom proof_of_balance_partial_solve_wit_5 : balance_partial_solve_wit_5.
-Axiom proof_of_balance_partial_solve_wit_6_pure : balance_partial_solve_wit_6_pure.
 Axiom proof_of_balance_partial_solve_wit_6 : balance_partial_solve_wit_6.
-Axiom proof_of_balance_partial_solve_wit_7_pure : balance_partial_solve_wit_7_pure.
 Axiom proof_of_balance_partial_solve_wit_7 : balance_partial_solve_wit_7.
-Axiom proof_of_balance_partial_solve_wit_8_pure : balance_partial_solve_wit_8_pure.
 Axiom proof_of_balance_partial_solve_wit_8 : balance_partial_solve_wit_8.
-Axiom proof_of_balance_partial_solve_wit_9_pure : balance_partial_solve_wit_9_pure.
 Axiom proof_of_balance_partial_solve_wit_9 : balance_partial_solve_wit_9.
-Axiom proof_of_balance_partial_solve_wit_10_pure : balance_partial_solve_wit_10_pure.
 Axiom proof_of_balance_partial_solve_wit_10 : balance_partial_solve_wit_10.
-Axiom proof_of_balance_partial_solve_wit_11_pure : balance_partial_solve_wit_11_pure.
 Axiom proof_of_balance_partial_solve_wit_11 : balance_partial_solve_wit_11.
-Axiom proof_of_balance_partial_solve_wit_12_pure : balance_partial_solve_wit_12_pure.
 Axiom proof_of_balance_partial_solve_wit_12 : balance_partial_solve_wit_12.
-Axiom proof_of_balance_partial_solve_wit_13_pure : balance_partial_solve_wit_13_pure.
 Axiom proof_of_balance_partial_solve_wit_13 : balance_partial_solve_wit_13.
 Axiom proof_of_balance_partial_solve_wit_14 : balance_partial_solve_wit_14.
 Axiom proof_of_balance_partial_solve_wit_15 : balance_partial_solve_wit_15.
 Axiom proof_of_balance_partial_solve_wit_16 : balance_partial_solve_wit_16.
 Axiom proof_of_balance_partial_solve_wit_17 : balance_partial_solve_wit_17.
-Axiom proof_of_balance_partial_solve_wit_18_pure : balance_partial_solve_wit_18_pure.
 Axiom proof_of_balance_partial_solve_wit_18 : balance_partial_solve_wit_18.
-Axiom proof_of_balance_partial_solve_wit_19_pure : balance_partial_solve_wit_19_pure.
 Axiom proof_of_balance_partial_solve_wit_19 : balance_partial_solve_wit_19.
-Axiom proof_of_balance_partial_solve_wit_20_pure : balance_partial_solve_wit_20_pure.
 Axiom proof_of_balance_partial_solve_wit_20 : balance_partial_solve_wit_20.
-Axiom proof_of_balance_partial_solve_wit_21_pure : balance_partial_solve_wit_21_pure.
 Axiom proof_of_balance_partial_solve_wit_21 : balance_partial_solve_wit_21.
-Axiom proof_of_balance_partial_solve_wit_22_pure : balance_partial_solve_wit_22_pure.
 Axiom proof_of_balance_partial_solve_wit_22 : balance_partial_solve_wit_22.
-Axiom proof_of_balance_partial_solve_wit_23_pure : balance_partial_solve_wit_23_pure.
 Axiom proof_of_balance_partial_solve_wit_23 : balance_partial_solve_wit_23.
-Axiom proof_of_balance_partial_solve_wit_24_pure : balance_partial_solve_wit_24_pure.
 Axiom proof_of_balance_partial_solve_wit_24 : balance_partial_solve_wit_24.
-Axiom proof_of_balance_partial_solve_wit_25_pure : balance_partial_solve_wit_25_pure.
 Axiom proof_of_balance_partial_solve_wit_25 : balance_partial_solve_wit_25.
 Axiom proof_of_insert_safety_wit_1 : insert_safety_wit_1.
 Axiom proof_of_insert_safety_wit_2 : insert_safety_wit_2.

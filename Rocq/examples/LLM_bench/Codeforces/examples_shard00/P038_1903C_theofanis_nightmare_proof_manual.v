@@ -27,11 +27,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH4 j H).
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -39,7 +39,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -77,13 +76,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_1_split_goal_4 : solver_entail_wit_2_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  subst i.
-  specialize (PreH6 0 ltac:(lia)) as [Hlower Hupper].
-  lia.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Proof.
@@ -91,7 +84,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_goal_1.
@@ -121,14 +113,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_2_split_goal_3 : solver_entail_wit_2_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH7 i ltac:(lia)) as [Hlower Hupper].
-  lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_2_2_split_goal_4 : solver_entail_wit_2_2_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: specialize (PreH7 i ltac:(lia)) as [Hlower Hupper]; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.
@@ -137,7 +121,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_3_split_goal_1 : solver_entail_wit_2_3_split_goal_1.

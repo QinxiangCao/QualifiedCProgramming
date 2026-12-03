@@ -106,9 +106,6 @@ Proof. Admitted.
 Lemma proof_of_eliminate_partial_solve_wit_3 : eliminate_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_eliminate_partial_solve_wit_4_pure : eliminate_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_eliminate_partial_solve_wit_4 : eliminate_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -211,9 +208,6 @@ Proof. Admitted.
 Lemma proof_of_generate_new_constr_partial_solve_wit_2 : generate_new_constr_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_generate_new_constr_partial_solve_wit_3_pure : generate_new_constr_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_generate_new_constr_partial_solve_wit_3 : generate_new_constr_partial_solve_wit_3.
 Proof. Admitted.
 
@@ -268,13 +262,7 @@ Proof. Admitted.
 Lemma proof_of_generate_new_constraint_list_safety_wit_7 : generate_new_constraint_list_safety_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_generate_new_constraint_list_partial_solve_wit_1_pure : generate_new_constraint_list_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_generate_new_constraint_list_partial_solve_wit_1 : generate_new_constraint_list_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_generate_new_constraint_list_partial_solve_wit_2_pure : generate_new_constraint_list_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_generate_new_constraint_list_partial_solve_wit_2 : generate_new_constraint_list_partial_solve_wit_2.
@@ -284,9 +272,6 @@ Lemma proof_of_generate_new_constraint_list_partial_solve_wit_3 : generate_new_c
 Proof. Admitted.
 
 Lemma proof_of_generate_new_constraint_list_partial_solve_wit_4 : generate_new_constraint_list_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_generate_new_constraint_list_partial_solve_wit_5_pure : generate_new_constraint_list_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_generate_new_constraint_list_partial_solve_wit_5 : generate_new_constraint_list_partial_solve_wit_5.
@@ -379,9 +364,6 @@ Proof. Admitted.
 Lemma proof_of_real_shadow_return_wit_4 : real_shadow_return_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_real_shadow_partial_solve_wit_1_pure : real_shadow_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_real_shadow_partial_solve_wit_1 : real_shadow_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -391,13 +373,7 @@ Proof. Admitted.
 Lemma proof_of_real_shadow_partial_solve_wit_3 : real_shadow_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_real_shadow_partial_solve_wit_4_pure : real_shadow_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_real_shadow_partial_solve_wit_4 : real_shadow_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_real_shadow_partial_solve_wit_5_pure : real_shadow_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_real_shadow_partial_solve_wit_5 : real_shadow_partial_solve_wit_5.
@@ -470,9 +446,6 @@ Lemma proof_of_lia_deduction_return_wit_3 : lia_deduction_return_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_lia_deduction_return_wit_4 : lia_deduction_return_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_lia_deduction_partial_solve_wit_1_pure : lia_deduction_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_lia_deduction_partial_solve_wit_1 : lia_deduction_partial_solve_wit_1.

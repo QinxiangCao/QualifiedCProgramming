@@ -2,6 +2,12 @@ import SetsClass.SetsClass
 
 namespace SetsClassNoNotationTests
 
+#check @SetProd.prod
+
+example {A : Type u} {B : Type v} {C : Type w} (f : A → C) (g : B → C) :
+    (match SetProd.Build_SETS_PROD A B C f g with
+     | SetProd.Build_SETS_PROD _ _ _ l _ => l) = f := rfl
+
 example {A : Type} (_a : A) : True := by
   fail_if_success
     have _h : ({_a} : A -> Prop) _a := by

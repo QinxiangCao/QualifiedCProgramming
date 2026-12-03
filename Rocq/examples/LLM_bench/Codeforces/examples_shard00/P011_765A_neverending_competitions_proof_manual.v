@@ -9,7 +9,7 @@ Local Open Scope sac.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   unfold Pre in PreH6.
   destruct PreH6 as (_ & _ & Hflights & current & Hitinerary).
   assert (Hflight_parity : Forall (fun f =>
@@ -55,7 +55,7 @@ Qed.
 Lemma proof_of_solver_return_wit_2_split_goal_1 : solver_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   unfold Pre in PreH6.
   destruct PreH6 as (_ & _ & Hflights & current & Hitinerary).
   assert (Hflight_parity : Forall (fun f =>

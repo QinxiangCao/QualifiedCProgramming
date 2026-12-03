@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib.Spec */
 /* Codeforces 1955/D - Inaccurate Subsequence Search */
 // #include <stdio.h>
 // #include <stdlib.h>

@@ -725,7 +725,7 @@ theorem derivable1_emp_sepcon_elim1 [TrueLanguage L] [EmpLanguage L]
   have hemp : s |-- emp :=
     AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (x * y) emp
   have hpack : s |-- ((x * TT) && emp) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
       s (x * TT) emp hsep hemp
   exact derivable1_trans s ((x * TT) && emp) x hpack
     (NonsplitEmpSeparationLogicDeduction.derivable1_emp_sepcon_truep_elim
@@ -754,7 +754,7 @@ theorem derivable1_emp_sepcon_elim2 [TrueLanguage L] [EmpLanguage L]
   have hemp : s |-- emp :=
     AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (x * y) emp
   have hpack : s |-- ((y * TT) && emp) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
       s (y * TT) emp hsep hemp
   exact derivable1_trans s ((y * TT) && emp) y hpack
     (NonsplitEmpSeparationLogicDeduction.derivable1_emp_sepcon_truep_elim

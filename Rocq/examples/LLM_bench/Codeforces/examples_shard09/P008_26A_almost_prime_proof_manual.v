@@ -31,9 +31,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists counts_2 1.
+  Exists counts 1.
   split_pure_spatial.
-  - cancel (IntArray.full &( "ndiv" ) 3005 counts_2).
+  - cancel (IntArray.full &( "ndiv" ) 3005 counts).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia.
@@ -137,10 +137,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (replace_Znth m (Znth m counts_2 0 + 1) counts_2) (t_2 + 1).
+  Exists (replace_Znth m (Znth m counts 0 + 1) counts) (t + 1).
   split_pure_spatial.
   - cancel (IntArray.full &("ndiv") 3005
-              (replace_Znth m (Znth m counts_2 0 + 1) counts_2)).
+              (replace_Znth m (Znth m counts 0 + 1) counts)).
   - split_pures.
     + dump_pre_spatial. lia.
     + dump_pre_spatial. lia.
@@ -206,7 +206,7 @@ Proof.
                      split.
                      +++ split.
                          *** split; [exact PreH4 | exact PreH6].
-                         *** exists t_2. split; [exact PreH9 | exact PreH10].
+                         *** exists t. split; [exact PreH9 | exact PreH10].
                      +++ right. split; lia.
            ++ intros q Hnew.
               destruct Hnew as [Hfacts Hrange].
@@ -217,8 +217,8 @@ Proof.
                  destruct Hrange as [Hlt | [Heq _]].
                  --- left. exact Hlt.
                  --- contradiction.
-      * assert (Hmrange : 0 <= m < Zlength counts_2) by (rewrite PreH11; lia).
-        assert (Hxrange : 0 <= x < Zlength counts_2) by (rewrite PreH11; lia).
+      * assert (Hmrange : 0 <= m < Zlength counts) by (rewrite PreH11; lia).
+        assert (Hxrange : 0 <= x < Zlength counts) by (rewrite PreH11; lia).
         rewrite Znth_replace_Znth_Diff by (try assumption; lia).
         specialize (PreH12 x Hx).
         destruct PreH12 as [Hbounds [ps0 [[[Hlen Hnodup] Hin] Hall]]].
@@ -241,10 +241,10 @@ Proof.
            ++ right. split; [exact Heq |].
               destruct Hfacts as [[_ _] [qk [Hqk Hxq]]].
               subst q.
-              assert (Hqkneq : qk <> t_2).
+              assert (Hqkneq : qk <> t).
               { intro Heq. apply Hneq. rewrite Hxq, PreH10, Heq. reflexivity. }
               rewrite Hxq, PreH10 in Hlt.
-              replace (p * t_2 + p) with (p * (t_2 + 1)) in Hlt by ring.
+              replace (p * t + p) with (p * (t + 1)) in Hlt by ring.
               apply Z.mul_lt_mono_pos_l in Hlt; [|lia].
               rewrite Hxq, PreH10.
               apply Z.mul_lt_mono_pos_l; lia.
@@ -279,7 +279,7 @@ Proof.
     [divs [[[Hlen Hnodup] Hsound] Hcomplete]]].
   split.
   - split; [exact Hcount0 | lia].
-  - destruct (Z.eq_dec (Znth x counts_2 0) 2) as [Htwo | Hnot_two].
+  - destruct (Z.eq_dec (Znth x counts 0) 2) as [Htwo | Hnot_two].
     + left; split; [exact Htwo |].
       unfold AlmostPrime.
       destruct divs as [|a divs].
@@ -415,20 +415,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH4.
-  exact H.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1.
@@ -578,7 +572,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace n_pre with (v - 1) by lia.
+  replace n with (v - 1) by lia.
   exact PreH8.
 Qed.
 
@@ -586,4 +580,29 @@ Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   aggressive_pre_process.
   Goal_apply proof_of_solver_return_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2.
+Proof.
+  aggressive_pre_process.
+  assert (Hnotprime : ~ (forall a b : Z, 2 <= a /\ p = a * b -> p <= a)).
+  { intro Hp.
+    destruct (PreH8 p ltac:(lia)) as [Hb [ps [[[Hlen Hnodup] Hsound] Hcomplete]]].
+    destruct ps as [|q ps].
+    - change (0 = Znth p counts 0) in Hlen. lia.
+    - destruct (Hsound q (or_introl eq_refl)) as [[[Hqlo Hqhi] Hqprime] [k [Hk Hpk]]].
+      specialize (Hp q k ltac:(tauto)). lia. }
+  intros x Hx.
+  destruct (PreH8 x Hx) as [Hb [ps [[[Hlen Hnodup] Hsound] Hcomplete]]].
+  split; [lia |].
+  exists ps. split.
+  - split.
+    + split; assumption.
+    + intros q Hq.
+      destruct (Hsound q Hq) as [[[Hqlo Hqhi] Hqprime] Hdiv].
+      split; [split; [split; lia | exact Hqprime] | exact Hdiv].
+  - intros q [[[Hqlo Hqhi] Hqprime] Hdiv].
+    assert (Hlt : q < p).
+    { destruct (Z.eq_dec q p) as [-> | Hneq]; [contradiction | lia]. }
+    apply Hcomplete. split; [split; [split; lia | exact Hqprime] | exact Hdiv].
 Qed.

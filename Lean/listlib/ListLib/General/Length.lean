@@ -1,4 +1,5 @@
 import ListLib.Base.Inductive
+import ListLib.Base.Positional
 import Std.Tactic
 
 namespace ListLib
@@ -288,5 +289,79 @@ theorem Zsublist_one_ele {A : Type u} (d : A) (l : List A) (n : Int)
     (hn : 0 <= n /\ n < Zlength l) :
     sublist n (n + 1) l = [Znth n l d] :=
   sublist_single d n l hn
+
+
+theorem Zlength_map {A : Type u} {B : Type v} (f : A → B) (l : List A) :
+    Zlength (l.map f) = Zlength l := by simp [Zlength, AUXLib.Zlength]
+
+theorem Znth_map {A : Type u} {B : Type v} (f : A → B) (l : List A)
+    (i : Int) (d : A) (d' : B) (h : 0 ≤ i ∧ i < Zlength l) :
+    Znth i (l.map f) d' = f (Znth i l d) := by
+  apply nth_map f i.toNat l d d'
+  unfold Zlength AUXLib.Zlength at h
+  exact Int.ofNat_lt.mp (by simpa only [Int.toNat_of_nonneg h.1] using h.2)
+
+theorem Zlength_combine {A : Type u} {B : Type v} (l1 : List A) (l2 : List B) :
+    Zlength (combine l1 l2) = min (Zlength l1) (Zlength l2) := by
+  simp only [Zlength, AUXLib.Zlength, combine, List.length_zip]
+  exact Lean.Omega.Int.ofNat_min l1.length l2.length
+
+theorem Znth_combine {A : Type u} {B : Type v} (i : Int)
+    (l1 : List A) (l2 : List B) (d1 : A) (d2 : B)
+    (h1 : 0 ≤ i ∧ i < Zlength l1) (h2 : 0 ≤ i ∧ i < Zlength l2) :
+    Znth i (combine l1 l2) (d1, d2) = (Znth i l1 d1, Znth i l2 d2) := by
+  have hn1 : i.toNat < l1.length := Int.ofNat_lt.mp (by simpa only [Int.toNat_of_nonneg h1.1] using h1.2)
+  have hn2 : i.toNat < l2.length := Int.ofNat_lt.mp (by simpa only [Int.toNat_of_nonneg h2.1] using h2.2)
+  change (l1.zip l2).getD i.toNat (d1, d2) = (l1.getD i.toNat d1, l2.getD i.toNat d2)
+  clear h1 h2
+  generalize i.toNat = n at *
+  induction n generalizing l1 l2 with
+  | zero => cases l1 <;> cases l2 <;> simp_all
+  | succ n ih =>
+    cases l1 with
+    | nil => simp at hn1
+    | cons a l1 =>
+      cases l2 with
+      | nil => simp at hn2
+      | cons b l2 => exact ih l1 l2 (by simpa using hn1) (by simpa using hn2)
+
+theorem replace_Znth_combine_l {A : Type u} {B : Type v} (i : Int)
+    (l1 : List A) (l2 : List B) (v : A) (d2 : B) :
+    replace_Znth i (v, Znth i l2 d2) (combine l1 l2) =
+      combine (replace_Znth i v l1) l2 := by
+  change AUXLib.replace_nth i.toNat (l1.zip l2) (v, l2.getD i.toNat d2) =
+    (AUXLib.replace_nth i.toNat l1 v).zip l2
+  generalize i.toNat = n
+  induction n generalizing l1 l2 with
+  | zero => cases l1 <;> cases l2 <;> rfl
+  | succ n ih =>
+    cases l1 <;> cases l2 <;>
+      simp_all [AUXLib.replace_nth, List.zip, List.zipWith]
+
+theorem replace_Znth_combine_r {A : Type u} {B : Type v} (i : Int)
+    (l1 : List A) (l2 : List B) (d1 : A) (v : B) :
+    replace_Znth i (Znth i l1 d1, v) (combine l1 l2) =
+      combine l1 (replace_Znth i v l2) := by
+  change AUXLib.replace_nth i.toNat (l1.zip l2) (l1.getD i.toNat d1, v) =
+    l1.zip (AUXLib.replace_nth i.toNat l2 v)
+  generalize i.toNat = n
+  induction n generalizing l1 l2 with
+  | zero => cases l1 <;> cases l2 <;> rfl
+  | succ n ih =>
+    cases l1 <;> cases l2 <;>
+      simp_all [AUXLib.replace_nth, List.zip, List.zipWith]
+
+theorem replace_Znth_combine {A : Type u} {B : Type v} (i : Int)
+    (l1 : List A) (l2 : List B) (v1 : A) (v2 : B) :
+    replace_Znth i (v1, v2) (combine l1 l2) =
+      combine (replace_Znth i v1 l1) (replace_Znth i v2 l2) := by
+  change AUXLib.replace_nth i.toNat (l1.zip l2) (v1, v2) =
+    (AUXLib.replace_nth i.toNat l1 v1).zip (AUXLib.replace_nth i.toNat l2 v2)
+  generalize i.toNat = n
+  induction n generalizing l1 l2 with
+  | zero => cases l1 <;> cases l2 <;> rfl
+  | succ n ih =>
+    cases l1 <;> cases l2 <;>
+      simp_all [AUXLib.replace_nth, List.zip, List.zipWith]
 
 end ListLib

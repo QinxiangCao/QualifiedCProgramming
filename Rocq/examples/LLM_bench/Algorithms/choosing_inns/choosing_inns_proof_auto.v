@@ -88,9 +88,6 @@ Proof. Admitted.
 Lemma proof_of_countChoosingInns_return_wit_1 : countChoosingInns_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_countChoosingInns_partial_solve_wit_1_pure : countChoosingInns_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_countChoosingInns_partial_solve_wit_1 : countChoosingInns_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -107,9 +104,6 @@ Lemma proof_of_countChoosingInns_partial_solve_wit_5 : countChoosingInns_partial
 Proof. Admitted.
 
 Lemma proof_of_countChoosingInns_partial_solve_wit_6 : countChoosingInns_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_countChoosingInns_partial_solve_wit_7_pure : countChoosingInns_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_countChoosingInns_partial_solve_wit_7 : countChoosingInns_partial_solve_wit_7.

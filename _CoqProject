@@ -22,8 +22,8 @@
 -R _build/default/Rocq/Common SimpleC.Common
 -R Rocq/CoreLang/ SimpleC.CoreLang
 -R _build/default/Rocq/CoreLang SimpleC.CoreLang
--R Rocq/cdcllib CDCLLib
--R _build/default/Rocq/cdcllib CDCLLib
+-R Rocq/examples/Applications_human/cdcllib CDCLLib
+-R _build/default/Rocq/examples/Applications_human/cdcllib CDCLLib
 -R Rocq/fixedpoints FP
 -R _build/default/Rocq/fixedpoints FP
 -R Rocq/MonadLib MonadLib

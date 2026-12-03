@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open lcs_n_goal lcs_n_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem row_bounds (n r : Int) (hn : 0 ≤ n) (hr : 0 ≤ r ∧ r ≤ n+1) :
     0 ≤ (n+1)*r ∧ (n+1)*r ≤ (n+1)*(n+1) := by
@@ -103,13 +103,19 @@ private theorem expose_none (x k : Int) :
 
 private theorem cell_properties (x v : Int) :
     (x # Int |-> v) |-- “(isvalidptr_int x ∧ v ≤ Int.max_signed ∧ v ≥ Int.min_signed)” := by
-  exact naive_C_Rules.toContext.derivable1_andp_elim1 _ _
+  intro state h
+  obtain ⟨⟨hmin, hmax⟩, ⟨⟨hx, _, hend⟩, halign⟩⟩ :=
+    naive_C_Rules.valid_store_int x v state h
+  change x + 4 - 1 ≤ Int.max_unsigned at hend
+  change Int.fmod x 4 = 0 at halign
+  rw [Int.fmod_eq_emod_of_nonneg _ (by decide)] at halign
+  exact ⟨⟨hx, by omega, halign⟩, hmax, hmin⟩
 
 
 theorem proof_of_longest_common_sequence_entail_wit_1 : longest_common_sequence_entail_wit_1 := by
   unfold longest_common_sequence_entail_wit_1
   right
-  intro ys xs n_pre PreH1 PreH2 PreH3 PreH4
+  intro xs ys n_pre PreH1 PreH2 PreH3 PreH4
   let table_pre : Int := &("table")
   have hp := lcsn_column_progress_zero__column_init_update n_pre PreH1
   have hsq := row_bounds n_pre 0 PreH1 ⟨by omega,by omega⟩
@@ -133,14 +139,14 @@ theorem proof_of_longest_common_sequence_entail_wit_1 : longest_common_sequence_
 
 theorem proof_of_longest_common_sequence_entail_wit_2_split_goal_1 : longest_common_sequence_entail_wit_2_split_goal_1 := by
   unfold longest_common_sequence_entail_wit_2_split_goal_1
-  intro ys xs n_pre mixed_table table_l i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 fresh24 fresh25
+  intro xs ys n_pre mixed_table table_l stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 fresh24 fresh25
   have h := cell_bounds n_pre i 0 (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   omega
 
 theorem proof_of_longest_common_sequence_entail_wit_2 : longest_common_sequence_entail_wit_2 := by
   unfold longest_common_sequence_entail_wit_2
   right
-  intro ys xs n_pre mixed_table table_l i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 fresh24 fresh25
+  intro xs ys n_pre mixed_table table_l stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 fresh24 fresh25
   have h := cell_bounds n_pre i 0 (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   aggressive_pre_process
   all_goals try dump_pre_spatial
@@ -149,7 +155,7 @@ theorem proof_of_longest_common_sequence_entail_wit_2 : longest_common_sequence_
 theorem proof_of_longest_common_sequence_entail_wit_3 : longest_common_sequence_entail_wit_3 := by
   unfold longest_common_sequence_entail_wit_3
   right
-  intro ys xs n_pre mixed_table_2 table_l_2 i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 fresh22 fresh23
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 fresh22 fresh23
   have hp := lcsn_column_write_progress__column_init_update mixed_table_2 table_l_2 n_pre i stride PreH6 PreH7 ⟨PreH11,PreH5⟩ PreH15
   have hr := row_bounds n_pre (i+1) PreH7 ⟨by omega,by omega⟩
   Exists (replace_Znth (stride*i) (0 : Int) table_l_2)
@@ -165,7 +171,7 @@ theorem proof_of_longest_common_sequence_entail_wit_3 : longest_common_sequence_
 theorem proof_of_longest_common_sequence_entail_wit_4 : longest_common_sequence_entail_wit_4 := by
   unfold longest_common_sequence_entail_wit_4
   right
-  intro ys xs n_pre mixed_table_2 table_l_2 i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
   have he : i = n_pre+1 := by omega
   have hp := lcsn_column_complete_boundary_start__boundary_phase mixed_table_2 table_l_2 n_pre PreH3 (by simpa [he] using PreH11)
   Exists table_l_2
@@ -180,7 +186,7 @@ theorem proof_of_longest_common_sequence_entail_wit_4 : longest_common_sequence_
 theorem proof_of_longest_common_sequence_entail_wit_6 : longest_common_sequence_entail_wit_6 := by
   unfold longest_common_sequence_entail_wit_6
   right
-  intro ys xs n_pre mixed_table_2 table_l_2 j stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh16 fresh17
+  intro xs ys n_pre mixed_table_2 table_l_2 stride j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh16 fresh17
   have he : j = n_pre+1 := by omega
   have hp := lcsn_boundaries_complete_rows_start__row_phase_entry xs ys mixed_table_2 table_l_2 n_pre (by simpa [he] using PreH9)
   have hr := row_bounds n_pre 1 PreH3 ⟨by omega,by omega⟩
@@ -196,7 +202,7 @@ theorem proof_of_longest_common_sequence_entail_wit_6 : longest_common_sequence_
 theorem proof_of_longest_common_sequence_entail_wit_7 : longest_common_sequence_entail_wit_7 := by
   unfold longest_common_sequence_entail_wit_7
   right
-  intro ys xs n_pre mixed_table_2 table_l_2 i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
   have hp := lcsn_rows_start_row__row_phase_entry xs ys mixed_table_2 table_l_2 n_pre i PreH1 PreH11
   have hr := cell_bounds n_pre i 1 PreH3 ⟨by omega,PreH1⟩ ⟨by omega,by omega⟩
   Exists table_l_2
@@ -210,26 +216,26 @@ theorem proof_of_longest_common_sequence_entail_wit_7 : longest_common_sequence_
 
 theorem proof_of_longest_common_sequence_entail_wit_8_split_goal_1 : longest_common_sequence_entail_wit_8_split_goal_1 := by
   unfold longest_common_sequence_entail_wit_8_split_goal_1
-  intro ys xs n_pre j i stride mixed_table table_l PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
+  intro xs ys n_pre mixed_table table_l stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
   have h := cell_bounds n_pre (i - 1) (j) (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   omega
 
 theorem proof_of_longest_common_sequence_entail_wit_8_split_goal_2 : longest_common_sequence_entail_wit_8_split_goal_2 := by
   unfold longest_common_sequence_entail_wit_8_split_goal_2
-  intro ys xs n_pre j i stride mixed_table table_l PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
+  intro xs ys n_pre mixed_table table_l stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
   have h := cell_bounds n_pre (i - 1) (j - 1) (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   omega
 
 theorem proof_of_longest_common_sequence_entail_wit_8_split_goal_3 : longest_common_sequence_entail_wit_8_split_goal_3 := by
   unfold longest_common_sequence_entail_wit_8_split_goal_3
-  intro ys xs n_pre j i stride mixed_table table_l PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
+  intro xs ys n_pre mixed_table table_l stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
   have h := cell_bounds n_pre (i) (j) (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   omega
 
 theorem proof_of_longest_common_sequence_entail_wit_8 : longest_common_sequence_entail_wit_8 := by
   unfold longest_common_sequence_entail_wit_8
   right
-  intro ys xs n_pre j i stride mixed_table table_l PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
+  intro xs ys n_pre mixed_table table_l stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 fresh29 fresh30
   have h1 := cell_bounds n_pre (i - 1) (j) (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   have h2 := cell_bounds n_pre (i - 1) (j - 1) (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   have h3 := cell_bounds n_pre (i) (j) (by omega) ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
@@ -240,7 +246,7 @@ theorem proof_of_longest_common_sequence_entail_wit_8 : longest_common_sequence_
 theorem proof_of_longest_common_sequence_entail_wit_9_1 : longest_common_sequence_entail_wit_9_1 := by
   unfold longest_common_sequence_entail_wit_9_1
   right
-  intro ys xs n_pre j i stride mixed_table_2 table_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh17 fresh18 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh17 fresh18 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
   let table_pre : Int := &("table")
   subst stride
   rw [PreH33] at PreH1 PreH2 PreH3 PreH4 ⊢
@@ -273,7 +279,7 @@ theorem proof_of_longest_common_sequence_entail_wit_9_1 : longest_common_sequenc
 theorem proof_of_longest_common_sequence_entail_wit_9_2 : longest_common_sequence_entail_wit_9_2 := by
   unfold longest_common_sequence_entail_wit_9_2
   right
-  intro ys xs n_pre j i stride mixed_table_2 table_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 fresh18 fresh19 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 fresh18 fresh19 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
   let table_pre : Int := &("table")
   subst stride
   rw [PreH33] at PreH1 PreH2 PreH3 PreH4 PreH5 ⊢
@@ -317,7 +323,7 @@ theorem proof_of_longest_common_sequence_entail_wit_9_2 : longest_common_sequenc
 theorem proof_of_longest_common_sequence_entail_wit_9_3 : longest_common_sequence_entail_wit_9_3 := by
   unfold longest_common_sequence_entail_wit_9_3
   right
-  intro ys xs n_pre j i stride mixed_table_2 table_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 fresh18 fresh19 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 fresh18 fresh19 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
   let table_pre : Int := &("table")
   subst stride
   rw [PreH33] at PreH1 PreH2 PreH3 PreH4 PreH5 ⊢
@@ -361,7 +367,7 @@ theorem proof_of_longest_common_sequence_entail_wit_9_3 : longest_common_sequenc
 theorem proof_of_longest_common_sequence_entail_wit_11 : longest_common_sequence_entail_wit_11 := by
   unfold longest_common_sequence_entail_wit_11
   right
-  intro ys xs n_pre mixed_table_2 table_l_2 j i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 fresh21 fresh22
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 fresh21 fresh22
   have hp := lcsn_row_finish_progress__equal_write_and_row_exit xs ys mixed_table_2 table_l_2 n_pre i j PreH3 ⟨PreH7,PreH8⟩ ⟨PreH1,PreH10⟩ PreH13
   have hr := row_bounds n_pre (i+1) PreH3 ⟨by omega,by omega⟩
   Exists table_l_2
@@ -376,7 +382,7 @@ theorem proof_of_longest_common_sequence_entail_wit_11 : longest_common_sequence
 theorem proof_of_longest_common_sequence_entail_wit_12 : longest_common_sequence_entail_wit_12 := by
   unfold longest_common_sequence_entail_wit_12
   right
-  intro ys xs n_pre mixed_table_2 table_l_2 i stride PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
+  intro xs ys n_pre mixed_table_2 table_l_2 stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
   let table_pre : Int := &("table")
   subst stride
   have hi := cell_bounds n_pre n_pre n_pre PreH3 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
@@ -405,7 +411,7 @@ private theorem scratch_full_tail_undef (x k cap : Int) (l : List Int)
 
 theorem proof_of_longest_common_sequence_entail_wit_13_split_goal_1 : longest_common_sequence_entail_wit_13_split_goal_1 := by
   pre_process
-  have hp := lcsn_table_length_result xs ys n_pre table_l PreH2 PreH4 PreH5 PreH9
+  have hp := lcsn_table_length_result xs ys n table_l PreH2 PreH4 PreH5 PreH9
   entailer!
 
 theorem proof_of_longest_common_sequence_entail_wit_13_split_goal_spatial : longest_common_sequence_entail_wit_13_split_goal_spatial := by
@@ -413,28 +419,28 @@ theorem proof_of_longest_common_sequence_entail_wit_13_split_goal_spatial : long
   apply scratch_full_tail_undef
   constructor
   · positivity
-  · have h := Int.mul_le_mul_of_nonneg_left (show n_pre+1 ≤ 1001 by omega) (show 0 ≤ n_pre+1 by omega)
-    have h' := Int.mul_le_mul_of_nonneg_right (show n_pre+1 ≤ 1001 by omega) (show (0 : Int) ≤ 1001 by decide)
+  · have h := Int.mul_le_mul_of_nonneg_left (show n+1 ≤ 1001 by omega) (show 0 ≤ n+1 by omega)
+    have h' := Int.mul_le_mul_of_nonneg_right (show n+1 ≤ 1001 by omega) (show (0 : Int) ≤ 1001 by decide)
     nlinarith
 
 theorem proof_of_longest_common_sequence_entail_wit_13 : longest_common_sequence_entail_wit_13 := by
   unfold longest_common_sequence_entail_wit_13
   right
   pre_process
-  have hp := lcsn_table_length_result xs ys n_pre table_l PreH2 PreH4 PreH5 PreH9
-  have hk : 0 ≤ (n_pre+1)*(n_pre+1) ∧ (n_pre+1)*(n_pre+1) ≤ 1002001 := by
+  have hp := lcsn_table_length_result xs ys n table_l PreH2 PreH4 PreH5 PreH9
+  have hk : 0 ≤ (n+1)*(n+1) ∧ (n+1)*(n+1) ≤ 1002001 := by
     constructor
     · positivity
-    · have h := Int.mul_le_mul_of_nonneg_left (show n_pre+1 ≤ 1001 by omega) (show 0 ≤ n_pre+1 by omega)
-      have h' := Int.mul_le_mul_of_nonneg_right (show n_pre+1 ≤ 1001 by omega) (show (0 : Int) ≤ 1001 by decide)
+    · have h := Int.mul_le_mul_of_nonneg_left (show n+1 ≤ 1001 by omega) (show 0 ≤ n+1 by omega)
+      have h' := Int.mul_le_mul_of_nonneg_right (show n+1 ≤ 1001 by omega) (show (0 : Int) ≤ 1001 by decide)
       nlinarith
-  sep_apply (scratch_full_tail_undef &("table") ((n_pre+1)*(n_pre+1)) 1002001 table_l hk)
+  sep_apply (scratch_full_tail_undef &("table") ((n+1)*(n+1)) 1002001 table_l hk)
   entailer!
 
 theorem proof_of_longest_common_sequence_which_implies_wit_1 : longest_common_sequence_which_implies_wit_1 := by
   unfold longest_common_sequence_which_implies_wit_1
   right
-  intro ys xs n_pre fresh3 fresh4 i j PreH1 PreH2 PreH3 PreH4 fresh11 fresh12 fresh13
+  intro xs ys n_pre fresh3 fresh4 i j PreH1 PreH2 PreH3 PreH4 fresh11 fresh12 fresh13
   let table : Int := &("table")
   let mixed_table_2 := fresh3
   let table_l_2 := fresh4
@@ -478,7 +484,7 @@ theorem proof_of_longest_common_sequence_which_implies_wit_1 : longest_common_se
 theorem proof_of_longest_common_sequence_which_implies_wit_2 : longest_common_sequence_which_implies_wit_2 := by
   unfold longest_common_sequence_which_implies_wit_2
   right
-  intro ys xs n_pre fresh3 fresh4 i j PreH1 PreH2 PreH3 PreH4 fresh11 fresh12 fresh13
+  intro xs ys n_pre fresh3 fresh4 i j PreH1 PreH2 PreH3 PreH4 fresh11 fresh12 fresh13
   let table : Int := &("table")
   let mixed_table_2 := fresh3
   let table_l_2 := fresh4
@@ -533,8 +539,8 @@ theorem proof_of_longest_common_sequence_entail_wit_5 : longest_common_sequence_
   unfold longest_common_sequence_entail_wit_5
   right
   pre_process
-  have hp := lcsn_boundary_write_progress__boundary_phase mixed_table_2 table_l_2 n_pre j ⟨PreH7,PreH1⟩ PreH9
-  Exists (replace_Znth j (0 : Int) table_l_2)
+  have hp := lcsn_boundary_write_progress__boundary_phase mixed_table table_l n j ⟨PreH7,PreH1⟩ PreH9
+  Exists (replace_Znth j (0 : Int) table_l)
   rw [PreH5]
   entailer!
   all_goals first | exact hp | (simp only [Zlength_replace_Znth]; assumption)
@@ -543,7 +549,7 @@ theorem proof_of_longest_common_sequence_entail_wit_10 : longest_common_sequence
   unfold longest_common_sequence_entail_wit_10
   right
   pre_process
-  Exists table_l_2
+  Exists table_l
   rw [PreH4]
   entailer!
 

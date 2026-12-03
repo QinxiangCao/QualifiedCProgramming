@@ -52,9 +52,6 @@ theorem proof_of_Delete_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated
 theorem proof_of_Delete_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.bst_fp_delete_goal.Delete_partial_solve_wit_3 := by
   sorry
 
-theorem proof_of_Delete_partial_solve_wit_4_pure : SimpleC.EE.QCP_demos_LLM.generated.bst_fp_delete_goal.Delete_partial_solve_wit_4_pure := by
-  sorry
-
 theorem proof_of_Delete_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.bst_fp_delete_goal.Delete_partial_solve_wit_4 := by
   sorry
 

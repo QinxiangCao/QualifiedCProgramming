@@ -12,8 +12,9 @@ Core predicates:
 
 - `TArray::full(p, n, l)`: an array starting at address `p`, of length `n`, whose exact contents are `l`.
 - `TArray::seg(p, lo, hi, l)`: the `[lo, hi)` interval relative to the same base address, whose exact contents are `l`.
-- `TArray::full_shape(p, n)` / `seg_shape(p, lo, hi)`: accessibility/shape only.
+- `TArray::full_shape(p, n)` / `seg_shape(p, lo, hi)`: initialized storage with existing but unnamed contents, not uninitialized permissions.
 - `TArray::undef_full(p, n)` / `undef_seg(p, lo, hi)`: an uninitialized array or interval.
+- `TArray::mixed_full(p, n, l)`: a `list (option A)` distinguishing initialized contents from uninitialized positions; first check the current module's definition, exported declarations and strategies.
 - The `missing_i` family: intermediate forms produced when a strategy opens one element; do not write these by hand by default.
 
 Array reads and writes usually require explicit bounds such as `0 <= i && i < n`.
@@ -40,11 +41,11 @@ new_l == replace_Znth(i, v, l)
 
 Use `TArray::full_shape(p, n)` or `seg_shape(p, lo, hi)` when:
 
-- Only memory existence, length, and accessibility matter.
+- Every element in the region is known to be initialized, and only length and accessibility matter.
 - The program reads or writes elements, but the goal does not depend on their values.
 - The postcondition requires only a valid destination buffer.
 
-Shape predicates fit memory-layout or buffer-existence goals. If later reasoning needs `sum(l)`, `Permutation`, `sublist`, or element bounds, shape is insufficient; use an exact-content predicate.
+Shape predicates fit memory-layout goals for initialized buffers. Initialization may follow from preserved entry resources, complete writes or a callee contract. If later reasoning needs `sum(l)`, `Permutation`, `sublist`, or element bounds, shape is insufficient; use an exact-content predicate.
 
 Use `TArray::seg(p, lo, hi, l)` for:
 
@@ -62,7 +63,11 @@ IntArray::seg(a, j, n, right_part)
 
 When a loop has several cursors such as `i / j / k` and each corresponds to a distinct logical interval, `seg` is usually more robust than one enormous `full` assertion plus pure `sublist` equalities.
 
-For an initially uninitialized buffer that is filled incrementally, begin with `TArray::undef_full(p, n)`. During the loop, maintain a written prefix using `seg` / `seg_shape` and an unwritten suffix using `undef_seg`. Before leaving the function or local scope, the state should expose a complete `full` or `undef_full`.
+For an initially uninitialized buffer written incrementally, begin with `TArray::undef_full(p, n)`. During the loop, maintain a written prefix using `seg` / `seg_shape` and an unwritten suffix using `undef_seg`. Return resources according to actual initialization at exit: a partially written buffer may retain separate regions; folding does not justify claiming that the entire buffer is initialized. Preserve an originally initialized suffix when the interface requires it.
+
+When a return value counts written elements, connect the prefix endpoint to that call's `__return` and check `0 <= __return <= capacity`. Bind exact output contents with the corresponding `seg` or `full`, without repeating its length equation. An input accessed only over `[1, n + 1)` may use `seg` over that interval; this does not establish initialization of element 0. Connect logical list positions to C indices using [§6.2](spec-and-contract-knowledge.md).
+
+For scattered or partial initialization, use mixed resources such as `mixed_full` when supported by the current module. Select two-dimensional interfaces according to the actual contiguous-block or row-pointer layout. Do not infer that a two-dimensional module has `seg` / `shape` from a one-dimensional module, or import another environment's claim that only mixed resources are available. Check actual imports, header declarations, parameters and strategies.
 
 If an offset pointer becomes the main base for later accesses to a suffix, it may be used directly as the base address. If the suffix must still be composed with other intervals of the original array, `seg(p, i, n, suffix)` is usually better.
 

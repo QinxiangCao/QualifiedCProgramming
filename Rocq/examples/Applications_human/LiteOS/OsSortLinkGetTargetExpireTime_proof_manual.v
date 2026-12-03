@@ -13,7 +13,7 @@ Proof.
     intros.
     unfold storesortedLinkNode.
     simpl.
-    Exists targetSortList_pre.
+    Exists targetSortList.
     split_pure_spatial.
     - cancel.
     - dump_pre_spatial.
@@ -34,7 +34,7 @@ Proof.
     intros.
     unfold storesortedLinkNode.
     simpl.
-    Exists targetSortList_pre.
+    Exists targetSortList.
     split_pure_spatial; [ cancel | dump_pre_spatial; reflexivity ].
 Qed.
 
@@ -52,8 +52,8 @@ Proof.
   intros.
   unfold storesortedLinkNode.
   Intros y.
-  apply addr_of_arrow_field_inv in H.
-  rewrite H.
+  apply sortlink_arrow_field_inv_equiv in H.
+  setoid_rewrite H.
   cancel.
   simpl.
   cancel.

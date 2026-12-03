@@ -22,31 +22,16 @@ Proof. Admitted.
 Lemma proof_of_atype_unify_partial_solve_wit_1 : atype_unify_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify_partial_solve_wit_2_pure : atype_unify_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify_partial_solve_wit_2 : atype_unify_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify_partial_solve_wit_3_pure : atype_unify_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify_partial_solve_wit_3 : atype_unify_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify_partial_solve_wit_4_pure : atype_unify_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify_partial_solve_wit_4 : atype_unify_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify_partial_solve_wit_5_pure : atype_unify_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify_partial_solve_wit_5 : atype_unify_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify_partial_solve_wit_6_pure : atype_unify_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify_partial_solve_wit_6 : atype_unify_partial_solve_wit_6.
@@ -58,25 +43,13 @@ Proof. Admitted.
 Lemma proof_of_atype_unify_partial_solve_wit_8 : atype_unify_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify_partial_solve_wit_9_pure : atype_unify_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify_partial_solve_wit_9 : atype_unify_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify_partial_solve_wit_10_pure : atype_unify_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify_partial_solve_wit_10 : atype_unify_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify_partial_solve_wit_11_pure : atype_unify_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify_partial_solve_wit_11 : atype_unify_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify_partial_solve_wit_12_pure : atype_unify_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify_partial_solve_wit_12 : atype_unify_partial_solve_wit_12.
@@ -100,31 +73,16 @@ Proof. Admitted.
 Lemma proof_of_atype_unify1_partial_solve_wit_1 : atype_unify1_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify1_partial_solve_wit_2_pure : atype_unify1_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify1_partial_solve_wit_2 : atype_unify1_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify1_partial_solve_wit_3_pure : atype_unify1_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify1_partial_solve_wit_3 : atype_unify1_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify1_partial_solve_wit_4_pure : atype_unify1_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify1_partial_solve_wit_4 : atype_unify1_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify1_partial_solve_wit_5_pure : atype_unify1_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify1_partial_solve_wit_5 : atype_unify1_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify1_partial_solve_wit_6_pure : atype_unify1_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify1_partial_solve_wit_6 : atype_unify1_partial_solve_wit_6.
@@ -136,25 +94,13 @@ Proof. Admitted.
 Lemma proof_of_atype_unify1_partial_solve_wit_8 : atype_unify1_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify1_partial_solve_wit_9_pure : atype_unify1_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify1_partial_solve_wit_9 : atype_unify1_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify1_partial_solve_wit_10_pure : atype_unify1_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify1_partial_solve_wit_10 : atype_unify1_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify1_partial_solve_wit_11_pure : atype_unify1_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify1_partial_solve_wit_11 : atype_unify1_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify1_partial_solve_wit_12_pure : atype_unify1_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify1_partial_solve_wit_12 : atype_unify1_partial_solve_wit_12.
@@ -256,13 +202,7 @@ Proof. Admitted.
 Lemma proof_of_atype_unify2_partial_solve_wit_1 : atype_unify2_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify2_partial_solve_wit_2_pure : atype_unify2_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify2_partial_solve_wit_2 : atype_unify2_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify2_partial_solve_wit_3_pure : atype_unify2_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_3 : atype_unify2_partial_solve_wit_3.
@@ -271,16 +211,10 @@ Proof. Admitted.
 Lemma proof_of_atype_unify2_partial_solve_wit_4 : atype_unify2_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify2_partial_solve_wit_5_pure : atype_unify2_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify2_partial_solve_wit_5 : atype_unify2_partial_solve_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_6 : atype_unify2_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify2_partial_solve_wit_7_pure : atype_unify2_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_7 : atype_unify2_partial_solve_wit_7.
@@ -289,22 +223,13 @@ Proof. Admitted.
 Lemma proof_of_atype_unify2_partial_solve_wit_8 : atype_unify2_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify2_partial_solve_wit_9_pure : atype_unify2_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify2_partial_solve_wit_9 : atype_unify2_partial_solve_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_10 : atype_unify2_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify2_partial_solve_wit_11_pure : atype_unify2_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify2_partial_solve_wit_11 : atype_unify2_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify2_partial_solve_wit_12_pure : atype_unify2_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_12 : atype_unify2_partial_solve_wit_12.
@@ -316,9 +241,6 @@ Proof. Admitted.
 Lemma proof_of_atype_unify2_partial_solve_wit_14 : atype_unify2_partial_solve_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify2_partial_solve_wit_15_pure : atype_unify2_partial_solve_wit_15_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify2_partial_solve_wit_15 : atype_unify2_partial_solve_wit_15.
 Proof. Admitted.
 
@@ -326,9 +248,6 @@ Lemma proof_of_atype_unify2_partial_solve_wit_16 : atype_unify2_partial_solve_wi
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_17 : atype_unify2_partial_solve_wit_17.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify2_partial_solve_wit_18_pure : atype_unify2_partial_solve_wit_18_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_18 : atype_unify2_partial_solve_wit_18.

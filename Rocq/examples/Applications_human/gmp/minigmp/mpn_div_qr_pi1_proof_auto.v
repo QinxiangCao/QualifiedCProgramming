@@ -340,13 +340,7 @@ Proof. Admitted.
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_6 : mpn_div_qr_pi1_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_7_pure : mpn_div_qr_pi1_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_7 : mpn_div_qr_pi1_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_8_pure : mpn_div_qr_pi1_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_8 : mpn_div_qr_pi1_partial_solve_wit_8.
@@ -382,13 +376,7 @@ Proof. Admitted.
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_18 : mpn_div_qr_pi1_partial_solve_wit_18.
 Proof. Admitted.
 
-Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_19_pure : mpn_div_qr_pi1_partial_solve_wit_19_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_19 : mpn_div_qr_pi1_partial_solve_wit_19.
-Proof. Admitted.
-
-Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_20_pure : mpn_div_qr_pi1_partial_solve_wit_20_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_20 : mpn_div_qr_pi1_partial_solve_wit_20.
@@ -412,13 +400,7 @@ Proof. Admitted.
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_26 : mpn_div_qr_pi1_partial_solve_wit_26.
 Proof. Admitted.
 
-Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_27_pure : mpn_div_qr_pi1_partial_solve_wit_27_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_27 : mpn_div_qr_pi1_partial_solve_wit_27.
-Proof. Admitted.
-
-Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_28_pure : mpn_div_qr_pi1_partial_solve_wit_28_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_div_qr_pi1_partial_solve_wit_28 : mpn_div_qr_pi1_partial_solve_wit_28.

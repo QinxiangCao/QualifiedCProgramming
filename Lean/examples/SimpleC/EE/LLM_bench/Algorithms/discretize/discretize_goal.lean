@@ -9,137 +9,170 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance discretize_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def swap_return_wit_1 : Prop :=
-  forall (l : (List Int)) (n : Int) (arr_pre : Int) (i_pre : Int) (j_pre : Int) (PreH1 : ((0 : Int) <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : ((0 : Int) <= j_pre)) (PreH4 : (j_pre < n)) ,
-  (intArray.full arr_pre n (replace_Znth (j_pre) ((Znth i_pre l (0 : Int))) ((replace_Znth (i_pre) ((Znth j_pre l (0 : Int))) (l)))))
+  forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
+  (intArray.full arr n ((@replace_Znth Int) (j) ((Znth i l (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))))
 |--
-  (intArray.full arr_pre n (replace_Znth (j_pre) ((Znth (i_pre) (l) ((0 : Int)))) ((replace_Znth (i_pre) ((Znth (j_pre) (l) ((0 : Int)))) (l)))))
+  (intArray.full arr n ((@replace_Znth Int) (j) (((@Znth Int) (i) (l) ((0 : Int)))) (((@replace_Znth Int) (i) (((@Znth Int) (j) (l) ((0 : Int)))) (l)))))
 
 noncomputable def swap_partial_solve_wit_1 : Prop :=
-  forall (l : (List Int)) (n : Int) (arr_pre : Int) (i_pre : Int) (j_pre : Int) (PreH1 : ((0 : Int) <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : ((0 : Int) <= j_pre)) (PreH4 : (j_pre < n)) ,
-  (intArray.full arr_pre n l)
+  forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
+  (intArray.full arr n l)
 |--
-  “ ((0 : Int) <= i_pre) ” &&
-  “ (i_pre < n) ” &&
-  “ ((0 : Int) <= j_pre) ” &&
-  “ (j_pre < n) ”
-  &&  (((arr_pre + (i_pre * sizeof(INT)))) # Int |-> ((Znth i_pre l (0 : Int))))
-  ** (intArray.missing_i arr_pre i_pre (0 : Int) n l)
+  “ ((0 : Int) <= i) ” &&
+  “ (i < n) ” &&
+  “ ((0 : Int) <= j) ” &&
+  “ (j < n) ”
+  &&  (((arr + (i * sizeof(INT)))) # Int |-> ((Znth i l (0 : Int))))
+  ** (intArray.missing_i arr i (0 : Int) n l)
 
 noncomputable def swap_partial_solve_wit_2 : Prop :=
-  forall (l : (List Int)) (n : Int) (arr_pre : Int) (i_pre : Int) (j_pre : Int) (PreH1 : ((0 : Int) <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : ((0 : Int) <= j_pre)) (PreH4 : (j_pre < n)) ,
-  (intArray.full arr_pre n l)
+  forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
+  (intArray.full arr n l)
 |--
-  “ ((0 : Int) <= i_pre) ” &&
-  “ (i_pre < n) ” &&
-  “ ((0 : Int) <= j_pre) ” &&
-  “ (j_pre < n) ”
-  &&  (((arr_pre + (j_pre * sizeof(INT)))) # Int |-> ((Znth j_pre l (0 : Int))))
-  ** (intArray.missing_i arr_pre j_pre (0 : Int) n l)
+  “ ((0 : Int) <= i) ” &&
+  “ (i < n) ” &&
+  “ ((0 : Int) <= j) ” &&
+  “ (j < n) ”
+  &&  (((arr + (j * sizeof(INT)))) # Int |-> ((Znth j l (0 : Int))))
+  ** (intArray.missing_i arr j (0 : Int) n l)
 
 noncomputable def swap_partial_solve_wit_3 : Prop :=
-  forall (l : (List Int)) (n : Int) (arr_pre : Int) (i_pre : Int) (j_pre : Int) (PreH1 : ((0 : Int) <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : ((0 : Int) <= j_pre)) (PreH4 : (j_pre < n)) ,
-  (intArray.full arr_pre n l)
+  forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
+  (intArray.full arr n l)
 |--
-  “ ((0 : Int) <= i_pre) ” &&
-  “ (i_pre < n) ” &&
-  “ ((0 : Int) <= j_pre) ” &&
-  “ (j_pre < n) ”
-  &&  (((arr_pre + (i_pre * sizeof(INT)))) # Int |->_)
-  ** (intArray.missing_i arr_pre i_pre (0 : Int) n l)
+  “ ((0 : Int) <= i) ” &&
+  “ (i < n) ” &&
+  “ ((0 : Int) <= j) ” &&
+  “ (j < n) ”
+  &&  (((arr + (i * sizeof(INT)))) # Int |->_)
+  ** (intArray.missing_i arr i (0 : Int) n l)
 
 noncomputable def swap_partial_solve_wit_4 : Prop :=
-  forall (l : (List Int)) (n : Int) (arr_pre : Int) (i_pre : Int) (j_pre : Int) (PreH1 : ((0 : Int) <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : ((0 : Int) <= j_pre)) (PreH4 : (j_pre < n)) ,
-  (intArray.full arr_pre n (replace_Znth (i_pre) ((Znth j_pre l (0 : Int))) (l)))
+  forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
+  (intArray.full arr n ((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))
 |--
-  “ ((0 : Int) <= i_pre) ” &&
-  “ (i_pre < n) ” &&
-  “ ((0 : Int) <= j_pre) ” &&
-  “ (j_pre < n) ”
-  &&  (((arr_pre + (j_pre * sizeof(INT)))) # Int |->_)
-  ** (intArray.missing_i arr_pre j_pre (0 : Int) n (replace_Znth (i_pre) ((Znth j_pre l (0 : Int))) (l)))
+  “ ((0 : Int) <= i) ” &&
+  “ (i < n) ” &&
+  “ ((0 : Int) <= j) ” &&
+  “ (j < n) ”
+  &&  (((arr + (j * sizeof(INT)))) # Int |->_)
+  ** (intArray.missing_i arr j (0 : Int) n ((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))
 
 noncomputable def partition_safety_wit_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (PreH1 : ((0 : Int) <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)) ,
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) ,
+forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)) ,
   ((( &( "i" ) )) # Int |->_)
-  ** (intArray.full arr_pre n_pre l)
-  ** ((( &( "pivot" ) )) # Int |-> ((Znth high_pre l (0 : Int))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  ** (intArray.full arr n l)
+  ** ((( &( "pivot" ) )) # Int |-> ((Znth high l (0 : Int))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
 |--
-  “ ((low_pre - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (low_pre - 1)) ”
+  “ ((low - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (low - 1)) ”
 
 noncomputable def partition_safety_wit_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (PreH1 : ((0 : Int) <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)) ,
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) ,
+forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)) ,
   ((( &( "i" ) )) # Int |->_)
-  ** (intArray.full arr_pre n_pre l)
-  ** ((( &( "pivot" ) )) # Int |-> ((Znth high_pre l (0 : Int))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  ** (intArray.full arr n l)
+  ** ((( &( "pivot" ) )) # Int |-> ((Znth high l (0 : Int))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def partition_safety_wit_3 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n l1)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -148,12 +181,13 @@ noncomputable def partition_safety_wit_3 : Prop :=
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def partition_safety_wit_4 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre (replace_Znth (j) ((Znth ((i + 1)) (l1) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (j) (l1) ((0 : Int)))) (l1)))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n ((@replace_Znth Int) (j) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (j) (l1) ((0 : Int)))) (l1)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -162,12 +196,13 @@ noncomputable def partition_safety_wit_4 : Prop :=
   “ ((INT_MIN) <= (j + 1)) ”
 
 noncomputable def partition_safety_wit_5 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n l1)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -176,38 +211,41 @@ noncomputable def partition_safety_wit_5 : Prop :=
   “ ((INT_MIN) <= (j + 1)) ”
 
 noncomputable def partition_safety_wit_6 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full arr_pre n_pre l1)
+  ** (intArray.full arr n l1)
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def partition_safety_wit_7 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full arr_pre n_pre l1)
+  ** (intArray.full arr n l1)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def partition_safety_wit_8 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre (replace_Znth (high_pre) ((Znth ((i + 1)) (l1) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1) ((0 : Int)))) (l1)))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
 |--
@@ -215,12 +253,13 @@ noncomputable def partition_safety_wit_8 : Prop :=
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def partition_safety_wit_9 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre (replace_Znth (high_pre) ((Znth ((i + 1)) (l1) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1) ((0 : Int)))) (l1)))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
 |--
@@ -229,866 +268,831 @@ noncomputable def partition_safety_wit_9 : Prop :=
 
 noncomputable def partition_entail_wit_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (PreH1 : ((0 : Int) <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l)
+forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) ,
+forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)) ,
+  (intArray.full arr n l)
 |--
   EX l1 : (List Int),
-  “ ((Znth high_pre l (0 : Int)) = (Znth (high_pre) (l) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ ((low_pre - 1) <= (low_pre - 1)) ” &&
-  “ ((low_pre - 1) < low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (partition_scan_inv l l1 low_pre high_pre (Znth high_pre l (0 : Int)) (low_pre - 1) low_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  “ ((Znth high l (0 : Int)) = ((@Znth Int) (high) (l) ((0 : Int)))) ” &&
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ” &&
+  “ ((low - 1) <= (low - 1)) ” &&
+  “ ((low - 1) < low) ” &&
+  “ (low <= high) ” &&
+  “ (partition_scan_inv l l1 low high (Znth high l (0 : Int)) (low - 1) low) ”
+  &&  (intArray.full arr n l1)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (PreH1 : ((0 : Int) <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)) ,
+forall (l : (List Int)) (n : Int) (low : Int) (high : Int) ,
+forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)) ,
   TT && emp 
 |--
-  “ (partition_scan_inv l l low_pre high_pre (Znth high_pre l (0 : Int)) (low_pre - 1) low_pre) ”
+  “ (partition_scan_inv l l low high (Znth high l (0 : Int)) (low - 1) low) ”
   &&  emp
 )
 
 noncomputable def partition_entail_wit_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (PreH1 : ((0 : Int) <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)) ,
-  (partition_scan_inv l l low_pre high_pre (Znth high_pre l (0 : Int)) (low_pre - 1) low_pre)
+  forall (l : (List Int)) (n : Int) (low : Int) (high : Int) ,
+forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)) ,
+  (partition_scan_inv l l low high (Znth high l (0 : Int)) (low - 1) low)
 
 noncomputable def partition_entail_wit_2_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1_2 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre (replace_Znth (j) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (j) (l1_2) ((0 : Int)))) (l1_2)))))
+forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n ((@replace_Znth Int) (j) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (j) (l1) ((0 : Int)))) (l1)))))
 |--
-  EX l1 : (List Int),
-  “ (pivot = (Znth (high_pre) (l) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ ((low_pre - 1) <= (i + 1)) ” &&
+  EX l1_2 : (List Int),
+  “ (pivot = ((@Znth Int) (high) (l) ((0 : Int)))) ” &&
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ” &&
+  “ ((low - 1) <= (i + 1)) ” &&
   “ ((i + 1) < (j + 1)) ” &&
-  “ ((j + 1) <= high_pre) ” &&
-  “ (partition_scan_inv l l1 low_pre high_pre pivot (i + 1) (j + 1)) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  “ ((j + 1) <= high) ” &&
+  “ (partition_scan_inv l l1_2 low high pivot (i + 1) (j + 1)) ”
+  &&  (intArray.full arr n l1_2)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1_2 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
+forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
   TT && emp 
 |--
-  “ (partition_scan_inv l (replace_Znth (j) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (j) (l1_2) ((0 : Int)))) (l1_2)))) low_pre high_pre pivot (i + 1) (j + 1)) ”
+  “ (partition_scan_inv l ((@replace_Znth Int) (j) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (j) (l1) ((0 : Int)))) (l1)))) low high pivot (i + 1) (j + 1)) ”
   &&  emp
 )
 
 noncomputable def partition_entail_wit_2_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1_2 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (partition_scan_inv l (replace_Znth (j) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (j) (l1_2) ((0 : Int)))) (l1_2)))) low_pre high_pre pivot (i + 1) (j + 1))
+  forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (partition_scan_inv l ((@replace_Znth Int) (j) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (j) (l1) ((0 : Int)))) (l1)))) low high pivot (i + 1) (j + 1))
 
 noncomputable def partition_entail_wit_2_2 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1_2 (0 : Int)) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1_2)
+forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n l1)
 |--
-  EX l1 : (List Int),
-  “ (pivot = (Znth (high_pre) (l) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ ((low_pre - 1) <= i) ” &&
+  EX l1_2 : (List Int),
+  “ (pivot = ((@Znth Int) (high) (l) ((0 : Int)))) ” &&
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ” &&
+  “ ((low - 1) <= i) ” &&
   “ (i < (j + 1)) ” &&
-  “ ((j + 1) <= high_pre) ” &&
-  “ (partition_scan_inv l l1 low_pre high_pre pivot i (j + 1)) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  “ ((j + 1) <= high) ” &&
+  “ (partition_scan_inv l l1_2 low high pivot i (j + 1)) ”
+  &&  (intArray.full arr n l1_2)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1_2 (0 : Int)) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
+forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
   TT && emp 
 |--
-  “ (partition_scan_inv l l1_2 low_pre high_pre pivot i (j + 1)) ”
+  “ (partition_scan_inv l l1 low high pivot i (j + 1)) ”
   &&  emp
 )
 
 noncomputable def partition_entail_wit_2_2_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1_2 (0 : Int)) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (partition_scan_inv l l1_2 low_pre high_pre pivot i (j + 1))
+  forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (partition_scan_inv l l1 low high pivot i (j + 1))
 
 noncomputable def partition_return_wit_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2)))))
+forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))))
 |--
-  EX l1 : (List Int),
-  “ (low_pre <= (i + 1)) ” &&
-  “ ((i + 1) <= high_pre) ” &&
-  “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 low_pre high_pre) ” &&
-  “ (partitioned_at l1 low_pre high_pre (i + 1)) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  EX l1_2 : (List Int),
+  “ (low <= (i + 1)) ” &&
+  “ ((i + 1) <= high) ” &&
+  “ (permutation l l1_2) ” &&
+  “ (same_outside_range l l1_2 low high) ” &&
+  “ (partitioned_at l1_2 low high (i + 1)) ”
+  &&  (intArray.full arr n l1_2)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
+forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
   TT && emp 
 |--
-  “ (partitioned_at (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2)))) low_pre high_pre (i + 1)) ” &&
-  “ (same_outside_range l (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2)))) low_pre high_pre) ” &&
-  “ (permutation l (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2))))) ”
+  “ (partitioned_at ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))) low high (i + 1)) ” &&
+  “ (same_outside_range l ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))) low high) ” &&
+  “ (permutation l ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1))))) ”
   &&  emp
 )
 
 noncomputable def partition_return_wit_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (partitioned_at (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2)))) low_pre high_pre (i + 1))
+  forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (partitioned_at ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))) low high (i + 1))
 
 noncomputable def partition_return_wit_1_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (same_outside_range l (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2)))) low_pre high_pre)
+  forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (same_outside_range l ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))) low high)
 
 noncomputable def partition_return_wit_1_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1_2 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j)) ,
-  (permutation l (replace_Znth (high_pre) ((Znth ((i + 1)) (l1_2) ((0 : Int)))) ((replace_Znth ((i + 1)) ((Znth (high_pre) (l1_2) ((0 : Int)))) (l1_2)))))
+  forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (permutation l ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))))
 
 noncomputable def partition_partial_solve_wit_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (PreH1 : ((0 : Int) <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) ,
+forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)) ,
+  (intArray.full arr n l)
 |--
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ”
-  &&  (((arr_pre + (high_pre * sizeof(INT)))) # Int |-> ((Znth high_pre l (0 : Int))))
-  ** (intArray.missing_i arr_pre high_pre (0 : Int) n_pre l)
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ”
+  &&  (((arr + (high * sizeof(INT)))) # Int |-> ((Znth high l (0 : Int))))
+  ** (intArray.missing_i arr high (0 : Int) n l)
 
 noncomputable def partition_partial_solve_wit_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j < high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1)
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j < high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n l1)
 |--
-  “ (j < high_pre) ” &&
-  “ (pivot = (Znth (high_pre) (l) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ ((low_pre - 1) <= i) ” &&
+  “ (j < high) ” &&
+  “ (pivot = ((@Znth Int) (high) (l) ((0 : Int)))) ” &&
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ” &&
+  “ ((low - 1) <= i) ” &&
   “ (i < j) ” &&
-  “ (j <= high_pre) ” &&
-  “ (partition_scan_inv l l1 low_pre high_pre pivot i j) ”
-  &&  (((arr_pre + (j * sizeof(INT)))) # Int |-> ((Znth j l1 (0 : Int))))
-  ** (intArray.missing_i arr_pre j (0 : Int) n_pre l1)
+  “ (j <= high) ” &&
+  “ (partition_scan_inv l l1 low high pivot i j) ”
+  &&  (((arr + (j * sizeof(INT)))) # Int |-> ((Znth j l1 (0 : Int))))
+  ** (intArray.missing_i arr j (0 : Int) n l1)
 
-noncomputable def partition_partial_solve_wit_3_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
-  ** ((( &( "j" ) )) # Int |-> (j))
+noncomputable def partition_partial_solve_wit_3 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n l1)
 |--
   “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) < n_pre) ” &&
+  “ ((i + 1) < n) ” &&
   “ ((0 : Int) <= j) ” &&
-  “ (j < n_pre) ”
-
-noncomputable def partition_partial_solve_wit_3_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH4 : ((0 : Int) <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1)
-|--
-  “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) < n_pre) ” &&
-  “ ((0 : Int) <= j) ” &&
-  “ (j < n_pre) ” &&
+  “ (j < n) ” &&
   “ ((Znth j l1 (0 : Int)) <= pivot) ” &&
-  “ (j < high_pre) ” &&
-  “ (pivot = (Znth (high_pre) (l) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ ((low_pre - 1) <= i) ” &&
+  “ (j < high) ” &&
+  “ (pivot = ((@Znth Int) (high) (l) ((0 : Int)))) ” &&
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ” &&
+  “ ((low - 1) <= i) ” &&
   “ (i < j) ” &&
-  “ (j <= high_pre) ” &&
-  “ (partition_scan_inv l l1 low_pre high_pre pivot i j) ”
-  &&  (intArray.full arr_pre n_pre l1)
+  “ (j <= high) ” &&
+  “ (partition_scan_inv l l1 low high pivot i j) ”
+  &&  (intArray.full arr n l1)
 
-noncomputable def partition_partial_solve_wit_3 : Prop := partition_partial_solve_wit_3_pure -> partition_partial_solve_wit_3_aux
-
-noncomputable def partition_partial_solve_wit_4_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "low" ) )) # Int |-> (low_pre))
-  ** ((( &( "high" ) )) # Int |-> (high_pre))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full arr_pre n_pre l1)
+noncomputable def partition_partial_solve_wit_4 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Int) (high) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j)) ,
+  (intArray.full arr n l1)
 |--
   “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) < n_pre) ” &&
-  “ ((0 : Int) <= high_pre) ” &&
-  “ (high_pre < n_pre) ”
-
-noncomputable def partition_partial_solve_wit_4_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (low_pre : Int) (high_pre : Int) (l1 : (List Int)) (j : Int) (i : Int) (pivot : Int) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) ((0 : Int))))) (PreH3 : ((0 : Int) <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j)) ,
-  (intArray.full arr_pre n_pre l1)
-|--
-  “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) < n_pre) ” &&
-  “ ((0 : Int) <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ (j >= high_pre) ” &&
-  “ (pivot = (Znth (high_pre) (l) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= low_pre) ” &&
-  “ (low_pre <= high_pre) ” &&
-  “ (high_pre < n_pre) ” &&
-  “ ((low_pre - 1) <= i) ” &&
+  “ ((i + 1) < n) ” &&
+  “ ((0 : Int) <= high) ” &&
+  “ (high < n) ” &&
+  “ (j >= high) ” &&
+  “ (pivot = ((@Znth Int) (high) (l) ((0 : Int)))) ” &&
+  “ ((0 : Int) <= low) ” &&
+  “ (low <= high) ” &&
+  “ (high < n) ” &&
+  “ ((low - 1) <= i) ” &&
   “ (i < j) ” &&
-  “ (j <= high_pre) ” &&
-  “ (partition_scan_inv l l1 low_pre high_pre pivot i j) ”
-  &&  (intArray.full arr_pre n_pre l1)
-
-noncomputable def partition_partial_solve_wit_4 : Prop := partition_partial_solve_wit_4_pure -> partition_partial_solve_wit_4_aux
+  “ (j <= high) ” &&
+  “ (partition_scan_inv l l1 low high pivot i j) ”
+  &&  (intArray.full arr n l1)
 
 noncomputable def quicksort_range_safety_wit_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left_pre right_pre)) (PreH6 : (partitioned_at l1 left_pre right_pre retval)) (PreH7 : (left_pre < right_pre)) (PreH8 : ((0 : Int) <= n_pre)) (PreH9 : ((0 : Int) <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left right)) (PreH6 : (partitioned_at l1 left right retval)) (PreH7 : (left < right)) (PreH8 : ((0 : Int) <= n)) (PreH9 : ((0 : Int) <= left)) (PreH10 : ((-1) <= right)) (PreH11 : (right < n)) ,
+  (intArray.full arr n l1)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ ((retval - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval - 1)) ”
 
 noncomputable def quicksort_range_safety_wit_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left_pre right_pre)) (PreH6 : (partitioned_at l1 left_pre right_pre retval)) (PreH7 : (left_pre < right_pre)) (PreH8 : ((0 : Int) <= n_pre)) (PreH9 : ((0 : Int) <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left right)) (PreH6 : (partitioned_at l1 left right retval)) (PreH7 : (left < right)) (PreH8 : ((0 : Int) <= n)) (PreH9 : ((0 : Int) <= left)) (PreH10 : ((-1) <= right)) (PreH11 : (right < n)) ,
+  (intArray.full arr n l1)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def quicksort_range_safety_wit_3 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval >= right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left_pre right_pre)) (PreH7 : (partitioned_at l1 left_pre right_pre retval)) (PreH8 : (left_pre < right_pre)) (PreH9 : ((0 : Int) <= n_pre)) (PreH10 : ((0 : Int) <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval >= right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : (left < right)) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((0 : Int) <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)) ,
+  (intArray.full arr n l1)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ False ”
 
 noncomputable def quicksort_range_safety_wit_4 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (l1_2 : (List Int)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1))) (PreH4 : (sorted_range l1_2 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left_pre right_pre)) (PreH10 : (partitioned_at l1 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_2)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval < right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (intArray.full arr n l1_2)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ ((retval + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval + 1)) ”
 
 noncomputable def quicksort_range_safety_wit_5 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (l1_2 : (List Int)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1))) (PreH4 : (sorted_range l1_2 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left_pre right_pre)) (PreH10 : (partitioned_at l1 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_2)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval < right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (intArray.full arr n l1_2)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def quicksort_range_safety_wit_6 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left_pre right_pre)) (PreH7 : (partitioned_at l1 left_pre right_pre retval)) (PreH8 : (left_pre < right_pre)) (PreH9 : ((0 : Int) <= n_pre)) (PreH10 : ((0 : Int) <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : (left < right)) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((0 : Int) <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)) ,
+  (intArray.full arr n l1)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ ((retval + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval + 1)) ”
 
 noncomputable def quicksort_range_safety_wit_7 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left_pre right_pre)) (PreH7 : (partitioned_at l1 left_pre right_pre retval)) (PreH8 : (left_pre < right_pre)) (PreH9 : ((0 : Int) <= n_pre)) (PreH10 : ((0 : Int) <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : (left < right)) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((0 : Int) <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)) ,
+  (intArray.full arr n l1)
   ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def quicksort_range_return_wit_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (l1_4 : (List Int)) (PreH1 : (permutation l1_3 l1_4)) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_4 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3)) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH7 : (sorted_range l1_3 left_pre (retval - 1))) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2)) (PreH12 : (same_outside_range l l1_2 left_pre right_pre)) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH14 : (left_pre < right_pre)) (PreH15 : ((0 : Int) <= n_pre)) (PreH16 : ((0 : Int) <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_4)
+forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
+forall (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH3 : (sorted_range l1_3 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2)) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH7 : (sorted_range l1_2 left (retval - 1))) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1)) (PreH12 : (same_outside_range l l1 left right)) (PreH13 : (partitioned_at l1 left right retval)) (PreH14 : (left < right)) (PreH15 : ((0 : Int) <= n)) (PreH16 : ((0 : Int) <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)) ,
+  (intArray.full arr n l1_3)
 |--
-  EX l1 : (List Int),
-  “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (sorted_range l1 left_pre right_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  EX l1_4 : (List Int),
+  “ (permutation l l1_4) ” &&
+  “ (same_outside_range l l1_4 left right) ” &&
+  “ (sorted_range l1_4 left right) ”
+  &&  (intArray.full arr n l1_4)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (l1_4 : (List Int)) (PreH1 : (permutation l1_3 l1_4)) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_4 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3)) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH7 : (sorted_range l1_3 left_pre (retval - 1))) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2)) (PreH12 : (same_outside_range l l1_2 left_pre right_pre)) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH14 : (left_pre < right_pre)) (PreH15 : ((0 : Int) <= n_pre)) (PreH16 : ((0 : Int) <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)) ,
+forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
+forall (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH3 : (sorted_range l1_3 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2)) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH7 : (sorted_range l1_2 left (retval - 1))) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1)) (PreH12 : (same_outside_range l l1 left right)) (PreH13 : (partitioned_at l1 left right retval)) (PreH14 : (left < right)) (PreH15 : ((0 : Int) <= n)) (PreH16 : ((0 : Int) <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)) ,
   TT && emp 
 |--
-  “ (sorted_range l1_4 left_pre right_pre) ” &&
-  “ (same_outside_range l l1_4 left_pre right_pre) ” &&
-  “ (permutation l l1_4) ”
+  “ (sorted_range l1_3 left right) ” &&
+  “ (same_outside_range l l1_3 left right) ” &&
+  “ (permutation l l1_3) ”
   &&  emp
 )
 
 noncomputable def quicksort_range_return_wit_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (l1_4 : (List Int)) (PreH1 : (permutation l1_3 l1_4)) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_4 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3)) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH7 : (sorted_range l1_3 left_pre (retval - 1))) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2)) (PreH12 : (same_outside_range l l1_2 left_pre right_pre)) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH14 : (left_pre < right_pre)) (PreH15 : ((0 : Int) <= n_pre)) (PreH16 : ((0 : Int) <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)) ,
-  (sorted_range l1_4 left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
+forall (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH3 : (sorted_range l1_3 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2)) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH7 : (sorted_range l1_2 left (retval - 1))) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1)) (PreH12 : (same_outside_range l l1 left right)) (PreH13 : (partitioned_at l1 left right retval)) (PreH14 : (left < right)) (PreH15 : ((0 : Int) <= n)) (PreH16 : ((0 : Int) <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)) ,
+  (sorted_range l1_3 left right)
 
 noncomputable def quicksort_range_return_wit_1_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (l1_4 : (List Int)) (PreH1 : (permutation l1_3 l1_4)) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_4 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3)) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH7 : (sorted_range l1_3 left_pre (retval - 1))) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2)) (PreH12 : (same_outside_range l l1_2 left_pre right_pre)) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH14 : (left_pre < right_pre)) (PreH15 : ((0 : Int) <= n_pre)) (PreH16 : ((0 : Int) <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)) ,
-  (same_outside_range l l1_4 left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
+forall (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH3 : (sorted_range l1_3 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2)) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH7 : (sorted_range l1_2 left (retval - 1))) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1)) (PreH12 : (same_outside_range l l1 left right)) (PreH13 : (partitioned_at l1 left right retval)) (PreH14 : (left < right)) (PreH15 : ((0 : Int) <= n)) (PreH16 : ((0 : Int) <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)) ,
+  (same_outside_range l l1_3 left right)
 
 noncomputable def quicksort_range_return_wit_1_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (l1_4 : (List Int)) (PreH1 : (permutation l1_3 l1_4)) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_4 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3)) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH7 : (sorted_range l1_3 left_pre (retval - 1))) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2)) (PreH12 : (same_outside_range l l1_2 left_pre right_pre)) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH14 : (left_pre < right_pre)) (PreH15 : ((0 : Int) <= n_pre)) (PreH16 : ((0 : Int) <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)) ,
-  (permutation l l1_4)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
+forall (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH3 : (sorted_range l1_3 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2)) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH7 : (sorted_range l1_2 left (retval - 1))) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1)) (PreH12 : (same_outside_range l l1 left right)) (PreH13 : (partitioned_at l1 left right retval)) (PreH14 : (left < right)) (PreH15 : ((0 : Int) <= n)) (PreH16 : ((0 : Int) <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)) ,
+  (permutation l l1_3)
 
 noncomputable def quicksort_range_return_wit_2 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_3 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_3)
+forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (permutation l1 l1_2)) (PreH2 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH3 : (sorted_range l1_2 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (intArray.full arr n l1_2)
 |--
-  EX l1 : (List Int),
-  “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (sorted_range l1 left_pre right_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  EX l1_3 : (List Int),
+  “ (permutation l l1_3) ” &&
+  “ (same_outside_range l l1_3 left right) ” &&
+  “ (sorted_range l1_3 left right) ”
+  &&  (intArray.full arr n l1_3)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_3 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
+forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (permutation l1 l1_2)) (PreH2 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH3 : (sorted_range l1_2 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
   TT && emp 
 |--
-  “ (sorted_range l1_3 left_pre right_pre) ” &&
-  “ (same_outside_range l l1_3 left_pre right_pre) ” &&
-  “ (permutation l l1_3) ”
+  “ (sorted_range l1_2 left right) ” &&
+  “ (same_outside_range l l1_2 left right) ” &&
+  “ (permutation l l1_2) ”
   &&  emp
 )
 
 noncomputable def quicksort_range_return_wit_2_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_3 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (sorted_range l1_3 left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (permutation l1 l1_2)) (PreH2 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH3 : (sorted_range l1_2 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (sorted_range l1_2 left right)
 
 noncomputable def quicksort_range_return_wit_2_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_3 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (same_outside_range l l1_3 left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (permutation l1 l1_2)) (PreH2 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH3 : (sorted_range l1_2 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (same_outside_range l l1_2 left right)
 
 noncomputable def quicksort_range_return_wit_2_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right_pre)) (PreH3 : (sorted_range l1_3 (retval + 1) right_pre)) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (permutation l l1_3)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (permutation l1 l1_2)) (PreH2 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH3 : (sorted_range l1_2 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (permutation l l1_2)
 
 noncomputable def quicksort_range_return_wit_3 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH4 : (sorted_range l1_3 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_3)
+forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (intArray.full arr n l1_2)
 |--
-  EX l1 : (List Int),
-  “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (sorted_range l1 left_pre right_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  EX l1_3 : (List Int),
+  “ (permutation l l1_3) ” &&
+  “ (same_outside_range l l1_3 left right) ” &&
+  “ (sorted_range l1_3 left right) ”
+  &&  (intArray.full arr n l1_3)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH4 : (sorted_range l1_3 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
+forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
   TT && emp 
 |--
-  “ (sorted_range l1_3 left_pre right_pre) ” &&
-  “ (same_outside_range l l1_3 left_pre right_pre) ” &&
-  “ (permutation l l1_3) ”
+  “ (sorted_range l1_2 left right) ” &&
+  “ (same_outside_range l l1_2 left right) ” &&
+  “ (permutation l l1_2) ”
   &&  emp
 )
 
 noncomputable def quicksort_range_return_wit_3_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH4 : (sorted_range l1_3 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (sorted_range l1_3 left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (sorted_range l1_2 left right)
 
 noncomputable def quicksort_range_return_wit_3_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH4 : (sorted_range l1_3 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (same_outside_range l l1_3 left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (same_outside_range l l1_2 left right)
 
 noncomputable def quicksort_range_return_wit_3_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1_2 : (List Int)) (retval : Int) (l1_3 : (List Int)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1))) (PreH4 : (sorted_range l1_3 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2)) (PreH9 : (same_outside_range l l1_2 left_pre right_pre)) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (permutation l l1_3)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (permutation l l1_2)
 
 noncomputable def quicksort_range_return_wit_4 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre >= right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l)
+forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) ,
+forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)) ,
+  (intArray.full arr n l)
 |--
   EX l1 : (List Int),
   “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (sorted_range l1 left_pre right_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  “ (same_outside_range l l1 left right) ” &&
+  “ (sorted_range l1 left right) ”
+  &&  (intArray.full arr n l1)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre >= right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
+forall (l : (List Int)) (n : Int) (left : Int) (right : Int) ,
+forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)) ,
   TT && emp 
 |--
-  “ (sorted_range l left_pre right_pre) ” &&
-  “ (same_outside_range l l left_pre right_pre) ” &&
+  “ (sorted_range l left right) ” &&
+  “ (same_outside_range l l left right) ” &&
   “ (permutation l l) ”
   &&  emp
 )
 
 noncomputable def quicksort_range_return_wit_4_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre >= right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
-  (sorted_range l left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) ,
+forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)) ,
+  (sorted_range l left right)
 
 noncomputable def quicksort_range_return_wit_4_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre >= right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
-  (same_outside_range l l left_pre right_pre)
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) ,
+forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)) ,
+  (same_outside_range l l left right)
 
 noncomputable def quicksort_range_return_wit_4_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre >= right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
+  forall (l : (List Int)) (n : Int) (left : Int) (right : Int) ,
+forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)) ,
   (permutation l l)
 
-noncomputable def quicksort_range_partial_solve_wit_1_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre < right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
-  ((( &( "p" ) )) # Int |->_)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
-  ** (intArray.full arr_pre n_pre l)
+noncomputable def quicksort_range_partial_solve_wit_1 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) ,
+forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)) ,
+  (intArray.full arr n l)
 |--
-  “ ((0 : Int) <= left_pre) ” &&
-  “ (left_pre <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
+  “ ((0 : Int) <= left) ” &&
+  “ (left <= right) ” &&
+  “ (right < n) ” &&
+  “ (left < right) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ ((0 : Int) <= left) ” &&
+  “ ((-1) <= right) ” &&
+  “ (right < n) ”
+  &&  (intArray.full arr n l)
 
-noncomputable def quicksort_range_partial_solve_wit_1_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (PreH1 : (left_pre < right_pre)) (PreH2 : ((0 : Int) <= n_pre)) (PreH3 : ((0 : Int) <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l)
+noncomputable def quicksort_range_partial_solve_wit_2 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left right)) (PreH6 : (partitioned_at l1 left right retval)) (PreH7 : (left < right)) (PreH8 : ((0 : Int) <= n)) (PreH9 : ((0 : Int) <= left)) (PreH10 : ((-1) <= right)) (PreH11 : (right < n)) ,
+  (intArray.full arr n l1)
 |--
-  “ ((0 : Int) <= left_pre) ” &&
-  “ (left_pre <= right_pre) ” &&
-  “ (right_pre < n_pre) ” &&
-  “ (left_pre < right_pre) ” &&
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= left_pre) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
-  &&  (intArray.full arr_pre n_pre l)
-
-noncomputable def quicksort_range_partial_solve_wit_1 : Prop := quicksort_range_partial_solve_wit_1_pure -> quicksort_range_partial_solve_wit_1_aux
-
-noncomputable def quicksort_range_partial_solve_wit_2_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left_pre right_pre)) (PreH6 : (partitioned_at l1 left_pre right_pre retval)) (PreH7 : (left_pre < right_pre)) (PreH8 : ((0 : Int) <= n_pre)) (PreH9 : ((0 : Int) <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
-  ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
-|--
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= left_pre) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ ((0 : Int) <= left) ” &&
   “ ((-1) <= (retval - 1)) ” &&
-  “ ((retval - 1) < n_pre) ”
-
-noncomputable def quicksort_range_partial_solve_wit_2_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1)) (PreH5 : (same_outside_range l l1 left_pre right_pre)) (PreH6 : (partitioned_at l1 left_pre right_pre retval)) (PreH7 : (left_pre < right_pre)) (PreH8 : ((0 : Int) <= n_pre)) (PreH9 : ((0 : Int) <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
-|--
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= left_pre) ” &&
-  “ ((-1) <= (retval - 1)) ” &&
-  “ ((retval - 1) < n_pre) ” &&
-  “ (retval > left_pre) ” &&
-  “ (left_pre <= retval) ” &&
-  “ (retval <= right_pre) ” &&
+  “ ((retval - 1) < n) ” &&
+  “ (retval > left) ” &&
+  “ (left <= retval) ” &&
+  “ (retval <= right) ” &&
   “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (partitioned_at l1 left_pre right_pre retval) ” &&
-  “ (left_pre < right_pre) ” &&
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= left_pre) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
+  “ (same_outside_range l l1 left right) ” &&
+  “ (partitioned_at l1 left right retval) ” &&
+  “ (left < right) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ ((0 : Int) <= left) ” &&
+  “ ((-1) <= right) ” &&
+  “ (right < n) ”
+  &&  (intArray.full arr n l1)
 
-noncomputable def quicksort_range_partial_solve_wit_2 : Prop := quicksort_range_partial_solve_wit_2_pure -> quicksort_range_partial_solve_wit_2_aux
-
-noncomputable def quicksort_range_partial_solve_wit_3_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (l1_2 : (List Int)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1))) (PreH4 : (sorted_range l1_2 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left_pre right_pre)) (PreH10 : (partitioned_at l1 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_2)
-  ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+noncomputable def quicksort_range_partial_solve_wit_3 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
+forall (PreH1 : (retval < right)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (sorted_range l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : (left < right)) (PreH12 : ((0 : Int) <= n)) (PreH13 : ((0 : Int) <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)) ,
+  (intArray.full arr n l1_2)
 |--
-  “ ((0 : Int) <= n_pre) ” &&
+  “ ((0 : Int) <= n) ” &&
   “ ((0 : Int) <= (retval + 1)) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
-
-noncomputable def quicksort_range_partial_solve_wit_3_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (l1_2 : (List Int)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1))) (PreH4 : (sorted_range l1_2 left_pre (retval - 1))) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1)) (PreH9 : (same_outside_range l l1 left_pre right_pre)) (PreH10 : (partitioned_at l1 left_pre right_pre retval)) (PreH11 : (left_pre < right_pre)) (PreH12 : ((0 : Int) <= n_pre)) (PreH13 : ((0 : Int) <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1_2)
-|--
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= (retval + 1)) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ” &&
-  “ (retval < right_pre) ” &&
+  “ ((-1) <= right) ” &&
+  “ (right < n) ” &&
+  “ (retval < right) ” &&
   “ (permutation l1 l1_2) ” &&
-  “ (same_outside_range l1 l1_2 left_pre (retval - 1)) ” &&
-  “ (sorted_range l1_2 left_pre (retval - 1)) ” &&
-  “ (retval > left_pre) ” &&
-  “ (left_pre <= retval) ” &&
-  “ (retval <= right_pre) ” &&
+  “ (same_outside_range l1 l1_2 left (retval - 1)) ” &&
+  “ (sorted_range l1_2 left (retval - 1)) ” &&
+  “ (retval > left) ” &&
+  “ (left <= retval) ” &&
+  “ (retval <= right) ” &&
   “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (partitioned_at l1 left_pre right_pre retval) ” &&
-  “ (left_pre < right_pre) ” &&
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= left_pre) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
-  &&  (intArray.full arr_pre n_pre l1_2)
+  “ (same_outside_range l l1 left right) ” &&
+  “ (partitioned_at l1 left right retval) ” &&
+  “ (left < right) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ ((0 : Int) <= left) ” &&
+  “ ((-1) <= right) ” &&
+  “ (right < n) ”
+  &&  (intArray.full arr n l1_2)
 
-noncomputable def quicksort_range_partial_solve_wit_3 : Prop := quicksort_range_partial_solve_wit_3_pure -> quicksort_range_partial_solve_wit_3_aux
-
-noncomputable def quicksort_range_partial_solve_wit_4_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left_pre right_pre)) (PreH7 : (partitioned_at l1 left_pre right_pre retval)) (PreH8 : (left_pre < right_pre)) (PreH9 : ((0 : Int) <= n_pre)) (PreH10 : ((0 : Int) <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
-  ** ((( &( "p" ) )) # Int |-> (retval))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "left" ) )) # Int |-> (left_pre))
-  ** ((( &( "right" ) )) # Int |-> (right_pre))
+noncomputable def quicksort_range_partial_solve_wit_4 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
+forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : (left < right)) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((0 : Int) <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)) ,
+  (intArray.full arr n l1)
 |--
-  “ ((0 : Int) <= n_pre) ” &&
+  “ ((0 : Int) <= n) ” &&
   “ ((0 : Int) <= (retval + 1)) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
-
-noncomputable def quicksort_range_partial_solve_wit_4_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (left_pre : Int) (right_pre : Int) (l1 : (List Int)) (retval : Int) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1)) (PreH6 : (same_outside_range l l1 left_pre right_pre)) (PreH7 : (partitioned_at l1 left_pre right_pre retval)) (PreH8 : (left_pre < right_pre)) (PreH9 : ((0 : Int) <= n_pre)) (PreH10 : ((0 : Int) <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)) ,
-  (intArray.full arr_pre n_pre l1)
-|--
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= (retval + 1)) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ” &&
-  “ (retval < right_pre) ” &&
-  “ (retval <= left_pre) ” &&
-  “ (left_pre <= retval) ” &&
-  “ (retval <= right_pre) ” &&
+  “ ((-1) <= right) ” &&
+  “ (right < n) ” &&
+  “ (retval < right) ” &&
+  “ (retval <= left) ” &&
+  “ (left <= retval) ” &&
+  “ (retval <= right) ” &&
   “ (permutation l l1) ” &&
-  “ (same_outside_range l l1 left_pre right_pre) ” &&
-  “ (partitioned_at l1 left_pre right_pre retval) ” &&
-  “ (left_pre < right_pre) ” &&
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= left_pre) ” &&
-  “ ((-1) <= right_pre) ” &&
-  “ (right_pre < n_pre) ”
-  &&  (intArray.full arr_pre n_pre l1)
-
-noncomputable def quicksort_range_partial_solve_wit_4 : Prop := quicksort_range_partial_solve_wit_4_pure -> quicksort_range_partial_solve_wit_4_aux
+  “ (same_outside_range l l1 left right) ” &&
+  “ (partitioned_at l1 left right retval) ” &&
+  “ (left < right) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ ((0 : Int) <= left) ” &&
+  “ ((-1) <= right) ” &&
+  “ (right < n) ”
+  &&  (intArray.full arr n l1)
 
 noncomputable def int_array_quicksort_safety_wit_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full arr n l)
 |--
-  “ ((n_pre - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (n_pre - 1)) ”
+  “ ((n - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (n - 1)) ”
 
 noncomputable def int_array_quicksort_safety_wit_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full arr n l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def int_array_quicksort_safety_wit_3 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full arr n l)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def int_array_quicksort_return_wit_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (l1_2 : (List Int)) (PreH1 : (permutation l l1_2)) (PreH2 : (same_outside_range l l1_2 (0 : Int) (n_pre - 1))) (PreH3 : (sorted_range l1_2 (0 : Int) (n_pre - 1))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 50000)) ,
-  (intArray.full arr_pre n_pre l1_2)
+forall (l : (List Int)) (arr : Int) (n : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation l l1)) (PreH2 : (same_outside_range l l1 (0 : Int) (n - 1))) (PreH3 : (sorted_range l1 (0 : Int) (n - 1))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) ,
+  (intArray.full arr n l1)
 |--
-  EX l1 : (List Int),
-  “ (permutation l l1) ” &&
-  “ (increasing l1) ”
-  &&  (intArray.full arr_pre n_pre l1)
-) \/
+  EX l1_2 : (List Int),
+  “ (permutation l l1_2) ” &&
+  “ (increasing l1_2) ”
+  &&  (intArray.full arr n l1_2)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (l1_2 : (List Int)) (PreH1 : (permutation l l1_2)) (PreH2 : (same_outside_range l l1_2 (0 : Int) (n_pre - 1))) (PreH3 : (sorted_range l1_2 (0 : Int) (n_pre - 1))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 50000)) ,
+forall (l : (List Int)) (n : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation l l1)) (PreH2 : (same_outside_range l l1 (0 : Int) (n - 1))) (PreH3 : (sorted_range l1 (0 : Int) (n - 1))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) ,
   TT && emp 
 |--
-  “ (increasing l1_2) ”
+  “ (increasing l1) ”
   &&  emp
 )
 
 noncomputable def int_array_quicksort_return_wit_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (l1_2 : (List Int)) (PreH1 : (permutation l l1_2)) (PreH2 : (same_outside_range l l1_2 (0 : Int) (n_pre - 1))) (PreH3 : (sorted_range l1_2 (0 : Int) (n_pre - 1))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 50000)) ,
-  (increasing l1_2)
+  forall (l : (List Int)) (n : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation l l1)) (PreH2 : (same_outside_range l l1 (0 : Int) (n - 1))) (PreH3 : (sorted_range l1 (0 : Int) (n - 1))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) ,
+  (increasing l1)
 
-noncomputable def int_array_quicksort_partial_solve_wit_1_pure : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+noncomputable def int_array_quicksort_partial_solve_wit_1 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  (intArray.full arr n l)
 |--
-  “ ((0 : Int) <= n_pre) ” &&
+  “ ((0 : Int) <= n) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((-1) <= (n_pre - 1)) ” &&
-  “ ((n_pre - 1) < n_pre) ”
-
-noncomputable def int_array_quicksort_partial_solve_wit_1_aux : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  (intArray.full arr_pre n_pre l)
-|--
-  “ ((0 : Int) <= n_pre) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((-1) <= (n_pre - 1)) ” &&
-  “ ((n_pre - 1) < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ”
-  &&  (intArray.full arr_pre n_pre l)
-
-noncomputable def int_array_quicksort_partial_solve_wit_1 : Prop := int_array_quicksort_partial_solve_wit_1_pure -> int_array_quicksort_partial_solve_wit_1_aux
+  “ ((-1) <= (n - 1)) ” &&
+  “ ((n - 1) < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ”
+  &&  (intArray.full arr n l)
 
 noncomputable def discretize_safety_wit_1 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
   ((( &( "i" ) )) # Int |->_)
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** (intArray.full src_pre n_pre src_l)
-  ** (intArray.undef_full dest_map_pre n_pre)
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** (intArray.full src n src_l)
+  ** (intArray.undef_full dest_map n)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def discretize_safety_wit_2 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full dest_map_pre (i + 1) ((sublist ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))))
-  ** (intArray.undef_seg dest_map_pre (i + 1) n_pre)
-  ** (intArray.full src_pre n_pre src_l)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full dest_map (i + 1) (((@sublist Int) ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg dest_map (i + 1) n)
+  ** (intArray.full src n src_l)
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def discretize_safety_wit_3 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (l1 : (List Int)) (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)) ,
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) ,
   ((( &( "slow" ) )) # Int |->_)
-  ** (intArray.full dest_map_pre n_pre l1)
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full src_pre n_pre src_l)
+  ** (intArray.full dest_map n l1)
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full src n src_l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def discretize_safety_wit_4 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (l1 : (List Int)) (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)) ,
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) ,
   ((( &( "fast" ) )) # Int |->_)
   ** ((( &( "slow" ) )) # Int |-> ((0 : Int)))
-  ** (intArray.full dest_map_pre n_pre l1)
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full src_pre n_pre src_l)
+  ** (intArray.full dest_map n l1)
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full src n src_l)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def discretize_safety_wit_5 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full dest_map_pre n_pre cur_l)
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n cur_l)
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "slow" ) )) # Int |-> (slow))
   ** ((( &( "fast" ) )) # Int |-> (fast))
-  ** (intArray.full src_pre n_pre src_l)
+  ** (intArray.full src n src_l)
 |--
   “ ((slow + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (slow + 1)) ”
 
 noncomputable def discretize_safety_wit_6 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full dest_map_pre n_pre (replace_Znth ((slow + 1)) ((Znth fast cur_l (0 : Int))) (cur_l)))
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n ((@replace_Znth Int) ((slow + 1)) ((Znth fast cur_l (0 : Int))) (cur_l)))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "slow" ) )) # Int |-> ((slow + 1)))
   ** ((( &( "fast" ) )) # Int |-> (fast))
-  ** (intArray.full src_pre n_pre src_l)
+  ** (intArray.full src n src_l)
 |--
   “ ((fast + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (fast + 1)) ”
 
 noncomputable def discretize_safety_wit_7 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l (0 : Int)) = (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full dest_map_pre n_pre cur_l)
-  ** ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) = (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n cur_l)
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "slow" ) )) # Int |-> (slow))
   ** ((( &( "fast" ) )) # Int |-> (fast))
-  ** (intArray.full src_pre n_pre src_l)
+  ** (intArray.full src n src_l)
 |--
   “ ((fast + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (fast + 1)) ”
 
 noncomputable def discretize_safety_wit_8 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "slow" ) )) # Int |-> (slow))
-  ** (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
+  ** (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l)
 |--
   “ ((slow + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (slow + 1)) ”
 
 noncomputable def discretize_safety_wit_9 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "slow" ) )) # Int |-> (slow))
-  ** (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
+  ** (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def discretize_entail_wit_1 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.undef_full dest_map_pre n_pre)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  (intArray.full src n src_l)
+  ** (intArray.undef_full dest_map n)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n_pre) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre (0 : Int) (sublist ((0 : Int)) ((0 : Int)) (src_l)))
-  ** (intArray.undef_seg dest_map_pre (0 : Int) n_pre)
-) \/
+  “ ((0 : Int) <= n) ”
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map (0 : Int) ((@sublist Int) ((0 : Int)) ((0 : Int)) (src_l)))
+  ** (intArray.undef_seg dest_map (0 : Int) n)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
+forall (src_l : (List Int)) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
   TT && emp 
 |--
-  “ ((sublist ((0 : Int)) ((0 : Int)) (src_l)) = (@List.nil Int)) ”
+  “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (src_l)) = (@List.nil Int)) ”
   &&  emp
 )
 
 noncomputable def discretize_entail_wit_1_split_goal_1 : Prop :=
-  forall (src_l : (List Int)) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  ((sublist ((0 : Int)) ((0 : Int)) (src_l)) = (@List.nil Int))
+  forall (src_l : (List Int)) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  (((@sublist Int) ((0 : Int)) ((0 : Int)) (src_l)) = (@List.nil Int))
 
 noncomputable def discretize_entail_wit_2 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full dest_map_pre (i + 1) ((sublist ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))))
-  ** (intArray.undef_seg dest_map_pre (i + 1) n_pre)
-  ** (intArray.full src_pre n_pre src_l)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full dest_map (i + 1) (((@sublist Int) ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg dest_map (i + 1) n)
+  ** (intArray.full src n src_l)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= n_pre) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre (i + 1) (sublist ((0 : Int)) ((i + 1)) (src_l)))
-  ** (intArray.undef_seg dest_map_pre (i + 1) n_pre)
-) \/
+  “ ((i + 1) <= n) ”
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map (i + 1) ((@sublist Int) ((0 : Int)) ((i + 1)) (src_l)))
+  ** (intArray.undef_seg dest_map (i + 1) n)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
+forall (src_l : (List Int)) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
   TT && emp 
 |--
-  “ (((sublist ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))) = (sublist ((0 : Int)) ((i + 1)) (src_l))) ”
+  “ ((((@sublist Int) ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))) = ((@sublist Int) ((0 : Int)) ((i + 1)) (src_l))) ”
   &&  emp
 )
 
 noncomputable def discretize_entail_wit_2_split_goal_1 : Prop :=
-  forall (src_l : (List Int)) (n_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (((sublist ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))) = (sublist ((0 : Int)) ((i + 1)) (src_l)))
+  forall (src_l : (List Int)) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  ((((@sublist Int) ((0 : Int)) (i) (src_l)) ++ ((Znth i src_l (0 : Int)) :: (@List.nil Int))) = ((@sublist Int) ((0 : Int)) ((i + 1)) (src_l)))
 
 noncomputable def discretize_entail_wit_3 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
-  ** (intArray.undef_seg dest_map_pre i n_pre)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full src n src_l)
+  ** (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
+  ** (intArray.undef_seg dest_map i n)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre src_l)
-) \/
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ”
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map n src_l)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
+forall (src_l : (List Int)) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
 |--
-  (intArray.full dest_map_pre n_pre src_l)
+  (intArray.full dest_map n src_l)
 )
 
 noncomputable def discretize_entail_wit_3_split_goal_spatial : Prop :=
-  forall (src_l : (List Int)) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
+  forall (src_l : (List Int)) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
 |--
-  (intArray.full dest_map_pre n_pre src_l)
+  (intArray.full dest_map n src_l)
 
 noncomputable def discretize_entail_wit_4 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (l1 : (List Int)) (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)) ,
-  (intArray.full dest_map_pre n_pre l1)
-  ** (intArray.full src_pre n_pre src_l)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) ,
+  (intArray.full dest_map n l1)
+  ** (intArray.full src n src_l)
 |--
   EX sorted_l : (List Int), EX cur_l : (List Int),
-  “ (n_pre <= 50000) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
   “ ((0 : Int) < 1) ” &&
   “ (1 <= 1) ” &&
-  “ (1 <= n_pre) ” &&
+  “ (1 <= n) ” &&
   “ (dedup_scan_inv src_l sorted_l cur_l (0 : Int) 1) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
-) \/
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (l1 : (List Int)) (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)) ,
+forall (src_l : (List Int)) (n : Int) (l1 : (List Int)) ,
+forall (PreH1 : (permutation src_l l1)) (PreH2 : (increasing l1)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) ,
   TT && emp 
 |--
   EX sorted_l : (List Int),
@@ -1101,74 +1105,80 @@ forall (src_l : (List Int)) (n_pre : Int) (l1 : (List Int)) (PreH1 : (permutatio
 
 noncomputable def discretize_entail_wit_5_1 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l_2 : (List Int)) (cur_l_2 : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l_2 (0 : Int)) ≠ (Znth slow cur_l_2 (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast)) ,
-  (intArray.full dest_map_pre n_pre (replace_Znth ((slow + 1)) ((Znth fast cur_l_2 (0 : Int))) (cur_l_2)))
-  ** (intArray.full src_pre n_pre src_l)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n ((@replace_Znth Int) ((slow + 1)) ((Znth fast cur_l (0 : Int))) (cur_l)))
+  ** (intArray.full src n src_l)
 |--
-  EX sorted_l : (List Int), EX cur_l : (List Int),
-  “ (n_pre <= 50000) ” &&
+  EX sorted_l_2 : (List Int), EX cur_l_2 : (List Int),
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= (slow + 1)) ” &&
   “ ((slow + 1) < (fast + 1)) ” &&
   “ (1 <= (fast + 1)) ” &&
-  “ ((fast + 1) <= n_pre) ” &&
-  “ (dedup_scan_inv src_l sorted_l cur_l (slow + 1) (fast + 1)) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
-) \/
+  “ ((fast + 1) <= n) ” &&
+  “ (dedup_scan_inv src_l sorted_l_2 cur_l_2 (slow + 1) (fast + 1)) ”
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l_2)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (sorted_l_2 : (List Int)) (cur_l_2 : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l_2 (0 : Int)) ≠ (Znth slow cur_l_2 (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast)) ,
+forall (src_l : (List Int)) (n : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
   TT && emp 
 |--
-  EX sorted_l : (List Int),
+  EX sorted_l_2 : (List Int),
   “ ((0 : Int) <= (slow + 1)) ” &&
   “ ((slow + 1) < (fast + 1)) ” &&
   “ (1 <= (fast + 1)) ” &&
-  “ ((fast + 1) <= n_pre) ” &&
-  “ (dedup_scan_inv src_l sorted_l (replace_Znth ((slow + 1)) ((Znth fast cur_l_2 (0 : Int))) (cur_l_2)) (slow + 1) (fast + 1)) ”
+  “ ((fast + 1) <= n) ” &&
+  “ (dedup_scan_inv src_l sorted_l_2 ((@replace_Znth Int) ((slow + 1)) ((Znth fast cur_l (0 : Int))) (cur_l)) (slow + 1) (fast + 1)) ”
   &&  emp
 )
 
 noncomputable def discretize_entail_wit_5_2 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l_2 : (List Int)) (cur_l_2 : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l_2 (0 : Int)) = (Znth slow cur_l_2 (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast)) ,
-  (intArray.full dest_map_pre n_pre cur_l_2)
-  ** (intArray.full src_pre n_pre src_l)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) = (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n cur_l)
+  ** (intArray.full src n src_l)
 |--
-  EX sorted_l : (List Int), EX cur_l : (List Int),
-  “ (n_pre <= 50000) ” &&
+  EX sorted_l_2 : (List Int), EX cur_l_2 : (List Int),
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= slow) ” &&
   “ (slow < (fast + 1)) ” &&
   “ (1 <= (fast + 1)) ” &&
-  “ ((fast + 1) <= n_pre) ” &&
-  “ (dedup_scan_inv src_l sorted_l cur_l slow (fast + 1)) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
-) \/
+  “ ((fast + 1) <= n) ” &&
+  “ (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow (fast + 1)) ”
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l_2)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (sorted_l_2 : (List Int)) (cur_l_2 : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l_2 (0 : Int)) = (Znth slow cur_l_2 (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast)) ,
+forall (src_l : (List Int)) (n : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) = (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
   TT && emp 
 |--
-  EX sorted_l : (List Int),
+  EX sorted_l_2 : (List Int),
   “ (slow < (fast + 1)) ” &&
   “ (1 <= (fast + 1)) ” &&
-  “ ((fast + 1) <= n_pre) ” &&
-  “ (dedup_scan_inv src_l sorted_l cur_l_2 slow (fast + 1)) ”
+  “ ((fast + 1) <= n) ” &&
+  “ (dedup_scan_inv src_l sorted_l_2 cur_l slow (fast + 1)) ”
   &&  emp
 )
 
 noncomputable def discretize_return_wit_1 : Prop :=
   (
-forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
+forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l)
 |--
   EX out_l : (List Int),
   “ (discretize_result src_l out_l (slow + 1)) ”
-  &&  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre out_l)
-) \/
+  &&  (intArray.full src n src_l)
+  ** (intArray.full dest_map n out_l)
+) ∨
 (
-forall (src_l : (List Int)) (n_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+forall (src_l : (List Int)) (n : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
   TT && emp 
 |--
   “ (discretize_result src_l cur_l (slow + 1)) ”
@@ -1176,300 +1186,309 @@ forall (src_l : (List Int)) (n_pre : Int) (sorted_l : (List Int)) (cur_l : (List
 )
 
 noncomputable def discretize_return_wit_1_split_goal_1 : Prop :=
-  forall (src_l : (List Int)) (n_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  forall (src_l : (List Int)) (n : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
   (discretize_result src_l cur_l (slow + 1))
 
 noncomputable def discretize_partial_solve_wit_1 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
-  ** (intArray.undef_seg dest_map_pre i n_pre)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full src n src_l)
+  ** (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
+  ** (intArray.undef_seg dest_map i n)
 |--
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i <= n_pre) ”
-  &&  (((src_pre + (i * sizeof(INT)))) # Int |-> ((Znth i src_l (0 : Int))))
-  ** (intArray.missing_i src_pre i (0 : Int) n_pre src_l)
-  ** (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
-  ** (intArray.undef_seg dest_map_pre i n_pre)
+  “ (i <= n) ”
+  &&  (((src + (i * sizeof(INT)))) # Int |-> ((Znth i src_l (0 : Int))))
+  ** (intArray.missing_i src i (0 : Int) n src_l)
+  ** (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
+  ** (intArray.undef_seg dest_map i n)
 
 noncomputable def discretize_partial_solve_wit_2 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n_pre)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
-  ** (intArray.undef_seg dest_map_pre i n_pre)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (intArray.full src n src_l)
+  ** (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
+  ** (intArray.undef_seg dest_map i n)
 |--
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i <= n_pre) ”
-  &&  (((dest_map_pre + (i * sizeof(INT)))) # Int |->_)
-  ** (intArray.undef_seg dest_map_pre (i + 1) n_pre)
-  ** (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre i (sublist ((0 : Int)) (i) (src_l)))
+  “ (i <= n) ”
+  &&  (((dest_map + (i * sizeof(INT)))) # Int |->_)
+  ** (intArray.undef_seg dest_map (i + 1) n)
+  ** (intArray.full src n src_l)
+  ** (intArray.full dest_map i ((@sublist Int) ((0 : Int)) (i) (src_l)))
 
-noncomputable def discretize_partial_solve_wit_3_pure : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  ((( &( "src" ) )) # Ptr |-> (src_pre))
-  ** ((( &( "dest_map" ) )) # Ptr |-> (dest_map_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre src_l)
+noncomputable def discretize_partial_solve_wit_3 : Prop :=
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) ,
+  (intArray.full src n src_l)
+  ** (intArray.full dest_map n src_l)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ”
-
-noncomputable def discretize_partial_solve_wit_3_aux : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre src_l)
-|--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 50000) ”
-  &&  (intArray.full dest_map_pre n_pre src_l)
-  ** (intArray.full src_pre n_pre src_l)
-
-noncomputable def discretize_partial_solve_wit_3 : Prop := discretize_partial_solve_wit_3_pure -> discretize_partial_solve_wit_3_aux
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 50000) ”
+  &&  (intArray.full dest_map n src_l)
+  ** (intArray.full src n src_l)
 
 noncomputable def discretize_partial_solve_wit_4 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast < n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full src_pre n_pre src_l)
-  ** (intArray.full dest_map_pre n_pre cur_l)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast < n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full src n src_l)
+  ** (intArray.full dest_map n cur_l)
 |--
-  “ (fast < n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (fast < n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= slow) ” &&
   “ (slow < fast) ” &&
   “ (1 <= fast) ” &&
-  “ (fast <= n_pre) ” &&
+  “ (fast <= n) ” &&
   “ (dedup_scan_inv src_l sorted_l cur_l slow fast) ”
-  &&  (((dest_map_pre + (fast * sizeof(INT)))) # Int |-> ((Znth fast cur_l (0 : Int))))
-  ** (intArray.missing_i dest_map_pre fast (0 : Int) n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  &&  (((dest_map + (fast * sizeof(INT)))) # Int |-> ((Znth fast cur_l (0 : Int))))
+  ** (intArray.missing_i dest_map fast (0 : Int) n cur_l)
+  ** (intArray.full src n src_l)
 
 noncomputable def discretize_partial_solve_wit_5 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : (fast < n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full dest_map_pre n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : (fast < n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n cur_l)
+  ** (intArray.full src n src_l)
 |--
-  “ (fast < n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (fast < n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= slow) ” &&
   “ (slow < fast) ” &&
   “ (1 <= fast) ” &&
-  “ (fast <= n_pre) ” &&
+  “ (fast <= n) ” &&
   “ (dedup_scan_inv src_l sorted_l cur_l slow fast) ”
-  &&  (((dest_map_pre + (slow * sizeof(INT)))) # Int |-> ((Znth slow cur_l (0 : Int))))
-  ** (intArray.missing_i dest_map_pre slow (0 : Int) n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  &&  (((dest_map + (slow * sizeof(INT)))) # Int |-> ((Znth slow cur_l (0 : Int))))
+  ** (intArray.missing_i dest_map slow (0 : Int) n cur_l)
+  ** (intArray.full src n src_l)
 
 noncomputable def discretize_partial_solve_wit_6 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full dest_map_pre n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n cur_l)
+  ** (intArray.full src n src_l)
 |--
   “ ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int))) ” &&
-  “ (fast < n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (fast < n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= slow) ” &&
   “ (slow < fast) ” &&
   “ (1 <= fast) ” &&
-  “ (fast <= n_pre) ” &&
+  “ (fast <= n) ” &&
   “ (dedup_scan_inv src_l sorted_l cur_l slow fast) ”
-  &&  (((dest_map_pre + (fast * sizeof(INT)))) # Int |-> ((Znth fast cur_l (0 : Int))))
-  ** (intArray.missing_i dest_map_pre fast (0 : Int) n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  &&  (((dest_map + (fast * sizeof(INT)))) # Int |-> ((Znth fast cur_l (0 : Int))))
+  ** (intArray.missing_i dest_map fast (0 : Int) n cur_l)
+  ** (intArray.full src n src_l)
 
 noncomputable def discretize_partial_solve_wit_7 : Prop :=
-  forall (src_l : (List Int)) (src_pre : Int) (n_pre : Int) (dest_map_pre : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (fast : Int) (slow : Int) (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
-  (intArray.full dest_map_pre n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  forall (src_l : (List Int)) (src : Int) (n : Int) (dest_map : Int) (sorted_l : (List Int)) (cur_l : (List Int)) (slow : Int) (fast : Int) ,
+forall (PreH1 : ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int)))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast)) ,
+  (intArray.full dest_map n cur_l)
+  ** (intArray.full src n src_l)
 |--
   “ ((Znth fast cur_l (0 : Int)) ≠ (Znth slow cur_l (0 : Int))) ” &&
-  “ (fast < n_pre) ” &&
-  “ (n_pre <= 50000) ” &&
+  “ (fast < n) ” &&
+  “ (n <= 50000) ” &&
   “ ((0 : Int) <= slow) ” &&
   “ (slow < fast) ” &&
   “ (1 <= fast) ” &&
-  “ (fast <= n_pre) ” &&
+  “ (fast <= n) ” &&
   “ (dedup_scan_inv src_l sorted_l cur_l slow fast) ”
-  &&  (((dest_map_pre + ((slow + 1) * sizeof(INT)))) # Int |->_)
-  ** (intArray.missing_i dest_map_pre (slow + 1) (0 : Int) n_pre cur_l)
-  ** (intArray.full src_pre n_pre src_l)
+  &&  (((dest_map + ((slow + 1) * sizeof(INT)))) # Int |->_)
+  ** (intArray.missing_i dest_map (slow + 1) (0 : Int) n cur_l)
+  ** (intArray.full src n src_l)
 
 noncomputable def query_forward_safety_wit_1 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   ((( &( "low" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
+  ** (intArray.full map map_size map_l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def query_forward_safety_wit_2 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   ((( &( "high" ) )) # Int |->_)
   ** ((( &( "low" ) )) # Int |-> ((0 : Int)))
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
+  ** (intArray.full map map_size map_l)
 |--
-  “ ((map_size_pre - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (map_size_pre - 1)) ”
-) \/
+  “ ((map_size - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (map_size - 1)) ”
+) ∨
 (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   ((( &( "high" ) )) # Int |->_)
   ** ((( &( "low" ) )) # Int |-> ((0 : Int)))
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
+  ** (intArray.full map map_size map_l)
 |--
-  “ ((map_size_pre - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (map_size_pre - 1)) ”
+  “ ((map_size - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (map_size - 1)) ”
 )
 
 noncomputable def query_forward_safety_wit_2_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   ((( &( "high" ) )) # Int |->_)
   ** ((( &( "low" ) )) # Int |-> ((0 : Int)))
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
+  ** (intArray.full map map_size map_l)
 |--
-  “ ((map_size_pre - 1) <= INT_MAX) ”
+  “ ((map_size - 1) <= INT_MAX) ”
 
 noncomputable def query_forward_safety_wit_2_split_goal_2 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   ((( &( "high" ) )) # Int |->_)
   ** ((( &( "low" ) )) # Int |-> ((0 : Int)))
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
+  ** (intArray.full map map_size map_l)
 |--
-  “ ((INT_MIN) <= (map_size_pre - 1)) ”
+  “ ((INT_MIN) <= (map_size - 1)) ”
 
 noncomputable def query_forward_safety_wit_3 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   ((( &( "high" ) )) # Int |->_)
   ** ((( &( "low" ) )) # Int |-> ((0 : Int)))
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
+  ** (intArray.full map map_size map_l)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def query_forward_safety_wit_4 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ ((low + (Z.quot (high - low) 2)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (low + (Z.quot (high - low) 2))) ”
-) \/
+) ∨
 (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ ((low + (Z.quot (high - low) 2)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (low + (Z.quot (high - low) 2))) ”
 )
 
 noncomputable def query_forward_safety_wit_4_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ ((low + (Z.quot (high - low) 2)) <= INT_MAX) ”
 
 noncomputable def query_forward_safety_wit_4_split_goal_2 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ ((INT_MIN) <= (low + (Z.quot (high - low) 2))) ”
 
 noncomputable def query_forward_safety_wit_5 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ (((high - low) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
 noncomputable def query_forward_safety_wit_6 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ ((high - low) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (high - low)) ”
 
 noncomputable def query_forward_safety_wit_7 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
 noncomputable def query_forward_safety_wit_8 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) < target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) < target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "mid" ) )) # Int |-> (mid))
   ** ((( &( "high" ) )) # Int |-> (high))
@@ -1478,11 +1497,12 @@ noncomputable def query_forward_safety_wit_8 : Prop :=
   “ ((INT_MIN) <= (mid + 1)) ”
 
 noncomputable def query_forward_safety_wit_9 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) < target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) < target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "mid" ) )) # Int |-> (mid))
   ** ((( &( "high" ) )) # Int |-> (high))
@@ -1491,11 +1511,12 @@ noncomputable def query_forward_safety_wit_9 : Prop :=
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def query_forward_safety_wit_10 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) >= target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) >= target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "mid" ) )) # Int |-> (mid))
   ** ((( &( "high" ) )) # Int |-> (high))
@@ -1504,11 +1525,12 @@ noncomputable def query_forward_safety_wit_10 : Prop :=
   “ ((INT_MIN) <= (mid - 1)) ”
 
 noncomputable def query_forward_safety_wit_11 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) >= target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
-  ** ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) >= target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
+  ** ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "mid" ) )) # Int |-> (mid))
   ** ((( &( "high" ) )) # Int |-> (high))
@@ -1517,74 +1539,82 @@ noncomputable def query_forward_safety_wit_11 : Prop :=
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def query_forward_safety_wit_12 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
+  ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ (1 ≠ (INT_MIN)) ”
 
 noncomputable def query_forward_safety_wit_13 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  ((( &( "map" ) )) # Ptr |-> (map_pre))
-  ** ((( &( "map_size" ) )) # Int |-> (map_size_pre))
-  ** ((( &( "target" ) )) # Int |-> (target_pre))
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
+  ((( &( "map" ) )) # Ptr |-> (map))
+  ** ((( &( "map_size" ) )) # Int |-> (map_size))
+  ** ((( &( "target" ) )) # Int |-> (target))
   ** ((( &( "low" ) )) # Int |-> (low))
   ** ((( &( "high" ) )) # Int |-> (high))
-  ** (intArray.full map_pre map_size_pre map_l)
+  ** (intArray.full map map_size map_l)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def query_forward_entail_wit_1 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
-  (intArray.full map_pre map_size_pre map_l)
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (map_size_pre <= 50000) ” &&
+  “ (map_size <= 50000) ” &&
   “ (strict_increasing map_l) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= ((map_size_pre - 1) + 1)) ” &&
-  “ ((map_size_pre - 1) < map_size_pre) ” &&
-  “ (query_forward_search_inv map_l map_size_pre target_pre (0 : Int) (map_size_pre - 1)) ”
-  &&  (intArray.full map_pre map_size_pre map_l)
-) \/
+  “ ((0 : Int) <= ((map_size - 1) + 1)) ” &&
+  “ ((map_size - 1) < map_size) ” &&
+  “ (query_forward_search_inv map_l map_size target (0 : Int) (map_size - 1)) ”
+  &&  (intArray.full map map_size map_l)
+) ∨
 (
-forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+forall (map_l : (List Int)) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
   TT && emp 
 |--
-  “ (query_forward_search_inv map_l map_size_pre target_pre (0 : Int) (map_size_pre - 1)) ” &&
-  “ ((0 : Int) <= ((map_size_pre - 1) + 1)) ”
+  “ (query_forward_search_inv map_l map_size target (0 : Int) (map_size - 1)) ” &&
+  “ ((0 : Int) <= ((map_size - 1) + 1)) ”
   &&  emp
 )
 
 noncomputable def query_forward_entail_wit_1_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
-  (query_forward_search_inv map_l map_size_pre target_pre (0 : Int) (map_size_pre - 1))
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  (query_forward_search_inv map_l map_size target (0 : Int) (map_size - 1))
 
 noncomputable def query_forward_entail_wit_1_split_goal_2 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) ,
-  ((0 : Int) <= ((map_size_pre - 1) + 1))
+  forall (map_l : (List Int)) (map_size : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) ,
+  ((0 : Int) <= ((map_size - 1) + 1))
 
 noncomputable def query_forward_entail_wit_2 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (map_size_pre <= 50000) ” &&
+  “ (map_size <= 50000) ” &&
   “ (strict_increasing map_l) ” &&
   “ ((0 : Int) <= low) ” &&
   “ (low <= (low + (Z.quot (high - low) 2))) ” &&
   “ ((low + (Z.quot (high - low) 2)) <= high) ” &&
-  “ (high < map_size_pre) ” &&
-  “ (query_forward_search_inv map_l map_size_pre target_pre low high) ”
-  &&  (intArray.full map_pre map_size_pre map_l)
-) \/
+  “ (high < map_size) ” &&
+  “ (query_forward_search_inv map_l map_size target low high) ”
+  &&  (intArray.full map map_size map_l)
+) ∨
 (
-forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   TT && emp 
 |--
   “ ((low + (Z.quot (high - low) 2)) <= high) ” &&
@@ -1593,131 +1623,147 @@ forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (high : Int)
 )
 
 noncomputable def query_forward_entail_wit_2_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   ((low + (Z.quot (high - low) 2)) <= high)
 
 noncomputable def query_forward_entail_wit_2_split_goal_2 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   (low <= (low + (Z.quot (high - low) 2)))
 
 noncomputable def query_forward_entail_wit_3_1 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) < target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) < target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (map_size_pre <= 50000) ” &&
+  “ (map_size <= 50000) ” &&
   “ (strict_increasing map_l) ” &&
   “ ((0 : Int) <= (mid + 1)) ” &&
   “ ((mid + 1) <= (high + 1)) ” &&
-  “ (high < map_size_pre) ” &&
-  “ (query_forward_search_inv map_l map_size_pre target_pre (mid + 1) high) ”
-  &&  (intArray.full map_pre map_size_pre map_l)
-) \/
+  “ (high < map_size) ” &&
+  “ (query_forward_search_inv map_l map_size target (mid + 1) high) ”
+  &&  (intArray.full map map_size map_l)
+) ∨
 (
-forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) < target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) < target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
   TT && emp 
 |--
-  “ (query_forward_search_inv map_l map_size_pre target_pre (mid + 1) high) ”
+  “ (query_forward_search_inv map_l map_size target (mid + 1) high) ”
   &&  emp
 )
 
 noncomputable def query_forward_entail_wit_3_1_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) < target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (query_forward_search_inv map_l map_size_pre target_pre (mid + 1) high)
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) < target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (query_forward_search_inv map_l map_size target (mid + 1) high)
 
 noncomputable def query_forward_entail_wit_3_2 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) >= target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) >= target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (map_size_pre <= 50000) ” &&
+  “ (map_size <= 50000) ” &&
   “ (strict_increasing map_l) ” &&
   “ ((0 : Int) <= low) ” &&
   “ (low <= ((mid - 1) + 1)) ” &&
-  “ ((mid - 1) < map_size_pre) ” &&
-  “ (query_forward_search_inv map_l map_size_pre target_pre low (mid - 1)) ”
-  &&  (intArray.full map_pre map_size_pre map_l)
-) \/
+  “ ((mid - 1) < map_size) ” &&
+  “ (query_forward_search_inv map_l map_size target low (mid - 1)) ”
+  &&  (intArray.full map map_size map_l)
+) ∨
 (
-forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) >= target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) >= target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
   TT && emp 
 |--
-  “ (query_forward_search_inv map_l map_size_pre target_pre low (mid - 1)) ”
+  “ (query_forward_search_inv map_l map_size target low (mid - 1)) ”
   &&  emp
 )
 
 noncomputable def query_forward_entail_wit_3_2_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) >= target_pre)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (query_forward_search_inv map_l map_size_pre target_pre low (mid - 1))
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) >= target)) (PreH2 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high)) ,
+  (query_forward_search_inv map_l map_size target low (mid - 1))
 
 noncomputable def query_forward_return_wit_1 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (query_forward_result map_l target_pre (-1)) ”
-  &&  (intArray.full map_pre map_size_pre map_l)
-) \/
+  “ (query_forward_result map_l target (-1)) ”
+  &&  (intArray.full map map_size map_l)
+) ∨
 (
-forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
   TT && emp 
 |--
-  “ (query_forward_result map_l target_pre (-1)) ”
+  “ (query_forward_result map_l target (-1)) ”
   &&  emp
 )
 
 noncomputable def query_forward_return_wit_1_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (high : Int) (low : Int) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (query_forward_result map_l target_pre (-1))
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (high : Int) ,
+forall (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= (high + 1))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
+  (query_forward_result map_l target (-1))
 
 noncomputable def query_forward_return_wit_2 : Prop :=
   (
-forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) = target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) = target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (query_forward_result map_l target_pre mid) ”
-  &&  (intArray.full map_pre map_size_pre map_l)
-) \/
+  “ (query_forward_result map_l target mid) ”
+  &&  (intArray.full map map_size map_l)
+) ∨
 (
-forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) = target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
+forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) = target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high)) ,
   TT && emp 
 |--
-  “ (query_forward_result map_l target_pre mid) ”
+  “ (query_forward_result map_l target mid) ”
   &&  emp
 )
 
 noncomputable def query_forward_return_wit_2_split_goal_1 : Prop :=
-  forall (map_l : (List Int)) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) = target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (query_forward_result map_l target_pre mid)
+  forall (map_l : (List Int)) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) = target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high)) ,
+  (query_forward_result map_l target mid)
 
 noncomputable def query_forward_partial_solve_wit_1 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= mid)) (PreH5 : (mid <= high)) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= mid)) (PreH5 : (mid <= high)) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ (map_size_pre <= 50000) ” &&
+  “ (map_size <= 50000) ” &&
   “ (strict_increasing map_l) ” &&
   “ ((0 : Int) <= low) ” &&
   “ (low <= mid) ” &&
   “ (mid <= high) ” &&
-  “ (high < map_size_pre) ” &&
-  “ (query_forward_search_inv map_l map_size_pre target_pre low high) ”
-  &&  (((map_pre + (mid * sizeof(INT)))) # Int |-> ((Znth mid map_l (0 : Int))))
-  ** (intArray.missing_i map_pre mid (0 : Int) map_size_pre map_l)
+  “ (high < map_size) ” &&
+  “ (query_forward_search_inv map_l map_size target low high) ”
+  &&  (((map + (mid * sizeof(INT)))) # Int |-> ((Znth mid map_l (0 : Int))))
+  ** (intArray.missing_i map mid (0 : Int) map_size map_l)
 
 noncomputable def query_forward_partial_solve_wit_2 : Prop :=
-  forall (map_l : (List Int)) (map_pre : Int) (map_size_pre : Int) (target_pre : Int) (low : Int) (mid : Int) (high : Int) (PreH1 : ((Znth mid map_l (0 : Int)) ≠ target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high)) ,
-  (intArray.full map_pre map_size_pre map_l)
+  forall (map_l : (List Int)) (map : Int) (map_size : Int) (target : Int) (low : Int) (mid : Int) (high : Int) ,
+forall (PreH1 : ((Znth mid map_l (0 : Int)) ≠ target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high)) ,
+  (intArray.full map map_size map_l)
 |--
-  “ ((Znth mid map_l (0 : Int)) ≠ target_pre) ” &&
-  “ (map_size_pre <= 50000) ” &&
+  “ ((Znth mid map_l (0 : Int)) ≠ target) ” &&
+  “ (map_size <= 50000) ” &&
   “ (strict_increasing map_l) ” &&
   “ ((0 : Int) <= low) ” &&
   “ (low <= mid) ” &&
   “ (mid <= high) ” &&
-  “ (high < map_size_pre) ” &&
-  “ (query_forward_search_inv map_l map_size_pre target_pre low high) ”
-  &&  (((map_pre + (mid * sizeof(INT)))) # Int |-> ((Znth mid map_l (0 : Int))))
-  ** (intArray.missing_i map_pre mid (0 : Int) map_size_pre map_l)
+  “ (high < map_size) ” &&
+  “ (query_forward_search_inv map_l map_size target low high) ”
+  &&  (((map + (mid * sizeof(INT)))) # Int |-> ((Znth mid map_l (0 : Int))))
+  ** (intArray.missing_i map mid (0 : Int) map_size map_l)
 
 
 structure VC_Correct : Type where
@@ -1737,9 +1783,7 @@ structure VC_Correct : Type where
   proof_of_partition_safety_wit_9 : partition_safety_wit_9
   proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1
   proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2
-  proof_of_partition_partial_solve_wit_3_pure : partition_partial_solve_wit_3_pure
   proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3
-  proof_of_partition_partial_solve_wit_4_pure : partition_partial_solve_wit_4_pure
   proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4
   proof_of_quicksort_range_safety_wit_1 : quicksort_range_safety_wit_1
   proof_of_quicksort_range_safety_wit_2 : quicksort_range_safety_wit_2
@@ -1748,18 +1792,13 @@ structure VC_Correct : Type where
   proof_of_quicksort_range_safety_wit_5 : quicksort_range_safety_wit_5
   proof_of_quicksort_range_safety_wit_6 : quicksort_range_safety_wit_6
   proof_of_quicksort_range_safety_wit_7 : quicksort_range_safety_wit_7
-  proof_of_quicksort_range_partial_solve_wit_1_pure : quicksort_range_partial_solve_wit_1_pure
   proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1
-  proof_of_quicksort_range_partial_solve_wit_2_pure : quicksort_range_partial_solve_wit_2_pure
   proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2
-  proof_of_quicksort_range_partial_solve_wit_3_pure : quicksort_range_partial_solve_wit_3_pure
   proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3
-  proof_of_quicksort_range_partial_solve_wit_4_pure : quicksort_range_partial_solve_wit_4_pure
   proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4
   proof_of_int_array_quicksort_safety_wit_1 : int_array_quicksort_safety_wit_1
   proof_of_int_array_quicksort_safety_wit_2 : int_array_quicksort_safety_wit_2
   proof_of_int_array_quicksort_safety_wit_3 : int_array_quicksort_safety_wit_3
-  proof_of_int_array_quicksort_partial_solve_wit_1_pure : int_array_quicksort_partial_solve_wit_1_pure
   proof_of_int_array_quicksort_partial_solve_wit_1 : int_array_quicksort_partial_solve_wit_1
   proof_of_discretize_safety_wit_1 : discretize_safety_wit_1
   proof_of_discretize_safety_wit_2 : discretize_safety_wit_2
@@ -1772,7 +1811,6 @@ structure VC_Correct : Type where
   proof_of_discretize_safety_wit_9 : discretize_safety_wit_9
   proof_of_discretize_partial_solve_wit_1 : discretize_partial_solve_wit_1
   proof_of_discretize_partial_solve_wit_2 : discretize_partial_solve_wit_2
-  proof_of_discretize_partial_solve_wit_3_pure : discretize_partial_solve_wit_3_pure
   proof_of_discretize_partial_solve_wit_3 : discretize_partial_solve_wit_3
   proof_of_discretize_partial_solve_wit_4 : discretize_partial_solve_wit_4
   proof_of_discretize_partial_solve_wit_5 : discretize_partial_solve_wit_5

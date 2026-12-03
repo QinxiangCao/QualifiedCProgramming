@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P040_81A_plug_in_goal P040_81A_plug_in_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
 
 private theorem prefix_succ (xs : List Int) (i : Int) (hi : 0 ≤ i ∧ i < Zlength xs) :
     sublist 0 (i + 1) xs = sublist 0 i xs ++ [Znth i xs 0] := by
@@ -32,26 +32,22 @@ theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_go
   intro text n_pre PreH1 PreH2 PreH3 PreH4
   rfl
 
-theorem proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3 := by
-  intro text n_pre PreH1 PreH2 PreH3 PreH4
-  exact PreH3
-
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
   right
   intro text n_pre PreH1 PreH2 PreH3 PreH4
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
       | exact proof_of_solver_entail_wit_1_split_goal_1 text n_pre PreH1 PreH2 PreH3 PreH4
       | exact proof_of_solver_entail_wit_1_split_goal_2 text n_pre PreH1 PreH2 PreH3 PreH4
-      | exact proof_of_solver_entail_wit_1_split_goal_3 text n_pre PreH1 PreH2 PreH3 PreH4
+
 
 theorem proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1 := by
   unfold solver_entail_wit_2_1
   right
-  intro text n_pre out_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro text n_pre out_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have hs : stack_2 ≠ [] := by intro h; subst stack_2; change top = 0 at PreH12; omega
   have hp : Spec (sublist 0 (i + 1) text) (sublist 0 (top - 1) stack_2) := by
     rw [PreH12, prefix_succ text i (by omega)]
@@ -66,12 +62,12 @@ theorem proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1 := by
     simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
     sep_apply (charArray.seg_to_undef_seg out_pre (top - 1) top (sublist (top - 1) top stack_2))
     sep_apply (charArray.undef_seg_merge_to_undef_seg out_pre (top - 1) top (n_pre + 1) (by omega))
-    cancel
+    cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | exact hp | exact PreH7 | omega
 
 theorem proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_goal_1 := by
-  intro text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   have hs : stack_2 = [] := by
     cases stack_2 with
     | nil => rfl
@@ -80,53 +76,53 @@ theorem proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_spli
   exact Spec_extend_keep_distinct__stack_transitions _ stack_2 _ PreH12 (Or.inl hs)
 
 theorem proof_of_solver_entail_wit_2_2_split_goal_2 : solver_entail_wit_2_2_split_goal_2 := by
-  intro text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   simp only [Zlength_app, Zlength_cons, Zlength_nil, Int.zero_add]
   omega
 
 theorem proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2 := by
   unfold solver_entail_wit_2_2
   right
-  intro text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_2_2_split_goal_1 text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-      | exact proof_of_solver_entail_wit_2_2_split_goal_2 text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+      | exact proof_of_solver_entail_wit_2_2_split_goal_1 text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+      | exact proof_of_solver_entail_wit_2_2_split_goal_2 text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
 
 theorem proof_of_solver_entail_wit_2_3_split_goal_1 : solver_entail_wit_2_3_split_goal_1 := by
-  intro text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   rw [prefix_succ text i (by omega)]
   apply Spec_extend_keep_distinct__stack_transitions _ stack_2 _ PreH13
   right
   rwa [← PreH12]
 
 theorem proof_of_solver_entail_wit_2_3_split_goal_2 : solver_entail_wit_2_3_split_goal_2 := by
-  intro text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   simp only [Zlength_app, Zlength_cons, Zlength_nil, Int.zero_add]
   omega
 
 theorem proof_of_solver_entail_wit_2_3 : solver_entail_wit_2_3 := by
   unfold solver_entail_wit_2_3
   right
-  intro text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_2_3_split_goal_1 text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-      | exact proof_of_solver_entail_wit_2_3_split_goal_2 text n_pre stack_2 top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_2_3_split_goal_1 text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_2_3_split_goal_2 text n_pre stack_2 i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1
   right
-  intro text n_pre out_pre stack top i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro text n_pre out_pre stack i top PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   rw [sublist_self text i (by omega)] at PreH11
   rw [PreH10]
   refine Automation.exp_right_rule (CRules := naive_C_Rules) stack ?_
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | exact PreH11 | rfl
 

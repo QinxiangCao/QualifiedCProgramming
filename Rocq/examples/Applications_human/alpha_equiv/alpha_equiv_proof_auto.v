@@ -56,22 +56,13 @@ Proof. Admitted.
 Lemma proof_of_alpha_equiv_partial_solve_wit_1 : alpha_equiv_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_alpha_equiv_partial_solve_wit_2_pure : alpha_equiv_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_alpha_equiv_partial_solve_wit_2 : alpha_equiv_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_alpha_equiv_partial_solve_wit_3 : alpha_equiv_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_alpha_equiv_partial_solve_wit_4_pure : alpha_equiv_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_alpha_equiv_partial_solve_wit_4 : alpha_equiv_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_alpha_equiv_partial_solve_wit_5_pure : alpha_equiv_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_alpha_equiv_partial_solve_wit_5 : alpha_equiv_partial_solve_wit_5.
@@ -81,9 +72,6 @@ Lemma proof_of_alpha_equiv_partial_solve_wit_6 : alpha_equiv_partial_solve_wit_6
 Proof. Admitted.
 
 Lemma proof_of_alpha_equiv_partial_solve_wit_7 : alpha_equiv_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_alpha_equiv_partial_solve_wit_8_pure : alpha_equiv_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_alpha_equiv_partial_solve_wit_8 : alpha_equiv_partial_solve_wit_8.
@@ -99,9 +87,6 @@ Lemma proof_of_alpha_equiv_partial_solve_wit_11 : alpha_equiv_partial_solve_wit_
 Proof. Admitted.
 
 Lemma proof_of_alpha_equiv_partial_solve_wit_12 : alpha_equiv_partial_solve_wit_12.
-Proof. Admitted.
-
-Lemma proof_of_alpha_equiv_partial_solve_wit_13_pure : alpha_equiv_partial_solve_wit_13_pure.
 Proof. Admitted.
 
 Lemma proof_of_alpha_equiv_partial_solve_wit_13 : alpha_equiv_partial_solve_wit_13.

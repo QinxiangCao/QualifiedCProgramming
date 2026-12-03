@@ -388,9 +388,6 @@ Proof. Admitted.
 Lemma proof_of_maxAreaNLogN_partial_solve_wit_5 : maxAreaNLogN_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_maxAreaNLogN_partial_solve_wit_6_pure : maxAreaNLogN_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_maxAreaNLogN_partial_solve_wit_6 : maxAreaNLogN_partial_solve_wit_6.
 Proof. Admitted.
 

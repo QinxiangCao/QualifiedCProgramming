@@ -187,3 +187,10 @@ priority : array_length(0)
 left : IntArray::missing_i(?p, ?i, ?x, ?y, ?l) at 0
 check : absense(Zlength{Z}(l) == y - x);
 action : left_add(Zlength{Z}(l) == y - x);
+
+id : 104
+priority : core(1)
+left : IntArray::full(?p, ?n, ?l) at 0
+right : IntArray::undef_full(p, n) at 1
+action : left_erase(0);
+         right_erase(1);

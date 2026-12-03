@@ -7,19 +7,21 @@ Local Open Scope sac.
 
 Lemma proof_of_slow_sub_safety_wit_2_split_goal_1 : slow_sub_safety_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_pos_int_pair.
-  Intros_p Hx0_nonneg.
-  Intros_p Hy0_nonneg.
-  prop_apply (store_int_range (&(p_pre # "int_pair" ->ₛ "a")) x0).
-  entailer!.
-  change Int.max_signed with 2147483647 in *.
+  Intros_p Ha.
+  Intros_p Hb.
+  prop_apply_p (store_int_range (&(p # "int_pair" ->ₛ "a")) x0).
+  Intros_p Hrange.
+  dump_pre_spatial.
+  change (x0 - 1 <= 2147483647).
+  change (-2147483648 <= x0 <= 2147483647) in Hrange.
   lia.
 Qed.
 
 Lemma proof_of_slow_sub_safety_wit_2_split_goal_2 : slow_sub_safety_wit_2_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_slow_sub_safety_wit_2 : slow_sub_safety_wit_2.
@@ -31,19 +33,21 @@ Qed.
 
 Lemma proof_of_slow_sub_safety_wit_3_split_goal_1 : slow_sub_safety_wit_3_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_pos_int_pair.
-  Intros_p Hx0_nonneg.
-  Intros_p Hy0_nonneg.
-  prop_apply (store_int_range (&(p_pre # "int_pair" ->ₛ "b")) y0).
-  entailer!.
-  change Int.max_signed with 2147483647 in *.
+  Intros_p Ha.
+  Intros_p Hb.
+  prop_apply_p (store_int_range (&(p # "int_pair" ->ₛ "b")) y0).
+  Intros_p Hrange.
+  dump_pre_spatial.
+  change (y0 - 1 <= 2147483647).
+  change (-2147483648 <= y0 <= 2147483647) in Hrange.
   lia.
 Qed.
 
 Lemma proof_of_slow_sub_safety_wit_3_split_goal_2 : slow_sub_safety_wit_3_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_slow_sub_safety_wit_3 : slow_sub_safety_wit_3.
@@ -55,12 +59,10 @@ Qed.
 
 Lemma proof_of_slow_sub_return_wit_1_split_goal_spatial : slow_sub_return_wit_1_split_goal_spatial.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold store_pos_int_pair.
-  entailer!.
-  subst y0.
-  replace (x - y) with x0 by lia.
-  cancel.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hx : x0 = x - y) by lia.
+  rewrite Hx, PreH1.
+  cancel (store_pos_int_pair p (x - y) 0).
 Qed.
 
 Lemma proof_of_slow_sub_return_wit_1 : slow_sub_return_wit_1.
@@ -68,3 +70,4 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_slow_sub_return_wit_1_split_goal_spatial.
 Qed.
+

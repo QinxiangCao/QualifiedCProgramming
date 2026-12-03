@@ -10,36 +10,36 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpn_mul -----*)
 
 Definition mpn_mul_safety_wit_1 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH5 : ((Zlength (l_src)) = un_pre)) (PreH6 : ((Zlength (l_vp)) = vn_pre)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : ((un + vn ) <= INT_MAX)) (PreH5 : (((@Zlength Z) (l_src)) = un)) (PreH6 : (((@Zlength Z) (l_vp)) = vn)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "vp" ) )) # Ptr  |-> vp)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "vn" ) )) # Int  |-> vn)
   **  ((( &( "cy" ) )) # UInt  |->_)
   **  ((( &( "vl" ) )) # UInt  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "rp_i" ) )) # Ptr  |->_)
-  **  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_mul_safety_wit_2 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (val': Z) (l': (@list Z)) (retval: Z) (PreH1 : ((Zlength (l')) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH9 : ((Zlength (l_src)) = un_pre)) (PreH10 : ((Zlength (l_vp)) = vn_pre)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.full rp_pre (un_pre + 1 ) (app (l') ((cons (retval) ((@nil Z))))) )
-  **  (UIntArray.undef_seg rp_pre (un_pre + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (retval: Z) (l': (@list Z)) (val': Z)  (PreH1 : (((@Zlength Z) (l')) = un)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : ((un + vn ) <= INT_MAX)) (PreH9 : (((@Zlength Z) (l_src)) = un)) (PreH10 : (((@Zlength Z) (l_vp)) = vn)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  (UIntArray.full rp (un + 1 ) ((@app Z) (l') (((@cons Z) (retval) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (un + 1 ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "vp" ) )) # Ptr  |-> vp)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "vn" ) )) # Int  |-> vn)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
   **  ((( &( "vl" ) )) # UInt  |-> (Znth 0 l_vp 0))
   **  ((( &( "i" ) )) # Int  |->_)
@@ -50,65 +50,65 @@ forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) 
 .
 
 Definition mpn_mul_safety_wit_3 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (val_out: Z) (l_out: (@list Z)) (retval: Z) (PreH1 : ((Zlength (l_out)) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : (un_pre <= INT_MAX)) (PreH9 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn_pre)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : ((Zlength (l_low)) = i)) (PreH17 : ((Zlength (l_mid)) = un_pre)) (PreH18 : (l_done = (app (l_low) (l_mid)))) (PreH19 : ((Zlength (l_done)) = (un_pre + i ))) (PreH20 : ((Zlength (l_src)) = un_pre)) (PreH21 : ((Zlength (l_vp)) = vn_pre)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
-  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (retval: Z) (l_out: (@list Z)) (val_out: Z)  (PreH1 : (((@Zlength Z) (l_out)) = un)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : (un <= INT_MAX)) (PreH9 : ((un + vn ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : (((@Zlength Z) (l_low)) = i)) (PreH17 : (((@Zlength Z) (l_mid)) = un)) (PreH18 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH19 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH20 : (((@Zlength Z) (l_src)) = un)) (PreH21 : (((@Zlength Z) (l_vp)) = vn)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
+  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.full up un l_src )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "vp" ) )) # Ptr  |-> vp)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "vn" ) )) # Int  |-> vn)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
   **  ((( &( "vl" ) )) # UInt  |-> vl)
   **  ((( &( "rp_i" ) )) # Ptr  |-> rp_i)
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  “ ((i + un_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + un_pre )) ”
+  “ ((i + un ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + un )) ”
 .
 
 Definition mpn_mul_safety_wit_4 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (val_out: Z) (l_out: (@list Z)) (retval: Z) (PreH1 : ((Zlength (l_out)) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : (un_pre <= INT_MAX)) (PreH9 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn_pre)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : ((Zlength (l_low)) = i)) (PreH17 : ((Zlength (l_mid)) = un_pre)) (PreH18 : (l_done = (app (l_low) (l_mid)))) (PreH19 : ((Zlength (l_done)) = (un_pre + i ))) (PreH20 : ((Zlength (l_src)) = un_pre)) (PreH21 : ((Zlength (l_vp)) = vn_pre)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
-  (((rp_pre + ((i + un_pre ) * sizeof(UINT)))) # UInt  |-> retval)
-  **  (UIntArray.undef_seg rp_pre ((i + un_pre ) + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (retval: Z) (l_out: (@list Z)) (val_out: Z)  (PreH1 : (((@Zlength Z) (l_out)) = un)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : (un <= INT_MAX)) (PreH9 : ((un + vn ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : (((@Zlength Z) (l_low)) = i)) (PreH17 : (((@Zlength Z) (l_mid)) = un)) (PreH18 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH19 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH20 : (((@Zlength Z) (l_src)) = un)) (PreH21 : (((@Zlength Z) (l_vp)) = vn)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
+  (((rp + ((i + un ) * sizeof(UINT)))) # UInt  |-> retval)
+  **  (UIntArray.undef_seg rp ((i + un ) + 1 ) (un + vn ) )
+  **  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.full up un l_src )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "vp" ) )) # Ptr  |-> vp)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "vn" ) )) # Int  |-> vn)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
   **  ((( &( "vl" ) )) # UInt  |-> vl)
   **  ((( &( "rp_i" ) )) # Ptr  |-> rp_i)
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.full vp vn l_vp )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition mpn_mul_safety_wit_5 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (val_out: Z) (l_out: (@list Z)) (retval: Z) (PreH1 : ((Zlength (l_out)) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : (un_pre <= INT_MAX)) (PreH9 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn_pre)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : ((Zlength (l_low)) = i)) (PreH17 : ((Zlength (l_mid)) = un_pre)) (PreH18 : (l_done = (app (l_low) (l_mid)))) (PreH19 : ((Zlength (l_done)) = (un_pre + i ))) (PreH20 : ((Zlength (l_src)) = un_pre)) (PreH21 : ((Zlength (l_vp)) = vn_pre)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
-  (((rp_pre + ((i + un_pre ) * sizeof(UINT)))) # UInt  |-> retval)
-  **  (UIntArray.undef_seg rp_pre ((i + un_pre ) + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (retval: Z) (l_out: (@list Z)) (val_out: Z)  (PreH1 : (((@Zlength Z) (l_out)) = un)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : (un <= INT_MAX)) (PreH9 : ((un + vn ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : (((@Zlength Z) (l_low)) = i)) (PreH17 : (((@Zlength Z) (l_mid)) = un)) (PreH18 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH19 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH20 : (((@Zlength Z) (l_src)) = un)) (PreH21 : (((@Zlength Z) (l_vp)) = vn)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
+  (((rp + ((i + un ) * sizeof(UINT)))) # UInt  |-> retval)
+  **  (UIntArray.undef_seg rp ((i + un ) + 1 ) (un + vn ) )
+  **  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.full up un l_src )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "vp" ) )) # Ptr  |-> vp)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "vn" ) )) # Int  |-> vn)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
   **  ((( &( "vl" ) )) # UInt  |-> vl)
   **  ((( &( "rp_i" ) )) # Ptr  |-> rp_i)
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.full vp vn l_vp )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -116,339 +116,339 @@ forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) 
 
 Definition mpn_mul_entail_wit_1 :=
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((Zlength (l_src)) = un_pre)) (PreH5 : ((Zlength (l_vp)) = vn_pre)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
-  (UIntArray.undef_full rp_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (((@Zlength Z) (l_src)) = un)) (PreH5 : (((@Zlength Z) (l_vp)) = vn)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
+  (UIntArray.undef_full rp (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
   &&  “ (0 <= (Znth 0 l_vp 0)) ”
   &&  “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
-  &&  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 ) \/
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((Zlength (l_src)) = un_pre)) (PreH5 : ((Zlength (l_vp)) = vn_pre)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
-  (UIntArray.undef_full rp_pre (un_pre + vn_pre ) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (((@Zlength Z) (l_src)) = un)) (PreH5 : (((@Zlength Z) (l_vp)) = vn)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
+  (UIntArray.undef_full rp (un + vn ) )
 |--
   “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
   &&  “ (0 <= (Znth 0 l_vp 0)) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
-  &&  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
+  &&  “ ((un + vn ) <= INT_MAX) ”
+  &&  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
 ).
 
 Definition mpn_mul_entail_wit_1_split_goal_1 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((Zlength (l_src)) = un_pre)) (PreH5 : ((Zlength (l_vp)) = vn_pre)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
-  (UIntArray.undef_full rp_pre (un_pre + vn_pre ) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (((@Zlength Z) (l_src)) = un)) (PreH5 : (((@Zlength Z) (l_vp)) = vn)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
+  (UIntArray.undef_full rp (un + vn ) )
 |--
   “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
 .
 
 Definition mpn_mul_entail_wit_1_split_goal_2 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((Zlength (l_src)) = un_pre)) (PreH5 : ((Zlength (l_vp)) = vn_pre)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
-  (UIntArray.undef_full rp_pre (un_pre + vn_pre ) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (((@Zlength Z) (l_src)) = un)) (PreH5 : (((@Zlength Z) (l_vp)) = vn)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
+  (UIntArray.undef_full rp (un + vn ) )
 |--
   “ (0 <= (Znth 0 l_vp 0)) ”
 .
 
 Definition mpn_mul_entail_wit_1_split_goal_3 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((Zlength (l_src)) = un_pre)) (PreH5 : ((Zlength (l_vp)) = vn_pre)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
-  (UIntArray.undef_full rp_pre (un_pre + vn_pre ) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (((@Zlength Z) (l_src)) = un)) (PreH5 : (((@Zlength Z) (l_vp)) = vn)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
+  (UIntArray.undef_full rp (un + vn ) )
 |--
-  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  “ ((un + vn ) <= INT_MAX) ”
 .
 
 Definition mpn_mul_entail_wit_1_split_goal_spatial :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((Zlength (l_src)) = un_pre)) (PreH5 : ((Zlength (l_vp)) = vn_pre)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
-  (UIntArray.undef_full rp_pre (un_pre + vn_pre ) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (((@Zlength Z) (l_src)) = un)) (PreH5 : (((@Zlength Z) (l_vp)) = vn)) (PreH6 : (list_within_bound UINT_MOD l_src )) (PreH7 : (list_within_bound UINT_MOD l_vp )),
+  (UIntArray.undef_full rp (un + vn ) )
 |--
-  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
+  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
 .
 
 Definition mpn_mul_entail_wit_2 :=
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (val': Z) (l': (@list Z)) (retval: Z) (PreH1 : ((Zlength (l')) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH9 : ((Zlength (l_src)) = un_pre)) (PreH10 : ((Zlength (l_vp)) = vn_pre)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.full rp_pre (un_pre + 1 ) (app (l') ((cons (retval) ((@nil Z))))) )
-  **  (UIntArray.undef_seg rp_pre (un_pre + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (retval: Z) (l': (@list Z)) (val': Z)  (PreH1 : (((@Zlength Z) (l')) = un)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : ((un + vn ) <= INT_MAX)) (PreH9 : (((@Zlength Z) (l_src)) = un)) (PreH10 : (((@Zlength Z) (l_vp)) = vn)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  (UIntArray.full rp (un + 1 ) ((@app Z) (l') (((@cons Z) (retval) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (un + 1 ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
   **  ((( &( "vl" ) )) # UInt  |-> (Znth 0 l_vp 0))
 |--
-  EX (l_done: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_done: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= vn_pre) ”
+  &&  “ (1 <= vn) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + 1 )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ (((@Zlength Z) (l_done)) = (un + 1 )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_done ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (1) (l_vp)))) )) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (1) (l_vp)))) )) ”
   &&  ((( &( "vl" ) )) # UInt  |->_)
-  **  (UIntArray.seg rp_pre 0 (un_pre + 1 ) l_done )
-  **  (UIntArray.undef_seg rp_pre (un_pre + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.seg rp 0 (un + 1 ) l_done )
+  **  (UIntArray.undef_seg rp (un + 1 ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 ) \/
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (val': Z) (l': (@list Z)) (retval: Z) (PreH1 : ((Zlength (l')) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH9 : ((Zlength (l_src)) = un_pre)) (PreH10 : ((Zlength (l_vp)) = vn_pre)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.full rp_pre (un_pre + 1 ) (app (l') ((cons (retval) ((@nil Z))))) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z) (retval: Z) (l': (@list Z)) (val': Z)  (PreH1 : (((@Zlength Z) (l')) = un)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : ((un + vn ) <= INT_MAX)) (PreH9 : (((@Zlength Z) (l_src)) = un)) (PreH10 : (((@Zlength Z) (l_vp)) = vn)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  (UIntArray.full rp (un + 1 ) ((@app Z) (l') (((@cons Z) (retval) ((@nil Z))))) )
 |--
-  EX (l_done: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_done: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= vn_pre) ”
+  &&  “ (1 <= vn) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + 1 )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ (((@Zlength Z) (l_done)) = (un + 1 )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_done ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (1) (l_vp)))) )) ”
-  &&  (UIntArray.seg rp_pre 0 (un_pre + 1 ) l_done )
+  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (1) (l_vp)))) )) ”
+  &&  (UIntArray.seg rp 0 (un + 1 ) l_done )
 ).
 
 Definition mpn_mul_entail_wit_3 :=
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (l_done_2: (@list Z)) (cy: Z) (i: Z) (PreH1 : (i < vn_pre)) (PreH2 : (un_pre > 0)) (PreH3 : (vn_pre > 0)) (PreH4 : (vn_pre <= un_pre)) (PreH5 : (un_pre <= INT_MAX)) (PreH6 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn_pre)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : ((Zlength (l_done_2)) = (un_pre + i ))) (PreH12 : ((Zlength (l_src)) = un_pre)) (PreH13 : ((Zlength (l_vp)) = vn_pre)) (PreH14 : (list_within_bound UINT_MOD l_done_2 )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
-  (UIntArray.seg rp_pre 0 (un_pre + i ) l_done_2 )
-  **  (UIntArray.undef_seg rp_pre (un_pre + i ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (i < vn)) (PreH2 : (un > 0)) (PreH3 : (vn > 0)) (PreH4 : (vn <= un)) (PreH5 : (un <= INT_MAX)) (PreH6 : ((un + vn ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH12 : (((@Zlength Z) (l_src)) = un)) (PreH13 : (((@Zlength Z) (l_vp)) = vn)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
+  (UIntArray.seg rp 0 (un + i ) l_done )
+  **  (UIntArray.undef_seg rp (un + i ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  EX (l_done: (@list Z)) (l_mid: (@list Z)) (l_low: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_done_2: (@list Z))  (l_low: (@list Z))  (l_mid: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ (l_done = (app (l_low) (l_mid))) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
-  &&  “ (list_within_bound UINT_MOD l_done ) ”
+  &&  “ (((@Zlength Z) (l_low)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid)) = un) ”
+  &&  “ (l_done_2 = ((@app Z) (l_low) (l_mid))) ”
+  &&  “ (((@Zlength Z) (l_done_2)) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD l_done_2 ) ”
   &&  “ (list_within_bound UINT_MOD l_low ) ”
   &&  “ (list_within_bound UINT_MOD l_mid ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.seg rp_pre i (i + un_pre ) l_mid )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  “ ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.seg rp i (i + un ) l_mid )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 ) \/
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (l_done_2: (@list Z)) (cy: Z) (i: Z) (PreH1 : (i < vn_pre)) (PreH2 : (un_pre > 0)) (PreH3 : (vn_pre > 0)) (PreH4 : (vn_pre <= un_pre)) (PreH5 : (un_pre <= INT_MAX)) (PreH6 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn_pre)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : ((Zlength (l_done_2)) = (un_pre + i ))) (PreH12 : ((Zlength (l_src)) = un_pre)) (PreH13 : ((Zlength (l_vp)) = vn_pre)) (PreH14 : (list_within_bound UINT_MOD l_done_2 )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
-  (UIntArray.seg rp_pre 0 (un_pre + i ) l_done_2 )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z) (l_done: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (i < vn)) (PreH2 : (un > 0)) (PreH3 : (vn > 0)) (PreH4 : (vn <= un)) (PreH5 : (un <= INT_MAX)) (PreH6 : ((un + vn ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH12 : (((@Zlength Z) (l_src)) = un)) (PreH13 : (((@Zlength Z) (l_vp)) = vn)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
+  (UIntArray.seg rp 0 (un + i ) l_done )
 |--
-  EX (l_mid: (@list Z)) (l_low: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_low: (@list Z))  (l_mid: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ ((Zlength ((app (l_low) (l_mid)))) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
-  &&  “ (list_within_bound UINT_MOD (app (l_low) (l_mid)) ) ”
+  &&  “ (((@Zlength Z) (l_low)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid)) = un) ”
+  &&  “ (((@Zlength Z) (((@app Z) (l_low) (l_mid)))) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD ((@app Z) (l_low) (l_mid)) ) ”
   &&  “ (list_within_bound UINT_MOD l_low ) ”
   &&  “ (list_within_bound UINT_MOD l_mid ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) ((app (l_low) (l_mid)))) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.seg rp_pre i (i + un_pre ) l_mid )
+  &&  “ ((list_to_Z (UINT_MOD) (((@app Z) (l_low) (l_mid)))) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.seg rp i (i + un ) l_mid )
 ).
 
 Definition mpn_mul_entail_wit_4 :=
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (l_done_2: (@list Z)) (l_low_2: (@list Z)) (l_mid_2: (@list Z)) (i: Z) (cy: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : (un_pre <= INT_MAX)) (PreH5 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn_pre)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : ((Zlength (l_low_2)) = i)) (PreH11 : ((Zlength (l_mid_2)) = un_pre)) (PreH12 : (l_done_2 = (app (l_low_2) (l_mid_2)))) (PreH13 : ((Zlength (l_done_2)) = (un_pre + i ))) (PreH14 : ((Zlength (l_src)) = un_pre)) (PreH15 : ((Zlength (l_vp)) = vn_pre)) (PreH16 : (list_within_bound UINT_MOD l_done_2 )) (PreH17 : (list_within_bound UINT_MOD l_low_2 )) (PreH18 : (list_within_bound UINT_MOD l_mid_2 )) (PreH19 : (list_within_bound UINT_MOD l_src )) (PreH20 : (list_within_bound UINT_MOD l_vp )) (PreH21 : ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
-  (UIntArray.full vp_pre vn_pre l_vp )
-  **  (UIntArray.seg rp_pre 0 i l_low_2 )
-  **  (UIntArray.seg rp_pre i (i + un_pre ) l_mid_2 )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (un <= INT_MAX)) (PreH5 : ((un + vn ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : (((@Zlength Z) (l_low)) = i)) (PreH11 : (((@Zlength Z) (l_mid)) = un)) (PreH12 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH13 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH14 : (((@Zlength Z) (l_src)) = un)) (PreH15 : (((@Zlength Z) (l_vp)) = vn)) (PreH16 : (list_within_bound UINT_MOD l_done )) (PreH17 : (list_within_bound UINT_MOD l_low )) (PreH18 : (list_within_bound UINT_MOD l_mid )) (PreH19 : (list_within_bound UINT_MOD l_src )) (PreH20 : (list_within_bound UINT_MOD l_vp )) (PreH21 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
+  (UIntArray.full vp vn l_vp )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.seg rp i (i + un ) l_mid )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
 |--
-  EX (l_done: (@list Z)) (l_mid: (@list Z)) (l_low: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_done_2: (@list Z))  (l_low_2: (@list Z))  (l_mid_2: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
   &&  “ (0 <= (Znth i l_vp 0)) ”
   &&  “ ((Znth i l_vp 0) <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ (l_done = (app (l_low) (l_mid))) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
-  &&  “ (list_within_bound UINT_MOD l_done ) ”
-  &&  “ (list_within_bound UINT_MOD l_low ) ”
-  &&  “ (list_within_bound UINT_MOD l_mid ) ”
+  &&  “ (((@Zlength Z) (l_low_2)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid_2)) = un) ”
+  &&  “ (l_done_2 = ((@app Z) (l_low_2) (l_mid_2))) ”
+  &&  “ (((@Zlength Z) (l_done_2)) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD l_done_2 ) ”
+  &&  “ (list_within_bound UINT_MOD l_low_2 ) ”
+  &&  “ (list_within_bound UINT_MOD l_mid_2 ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  “ ((rp_pre + (i * sizeof(UINT))) = (rp_pre + (i * sizeof(UINT)))) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  “ ((rp + (i * sizeof(UINT))) = (rp + (i * sizeof(UINT)))) ”
   &&  “ ((Znth i l_vp 0) = (Znth i l_vp 0)) ”
-  &&  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full (rp_pre + (i * sizeof(UINT))) un_pre l_mid )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  (UIntArray.seg rp 0 i l_low_2 )
+  **  (UIntArray.full (rp + (i * sizeof(UINT))) un l_mid_2 )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 ) \/
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (l_done_2: (@list Z)) (l_low_2: (@list Z)) (l_mid_2: (@list Z)) (i: Z) (cy: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : (un_pre <= INT_MAX)) (PreH5 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn_pre)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : ((Zlength (l_low_2)) = i)) (PreH11 : ((Zlength (l_mid_2)) = un_pre)) (PreH12 : (l_done_2 = (app (l_low_2) (l_mid_2)))) (PreH13 : ((Zlength (l_done_2)) = (un_pre + i ))) (PreH14 : ((Zlength (l_src)) = un_pre)) (PreH15 : ((Zlength (l_vp)) = vn_pre)) (PreH16 : (list_within_bound UINT_MOD l_done_2 )) (PreH17 : (list_within_bound UINT_MOD l_low_2 )) (PreH18 : (list_within_bound UINT_MOD l_mid_2 )) (PreH19 : (list_within_bound UINT_MOD l_src )) (PreH20 : (list_within_bound UINT_MOD l_vp )) (PreH21 : ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
-  (UIntArray.seg rp_pre i (i + un_pre ) l_mid_2 )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (un <= INT_MAX)) (PreH5 : ((un + vn ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : (((@Zlength Z) (l_low)) = i)) (PreH11 : (((@Zlength Z) (l_mid)) = un)) (PreH12 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH13 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH14 : (((@Zlength Z) (l_src)) = un)) (PreH15 : (((@Zlength Z) (l_vp)) = vn)) (PreH16 : (list_within_bound UINT_MOD l_done )) (PreH17 : (list_within_bound UINT_MOD l_low )) (PreH18 : (list_within_bound UINT_MOD l_mid )) (PreH19 : (list_within_bound UINT_MOD l_src )) (PreH20 : (list_within_bound UINT_MOD l_vp )) (PreH21 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
+  (UIntArray.seg rp i (i + un ) l_mid )
 |--
-  EX (l_mid: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_mid_2: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
   &&  “ (0 <= (Znth i l_vp 0)) ”
   &&  “ ((Znth i l_vp 0) <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low_2)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ ((Zlength ((app (l_low_2) (l_mid)))) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
-  &&  “ (list_within_bound UINT_MOD (app (l_low_2) (l_mid)) ) ”
-  &&  “ (list_within_bound UINT_MOD l_low_2 ) ”
-  &&  “ (list_within_bound UINT_MOD l_mid ) ”
+  &&  “ (((@Zlength Z) (l_low)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid_2)) = un) ”
+  &&  “ (((@Zlength Z) (((@app Z) (l_low) (l_mid_2)))) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD ((@app Z) (l_low) (l_mid_2)) ) ”
+  &&  “ (list_within_bound UINT_MOD l_low ) ”
+  &&  “ (list_within_bound UINT_MOD l_mid_2 ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) ((app (l_low_2) (l_mid)))) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  (UIntArray.full (rp_pre + (i * sizeof(UINT))) un_pre l_mid )
+  &&  “ ((list_to_Z (UINT_MOD) (((@app Z) (l_low) (l_mid_2)))) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  (UIntArray.full (rp + (i * sizeof(UINT))) un l_mid_2 )
 ).
 
 Definition mpn_mul_entail_wit_5 :=
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done_2: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (val_out: Z) (l_out: (@list Z)) (retval: Z) (PreH1 : ((Zlength (l_out)) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : (un_pre <= INT_MAX)) (PreH9 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn_pre)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : ((Zlength (l_low)) = i)) (PreH17 : ((Zlength (l_mid)) = un_pre)) (PreH18 : (l_done_2 = (app (l_low) (l_mid)))) (PreH19 : ((Zlength (l_done_2)) = (un_pre + i ))) (PreH20 : ((Zlength (l_src)) = un_pre)) (PreH21 : ((Zlength (l_vp)) = vn_pre)) (PreH22 : (list_within_bound UINT_MOD l_done_2 )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
-  (((rp_pre + ((i + un_pre ) * sizeof(UINT)))) # UInt  |-> retval)
-  **  (UIntArray.undef_seg rp_pre ((i + un_pre ) + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (retval: Z) (l_out: (@list Z)) (val_out: Z)  (PreH1 : (((@Zlength Z) (l_out)) = un)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : (un <= INT_MAX)) (PreH9 : ((un + vn ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : (((@Zlength Z) (l_low)) = i)) (PreH17 : (((@Zlength Z) (l_mid)) = un)) (PreH18 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH19 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH20 : (((@Zlength Z) (l_src)) = un)) (PreH21 : (((@Zlength Z) (l_vp)) = vn)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
+  (((rp + ((i + un ) * sizeof(UINT)))) # UInt  |-> retval)
+  **  (UIntArray.undef_seg rp ((i + un ) + 1 ) (un + vn ) )
+  **  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.full up un l_src )
   **  ((( &( "vl" ) )) # UInt  |-> vl)
   **  ((( &( "rp_i" ) )) # Ptr  |-> rp_i)
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  EX (l_done: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_done_2: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= vn_pre) ”
+  &&  “ ((i + 1 ) <= vn) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + (i + 1 ) )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
-  &&  “ (list_within_bound UINT_MOD l_done ) ”
+  &&  “ (((@Zlength Z) (l_done_2)) = (un + (i + 1 ) )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD l_done_2 ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) ((i + 1 )) (l_vp)))) )) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) ((i + 1 )) (l_vp)))) )) ”
   &&  ((( &( "vl" ) )) # UInt  |->_)
   **  ((( &( "rp_i" ) )) # Ptr  |->_)
-  **  (UIntArray.seg rp_pre 0 (un_pre + (i + 1 ) ) l_done )
-  **  (UIntArray.undef_seg rp_pre (un_pre + (i + 1 ) ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  **  (UIntArray.seg rp 0 (un + (i + 1 ) ) l_done_2 )
+  **  (UIntArray.undef_seg rp (un + (i + 1 ) ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 ) \/
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (un_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done_2: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (val_out: Z) (l_out: (@list Z)) (retval: Z) (PreH1 : (retval <= UINT_MAX)) (PreH2 : (retval >= 0)) (PreH3 : ((Zlength (l_out)) = un_pre)) (PreH4 : (list_within_bound UINT_MOD l_out )) (PreH5 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH6 : ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH7 : (un_pre > 0)) (PreH8 : (vn_pre > 0)) (PreH9 : (vn_pre <= un_pre)) (PreH10 : (un_pre <= INT_MAX)) (PreH11 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH12 : (1 <= i)) (PreH13 : (i < vn_pre)) (PreH14 : (0 <= cy)) (PreH15 : (cy <= UINT_MAX)) (PreH16 : (0 <= vl)) (PreH17 : (vl <= UINT_MAX)) (PreH18 : ((Zlength (l_low)) = i)) (PreH19 : ((Zlength (l_mid)) = un_pre)) (PreH20 : (l_done_2 = (app (l_low) (l_mid)))) (PreH21 : ((Zlength (l_done_2)) = (un_pre + i ))) (PreH22 : ((Zlength (l_src)) = un_pre)) (PreH23 : ((Zlength (l_vp)) = vn_pre)) (PreH24 : (list_within_bound UINT_MOD l_done_2 )) (PreH25 : (list_within_bound UINT_MOD l_low )) (PreH26 : (list_within_bound UINT_MOD l_mid )) (PreH27 : (list_within_bound UINT_MOD l_src )) (PreH28 : (list_within_bound UINT_MOD l_vp )) (PreH29 : ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH30 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH31 : (vl = (Znth i l_vp 0))),
-  (((rp_pre + ((i + un_pre ) * sizeof(UINT)))) # UInt  |-> retval)
-  **  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.seg rp_pre 0 i l_low )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (un: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (retval: Z) (l_out: (@list Z)) (val_out: Z)  (PreH1 : (retval <= UINT_MAX)) (PreH2 : (retval >= 0)) (PreH3 : (((@Zlength Z) (l_out)) = un)) (PreH4 : (list_within_bound UINT_MOD l_out )) (PreH5 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH6 : ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH7 : (un > 0)) (PreH8 : (vn > 0)) (PreH9 : (vn <= un)) (PreH10 : (un <= INT_MAX)) (PreH11 : ((un + vn ) <= INT_MAX)) (PreH12 : (1 <= i)) (PreH13 : (i < vn)) (PreH14 : (0 <= cy)) (PreH15 : (cy <= UINT_MAX)) (PreH16 : (0 <= vl)) (PreH17 : (vl <= UINT_MAX)) (PreH18 : (((@Zlength Z) (l_low)) = i)) (PreH19 : (((@Zlength Z) (l_mid)) = un)) (PreH20 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH21 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH22 : (((@Zlength Z) (l_src)) = un)) (PreH23 : (((@Zlength Z) (l_vp)) = vn)) (PreH24 : (list_within_bound UINT_MOD l_done )) (PreH25 : (list_within_bound UINT_MOD l_low )) (PreH26 : (list_within_bound UINT_MOD l_mid )) (PreH27 : (list_within_bound UINT_MOD l_src )) (PreH28 : (list_within_bound UINT_MOD l_vp )) (PreH29 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH30 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH31 : (vl = (Znth i l_vp 0))),
+  (((rp + ((i + un ) * sizeof(UINT)))) # UInt  |-> retval)
+  **  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.seg rp 0 i l_low )
 |--
-  EX (l_done: (@list Z)),
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  EX (l_done_2: (@list Z)) ,
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= vn_pre) ”
+  &&  “ ((i + 1 ) <= vn) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + (i + 1 ) )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
-  &&  “ (list_within_bound UINT_MOD l_done ) ”
+  &&  “ (((@Zlength Z) (l_done_2)) = (un + (i + 1 ) )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD l_done_2 ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) ((i + 1 )) (l_vp)))) )) ”
-  &&  (UIntArray.seg rp_pre 0 (un_pre + (i + 1 ) ) l_done )
+  &&  “ ((list_to_Z (UINT_MOD) (l_done_2)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) ((i + 1 )) (l_vp)))) )) ”
+  &&  (UIntArray.seg rp 0 (un + (i + 1 ) ) l_done_2 )
 ).
 
 Definition mpn_mul_return_wit_1 :=
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (l_done: (@list Z)) (cy: Z) (i: Z) (PreH1 : (i >= vn_pre)) (PreH2 : (un_pre > 0)) (PreH3 : (vn_pre > 0)) (PreH4 : (vn_pre <= un_pre)) (PreH5 : (un_pre <= INT_MAX)) (PreH6 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn_pre)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : ((Zlength (l_done)) = (un_pre + i ))) (PreH12 : ((Zlength (l_src)) = un_pre)) (PreH13 : ((Zlength (l_vp)) = vn_pre)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
-  (UIntArray.seg rp_pre 0 (un_pre + i ) l_done )
-  **  (UIntArray.undef_seg rp_pre (un_pre + i ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (i >= vn)) (PreH2 : (un > 0)) (PreH3 : (vn > 0)) (PreH4 : (vn <= un)) (PreH5 : (un <= INT_MAX)) (PreH6 : ((un + vn ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH12 : (((@Zlength Z) (l_src)) = un)) (PreH13 : (((@Zlength Z) (l_vp)) = vn)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
+  (UIntArray.seg rp 0 (un + i ) l_done )
+  **  (UIntArray.undef_seg rp (un + i ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  EX (val_out: Z) (l_out: (@list Z)),
-  “ ((Zlength (l_out)) = (un_pre + vn_pre )) ”
+  EX (l_out: (@list Z))  (val_out: Z) ,
+  “ (((@Zlength Z) (l_out)) = (un + vn )) ”
   &&  “ (list_within_bound UINT_MOD l_out ) ”
   &&  “ ((list_to_Z (UINT_MOD) (l_out)) = val_out) ”
   &&  “ (val_out = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (l_vp)) )) ”
-  &&  (UIntArray.full rp_pre (un_pre + vn_pre ) l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  (UIntArray.full rp (un + vn ) l_out )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 ) \/
 (
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (un_pre: Z) (vn_pre: Z) (l_done: (@list Z)) (cy: Z) (i: Z) (PreH1 : (i >= vn_pre)) (PreH2 : (un_pre > 0)) (PreH3 : (vn_pre > 0)) (PreH4 : (vn_pre <= un_pre)) (PreH5 : (un_pre <= INT_MAX)) (PreH6 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn_pre)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : ((Zlength (l_done)) = (un_pre + i ))) (PreH12 : ((Zlength (l_src)) = un_pre)) (PreH13 : ((Zlength (l_vp)) = vn_pre)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (un: Z) (vn: Z) (l_done: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (i >= vn)) (PreH2 : (un > 0)) (PreH3 : (vn > 0)) (PreH4 : (vn <= un)) (PreH5 : (un <= INT_MAX)) (PreH6 : ((un + vn ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH12 : (((@Zlength Z) (l_src)) = un)) (PreH13 : (((@Zlength Z) (l_vp)) = vn)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
   TT && emp 
 |--
   “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (l_vp)) )) ”
@@ -456,274 +456,219 @@ forall (l_vp: (@list Z)) (l_src: (@list Z)) (un_pre: Z) (vn_pre: Z) (l_done: (@l
 ).
 
 Definition mpn_mul_return_wit_1_split_goal_1 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (un_pre: Z) (vn_pre: Z) (l_done: (@list Z)) (cy: Z) (i: Z) (PreH1 : (i >= vn_pre)) (PreH2 : (un_pre > 0)) (PreH3 : (vn_pre > 0)) (PreH4 : (vn_pre <= un_pre)) (PreH5 : (un_pre <= INT_MAX)) (PreH6 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn_pre)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : ((Zlength (l_done)) = (un_pre + i ))) (PreH12 : ((Zlength (l_src)) = un_pre)) (PreH13 : ((Zlength (l_vp)) = vn_pre)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (un: Z) (vn: Z) (l_done: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (i >= vn)) (PreH2 : (un > 0)) (PreH3 : (vn > 0)) (PreH4 : (vn <= un)) (PreH5 : (un <= INT_MAX)) (PreH6 : ((un + vn ) <= INT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= vn)) (PreH9 : (0 <= cy)) (PreH10 : (cy <= UINT_MAX)) (PreH11 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH12 : (((@Zlength Z) (l_src)) = un)) (PreH13 : (((@Zlength Z) (l_vp)) = vn)) (PreH14 : (list_within_bound UINT_MOD l_done )) (PreH15 : (list_within_bound UINT_MOD l_src )) (PreH16 : (list_within_bound UINT_MOD l_vp )) (PreH17 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
   ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (l_vp)) ))
 .
 
 Definition mpn_mul_partial_solve_wit_1 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH5 : ((Zlength (l_src)) = un_pre)) (PreH6 : ((Zlength (l_vp)) = vn_pre)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : ((un + vn ) <= INT_MAX)) (PreH5 : (((@Zlength Z) (l_src)) = un)) (PreH6 : (((@Zlength Z) (l_vp)) = vn)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
   &&  “ (0 <= (Znth 0 l_vp 0)) ”
   &&  “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
-  &&  (((vp_pre + (0 * sizeof(UINT)))) # UInt  |-> (Znth 0 l_vp 0))
-  **  (UIntArray.missing_i vp_pre 0 0 vn_pre l_vp )
-  **  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
+  &&  (((vp + (0 * sizeof(UINT)))) # UInt  |-> (Znth 0 l_vp 0))
+  **  (UIntArray.missing_i vp 0 0 vn l_vp )
+  **  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
+  **  (UIntArray.full up un l_src )
 .
 
-Definition mpn_mul_partial_solve_wit_2_pure :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH5 : ((Zlength (l_src)) = un_pre)) (PreH6 : ((Zlength (l_vp)) = vn_pre)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.full vp_pre vn_pre l_vp )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
-  **  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "vl" ) )) # UInt  |-> (Znth 0 l_vp 0))
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "rp_i" ) )) # Ptr  |->_)
-  **  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
+Definition mpn_mul_partial_solve_wit_2 :=
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : ((un + vn ) <= INT_MAX)) (PreH5 : (((@Zlength Z) (l_src)) = un)) (PreH6 : (((@Zlength Z) (l_vp)) = vn)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  (UIntArray.full vp vn l_vp )
+  **  (UIntArray.undef_full rp un )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
+  **  (UIntArray.full up un l_src )
 |--
-  “ (un_pre > 0) ”
-  &&  “ (un_pre <= INT_MAX) ”
+  “ (un > 0) ”
+  &&  “ (un <= INT_MAX) ”
   &&  “ (0 <= (Znth 0 l_vp 0)) ”
   &&  “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
-.
-
-Definition mpn_mul_partial_solve_wit_2_aux :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH5 : ((Zlength (l_src)) = un_pre)) (PreH6 : ((Zlength (l_vp)) = vn_pre)) (PreH7 : (list_within_bound UINT_MOD l_src )) (PreH8 : (list_within_bound UINT_MOD l_vp )) (PreH9 : (0 <= (Znth 0 l_vp 0))) (PreH10 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.full vp_pre vn_pre l_vp )
-  **  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-|--
-  “ (un_pre > 0) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ (0 <= (Znth 0 l_vp 0)) ”
-  &&  “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ (list_within_bound UINT_MOD l_src ) ”
-  &&  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
   &&  “ (0 <= (Znth 0 l_vp 0)) ”
   &&  “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
-  &&  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.undef_full rp_pre un_pre )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
+  &&  (UIntArray.full up un l_src )
+  **  (UIntArray.undef_full rp un )
+  **  (UIntArray.full vp vn l_vp )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
 .
-
-Definition mpn_mul_partial_solve_wit_2 := mpn_mul_partial_solve_wit_2_pure -> mpn_mul_partial_solve_wit_2_aux.
 
 Definition mpn_mul_partial_solve_wit_3 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (val': Z) (l': (@list Z)) (retval: Z) (PreH1 : ((Zlength (l')) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH9 : ((Zlength (l_src)) = un_pre)) (PreH10 : ((Zlength (l_vp)) = vn_pre)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
-  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full rp_pre un_pre l' )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
-  **  (UIntArray.undef_seg rp_pre un_pre (un_pre + vn_pre ) )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (retval: Z) (l': (@list Z)) (val': Z)  (PreH1 : (((@Zlength Z) (l')) = un)) (PreH2 : (list_within_bound UINT_MOD l' )) (PreH3 : ((list_to_Z (UINT_MOD) (l')) = val')) (PreH4 : ((val' + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : ((un + vn ) <= INT_MAX)) (PreH9 : (((@Zlength Z) (l_src)) = un)) (PreH10 : (((@Zlength Z) (l_vp)) = vn)) (PreH11 : (list_within_bound UINT_MOD l_src )) (PreH12 : (list_within_bound UINT_MOD l_vp )) (PreH13 : (0 <= (Znth 0 l_vp 0))) (PreH14 : ((Znth 0 l_vp 0) <= UINT_MAX)),
+  (UIntArray.full up un l_src )
+  **  (UIntArray.full rp un l' )
+  **  (UIntArray.full vp vn l_vp )
+  **  (UIntArray.undef_seg rp un (un + vn ) )
 |--
-  “ ((Zlength (l')) = un_pre) ”
+  “ (((@Zlength Z) (l')) = un) ”
   &&  “ (list_within_bound UINT_MOD l' ) ”
   &&  “ ((list_to_Z (UINT_MOD) (l')) = val') ”
-  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) )) ”
-  &&  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_src)) * (Znth 0 l_vp 0) )) ”
+  &&  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
   &&  “ (0 <= (Znth 0 l_vp 0)) ”
   &&  “ ((Znth 0 l_vp 0) <= UINT_MAX) ”
-  &&  (((rp_pre + (un_pre * sizeof(UINT)))) # UInt  |->_)
-  **  (UIntArray.undef_seg rp_pre (un_pre + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full rp_pre un_pre l' )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  (((rp + (un * sizeof(UINT)))) # UInt  |->_)
+  **  (UIntArray.undef_seg rp (un + 1 ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full rp un l' )
+  **  (UIntArray.full vp vn l_vp )
 .
 
 Definition mpn_mul_partial_solve_wit_4 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : (un_pre <= INT_MAX)) (PreH5 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn_pre)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : ((Zlength (l_low)) = i)) (PreH11 : ((Zlength (l_mid)) = un_pre)) (PreH12 : (l_done = (app (l_low) (l_mid)))) (PreH13 : ((Zlength (l_done)) = (un_pre + i ))) (PreH14 : ((Zlength (l_src)) = un_pre)) (PreH15 : ((Zlength (l_vp)) = vn_pre)) (PreH16 : (list_within_bound UINT_MOD l_done )) (PreH17 : (list_within_bound UINT_MOD l_low )) (PreH18 : (list_within_bound UINT_MOD l_mid )) (PreH19 : (list_within_bound UINT_MOD l_src )) (PreH20 : (list_within_bound UINT_MOD l_vp )) (PreH21 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))),
-  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.seg rp_pre i (i + un_pre ) l_mid )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (un <= INT_MAX)) (PreH5 : ((un + vn ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : (((@Zlength Z) (l_low)) = i)) (PreH11 : (((@Zlength Z) (l_mid)) = un)) (PreH12 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH13 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH14 : (((@Zlength Z) (l_src)) = un)) (PreH15 : (((@Zlength Z) (l_vp)) = vn)) (PreH16 : (list_within_bound UINT_MOD l_done )) (PreH17 : (list_within_bound UINT_MOD l_low )) (PreH18 : (list_within_bound UINT_MOD l_mid )) (PreH19 : (list_within_bound UINT_MOD l_src )) (PreH20 : (list_within_bound UINT_MOD l_vp )) (PreH21 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))),
+  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.seg rp i (i + un ) l_mid )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ (l_done = (app (l_low) (l_mid))) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ (((@Zlength Z) (l_low)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid)) = un) ”
+  &&  “ (l_done = ((@app Z) (l_low) (l_mid))) ”
+  &&  “ (((@Zlength Z) (l_done)) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_done ) ”
   &&  “ (list_within_bound UINT_MOD l_low ) ”
   &&  “ (list_within_bound UINT_MOD l_mid ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  (((vp_pre + (i * sizeof(UINT)))) # UInt  |-> (Znth i l_vp 0))
-  **  (UIntArray.missing_i vp_pre i 0 vn_pre l_vp )
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.seg rp_pre i (i + un_pre ) l_mid )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
+  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  (((vp + (i * sizeof(UINT)))) # UInt  |-> (Znth i l_vp 0))
+  **  (UIntArray.missing_i vp i 0 vn l_vp )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.seg rp i (i + un ) l_mid )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
 .
 
-Definition mpn_mul_partial_solve_wit_5_pure :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : (un_pre <= INT_MAX)) (PreH5 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn_pre)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : (0 <= vl)) (PreH11 : (vl <= UINT_MAX)) (PreH12 : ((Zlength (l_low)) = i)) (PreH13 : ((Zlength (l_mid)) = un_pre)) (PreH14 : (l_done = (app (l_low) (l_mid)))) (PreH15 : ((Zlength (l_done)) = (un_pre + i ))) (PreH16 : ((Zlength (l_src)) = un_pre)) (PreH17 : ((Zlength (l_vp)) = vn_pre)) (PreH18 : (list_within_bound UINT_MOD l_done )) (PreH19 : (list_within_bound UINT_MOD l_low )) (PreH20 : (list_within_bound UINT_MOD l_mid )) (PreH21 : (list_within_bound UINT_MOD l_src )) (PreH22 : (list_within_bound UINT_MOD l_vp )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH24 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH25 : (vl = (Znth i l_vp 0))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "up" ) )) # Ptr  |-> up_pre)
-  **  ((( &( "vp" ) )) # Ptr  |-> vp_pre)
-  **  ((( &( "un" ) )) # Int  |-> un_pre)
-  **  ((( &( "vn" ) )) # Int  |-> vn_pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  ((( &( "vl" ) )) # UInt  |-> vl)
-  **  ((( &( "rp_i" ) )) # Ptr  |-> rp_i)
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full rp_i un_pre l_mid )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+Definition mpn_mul_partial_solve_wit_5 :=
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z)  (PreH1 : (un > 0)) (PreH2 : (vn > 0)) (PreH3 : (vn <= un)) (PreH4 : (un <= INT_MAX)) (PreH5 : ((un + vn ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : (0 <= vl)) (PreH11 : (vl <= UINT_MAX)) (PreH12 : (((@Zlength Z) (l_low)) = i)) (PreH13 : (((@Zlength Z) (l_mid)) = un)) (PreH14 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH15 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH16 : (((@Zlength Z) (l_src)) = un)) (PreH17 : (((@Zlength Z) (l_vp)) = vn)) (PreH18 : (list_within_bound UINT_MOD l_done )) (PreH19 : (list_within_bound UINT_MOD l_low )) (PreH20 : (list_within_bound UINT_MOD l_mid )) (PreH21 : (list_within_bound UINT_MOD l_src )) (PreH22 : (list_within_bound UINT_MOD l_vp )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH24 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH25 : (vl = (Znth i l_vp 0))),
+  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.full rp_i un l_mid )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  “ (un_pre > 0) ”
-  &&  “ (un_pre <= INT_MAX) ”
+  “ (un > 0) ”
+  &&  “ (un <= INT_MAX) ”
   &&  “ (0 <= vl) ”
   &&  “ (vl <= UINT_MAX) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
+  &&  “ (((@Zlength Z) (l_mid)) = un) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
   &&  “ (list_within_bound UINT_MOD l_mid ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
-.
-
-Definition mpn_mul_partial_solve_wit_5_aux :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (PreH1 : (un_pre > 0)) (PreH2 : (vn_pre > 0)) (PreH3 : (vn_pre <= un_pre)) (PreH4 : (un_pre <= INT_MAX)) (PreH5 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH6 : (1 <= i)) (PreH7 : (i < vn_pre)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : (0 <= vl)) (PreH11 : (vl <= UINT_MAX)) (PreH12 : ((Zlength (l_low)) = i)) (PreH13 : ((Zlength (l_mid)) = un_pre)) (PreH14 : (l_done = (app (l_low) (l_mid)))) (PreH15 : ((Zlength (l_done)) = (un_pre + i ))) (PreH16 : ((Zlength (l_src)) = un_pre)) (PreH17 : ((Zlength (l_vp)) = vn_pre)) (PreH18 : (list_within_bound UINT_MOD l_done )) (PreH19 : (list_within_bound UINT_MOD l_low )) (PreH20 : (list_within_bound UINT_MOD l_mid )) (PreH21 : (list_within_bound UINT_MOD l_src )) (PreH22 : (list_within_bound UINT_MOD l_vp )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH24 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH25 : (vl = (Znth i l_vp 0))),
-  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full rp_i un_pre l_mid )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
-|--
-  “ (un_pre > 0) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ (0 <= vl) ”
-  &&  “ (vl <= UINT_MAX) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ (list_within_bound UINT_MOD l_mid ) ”
-  &&  “ (list_within_bound UINT_MOD l_src ) ”
-  &&  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  &&  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
   &&  “ (0 <= vl) ”
   &&  “ (vl <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ (l_done = (app (l_low) (l_mid))) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ (((@Zlength Z) (l_low)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid)) = un) ”
+  &&  “ (l_done = ((@app Z) (l_low) (l_mid))) ”
+  &&  “ (((@Zlength Z) (l_done)) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_done ) ”
   &&  “ (list_within_bound UINT_MOD l_low ) ”
   &&  “ (list_within_bound UINT_MOD l_mid ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  “ (rp_i = (rp_pre + (i * sizeof(UINT)))) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  “ (rp_i = (rp + (i * sizeof(UINT)))) ”
   &&  “ (vl = (Znth i l_vp 0)) ”
-  &&  (UIntArray.full rp_i un_pre l_mid )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  (UIntArray.full rp_i un l_mid )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full vp vn l_vp )
 .
-
-Definition mpn_mul_partial_solve_wit_5 := mpn_mul_partial_solve_wit_5_pure -> mpn_mul_partial_solve_wit_5_aux.
 
 Definition mpn_mul_partial_solve_wit_6 :=
-forall (l_vp: (@list Z)) (l_src: (@list Z)) (rp_pre: Z) (up_pre: Z) (un_pre: Z) (vp_pre: Z) (vn_pre: Z) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (val_out: Z) (l_out: (@list Z)) (retval: Z) (PreH1 : ((Zlength (l_out)) = un_pre)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un_pre > 0)) (PreH6 : (vn_pre > 0)) (PreH7 : (vn_pre <= un_pre)) (PreH8 : (un_pre <= INT_MAX)) (PreH9 : ((un_pre + vn_pre ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn_pre)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : ((Zlength (l_low)) = i)) (PreH17 : ((Zlength (l_mid)) = un_pre)) (PreH18 : (l_done = (app (l_low) (l_mid)))) (PreH19 : ((Zlength (l_done)) = (un_pre + i ))) (PreH20 : ((Zlength (l_src)) = un_pre)) (PreH21 : ((Zlength (l_vp)) = vn_pre)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp_pre + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
-  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.undef_seg rp_pre (i + un_pre ) (un_pre + vn_pre ) )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+forall (l_src: (@list Z)) (l_vp: (@list Z)) (rp: Z) (up: Z) (un: Z) (vp: Z) (vn: Z) (l_done: (@list Z)) (l_low: (@list Z)) (l_mid: (@list Z)) (i: Z) (cy: Z) (vl: Z) (rp_i: Z) (retval: Z) (l_out: (@list Z)) (val_out: Z)  (PreH1 : (((@Zlength Z) (l_out)) = un)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : ((list_to_Z (UINT_MOD) (l_out)) = val_out)) (PreH4 : ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) ))) (PreH5 : (un > 0)) (PreH6 : (vn > 0)) (PreH7 : (vn <= un)) (PreH8 : (un <= INT_MAX)) (PreH9 : ((un + vn ) <= INT_MAX)) (PreH10 : (1 <= i)) (PreH11 : (i < vn)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : (0 <= vl)) (PreH15 : (vl <= UINT_MAX)) (PreH16 : (((@Zlength Z) (l_low)) = i)) (PreH17 : (((@Zlength Z) (l_mid)) = un)) (PreH18 : (l_done = ((@app Z) (l_low) (l_mid)))) (PreH19 : (((@Zlength Z) (l_done)) = (un + i ))) (PreH20 : (((@Zlength Z) (l_src)) = un)) (PreH21 : (((@Zlength Z) (l_vp)) = vn)) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : (list_within_bound UINT_MOD l_low )) (PreH24 : (list_within_bound UINT_MOD l_mid )) (PreH25 : (list_within_bound UINT_MOD l_src )) (PreH26 : (list_within_bound UINT_MOD l_vp )) (PreH27 : ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) ))) (PreH28 : (rp_i = (rp + (i * sizeof(UINT))))) (PreH29 : (vl = (Znth i l_vp 0))),
+  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.undef_seg rp (i + un ) (un + vn ) )
+  **  (UIntArray.full vp vn l_vp )
 |--
-  “ ((Zlength (l_out)) = un_pre) ”
+  “ (((@Zlength Z) (l_out)) = un) ”
   &&  “ (list_within_bound UINT_MOD l_out ) ”
   &&  “ ((list_to_Z (UINT_MOD) (l_out)) = val_out) ”
-  &&  “ ((val_out + (retval * (Z.pow (UINT_MOD) (un_pre)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) )) ”
-  &&  “ (un_pre > 0) ”
-  &&  “ (vn_pre > 0) ”
-  &&  “ (vn_pre <= un_pre) ”
-  &&  “ (un_pre <= INT_MAX) ”
-  &&  “ ((un_pre + vn_pre ) <= INT_MAX) ”
+  &&  “ ((val_out + (retval * (Z.pow (UINT_MOD) (un)) ) ) = ((list_to_Z (UINT_MOD) (l_mid)) + ((list_to_Z (UINT_MOD) (l_src)) * vl ) )) ”
+  &&  “ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (un <= INT_MAX) ”
+  &&  “ ((un + vn ) <= INT_MAX) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < vn_pre) ”
+  &&  “ (i < vn) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
   &&  “ (0 <= vl) ”
   &&  “ (vl <= UINT_MAX) ”
-  &&  “ ((Zlength (l_low)) = i) ”
-  &&  “ ((Zlength (l_mid)) = un_pre) ”
-  &&  “ (l_done = (app (l_low) (l_mid))) ”
-  &&  “ ((Zlength (l_done)) = (un_pre + i )) ”
-  &&  “ ((Zlength (l_src)) = un_pre) ”
-  &&  “ ((Zlength (l_vp)) = vn_pre) ”
+  &&  “ (((@Zlength Z) (l_low)) = i) ”
+  &&  “ (((@Zlength Z) (l_mid)) = un) ”
+  &&  “ (l_done = ((@app Z) (l_low) (l_mid))) ”
+  &&  “ (((@Zlength Z) (l_done)) = (un + i )) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
   &&  “ (list_within_bound UINT_MOD l_done ) ”
   &&  “ (list_within_bound UINT_MOD l_low ) ”
   &&  “ (list_within_bound UINT_MOD l_mid ) ”
   &&  “ (list_within_bound UINT_MOD l_src ) ”
   &&  “ (list_within_bound UINT_MOD l_vp ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) ((sublist (0) (i) (l_vp)))) )) ”
-  &&  “ (rp_i = (rp_pre + (i * sizeof(UINT)))) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_done)) = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_vp)))) )) ”
+  &&  “ (rp_i = (rp + (i * sizeof(UINT)))) ”
   &&  “ (vl = (Znth i l_vp 0)) ”
-  &&  (((rp_pre + ((i + un_pre ) * sizeof(UINT)))) # UInt  |->_)
-  **  (UIntArray.undef_seg rp_pre ((i + un_pre ) + 1 ) (un_pre + vn_pre ) )
-  **  (UIntArray.full rp_i un_pre l_out )
-  **  (UIntArray.full up_pre un_pre l_src )
-  **  (UIntArray.seg rp_pre 0 i l_low )
-  **  (UIntArray.full vp_pre vn_pre l_vp )
+  &&  (((rp + ((i + un ) * sizeof(UINT)))) # UInt  |->_)
+  **  (UIntArray.undef_seg rp ((i + un ) + 1 ) (un + vn ) )
+  **  (UIntArray.full rp_i un l_out )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.seg rp 0 i l_low )
+  **  (UIntArray.full vp vn l_vp )
 .
 
 Module Type VC_Correct.
@@ -743,11 +688,9 @@ Axiom proof_of_mpn_mul_entail_wit_4 : mpn_mul_entail_wit_4.
 Axiom proof_of_mpn_mul_entail_wit_5 : mpn_mul_entail_wit_5.
 Axiom proof_of_mpn_mul_return_wit_1 : mpn_mul_return_wit_1.
 Axiom proof_of_mpn_mul_partial_solve_wit_1 : mpn_mul_partial_solve_wit_1.
-Axiom proof_of_mpn_mul_partial_solve_wit_2_pure : mpn_mul_partial_solve_wit_2_pure.
 Axiom proof_of_mpn_mul_partial_solve_wit_2 : mpn_mul_partial_solve_wit_2.
 Axiom proof_of_mpn_mul_partial_solve_wit_3 : mpn_mul_partial_solve_wit_3.
 Axiom proof_of_mpn_mul_partial_solve_wit_4 : mpn_mul_partial_solve_wit_4.
-Axiom proof_of_mpn_mul_partial_solve_wit_5_pure : mpn_mul_partial_solve_wit_5_pure.
 Axiom proof_of_mpn_mul_partial_solve_wit_5 : mpn_mul_partial_solve_wit_5.
 Axiom proof_of_mpn_mul_partial_solve_wit_6 : mpn_mul_partial_solve_wit_6.
 

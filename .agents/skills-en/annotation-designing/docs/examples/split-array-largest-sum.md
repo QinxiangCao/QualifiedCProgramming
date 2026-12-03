@@ -1,12 +1,6 @@
-# `split_array_largest_sum`: Binary-Search Tutorial
+# Minimizing the largest segment sum
 
-This directory contains a positive annotation example for `split_array_largest_sum`, intended to guide agents proving “binary search on an answer + a check predicate” directly. The companion C example is:
-
-- `split_array_largest_sum.c`
-- Formal C source: `QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c`
-- Formal definitions: `Rocq/examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum_lib.v`
-
-For a similar case, learn the specification decomposition and invariant shapes here. Do not treat this as a proof script to copy mechanically.
+Read the [current C interface](../../../../../QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c) alongside the [Rocq definitions](../../../../../Rocq/examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum_lib.v). The [teaching snapshot](split_array_largest_sum.c) retains the earlier interface.
 
 ## Applicable pattern
 
@@ -25,42 +19,11 @@ The annotation should not restate the binary-search code. It separates three mat
 
 ## Why these predicates are used
 
-### `PrefixSplitState`
+### Partitions, feasibility and progress
 
-`check` scans the array and maintains:
+`SplitFeasible(l,m,cap)` requires exactly m nonempty contiguous segments concatenating to l in order, whose largest sum is at most cap. `SplitInfeasible` is its negation. Constrain the result to 0 or 1 and tie both branches to the actual return value.
 
-- Processed-prefix length `i`.
-- Number of segments used so far, `cnt`.
-- Sum of the current segment, `cur`.
-- The fact that every completed segment is at most `cap`.
-
-`PrefixSplitState(l, cap, i, cnt, cur)` is not a Rocq version of the `check` program. It is the mathematical state formed after scanning prefix `i`. The C loop invariant binds local variables to this property:
-
-```c
-arr == arr@pre && n == n@pre && m == m@pre && cap == cap@pre &&
-0 <= i && i <= n &&
-1 <= cnt && cnt <= i + 1 &&
-0 <= cur && cur <= cap &&
-PrefixSplitState(l, cap, i, cnt, cur)
-```
-
-Each loop step then proves only that consuming one more element preserves the prefix property, rather than proving that C and a recursive Rocq interpreter advance in lockstep.
-
-### `CanSplit` / `CannotSplit`
-
-The external specification of `check` must not expose internal scan details. It only tells the caller:
-
-- On return `1`, `cap` is large enough to split the list into at most `m` segments.
-- On return `0`, `cap` is too small for such a split.
-
-The corresponding annotation is:
-
-```c
-(__return == 1 => CanSplit(l, m, cap)) &&
-(__return == 0 => CannotSplit(l, m, cap))
-```
-
-This lets the main loop turn the result of `check(mid)` into a boundary update. The internal `check` invariant proves `PrefixSplitState`, and the function `Ensure` packages that state as `CanSplit` / `CannotSplit`.
+The loop uses `SplitProgress(sublist(0,i,l), cap, cnt, cur)`. Among cap-respecting prefix partitions it minimizes the number of segments and then the last segment sum, counting the empty prefix as 1. The legacy `PrefixSplitState` follows the greedy scan branches, and `CanSplit` and `CannotSplit` depend on it. Reusing those proofs requires the library bridge lemmas and their input hypotheses.
 
 ### `PartitionMaxSegmentSum` / `MinimizedMaxSegmentSum`
 
@@ -93,7 +56,7 @@ MinimizedMaxSegmentSum(l, m, res)
 
 Here `res` is the mathematical answer, not a program variable. This existential is the central bridge for the binary-search loop:
 
-- At initialization, the function `Require` provides an `ans` satisfying `MinimizedMaxSegmentSum(l, m, ans)` and `0 <= ans <= 1000000000`.
+- The current example supplies an optimum witness in `Require`. For a new contract, derive existence from the finite, nonempty partitions under `1 <= m <= n` and bound the answer by the total sum. Use these facts to initialize the invariant.
 - During preservation, `res` continues to represent the same mathematical answer; the proof only shows that the updated bounds still satisfy `left <= res <= right`.
 - At exit, `left == right` together with `left <= res <= right` shows that the return value is exactly `res`, and hence satisfies `MinimizedMaxSegmentSum(l, m, __return)`.
 
@@ -103,8 +66,8 @@ Do not write an invariant containing a Rocq state machine for how many binary-se
 
 The result of `check(mid)` says only whether candidate `mid` is feasible. The main loop also needs helper lemmas connecting it to optimal answer `res`:
 
-- `CanSplit(l, m, mid)` and `MinimizedMaxSegmentSum(l, m, res)` imply `res <= mid`. Thus, when `ok == 1`, set `right = mid`.
-- `CannotSplit(l, m, mid)` and `MinimizedMaxSegmentSum(l, m, res)` imply `mid < res`. Thus, when `ok == 0`, set `left = mid + 1`.
+- `SplitFeasible(l, m, mid)` and `MinimizedMaxSegmentSum(l, m, res)` imply `res <= mid`. Thus, when `ok == 1`, set `right = mid`.
+- `SplitInfeasible(l, m, mid)` and `MinimizedMaxSegmentSum(l, m, res)` imply `mid < res`. Thus, when `ok == 0`, set `left = mid + 1`.
 
 In the current `formal_case_lib` or a later `group_worker_lib`, lemmas similar to the following provide these connections:
 
@@ -116,7 +79,7 @@ In the current `formal_case_lib` or a later `group_worker_lib`, lemmas similar t
 Do not insert these proofs into C assertions. The annotations retain enough pure facts and spatial resources for the VC to apply the lemmas:
 
 - `MinimizedMaxSegmentSum(l, m, res)`.
-- `CanSplit(l, m, mid)` or `CannotSplit(l, m, mid)`.
+- `SplitFeasible(l, m, mid)` or `SplitInfeasible(l, m, mid)`.
 - `1 <= m <= n`.
 - Nonnegativity of elements.
 - `left <= res <= right`.

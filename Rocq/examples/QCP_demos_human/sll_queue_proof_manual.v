@@ -1,88 +1,77 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_human Require Import sll_queue_goal.
+From SimpleC.EE.QCP_demos_human Require Import sll_queue_proof_auto.
 Import naive_C_Rules.
-From SimpleC.EE.QCP_demos_human Require Import sll_lib.
-From SimpleC.EE.QCP_demos_human Require Import sll_queue_lib.
+Require Import SimpleC.EE.QCP_demos_human.sll_lib.
+Require Import SimpleC.EE.QCP_demos_human.sll_queue_lib.
 Local Open Scope sac.
+
+Lemma proof_of_enqueue_return_wit_1_split_goal_spatial : enqueue_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold store_queue.
+  Exists q_head retval retval_data retval_next.
+  split_pure_spatial.
+  - sep_apply (sllseg_len1 q_tail x retval PreH8).
+    sep_apply (sllseg_sllseg q_head q_tail retval l (x :: nil)).
+    cancel.
+  - dump_pre_spatial. exact PreH5.
+Qed.
 
 Lemma proof_of_enqueue_return_wit_1 : enqueue_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold store_queue.
-  sep_apply (sllseg_len1 q_tail x_pre retval); [ | tauto ].
-  sep_apply (sllseg_sllseg q_head q_tail retval l (x_pre :: nil)%list).
-  Exists q_head retval.
-  Exists retval_data retval_next.
-  split_pure_spatial.
-  - cancel.
-    cancel.
-  - dump_pre_spatial.
-    exact PreH1.
+  aggressive_pre_process.
+  Goal_apply proof_of_enqueue_return_wit_1_split_goal_spatial.
 Qed.
 
 Lemma proof_of_enqueue_which_implies_wit_1 : enqueue_which_implies_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_queue.
   Intros h t u v.
-  Exists h v u t.
+  Exists u v t h.
   split_pure_spatial.
-  - cancel (&((q)  # "queue" ->ₛ "tail") # Ptr  |-> t).
-    cancel (&((t)  # "list" ->ₛ "data") # Int  |-> u).
-    cancel (&((t)  # "list" ->ₛ "next") # Ptr  |-> v).
-    cancel (&((q)  # "queue" ->ₛ "head") # Ptr  |-> h).
-    cancel (sllseg h t l).
-  - dump_pre_spatial.
-    exact H.
+  - repeat progress cancel; try reflexivity.
+  - dump_pre_spatial. assumption.
+Qed.
+
+Lemma proof_of_dequeue_return_wit_1_split_goal_spatial : dequeue_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold store_queue.
+  Exists q_head_next q_tail u v.
+  split_pure_spatial; [sepcon_right_assoc; cancel | dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_dequeue_return_wit_1 : dequeue_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold store_queue.
-  Exists q_head_next q_tail u v.
-  split_pure_spatial.
-  - cancel.
-    cancel.
-    cancel.
-  - split_pures.
-    + dump_pre_spatial.
-      reflexivity.
-    + dump_pre_spatial.
-      tauto.
+  aggressive_pre_process.
+  Goal_apply proof_of_dequeue_return_wit_1_split_goal_spatial.
 Qed.
 
 Lemma proof_of_dequeue_which_implies_wit_1 : dequeue_which_implies_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_queue.
   Intros h t u v.
-  simpl.
-  Intros h_next.
-  Exists h_next h v u t.
-  split_pure_spatial.
-  - cancel (&((q)  # "queue" ->ₛ "tail") # Ptr  |-> t).
-    cancel (&((t)  # "list" ->ₛ "data") # Int  |-> u).
-    cancel (&((t)  # "list" ->ₛ "next") # Ptr  |-> v).
-    cancel (&((q)  # "queue" ->ₛ "head") # Ptr  |-> h).
-    cancel (&((h)  # "list" ->ₛ "data") # Int  |-> x).
-    cancel (&((h)  # "list" ->ₛ "next") # Ptr  |-> h_next).
-    cancel (sllseg h_next t l).
-  - dump_pre_spatial.
-    exact H.
+  simpl sllseg.
+  Intros n.
+  Exists u v t h n.
+  split_pure_spatial; [sepcon_right_assoc; cancel | dump_pre_spatial; assumption].
+Qed.
+
+Lemma proof_of_init_empty_queue_return_wit_1_split_goal_spatial : init_empty_queue_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold store_queue.
+  Exists retval_2 retval_2 retval_data retval_next.
+  simpl sllseg.
+  split_pure_spatial; [sepcon_right_assoc; cancel | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Lemma proof_of_init_empty_queue_return_wit_1 : init_empty_queue_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold store_queue.
-  Exists retval_2 retval_2 retval_data retval_next.
-  simpl sllseg.
-  split_pure_spatial.
-  - cancel.
-  - split_pures.
-    + dump_pre_spatial.
-      exact PreH1.
-    + dump_pre_spatial.
-      reflexivity.
+  aggressive_pre_process.
+  Goal_apply proof_of_init_empty_queue_return_wit_1_split_goal_spatial.
 Qed.
+

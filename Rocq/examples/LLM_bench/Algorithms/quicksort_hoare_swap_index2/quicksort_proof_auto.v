@@ -52,13 +52,7 @@ Proof. Admitted.
 Lemma proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_partition_partial_solve_wit_4_pure : partition_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_partition_partial_solve_wit_5_pure : partition_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_partial_solve_wit_5 : partition_partial_solve_wit_5.
@@ -100,25 +94,13 @@ Proof. Admitted.
 Lemma proof_of_quicksort_range_safety_wit_12 : quicksort_range_safety_wit_12.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_range_partial_solve_wit_1_pure : quicksort_range_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_range_partial_solve_wit_2_pure : quicksort_range_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_range_partial_solve_wit_3_pure : quicksort_range_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_range_partial_solve_wit_4_pure : quicksort_range_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4.
@@ -134,9 +116,6 @@ Lemma proof_of_quicksort_safety_wit_3 : quicksort_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_safety_wit_4 : quicksort_safety_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_partial_solve_wit_1_pure : quicksort_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_partial_solve_wit_1 : quicksort_partial_solve_wit_1.

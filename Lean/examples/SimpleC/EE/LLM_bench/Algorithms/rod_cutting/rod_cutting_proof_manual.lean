@@ -10,7 +10,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open rod_cutting_goal rod_cutting_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 -- Preserve the original closed helper contracts and their proved terms.
 private noncomputable def legacy_rod_cutting_entail_wit_2_split_goal_1 : Prop :=
@@ -435,7 +436,7 @@ private theorem forall_read (P : Int → Prop) (l : List Int) (i : Int)
 theorem proof_of_rod_cutting_safety_wit_6 : rod_cutting_safety_wit_6 := by
   unfold rod_cutting_safety_wit_6
   left
-  intro price_l price_pre n_pre revenue_l best i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro price_l price_pre n_pre revenue_l j i best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   prop_apply (intArray.full_Zlength price_pre (n_pre+1) price_l)
   Intros_p hprice_len
   have hplo := forall_read _ price_l i PreH3 (by omega)
@@ -475,7 +476,7 @@ theorem proof_of_rod_cutting_entail_wit_2 : rod_cutting_entail_wit_2 := by
 theorem proof_of_rod_cutting_entail_wit_3_1 : rod_cutting_entail_wit_3_1 := by
   unfold rod_cutting_entail_wit_3_1
   left
-  intro price_l price_pre n_pre revenue_l_2 best i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro price_l price_pre n_pre revenue_l_2 j i best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   prop_apply (intArray.full_Zlength price_pre (n_pre+1) price_l)
   Intros_p hprice_len
   simp only [Int.sub_zero] at *
@@ -494,7 +495,7 @@ theorem proof_of_rod_cutting_entail_wit_3_1 : rod_cutting_entail_wit_3_1 := by
 theorem proof_of_rod_cutting_entail_wit_3_2 : rod_cutting_entail_wit_3_2 := by
   unfold rod_cutting_entail_wit_3_2
   right
-  intro price_l n_pre revenue_l_2 best i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro price_l n_pre revenue_l_2 j i best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hscan : RodCutScanBest price_l revenue_l_2 j (i+1) best := by
     simp only [Int.sub_zero] at PreH1 ⊢
     apply rod_cut_scan_best_step__scan_transitions _ i best _ PreH8 PreH13
@@ -507,7 +508,7 @@ theorem proof_of_rod_cutting_entail_wit_3_2 : rod_cutting_entail_wit_3_2 := by
 theorem proof_of_rod_cutting_entail_wit_4 : rod_cutting_entail_wit_4 := by
   unfold rod_cutting_entail_wit_4
   left
-  intro price_l price_pre n_pre revenue_l_2 best i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro price_l price_pre n_pre revenue_l_2 j i best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   prop_apply (intArray.seg_Zlength (&( "revenue" )) 0 (j+1) (revenue_l_2 ++ [best]))
   Intros_p happ_len
   prop_apply (intArray.full_Zlength price_pre (n_pre+1) price_l)

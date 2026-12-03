@@ -8,13 +8,13 @@ Lemma proof_of_touch_graph_plane_partial_solve_wit_1_pure_split_goal_1 : touch_g
 Proof.
   LLM_pre_process ltac:(lia).
   sep_apply (IntArray3.full_split_to_missing_i
-    &((box_pre) # "GraphBox" ->ₛ "graph") layer_pre 2 3 4 cubes); try lia.
+    &((box) # "GraphBox" ->ₛ "graph") layer 2 3 4 cubes); try lia.
   prop_apply (IntArray3.PlaneArray.full_Zlength
-    (IntArray3.plane_addr &((box_pre) # "GraphBox" ->ₛ "graph") 3 4 layer_pre)
-    3 4 (Znth layer_pre cubes nil)).
+    (IntArray3.plane_addr &((box) # "GraphBox" ->ₛ "graph") 3 4 layer)
+    3 4 (Znth layer cubes nil)).
   Intros_p Hplane_length.
   dump_pre_spatial.
-  rewrite (Znth_indep cubes layer_pre __default__List__List_Z nil) by lia.
+  rewrite (Znth_indep cubes layer inhabitant nil) by lia.
   exact Hplane_length.
 Qed.
 

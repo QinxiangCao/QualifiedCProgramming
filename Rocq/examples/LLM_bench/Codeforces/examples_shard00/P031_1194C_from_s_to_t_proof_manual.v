@@ -138,26 +138,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_6 : solver_entail_wit_1_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_7 : solver_entail_wit_1_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_8 : solver_entail_wit_1_split_goal_8.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -167,9 +152,7 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_7.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_8.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1.
@@ -182,15 +165,15 @@ Proof.
        source target j i ltac:(lia) ltac:(lia) Hchars PreH25) as Hgreedy.
   destruct (Z.eq_dec (j + 1) (Zlength target)) as [Hjt | Hjt].
   - destruct (Z.eq_dec (i + 1) (Zlength source)) as [His | His].
-    + Left. Left. Right. Exists counts_2.
+    + Left. Left. Right. Exists counts.
       split_pure_spatial.
-      * cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-        cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-        cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-        cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-        cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-        cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-        cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+      * cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+        cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+        cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+        cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+        cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+        cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+        cancel (IntArray.full (&( "cnt" )) 26 counts).
       * split_pures; dump_pre_spatial;
           try assumption; try lia; try eauto;
           try (rewrite Hjt; rewrite app_Znth2 by lia;
@@ -199,15 +182,15 @@ Proof.
                rewrite Z.sub_diag; apply Znth0_cons).
     + pose proof (PreH10 (i + 1) ltac:(lia)) as Hsource_next.
       destruct Hsource_next as (Hsource_lo & Hsource_hi).
-      Left. Left. Left. Exists counts_2.
+      Left. Left. Left. Exists counts.
       split_pure_spatial.
-      * cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-        cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-        cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-        cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-        cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-        cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-        cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+      * cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+        cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+        cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+        cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+        cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+        cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+        cancel (IntArray.full (&( "cnt" )) 26 counts).
       * split_pures; dump_pre_spatial;
           try assumption; try lia; try eauto;
           try (rewrite app_Znth1 by lia; reflexivity);
@@ -216,15 +199,15 @@ Proof.
   - destruct (Z.eq_dec (i + 1) (Zlength source)) as [His | His].
     + pose proof (PreH11 (j + 1) ltac:(lia)) as Htarget_next.
       destruct Htarget_next as (Htarget_lo & Htarget_hi).
-      Right. Exists counts_2.
+      Right. Exists counts.
       split_pure_spatial.
-      * cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-        cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-        cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-        cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-        cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-        cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-        cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+      * cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+        cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+        cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+        cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+        cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+        cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+        cancel (IntArray.full (&( "cnt" )) 26 counts).
       * split_pures; dump_pre_spatial;
           try assumption; try lia; try eauto;
           try (rewrite app_Znth1 by lia; reflexivity);
@@ -234,15 +217,15 @@ Proof.
       pose proof (PreH11 (j + 1) ltac:(lia)) as Htarget_next.
       destruct Hsource_next as (Hsource_lo & Hsource_hi).
       destruct Htarget_next as (Htarget_lo & Htarget_hi).
-      Left. Right. Exists counts_2.
+      Left. Right. Exists counts.
       split_pure_spatial.
-      * cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-        cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-        cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-        cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-        cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-        cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-        cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+      * cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+        cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+        cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+        cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+        cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+        cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+        cancel (IntArray.full (&( "cnt" )) 26 counts).
       * split_pures; dump_pre_spatial;
           try assumption; try lia; try eauto;
           try (rewrite app_Znth1 by lia; reflexivity).
@@ -257,30 +240,30 @@ Proof.
     (greedy_prefix_match_skip_step__greedy_match
        source target j i ltac:(lia) ltac:(lia) Hchars PreH25) as Hgreedy.
   destruct (Z.eq_dec (j + 1) (Zlength target)) as [Hjt | Hjt].
-  - Left. Exists counts_2.
+  - Left. Exists counts.
     split_pure_spatial.
-    + cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-      cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-      cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-      cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-      cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-      cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-      cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+    + cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+      cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+      cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+      cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+      cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+      cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+      cancel (IntArray.full (&( "cnt" )) 26 counts).
     + split_pures; dump_pre_spatial;
         try assumption; try lia; try eauto;
         try (rewrite Hjt; rewrite app_Znth2 by lia;
              rewrite Z.sub_diag; apply Znth0_cons).
   - pose proof (PreH11 (j + 1) ltac:(lia)) as Htarget_next.
     destruct Htarget_next as (Htarget_lo & Htarget_hi).
-    Right. Exists counts_2.
+    Right. Exists counts.
     split_pure_spatial.
-    + cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-      cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-      cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-      cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-      cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-      cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-      cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+    + cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+      cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+      cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+      cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+      cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+      cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+      cancel (IntArray.full (&( "cnt" )) 26 counts).
     + split_pures; dump_pre_spatial;
         try assumption; try lia; try eauto;
         try (rewrite app_Znth1 by lia; reflexivity).
@@ -293,30 +276,30 @@ Proof.
     (greedy_prefix_match_target_step_complete__greedy_match
        source target j i PreH18 ltac:(lia) PreH20) as Hgreedy.
   destruct (Z.eq_dec (j + 1) (Zlength target)) as [Hjt | Hjt].
-  - Left. Exists counts_2.
+  - Left. Exists counts.
     split_pure_spatial.
-    + cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-      cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-      cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-      cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-      cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-      cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-      cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+    + cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+      cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+      cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+      cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+      cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+      cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+      cancel (IntArray.full (&( "cnt" )) 26 counts).
     + split_pures; dump_pre_spatial;
         try assumption; try lia; try eauto;
         try (rewrite Hjt; rewrite app_Znth2 by lia;
              rewrite Z.sub_diag; apply Znth0_cons).
   - pose proof (PreH8 (j + 1) ltac:(lia)) as Htarget_next.
     destruct Htarget_next as (Htarget_lo & Htarget_hi).
-    Right. Exists counts_2.
+    Right. Exists counts.
     split_pure_spatial.
-    + cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-      cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-      cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-      cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-      cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-      cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
-      cancel (IntArray.full (&( "cnt" )) 26 counts_2).
+    + cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+      cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+      cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+      cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+      cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+      cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
+      cancel (IntArray.full (&( "cnt" )) 26 counts).
     + split_pures; dump_pre_spatial;
         try assumption; try lia; try eauto;
         try (rewrite app_Znth1 by lia; reflexivity).
@@ -346,31 +329,17 @@ Proof.
   apply Hyes. exact PreH16.
 Qed.
 
-Lemma proof_of_solver_entail_wit_11_split_goal_2 : solver_entail_wit_11_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9. exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_11_split_goal_3 : solver_entail_wit_11_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8. exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_11_split_goal_4 : solver_entail_wit_11_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_11 : solver_entail_wit_11.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_11_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_11_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_11_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_11_split_goal_4.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_12_split_goal_1 : solver_entail_wit_12_split_goal_1.
@@ -380,34 +349,17 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_2 : solver_entail_wit_12_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_3 : solver_entail_wit_12_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_4 : solver_entail_wit_12_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_12 : solver_entail_wit_12.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_12_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_12_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_12_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_12_split_goal_4.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_16 : solver_entail_wit_16.
@@ -417,17 +369,17 @@ Proof.
   pose proof (proj1 PreH20) as Hcounts_len.
   pose proof
     (count_state_source_step__source_pool_updates
-      source pool target counts_2 i ltac:(lia) ltac:(lia) PreH20)
+      source pool target counts i ltac:(lia) ltac:(lia) PreH20)
     as Hcount_step.
   pose proof
     (nonnegative_counts_increment__source_pool_updates
-      counts_2 (Znth i source 0 - 97)
+      counts (Znth i source 0 - 97)
       Hcounts_len ltac:(lia) PreH21)
     as Hnonnegative_step.
   destruct (Z.eq_dec (i + 1) (Zlength source)) as [Hend | Hcontinue].
   - Left.
     Exists (replace_Znth (Znth i source 0 - 97)
-      (Znth (Znth i source 0 - 97) counts_2 0 + 1) counts_2).
+      (Znth (Znth i source 0 - 97) counts 0 + 1) counts).
     split_pure_spatial.
     + cancel.
       cancel.
@@ -435,7 +387,7 @@ Proof.
       cancel.
       cancel.
     + split_pures.
-      all: entailer!.
+      all: dump_pre_spatial.
       all: try assumption.
       all: try lia.
       rewrite Hend.
@@ -443,7 +395,7 @@ Proof.
       reflexivity.
   - Right.
     Exists (replace_Znth (Znth i source 0 - 97)
-      (Znth (Znth i source 0 - 97) counts_2 0 + 1) counts_2).
+      (Znth (Znth i source 0 - 97) counts 0 + 1) counts).
     split_pure_spatial.
     + cancel.
       cancel.
@@ -451,7 +403,7 @@ Proof.
       cancel.
       cancel.
     + split_pures.
-      all: entailer!.
+      all: dump_pre_spatial.
       all: try assumption.
       all: try lia.
       all: try (rewrite Znth_app_left__source_pool_updates by lia; reflexivity).
@@ -465,34 +417,17 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_17_split_goal_2 : solver_entail_wit_17_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_17_split_goal_3 : solver_entail_wit_17_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_17_split_goal_4 : solver_entail_wit_17_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_17 : solver_entail_wit_17.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_17_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_17_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_17_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_17_split_goal_4.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_21 : solver_entail_wit_21.
@@ -502,18 +437,18 @@ Proof.
   pose proof (proj1 PreH20) as Hcounts_len.
   pose proof
     (count_state_pool_step__source_pool_updates
-      source pool target counts_2 (Zlength source) i
+      source pool target counts (Zlength source) i
       ltac:(lia) ltac:(lia) PreH20)
     as Hcount_step.
   pose proof
     (nonnegative_counts_increment__source_pool_updates
-      counts_2 (Znth i pool 0 - 97)
+      counts (Znth i pool 0 - 97)
       Hcounts_len ltac:(lia) PreH21)
     as Hnonnegative_step.
   destruct (Z.eq_dec (i + 1) (Zlength pool)) as [Hend | Hcontinue].
   - Left.
     Exists (replace_Znth (Znth i pool 0 - 97)
-      (Znth (Znth i pool 0 - 97) counts_2 0 + 1) counts_2).
+      (Znth (Znth i pool 0 - 97) counts 0 + 1) counts).
     split_pure_spatial.
     + cancel.
       cancel.
@@ -528,7 +463,7 @@ Proof.
       reflexivity.
   - Right.
     Exists (replace_Znth (Znth i pool 0 - 97)
-      (Znth (Znth i pool 0 - 97) counts_2 0 + 1) counts_2).
+      (Znth (Znth i pool 0 - 97) counts 0 + 1) counts).
     split_pure_spatial.
     + cancel.
       cancel.
@@ -549,31 +484,17 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_22_split_goal_2 : solver_entail_wit_22_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  auto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_22_split_goal_3 : solver_entail_wit_22_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  auto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_22_split_goal_4 : solver_entail_wit_22_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  auto.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_22 : solver_entail_wit_22.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_22_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_22_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_22_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_22_split_goal_4.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_26_split_goal_1 : solver_entail_wit_26_split_goal_1.
@@ -608,31 +529,31 @@ Proof.
   assert (Hnewstate :
       CountState source pool target (Zlength source) (Zlength pool) (i + 1)
         (replace_Znth (Znth i target 0 - 97)
-          (Znth (Znth i target 0 - 97) counts_2 0 - 1) counts_2)).
+          (Znth (Znth i target 0 - 97) counts 0 - 1) counts)).
   {
     eapply count_state_target_step__target_shortage; eauto; lia.
   }
   assert (Hnewnonnegative :
       NonnegativeCounts
         (replace_Znth (Znth i target 0 - 97)
-          (Znth (Znth i target 0 - 97) counts_2 0 - 1) counts_2)).
+          (Znth (Znth i target 0 - 97) counts 0 - 1) counts)).
   {
     eapply nonnegative_counts_decrement__target_shortage; eauto; lia.
   }
   destruct (Z.eq_dec (i + 1) (Zlength target)) as [Hend | Hinterior].
   - Left.
     Exists (replace_Znth (Znth i target 0 - 97)
-      (Znth (Znth i target 0 - 97) counts_2 0 - 1) counts_2).
+      (Znth (Znth i target 0 - 97) counts 0 - 1) counts).
     split_pure_spatial.
-    + cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-      cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-      cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-      cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-      cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-      cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
+    + cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+      cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+      cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+      cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+      cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+      cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
       cancel (IntArray.full &( "cnt") 26
         (replace_Znth (Znth i target 0 - 97)
-          (Znth (Znth i target 0 - 97) counts_2 0 - 1) counts_2)).
+          (Znth (Znth i target 0 - 97) counts 0 - 1) counts)).
     + repeat split_pures.
       all: dump_pre_spatial.
       all: try assumption.
@@ -641,17 +562,17 @@ Proof.
       apply Znth_app_last__target_shortage.
   - Right.
     Exists (replace_Znth (Znth i target 0 - 97)
-      (Znth (Znth i target 0 - 97) counts_2 0 - 1) counts_2).
+      (Znth (Znth i target 0 - 97) counts 0 - 1) counts).
     split_pure_spatial.
-    + cancel (CharArray.full s_pre (Zlength source + 1) (source +:: 0)).
-      cancel (CharArray.undef_seg s_pre (Zlength source + 1) 105).
-      cancel (CharArray.full t_pre (Zlength target + 1) (target +:: 0)).
-      cancel (CharArray.undef_seg t_pre (Zlength target + 1) 105).
-      cancel (CharArray.full p_pre (Zlength pool + 1) (pool +:: 0)).
-      cancel (CharArray.undef_seg p_pre (Zlength pool + 1) 105).
+    + cancel (CharArray.full s (Zlength source + 1) (source +:: 0)).
+      cancel (CharArray.undef_seg s (Zlength source + 1) 105).
+      cancel (CharArray.full t (Zlength target + 1) (target +:: 0)).
+      cancel (CharArray.undef_seg t (Zlength target + 1) 105).
+      cancel (CharArray.full p (Zlength pool + 1) (pool +:: 0)).
+      cancel (CharArray.undef_seg p (Zlength pool + 1) 105).
       cancel (IntArray.full &( "cnt") 26
         (replace_Znth (Znth i target 0 - 97)
-          (Znth (Znth i target 0 - 97) counts_2 0 - 1) counts_2)).
+          (Znth (Znth i target 0 - 97) counts 0 - 1) counts)).
     + repeat split_pures.
       all: dump_pre_spatial.
       all: try assumption.

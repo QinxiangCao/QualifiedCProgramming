@@ -13,198 +13,198 @@ From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_p
 (*----- Function copy_vector_to_col_gmp -----*)
 
 Definition copy_vector_to_col_gmp_safety_wit_1 :=
-forall (lx_low_level_spec: (@list Z)) (linv_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (PreH1 : (x_pre <> 0)) (PreH2 : (inv_pre <> 0)) (PreH3 : (x_pre <> inv_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (0 <= (n_pre * n_pre ))) (PreH7 : ((n_pre * n_pre ) <= INT_MAX)) (PreH8 : (0 <= col_pre)) (PreH9 : (col_pre < n_pre)) (PreH10 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH11 : (partial_rep_matrix_cols linv_low_level_spec n_pre col_pre B_low_level_spec )),
+forall (B: matrix) (X: vector) (linv: (@list Z)) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z)  (PreH1 : (x <> 0)) (PreH2 : (inv <> 0)) (PreH3 : (x <> inv)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (0 <= (n * n ))) (PreH7 : ((n * n ) <= INT_MAX)) (PreH8 : (0 <= col)) (PreH9 : (col < n)) (PreH10 : (rep_vector lx n X )) (PreH11 : (partial_rep_matrix_cols linv n col B )),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_low_level_spec )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "col" ) )) # Int  |-> col)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_2 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH17 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (INT_MIN <= ((i * n ) + col ))) (PreH17 : (((i * n ) + col ) <= INT_MAX)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_3 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (i >= n_pre)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (i >= n)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_4 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_5 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (i >= n_pre)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (i >= n)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_6 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (i >= n_pre)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (i >= n)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_7 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH16 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (INT_MIN <= ((i * n ) + col ))) (PreH16 : (((i * n ) + col ) <= INT_MAX)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_8 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (i >= n_pre)) (PreH16 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (i >= n)) (PreH16 : (rep_vector lx n X )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_9 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (0 <= i)) (PreH15 : (i < n_pre)) (PreH16 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH17 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (INT_MIN <= ((i * n ) + col ))) (PreH17 : (((i * n ) + col ) <= INT_MAX)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_10 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (0 <= i)) (PreH15 : (i < n_pre)) (PreH16 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH17 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (INT_MIN <= ((i * n ) + col ))) (PreH17 : (((i * n ) + col ) <= INT_MAX)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_11 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (0 <= i)) (PreH15 : (i < n_pre)) (PreH16 : (i >= n_pre)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i >= n)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_12 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (0 <= i)) (PreH15 : (i < n_pre)) (PreH16 : (i >= n_pre)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i >= n)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
   “ False ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_13 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  “ (((i * n_pre ) + col_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((i * n_pre ) + col_pre )) ”
+  “ (((i * n ) + col ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((i * n ) + col )) ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_14 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  **  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  “ ((i * n_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i * n_pre )) ”
+  “ ((i * n ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i * n )) ”
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_15 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array inv_pre (n_pre * n_pre ) (replace_Znth (((i * n_pre ) + col_pre )) ((Znth (i) (lx_low_level_spec) (0))) (linv_cur)) )
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array inv (n * n ) ((@replace_Znth Z) (((i * n ) + col )) (((@Znth Z) (i) (lx) (0))) (linv_cur)) )
+  **  (mpz_array x n lx )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -212,13 +212,13 @@ forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_sp
 .
 
 Definition copy_vector_to_col_gmp_safety_wit_16 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array inv_pre (n_pre * n_pre ) (replace_Znth (((i * n_pre ) + col_pre )) ((Znth (i) (lx_low_level_spec) (0))) (linv_cur)) )
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "col" ) )) # Int  |-> col_pre)
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array inv (n * n ) ((@replace_Znth Z) (((i * n ) + col )) (((@Znth Z) (i) (lx) (0))) (linv_cur)) )
+  **  (mpz_array x n lx )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "col" ) )) # Int  |-> col)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (1 <= INT_MAX) ”
@@ -227,284 +227,284 @@ forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_sp
 
 Definition copy_vector_to_col_gmp_entail_wit_1 :=
 (
-forall (lx_low_level_spec: (@list Z)) (linv_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (PreH1 : (x_pre <> 0)) (PreH2 : (inv_pre <> 0)) (PreH3 : (x_pre <> inv_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (0 <= (n_pre * n_pre ))) (PreH7 : ((n_pre * n_pre ) <= INT_MAX)) (PreH8 : (0 <= col_pre)) (PreH9 : (col_pre < n_pre)) (PreH10 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH11 : (partial_rep_matrix_cols linv_low_level_spec n_pre col_pre B_low_level_spec )),
-  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_low_level_spec )
+forall (B: matrix) (X: vector) (linv: (@list Z)) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z)  (PreH1 : (x <> 0)) (PreH2 : (inv <> 0)) (PreH3 : (x <> inv)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (0 <= (n * n ))) (PreH7 : ((n * n ) <= INT_MAX)) (PreH8 : (0 <= col)) (PreH9 : (col < n)) (PreH10 : (rep_vector lx n X )) (PreH11 : (partial_rep_matrix_cols linv n col B )),
+  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv )
 |--
-  EX (linv_cur: (@list Z)),
-  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  EX (linv_cur: (@list Z)) ,
+  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= ((0 * n_pre ) + col_pre )) ”
-  &&  “ (((0 * n_pre ) + col_pre ) < (n_pre * n_pre )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= ((0 * n ) + col )) ”
+  &&  “ (((0 * n ) + col ) < (n * n )) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (INT_MIN <= ((0 * n_pre ) + col_pre )) ”
-  &&  “ (((0 * n_pre ) + col_pre ) <= INT_MAX) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre 0 B_low_level_spec X_low_level_spec ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+  &&  “ (0 < n) ”
+  &&  “ (INT_MIN <= ((0 * n ) + col )) ”
+  &&  “ (((0 * n ) + col ) <= INT_MAX) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur n col 0 B X ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 ) \/
 (
-forall (lx_low_level_spec: (@list Z)) (linv_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (PreH1 : (x_pre <> 0)) (PreH2 : (inv_pre <> 0)) (PreH3 : (x_pre <> inv_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (0 <= (n_pre * n_pre ))) (PreH7 : ((n_pre * n_pre ) <= INT_MAX)) (PreH8 : (0 <= col_pre)) (PreH9 : (col_pre < n_pre)) (PreH10 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH11 : (partial_rep_matrix_cols linv_low_level_spec n_pre col_pre B_low_level_spec )),
+forall (B: matrix) (X: vector) (linv: (@list Z)) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z)  (PreH1 : (x <> 0)) (PreH2 : (inv <> 0)) (PreH3 : (x <> inv)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (0 <= (n * n ))) (PreH7 : ((n * n ) <= INT_MAX)) (PreH8 : (0 <= col)) (PreH9 : (col < n)) (PreH10 : (rep_vector lx n X )) (PreH11 : (partial_rep_matrix_cols linv n col B )),
   TT && emp 
 |--
-  “ (partial_rep_matrix_col_copy linv_low_level_spec n_pre col_pre 0 B_low_level_spec X_low_level_spec ) ”
+  “ (partial_rep_matrix_col_copy linv n col 0 B X ) ”
   &&  emp
 ).
 
 Definition copy_vector_to_col_gmp_entail_wit_1_split_goal_1 :=
-forall (lx_low_level_spec: (@list Z)) (linv_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (PreH1 : (x_pre <> 0)) (PreH2 : (inv_pre <> 0)) (PreH3 : (x_pre <> inv_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (0 <= (n_pre * n_pre ))) (PreH7 : ((n_pre * n_pre ) <= INT_MAX)) (PreH8 : (0 <= col_pre)) (PreH9 : (col_pre < n_pre)) (PreH10 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH11 : (partial_rep_matrix_cols linv_low_level_spec n_pre col_pre B_low_level_spec )),
-  (partial_rep_matrix_col_copy linv_low_level_spec n_pre col_pre 0 B_low_level_spec X_low_level_spec )
+forall (B: matrix) (X: vector) (linv: (@list Z)) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z)  (PreH1 : (x <> 0)) (PreH2 : (inv <> 0)) (PreH3 : (x <> inv)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (0 <= (n * n ))) (PreH7 : ((n * n ) <= INT_MAX)) (PreH8 : (0 <= col)) (PreH9 : (col < n)) (PreH10 : (rep_vector lx n X )) (PreH11 : (partial_rep_matrix_cols linv n col B )),
+  (partial_rep_matrix_col_copy linv n col 0 B X )
 .
 
 Definition copy_vector_to_col_gmp_entail_wit_2 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur_2: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur_2 n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array inv_pre (n_pre * n_pre ) (replace_Znth (((i * n_pre ) + col_pre )) ((Znth (i) (lx_low_level_spec) (0))) (linv_cur_2)) )
-  **  (mpz_array x_pre n_pre lx_low_level_spec )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array inv (n * n ) ((@replace_Znth Z) (((i * n ) + col )) (((@Znth Z) (i) (lx) (0))) (linv_cur)) )
+  **  (mpz_array x n lx )
 |--
-  (EX (linv_cur: (@list Z)),
-  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  (EX (linv_cur_2: (@list Z)) ,
+  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= (((i + 1 ) * n_pre ) + col_pre )) ”
-  &&  “ ((((i + 1 ) * n_pre ) + col_pre ) < (n_pre * n_pre )) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ (INT_MIN <= (((i + 1 ) * n_pre ) + col_pre )) ”
-  &&  “ ((((i + 1 ) * n_pre ) + col_pre ) <= INT_MAX) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre (i + 1 ) B_low_level_spec X_low_level_spec ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur ))
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= (((i + 1 ) * n ) + col )) ”
+  &&  “ ((((i + 1 ) * n ) + col ) < (n * n )) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ (INT_MIN <= (((i + 1 ) * n ) + col )) ”
+  &&  “ ((((i + 1 ) * n ) + col ) <= INT_MAX) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur_2 n col (i + 1 ) B X ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur_2 ))
   ||
-  (EX (linv_cur: (@list Z)),
-  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  (EX (linv_cur_2: (@list Z)) ,
+  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= (((i + 1 ) * n_pre ) + col_pre )) ”
-  &&  “ ((((i + 1 ) * n_pre ) + col_pre ) < (n_pre * n_pre )) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre (i + 1 ) B_low_level_spec X_low_level_spec ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur ))
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= (((i + 1 ) * n ) + col )) ”
+  &&  “ ((((i + 1 ) * n ) + col ) < (n * n )) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur_2 n col (i + 1 ) B X ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur_2 ))
   ||
-  (EX (linv_cur: (@list Z)),
-  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  (EX (linv_cur_2: (@list Z)) ,
+  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= (((i + 1 ) * n_pre ) + col_pre )) ”
-  &&  “ ((((i + 1 ) * n_pre ) + col_pre ) < (n_pre * n_pre )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= (((i + 1 ) * n ) + col )) ”
+  &&  “ ((((i + 1 ) * n ) + col ) < (n * n )) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (INT_MIN <= (((i + 1 ) * n_pre ) + col_pre )) ”
-  &&  “ ((((i + 1 ) * n_pre ) + col_pre ) <= INT_MAX) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre (i + 1 ) B_low_level_spec X_low_level_spec ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur ))
+  &&  “ ((i + 1 ) < n) ”
+  &&  “ (INT_MIN <= (((i + 1 ) * n ) + col )) ”
+  &&  “ ((((i + 1 ) * n ) + col ) <= INT_MAX) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur_2 n col (i + 1 ) B X ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur_2 ))
   ||
-  (EX (linv_cur: (@list Z)),
-  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  (EX (linv_cur_2: (@list Z)) ,
+  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ (INT_MIN <= (((i + 1 ) * n_pre ) + col_pre )) ”
-  &&  “ ((((i + 1 ) * n_pre ) + col_pre ) <= INT_MAX) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre (i + 1 ) B_low_level_spec X_low_level_spec ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur ))
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ (INT_MIN <= (((i + 1 ) * n ) + col )) ”
+  &&  “ ((((i + 1 ) * n ) + col ) <= INT_MAX) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur_2 n col (i + 1 ) B X ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur_2 ))
   ||
-  (EX (linv_cur: (@list Z)),
-  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  (EX (linv_cur_2: (@list Z)) ,
+  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ ((i + 1 ) >= n_pre) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre (i + 1 ) B_low_level_spec X_low_level_spec ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur ))
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ ((i + 1 ) >= n) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur_2 n col (i + 1 ) B X ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur_2 ))
 .
 
 Definition copy_vector_to_col_gmp_return_wit_1 :=
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH17 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (INT_MIN <= ((i * n ) + col ))) (PreH17 : (((i * n ) + col ) <= INT_MAX)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  EX (linv2: (@list Z)),
-  “ (partial_rep_matrix_cols linv2 n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv2 )
+  EX (linv2: (@list Z)) ,
+  “ (partial_rep_matrix_cols linv2 n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv2 )
 ) \/
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH17 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (INT_MIN <= ((i * n ) + col ))) (PreH17 : (((i * n ) + col ) <= INT_MAX)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
   TT && emp 
 |--
-  “ (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
+  “ (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
   &&  emp
 ).
 
 Definition copy_vector_to_col_gmp_return_wit_1_split_goal_1 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH17 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH18 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (INT_MIN <= ((i * n ) + col ))) (PreH17 : (((i * n ) + col ) <= INT_MAX)) (PreH18 : (rep_vector lx n X )) (PreH19 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) )
 .
 
 Definition copy_vector_to_col_gmp_return_wit_2 :=
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (i >= n_pre)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (i >= n)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  EX (linv2: (@list Z)),
-  “ (partial_rep_matrix_cols linv2 n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv2 )
+  EX (linv2: (@list Z)) ,
+  “ (partial_rep_matrix_cols linv2 n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv2 )
 ) \/
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (i >= n_pre)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (i >= n)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
   TT && emp 
 |--
-  “ (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
+  “ (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
   &&  emp
 ).
 
 Definition copy_vector_to_col_gmp_return_wit_2_split_goal_1 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (i >= n_pre)) (PreH16 : (i >= n_pre)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (i >= n)) (PreH16 : (i >= n)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) )
 .
 
 Definition copy_vector_to_col_gmp_return_wit_3 :=
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH16 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (INT_MIN <= ((i * n ) + col ))) (PreH16 : (((i * n ) + col ) <= INT_MAX)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  EX (linv2: (@list Z)),
-  “ (partial_rep_matrix_cols linv2 n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv2 )
+  EX (linv2: (@list Z)) ,
+  “ (partial_rep_matrix_cols linv2 n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv2 )
 ) \/
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH16 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (INT_MIN <= ((i * n ) + col ))) (PreH16 : (((i * n ) + col ) <= INT_MAX)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
   TT && emp 
 |--
-  “ (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
+  “ (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
   &&  emp
 ).
 
 Definition copy_vector_to_col_gmp_return_wit_3_split_goal_1 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH16 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH17 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (INT_MIN <= ((i * n ) + col ))) (PreH16 : (((i * n ) + col ) <= INT_MAX)) (PreH17 : (rep_vector lx n X )) (PreH18 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) )
 .
 
 Definition copy_vector_to_col_gmp_return_wit_4 :=
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (i >= n_pre)) (PreH16 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (i >= n)) (PreH16 : (rep_vector lx n X )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  EX (linv2: (@list Z)),
-  “ (partial_rep_matrix_cols linv2 n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
-  &&  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv2 )
+  EX (linv2: (@list Z)) ,
+  “ (partial_rep_matrix_cols linv2 n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv2 )
 ) \/
 (
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (i >= n_pre)) (PreH16 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (i >= n)) (PreH16 : (rep_vector lx n X )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
   TT && emp 
 |--
-  “ (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) ) ”
+  “ (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
   &&  emp
 ).
 
 Definition copy_vector_to_col_gmp_return_wit_4_split_goal_1 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (i >= n_pre)) (PreH14 : (i >= n_pre)) (PreH15 : (i >= n_pre)) (PreH16 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (partial_rep_matrix_cols linv_cur n_pre (col_pre + 1 ) (matrix_set_col (B_low_level_spec) (col_pre) (X_low_level_spec)) )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i >= n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (i >= n)) (PreH14 : (i >= n)) (PreH15 : (i >= n)) (PreH16 : (rep_vector lx n X )) (PreH17 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (partial_rep_matrix_cols linv_cur n (col + 1 ) (matrix_set_col (B) (col) (X)) )
 .
 
 Definition copy_vector_to_col_gmp_partial_solve_wit_1 :=
-forall (lx_low_level_spec: (@list Z)) (X_low_level_spec: vector) (B_low_level_spec: matrix) (n_pre: Z) (x_pre: Z) (col_pre: Z) (inv_pre: Z) (linv_cur: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (x_pre <> 0)) (PreH3 : (inv_pre <> 0)) (PreH4 : (x_pre <> inv_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (0 <= (n_pre * n_pre ))) (PreH8 : ((n_pre * n_pre ) <= INT_MAX)) (PreH9 : (0 <= col_pre)) (PreH10 : (col_pre < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= ((i * n_pre ) + col_pre ))) (PreH14 : (((i * n_pre ) + col_pre ) < (n_pre * n_pre ))) (PreH15 : (0 <= i)) (PreH16 : (i < n_pre)) (PreH17 : (INT_MIN <= ((i * n_pre ) + col_pre ))) (PreH18 : (((i * n_pre ) + col_pre ) <= INT_MAX)) (PreH19 : (rep_vector lx_low_level_spec n_pre X_low_level_spec )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec )),
-  (mpz_array x_pre n_pre lx_low_level_spec )
-  **  (mpz_array inv_pre (n_pre * n_pre ) linv_cur )
+forall (B: matrix) (X: vector) (lx: (@list Z)) (n: Z) (x: Z) (col: Z) (inv: Z) (i: Z) (linv_cur: (@list Z))  (PreH1 : (i < n)) (PreH2 : (x <> 0)) (PreH3 : (inv <> 0)) (PreH4 : (x <> inv)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (0 <= (n * n ))) (PreH8 : ((n * n ) <= INT_MAX)) (PreH9 : (0 <= col)) (PreH10 : (col < n)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= ((i * n ) + col ))) (PreH14 : (((i * n ) + col ) < (n * n ))) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (INT_MIN <= ((i * n ) + col ))) (PreH18 : (((i * n ) + col ) <= INT_MAX)) (PreH19 : (rep_vector lx n X )) (PreH20 : (partial_rep_matrix_col_copy linv_cur n col i B X )),
+  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv_cur )
 |--
-  “ (i < n_pre) ”
-  &&  “ (x_pre <> 0) ”
-  &&  “ (inv_pre <> 0) ”
-  &&  “ (x_pre <> inv_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (0 <= (n_pre * n_pre )) ”
-  &&  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ (0 <= col_pre) ”
-  &&  “ (col_pre < n_pre) ”
+  “ (i < n) ”
+  &&  “ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= ((i * n_pre ) + col_pre )) ”
-  &&  “ (((i * n_pre ) + col_pre ) < (n_pre * n_pre )) ”
+  &&  “ (i <= n) ”
+  &&  “ (0 <= ((i * n ) + col )) ”
+  &&  “ (((i * n ) + col ) < (n * n )) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (INT_MIN <= ((i * n_pre ) + col_pre )) ”
-  &&  “ (((i * n_pre ) + col_pre ) <= INT_MAX) ”
-  &&  “ (rep_vector lx_low_level_spec n_pre X_low_level_spec ) ”
-  &&  “ (partial_rep_matrix_col_copy linv_cur n_pre col_pre i B_low_level_spec X_low_level_spec ) ”
-  &&  (store_Z (inv_pre + (((i * n_pre ) + col_pre ) * sizeof( "__mpz_struct" ))) (Znth (((i * n_pre ) + col_pre )) (linv_cur) (0)) )
-  **  (store_Z (x_pre + (i * sizeof( "__mpz_struct" ))) (Znth (i) (lx_low_level_spec) (0)) )
-  **  (mpz_missing_i inv_pre ((i * n_pre ) + col_pre ) 0 (n_pre * n_pre ) linv_cur )
-  **  (mpz_missing_i x_pre i 0 n_pre lx_low_level_spec )
+  &&  “ (i < n) ”
+  &&  “ (INT_MIN <= ((i * n ) + col )) ”
+  &&  “ (((i * n ) + col ) <= INT_MAX) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_col_copy linv_cur n col i B X ) ”
+  &&  (store_Z (inv + (((i * n ) + col ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((i * n ) + col )) (linv_cur) (0)) )
+  **  (store_Z (x + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (i) (lx) (0)) )
+  **  (mpz_missing_i inv ((i * n ) + col ) 0 (n * n ) linv_cur )
+  **  (mpz_missing_i x i 0 n lx )
 .
 
 Module Type VC_Correct.

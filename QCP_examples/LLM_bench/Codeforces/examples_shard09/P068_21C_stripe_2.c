@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_lib.Spec */
 /*
  * Codeforces 21/C - Stripe 2  (rating 2000, PREFIX SUMS)
  *

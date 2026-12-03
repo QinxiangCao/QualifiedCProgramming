@@ -64,9 +64,6 @@ theorem proof_of_binomial_digit_mod_prime_safety_wit_19 : SimpleC.EE.LLM_bench.A
 theorem proof_of_binomial_digit_mod_prime_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_goal.binomial_digit_mod_prime_safety_wit_20 := by
   sorry
 
-theorem proof_of_binomial_digit_mod_prime_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_goal.binomial_digit_mod_prime_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_binomial_digit_mod_prime_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_goal.binomial_digit_mod_prime_partial_solve_wit_1 := by
   sorry
 

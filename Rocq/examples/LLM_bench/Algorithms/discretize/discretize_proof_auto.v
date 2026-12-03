@@ -52,13 +52,7 @@ Proof. Admitted.
 Lemma proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_partition_partial_solve_wit_3_pure : partition_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_partition_partial_solve_wit_4_pure : partition_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4.
@@ -85,25 +79,13 @@ Proof. Admitted.
 Lemma proof_of_quicksort_range_safety_wit_7 : quicksort_range_safety_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_range_partial_solve_wit_1_pure : quicksort_range_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_range_partial_solve_wit_2_pure : quicksort_range_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_range_partial_solve_wit_3_pure : quicksort_range_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_range_partial_solve_wit_4_pure : quicksort_range_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4.
@@ -116,9 +98,6 @@ Lemma proof_of_int_array_quicksort_safety_wit_2 : int_array_quicksort_safety_wit
 Proof. Admitted.
 
 Lemma proof_of_int_array_quicksort_safety_wit_3 : int_array_quicksort_safety_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_int_array_quicksort_partial_solve_wit_1_pure : int_array_quicksort_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_int_array_quicksort_partial_solve_wit_1 : int_array_quicksort_partial_solve_wit_1.
@@ -155,9 +134,6 @@ Lemma proof_of_discretize_partial_solve_wit_1 : discretize_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_discretize_partial_solve_wit_2 : discretize_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_discretize_partial_solve_wit_3_pure : discretize_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_discretize_partial_solve_wit_3 : discretize_partial_solve_wit_3.

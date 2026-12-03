@@ -1,5 +1,9 @@
 # Coq source baseline and synchronization map
 
+> Historical migration baseline. The current QCP 2.2.0 snapshot is recorded
+> in the [release porting guide](../../Version_Log/V2-2-0.md);
+> the July revisions below are retained for migration history.
+
 This document pins the Coq revisions used by the current Lean migration. It is
 the starting point for detecting and synchronizing future Coq updates; it does
 not imply that every declaration in each source repository has been migrated.
@@ -15,7 +19,7 @@ The exact migrated inventory and all known interface differences remain in
 - Main repository commit:
   `8e8fc0bd57a71cc92dc7ac93d8e675ab798b4ddb`
 - Main repository subject: `update some examples`
-- Main repository remote: `git@bitbucket.org:WxWyashen/annotated_simplec.git`
+- Main repository remote: `git@ssh.bitbucket.org:WxWyashen/annotated_simplec.git`
 - Lean toolchain: `leanprover/lean4:v4.25.2`
 
 The main commit records the submodule pointers listed below. At capture time the

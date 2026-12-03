@@ -1,0 +1,68 @@
+import SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto
+import SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual
+
+namespace SimpleC.EE.QCP_demos_LLM.kmp_rel_goal_check
+
+open SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto
+open SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual
+
+def VC_Correctness : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.VC_Correct where
+  proof_of_inner_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_1
+  proof_of_inner_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_2
+  proof_of_inner_safety_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_3
+  proof_of_inner_safety_wit_4 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_4
+  proof_of_inner_safety_wit_5 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_5
+  proof_of_inner_safety_wit_6 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_6
+  proof_of_inner_safety_wit_7 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_safety_wit_7
+  proof_of_inner_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_entail_wit_1
+  proof_of_inner_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_partial_solve_wit_1
+  proof_of_inner_partial_solve_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_inner_partial_solve_wit_2
+  proof_of_constr_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_safety_wit_1
+  proof_of_constr_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_safety_wit_2
+  proof_of_constr_safety_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_safety_wit_3
+  proof_of_constr_safety_wit_4 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_safety_wit_4
+  proof_of_constr_safety_wit_5 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_safety_wit_5
+  proof_of_constr_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_partial_solve_wit_1
+  proof_of_constr_partial_solve_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_partial_solve_wit_2
+  proof_of_constr_partial_solve_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_partial_solve_wit_3
+  proof_of_constr_partial_solve_wit_4 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_partial_solve_wit_4
+  proof_of_constr_partial_solve_wit_5 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_partial_solve_wit_5
+  proof_of_constr_partial_solve_wit_6 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_constr_partial_solve_wit_6
+  proof_of_match_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_1
+  proof_of_match_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_2
+  proof_of_match_safety_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_3
+  proof_of_match_safety_wit_4 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_4
+  proof_of_match_safety_wit_5 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_5
+  proof_of_match_safety_wit_6 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_6
+  proof_of_match_safety_wit_7 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_7
+  proof_of_match_safety_wit_8 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_safety_wit_8
+  proof_of_match_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_partial_solve_wit_1
+  proof_of_match_partial_solve_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_partial_solve_wit_2
+  proof_of_match_partial_solve_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_partial_solve_wit_3
+  proof_of_match_partial_solve_wit_4 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_match_partial_solve_wit_4
+  proof_of_main_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_entail_wit_1
+  proof_of_main_return_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_return_wit_1
+  proof_of_main_return_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_return_wit_2
+  proof_of_main_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_partial_solve_wit_1
+  proof_of_main_partial_solve_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_partial_solve_wit_2
+  proof_of_main_partial_solve_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_partial_solve_wit_3
+  proof_of_main_partial_solve_wit_4 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_auto.proof_of_main_partial_solve_wit_4
+  proof_of_inner_entail_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_inner_entail_wit_2
+  proof_of_inner_entail_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_inner_entail_wit_3
+  proof_of_inner_return_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_inner_return_wit_1
+  proof_of_inner_return_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_inner_return_wit_2
+  proof_of_constr_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_constr_entail_wit_1
+  proof_of_constr_entail_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_constr_entail_wit_2
+  proof_of_constr_entail_wit_3 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_constr_entail_wit_3
+  proof_of_constr_return_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_constr_return_wit_1
+  proof_of_constr_partial_solve_wit_5_pure := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_constr_partial_solve_wit_5_pure
+  proof_of_match_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_match_entail_wit_1
+  proof_of_match_entail_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_match_entail_wit_2
+  proof_of_match_return_wit_1 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_match_return_wit_1
+  proof_of_match_return_wit_2 := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_match_return_wit_2
+  proof_of_match_partial_solve_wit_4_pure := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_match_partial_solve_wit_4_pure
+  proof_of_match_low_level_spec_entail_high_level_spec := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_match_low_level_spec_entail_high_level_spec
+  proof_of_constr_low_level_spec_entail_high_level_spec := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_constr_low_level_spec_entail_high_level_spec
+  proof_of_inner_low_level_spec_entail_bind_spec := SimpleC.EE.QCP_demos_LLM.kmp_rel_proof_manual.proof_of_inner_low_level_spec_entail_bind_spec
+
+end SimpleC.EE.QCP_demos_LLM.kmp_rel_goal_check

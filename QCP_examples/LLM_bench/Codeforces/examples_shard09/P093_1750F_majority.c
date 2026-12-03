@@ -18,6 +18,8 @@
 // #include <stdlib.h>
 /* QCP_INSERT_BEGIN:shard09-P093-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_lib */
+/*@ Import Lean open CF09P093 */
 /*@ Extern Coq
       (Spec : Z -> Z -> Z -> Prop)
 */

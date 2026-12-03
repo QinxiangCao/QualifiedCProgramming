@@ -3,7 +3,7 @@ Import naive_C_Rules.
 Local Open Scope sac.
 
 Definition array2_char_strategy1 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_Z : (@list Z)) (p : Z) (rows : (@list (@list Z))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -16,11 +16,11 @@ Definition array2_char_strategy1 :=
     TT &&
     emp **
     ((CharArray2.missing_i p i 0 n m rows)) **
-    ((CharArray.missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows __default_app1_Z)))
+    ((CharArray.missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (@Znth Z j (Znth i rows __default_app1_Z) 0)) ”) &&
+      (“ (v = (@Znth Z j (Znth i rows inhabitant) 0)) ”) &&
       emp -*
       TT &&
       emp **
@@ -28,7 +28,7 @@ Definition array2_char_strategy1 :=
       ).
 
 Definition array2_char_strategy6 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_Z : (@list Z)) (p : Z) (rows : (@list (@list Z))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -41,11 +41,11 @@ Definition array2_char_strategy6 :=
     TT &&
     emp **
     ((CharArray2.missing_i p i 0 n m rows)) **
-    ((CharArray.missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows __default_app1_Z)))
+    ((CharArray.missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (@Znth Z j (Znth i rows __default_app1_Z) 0)) ”) &&
+      (“ (v = (@Znth Z j (Znth i rows inhabitant) 0)) ”) &&
       emp -*
       TT &&
       emp **
@@ -53,7 +53,7 @@ Definition array2_char_strategy6 :=
       ).
 
 Definition array2_char_strategy7 :=
-  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (__default_app1_Z : (@list Z)) (p : Z) (rows : (@list (@list Z))),
+  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -67,11 +67,11 @@ Definition array2_char_strategy7 :=
     TT &&
     emp **
     ((CharArray2.missing_i p i 0 n m rows)) **
-    ((CharArray.missing_i (p + (i * (w * sizeof(CHAR)))) j 0 m (Znth i rows __default_app1_Z)))
+    ((CharArray.missing_i (p + (i * (w * sizeof(CHAR)))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (@Znth Z j (Znth i rows __default_app1_Z) 0)) ”) &&
+      (“ (v = (@Znth Z j (Znth i rows inhabitant) 0)) ”) &&
       emp -*
       TT &&
       emp **
@@ -115,13 +115,13 @@ Definition array2_char_strategy5 :=
     ).
 
 Definition array2_char_strategy2 :=
-  forall (i : Z) (n : Z) (m : Z) (p : Z) (__default_app1_Z : (@list Z)) (rows : (@list (@list Z))),
+  forall (i : Z) (n : Z) (m : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((CharArray2.missing_i p i 0 n m rows)) **
-    ((CharArray.full (p + ((i * m) * sizeof(CHAR))) m (Znth i rows __default_app1_Z)))
+    ((CharArray.full (p + ((i * m) * sizeof(CHAR))) m (Znth i rows inhabitant)))
     |--
     (
     TT &&
@@ -135,14 +135,14 @@ Definition array2_char_strategy2 :=
     ).
 
 Definition array2_char_strategy8 :=
-  forall (w : Z) (m : Z) (n : Z) (i : Z) (p : Z) (__default_app1_Z : (@list Z)) (rows : (@list (@list Z))),
+  forall (w : Z) (m : Z) (n : Z) (i : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     (“ (w = m) ”) &&
     emp **
     ((CharArray2.missing_i p i 0 n m rows)) **
-    ((CharArray.full (p + (i * (w * sizeof(CHAR)))) m (Znth i rows __default_app1_Z)))
+    ((CharArray.full (p + (i * (w * sizeof(CHAR)))) m (Znth i rows inhabitant)))
     |--
     (
     TT &&
@@ -156,13 +156,13 @@ Definition array2_char_strategy8 :=
     ).
 
 Definition array2_char_strategy9 :=
-  forall (i : Z) (n : Z) (m : Z) (p : Z) (__default_app1_Z : (@list Z)) (rows : (@list (@list Z))),
+  forall (i : Z) (n : Z) (m : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((CharArray2.missing_i p i 0 n m rows)) **
-    ((CharArray.full (p + ((i * m) * sizeof(CHAR))) m (Znth i rows __default_app1_Z)))
+    ((CharArray.full (p + ((i * m) * sizeof(CHAR))) m (Znth i rows inhabitant)))
     |--
     (
     TT &&

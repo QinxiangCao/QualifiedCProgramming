@@ -11,7 +11,7 @@ Proof.
   unfold NonPowerOfTwo.
   intros (m & Hm & Hpow).
   apply PreH1.
-  subst x_pre.
+  subst x.
   apply pow_land_pred_zero__power_classification.
   exact Hm.
 Qed.
@@ -26,7 +26,7 @@ Lemma proof_of_is_power_of_two_return_wit_2_split_goal_1 : is_power_of_two_retur
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold PowerOfTwoPrefix.
-  destruct (proj1 (land_pred_power_iff__power_classification x_pre ltac:(lia)) PreH1)
+  destruct (proj1 (land_pred_power_iff__power_classification x ltac:(lia)) PreH1)
     as (m & Hm & Hpow).
   exists m.
   repeat split; assumption || lia.

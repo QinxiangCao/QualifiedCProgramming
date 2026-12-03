@@ -6,80 +6,80 @@ Local Open Scope sac.
 (*----- Function f -----*)
 
 Definition f_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x > 0)) (PreH2 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ ((x_pre <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((x <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition f_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x > 0)) (PreH2 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition f_safety_wit_3 :=
-forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x > 0)) (PreH2 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition f_safety_wit_4 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) = 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ ((x_pre <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((x <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition f_safety_wit_5 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) = 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition f_safety_wit_6 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ (((3 * x_pre ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((3 * x_pre ) + 1 )) ”
+  “ (((3 * x ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((3 * x ) + 1 )) ”
 .
 
 Definition f_safety_wit_7 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ ((3 * x_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (3 * x_pre )) ”
+  “ ((3 * x ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (3 * x )) ”
 .
 
 Definition f_safety_wit_8 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
 .
 
 Definition f_safety_wit_9 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition f_safety_wit_10 :=
-forall (x_pre: Z) (PreH1 : ((step (x_pre)) = (step (x_pre)))) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> (step (x_pre)))
+forall (x: Z)  (PreH1 : ((step (x)) = (step (x)))) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> (step (x)))
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -87,52 +87,52 @@ forall (x_pre: Z) (PreH1 : ((step (x_pre)) = (step (x_pre)))) (PreH2 : (x_pre > 
 
 Definition f_entail_wit_1_1 :=
 (
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> (x_pre ÷ 2 ))
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) = 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> (x ÷ 2 ))
 |--
-  “ ((step (x_pre)) = (step (x_pre))) ”
-  &&  “ (x_pre > 0) ”
-  &&  “ (x_pre <= 715827882) ”
-  &&  ((( &( "x" ) )) # Int  |-> (step (x_pre)))
+  “ ((step (x)) = (step (x))) ”
+  &&  “ (x > 0) ”
+  &&  “ (x <= 715827882) ”
+  &&  ((( &( "x" ) )) # Int  |-> (step (x)))
 ) \/
 (
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) = 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
   TT && emp 
 |--
-  “ ((x_pre ÷ 2 ) = (step (x_pre))) ”
+  “ ((x ÷ 2 ) = (step (x))) ”
   &&  emp
 ).
 
 Definition f_entail_wit_1_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((x_pre ÷ 2 ) = (step (x_pre)))
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) = 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((x ÷ 2 ) = (step (x)))
 .
 
 Definition f_entail_wit_1_2 :=
 (
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  ((( &( "x" ) )) # Int  |-> ((3 * x_pre ) + 1 ))
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  ((( &( "x" ) )) # Int  |-> ((3 * x ) + 1 ))
 |--
-  “ ((step (x_pre)) = (step (x_pre))) ”
-  &&  “ (x_pre > 0) ”
-  &&  “ (x_pre <= 715827882) ”
-  &&  ((( &( "x" ) )) # Int  |-> (step (x_pre)))
+  “ ((step (x)) = (step (x))) ”
+  &&  “ (x > 0) ”
+  &&  “ (x <= 715827882) ”
+  &&  ((( &( "x" ) )) # Int  |-> (step (x)))
 ) \/
 (
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
   TT && emp 
 |--
-  “ (((3 * x_pre ) + 1 ) = (step (x_pre))) ”
+  “ (((3 * x ) + 1 ) = (step (x))) ”
   &&  emp
 ).
 
 Definition f_entail_wit_1_2_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : ((x_pre % ( 2 ) ) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
-  (((3 * x_pre ) + 1 ) = (step (x_pre)))
+forall (x: Z)  (PreH1 : ((x % ( 2 ) ) <> 0)) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
+  (((3 * x ) + 1 ) = (step (x)))
 .
 
 Definition f_return_wit_1 :=
-forall (x_pre: Z) (PreH1 : ((step (x_pre)) = (step (x_pre)))) (PreH2 : (x_pre > 0)) (PreH3 : (x_pre <= 715827882)),
+forall (x: Z)  (PreH1 : ((step (x)) = (step (x)))) (PreH2 : (x > 0)) (PreH3 : (x <= 715827882)),
   TT && emp 
 |--
   “ (0 = 0) ”

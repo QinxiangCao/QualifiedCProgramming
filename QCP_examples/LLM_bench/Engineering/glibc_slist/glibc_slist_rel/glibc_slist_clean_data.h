@@ -14,6 +14,11 @@ struct list {
  */
 
 /*@ Import Coq From SimpleC.EE.QCP_demos_LLM Require Import sll_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.sll_lib */
+/*@ Printing Lean Name sll := SimpleC.EE.QCP_demos_LLM.sll_lib.sll */
+/*@ Printing Lean Name sllseg := SimpleC.EE.QCP_demos_LLM.sll_lib.sllseg */
+/*@ Printing Lean Name sllbseg := SimpleC.EE.QCP_demos_LLM.sll_lib.sllbseg */
+/*@ Printing Lean Name maketuple := Prod.mk */
 /*@ Import Coq Require Import glibc_slist_lib */
 /*@ include strategies "sll.strategies" */
 

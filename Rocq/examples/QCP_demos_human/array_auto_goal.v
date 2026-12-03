@@ -8,1246 +8,1216 @@ From SimpleC.EE.QCP_demos_human Require Import sll_shape_strategy_proof.
 (*----- Function arr_sum -----*)
 
 Definition arr_sum_safety_wit_1 :=
-forall (n_pre: Z) (a_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (n: Z) (a: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "ret" ) )) # UInt  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (UIntArray.full_shape a_pre n_pre )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (UIntArray.full_shape a n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_safety_wit_2 :=
-forall (n_pre: Z) (a_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (n: Z) (a: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "ret" ) )) # UInt  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (UIntArray.full_shape a_pre n_pre )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (UIntArray.full_shape a n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_safety_wit_3 :=
-forall (n_pre: Z) (a_pre: Z) (i: Z) (v: Z) (x: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
+forall (n: Z) (a: Z) (v: Z) (i: Z) (x: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
   **  ((( &( "ret" ) )) # UInt  |-> (unsigned_last_nbits ((v + x )) (32)))
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition arr_sum_entail_wit_1 :=
-forall (n_pre: Z) (a_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
+forall (n: Z) (a: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (UIntArray.full_shape a_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (UIntArray.full_shape a n )
 .
 
 Definition arr_sum_entail_wit_2 :=
-forall (n_pre: Z) (a_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
+forall (n: Z) (a: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (UIntArray.full_shape a_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (UIntArray.full_shape a n )
 .
 
 Definition arr_sum_return_wit_1 :=
-forall (n_pre: Z) (a_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
+forall (n: Z) (a: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
 |--
-  (UIntArray.full_shape a_pre n_pre )
+  (UIntArray.full_shape a n )
 .
 
 Definition arr_sum_partial_solve_wit_1 :=
-forall (n_pre: Z) (a_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
+forall (n: Z) (a: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(UINT)))) # UInt  |-> x)
-  **  (UIntArray.missing_i_shape a_pre i 0 n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(UINT)))) # UInt  |-> x)
+  **  (UIntArray.missing_i_shape a i 0 n )
 .
 
 (*----- Function array_copy1 -----*)
 
 Definition array_copy1_safety_wit_1 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (dest: Z) (src: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "dest" ) )) # Ptr  |-> dest_pre)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_full dest_pre n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+  **  ((( &( "dest" ) )) # Ptr  |-> dest)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_full dest n )
+  **  (IntArray.full_shape src n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_copy1_safety_wit_2 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape dest_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg dest_pre (i + 1 ) n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+forall (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape dest 0 (i + 1 ) )
+  **  (IntArray.undef_seg dest (i + 1 ) n )
+  **  (IntArray.full_shape src n )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "dest" ) )) # Ptr  |-> dest_pre)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "dest" ) )) # Ptr  |-> dest)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_copy1_entail_wit_1 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (IntArray.undef_full dest_pre n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+forall (dest: Z) (src: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (IntArray.undef_full dest n )
+  **  (IntArray.full_shape src n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.seg_shape dest_pre 0 0 )
-  **  (IntArray.undef_seg dest_pre 0 n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.seg_shape dest 0 0 )
+  **  (IntArray.undef_seg dest 0 n )
+  **  (IntArray.full_shape src n )
 .
 
 Definition array_copy1_entail_wit_2 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape dest_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg dest_pre (i + 1 ) n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+forall (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape dest 0 (i + 1 ) )
+  **  (IntArray.undef_seg dest (i + 1 ) n )
+  **  (IntArray.full_shape src n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.seg_shape dest_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg dest_pre (i + 1 ) n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.seg_shape dest 0 (i + 1 ) )
+  **  (IntArray.undef_seg dest (i + 1 ) n )
+  **  (IntArray.full_shape src n )
 .
 
 Definition array_copy1_return_wit_1 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape dest_pre 0 i )
-  **  (IntArray.undef_seg dest_pre i n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+forall (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape dest 0 i )
+  **  (IntArray.undef_seg dest i n )
+  **  (IntArray.full_shape src n )
 |--
-  (IntArray.full_shape dest_pre n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+  (IntArray.full_shape dest n )
+  **  (IntArray.full_shape src n )
 .
 
 Definition array_copy1_partial_solve_wit_1 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape dest_pre 0 i )
-  **  (IntArray.undef_seg dest_pre i n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
+forall (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape dest 0 i )
+  **  (IntArray.undef_seg dest i n )
+  **  (IntArray.full_shape src n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((src_pre + (i * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape src_pre i 0 n_pre )
-  **  (IntArray.seg_shape dest_pre 0 i )
-  **  (IntArray.undef_seg dest_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((src + (i * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape src i 0 n )
+  **  (IntArray.seg_shape dest 0 i )
+  **  (IntArray.undef_seg dest i n )
 .
 
 Definition array_copy1_partial_solve_wit_2 :=
-forall (dest_pre: Z) (src_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape src_pre n_pre )
-  **  (IntArray.seg_shape dest_pre 0 i )
-  **  (IntArray.undef_seg dest_pre i n_pre )
+forall (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape src n )
+  **  (IntArray.seg_shape dest 0 i )
+  **  (IntArray.undef_seg dest i n )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((dest_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg dest_pre (i + 1 ) n_pre )
-  **  (IntArray.full_shape src_pre n_pre )
-  **  (IntArray.seg_shape dest_pre 0 i )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((dest + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg dest (i + 1 ) n )
+  **  (IntArray.full_shape src n )
+  **  (IntArray.seg_shape dest 0 i )
 .
 
 (*----- Function array_concat -----*)
 
 Definition array_concat_safety_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (0 <= m_pre)) (PreH3 : ((n_pre + m_pre ) < INT_MAX)),
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z)  (PreH1 : (0 <= n)) (PreH2 : (0 <= m)) (PreH3 : ((n + m ) < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
-  **  (IntArray.undef_full ret_pre (n_pre + m_pre ) )
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
+  **  (IntArray.undef_full ret (n + m ) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_concat_safety_wit_2 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (0 <= m_pre)) (PreH6 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg ret_pre (i + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 (i + 1 ) )
+  **  (IntArray.undef_seg ret (i + 1 ) (n + m ) )
+  **  (IntArray.full_shape a n )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full_shape b_pre m_pre )
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full_shape b m )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_concat_safety_wit_3 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (0 <= m_pre)) (PreH6 : ((n_pre + m_pre ) < INT_MAX)),
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
   ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg_shape ret_pre 0 i )
-  **  (IntArray.undef_seg ret_pre i (n_pre + m_pre ) )
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+  **  (IntArray.seg_shape ret 0 i )
+  **  (IntArray.undef_seg ret i (n + m ) )
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_concat_safety_wit_4 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i_2: Z) (i: Z) (PreH1 : (i < m_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= m_pre)) (PreH4 : (i_2 >= n_pre)) (PreH5 : (0 <= i_2)) (PreH6 : (i_2 <= n_pre)) (PreH7 : (0 <= n_pre)) (PreH8 : (0 <= m_pre)) (PreH9 : ((n_pre + m_pre ) < INT_MAX)),
-  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg_shape ret_pre 0 (n_pre + i ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + i ) (n_pre + m_pre ) )
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z) (i_2: Z)  (PreH1 : (i_2 < m)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m)) (PreH4 : (i >= n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= n)) (PreH8 : (0 <= m)) (PreH9 : ((n + m ) < INT_MAX)),
+  ((( &( "i" ) )) # Int  |-> i_2)
+  **  (IntArray.seg_shape ret 0 (n + i_2 ) )
+  **  (IntArray.undef_seg ret (n + i_2 ) (n + m ) )
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
-  “ ((n_pre + i ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre + i )) ”
+  “ ((n + i_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n + i_2 )) ”
 .
 
 Definition array_concat_safety_wit_5 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i_2: Z) (i: Z) (PreH1 : (i < m_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= m_pre)) (PreH4 : (i_2 >= n_pre)) (PreH5 : (0 <= i_2)) (PreH6 : (i_2 <= n_pre)) (PreH7 : (0 <= n_pre)) (PreH8 : (0 <= m_pre)) (PreH9 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 ((n_pre + i ) + 1 ) )
-  **  (IntArray.undef_seg ret_pre ((n_pre + i ) + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape b_pre m_pre )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z) (i_2: Z)  (PreH1 : (i_2 < m)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m)) (PreH4 : (i >= n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= n)) (PreH8 : (0 <= m)) (PreH9 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 ((n + i_2 ) + 1 ) )
+  **  (IntArray.undef_seg ret ((n + i_2 ) + 1 ) (n + m ) )
+  **  (IntArray.full_shape b m )
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full_shape a n )
 |--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
+  “ ((i_2 + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i_2 + 1 )) ”
 .
 
 Definition array_concat_entail_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (0 <= m_pre)) (PreH3 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
-  **  (IntArray.undef_full ret_pre (n_pre + m_pre ) )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z)  (PreH1 : (0 <= n)) (PreH2 : (0 <= m)) (PreH3 : ((n + m ) < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
+  **  (IntArray.undef_full ret (n + m ) )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (IntArray.seg_shape ret_pre 0 0 )
-  **  (IntArray.undef_seg ret_pre 0 (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (IntArray.seg_shape ret 0 0 )
+  **  (IntArray.undef_seg ret 0 (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 .
 
 Definition array_concat_entail_wit_2 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (0 <= m_pre)) (PreH6 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg ret_pre (i + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 (i + 1 ) )
+  **  (IntArray.undef_seg ret (i + 1 ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (IntArray.seg_shape ret_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg ret_pre (i + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (IntArray.seg_shape ret 0 (i + 1 ) )
+  **  (IntArray.undef_seg ret (i + 1 ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 .
 
 Definition array_concat_entail_wit_3 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (0 <= m_pre)) (PreH6 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 i )
-  **  (IntArray.undef_seg ret_pre i (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 i )
+  **  (IntArray.undef_seg ret i (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ (i >= n_pre) ”
+  &&  “ (0 <= m) ”
+  &&  “ (i >= n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (IntArray.seg_shape ret_pre 0 (n_pre + 0 ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + 0 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (IntArray.seg_shape ret 0 (n + 0 ) )
+  **  (IntArray.undef_seg ret (n + 0 ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 .
 
 Definition array_concat_entail_wit_4 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (i_2: Z) (PreH1 : (i_2 < m_pre)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m_pre)) (PreH4 : (i >= n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (0 <= n_pre)) (PreH8 : (0 <= m_pre)) (PreH9 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 ((n_pre + i_2 ) + 1 ) )
-  **  (IntArray.undef_seg ret_pre ((n_pre + i_2 ) + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape b_pre m_pre )
-  **  (IntArray.full_shape a_pre n_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z) (i_2: Z)  (PreH1 : (i_2 < m)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m)) (PreH4 : (i >= n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= n)) (PreH8 : (0 <= m)) (PreH9 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 ((n + i_2 ) + 1 ) )
+  **  (IntArray.undef_seg ret ((n + i_2 ) + 1 ) (n + m ) )
+  **  (IntArray.full_shape b m )
+  **  (IntArray.full_shape a n )
 |--
   “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= m_pre) ”
-  &&  “ (i >= n_pre) ”
+  &&  “ ((i_2 + 1 ) <= m) ”
+  &&  “ (i >= n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (IntArray.seg_shape ret_pre 0 (n_pre + (i_2 + 1 ) ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + (i_2 + 1 ) ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (IntArray.seg_shape ret 0 (n + (i_2 + 1 ) ) )
+  **  (IntArray.undef_seg ret (n + (i_2 + 1 ) ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 .
 
 Definition array_concat_return_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (i_2: Z) (PreH1 : (i_2 >= m_pre)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m_pre)) (PreH4 : (i >= n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (0 <= n_pre)) (PreH8 : (0 <= m_pre)) (PreH9 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 (n_pre + i_2 ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + i_2 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z) (i_2: Z)  (PreH1 : (i_2 >= m)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m)) (PreH4 : (i >= n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= n)) (PreH8 : (0 <= m)) (PreH9 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 (n + i_2 ) )
+  **  (IntArray.undef_seg ret (n + i_2 ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
-  **  (IntArray.full_shape ret_pre (n_pre + m_pre ) )
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
+  **  (IntArray.full_shape ret (n + m ) )
 .
 
 Definition array_concat_partial_solve_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (0 <= m_pre)) (PreH6 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 i )
-  **  (IntArray.undef_seg ret_pre i (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 i )
+  **  (IntArray.undef_seg ret i (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape a_pre i 0 n_pre )
-  **  (IntArray.seg_shape ret_pre 0 i )
-  **  (IntArray.undef_seg ret_pre i (n_pre + m_pre ) )
-  **  (IntArray.full_shape b_pre m_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape a i 0 n )
+  **  (IntArray.seg_shape ret 0 i )
+  **  (IntArray.undef_seg ret i (n + m ) )
+  **  (IntArray.full_shape b m )
 .
 
 Definition array_concat_partial_solve_wit_2 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (0 <= m_pre)) (PreH6 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.seg_shape ret_pre 0 i )
-  **  (IntArray.undef_seg ret_pre i (n_pre + m_pre ) )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.seg_shape ret 0 i )
+  **  (IntArray.undef_seg ret i (n + m ) )
+  **  (IntArray.full_shape b m )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (((ret_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg ret_pre (i + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.seg_shape ret_pre 0 i )
-  **  (IntArray.full_shape b_pre m_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (((ret + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg ret (i + 1 ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.seg_shape ret 0 i )
+  **  (IntArray.full_shape b m )
 .
 
 Definition array_concat_partial_solve_wit_3 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (i_2: Z) (PreH1 : (i_2 < m_pre)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m_pre)) (PreH4 : (i >= n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (0 <= n_pre)) (PreH8 : (0 <= m_pre)) (PreH9 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.seg_shape ret_pre 0 (n_pre + i_2 ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + i_2 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre m_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z) (i_2: Z)  (PreH1 : (i_2 < m)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m)) (PreH4 : (i >= n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= n)) (PreH8 : (0 <= m)) (PreH9 : ((n + m ) < INT_MAX)),
+  (IntArray.seg_shape ret 0 (n + i_2 ) )
+  **  (IntArray.undef_seg ret (n + i_2 ) (n + m ) )
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b m )
 |--
-  EX (x: Z),
-  “ (i_2 < m_pre) ”
+  EX (x: Z) ,
+  “ (i_2 < m) ”
   &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= m_pre) ”
-  &&  “ (i >= n_pre) ”
+  &&  “ (i_2 <= m) ”
+  &&  “ (i >= n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (((b_pre + (i_2 * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape b_pre i_2 0 m_pre )
-  **  (IntArray.seg_shape ret_pre 0 (n_pre + i_2 ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + i_2 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (((b + (i_2 * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape b i_2 0 m )
+  **  (IntArray.seg_shape ret 0 (n + i_2 ) )
+  **  (IntArray.undef_seg ret (n + i_2 ) (n + m ) )
+  **  (IntArray.full_shape a n )
 .
 
 Definition array_concat_partial_solve_wit_4 :=
-forall (ret_pre: Z) (a_pre: Z) (n_pre: Z) (b_pre: Z) (m_pre: Z) (i: Z) (i_2: Z) (PreH1 : (i_2 < m_pre)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m_pre)) (PreH4 : (i >= n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (0 <= n_pre)) (PreH8 : (0 <= m_pre)) (PreH9 : ((n_pre + m_pre ) < INT_MAX)),
-  (IntArray.full_shape b_pre m_pre )
-  **  (IntArray.seg_shape ret_pre 0 (n_pre + i_2 ) )
-  **  (IntArray.undef_seg ret_pre (n_pre + i_2 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape a_pre n_pre )
+forall (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z) (i_2: Z)  (PreH1 : (i_2 < m)) (PreH2 : (0 <= i_2)) (PreH3 : (i_2 <= m)) (PreH4 : (i >= n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= n)) (PreH8 : (0 <= m)) (PreH9 : ((n + m ) < INT_MAX)),
+  (IntArray.full_shape b m )
+  **  (IntArray.seg_shape ret 0 (n + i_2 ) )
+  **  (IntArray.undef_seg ret (n + i_2 ) (n + m ) )
+  **  (IntArray.full_shape a n )
 |--
-  “ (i_2 < m_pre) ”
+  “ (i_2 < m) ”
   &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= m_pre) ”
-  &&  “ (i >= n_pre) ”
+  &&  “ (i_2 <= m) ”
+  &&  “ (i >= n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= m_pre) ”
-  &&  “ ((n_pre + m_pre ) < INT_MAX) ”
-  &&  (((ret_pre + ((n_pre + i_2 ) * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg ret_pre ((n_pre + i_2 ) + 1 ) (n_pre + m_pre ) )
-  **  (IntArray.full_shape b_pre m_pre )
-  **  (IntArray.seg_shape ret_pre 0 (n_pre + i_2 ) )
-  **  (IntArray.full_shape a_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (((ret + ((n + i_2 ) * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg ret ((n + i_2 ) + 1 ) (n + m ) )
+  **  (IntArray.full_shape b m )
+  **  (IntArray.seg_shape ret 0 (n + i_2 ) )
+  **  (IntArray.full_shape a n )
 .
 
 (*----- Function array_swap -----*)
 
 Definition array_swap_safety_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (b: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_swap_safety_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape b_pre n_pre )
-  **  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape b n )
+  **  (IntArray.full_shape a n )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_swap_entail_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 .
 
 Definition array_swap_entail_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape b_pre n_pre )
-  **  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape b n )
+  **  (IntArray.full_shape a n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 .
 
 Definition array_swap_return_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 |--
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 .
 
 Definition array_swap_partial_solve_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape a_pre i 0 n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape a i 0 n )
+  **  (IntArray.full_shape b n )
 .
 
 Definition array_swap_partial_solve_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((b_pre + (i * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape b_pre i 0 n_pre )
-  **  (IntArray.full_shape a_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((b + (i * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape b i 0 n )
+  **  (IntArray.full_shape a n )
 .
 
 Definition array_swap_partial_solve_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape b_pre n_pre )
-  **  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape b n )
+  **  (IntArray.full_shape a n )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i_shape a_pre i 0 n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i_shape a i 0 n )
+  **  (IntArray.full_shape b n )
 .
 
 Definition array_swap_partial_solve_wit_4 :=
-forall (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  (IntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
+  **  (IntArray.full_shape b n )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((b_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i_shape b_pre i 0 n_pre )
-  **  (IntArray.full_shape a_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((b + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i_shape b i 0 n )
+  **  (IntArray.full_shape a n )
 .
 
 (*----- Function array_vector_sum -----*)
 
 Definition array_vector_sum_safety_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (ret: Z) (a: Z) (b: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.undef_full ret_pre n_pre )
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.undef_full ret n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_vector_sum_safety_wit_2 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape ret_pre 0 (i + 1 ) )
-  **  (UIntArray.undef_seg ret_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape ret 0 (i + 1 ) )
+  **  (UIntArray.undef_seg ret (i + 1 ) n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_vector_sum_entail_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.undef_full ret_pre n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.undef_full ret n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (UIntArray.seg_shape ret_pre 0 0 )
-  **  (UIntArray.undef_seg ret_pre 0 n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (UIntArray.seg_shape ret 0 0 )
+  **  (UIntArray.undef_seg ret 0 n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 .
 
 Definition array_vector_sum_entail_wit_2 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape ret_pre 0 (i + 1 ) )
-  **  (UIntArray.undef_seg ret_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape ret 0 (i + 1 ) )
+  **  (UIntArray.undef_seg ret (i + 1 ) n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (UIntArray.seg_shape ret_pre 0 (i + 1 ) )
-  **  (UIntArray.undef_seg ret_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (UIntArray.seg_shape ret 0 (i + 1 ) )
+  **  (UIntArray.undef_seg ret (i + 1 ) n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 .
 
 Definition array_vector_sum_return_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape ret_pre 0 i )
-  **  (UIntArray.undef_seg ret_pre i n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape ret 0 i )
+  **  (UIntArray.undef_seg ret i n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 |--
-  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape ret_pre n_pre )
+  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape ret n )
 .
 
 Definition array_vector_sum_partial_solve_wit_1 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape ret_pre 0 i )
-  **  (UIntArray.undef_seg ret_pre i n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape ret 0 i )
+  **  (UIntArray.undef_seg ret i n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(UINT)))) # UInt  |-> x)
-  **  (UIntArray.missing_i_shape a_pre i 0 n_pre )
-  **  (UIntArray.seg_shape ret_pre 0 i )
-  **  (UIntArray.undef_seg ret_pre i n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(UINT)))) # UInt  |-> x)
+  **  (UIntArray.missing_i_shape a i 0 n )
+  **  (UIntArray.seg_shape ret 0 i )
+  **  (UIntArray.undef_seg ret i n )
+  **  (UIntArray.full_shape b n )
 .
 
 Definition array_vector_sum_partial_solve_wit_2 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape ret_pre 0 i )
-  **  (UIntArray.undef_seg ret_pre i n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape ret 0 i )
+  **  (UIntArray.undef_seg ret i n )
+  **  (UIntArray.full_shape b n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((b_pre + (i * sizeof(UINT)))) # UInt  |-> x)
-  **  (UIntArray.missing_i_shape b_pre i 0 n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape ret_pre 0 i )
-  **  (UIntArray.undef_seg ret_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((b + (i * sizeof(UINT)))) # UInt  |-> x)
+  **  (UIntArray.missing_i_shape b i 0 n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape ret 0 i )
+  **  (UIntArray.undef_seg ret i n )
 .
 
 Definition array_vector_sum_partial_solve_wit_3 :=
-forall (ret_pre: Z) (a_pre: Z) (b_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape ret_pre 0 i )
-  **  (UIntArray.undef_seg ret_pre i n_pre )
+forall (ret: Z) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape ret 0 i )
+  **  (UIntArray.undef_seg ret i n )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((ret_pre + (i * sizeof(UINT)))) # UInt  |->_)
-  **  (UIntArray.undef_seg ret_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape ret_pre 0 i )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((ret + (i * sizeof(UINT)))) # UInt  |->_)
+  **  (UIntArray.undef_seg ret (i + 1 ) n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape ret 0 i )
 .
 
 (*----- Function pointwise_mul -----*)
 
 Definition pointwise_mul_safety_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (b: Z) (c: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "c" ) )) # Ptr  |-> c_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.undef_full c_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.undef_full c n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition pointwise_mul_safety_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape c_pre 0 (i + 1 ) )
-  **  (UIntArray.undef_seg c_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape c 0 (i + 1 ) )
+  **  (UIntArray.undef_seg c (i + 1 ) n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "c" ) )) # Ptr  |-> c_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition pointwise_mul_entail_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.undef_full c_pre n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.undef_full c n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (UIntArray.seg_shape c_pre 0 0 )
-  **  (UIntArray.undef_seg c_pre 0 n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (UIntArray.seg_shape c 0 0 )
+  **  (UIntArray.undef_seg c 0 n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 .
 
 Definition pointwise_mul_entail_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape c_pre 0 (i + 1 ) )
-  **  (UIntArray.undef_seg c_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape c 0 (i + 1 ) )
+  **  (UIntArray.undef_seg c (i + 1 ) n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (UIntArray.seg_shape c_pre 0 (i + 1 ) )
-  **  (UIntArray.undef_seg c_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (UIntArray.seg_shape c 0 (i + 1 ) )
+  **  (UIntArray.undef_seg c (i + 1 ) n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 .
 
 Definition pointwise_mul_return_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape c_pre 0 i )
-  **  (UIntArray.undef_seg c_pre i n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape c 0 i )
+  **  (UIntArray.undef_seg c i n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 |--
-  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape c_pre n_pre )
+  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape c n )
 .
 
 Definition pointwise_mul_partial_solve_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.seg_shape c_pre 0 i )
-  **  (UIntArray.undef_seg c_pre i n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.seg_shape c 0 i )
+  **  (UIntArray.undef_seg c i n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.full_shape b n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(UINT)))) # UInt  |-> x)
-  **  (UIntArray.missing_i_shape a_pre i 0 n_pre )
-  **  (UIntArray.seg_shape c_pre 0 i )
-  **  (UIntArray.undef_seg c_pre i n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(UINT)))) # UInt  |-> x)
+  **  (UIntArray.missing_i_shape a i 0 n )
+  **  (UIntArray.seg_shape c 0 i )
+  **  (UIntArray.undef_seg c i n )
+  **  (UIntArray.full_shape b n )
 .
 
 Definition pointwise_mul_partial_solve_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape c_pre 0 i )
-  **  (UIntArray.undef_seg c_pre i n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape c 0 i )
+  **  (UIntArray.undef_seg c i n )
+  **  (UIntArray.full_shape b n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((b_pre + (i * sizeof(UINT)))) # UInt  |-> x)
-  **  (UIntArray.missing_i_shape b_pre i 0 n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape c_pre 0 i )
-  **  (UIntArray.undef_seg c_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((b + (i * sizeof(UINT)))) # UInt  |-> x)
+  **  (UIntArray.missing_i_shape b i 0 n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape c 0 i )
+  **  (UIntArray.undef_seg c i n )
 .
 
 Definition pointwise_mul_partial_solve_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape c_pre 0 i )
-  **  (UIntArray.undef_seg c_pre i n_pre )
+forall (a: Z) (b: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape c 0 i )
+  **  (UIntArray.undef_seg c i n )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((c_pre + (i * sizeof(UINT)))) # UInt  |->_)
-  **  (UIntArray.undef_seg c_pre (i + 1 ) n_pre )
-  **  (UIntArray.full_shape b_pre n_pre )
-  **  (UIntArray.full_shape a_pre n_pre )
-  **  (UIntArray.seg_shape c_pre 0 i )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((c + (i * sizeof(UINT)))) # UInt  |->_)
+  **  (UIntArray.undef_seg c (i + 1 ) n )
+  **  (UIntArray.full_shape b n )
+  **  (UIntArray.full_shape a n )
+  **  (UIntArray.seg_shape c 0 i )
 .
 
 (*----- Function array_max -----*)
 
 Definition array_max_safety_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "max" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full_shape a n )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition array_max_safety_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "max" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full_shape a n )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition array_max_safety_wit_3 :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "max" ) )) # Int  |-> (-1))
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full_shape a n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_max_safety_wit_4 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (v: Z) (x: Z) (x_2: Z) (PreH1 : (x > v)) (PreH2 : (i < n_pre)) (PreH3 : (0 <= i)) (PreH4 : (i <= n_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (v: Z) (i: Z) (x: Z) (x_2: Z)  (PreH1 : (x > v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
   **  ((( &( "max" ) )) # Int  |-> x_2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_max_safety_wit_5 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (v: Z) (x: Z) (PreH1 : (x <= v)) (PreH2 : (i < n_pre)) (PreH3 : (0 <= i)) (PreH4 : (i <= n_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (v: Z) (i: Z) (x: Z)  (PreH1 : (x <= v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
   **  ((( &( "max" ) )) # Int  |-> v)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_max_entail_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
 .
 
 Definition array_max_entail_wit_2_1 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (v: Z) (x: Z) (PreH1 : (x > v)) (PreH2 : (i < n_pre)) (PreH3 : (0 <= i)) (PreH4 : (i <= n_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (v: Z) (i: Z) (x: Z)  (PreH1 : (x > v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
 .
 
 Definition array_max_entail_wit_2_2 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (v: Z) (x: Z) (PreH1 : (x <= v)) (PreH2 : (i < n_pre)) (PreH3 : (0 <= i)) (PreH4 : (i <= n_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (v: Z) (i: Z) (x: Z)  (PreH1 : (x <= v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
 .
 
 Definition array_max_return_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
-  (IntArray.full_shape a_pre n_pre )
+  (IntArray.full_shape a n )
 .
 
 Definition array_max_partial_solve_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape a_pre i 0 n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape a i 0 n )
 .
 
 Definition array_max_partial_solve_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (v: Z) (x: Z) (PreH1 : (x > v)) (PreH2 : (i < n_pre)) (PreH3 : (0 <= i)) (PreH4 : (i <= n_pre)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+forall (a: Z) (n: Z) (v: Z) (i: Z) (x: Z)  (PreH1 : (x > v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
-  EX (x_2: Z),
+  EX (x_2: Z) ,
   “ (x > v) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> x_2)
-  **  (IntArray.missing_i_shape a_pre i 0 n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> x_2)
+  **  (IntArray.missing_i_shape a i 0 n )
 .
 
 (*----- Function memset -----*)
 
 Definition memset_safety_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (value_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (value: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  (IntArray.undef_full a_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  (IntArray.undef_full a n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition memset_safety_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (value_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape a_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg a_pre (i + 1 ) n_pre )
+forall (a: Z) (n: Z) (value: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape a 0 (i + 1 ) )
+  **  (IntArray.undef_seg a (i + 1 ) n )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "value" ) )) # Int  |-> value)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition memset_entail_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (IntArray.undef_full a_pre n_pre )
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (IntArray.undef_full a n )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.seg_shape a_pre 0 0 )
-  **  (IntArray.undef_seg a_pre 0 n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.seg_shape a 0 0 )
+  **  (IntArray.undef_seg a 0 n )
 .
 
 Definition memset_entail_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape a_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg a_pre (i + 1 ) n_pre )
+forall (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape a 0 (i + 1 ) )
+  **  (IntArray.undef_seg a (i + 1 ) n )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.seg_shape a_pre 0 (i + 1 ) )
-  **  (IntArray.undef_seg a_pre (i + 1 ) n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.seg_shape a 0 (i + 1 ) )
+  **  (IntArray.undef_seg a (i + 1 ) n )
 .
 
 Definition memset_return_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape a_pre 0 i )
-  **  (IntArray.undef_seg a_pre i n_pre )
+forall (a: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape a 0 i )
+  **  (IntArray.undef_seg a i n )
 |--
-  (IntArray.full_shape a_pre n_pre )
+  (IntArray.full_shape a n )
 .
 
 Definition memset_partial_solve_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre < INT_MAX)),
-  (IntArray.seg_shape a_pre 0 i )
-  **  (IntArray.undef_seg a_pre i n_pre )
+forall (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg_shape a 0 i )
+  **  (IntArray.undef_seg a i n )
 |--
-  “ (i < n_pre) ”
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg a_pre (i + 1 ) n_pre )
-  **  (IntArray.seg_shape a_pre 0 i )
+  &&  “ (i <= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg a (i + 1 ) n )
+  **  (IntArray.seg_shape a 0 i )
 .
 
 (*----- Function array_to_list -----*)
 
 Definition array_to_list_safety_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
   ((( &( "head" ) )) # Ptr  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full_shape a n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_to_list_safety_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "tail" ) )) # Ptr  |-> retval)
   **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> 0)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((( &( "head" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full_shape a n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition array_to_list_safety_wit_3 :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (tail_next: Z) (v: Z) (tail: Z) (head: Z) (i: Z) (x: Z) (retval_next_2: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval_next_2 = 0)) (PreH3 : (i < n_pre)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (tail_next = 0)) (PreH9 : (retval <> 0)) (PreH10 : (retval_next = 0)) (PreH11 : (0 <= n_pre)) (PreH12 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (tail_next: Z) (x: Z) (retval_2: Z) (retval_next_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval_next_2 = 0)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (tail_next = 0)) (PreH9 : (retval <> 0)) (PreH10 : (retval_next = 0)) (PreH11 : (0 <= n)) (PreH12 : (n < INT_MAX)),
   ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> retval_next_2)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "head" ) )) # Ptr  |-> head)
   **  ((( &( "tail" ) )) # Ptr  |-> retval_2)
   **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval_2)
   **  (lseg head tail )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition array_to_list_entail_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)),
   ((&((retval)  # "list" ->ₛ "data")) # Int  |-> 0)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
 |--
-  EX (tail_next: Z) (v: Z),
+  EX (v: Z)  (tail_next: Z) ,
   “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
+  &&  “ (0 <= n) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (tail_next = 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_next = 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
   &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
   **  (lseg retval retval )
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
 .
 
 Definition array_to_list_entail_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (tail_next_2: Z) (v_2: Z) (tail: Z) (head: Z) (i: Z) (x: Z) (retval_next_2: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval_next_2 = 0)) (PreH3 : (i < n_pre)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (tail_next_2 = 0)) (PreH9 : (retval <> 0)) (PreH10 : (retval_next = 0)) (PreH11 : (0 <= n_pre)) (PreH12 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (tail_next: Z) (x: Z) (retval_2: Z) (retval_next_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval_next_2 = 0)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (tail_next = 0)) (PreH9 : (retval <> 0)) (PreH10 : (retval_next = 0)) (PreH11 : (0 <= n)) (PreH12 : (n < INT_MAX)),
   ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> retval_next_2)
-  **  (IntArray.full_shape a_pre n_pre )
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  (IntArray.full_shape a n )
+  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval_2)
   **  (lseg head tail )
 |--
-  EX (tail_next: Z) (v: Z),
+  EX (v_2: Z)  (tail_next_2: Z) ,
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (head <> 0) ”
   &&  “ (retval_2 <> 0) ”
-  &&  “ (tail_next = 0) ”
+  &&  “ (tail_next_2 = 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_next = 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> tail_next_2)
   **  (lseg head retval_2 )
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
 .
 
 Definition array_to_list_return_wit_1 :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (tail_next: Z) (v: Z) (tail: Z) (head: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (tail_next: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)),
   ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
   **  (lseg head tail )
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
 |--
   (listrep head )
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
 .
 
-Definition array_to_list_partial_solve_wit_1_pure :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  ((( &( "head" ) )) # Ptr  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full_shape a_pre n_pre )
+Definition array_to_list_partial_solve_wit_1 :=
+forall (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
 |--
   “ (0 = 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
 .
-
-Definition array_to_list_partial_solve_wit_1_aux :=
-forall (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-|--
-  “ (0 = 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
-.
-
-Definition array_to_list_partial_solve_wit_1 := array_to_list_partial_solve_wit_1_pure -> array_to_list_partial_solve_wit_1_aux.
 
 Definition array_to_list_partial_solve_wit_2 :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (tail_next: Z) (v: Z) (tail: Z) (head: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre < INT_MAX)),
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (tail_next: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)),
   ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
   **  (lseg head tail )
-  **  (IntArray.full_shape a_pre n_pre )
+  **  (IntArray.full_shape a n )
 |--
-  EX (x: Z),
-  “ (i < n_pre) ”
+  EX (x: Z) ,
+  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (head <> 0) ”
   &&  “ (tail <> 0) ”
   &&  “ (tail_next = 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_next = 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> x)
-  **  (IntArray.missing_i_shape a_pre i 0 n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> x)
+  **  (IntArray.missing_i_shape a i 0 n )
   **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
   **  (lseg head tail )
 .
 
-Definition array_to_list_partial_solve_wit_3_pure :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (tail_next: Z) (v: Z) (tail: Z) (head: Z) (i: Z) (x: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
-  **  ((( &( "node" ) )) # Ptr  |->_)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "head" ) )) # Ptr  |-> head)
-  **  ((( &( "tail" ) )) # Ptr  |-> tail)
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
-  **  (lseg head tail )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-|--
-  “ (x = x) ”
-.
-
-Definition array_to_list_partial_solve_wit_3_aux :=
-forall (a_pre: Z) (n_pre: Z) (retval_next: Z) (retval: Z) (tail_next: Z) (v: Z) (tail: Z) (head: Z) (i: Z) (x: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= n_pre)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre < INT_MAX)),
-  (IntArray.full_shape a_pre n_pre )
+Definition array_to_list_partial_solve_wit_3 :=
+forall (a: Z) (n: Z) (retval: Z) (retval_next: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (tail_next: Z) (x: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (tail_next = 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)),
+  (IntArray.full_shape a n )
   **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
   **  (lseg head tail )
 |--
   “ (x = x) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (head <> 0) ”
   &&  “ (tail <> 0) ”
   &&  “ (tail_next = 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_next = 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < INT_MAX) ”
-  &&  (IntArray.full_shape a_pre n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full_shape a n )
   **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> tail_next)
   **  (lseg head tail )
 .
-
-Definition array_to_list_partial_solve_wit_3 := array_to_list_partial_solve_wit_3_pure -> array_to_list_partial_solve_wit_3_aux.
 
 Module Type VC_Correct.
 
@@ -1329,10 +1299,8 @@ Axiom proof_of_array_to_list_safety_wit_3 : array_to_list_safety_wit_3.
 Axiom proof_of_array_to_list_entail_wit_1 : array_to_list_entail_wit_1.
 Axiom proof_of_array_to_list_entail_wit_2 : array_to_list_entail_wit_2.
 Axiom proof_of_array_to_list_return_wit_1 : array_to_list_return_wit_1.
-Axiom proof_of_array_to_list_partial_solve_wit_1_pure : array_to_list_partial_solve_wit_1_pure.
 Axiom proof_of_array_to_list_partial_solve_wit_1 : array_to_list_partial_solve_wit_1.
 Axiom proof_of_array_to_list_partial_solve_wit_2 : array_to_list_partial_solve_wit_2.
-Axiom proof_of_array_to_list_partial_solve_wit_3_pure : array_to_list_partial_solve_wit_3_pure.
 Axiom proof_of_array_to_list_partial_solve_wit_3 : array_to_list_partial_solve_wit_3.
 
 End VC_Correct.

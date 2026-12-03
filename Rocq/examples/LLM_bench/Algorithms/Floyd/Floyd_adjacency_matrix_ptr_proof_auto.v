@@ -42,16 +42,10 @@ Proof. Admitted.
 Lemma proof_of_floyd_adjacency_matrix_ptr_safety_wit_13 : floyd_adjacency_matrix_ptr_safety_wit_13.
 Proof. Admitted.
 
-Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_1_pure : floyd_adjacency_matrix_ptr_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_1 : floyd_adjacency_matrix_ptr_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_2 : floyd_adjacency_matrix_ptr_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_3_pure : floyd_adjacency_matrix_ptr_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_3 : floyd_adjacency_matrix_ptr_partial_solve_wit_3.
@@ -60,16 +54,10 @@ Proof. Admitted.
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_4 : floyd_adjacency_matrix_ptr_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_5_pure : floyd_adjacency_matrix_ptr_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_5 : floyd_adjacency_matrix_ptr_partial_solve_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_6 : floyd_adjacency_matrix_ptr_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_7_pure : floyd_adjacency_matrix_ptr_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_floyd_adjacency_matrix_ptr_partial_solve_wit_7 : floyd_adjacency_matrix_ptr_partial_solve_wit_7.

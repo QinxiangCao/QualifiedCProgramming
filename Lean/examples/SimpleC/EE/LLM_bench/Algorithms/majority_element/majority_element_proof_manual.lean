@@ -22,12 +22,12 @@ macro_rules
 theorem proof_of_majorityElement_entail_wit_1 : majorityElement_entail_wit_1 := by
   unfold majorityElement_entail_wit_1
   left
-  intro l x p n hmajor hlo hhi hlen
+  intro l p n x hmajor hlo hhi hlen
   Exists x ([] : List Int) l
   grab hmajorCopy (IsMajorityElement x l)
   have hm := majority_on_reduced_init x 0 l hmajorCopy
   split_pure_spatial
-  · cancel
+  · exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | omega | simp [Zlength]
@@ -35,7 +35,7 @@ theorem proof_of_majorityElement_entail_wit_1 : majorityElement_entail_wit_1 := 
 theorem proof_of_majorityElement_entail_wit_2_1 : majorityElement_entail_wit_2_1 := by
   unfold majorityElement_entail_wit_2_1
   left
-  intro l p n candidate x vote i l1 l2 hv hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
+  intro l p n x l1 l2 i vote candidate hv hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
   prop_apply naive_C_Rules.IntArray.full_Zlength
   Intros_p hlen
   have hlt : i < Zlength (l1 ++ l2) := by rw [← hl, hlen]; exact hi
@@ -47,7 +47,7 @@ theorem proof_of_majorityElement_entail_wit_2_1 : majorityElement_entail_wit_2_1
     simpa only [hl2, hv] using hreduced.2
   Exists x (l1 ++ [a]) rest
   split_pure_spatial
-  · cancel
+  · exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first
@@ -59,7 +59,7 @@ theorem proof_of_majorityElement_entail_wit_2_1 : majorityElement_entail_wit_2_1
 theorem proof_of_majorityElement_entail_wit_2_2 : majorityElement_entail_wit_2_2 := by
   unfold majorityElement_entail_wit_2_2
   left
-  intro l p n candidate x vote i l1 l2 heq hv hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
+  intro l p n x l1 l2 i vote candidate heq hv hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
   prop_apply naive_C_Rules.IntArray.full_Zlength
   Intros_p hlen
   have hlt : i < Zlength (l1 ++ l2) := by rw [← hl, hlen]; exact hi
@@ -70,7 +70,7 @@ theorem proof_of_majorityElement_entail_wit_2_2 : majorityElement_entail_wit_2_2
     simpa only [hl2, hac] using hreduced.2
   Exists x (l1 ++ [a]) rest
   split_pure_spatial
-  · cancel
+  · exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first
@@ -82,7 +82,7 @@ theorem proof_of_majorityElement_entail_wit_2_2 : majorityElement_entail_wit_2_2
 theorem proof_of_majorityElement_entail_wit_2_3 : majorityElement_entail_wit_2_3 := by
   unfold majorityElement_entail_wit_2_3
   left
-  intro l p n candidate x vote i l1 l2 hne hv hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
+  intro l p n x l1 l2 i vote candidate hne hv hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
   prop_apply naive_C_Rules.IntArray.full_Zlength
   Intros_p hlen
   have hlt : i < Zlength (l1 ++ l2) := by rw [← hl, hlen]; exact hi
@@ -93,7 +93,7 @@ theorem proof_of_majorityElement_entail_wit_2_3 : majorityElement_entail_wit_2_3
     simpa only [hl2] using hreduced.2
   Exists x (l1 ++ [a]) rest
   split_pure_spatial
-  · cancel
+  · exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first
@@ -105,7 +105,7 @@ theorem proof_of_majorityElement_entail_wit_2_3 : majorityElement_entail_wit_2_3
 theorem proof_of_majorityElement_return_wit_1 : majorityElement_return_wit_1 := by
   unfold majorityElement_return_wit_1
   left
-  intro l p n candidate x vote i l1 l2 hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
+  intro l p n x l1 l2 i vote candidate hi hl hlen1 hi0 hin hn0 hnmax hv0 hvi hmajor hreduced
   prop_apply naive_C_Rules.IntArray.full_Zlength
   Intros_p hlen
   have hlen2 : Zlength l2 = 0 := by
@@ -120,7 +120,7 @@ theorem proof_of_majorityElement_return_wit_1 : majorityElement_return_wit_1 := 
     simpa only [hl2, List.append_nil] using hreduced.2
   have hresult : IsMajorityElement candidate l := by rw [← hxc]; exact hmajor
   split_pure_spatial
-  · cancel
+  · exact fun _ h => h
   · dump_pre_spatial
     exact hresult
 

@@ -9,22 +9,22 @@ From SimpleC.StdLib Require Import string_strategy_proof.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (retval: Z) __default__Prod_Z_Z (PreH1 : (retval = (string_length (text)))) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = (string_length (text)))) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
   ((( &( "i" ) )) # Int  |->_)
-  **  (store_string s_pre text )
+  **  (store_string s text )
   **  ((( &( "length" ) )) # Int64  |-> retval)
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -32,336 +32,336 @@ forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@
 
 Definition solver_safety_wit_2 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) )) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) )) ”
 ).
 
 Definition solver_safety_wit_2_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_2_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((INT64_MIN) <= (length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) )) ”
 .
 
 Definition solver_safety_wit_3 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (((Znth i rights 0) - (Znth i lefts 0) ) + 1 )) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (((Znth i rights 0) - (Znth i lefts 0) ) + 1 )) ”
 ).
 
 Definition solver_safety_wit_3_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_3_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((INT64_MIN) <= (((Znth i rights 0) - (Znth i lefts 0) ) + 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (((Znth i rights 0) - (Znth i lefts 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((Znth i rights 0) - (Znth i lefts 0) )) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (((Znth i rights 0) - (Znth i lefts 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((Znth i rights 0) - (Znth i lefts 0) )) ”
 ).
 
 Definition solver_safety_wit_4_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (((Znth i rights 0) - (Znth i lefts 0) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_4_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((INT64_MIN) <= ((Znth i rights 0) - (Znth i lefts 0) )) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "length" ) )) # Int64  |-> (length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ))
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i >= c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i >= c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
   ((( &( "z" ) )) # Int  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
-  **  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
   **  (Int64Array.seg ( &( "before" ) ) 0 i before_data )
   **  (Int64Array.undef_seg ( &( "before" ) ) i 40 )
 |--
@@ -370,78 +370,78 @@ forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@
 .
 
 Definition solver_safety_wit_8 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z < q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (StateLengthsPrefix states c_pre before_data )) (PreH17 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z < q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
   ((( &( "i" ) )) # Int  |->_)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  ((( &( "k" ) )) # Int64  |-> (Znth z queries_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  “ ((c_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (c_pre - 1 )) ”
+  “ ((c - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (c - 1 )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z < q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (StateLengthsPrefix states c_pre before_data )) (PreH17 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z < q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
   ((( &( "i" ) )) # Int  |->_)
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  ((( &( "k" ) )) # Int64  |-> (Znth z queries_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH15 : (StateLengthsPrefix states c_pre before_data )) (PreH16 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : ((-1) <= i)) (PreH21 : (i < c_pre)) (PreH22 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH23 : (1 <= k)) (PreH24 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : ((-1) <= i)) (PreH21 : (i < c)) (PreH22 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH23 : (1 <= k)) (PreH24 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -449,457 +449,457 @@ forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@
 
 Definition solver_safety_wit_11 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 )) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 )) ”
 ).
 
 Definition solver_safety_wit_11_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_11_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((INT64_MIN) <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 )) ”
 .
 
 Definition solver_safety_wit_12 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) )) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) )) ”
 ).
 
 Definition solver_safety_wit_12_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_12_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((INT64_MIN) <= (((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) )) ”
 .
 
 Definition solver_safety_wit_13 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (((Znth i lefts 0) + k ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((Znth i lefts 0) + k )) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (((Znth i lefts 0) + k ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((Znth i lefts 0) + k )) ”
 ).
 
 Definition solver_safety_wit_13_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (((Znth i lefts 0) + k ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_13_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((INT64_MIN) <= ((Znth i lefts 0) + k )) ”
 .
 
 Definition solver_safety_wit_14 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_15 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ))
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
 Definition solver_safety_wit_16 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k <= (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k <= (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
 Definition solver_safety_wit_17 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH15 : (StateLengthsPrefix states c_pre before_data )) (PreH16 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= (Zlength (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= ((@Zlength Z) (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((k - 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (k - 1 )) ”
 .
 
 Definition solver_safety_wit_18 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH15 : (StateLengthsPrefix states c_pre before_data )) (PreH16 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= (Zlength (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= ((@Zlength Z) (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_19 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH15 : (StateLengthsPrefix states c_pre before_data )) (PreH16 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= (Zlength (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
-  (CharArray.seg answers_pre 0 (z + 1 ) (app (out) ((cons ((Znth (k - 1 ) (c_string (text)) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg answers_pre (z + 1 ) q_pre )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= ((@Zlength Z) (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
+  (CharArray.seg answers 0 (z + 1 ) ((@app Z) (out) (((@cons Z) ((Znth (k - 1 ) (c_string (text)) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg answers (z + 1 ) q )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
   **  ((( &( "length" ) )) # Int64  |-> length)
   **  ((( &( "z" ) )) # Int  |-> z)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ ((z + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (z + 1 )) ”
@@ -907,52 +907,52 @@ forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@
 
 Definition solver_entail_wit_1 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (retval: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (retval = (string_length (text)))) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
-  (store_string s_pre text )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (retval: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (retval = (string_length (text)))) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
+  (store_string s text )
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
-  EX (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states: (@list (@list Z)))  (before_data: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= c_pre) ”
-  &&  “ (retval = (Zlength ((Znth 0 states __default__List_Z)))) ”
+  &&  “ (0 <= c) ”
+  &&  “ (retval = ((@Zlength Z) ((Znth 0 states inhabitant)))) ”
   &&  “ (1 <= retval) ”
   &&  “ (retval <= (200000 * (Z.pow (2) (40)) )) ”
   &&  “ (StateLengthsPrefix states 0 before_data ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
   **  (Int64Array.seg ( &( "before" ) ) 0 0 before_data )
   **  (Int64Array.undef_seg ( &( "before" ) ) 0 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (retval: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (retval = (string_length (text)))) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (retval: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (retval = (string_length (text)))) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
+  EX (states: (@list (@list Z))) ,
   “ (CopyPasteStates text ops states ) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= (Zlength (ops))) ”
-  &&  “ ((string_length (text)) = (Zlength ((Znth 0 states __default__List_Z)))) ”
+  &&  “ (0 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ ((string_length (text)) = ((@Zlength Z) ((Znth 0 states inhabitant)))) ”
   &&  “ (1 <= (string_length (text))) ”
   &&  “ ((string_length (text)) <= (200000 * (Z.pow (2) (40)) )) ”
   &&  “ (StateLengthsPrefix states 0 (@nil Z) ) ”
@@ -961,183 +961,183 @@ forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@
 
 Definition solver_entail_wit_2 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data_2: (@list Z)) (length: Z) (i: Z) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states_2 __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states_2 i before_data_2 )),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data_2) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
-  EX (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= c_pre) ”
-  &&  “ ((length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) = (Zlength ((Znth (i + 1 ) states __default__List_Z)))) ”
+  &&  “ ((i + 1 ) <= c) ”
+  &&  “ ((length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) = ((@Zlength Z) ((Znth (i + 1 ) states_2 inhabitant)))) ”
   &&  “ (1 <= (length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) )) ”
   &&  “ ((length + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) <= (200000 * (Z.pow (2) (40)) )) ”
-  &&  “ (StateLengthsPrefix states (i + 1 ) before_data ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) before_data )
+  &&  “ (StateLengthsPrefix states_2 (i + 1 ) before_data_2 ) ”
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) before_data_2 )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (before_data_2: (@list Z)) (length: Z) (i: Z) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states_2 __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states_2 i before_data_2 )),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= (Zlength (ops))) ”
-  &&  “ (((Zlength ((Znth i states_2 __default__List_Z))) + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) = (Zlength ((Znth (i + 1 ) states __default__List_Z)))) ”
-  &&  “ (1 <= ((Zlength ((Znth i states_2 __default__List_Z))) + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) )) ”
-  &&  “ (((Zlength ((Znth i states_2 __default__List_Z))) + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) <= (200000 * (Z.pow (2) (40)) )) ”
-  &&  “ (StateLengthsPrefix states (i + 1 ) (app (before_data_2) ((cons ((Zlength ((Znth i states_2 __default__List_Z)))) ((@nil Z))))) ) ”
+  &&  “ ((i + 1 ) <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ ((((@Zlength Z) ((Znth i states inhabitant))) + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) = ((@Zlength Z) ((Znth (i + 1 ) states_2 inhabitant)))) ”
+  &&  “ (1 <= (((@Zlength Z) ((Znth i states inhabitant))) + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) )) ”
+  &&  “ ((((@Zlength Z) ((Znth i states inhabitant))) + (((Znth i rights 0) - (Znth i lefts 0) ) + 1 ) ) <= (200000 * (Z.pow (2) (40)) )) ”
+  &&  “ (StateLengthsPrefix states_2 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (((@Zlength Z) ((Znth i states inhabitant)))) ((@nil Z))))) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data_2: (@list Z)) (length: Z) (i: Z) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i >= c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states_2 __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states_2 i before_data_2 )),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 i before_data_2 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i >= c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 i before_data )
   **  (Int64Array.undef_seg ( &( "before" ) ) i 40 )
 |--
-  EX (out: (@list Z)) (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z))  (out: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= q_pre) ”
+  &&  “ (0 <= q) ”
   &&  “ (AnswerPrefix text ops queries_data 0 out ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 0 out )
-  **  (CharArray.undef_seg answers_pre 0 q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 0 out )
+  **  (CharArray.undef_seg answers 0 q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (before_data_2: (@list Z)) (length: Z) (i: Z) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i >= c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states_2 __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states_2 i before_data_2 )),
-  (Int64Array.seg ( &( "before" ) ) 0 i before_data_2 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i >= c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.seg ( &( "before" ) ) 0 i before_data )
 |--
-  EX (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= q_pre) ”
+  &&  “ (0 <= q) ”
   &&  “ (AnswerPrefix text ops queries_data 0 (@nil Z) ) ”
-  &&  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
+  &&  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
 ).
 
 Definition solver_entail_wit_4 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z < q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH16 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH17 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out_2 )),
-  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (CharArray.seg answers_pre 0 z out_2 )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data_2 )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z < q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
+  (Int64Array.full queries q queries_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (out: (@list Z)) (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z))  (out_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
-  &&  “ (AnswerPrefix text ops queries_data z out ) ”
-  &&  “ ((-1) <= (c_pre - 1 )) ”
-  &&  “ ((c_pre - 1 ) < c_pre) ”
-  &&  “ (BacktrackedPosition states (Znth z queries_data 0) (c_pre - 1 ) (Znth z queries_data 0) ) ”
+  &&  “ (z < q) ”
+  &&  “ (AnswerPrefix text ops queries_data z out_2 ) ”
+  &&  “ ((-1) <= (c - 1 )) ”
+  &&  “ ((c - 1 ) < c) ”
+  &&  “ (BacktrackedPosition states_2 (Znth z queries_data 0) (c - 1 ) (Znth z queries_data 0) ) ”
   &&  “ (1 <= (Znth z queries_data 0)) ”
   &&  “ ((Znth z queries_data 0) <= (200000 * (Z.pow (2) (40)) )) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out_2 )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z < q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH16 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH17 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out_2 )),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z < q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (StateLengthsPrefix states (Zlength (ops)) before_data_2 ) ”
-  &&  “ ((Zlength ((Znth c_pre states_2 __default__List_Z))) = (Zlength ((Znth (Zlength (ops)) states __default__List_Z)))) ”
-  &&  “ ((-1) <= ((Zlength (ops)) - 1 )) ”
-  &&  “ (((Zlength (ops)) - 1 ) < (Zlength (ops))) ”
-  &&  “ (BacktrackedPosition states (Znth z queries_data 0) ((Zlength (ops)) - 1 ) (Znth z queries_data 0) ) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (StateLengthsPrefix states_2 ((@Zlength (Z * Z)) (ops)) before_data ) ”
+  &&  “ (((@Zlength Z) ((Znth c states inhabitant))) = ((@Zlength Z) ((Znth ((@Zlength (Z * Z)) (ops)) states_2 inhabitant)))) ”
+  &&  “ ((-1) <= (((@Zlength (Z * Z)) (ops)) - 1 )) ”
+  &&  “ ((((@Zlength (Z * Z)) (ops)) - 1 ) < ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (BacktrackedPosition states_2 (Znth z queries_data 0) (((@Zlength (Z * Z)) (ops)) - 1 ) (Znth z queries_data 0) ) ”
   &&  “ (1 <= (Znth z queries_data 0)) ”
   &&  “ ((Znth z queries_data 0) <= (200000 * (Z.pow (2) (40)) )) ”
   &&  emp
@@ -1145,756 +1145,756 @@ forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@
 
 Definition solver_entail_wit_5 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < 0)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH16 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH17 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z < q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out_2 )) (PreH21 : ((-1) <= i)) (PreH22 : (i < c_pre)) (PreH23 : (BacktrackedPosition states_2 (Znth z queries_data 0) i k )) (PreH24 : (1 <= k)) (PreH25 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out_2 )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data_2 )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z < q)) (PreH20 : (AnswerPrefix text ops queries_data z out )) (PreH21 : ((-1) <= i)) (PreH22 : (i < c)) (PreH23 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH24 : (1 <= k)) (PreH25 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (out: (@list Z)) (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z))  (out_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
-  &&  “ (AnswerPrefix text ops queries_data z out ) ”
+  &&  “ (z < q) ”
+  &&  “ (AnswerPrefix text ops queries_data z out_2 ) ”
   &&  “ (1 <= k) ”
-  &&  “ (k <= (Zlength (text))) ”
+  &&  “ (k <= ((@Zlength Z) (text))) ”
   &&  “ (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out_2 )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (k: Z) (i: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < 0)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH16 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH17 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z < q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out_2 )) (PreH21 : ((-1) <= i)) (PreH22 : (i < c_pre)) (PreH23 : (BacktrackedPosition states_2 (Znth z queries_data 0) i k )) (PreH24 : (1 <= k)) (PreH25 : (k <= (200000 * (Z.pow (2) (40)) ))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z < q)) (PreH20 : (AnswerPrefix text ops queries_data z out )) (PreH21 : ((-1) <= i)) (PreH22 : (i < c)) (PreH23 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH24 : (1 <= k)) (PreH25 : (k <= (200000 * (Z.pow (2) (40)) ))),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (StateLengthsPrefix states (Zlength (ops)) before_data_2 ) ”
-  &&  “ ((Zlength ((Znth c_pre states_2 __default__List_Z))) = (Zlength ((Znth (Zlength (ops)) states __default__List_Z)))) ”
-  &&  “ (k <= (Zlength (text))) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (StateLengthsPrefix states_2 ((@Zlength (Z * Z)) (ops)) before_data ) ”
+  &&  “ (((@Zlength Z) ((Znth c states inhabitant))) = ((@Zlength Z) ((Znth ((@Zlength (Z * Z)) (ops)) states_2 inhabitant)))) ”
+  &&  “ (k <= ((@Zlength Z) (text))) ”
   &&  “ (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_1 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data_2 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states_2 )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH18 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out_2 )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states_2 (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data_2 )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out_2 )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (out: (@list Z)) (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z))  (out_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
-  &&  “ (AnswerPrefix text ops queries_data z out ) ”
+  &&  “ (z < q) ”
+  &&  “ (AnswerPrefix text ops queries_data z out_2 ) ”
   &&  “ ((-1) <= (i - 1 )) ”
-  &&  “ ((i - 1 ) < c_pre) ”
-  &&  “ (BacktrackedPosition states (Znth z queries_data 0) (i - 1 ) ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data_2 0) ) - 1 ) ) ”
-  &&  “ (1 <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data_2 0) ) - 1 )) ”
-  &&  “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data_2 0) ) - 1 ) <= (200000 * (Z.pow (2) (40)) )) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  “ ((i - 1 ) < c) ”
+  &&  “ (BacktrackedPosition states_2 (Znth z queries_data 0) (i - 1 ) ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) ) ”
+  &&  “ (1 <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 )) ”
+  &&  “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) <= (200000 * (Z.pow (2) (40)) )) ”
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out_2 )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (k: Z) (i: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data_2 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states_2 )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH18 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out_2 )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states_2 (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (StateLengthsPrefix states (Zlength (ops)) before_data_2 ) ”
-  &&  “ ((Zlength ((Znth c_pre states_2 __default__List_Z))) = (Zlength ((Znth (Zlength (ops)) states __default__List_Z)))) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (StateLengthsPrefix states_2 ((@Zlength (Z * Z)) (ops)) before_data ) ”
+  &&  “ (((@Zlength Z) ((Znth c states inhabitant))) = ((@Zlength Z) ((Znth ((@Zlength (Z * Z)) (ops)) states_2 inhabitant)))) ”
   &&  “ ((-1) <= (i - 1 )) ”
-  &&  “ ((i - 1 ) < (Zlength (ops))) ”
-  &&  “ (BacktrackedPosition states (Znth z queries_data 0) (i - 1 ) ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data_2 0) ) - 1 ) ) ”
-  &&  “ (1 <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data_2 0) ) - 1 )) ”
-  &&  “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data_2 0) ) - 1 ) <= (200000 * (Z.pow (2) (40)) )) ”
+  &&  “ ((i - 1 ) < ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (BacktrackedPosition states_2 (Znth z queries_data 0) (i - 1 ) ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) ) ”
+  &&  “ (1 <= ((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 )) ”
+  &&  “ (((((Znth i lefts 0) + k ) - (Znth (i - 0 ) before_data 0) ) - 1 ) <= (200000 * (Z.pow (2) (40)) )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_2 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k <= (Znth (i - 0 ) before_data_2 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states_2 )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH18 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out_2 )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states_2 (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data_2 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out_2 )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k <= (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (out: (@list Z)) (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z))  (out_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
-  &&  “ (AnswerPrefix text ops queries_data z out ) ”
+  &&  “ (z < q) ”
+  &&  “ (AnswerPrefix text ops queries_data z out_2 ) ”
   &&  “ ((-1) <= (i - 1 )) ”
-  &&  “ ((i - 1 ) < c_pre) ”
-  &&  “ (BacktrackedPosition states (Znth z queries_data 0) (i - 1 ) k ) ”
+  &&  “ ((i - 1 ) < c) ”
+  &&  “ (BacktrackedPosition states_2 (Znth z queries_data 0) (i - 1 ) k ) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= (200000 * (Z.pow (2) (40)) )) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out_2 )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (k: Z) (i: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data_2: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k <= (Znth (i - 0 ) before_data_2 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states_2 )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH18 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out_2 )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states_2 (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k <= (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (StateLengthsPrefix states (Zlength (ops)) before_data_2 ) ”
-  &&  “ ((Zlength ((Znth c_pre states_2 __default__List_Z))) = (Zlength ((Znth (Zlength (ops)) states __default__List_Z)))) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (StateLengthsPrefix states_2 ((@Zlength (Z * Z)) (ops)) before_data ) ”
+  &&  “ (((@Zlength Z) ((Znth c states inhabitant))) = ((@Zlength Z) ((Znth ((@Zlength (Z * Z)) (ops)) states_2 inhabitant)))) ”
   &&  “ ((-1) <= (i - 1 )) ”
-  &&  “ ((i - 1 ) < (Zlength (ops))) ”
-  &&  “ (BacktrackedPosition states (Znth z queries_data 0) (i - 1 ) k ) ”
+  &&  “ ((i - 1 ) < ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (BacktrackedPosition states_2 (Znth z queries_data 0) (i - 1 ) k ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (states_2: (@list (@list Z))) (before_data_2: (@list Z)) (out_2: (@list Z)) (length: Z) (z: Z) (k: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states_2 )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH15 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH16 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out_2 )) (PreH20 : (1 <= k)) (PreH21 : (k <= (Zlength (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
-  (CharArray.seg answers_pre 0 (z + 1 ) (app (out_2) ((cons ((Znth (k - 1 ) (c_string (text)) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg answers_pre (z + 1 ) q_pre )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data_2 )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= ((@Zlength Z) (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
+  (CharArray.seg answers 0 (z + 1 ) ((@app Z) (out) (((@cons Z) ((Znth (k - 1 ) (c_string (text)) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg answers (z + 1 ) q )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (out: (@list Z)) (before_data: (@list Z)) (states: (@list (@list Z))),
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  EX (states_2: (@list (@list Z)))  (before_data_2: (@list Z))  (out_2: (@list Z)) ,
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states_2 c before_data_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
   &&  “ (0 <= (z + 1 )) ”
-  &&  “ ((z + 1 ) <= q_pre) ”
-  &&  “ (AnswerPrefix text ops queries_data (z + 1 ) out ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 (z + 1 ) out )
-  **  (CharArray.undef_seg answers_pre (z + 1 ) q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  “ ((z + 1 ) <= q) ”
+  &&  “ (AnswerPrefix text ops queries_data (z + 1 ) out_2 ) ”
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 (z + 1 ) out_2 )
+  **  (CharArray.undef_seg answers (z + 1 ) q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data_2 )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (states_2: (@list (@list Z))) (before_data_2: (@list Z)) (out_2: (@list Z)) (length: Z) (z: Z) (k: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j_3: Z), (((0 <= j_3) /\ (j_3 < (Zlength (text)))) -> ((97 <= (Znth j_3 text 0)) /\ ((Znth j_3 text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states_2 )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_4: Z), (((0 <= j_4) /\ (j_4 < c_pre)) -> (((fst ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 lefts 0)) /\ ((snd ((Znth j_4 ops __default__Prod_Z_Z))) = (Znth j_4 rights 0))))) (PreH15 : (StateLengthsPrefix states_2 c_pre before_data_2 )) (PreH16 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out_2 )) (PreH20 : (1 <= k)) (PreH21 : (k <= (Zlength (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= ((@Zlength Z) (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
   TT && emp 
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (StateLengthsPrefix states (Zlength (ops)) before_data_2 ) ”
-  &&  “ ((Zlength ((Znth c_pre states_2 __default__List_Z))) = (Zlength ((Znth (Zlength (ops)) states __default__List_Z)))) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (StateLengthsPrefix states_2 ((@Zlength (Z * Z)) (ops)) before_data ) ”
+  &&  “ (((@Zlength Z) ((Znth c states inhabitant))) = ((@Zlength Z) ((Znth ((@Zlength (Z * Z)) (ops)) states_2 inhabitant)))) ”
   &&  “ (0 <= (z + 1 )) ”
-  &&  “ ((z + 1 ) <= (Zlength (queries_data))) ”
-  &&  “ (AnswerPrefix text ops queries_data (z + 1 ) (app (out_2) ((cons ((Znth (k - 1 ) (c_string (text)) 0)) ((@nil Z))))) ) ”
+  &&  “ ((z + 1 ) <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (AnswerPrefix text ops queries_data (z + 1 ) ((@app Z) (out) (((@cons Z) ((Znth (k - 1 ) (c_string (text)) 0)) ((@nil Z))))) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_8 :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z >= q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (StateLengthsPrefix states_2 c_pre before_data )) (PreH17 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out_2 )),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out_2 )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z >= q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (out: (@list Z)) (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
-  &&  “ (Spec text ops queries_data out ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.full answers_pre q_pre out )
+  EX (states_2: (@list (@list Z)))  (out_2: (@list Z)) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
+  &&  “ (Spec text ops queries_data out_2 ) ”
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.full answers q out_2 )
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (c_pre: Z) (q_pre: Z) (out_2: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states_2: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z >= q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states_2 )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (StateLengthsPrefix states_2 c_pre before_data )) (PreH17 : (length = (Zlength ((Znth c_pre states_2 __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out_2 )),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (c: Z) (q: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z >= q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  EX (states: (@list (@list Z))),
-  “ (CopyPasteStates text ops states ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
-  &&  “ (Spec text ops queries_data out_2 ) ”
+  EX (states_2: (@list (@list Z))) ,
+  “ (CopyPasteStates text ops states_2 ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states_2 inhabitant)))) ”
+  &&  “ (Spec text ops queries_data out ) ”
   &&  (Int64Array.undef_full ( &( "before" ) ) 40 )
 ).
 
 Definition solver_return_wit_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (states: (@list (@list Z))) (out_2: (@list Z)) (length: Z) __default__List_Z (PreH1 : (CopyPasteStates text ops states )) (PreH2 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH3 : (Spec text ops queries_data out_2 )),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.full answers_pre q_pre out_2 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (out: (@list Z)) (length: Z)  `(Inhabited (@list Z)) (PreH1 : (CopyPasteStates text ops states )) (PreH2 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH3 : (Spec text ops queries_data out )),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.full answers q out )
 |--
-  EX (out: (@list Z)),
-  “ (Spec text ops queries_data out ) ”
-  &&  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.full answers_pre q_pre out )
+  EX (out_2: (@list Z)) ,
+  “ (Spec text ops queries_data out_2 ) ”
+  &&  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.full answers q out_2 )
 .
 
 Definition solver_partial_solve_wit_1_pure :=
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (c_pre = (Zlength (ops)))) (PreH10 : (q_pre = (Zlength (queries_data)))) (PreH11 : ((Zlength (lefts)) = c_pre)) (PreH12 : ((Zlength (rights)) = c_pre)) (PreH13 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH10 : (q = ((@Zlength Z) (queries_data)))) (PreH11 : (((@Zlength Z) (lefts)) = c)) (PreH12 : (((@Zlength Z) (rights)) = c)) (PreH13 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
   ((( &( "length" ) )) # Int64  |->_)
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
-  **  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
+  **  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((string_length (text)) < INT_MAX) ”
   &&  “ (valid_string text ) ”
 ) \/
 (
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) __default__Prod_Z_Z (PreH1 : (q_pre <= INT_MAX)) (PreH2 : (c_pre <= INT_MAX)) (PreH3 : (q_pre >= INT_MIN)) (PreH4 : (c_pre >= INT_MIN)) (PreH5 : (1 <= (Zlength (text)))) (PreH6 : ((Zlength (text)) <= 200000)) (PreH7 : (1 <= (Zlength (ops)))) (PreH8 : ((Zlength (ops)) <= 40)) (PreH9 : (1 <= (Zlength (queries_data)))) (PreH10 : ((Zlength (queries_data)) <= 10000)) (PreH11 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH12 : (Pre text ops queries_data )) (PreH13 : (c_pre = (Zlength (ops)))) (PreH14 : (q_pre = (Zlength (queries_data)))) (PreH15 : ((Zlength (lefts)) = c_pre)) (PreH16 : ((Zlength (rights)) = c_pre)) (PreH17 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
-  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z)  `(Inhabited (Z * Z)) (PreH1 : (q <= INT_MAX)) (PreH2 : (c <= INT_MAX)) (PreH3 : (q >= INT_MIN)) (PreH4 : (c >= INT_MIN)) (PreH5 : (1 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH8 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH9 : (1 <= ((@Zlength Z) (queries_data)))) (PreH10 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH12 : (Pre text ops queries_data )) (PreH13 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH14 : (q = ((@Zlength Z) (queries_data)))) (PreH15 : (((@Zlength Z) (lefts)) = c)) (PreH16 : (((@Zlength Z) (rights)) = c)) (PreH17 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  ((( &( "length" ) )) # Int64  |->_)
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (valid_string text ) ”
   &&  “ ((string_length (text)) < INT_MAX) ”
 ).
 
 Definition solver_partial_solve_wit_1_pure_split_goal_1 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) __default__Prod_Z_Z (PreH1 : (q_pre <= INT_MAX)) (PreH2 : (c_pre <= INT_MAX)) (PreH3 : (q_pre >= INT_MIN)) (PreH4 : (c_pre >= INT_MIN)) (PreH5 : (1 <= (Zlength (text)))) (PreH6 : ((Zlength (text)) <= 200000)) (PreH7 : (1 <= (Zlength (ops)))) (PreH8 : ((Zlength (ops)) <= 40)) (PreH9 : (1 <= (Zlength (queries_data)))) (PreH10 : ((Zlength (queries_data)) <= 10000)) (PreH11 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH12 : (Pre text ops queries_data )) (PreH13 : (c_pre = (Zlength (ops)))) (PreH14 : (q_pre = (Zlength (queries_data)))) (PreH15 : ((Zlength (lefts)) = c_pre)) (PreH16 : ((Zlength (rights)) = c_pre)) (PreH17 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
-  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z)  `(Inhabited (Z * Z)) (PreH1 : (q <= INT_MAX)) (PreH2 : (c <= INT_MAX)) (PreH3 : (q >= INT_MIN)) (PreH4 : (c >= INT_MIN)) (PreH5 : (1 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH8 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH9 : (1 <= ((@Zlength Z) (queries_data)))) (PreH10 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH12 : (Pre text ops queries_data )) (PreH13 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH14 : (q = ((@Zlength Z) (queries_data)))) (PreH15 : (((@Zlength Z) (lefts)) = c)) (PreH16 : (((@Zlength Z) (rights)) = c)) (PreH17 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  ((( &( "length" ) )) # Int64  |->_)
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ (valid_string text ) ”
 .
 
 Definition solver_partial_solve_wit_1_pure_split_goal_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) __default__Prod_Z_Z (PreH1 : (q_pre <= INT_MAX)) (PreH2 : (c_pre <= INT_MAX)) (PreH3 : (q_pre >= INT_MIN)) (PreH4 : (c_pre >= INT_MIN)) (PreH5 : (1 <= (Zlength (text)))) (PreH6 : ((Zlength (text)) <= 200000)) (PreH7 : (1 <= (Zlength (ops)))) (PreH8 : ((Zlength (ops)) <= 40)) (PreH9 : (1 <= (Zlength (queries_data)))) (PreH10 : ((Zlength (queries_data)) <= 10000)) (PreH11 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH12 : (Pre text ops queries_data )) (PreH13 : (c_pre = (Zlength (ops)))) (PreH14 : (q_pre = (Zlength (queries_data)))) (PreH15 : ((Zlength (lefts)) = c_pre)) (PreH16 : ((Zlength (rights)) = c_pre)) (PreH17 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
-  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z)  `(Inhabited (Z * Z)) (PreH1 : (q <= INT_MAX)) (PreH2 : (c <= INT_MAX)) (PreH3 : (q >= INT_MIN)) (PreH4 : (c >= INT_MIN)) (PreH5 : (1 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH8 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH9 : (1 <= ((@Zlength Z) (queries_data)))) (PreH10 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH12 : (Pre text ops queries_data )) (PreH13 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH14 : (q = ((@Zlength Z) (queries_data)))) (PreH15 : (((@Zlength Z) (lefts)) = c)) (PreH16 : (((@Zlength Z) (rights)) = c)) (PreH17 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  ((( &( "length" ) )) # Int64  |->_)
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "q" ) )) # Int  |-> q_pre)
-  **  ((( &( "queries" ) )) # Ptr  |-> queries_pre)
-  **  ((( &( "answers" ) )) # Ptr  |-> answers_pre)
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "answers" ) )) # Ptr  |-> answers)
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
   “ ((string_length (text)) < INT_MAX) ”
 .
 
 Definition solver_partial_solve_wit_1_aux :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (c_pre = (Zlength (ops)))) (PreH10 : (q_pre = (Zlength (queries_data)))) (PreH11 : ((Zlength (lefts)) = c_pre)) (PreH12 : ((Zlength (rights)) = c_pre)) (PreH13 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0))))),
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH10 : (q = ((@Zlength Z) (queries_data)))) (PreH11 : (((@Zlength Z) (lefts)) = c)) (PreH12 : (((@Zlength Z) (rights)) = c)) (PreH13 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0))))),
   (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
-  “ ((string_length (text)) < INT_MAX) ”
-  &&  “ (valid_string text ) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (Zlength (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
+  “ (valid_string text ) ”
+  &&  “ ((string_length (text)) < INT_MAX) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c_pre)) -> (((fst ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 lefts 0)) /\ ((snd ((Znth i_2 ops __default__Prod_Z_Z))) = (Znth i_2 rights 0)))) ”
-  &&  (store_string s_pre text )
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < c)) -> ((((@fst Z Z) ((Znth i ops inhabitant))) = (Znth i lefts 0)) /\ (((@snd Z Z) ((Znth i ops inhabitant))) = (Znth i rights 0)))) ”
+  &&  (store_string s text )
   **  (Int64Array.undef_full ( &( "before" ) ) 40 )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 .
 
 Definition solver_partial_solve_wit_1 := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux.
 
 Definition solver_partial_solve_wit_2 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
   **  (Int64Array.seg ( &( "before" ) ) 0 i before_data )
   **  (Int64Array.undef_seg ( &( "before" ) ) i 40 )
 |--
-  “ (i < c_pre) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  “ (i < c) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= c_pre) ”
-  &&  “ (length = (Zlength ((Znth i states __default__List_Z)))) ”
+  &&  “ (i <= c) ”
+  &&  “ (length = ((@Zlength Z) ((Znth i states inhabitant)))) ”
   &&  “ (1 <= length) ”
   &&  “ (length <= (200000 * (Z.pow (2) (40)) )) ”
   &&  “ (StateLengthsPrefix states i before_data ) ”
   &&  (((( &( "before" ) ) + (i * sizeof(INT64)))) # Int64  |->_)
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
   **  (Int64Array.seg ( &( "before" ) ) 0 i before_data )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
-  “ (i < c_pre) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  “ (i < c) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= c_pre) ”
-  &&  “ (length = (Zlength ((Znth i states __default__List_Z)))) ”
+  &&  “ (i <= c) ”
+  &&  “ (length = ((@Zlength Z) ((Znth i states inhabitant)))) ”
   &&  “ (1 <= length) ”
   &&  “ (length <= (200000 * (Z.pow (2) (40)) )) ”
   &&  “ (StateLengthsPrefix states i before_data ) ”
-  &&  (((r_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i rights 0))
-  **  (Int64Array.missing_i r_pre i 0 c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+  &&  (((r + (i * sizeof(INT64)))) # Int64  |-> (Znth i rights 0))
+  **  (Int64Array.missing_i r i 0 c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (before_data: (@list Z)) (length: Z) (i: Z) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i < c_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c_pre)) (PreH18 : (length = (Zlength ((Znth i states __default__List_Z))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
-  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (i: Z) (length: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i < c)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (0 <= i)) (PreH17 : (i <= c)) (PreH18 : (length = ((@Zlength Z) ((Znth i states inhabitant))))) (PreH19 : (1 <= length)) (PreH20 : (length <= (200000 * (Z.pow (2) (40)) ))) (PreH21 : (StateLengthsPrefix states i before_data )),
+  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 |--
-  “ (i < c_pre) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  “ (i < c) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= c_pre) ”
-  &&  “ (length = (Zlength ((Znth i states __default__List_Z)))) ”
+  &&  “ (i <= c) ”
+  &&  “ (length = ((@Zlength Z) ((Znth i states inhabitant)))) ”
   &&  “ (1 <= length) ”
   &&  “ (length <= (200000 * (Z.pow (2) (40)) )) ”
   &&  “ (StateLengthsPrefix states i before_data ) ”
-  &&  (((l_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i lefts 0))
-  **  (Int64Array.missing_i l_pre i 0 c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) (app (before_data) ((cons (length) ((@nil Z))))) )
+  &&  (((l + (i * sizeof(INT64)))) # Int64  |-> (Znth i lefts 0))
+  **  (Int64Array.missing_i l i 0 c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.seg ( &( "before" ) ) 0 (i + 1 ) ((@app Z) (before_data) (((@cons Z) (length) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "before" ) ) (i + 1 ) 40 )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.undef_full answers_pre q_pre )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.undef_full answers q )
 .
 
 Definition solver_partial_solve_wit_5 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (z < q_pre)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (StateLengthsPrefix states c_pre before_data )) (PreH17 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (z < q)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z <= q)) (PreH20 : (AnswerPrefix text ops queries_data z out )),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  “ (z < q_pre) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  “ (z < q) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states c before_data ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z <= q_pre) ”
+  &&  “ (z <= q) ”
   &&  “ (AnswerPrefix text ops queries_data z out ) ”
-  &&  (((queries_pre + (z * sizeof(INT64)))) # Int64  |-> (Znth z queries_data 0))
-  **  (Int64Array.missing_i queries_pre z 0 q_pre queries_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (((queries + (z * sizeof(INT64)))) # Int64  |-> (Znth z queries_data 0))
+  **  (Int64Array.missing_i queries z 0 q queries_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 .
 
 Definition solver_partial_solve_wit_6 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (i >= 0)) (PreH2 : (1 <= (Zlength (text)))) (PreH3 : ((Zlength (text)) <= 200000)) (PreH4 : (1 <= (Zlength (ops)))) (PreH5 : ((Zlength (ops)) <= 40)) (PreH6 : (1 <= (Zlength (queries_data)))) (PreH7 : ((Zlength (queries_data)) <= 10000)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c_pre = (Zlength (ops)))) (PreH12 : (q_pre = (Zlength (queries_data)))) (PreH13 : ((Zlength (lefts)) = c_pre)) (PreH14 : ((Zlength (rights)) = c_pre)) (PreH15 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH16 : (StateLengthsPrefix states c_pre before_data )) (PreH17 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH18 : (0 <= z)) (PreH19 : (z < q_pre)) (PreH20 : (AnswerPrefix text ops queries_data z out )) (PreH21 : ((-1) <= i)) (PreH22 : (i < c_pre)) (PreH23 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH24 : (1 <= k)) (PreH25 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (i >= 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH5 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH6 : (1 <= ((@Zlength Z) (queries_data)))) (PreH7 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH9 : (Pre text ops queries_data )) (PreH10 : (CopyPasteStates text ops states )) (PreH11 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH12 : (q = ((@Zlength Z) (queries_data)))) (PreH13 : (((@Zlength Z) (lefts)) = c)) (PreH14 : (((@Zlength Z) (rights)) = c)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH16 : (StateLengthsPrefix states c before_data )) (PreH17 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH18 : (0 <= z)) (PreH19 : (z < q)) (PreH20 : (AnswerPrefix text ops queries_data z out )) (PreH21 : ((-1) <= i)) (PreH22 : (i < c)) (PreH23 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH24 : (1 <= k)) (PreH25 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (i >= 0) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states c before_data ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
+  &&  “ (z < q) ”
   &&  “ (AnswerPrefix text ops queries_data z out ) ”
   &&  “ ((-1) <= i) ”
-  &&  “ (i < c_pre) ”
+  &&  “ (i < c) ”
   &&  “ (BacktrackedPosition states (Znth z queries_data 0) i k ) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= (200000 * (Z.pow (2) (40)) )) ”
   &&  (((( &( "before" ) ) + (i * sizeof(INT64)))) # Int64  |-> (Znth (i - 0 ) before_data 0))
-  **  (Int64Array.missing_i ( &( "before" ) ) i 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.missing_i ( &( "before" ) ) i 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 .
 
 Definition solver_partial_solve_wit_7 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (k > (Znth (i - 0 ) before_data 0)) ”
   &&  “ (i >= 0) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states c before_data ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
+  &&  “ (z < q) ”
   &&  “ (AnswerPrefix text ops queries_data z out ) ”
   &&  “ ((-1) <= i) ”
-  &&  “ (i < c_pre) ”
+  &&  “ (i < c) ”
   &&  “ (BacktrackedPosition states (Znth z queries_data 0) i k ) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= (200000 * (Z.pow (2) (40)) )) ”
-  &&  (((l_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i lefts 0))
-  **  (Int64Array.missing_i l_pre i 0 c_pre lefts )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (((l + (i * sizeof(INT64)))) # Int64  |-> (Znth i lefts 0))
+  **  (Int64Array.missing_i l i 0 c lefts )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 .
 
 Definition solver_partial_solve_wit_8 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (k: Z) (i: Z) (out: (@list Z)) (z: Z) (length: Z) (before_data: (@list Z)) (states: (@list (@list Z))) __default__List_Z __default__Prod_Z_Z (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= (Zlength (text)))) (PreH4 : ((Zlength (text)) <= 200000)) (PreH5 : (1 <= (Zlength (ops)))) (PreH6 : ((Zlength (ops)) <= 40)) (PreH7 : (1 <= (Zlength (queries_data)))) (PreH8 : ((Zlength (queries_data)) <= 10000)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c_pre = (Zlength (ops)))) (PreH13 : (q_pre = (Zlength (queries_data)))) (PreH14 : ((Zlength (lefts)) = c_pre)) (PreH15 : ((Zlength (rights)) = c_pre)) (PreH16 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH17 : (StateLengthsPrefix states c_pre before_data )) (PreH18 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH19 : (0 <= z)) (PreH20 : (z < q_pre)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c_pre)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
-  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (i: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (k > (Znth (i - 0 ) before_data 0))) (PreH2 : (i >= 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH6 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Z) (queries_data)))) (PreH8 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH10 : (Pre text ops queries_data )) (PreH11 : (CopyPasteStates text ops states )) (PreH12 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH13 : (q = ((@Zlength Z) (queries_data)))) (PreH14 : (((@Zlength Z) (lefts)) = c)) (PreH15 : (((@Zlength Z) (rights)) = c)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH17 : (StateLengthsPrefix states c before_data )) (PreH18 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH19 : (0 <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out )) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data 0) i k )) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40)) ))),
+  (Int64Array.full l c lefts )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
   “ (k > (Znth (i - 0 ) before_data 0)) ”
   &&  “ (i >= 0) ”
-  &&  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  &&  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states c before_data ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
+  &&  “ (z < q) ”
   &&  “ (AnswerPrefix text ops queries_data z out ) ”
   &&  “ ((-1) <= i) ”
-  &&  “ (i < c_pre) ”
+  &&  “ (i < c) ”
   &&  “ (BacktrackedPosition states (Znth z queries_data 0) i k ) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= (200000 * (Z.pow (2) (40)) )) ”
   &&  (((( &( "before" ) ) + (i * sizeof(INT64)))) # Int64  |-> (Znth (i - 0 ) before_data 0))
-  **  (Int64Array.missing_i ( &( "before" ) ) i 0 c_pre before_data )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  **  (Int64Array.missing_i ( &( "before" ) ) i 0 c before_data )
+  **  (Int64Array.full l c lefts )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 .
 
 Definition solver_partial_solve_wit_9 :=
-forall (rights: (@list Z)) (lefts: (@list Z)) (queries_data: (@list Z)) (ops: (@list (Z * Z))) (text: (@list Z)) (s_pre: Z) (c_pre: Z) (l_pre: Z) (r_pre: Z) (q_pre: Z) (queries_pre: Z) (answers_pre: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z) __default__List_Z __default__Prod_Z_Z (PreH1 : (1 <= (Zlength (text)))) (PreH2 : ((Zlength (text)) <= 200000)) (PreH3 : (1 <= (Zlength (ops)))) (PreH4 : ((Zlength (ops)) <= 40)) (PreH5 : (1 <= (Zlength (queries_data)))) (PreH6 : ((Zlength (queries_data)) <= 10000)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c_pre = (Zlength (ops)))) (PreH11 : (q_pre = (Zlength (queries_data)))) (PreH12 : ((Zlength (lefts)) = c_pre)) (PreH13 : ((Zlength (rights)) = c_pre)) (PreH14 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0))))) (PreH15 : (StateLengthsPrefix states c_pre before_data )) (PreH16 : (length = (Zlength ((Znth c_pre states __default__List_Z))))) (PreH17 : (0 <= z)) (PreH18 : (z < q_pre)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= (Zlength (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
-  (store_string s_pre text )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (CharArray.undef_seg answers_pre z q_pre )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+forall (text: (@list Z)) (ops: (@list (Z * Z))) (queries_data: (@list Z)) (lefts: (@list Z)) (rights: (@list Z)) (s: Z) (c: Z) (l: Z) (r: Z) (q: Z) (queries: Z) (answers: Z) (states: (@list (@list Z))) (before_data: (@list Z)) (out: (@list Z)) (length: Z) (z: Z) (k: Z)  `(Inhabited (Z * Z)) `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 200000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (ops)))) (PreH4 : (((@Zlength (Z * Z)) (ops)) <= 40)) (PreH5 : (1 <= ((@Zlength Z) (queries_data)))) (PreH6 : (((@Zlength Z) (queries_data)) <= 10000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH8 : (Pre text ops queries_data )) (PreH9 : (CopyPasteStates text ops states )) (PreH10 : (c = ((@Zlength (Z * Z)) (ops)))) (PreH11 : (q = ((@Zlength Z) (queries_data)))) (PreH12 : (((@Zlength Z) (lefts)) = c)) (PreH13 : (((@Zlength Z) (rights)) = c)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0))))) (PreH15 : (StateLengthsPrefix states c before_data )) (PreH16 : (length = ((@Zlength Z) ((Znth c states inhabitant))))) (PreH17 : (0 <= z)) (PreH18 : (z < q)) (PreH19 : (AnswerPrefix text ops queries_data z out )) (PreH20 : (1 <= k)) (PreH21 : (k <= ((@Zlength Z) (text)))) (PreH22 : (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) )),
+  (store_string s text )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (CharArray.undef_seg answers z q )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 |--
-  “ (1 <= (Zlength (text))) ”
-  &&  “ ((Zlength (text)) <= 200000) ”
-  &&  “ (1 <= (Zlength (ops))) ”
-  &&  “ ((Zlength (ops)) <= 40) ”
-  &&  “ (1 <= (Zlength (queries_data))) ”
-  &&  “ ((Zlength (queries_data)) <= 10000) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
+  “ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (((@Zlength (Z * Z)) (ops)) <= 40) ”
+  &&  “ (1 <= ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (queries_data)) <= 10000) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122))) ”
   &&  “ (Pre text ops queries_data ) ”
   &&  “ (CopyPasteStates text ops states ) ”
-  &&  “ (c_pre = (Zlength (ops))) ”
-  &&  “ (q_pre = (Zlength (queries_data))) ”
-  &&  “ ((Zlength (lefts)) = c_pre) ”
-  &&  “ ((Zlength (rights)) = c_pre) ”
-  &&  “ forall (j_2: Z), (((0 <= j_2) /\ (j_2 < c_pre)) -> (((fst ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 lefts 0)) /\ ((snd ((Znth j_2 ops __default__Prod_Z_Z))) = (Znth j_2 rights 0)))) ”
-  &&  “ (StateLengthsPrefix states c_pre before_data ) ”
-  &&  “ (length = (Zlength ((Znth c_pre states __default__List_Z)))) ”
+  &&  “ (c = ((@Zlength (Z * Z)) (ops))) ”
+  &&  “ (q = ((@Zlength Z) (queries_data))) ”
+  &&  “ (((@Zlength Z) (lefts)) = c) ”
+  &&  “ (((@Zlength Z) (rights)) = c) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < c)) -> ((((@fst Z Z) ((Znth j ops inhabitant))) = (Znth j lefts 0)) /\ (((@snd Z Z) ((Znth j ops inhabitant))) = (Znth j rights 0)))) ”
+  &&  “ (StateLengthsPrefix states c before_data ) ”
+  &&  “ (length = ((@Zlength Z) ((Znth c states inhabitant)))) ”
   &&  “ (0 <= z) ”
-  &&  “ (z < q_pre) ”
+  &&  “ (z < q) ”
   &&  “ (AnswerPrefix text ops queries_data z out ) ”
   &&  “ (1 <= k) ”
-  &&  “ (k <= (Zlength (text))) ”
+  &&  “ (k <= ((@Zlength Z) (text))) ”
   &&  “ (FinalCharacter text ops (Znth z queries_data 0) (Znth (k - 1 ) text 0) ) ”
-  &&  (((answers_pre + (z * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg answers_pre (z + 1 ) q_pre )
-  **  (CharArray.full s_pre ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (Int64Array.full l_pre c_pre lefts )
-  **  (Int64Array.full r_pre c_pre rights )
-  **  (Int64Array.full queries_pre q_pre queries_data )
-  **  (CharArray.seg answers_pre 0 z out )
-  **  (Int64Array.seg ( &( "before" ) ) 0 c_pre before_data )
-  **  (Int64Array.undef_seg ( &( "before" ) ) c_pre 40 )
+  &&  (((answers + (z * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg answers (z + 1 ) q )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (Int64Array.full l c lefts )
+  **  (Int64Array.full r c rights )
+  **  (Int64Array.full queries q queries_data )
+  **  (CharArray.seg answers 0 z out )
+  **  (Int64Array.seg ( &( "before" ) ) 0 c before_data )
+  **  (Int64Array.undef_seg ( &( "before" ) ) c 40 )
 .
 
 Module Type VC_Correct.

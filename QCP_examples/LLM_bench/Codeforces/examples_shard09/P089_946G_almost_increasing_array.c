@@ -15,6 +15,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P089-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_lib */
+/*@ Import Lean open CF09P089 */
 /*@ Extern Coq
       (Spec : list Z -> Z -> Prop)
       (Permutation : list Z -> list Z -> Prop)

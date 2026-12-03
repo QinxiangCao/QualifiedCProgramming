@@ -12,6 +12,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open minimal_representation_goal minimal_representation_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
@@ -24,24 +25,24 @@ attribute [local irreducible]
 -- dump_spatial_left, while spatial split lemmas retain their heap assertions.
 theorem proof_of_minimal_representation_entail_wit_1_split_goal_1 : minimal_representation_entail_wit_1_split_goal_1 := by
   unfold minimal_representation_entail_wit_1_split_goal_1
-  intro best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   dump_pre_spatial
   simp [sublist]
 
 theorem proof_of_minimal_representation_entail_wit_1_split_goal_spatial : minimal_representation_entail_wit_1_split_goal_spatial := by
   unfold minimal_representation_entail_wit_1_split_goal_spatial
-  intro best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-  change _ |-- naive_C_Rules.IntArray.undef_seg (&("b")) 0 n_pre **
-    naive_C_Rules.IntArray.seg (&("b")) n_pre (n_pre+0) ([] : List Int) **
-    naive_C_Rules.IntArray.undef_seg (&("b")) (n_pre+0) (2*n_pre) **
-    naive_C_Rules.IntArray.undef_seg (&("b")) (2*n_pre) 2000
+  intro l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  change _ |-- intArray.undef_seg (&("b")) 0 n_pre **
+    intArray.seg (&("b")) n_pre (n_pre+0) ([] : List Int) **
+    intArray.undef_seg (&("b")) (n_pre+0) (2*n_pre) **
+    intArray.undef_seg (&("b")) (2*n_pre) 2000
   simp only [Int.add_zero]
-  sep_apply_l_atomic (naive_C_Rules.IntArray.undef_full_split_to_undef_seg (&("b")) (2*n_pre) 2000 (by omega))
-  sep_apply_l_atomic (naive_C_Rules.IntArray.undef_seg_to_undef_full (&("b")) 0 (2*n_pre))
+  sep_apply_l_atomic (intArray.undef_full_split_to_undef_seg (&("b")) (2*n_pre) 2000 (by omega))
+  sep_apply_l_atomic (intArray.undef_seg_to_undef_full (&("b")) 0 (2*n_pre))
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
-  sep_apply_l_atomic (naive_C_Rules.IntArray.undef_full_split_to_undef_seg (&("b")) n_pre (2*n_pre) (by omega))
+  sep_apply_l_atomic (intArray.undef_full_split_to_undef_seg (&("b")) n_pre (2*n_pre) (by omega))
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (naive_C_Rules.IntArray.seg_empty (&("b")) n_pre n_pre)).2)
+    (intArray.seg_empty (&("b")) n_pre n_pre)).2)
   split_pure_spatial
   · cancel
   · dump_pre_spatial
@@ -50,23 +51,23 @@ theorem proof_of_minimal_representation_entail_wit_1_split_goal_spatial : minima
 theorem proof_of_minimal_representation_entail_wit_1 : minimal_representation_entail_wit_1 := by
   unfold minimal_representation_entail_wit_1
   right
-  intro best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_1_split_goal_1 best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6))
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_1_split_goal_spatial best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6))
-    | exact (proof_of_minimal_representation_entail_wit_1_split_goal_1 best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6)
-    | exact (proof_of_minimal_representation_entail_wit_1_split_goal_spatial best l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_1_split_goal_1 l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6))
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_1_split_goal_spatial l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6))
+    | exact (proof_of_minimal_representation_entail_wit_1_split_goal_1 l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6)
+    | exact (proof_of_minimal_representation_entail_wit_1_split_goal_spatial l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6)
 
 theorem proof_of_minimal_representation_entail_wit_2_split_goal_1 : minimal_representation_entail_wit_2_split_goal_1 := by
   unfold minimal_representation_entail_wit_2_split_goal_1
-  intro best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   rw [sublist_split 0 (p+1) p l (by omega) (by omega), sublist_single 0 p l (by omega)]
 
 theorem proof_of_minimal_representation_entail_wit_2_split_goal_spatial : minimal_representation_entail_wit_2_split_goal_spatial := by
   unfold minimal_representation_entail_wit_2_split_goal_spatial
-  intro best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   rw [sublist_split 0 (p+1) p l (by omega) (by omega), sublist_single 0 p l (by omega)]
   rw [show n_pre+(p+1) = n_pre+p+1 by omega]
   cancel
@@ -74,49 +75,49 @@ theorem proof_of_minimal_representation_entail_wit_2_split_goal_spatial : minima
 theorem proof_of_minimal_representation_entail_wit_2 : minimal_representation_entail_wit_2 := by
   unfold minimal_representation_entail_wit_2
   right
-  intro best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_2_split_goal_1 best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_2_split_goal_spatial best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
-    | exact (proof_of_minimal_representation_entail_wit_2_split_goal_1 best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
-    | exact (proof_of_minimal_representation_entail_wit_2_split_goal_spatial best l n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_2_split_goal_1 l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_2_split_goal_spatial l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
+    | exact (proof_of_minimal_representation_entail_wit_2_split_goal_1 l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
+    | exact (proof_of_minimal_representation_entail_wit_2_split_goal_spatial l best n_pre p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
 
 theorem proof_of_minimal_representation_entail_wit_4_1_split_goal_1 : minimal_representation_entail_wit_4_1_split_goal_1 := by
   unfold minimal_representation_entail_wit_4_1_split_goal_1
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   intro offset ho
   omega
 
 theorem proof_of_minimal_representation_entail_wit_4_1 : minimal_representation_entail_wit_4_1 := by
   unfold minimal_representation_entail_wit_4_1
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_4_1_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_4_1_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_4_1_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_4_1_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_4_2_split_goal_1 : minimal_representation_entail_wit_4_2_split_goal_1 := by
   unfold minimal_representation_entail_wit_4_2_split_goal_1
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   intro offset ho
   omega
 
 theorem proof_of_minimal_representation_entail_wit_4_2 : minimal_representation_entail_wit_4_2 := by
   unfold minimal_representation_entail_wit_4_2
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_4_2_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_4_2_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_4_2_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_4_2_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_5_split_goal_1 : minimal_representation_entail_wit_5_split_goal_1 := by
   unfold minimal_representation_entail_wit_5_split_goal_1
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   intro offset ho
   by_cases hk : offset < k
   · exact PreH17 offset (by omega)
@@ -127,16 +128,16 @@ theorem proof_of_minimal_representation_entail_wit_5_split_goal_1 : minimal_repr
 theorem proof_of_minimal_representation_entail_wit_5 : minimal_representation_entail_wit_5 := by
   unfold minimal_representation_entail_wit_5
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_5_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_5_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_5_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_5_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_6_1 : minimal_representation_entail_wit_6_1 := by
   unfold minimal_representation_entail_wit_6_1
-  intro best l a_pre n_pre out_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro l best a_pre n_pre out_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   have Hstate : MRCandidateState l best (i+k+2) j := by
     have ht := MRCandidateState_advance_left__candidate_transitions l best i j k PreH18
       (by constructor <;> omega) (by constructor <;> omega) (by omega) PreH20
@@ -155,7 +156,7 @@ theorem proof_of_minimal_representation_entail_wit_6_1 : minimal_representation_
 
 theorem proof_of_minimal_representation_entail_wit_6_2 : minimal_representation_entail_wit_6_2 := by
   unfold minimal_representation_entail_wit_6_2
-  intro best l a_pre n_pre out_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro l best a_pre n_pre out_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   have Hstate : MRCandidateState l best (i+k+1) j := by
     have ht := MRCandidateState_advance_left__candidate_transitions l best i j k PreH18
       (by constructor <;> omega) (by constructor <;> omega) (by omega) PreH20
@@ -174,7 +175,7 @@ theorem proof_of_minimal_representation_entail_wit_6_2 : minimal_representation_
 
 theorem proof_of_minimal_representation_entail_wit_6_3 : minimal_representation_entail_wit_6_3 := by
   unfold minimal_representation_entail_wit_6_3
-  intro best l a_pre n_pre out_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro l best a_pre n_pre out_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   have Hstate : MRCandidateState l best i (j+k+2) := by
     have ht := MRCandidateState_advance_right__candidate_transitions l best i j k PreH18
       (by constructor <;> omega) (by constructor <;> omega) (by omega) PreH20
@@ -193,7 +194,7 @@ theorem proof_of_minimal_representation_entail_wit_6_3 : minimal_representation_
 
 theorem proof_of_minimal_representation_entail_wit_6_4 : minimal_representation_entail_wit_6_4 := by
   unfold minimal_representation_entail_wit_6_4
-  intro best l a_pre n_pre out_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro l best a_pre n_pre out_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   have Hstate : MRCandidateState l best i (j+k+1) := by
     have ht := MRCandidateState_advance_right__candidate_transitions l best i j k PreH18
       (by constructor <;> omega) (by constructor <;> omega) (by omega) PreH20
@@ -212,39 +213,39 @@ theorem proof_of_minimal_representation_entail_wit_6_4 : minimal_representation_
 
 theorem proof_of_minimal_representation_entail_wit_7_1_split_goal_1 : minimal_representation_entail_wit_7_1_split_goal_1 := by
   unfold minimal_representation_entail_wit_7_1_split_goal_1
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   intro h
   rcases PreH16 with hb | hb | ⟨hf, _⟩ <;> omega
 
 theorem proof_of_minimal_representation_entail_wit_7_1 : minimal_representation_entail_wit_7_1 := by
   unfold minimal_representation_entail_wit_7_1
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_7_1_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
-    | exact (proof_of_minimal_representation_entail_wit_7_1_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_7_1_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
+    | exact (proof_of_minimal_representation_entail_wit_7_1_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16)
 
 theorem proof_of_minimal_representation_entail_wit_7_2_split_goal_1 : minimal_representation_entail_wit_7_2_split_goal_1 := by
   unfold minimal_representation_entail_wit_7_2_split_goal_1
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   intro h
   rcases PreH17 with hb | hb | ⟨hf, _⟩ <;> omega
 
 theorem proof_of_minimal_representation_entail_wit_7_2 : minimal_representation_entail_wit_7_2 := by
   unfold minimal_representation_entail_wit_7_2
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_7_2_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_7_2_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_7_2_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_7_2_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_7_3 : minimal_representation_entail_wit_7_3 := by
   unfold minimal_representation_entail_wit_7_3
-  intro best l a_pre n_pre out_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best a_pre n_pre out_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hi : MRValidStart l i := by constructor <;> omega
   have hj : MRValidStart l j := by constructor <;> omega
   have heq : MRRotationEq l i j := by
@@ -261,67 +262,67 @@ theorem proof_of_minimal_representation_entail_wit_7_3 : minimal_representation_
 
 theorem proof_of_minimal_representation_entail_wit_8_1_split_goal_1 : minimal_representation_entail_wit_8_1_split_goal_1 := by
   unfold minimal_representation_entail_wit_8_1_split_goal_1
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   simp [sublist]
 
 theorem proof_of_minimal_representation_entail_wit_8_1 : minimal_representation_entail_wit_8_1 := by
   unfold minimal_representation_entail_wit_8_1
   right
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_1_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_8_1_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_1_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_8_1_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_8_2_split_goal_1 : minimal_representation_entail_wit_8_2_split_goal_1 := by
   unfold minimal_representation_entail_wit_8_2_split_goal_1
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   simp [sublist]
 
 theorem proof_of_minimal_representation_entail_wit_8_2 : minimal_representation_entail_wit_8_2 := by
   unfold minimal_representation_entail_wit_8_2
   right
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_2_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_8_2_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_2_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_8_2_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_8_3_split_goal_1 : minimal_representation_entail_wit_8_3_split_goal_1 := by
   unfold minimal_representation_entail_wit_8_3_split_goal_1
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   simp [sublist]
 
 theorem proof_of_minimal_representation_entail_wit_8_3 : minimal_representation_entail_wit_8_3 := by
   unfold minimal_representation_entail_wit_8_3
   right
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_3_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_8_3_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_3_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_8_3_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_8_4_split_goal_1 : minimal_representation_entail_wit_8_4_split_goal_1 := by
   unfold minimal_representation_entail_wit_8_4_split_goal_1
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   simp [sublist]
 
 theorem proof_of_minimal_representation_entail_wit_8_4 : minimal_representation_entail_wit_8_4 := by
   unfold minimal_representation_entail_wit_8_4
   right
-  intro best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_4_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
-    | exact (proof_of_minimal_representation_entail_wit_8_4_split_goal_1 best l n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_8_4_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17))
+    | exact (proof_of_minimal_representation_entail_wit_8_4_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
 
 theorem proof_of_minimal_representation_entail_wit_9_split_goal_1 : minimal_representation_entail_wit_9_split_goal_1 := by
   unfold minimal_representation_entail_wit_9_split_goal_1
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hs : MRValidStart l best := by constructor <;> omega
   have hn := MRRotation_Zlength__output_finalization l best hs
   rw [← MRRotation_Znth__output_finalization l best k hs (by omega),
@@ -331,44 +332,44 @@ theorem proof_of_minimal_representation_entail_wit_9_split_goal_1 : minimal_repr
 theorem proof_of_minimal_representation_entail_wit_9 : minimal_representation_entail_wit_9 := by
   unfold minimal_representation_entail_wit_9
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_9_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
-    | exact (proof_of_minimal_representation_entail_wit_9_split_goal_1 best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16)
+    | (solve | Goal_apply (proof_of_minimal_representation_entail_wit_9_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
+    | exact (proof_of_minimal_representation_entail_wit_9_split_goal_1 l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16)
 
 theorem proof_of_minimal_representation_entail_wit_10_split_goal_spatial : minimal_representation_entail_wit_10_split_goal_spatial := by
   unfold minimal_representation_entail_wit_10_split_goal_spatial
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-  sep_apply (naive_C_Rules.IntArray.full_to_undef_full (&("b")) (2*n_pre) (l++l))
-  sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("b")) (2*n_pre))
-  sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("b")) 0 (2*n_pre) 2000 ⟨by omega, by omega⟩)
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  sep_apply (intArray.full_to_undef_full (&("b")) (2*n_pre) (l++l))
+  sep_apply (intArray.undef_full_to_undef_seg (&("b")) (2*n_pre))
+  sep_apply (intArray.undef_seg_merge_to_undef_full (&("b")) 0 (2*n_pre) 2000 ⟨by omega, by omega⟩)
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   cancel
 
 theorem proof_of_minimal_representation_entail_wit_10 : minimal_representation_entail_wit_10 := by
   unfold minimal_representation_entail_wit_10
   right
-  intro best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hs : MRValidStart l best := by constructor <;> omega
   have hn := MRRotation_Zlength__output_finalization l best hs
   have hk : k = n_pre := by omega
   split_pure_spatial
-  · exact proof_of_minimal_representation_entail_wit_10_split_goal_spatial best l n_pre k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  · exact proof_of_minimal_representation_entail_wit_10_split_goal_spatial l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   · dump_pre_spatial
     rw [hk, sublist_self (MRRotation l best) n_pre (by omega)]
 
 theorem proof_of_minimal_representation_entail_wit_3 : minimal_representation_entail_wit_3 := by
   unfold minimal_representation_entail_wit_3
-  intro best l a n out p hp hn hnmax hl hb hbmax hp0 hpn hminimal
+  intro l best a n out p hp hn hnmax hl hb hbmax hp0 hpn hminimal
   have he : p = n := by omega
   rw [he, sublist_self l n hl.symm, show n+n = 2*n by omega]
   sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (naive_C_Rules.IntArray.undef_seg_empty (&("b")) n)).1)
+    (intArray.undef_seg_empty (&("b")) n)).1)
   sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (naive_C_Rules.IntArray.undef_seg_empty (&("b")) (2*n))).1)
-  sep_apply (naive_C_Rules.IntArray.seg_merge_to_full (&("b")) 0 n (2*n) l l (by omega))
+    (intArray.undef_seg_empty (&("b")) (2*n))).1)
+  sep_apply (intArray.seg_merge_to_full (&("b")) 0 n (2*n) l l (by omega))
   have hstate := MRCandidateState_initial__candidate_boundaries l best (by omega) hminimal
   Left
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]

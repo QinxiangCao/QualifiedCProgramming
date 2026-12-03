@@ -28,62 +28,62 @@ private theorem initial_product (upper lower p : Int) (hp : 2 ≤ p) :
 
 theorem proof_of_binomial_digit_mod_prime_entail_wit_1_1 : binomial_digit_mod_prime_entail_wit_1_1 := by
   pre_process
-  have hp := initial_product upper_pre (upper_pre-lower_pre) prime_pre PreH7
-  have hm : upper_pre-lower_pre = min lower_pre (upper_pre-lower_pre) := (min_eq_right (by omega)).symm
+  have hp := initial_product upper (upper-lower) prime PreH7
+  have hm : upper-lower = min lower (upper-lower) := (min_eq_right (by omega)).symm
   entailer!
 
 theorem proof_of_binomial_digit_mod_prime_entail_wit_1_2 : binomial_digit_mod_prime_entail_wit_1_2 := by
   pre_process
-  have hp := initial_product upper_pre lower_pre prime_pre PreH7
-  have hm : lower_pre = min lower_pre (upper_pre-lower_pre) := (min_eq_left PreH1).symm
+  have hp := initial_product upper lower prime PreH7
+  have hm : lower = min lower (upper-lower) := (min_eq_left PreH1).symm
   entailer!
 
 theorem proof_of_binomial_digit_mod_prime_entail_wit_2 : binomial_digit_mod_prime_entail_wit_2 := by
   pre_process
-  have hn := Int.mul_nonneg PreH13 (show 0 ≤ upper_pre-lower+i by omega)
+  have hn := Int.mul_nonneg PreH13 (show 0 ≤ upper-lower_2+i by omega)
   have hd := Int.mul_nonneg PreH15 (show 0 ≤ i by omega)
-  have cn := cast_rem (numerator*(upper_pre-lower+i)) prime_pre hn (by omega) PreH7
-  have cd := cast_rem (denominator*i) prime_pre hd (by omega) PreH7
-  have bn := AUXLib.rem_nonneg_bounds (numerator*(upper_pre-lower+i)) prime_pre hn (by omega)
-  have bd := AUXLib.rem_nonneg_bounds (denominator*i) prime_pre hd (by omega)
-  have hp := digit_product_progress_step__digit_product_progress upper_pre lower prime_pre i numerator denominator (by omega) PreH11 PreH17
-  have hnrem := AUXLib.rem_eq_mod (numerator*(upper_pre-lower+i)) prime_pre hn (by omega)
-  have hdrem := AUXLib.rem_eq_mod (denominator*i) prime_pre hd (by omega)
+  have cn := cast_rem (numerator*(upper-lower_2+i)) prime hn (by omega) PreH7
+  have cd := cast_rem (denominator*i) prime hd (by omega) PreH7
+  have bn := AUXLib.rem_nonneg_bounds (numerator*(upper-lower_2+i)) prime hn (by omega)
+  have bd := AUXLib.rem_nonneg_bounds (denominator*i) prime hd (by omega)
+  have hp := digit_product_progress_step__digit_product_progress upper lower_2 prime i numerator denominator (by omega) PreH11 PreH17
+  have hnrem := AUXLib.rem_eq_mod (numerator*(upper-lower_2+i)) prime hn (by omega)
+  have hdrem := AUXLib.rem_eq_mod (denominator*i) prime hd (by omega)
   rw [← hnrem, ← hdrem] at hp
   entailer!
   all_goals first | (simpa only [cn,cd] using hp) | (simp only [cn,cd]; omega)
 
 theorem proof_of_binomial_digit_mod_prime_return_wit_1 : binomial_digit_mod_prime_return_wit_1 := by
   pre_process
-  have hi : i = lower+1 := by omega
+  have hi : i = lower_2+1 := by omega
   subst i
-  have hb : 0 ≤ lower ∧ lower ≤ upper_pre := by omega
-  have hm := digit_multiplicative_residue__digit_final_residue upper_pre lower prime_pre numerator denominator retval hb PreH6 PreH3 PreH18 PreH1
-  have hsym : LucasBinomialCoefficient upper_pre lower = LucasBinomialCoefficient upper_pre lower_pre := by
+  have hb : 0 ≤ lower_2 ∧ lower_2 ≤ upper := by omega
+  have hm := digit_multiplicative_residue__digit_final_residue upper lower_2 prime numerator denominator retval hb PreH6 PreH3 PreH18 PreH1
+  have hsym : LucasBinomialCoefficient upper lower_2 = LucasBinomialCoefficient upper lower := by
     rw [PreH9]
-    by_cases he : lower_pre ≤ upper_pre-lower_pre
+    by_cases he : lower ≤ upper-lower
     · rw [min_eq_left he]
     · rw [min_eq_right (by omega)]
-      exact (lucas_binomial_symmetry_z__digit_final_residue upper_pre lower_pre (by omega)).symm
+      exact (lucas_binomial_symmetry_z__digit_final_residue upper lower (by omega)).symm
   rw [hsym] at hm
   have hv : 0 ≤ retval := by
     rw [PreH1]
     exact Int.fmod_nonneg_of_pos _ (by omega)
   have hn := Int.mul_nonneg PreH14 hv
-  have hc := cast_rem (numerator*retval) prime_pre hn (by omega) PreH8
-  have hr := AUXLib.rem_eq_mod (numerator*retval) prime_pre hn (by omega)
-  have hp : BinomialDigitResidue upper_pre lower_pre prime_pre (signed_last_nbits (Z.rem (numerator*retval) prime_pre) 32) := by
+  have hc := cast_rem (numerator*retval) prime hn (by omega) PreH8
+  have hr := AUXLib.rem_eq_mod (numerator*retval) prime hn (by omega)
+  have hp : BinomialDigitResidue upper lower prime (signed_last_nbits (Z.rem (numerator*retval) prime) 32) := by
     unfold BinomialDigitResidue
     rw [hc,hr,hm]
   entailer!
 
 theorem proof_of_lucas_theorem_entail_wit_1 : lucas_theorem_entail_wit_1 := by
   pre_process
-  have hp : LucasProgress (n_pre+m_pre) n_pre prime_pre (n_pre+m_pre) n_pre 1 := by
+  have hp : LucasProgress (n+m) n prime (n+m) n 1 := by
     refine ⟨0,?_,?_,?_,?_⟩
     · simp [Z.div,Z.pow]
     · simp [Z.div,Z.pow]
-    · change 1=Z.modulo 1 prime_pre
+    · change 1=Z.modulo 1 prime
       symm
       exact Int.fmod_eq_of_lt (by omega) (by omega)
     · simp
@@ -95,12 +95,12 @@ theorem proof_of_lucas_theorem_entail_wit_2 : lucas_theorem_entail_wit_2 := by
     rw [PreH1]
     exact Int.fmod_nonneg_of_pos _ (by omega)
   have hn := Int.mul_nonneg PreH11 hv
-  have hc := cast_rem (result*retval) prime_pre hn (by omega) PreH7
-  have hr := AUXLib.rem_nonneg_bounds (result*retval) prime_pre hn (by omega)
-  have hp := lucas_progress_advance__lucas_digit_transition (n_pre+m_pre) n_pre prime_pre upper lower result retval
+  have hc := cast_rem (result*retval) prime hn (by omega) PreH7
+  have hr := AUXLib.rem_nonneg_bounds (result*retval) prime hn (by omega)
+  have hp := lucas_progress_advance__lucas_digit_transition (n+m) n prime upper lower result retval
     (by omega) PreH4 (by omega) PreH9 PreH11 hv PreH8 PreH1 PreH13
-  have hlq := Z.quot_pos lower prime_pre PreH9 (by omega)
-  have hlu : Z.quot lower prime_pre ≤ Z.quot upper prime_pre := by
+  have hlq := Z.quot_pos lower prime PreH9 (by omega)
+  have hlu : Z.quot lower prime ≤ Z.quot upper prime := by
     exact Int.tdiv_le_tdiv (by omega) PreH10
   entailer!
   all_goals first | (simpa only [hc] using hp) | (simp only [hc]; omega)
@@ -110,24 +110,24 @@ theorem proof_of_lucas_theorem_return_wit_1 : lucas_theorem_return_wit_1 := by
   have hu : upper=0 := by omega
   have hl : lower=0 := by omega
   subst upper lower
-  have hp := lucas_progress_terminal_residue__lucas_terminal_return (n_pre+m_pre) n_pre prime_pre result (by omega) ⟨PreH10,PreH11⟩ PreH12
+  have hp := lucas_progress_terminal_residue__lucas_terminal_return (n+m) n prime result (by omega) ⟨PreH10,PreH11⟩ PreH12
   entailer!
 
 theorem proof_of_lucas_theorem_return_wit_2 : lucas_theorem_return_wit_2 := by
   pre_process
-  have hp : LucasBinomialResidue n_pre m_pre prime_pre 0 := by
+  have hp : LucasBinomialResidue n m prime 0 := by
     unfold LucasBinomialResidue
     obtain ⟨processed,hu,hl,hr,hres⟩ := PreH12
     rw [hres]
-    have hz := lucas_binomial_zero_from_low_digit__lucas_digit_transition upper lower prime_pre (by omega) PreH8 PreH7 PreH1
+    have hz := lucas_binomial_zero_from_low_digit__lucas_digit_transition upper lower prime (by omega) PreH8 PreH7 PreH1
     unfold Z.modulo at hz ⊢
     rw [Int.mul_fmod,hz,Int.mul_zero,Int.zero_fmod]
   entailer!
 
 theorem proof_of_lucas_theorem_partial_solve_wit_1_pure : lucas_theorem_partial_solve_wit_1_pure := by
   pre_process
-  have hl := AUXLib.rem_nonneg_bounds lower prime_pre (by omega) (by omega)
-  have hu := AUXLib.rem_nonneg_bounds upper prime_pre (by omega) (by omega)
+  have hl := AUXLib.rem_nonneg_bounds lower prime (by omega) (by omega)
+  have hu := AUXLib.rem_nonneg_bounds upper prime (by omega) (by omega)
   entailer!
 
 end SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_proof_manual

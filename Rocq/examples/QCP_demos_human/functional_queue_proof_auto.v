@@ -41,9 +41,6 @@ Proof. Admitted.
 Lemma proof_of_dequeue_partial_solve_wit_3 : dequeue_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_dequeue_partial_solve_wit_4_pure : dequeue_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_dequeue_partial_solve_wit_4 : dequeue_partial_solve_wit_4.
 Proof. Admitted.
 

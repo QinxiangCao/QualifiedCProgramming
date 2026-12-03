@@ -7,613 +7,613 @@ From SimpleC.EE.QCP_demos_LLM Require Import ptr_array2_strategy_proof.
 (*----- Function check_dict_case -----*)
 
 Definition check_dict_case_safety_wit_1 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (0 <= dict_size_pre)) (PreH2 : (dict_size_pre <= 100)) (PreH3 : ((Zlength (rows)) = dict_size_pre)) (PreH4 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH5 : forall (k_2: Z), forall (i: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (0 <= dict_size)) (PreH2 : (dict_size <= 100)) (PreH3 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH5 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
   ((( &( "isupper" ) )) # Int  |->_)
   **  ((( &( "islower" ) )) # Int  |-> 0)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_2 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (0 <= dict_size_pre)) (PreH2 : (dict_size_pre <= 100)) (PreH3 : ((Zlength (rows)) = dict_size_pre)) (PreH4 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH5 : forall (k_2: Z), forall (i: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (0 <= dict_size)) (PreH2 : (dict_size <= 100)) (PreH3 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH5 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
   ((( &( "islower" ) )) # Int  |->_)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_3 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (0 <= dict_size_pre)) (PreH2 : (dict_size_pre <= 100)) (PreH3 : ((Zlength (rows)) = dict_size_pre)) (PreH4 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH5 : forall (k_2: Z), forall (i: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (0 <= dict_size)) (PreH2 : (dict_size <= 100)) (PreH3 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH5 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
   ((( &( "isupper" ) )) # Int  |-> 0)
   **  ((( &( "islower" ) )) # Int  |-> 0)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_4 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (dict_size_pre = 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (dict_size = 0)) (PreH2 : (0 <= dict_size)) (PreH3 : (dict_size <= 100)) (PreH4 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
   ((( &( "isupper" ) )) # Int  |-> 0)
   **  ((( &( "islower" ) )) # Int  |-> 0)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_5 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (dict_size_pre <> 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (dict_size <> 0)) (PreH2 : (0 <= dict_size)) (PreH3 : (dict_size <= 100)) (PreH4 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
   ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "isupper" ) )) # Int  |-> 0)
   **  ((( &( "islower" ) )) # Int  |-> 0)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_6 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (row_ptr: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= dict_size)) (PreH4 : (dict_size <= 100)) (PreH5 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH6 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_7 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : (0 <= i)) (PreH2 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH3 : (0 <= k)) (PreH4 : (k < dict_size_pre)) (PreH5 : (0 <= dict_size_pre)) (PreH6 : (dict_size_pre <= 100)) (PreH7 : ((Zlength (rows)) = dict_size_pre)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH9 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH10 : (0 <= islower)) (PreH11 : (islower <= 1)) (PreH12 : (0 <= isupper)) (PreH13 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH3 : (0 <= k)) (PreH4 : (k < dict_size)) (PreH5 : (0 <= dict_size)) (PreH6 : (dict_size <= 100)) (PreH7 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH9 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH10 : (0 <= islower)) (PreH11 : (islower <= 1)) (PreH12 : (0 <= isupper)) (PreH13 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_8 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH2 : (0 <= i)) (PreH3 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size)) (PreH6 : (0 <= dict_size)) (PreH7 : (dict_size <= 100)) (PreH8 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (65 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 65) ”
 .
 
 Definition check_dict_case_safety_wit_9 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size_pre)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (90 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 90) ”
 .
 
 Definition check_dict_case_safety_wit_10 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size_pre)) (PreH8 : (0 <= dict_size_pre)) (PreH9 : (dict_size_pre <= 100)) (PreH10 : ((Zlength (rows)) = dict_size_pre)) (PreH11 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size)) (PreH8 : (0 <= dict_size)) (PreH9 : (dict_size <= 100)) (PreH10 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (97 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 97) ”
 .
 
 Definition check_dict_case_safety_wit_11 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size_pre)) (PreH8 : (0 <= dict_size_pre)) (PreH9 : (dict_size_pre <= 100)) (PreH10 : ((Zlength (rows)) = dict_size_pre)) (PreH11 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size)) (PreH8 : (0 <= dict_size)) (PreH9 : (dict_size <= 100)) (PreH10 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (122 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 122) ”
 .
 
 Definition check_dict_case_safety_wit_12 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (122 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 122) ”
 .
 
 Definition check_dict_case_safety_wit_13 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_14 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_15 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size_pre)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_16 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_17 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (65 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 65) ”
 .
 
 Definition check_dict_case_safety_wit_18 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (65 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 65) ”
 .
 
 Definition check_dict_case_safety_wit_19 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_20 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_21 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (90 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 90) ”
 .
 
 Definition check_dict_case_safety_wit_22 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (90 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 90) ”
 .
 
 Definition check_dict_case_safety_wit_23 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_24 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size_pre)) (PreH12 : (0 <= dict_size_pre)) (PreH13 : (dict_size_pre <= 100)) (PreH14 : ((Zlength (rows)) = dict_size_pre)) (PreH15 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size)) (PreH12 : (0 <= dict_size)) (PreH13 : (dict_size <= 100)) (PreH14 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_25 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition check_dict_case_safety_wit_26 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (97 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 97) ”
 .
 
 Definition check_dict_case_safety_wit_27 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size_pre)) (PreH12 : (0 <= dict_size_pre)) (PreH13 : (dict_size_pre <= 100)) (PreH14 : ((Zlength (rows)) = dict_size_pre)) (PreH15 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size)) (PreH12 : (0 <= dict_size)) (PreH13 : (dict_size <= 100)) (PreH14 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (97 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 97) ”
 .
 
 Definition check_dict_case_safety_wit_28 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size_pre)) (PreH12 : (0 <= dict_size_pre)) (PreH13 : (dict_size_pre <= 100)) (PreH14 : ((Zlength (rows)) = dict_size_pre)) (PreH15 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size)) (PreH12 : (0 <= dict_size)) (PreH13 : (dict_size <= 100)) (PreH14 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_29 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_30 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (122 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 122) ”
 .
 
 Definition check_dict_case_safety_wit_31 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size_pre)) (PreH14 : (0 <= dict_size_pre)) (PreH15 : (dict_size_pre <= 100)) (PreH16 : ((Zlength (rows)) = dict_size_pre)) (PreH17 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size)) (PreH14 : (0 <= dict_size)) (PreH15 : (dict_size <= 100)) (PreH16 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ False ”
 .
 
 Definition check_dict_case_safety_wit_32 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size_pre)) (PreH14 : (0 <= dict_size_pre)) (PreH15 : (dict_size_pre <= 100)) (PreH16 : ((Zlength (rows)) = dict_size_pre)) (PreH17 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size)) (PreH14 : (0 <= dict_size)) (PreH15 : (dict_size <= 100)) (PreH16 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition check_dict_case_safety_wit_33 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size_pre)) (PreH12 : (0 <= dict_size_pre)) (PreH13 : (dict_size_pre <= 100)) (PreH14 : ((Zlength (rows)) = dict_size_pre)) (PreH15 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size)) (PreH12 : (0 <= dict_size)) (PreH13 : (dict_size <= 100)) (PreH14 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((1 + islower ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (1 + islower )) ”
 .
 
 Definition check_dict_case_safety_wit_34 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size_pre)) (PreH14 : (0 <= dict_size_pre)) (PreH15 : (dict_size_pre <= 100)) (PreH16 : ((Zlength (rows)) = dict_size_pre)) (PreH17 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size)) (PreH14 : (0 <= dict_size)) (PreH15 : (dict_size <= 100)) (PreH16 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((isupper + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (isupper + 1 )) ”
 .
 
 Definition check_dict_case_safety_wit_35 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size_pre)) (PreH14 : (0 <= dict_size_pre)) (PreH15 : (dict_size_pre <= 100)) (PreH16 : ((Zlength (rows)) = dict_size_pre)) (PreH17 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH12 : (0 <= k)) (PreH13 : (k < dict_size)) (PreH14 : (0 <= dict_size)) (PreH15 : (dict_size <= 100)) (PreH16 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH18 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH19 : (0 <= islower)) (PreH20 : (islower <= 1)) (PreH21 : (0 <= isupper)) (PreH22 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition check_dict_case_safety_wit_36 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size_pre)) (PreH12 : (0 <= dict_size_pre)) (PreH13 : (dict_size_pre <= 100)) (PreH14 : ((Zlength (rows)) = dict_size_pre)) (PreH15 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size)) (PreH12 : (0 <= dict_size)) (PreH13 : (dict_size <= 100)) (PreH14 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition check_dict_case_safety_wit_37 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_dict_case_safety_wit_38 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -621,1034 +621,929 @@ forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (
 
 Definition check_dict_case_safety_wit_39 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
 Definition check_dict_case_safety_wit_39_split_goal_1 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
 Definition check_dict_case_safety_wit_39_split_goal_2 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> 1)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition check_dict_case_safety_wit_40 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
 Definition check_dict_case_safety_wit_40_split_goal_1 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
 Definition check_dict_case_safety_wit_40_split_goal_2 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "key" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> 1)
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition check_dict_case_safety_wit_41 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))),
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))),
   ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
-  **  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
+  **  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition check_dict_case_safety_wit_42 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (PreH1 : (k >= dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  ((( &( "dict_size" ) )) # Int  |-> dict_size_pre)
-  **  ((( &( "keys" ) )) # Ptr  |-> keys_pre)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (k >= dict_size)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size)) (PreH4 : (0 <= dict_size)) (PreH5 : (dict_size <= 100)) (PreH6 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
+  ((( &( "dict_size" ) )) # Int  |-> dict_size)
+  **  ((( &( "keys" ) )) # Ptr  |-> keys)
   **  ((( &( "islower" ) )) # Int  |-> islower)
   **  ((( &( "isupper" ) )) # Int  |-> isupper)
-  **  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  **  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition check_dict_case_entail_wit_1 :=
-(
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (dict_size_pre <> 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i_2: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (dict_size <> 0)) (PreH2 : (0 <= dict_size)) (PreH3 : (dict_size <= 100)) (PreH4 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
+  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 1) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 1) ”
-  &&  (CharPtrArray2.full keys_pre dict_size_pre rows )
-) \/
-(
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (PreH1 : (dict_size_pre <> 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i_2: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
-  TT && emp 
-|--
-  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  emp
-).
-
-Definition check_dict_case_entail_wit_1_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (PreH1 : (dict_size_pre <> 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i_2: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
-  forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))
-.
-
-Definition check_dict_case_entail_wit_1_split_goal_2 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (PreH1 : (dict_size_pre <> 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i_2: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
-  forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))
+  &&  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_entail_wit_2 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (PreH1 : (k < dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (k < dict_size)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size)) (PreH4 : (0 <= dict_size)) (PreH5 : (dict_size <= 100)) (PreH6 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
+  (CharPtrArray2.full keys dict_size rows )
 |--
-  EX (row_ptr: Z),
+  EX (row_ptr: Z) ,
   “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 ) \/
 (
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (row_ptr_2: Z) __default__List_Z (PreH1 : (k < dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  (CharArray.full row_ptr_2 (Zlength ((Znth k rows __default__List_Z))) (Znth k rows __default__List_Z) )
+forall (rows: (@list (@list Z))) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z) (row_ptr: Z)  `(Inhabited (@list Z)) (PreH1 : (k < dict_size)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size)) (PreH4 : (0 <= dict_size)) (PreH5 : (dict_size <= 100)) (PreH6 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) ((Znth k rows inhabitant))) (Znth k rows inhabitant) )
 |--
-  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  (CharArray.full row_ptr_2 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 ).
 
-Definition check_dict_case_entail_wit_2_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (row_ptr_2: Z) __default__List_Z (PreH1 : (k < dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  (CharArray.full row_ptr_2 (Zlength ((Znth k rows __default__List_Z))) (Znth k rows __default__List_Z) )
-|--
-  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-.
-
-Definition check_dict_case_entail_wit_2_split_goal_2 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (row_ptr_2: Z) __default__List_Z (PreH1 : (k < dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  (CharArray.full row_ptr_2 (Zlength ((Znth k rows __default__List_Z))) (Znth k rows __default__List_Z) )
-|--
-  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-.
-
 Definition check_dict_case_entail_wit_2_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (row_ptr_2: Z) __default__List_Z (PreH1 : (k < dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  (CharArray.full row_ptr_2 (Zlength ((Znth k rows __default__List_Z))) (Znth k rows __default__List_Z) )
+forall (rows: (@list (@list Z))) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z) (row_ptr: Z)  `(Inhabited (@list Z)) (PreH1 : (k < dict_size)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size)) (PreH4 : (0 <= dict_size)) (PreH5 : (dict_size <= 100)) (PreH6 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) ((Znth k rows inhabitant))) (Znth k rows inhabitant) )
 |--
-  (CharArray.full row_ptr_2 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 .
 
 Definition check_dict_case_entail_wit_3 :=
-(
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (row_ptr: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= dict_size)) (PreH4 : (dict_size <= 100)) (PreH5 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH6 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
+  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 |--
   “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-) \/
-(
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  TT && emp 
-|--
-  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  emp
-).
-
-Definition check_dict_case_entail_wit_3_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))
-.
-
-Definition check_dict_case_entail_wit_3_split_goal_2 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i_2)) /\ (i_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))
+  &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 .
 
 Definition check_dict_case_entail_wit_4 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (row_ptr: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= dict_size)) (PreH4 : (dict_size <= 100)) (PreH5 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH6 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
+  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 |--
   “ (0 <= 0) ”
-  &&  “ (0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 ) \/
 (
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
+forall (rows: (@list (@list Z))) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= dict_size)) (PreH4 : (dict_size <= 100)) (PreH5 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH6 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
   TT && emp 
 |--
-  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ (0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  “ (0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  emp
 ).
 
 Definition check_dict_case_entail_wit_4_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))
-.
-
-Definition check_dict_case_entail_wit_4_split_goal_2 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))
-.
-
-Definition check_dict_case_entail_wit_4_split_goal_3 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= dict_size_pre)) (PreH4 : (dict_size_pre <= 100)) (PreH5 : ((Zlength (rows)) = dict_size_pre)) (PreH6 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r_4: Z), forall (i: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
-  (0 < (Zlength ((Znth (k) (rows) ((@nil Z))))))
+forall (rows: (@list (@list Z))) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= dict_size)) (PreH4 : (dict_size <= 100)) (PreH5 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH6 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH7 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH8 : (0 <= islower)) (PreH9 : (islower <= 1)) (PreH10 : (0 <= isupper)) (PreH11 : (isupper <= 1)),
+  (0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))
 .
 
 Definition check_dict_case_entail_wit_5_1 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ ((i + 1 ) < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= 1) ”
   &&  “ (1 <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 ) \/
 (
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+forall (rows: (@list (@list Z))) (dict_size: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
   TT && emp 
 |--
-  “ ((i + 1 ) < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  “ ((i + 1 ) < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  emp
 ).
 
 Definition check_dict_case_entail_wit_5_1_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  ((i + 1 ) < (Zlength ((Znth (k) (rows) ((@nil Z))))))
+forall (rows: (@list (@list Z))) (dict_size: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  ((i + 1 ) < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))
 .
 
 Definition check_dict_case_entail_wit_5_2 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ ((i + 1 ) < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= 1) ”
   &&  “ (1 <= 1) ”
-  &&  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+  &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 ) \/
 (
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+forall (rows: (@list (@list Z))) (dict_size: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
   TT && emp 
 |--
-  “ ((i + 1 ) < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  “ ((i + 1 ) < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  emp
 ).
 
 Definition check_dict_case_entail_wit_5_2_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  ((i + 1 ) < (Zlength ((Znth (k) (rows) ((@nil Z))))))
+forall (rows: (@list (@list Z))) (dict_size: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) <> 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  ((i + 1 ) < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))
 .
 
 Definition check_dict_case_entail_wit_6 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_4: Z), forall (i0_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0_2)) /\ (i0_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size)) (PreH6 : (0 <= dict_size)) (PreH7 : (dict_size <= 100)) (PreH8 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
+  &&  “ (k < dict_size) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  (CharPtrArray2.full keys dict_size rows )
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_4: Z), forall (i0_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0_2)) /\ (i0_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size)) (PreH6 : (0 <= dict_size)) (PreH7 : (dict_size <= 100)) (PreH8 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ).
 
-Definition check_dict_case_entail_wit_6_split_goal_1 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_4: Z), forall (i0_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0_2)) /\ (i0_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-|--
-  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-.
-
-Definition check_dict_case_entail_wit_6_split_goal_2 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_4: Z), forall (i0_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0_2)) /\ (i0_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-|--
-  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-.
-
 Definition check_dict_case_entail_wit_6_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_4: Z), forall (i0_2: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0_2)) /\ (i0_2 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0_2) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) = 0)) (PreH2 : (0 <= i)) (PreH3 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size)) (PreH6 : (0 <= dict_size)) (PreH7 : (dict_size <= 100)) (PreH8 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_entail_wit_7 :=
-(
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_4: Z), forall (i0: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))),
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= k)) (PreH2 : (k < dict_size)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))),
+  (CharPtrArray2.full keys dict_size rows )
 |--
   “ (0 <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ ((k + 1 ) <= dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (CharPtrArray2.full keys_pre dict_size_pre rows )
-) \/
-(
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_4: Z), forall (i0: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))),
-  TT && emp 
-|--
-  “ forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  emp
-).
-
-Definition check_dict_case_entail_wit_7_split_goal_1 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_4: Z), forall (i0: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))),
-  forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))
-.
-
-Definition check_dict_case_entail_wit_7_split_goal_2 :=
-forall (rows: (@list (@list Z))) (dict_size_pre: Z) (k: Z) (islower: Z) (isupper: Z) (PreH1 : (0 <= k)) (PreH2 : (k < dict_size_pre)) (PreH3 : (0 <= islower)) (PreH4 : (islower <= 1)) (PreH5 : (0 <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r_3: Z), (((0 <= r_3) /\ (r_3 < dict_size_pre)) -> (((0 < (Zlength ((Znth (r_3) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r_3) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r_3) (rows) ((@nil Z))))) - 1 )) ((Znth (r_3) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_4: Z), forall (i0: Z), (((((0 <= r_4) /\ (r_4 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_4) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_4) (rows) ((@nil Z)))) (0)) <> 0))),
-  forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))
+  &&  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_1 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (k: Z) (PreH1 : (k >= dict_size_pre)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size_pre)) (PreH4 : (0 <= dict_size_pre)) (PreH5 : (dict_size_pre <= 100)) (PreH6 : ((Zlength (rows)) = dict_size_pre)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r_2: Z), forall (i: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (k >= dict_size)) (PreH2 : (0 <= k)) (PreH3 : (k <= dict_size)) (PreH4 : (0 <= dict_size)) (PreH5 : (dict_size <= 100)) (PreH6 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH8 : forall (r : Z), forall (i : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH9 : (0 <= islower)) (PreH10 : (islower <= 1)) (PreH11 : (0 <= isupper)) (PreH12 : (isupper <= 1)),
+  (CharPtrArray2.full keys dict_size rows )
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_2 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ).
 
 Definition check_dict_case_return_wit_2_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size_pre)) (PreH15 : (0 <= dict_size_pre)) (PreH16 : (dict_size_pre <= 100)) (PreH17 : ((Zlength (rows)) = dict_size_pre)) (PreH18 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((isupper + 1 ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH9 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH10 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH13 : (0 <= k)) (PreH14 : (k < dict_size)) (PreH15 : (0 <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH19 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH20 : (0 <= islower)) (PreH21 : (islower <= 1)) (PreH22 : (0 <= isupper)) (PreH23 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_3 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ).
 
 Definition check_dict_case_return_wit_3_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((1 + islower ) = 2)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_4 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ).
 
 Definition check_dict_case_return_wit_4_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_5 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size_pre)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size_pre)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ).
 
 Definition check_dict_case_return_wit_5_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size_pre)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) < 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_6 :=
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ) \/
 (
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 ).
 
 Definition check_dict_case_return_wit_6_split_goal_spatial :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_return_wit_7 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (PreH1 : (dict_size_pre = 0)) (PreH2 : (0 <= dict_size_pre)) (PreH3 : (dict_size_pre <= 100)) (PreH4 : ((Zlength (rows)) = dict_size_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < dict_size_pre)) -> (((0 < (Zlength ((Znth (k) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (k) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (k) (rows) ((@nil Z))))) - 1 )) ((Znth (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k_2: Z), forall (i: Z), (((((0 <= k_2) /\ (k_2 < dict_size_pre)) /\ (0 <= i)) /\ (i < ((Zlength ((Znth (k_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i) ((Znth (k_2) (rows) ((@nil Z)))) (0)) <> 0))),
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z)  (PreH1 : (dict_size = 0)) (PreH2 : (0 <= dict_size)) (PreH3 : (dict_size <= 100)) (PreH4 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0)))) (PreH6 : forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0))),
+  (CharPtrArray2.full keys dict_size rows )
 |--
-  (CharPtrArray2.full keys_pre dict_size_pre rows )
+  (CharPtrArray2.full keys dict_size rows )
 .
 
 Definition check_dict_case_partial_solve_wit_1 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : (0 <= i)) (PreH2 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH3 : (0 <= k)) (PreH4 : (k < dict_size_pre)) (PreH5 : (0 <= dict_size_pre)) (PreH6 : (dict_size_pre <= 100)) (PreH7 : ((Zlength (rows)) = dict_size_pre)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH9 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH10 : (0 <= islower)) (PreH11 : (islower <= 1)) (PreH12 : (0 <= isupper)) (PreH13 : (isupper <= 1)),
-  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH3 : (0 <= k)) (PreH4 : (k < dict_size)) (PreH5 : (0 <= dict_size)) (PreH6 : (dict_size <= 100)) (PreH7 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH9 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH10 : (0 <= islower)) (PreH11 : (islower <= 1)) (PreH12 : (0 <= isupper)) (PreH13 : (isupper <= 1)),
+  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
 |--
   “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_2 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH2 : (0 <= i)) (PreH3 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size_pre)) (PreH6 : (0 <= dict_size_pre)) (PreH7 : (dict_size_pre <= 100)) (PreH8 : ((Zlength (rows)) = dict_size_pre)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH2 : (0 <= i)) (PreH3 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH4 : (0 <= k)) (PreH5 : (k < dict_size)) (PreH6 : (0 <= dict_size)) (PreH7 : (dict_size <= 100)) (PreH8 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH10 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH11 : (0 <= islower)) (PreH12 : (islower <= 1)) (PreH13 : (0 <= isupper)) (PreH14 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_3 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size_pre)) (PreH7 : (0 <= dict_size_pre)) (PreH8 : (dict_size_pre <= 100)) (PreH9 : ((Zlength (rows)) = dict_size_pre)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH3 : (0 <= i)) (PreH4 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH5 : (0 <= k)) (PreH6 : (k < dict_size)) (PreH7 : (0 <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH11 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH12 : (0 <= islower)) (PreH13 : (islower <= 1)) (PreH14 : (0 <= isupper)) (PreH15 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_4 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size_pre)) (PreH8 : (0 <= dict_size_pre)) (PreH9 : (dict_size_pre <= 100)) (PreH10 : ((Zlength (rows)) = dict_size_pre)) (PreH11 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size)) (PreH8 : (0 <= dict_size)) (PreH9 : (dict_size <= 100)) (PreH10 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_5 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size_pre)) (PreH8 : (0 <= dict_size_pre)) (PreH9 : (dict_size_pre <= 100)) (PreH10 : ((Zlength (rows)) = dict_size_pre)) (PreH11 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH4 : (0 <= i)) (PreH5 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH6 : (0 <= k)) (PreH7 : (k < dict_size)) (PreH8 : (0 <= dict_size)) (PreH9 : (dict_size <= 100)) (PreH10 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH12 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH13 : (0 <= islower)) (PreH14 : (islower <= 1)) (PreH15 : (0 <= isupper)) (PreH16 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_6 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_7 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_8 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size_pre)) (PreH9 : (0 <= dict_size_pre)) (PreH10 : (dict_size_pre <= 100)) (PreH11 : ((Zlength (rows)) = dict_size_pre)) (PreH12 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH7 : (0 <= k)) (PreH8 : (k < dict_size)) (PreH9 : (0 <= dict_size)) (PreH10 : (dict_size <= 100)) (PreH11 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH13 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH14 : (0 <= islower)) (PreH15 : (islower <= 1)) (PreH16 : (0 <= isupper)) (PreH17 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_9 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size_pre)) (PreH10 : (0 <= dict_size_pre)) (PreH11 : (dict_size_pre <= 100)) (PreH12 : ((Zlength (rows)) = dict_size_pre)) (PreH13 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH6 : (0 <= i)) (PreH7 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH8 : (0 <= k)) (PreH9 : (k < dict_size)) (PreH10 : (0 <= dict_size)) (PreH11 : (dict_size <= 100)) (PreH12 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH14 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH15 : (0 <= islower)) (PreH16 : (islower <= 1)) (PreH17 : (0 <= isupper)) (PreH18 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_10 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_11 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size_pre)) (PreH11 : (0 <= dict_size_pre)) (PreH12 : (dict_size_pre <= 100)) (PreH13 : ((Zlength (rows)) = dict_size_pre)) (PreH14 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH9 : (0 <= k)) (PreH10 : (k < dict_size)) (PreH11 : (0 <= dict_size)) (PreH12 : (dict_size <= 100)) (PreH13 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH15 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH16 : (0 <= islower)) (PreH17 : (islower <= 1)) (PreH18 : (0 <= isupper)) (PreH19 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_12 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size_pre)) (PreH12 : (0 <= dict_size_pre)) (PreH13 : (dict_size_pre <= 100)) (PreH14 : ((Zlength (rows)) = dict_size_pre)) (PreH15 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH10 : (0 <= k)) (PreH11 : (k < dict_size)) (PreH12 : (0 <= dict_size)) (PreH13 : (dict_size <= 100)) (PreH14 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH16 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH17 : (0 <= islower)) (PreH18 : (islower <= 1)) (PreH19 : (0 <= isupper)) (PreH20 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition check_dict_case_partial_solve_wit_13 :=
-forall (rows: (@list (@list Z))) (keys_pre: Z) (dict_size_pre: Z) (isupper: Z) (islower: Z) (row_ptr: Z) (k: Z) (i: Z) (PreH1 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97)) (PreH6 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90)) (PreH7 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < (Zlength ((Znth (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size_pre)) (PreH13 : (0 <= dict_size_pre)) (PreH14 : (dict_size_pre <= 100)) (PreH15 : ((Zlength (rows)) = dict_size_pre)) (PreH16 : forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
-  (CharArray.full row_ptr (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+forall (rows: (@list (@list Z))) (keys: Z) (dict_size: Z) (row_ptr: Z) (i: Z) (k: Z) (islower: Z) (isupper: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH2 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH3 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH4 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122)) (PreH5 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97)) (PreH6 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90)) (PreH7 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65)) (PreH8 : ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))))) (PreH11 : (0 <= k)) (PreH12 : (k < dict_size)) (PreH13 : (0 <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (@list Z)) (rows)) = dict_size)) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0)))) (PreH17 : forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0))) (PreH18 : (0 <= islower)) (PreH19 : (islower <= 1)) (PreH20 : (0 <= isupper)) (PreH21 : (isupper <= 1)),
+  (CharArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
-  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <= 122) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 97) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) > 90) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) >= 65) ”
-  &&  “ ((Znth i (Znth (k) (rows) ((@nil Z))) 0) <> 0) ”
+  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <= 122) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 97) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) > 90) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) >= 65) ”
+  &&  “ ((Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0) <> 0) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < (Zlength ((Znth (k) (rows) ((@nil Z)))))) ”
+  &&  “ (i < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < dict_size_pre) ”
-  &&  “ (0 <= dict_size_pre) ”
-  &&  “ (dict_size_pre <= 100) ”
-  &&  “ ((Zlength (rows)) = dict_size_pre) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < dict_size_pre)) -> (((0 < (Zlength ((Znth (r) (rows) ((@nil Z)))))) /\ ((Zlength ((Znth (r) (rows) ((@nil Z))))) <= 100)) /\ ((Znth (((Zlength ((Znth (r) (rows) ((@nil Z))))) - 1 )) ((Znth (r) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (r_2: Z), forall (i0: Z), (((((0 <= r_2) /\ (r_2 < dict_size_pre)) /\ (0 <= i0)) /\ (i0 < ((Zlength ((Znth (r_2) (rows) ((@nil Z))))) - 1 ))) -> ((Znth (i0) ((Znth (r_2) (rows) ((@nil Z)))) (0)) <> 0)) ”
+  &&  “ (k < dict_size) ”
+  &&  “ (0 <= dict_size) ”
+  &&  “ (dict_size <= 100) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) = 0))) ”
+  &&  “ forall (r : Z), forall (i0 : Z), (((((0 <= r) /\ (r < dict_size)) /\ (0 <= i0)) /\ (i0 < (((@Zlength Z) (((@Znth (@list Z)) (r) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i0) (((@Znth (@list Z)) (r) (rows) ((@nil Z)))) (0)) <> 0)) ”
   &&  “ (0 <= islower) ”
   &&  “ (islower <= 1) ”
   &&  “ (0 <= isupper) ”
   &&  “ (isupper <= 1) ”
-  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i (Znth (k) (rows) ((@nil Z))) 0))
-  **  (CharArray.missing_i row_ptr i 0 (Zlength ((Znth (k) (rows) ((@nil Z))))) (Znth (k) (rows) ((@nil Z))) )
-  **  (CharPtrArray2.missing_i keys_pre dict_size_pre k row_ptr rows )
-  **  (((keys_pre + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  &&  (((row_ptr + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@Znth (@list Z)) (k) (rows) ((@nil Z))) 0))
+  **  (CharArray.missing_i row_ptr i 0 ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) ((@Znth (@list Z)) (k) (rows) ((@nil Z))) )
+  **  (CharPtrArray2.missing_i keys dict_size k row_ptr rows )
+  **  (((keys + (k * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Module Type VC_Correct.

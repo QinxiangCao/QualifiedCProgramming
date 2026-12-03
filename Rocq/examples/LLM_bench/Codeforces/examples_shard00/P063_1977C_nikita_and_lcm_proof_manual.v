@@ -9,7 +9,7 @@ Lemma proof_of_gcdll_entail_wit_2_split_goal_1 : gcdll_entail_wit_2_split_goal_1
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdValue in *.
-  transitivity (Z.gcd a b).
+  transitivity (Z.gcd a_2 b_2).
   - apply gcd_mod_step_nonnegative__gcd_arithmetic; lia.
   - exact PreH5.
 Qed.
@@ -17,14 +17,14 @@ Qed.
 Lemma proof_of_gcdll_entail_wit_2_split_goal_2 : gcdll_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos a b ltac:(lia) ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos a_2 b_2 ltac:(lia) ltac:(lia)) as Hrem.
   lia.
 Qed.
 
 Lemma proof_of_gcdll_entail_wit_2_split_goal_3 : gcdll_entail_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos a b ltac:(lia) ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos a_2 b_2 ltac:(lia) ltac:(lia)) as Hrem.
   lia.
 Qed.
 
@@ -39,7 +39,7 @@ Qed.
 Lemma proof_of_gcdll_return_wit_1_split_goal_1 : gcdll_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst b.
+  subst b_2.
   unfold GcdValue in *.
   rewrite Z.gcd_0_r in PreH5.
   rewrite Z.abs_eq in PreH5 by lia.
@@ -57,17 +57,17 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdValue in PreH8.
   subst g.
-  destruct (gcd_positive_bounds__lcm_cap_contract a_pre b_pre PreH4 PreH6)
+  destruct (gcd_positive_bounds__lcm_cap_contract a b PreH4 PreH6)
     as [Hg_pos [Hg_le_b Hg_div_a]].
-  assert (Hg_le_a : Z.gcd a_pre b_pre <= a_pre).
+  assert (Hg_le_a : Z.gcd a b <= a).
   { apply Z.divide_pos_le; [lia | exact Hg_div_a]. }
-  assert (Hquot_pos : 0 < a_pre ÷ Z.gcd a_pre b_pre).
+  assert (Hquot_pos : 0 < a ÷ Z.gcd a b).
   { rewrite Z.quot_div_exact; [apply Z.div_str_pos; lia | lia | exact Hg_div_a]. }
   assert (Hmul :
-    (a_pre ÷ Z.gcd a_pre b_pre) * b_pre <=
-    (cap_pre ÷ b_pre) * b_pre).
+    (a ÷ Z.gcd a b) * b <=
+    (cap ÷ b) * b).
   { apply Z.mul_le_mono_nonneg_r; lia. }
-  pose proof (Z.mul_quot_le cap_pre b_pre ltac:(lia) ltac:(lia)) as Hfloor.
+  pose proof (Z.mul_quot_le cap b ltac:(lia) ltac:(lia)) as Hfloor.
   dump_pre_spatial.
   lia.
 Qed.
@@ -77,11 +77,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdValue in PreH8.
   subst g.
-  destruct (gcd_positive_bounds__lcm_cap_contract a_pre b_pre PreH4 PreH6)
+  destruct (gcd_positive_bounds__lcm_cap_contract a b PreH4 PreH6)
     as [Hg_pos [Hg_le_b Hg_div_a]].
-  assert (Hg_le_a : Z.gcd a_pre b_pre <= a_pre).
+  assert (Hg_le_a : Z.gcd a b <= a).
   { apply Z.divide_pos_le; [lia | exact Hg_div_a]. }
-  assert (Hquot_pos : 0 < a_pre ÷ Z.gcd a_pre b_pre).
+  assert (Hquot_pos : 0 < a ÷ Z.gcd a b).
   { rewrite Z.quot_div_exact; [apply Z.div_str_pos; lia | lia | exact Hg_div_a]. }
   dump_pre_spatial.
   nia.
@@ -99,7 +99,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdValue in PreH1.
   subst retval.
-  destruct (gcd_positive_bounds__lcm_cap_contract a_pre b_pre PreH4 PreH6)
+  destruct (gcd_positive_bounds__lcm_cap_contract a b PreH4 PreH6)
     as [Hg_pos [Hg_le_b Hg_div_a]].
   exact Hg_le_b.
 Qed.
@@ -109,7 +109,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdValue in PreH1.
   subst retval.
-  destruct (gcd_positive_bounds__lcm_cap_contract a_pre b_pre PreH4 PreH6)
+  destruct (gcd_positive_bounds__lcm_cap_contract a b PreH4 PreH6)
     as [Hg_pos [Hg_le_b Hg_div_a]].
   exact Hg_pos.
 Qed.
@@ -127,8 +127,8 @@ Proof.
   unfold GcdValue in PreH9.
   subst g.
   unfold LcmCapValue.
-  rewrite (lcm_as_gcd_quotient_product__lcm_cap_contract a_pre b_pre PreH5 PreH7).
-  destruct (Z.leb ((a_pre ÷ Z.gcd a_pre b_pre) * b_pre) cap_pre) eqn:Hle.
+  rewrite (lcm_as_gcd_quotient_product__lcm_cap_contract a b PreH5 PreH7).
+  destruct (Z.leb ((a ÷ Z.gcd a b) * b) cap) eqn:Hle.
   - apply Z.leb_le in Hle. lia.
   - reflexivity.
 Qed.
@@ -145,8 +145,8 @@ Proof.
   unfold GcdValue in PreH9.
   subst g.
   unfold LcmCapValue.
-  rewrite (lcm_as_gcd_quotient_product__lcm_cap_contract a_pre b_pre PreH5 PreH7).
-  destruct (Z.leb ((a_pre ÷ Z.gcd a_pre b_pre) * b_pre) cap_pre) eqn:Hle.
+  rewrite (lcm_as_gcd_quotient_product__lcm_cap_contract a b PreH5 PreH7).
+  destruct (Z.leb ((a ÷ Z.gcd a b) * b) cap) eqn:Hle.
   - reflexivity.
   - apply Z.leb_gt in Hle. lia.
 Qed.
@@ -156,11 +156,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdValue in PreH9.
   subst g.
-  destruct (gcd_positive_bounds__lcm_cap_contract a_pre b_pre PreH5 PreH7)
+  destruct (gcd_positive_bounds__lcm_cap_contract a b PreH5 PreH7)
     as [Hg_pos [Hg_le_b Hg_div_a]].
-  assert (Hg_le_a : Z.gcd a_pre b_pre <= a_pre).
+  assert (Hg_le_a : Z.gcd a b <= a).
   { apply Z.divide_pos_le; [lia | exact Hg_div_a]. }
-  assert (Hquot_pos : 0 < a_pre ÷ Z.gcd a_pre b_pre).
+  assert (Hquot_pos : 0 < a ÷ Z.gcd a b).
   { rewrite Z.quot_div_exact; [apply Z.div_str_pos; lia | lia | exact Hg_div_a]. }
   nia.
 Qed.
@@ -178,10 +178,10 @@ Proof.
   unfold GcdValue in PreH8.
   subst g.
   unfold LcmCapValue.
-  rewrite (lcm_as_gcd_quotient_product__lcm_cap_contract a_pre b_pre PreH4 PreH6).
-  pose proof (Z.mul_succ_quot_gt cap_pre b_pre ltac:(lia) ltac:(lia)) as Hnext.
-  assert (Hproduct : cap_pre < (a_pre ÷ Z.gcd a_pre b_pre) * b_pre) by nia.
-  destruct (Z.leb ((a_pre ÷ Z.gcd a_pre b_pre) * b_pre) cap_pre) eqn:Hle.
+  rewrite (lcm_as_gcd_quotient_product__lcm_cap_contract a b PreH4 PreH6).
+  pose proof (Z.mul_succ_quot_gt cap b ltac:(lia) ltac:(lia)) as Hnext.
+  assert (Hproduct : cap < (a ÷ Z.gcd a b) * b) by nia.
+  destruct (Z.leb ((a ÷ Z.gcd a b) * b) cap) eqn:Hle.
   - apply Z.leb_le in Hle. lia.
   - reflexivity.
 Qed.
@@ -253,39 +253,33 @@ Proof.
   tauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  assumption.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_1_split_goal_1 : solver_entail_wit_3_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst original.
-  assert (Hcopied_len : Zlength copied_2 = i).
+  assert (Hcopied_len : Zlength copied = i).
   { unfold CopyMaxState in PreH12.
     destruct PreH12 as [Hcopied _].
     rewrite Hcopied.
     rewrite Zlength_sublist by lia.
     lia. }
   assert (Hlast :
-    Znth (i - 0) (copied_2 ++ (Znth i input_values 0 :: nil)) 0 =
+    Znth (i - 0) (copied ++ (Znth i input_values 0 :: nil)) 0 =
       Znth i input_values 0).
   { rewrite Z.sub_0_r.
     rewrite app_Znth2 by lia.
     rewrite Hcopied_len, Z.sub_diag.
     reflexivity. }
   rewrite Hlast.
-  apply (copy_max_state_step_high__copy_loop input_values copied_2 i mx);
+  apply (copy_max_state_step_high__copy_loop input_values copied i mx);
     try assumption; lia.
 Qed.
 
@@ -293,7 +287,7 @@ Lemma proof_of_solver_entail_wit_3_1_split_goal_2 : solver_entail_wit_3_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst original.
-  assert (Hcopied_len : Zlength copied_2 = i).
+  assert (Hcopied_len : Zlength copied = i).
   { unfold CopyMaxState in PreH12.
     destruct PreH12 as [Hcopied _].
     rewrite Hcopied.
@@ -318,14 +312,14 @@ Lemma proof_of_solver_entail_wit_3_2_split_goal_1 : solver_entail_wit_3_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst original.
-  assert (Hcopied_len : Zlength copied_2 = i).
+  assert (Hcopied_len : Zlength copied = i).
   { unfold CopyMaxState in PreH12.
     destruct PreH12 as [Hcopied _].
     rewrite Hcopied.
     rewrite Zlength_sublist by lia.
     lia. }
   assert (Hlast :
-    Znth (i - 0) (copied_2 ++ (Znth i input_values 0 :: nil)) 0 =
+    Znth (i - 0) (copied ++ (Znth i input_values 0 :: nil)) 0 =
       Znth i input_values 0).
   { rewrite Z.sub_0_r.
     rewrite app_Znth2 by lia.
@@ -347,10 +341,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hfinished : finished_i = n_pre) by lia.
+  assert (Hfinished : finished_i = n) by lia.
   destruct (copy_max_state_complete__copy_exit
     original copied finished_i mx ltac:(lia) ltac:(lia) PreH11
-    ltac:(intros k Hk; apply PreH6; lia)) as (_ & _ & _ & Hmx).
+    ltac:(intros pos_idx Hpos; apply PreH6; lia)) as (_ & _ & _ & Hmx).
   unfold LcmPrefixState.
   exists 1.
   split.
@@ -363,7 +357,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hfinished : finished_i = n_pre) by lia.
+  assert (Hfinished : finished_i = n) by lia.
   subst finished_i.
   subst original.
   exact PreH11.
@@ -374,7 +368,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (copy_max_state_complete__copy_exit
     original copied finished_i mx ltac:(lia) ltac:(lia) PreH11
-    ltac:(intros k Hk; apply PreH6; lia)) as (_ & _ & _ & Hmx).
+    ltac:(intros pos_idx Hpos; apply PreH6; lia)) as (_ & _ & _ & Hmx).
   exact Hmx.
 Qed.
 
@@ -383,7 +377,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (copy_max_state_complete__copy_exit
     original copied finished_i mx ltac:(lia) ltac:(lia) PreH11
-    ltac:(intros k Hk; apply PreH6; lia)) as (_ & _ & Hcopied_bounds & _).
+    ltac:(intros pos_idx Hpos; apply PreH6; lia)) as (_ & _ & Hcopied_bounds & _).
   apply Hcopied_bounds.
   lia.
 Qed.
@@ -391,18 +385,21 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_5 : solver_entail_wit_4_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  assumption.
-Qed.
-
-Lemma proof_of_solver_entail_wit_4_split_goal_6 : solver_entail_wit_4_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
   destruct (copy_max_state_complete__copy_exit
     original copied finished_i mx ltac:(lia) ltac:(lia) PreH11
-    ltac:(intros k Hk; apply PreH6; lia)) as (_ & Hcopied_length & _).
+    ltac:(intros pos_idx Hpos; apply PreH6; lia)) as (_ & Hcopied_length & _).
   lia.
 Qed.
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
@@ -412,7 +409,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
@@ -431,17 +427,17 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   subst original.
   eapply (full_lcm_outside_array_spec__lcm_prefix
-            input_values copied n_pre mx_2 all); eassumption.
+            input_values copied n mx_2 all); eassumption.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   exact PreH17.
 Qed.
@@ -456,9 +452,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_7_split_goal_1 : solver_entail_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
-  subst mx_2.
+  subst all.
   exact PreH19.
 Qed.
 
@@ -468,19 +464,15 @@ Proof.
   eapply permutation_preserves_pointwise_bounds__lcm_prefix; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_3 : solver_entail_wit_7_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal_1.
@@ -490,49 +482,24 @@ Proof.
   apply divisor_best_initial__divisor_init.
 Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_2 : solver_entail_wit_8_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_3 : solver_entail_wit_8_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9. assumption.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_3.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_split_goal_1 : solver_entail_wit_9_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH18. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_9_split_goal_2 : solver_entail_wit_9_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH17. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_2.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_10_split_goal_1 : solver_entail_wit_10_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst all_3.
+  subst mx_2.
   assert (Hz : z = 0 \/ z = 1) by lia.
   destruct Hz as [-> | ->].
   - rewrite Znth0_cons.
@@ -548,19 +515,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_10_split_goal_2 : solver_entail_wit_10_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH20. assumption.
-Qed.
-
-Lemma proof_of_solver_entail_wit_10_split_goal_3 : solver_entail_wit_10_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH19. assumption.
-Qed.
-
-Lemma proof_of_solver_entail_wit_10_split_goal_4 : solver_entail_wit_10_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  subst all_3.
+  subst mx_2.
   assert (Hz : z = 0 \/ z = 1) by lia.
   destruct Hz as [-> | ->].
   - rewrite Znth0_cons. lia.
@@ -571,10 +526,10 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_split_goal_5 : solver_entail_wit_10_split_goal_5.
+Lemma proof_of_solver_entail_wit_10_split_goal_3 : solver_entail_wit_10_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst all_3.
+  subst mx_2.
   assert (Hz : z = 0 \/ z = 1) by lia.
   destruct Hz as [-> | ->].
   - rewrite Znth0_cons.
@@ -588,10 +543,10 @@ Proof.
     exact Hhigh.
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_split_goal_6 : solver_entail_wit_10_split_goal_6.
+Lemma proof_of_solver_entail_wit_10_split_goal_4 : solver_entail_wit_10_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst all_3.
+  subst mx_2.
   assert (Hz : z = 0 \/ z = 1) by lia.
   destruct Hz as [-> | ->].
   - rewrite Znth0_cons. exact PreH11.
@@ -602,6 +557,16 @@ Proof.
     exact Hlow.
 Qed.
 
+
+
+
+
+
+
+
+
+
+
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof.
   aggressive_pre_process.
@@ -609,8 +574,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_10_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_10_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_1_split_goal_1 : solver_entail_wit_11_1_split_goal_1.
@@ -712,14 +675,19 @@ Proof.
       rewrite Z.quot_div_nonneg in H by lia
   end.
   try subst original.
-  try subst all_3.
+  try subst mx_2.
   assert (Hperm : Permutation input_values sorted).
   { eapply copy_max_full_permutation__candidate_update; eauto. }
   assert (Hcandidate : DivisorCandidateCount input_values d count).
   { eapply (completed_scan_candidate__candidate_update
-      input_values sorted d i_2 present count l); eauto; lia. }
+      input_values sorted d i_2 present count l).
+    - exact Hperm.
+    - lia.
+    - exact PreH3.
+    - exact PreH2.
+    - exact PreH39. }
   apply (divisor_best_add_score__candidate_update
-    input_values mx_4 q_2 z d ans_3 count).
+    input_values mx_5 q_3 z_2 d ans_3 count).
   - lia.
   - exact PreH17.
   - exact PreH16.
@@ -747,16 +715,26 @@ Proof.
       rewrite Z.quot_div_nonneg in H by lia
   end.
   try subst original.
-  try subst all_3.
+  try subst mx_2.
   assert (Hperm : Permutation input_values sorted).
   { eapply copy_max_full_permutation__candidate_update; eauto. }
   assert (Hineligible : forall score,
     ~ DivisorCandidateCount input_values d score).
   { eapply (completed_scan_l_ineligible__candidate_update
-      input_values sorted d i_2 present count l); eauto; lia. }
+      input_values sorted d i_2 present count l).
+    - exact Hperm.
+    - lia.
+    - exact PreH2.
+    - exact PreH1.
+    - exact PreH38. }
   eapply (divisor_best_skip_score__candidate_update
-    input_values mx_4 q_2 z d ans_2); eauto; try lia.
-  intros score Hscore. exfalso. eapply Hineligible. exact Hscore.
+    input_values mx_5 q_3 z_2 d ans_3).
+  - lia.
+  - exact PreH16.
+  - exact PreH15.
+  - exact PreH19.
+  - exact PreH37.
+  - intros score Hscore. exfalso. eapply Hineligible. exact Hscore.
 Qed.
 
 Lemma proof_of_solver_entail_wit_12_2 : solver_entail_wit_12_2.
@@ -777,16 +755,25 @@ Proof.
       rewrite Z.quot_div_nonneg in H by lia
   end.
   try subst original.
-  try subst all_3.
+  try subst mx_2.
   assert (Hperm : Permutation input_values sorted).
   { eapply copy_max_full_permutation__candidate_update; eauto. }
   assert (Hineligible : forall score,
     ~ DivisorCandidateCount input_values d score).
   { eapply (completed_scan_present_ineligible__candidate_update
-      input_values sorted d i_2 present count l); eauto; lia. }
+      input_values sorted d i_2 present count l).
+    - exact Hperm.
+    - lia.
+    - exact PreH1.
+    - exact PreH37. }
   eapply (divisor_best_skip_score__candidate_update
-    input_values mx_4 q_2 z d ans_2); eauto; try lia.
-  intros score Hscore. exfalso. eapply Hineligible. exact Hscore.
+    input_values mx_5 q_3 z_2 d ans_3).
+  - lia.
+  - exact PreH15.
+  - exact PreH14.
+  - exact PreH18.
+  - exact PreH36.
+  - intros score Hscore. exfalso. eapply Hineligible. exact Hscore.
 Qed.
 
 Lemma proof_of_solver_entail_wit_12_3 : solver_entail_wit_12_3.
@@ -807,15 +794,25 @@ Proof.
       rewrite Z.quot_div_nonneg in H by lia
   end.
   try subst original.
-  try subst all_3.
+  try subst mx_2.
   assert (Hperm : Permutation input_values sorted).
   { eapply copy_max_full_permutation__candidate_update; eauto. }
   assert (Hcandidate : DivisorCandidateCount input_values d count).
   { eapply (completed_scan_candidate__candidate_update
-      input_values sorted d i_2 present count l); eauto; lia. }
+      input_values sorted d i_2 present count l).
+    - exact Hperm.
+    - lia.
+    - exact PreH3.
+    - exact PreH2.
+    - exact PreH39. }
   eapply (divisor_best_skip_score__candidate_update
-    input_values mx_4 q_2 z d ans_2); eauto; try lia.
-  intros score Hscore.
+    input_values mx_5 q_3 z_2 d ans_3).
+  - lia.
+  - exact PreH17.
+  - exact PreH16.
+  - exact PreH20.
+  - exact PreH38.
+  - intros score Hscore.
   assert (score = count).
   { eapply divisor_candidate_count_unique__candidate_update; eauto. }
   lia.
@@ -834,7 +831,7 @@ Proof.
   {
     unfold CopyMaxState in PreH18.
     destruct PreH18 as [Hcopied _].
-    rewrite (sublist_self original n_pre PreH3) in Hcopied.
+    rewrite (sublist_self original n PreH3) in Hcopied.
     exact Hcopied.
   }
   assert (Hfull : LeastCommonOfChosen original
@@ -863,9 +860,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_1_split_goal_1 : solver_entail_wit_14_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst original. subst all_2.
+  subst original. subst mx_2.
   apply (divisor_best_advance_dividing__outer_transition
-           input_values mx_3 q z ans).
+           input_values mx_4 q_2 z ans_2).
   - exact PreH11.
   - exact PreH13.
   - exact PreH14.
@@ -888,7 +885,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_2_split_goal_1 : solver_entail_wit_14_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst original. subst all_2.
+  subst original. subst mx_2.
   apply (divisor_best_advance_nondividing__outer_transition
            input_values mx_3 q ans).
   - exact PreH12.
@@ -930,7 +927,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (copy_max_full_upper__lcm_prefix
-       original copied n_pre mx i ltac:(lia) PreH23) as Hupper.
+       original copied n mx_2 i ltac:(lia) PreH23) as Hupper.
   dump_pre_spatial.
   exact Hupper.
 Qed.
@@ -944,10 +941,10 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_18_pure_split_goal_1 : solver_partial_solve_wit_18_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(assumption).
-  specialize (PreH55 i ltac:(lia)).
+  specialize (PreH55 i_2 ltac:(lia)).
   destruct PreH55 as [Hvalue_pos _].
   pose proof (positive_divisor_le__divisor_scan
-    (Znth i sorted 0) d Hvalue_pos PreH42 PreH23) as [_ Hle].
+    (Znth i_2 sorted 0) d Hvalue_pos PreH42 PreH23) as [_ Hle].
   dump_pre_spatial.
   exact Hle.
 Qed.

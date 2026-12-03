@@ -84,27 +84,26 @@ example (x value : Int) :
     store_int Arch32 BigEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr_int Arch32 x ∧ value <= Int.max_signed ∧
-            value >= Int.min_signed))
-        (store_4byte BigEndian TestRules x value) := rfl
+          (valid_object Arch32 x 4 4 ∧ valid_signed_value 4 value))
+        (store_bytes_Z BigEndian TestRules x 4 value) := rfl
 
 example (x value : Int) :
     store_ptr Arch32 BigEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr Arch32 x ∧ valid_ptr_value Arch32 value))
-        (store_4byte BigEndian TestRules x value) := rfl
+          (valid_object Arch32 x 4 4 ∧ valid_ptr_value Arch32 value))
+        (store_bytes_Z BigEndian TestRules x 4 value) := rfl
 
 example (x value : Int) (P : TestRules.expr)
-    (hGuard : isvalidptr Arch32 x ∧ valid_ptr_value Arch32 value)
+    (hGuard : valid_object Arch32 x 4 4 ∧ valid_ptr_value Arch32 value)
     (hRule : store_ptr Arch32 BigEndian TestRules x value |-- P) :
-    store_4byte BigEndian TestRules x value |-- P := by
+    store_bytes_Z BigEndian TestRules x 4 value |-- P := by
   sep_apply hRule
   simpl_auto
 
 example (x value : Int)
-    (hGuard : isvalidptr Arch32 x ∧ valid_ptr_value Arch32 value) :
-    store_4byte BigEndian TestRules x value |--
+    (hGuard : valid_object Arch32 x 4 4 ∧ valid_ptr_value Arch32 value) :
+    store_bytes_Z BigEndian TestRules x 4 value |--
       store_ptr Arch32 BigEndian TestRules x value := by
   entailer!
 
@@ -138,21 +137,20 @@ example (x value : Int) :
     store_int Arch32 LittleEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr_int Arch32 x ∧ value <= Int.max_signed ∧
-            value >= Int.min_signed))
-        (store_4byte LittleEndian TestRules x value) := rfl
+          (valid_object Arch32 x 4 4 ∧ valid_signed_value 4 value))
+        (store_bytes_Z LittleEndian TestRules x 4 value) := rfl
 
 example (x value : Int) :
     store_ptr Arch32 LittleEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr Arch32 x ∧ valid_ptr_value Arch32 value))
-        (store_4byte LittleEndian TestRules x value) := rfl
+          (valid_object Arch32 x 4 4 ∧ valid_ptr_value Arch32 value))
+        (store_bytes_Z LittleEndian TestRules x 4 value) := rfl
 
 example (x value : Int) (P : TestRules.expr)
-    (hGuard : isvalidptr Arch32 x ∧ valid_ptr_value Arch32 value)
+    (hGuard : valid_object Arch32 x 4 4 ∧ valid_ptr_value Arch32 value)
     (hRule : store_ptr Arch32 LittleEndian TestRules x value |-- P) :
-    store_4byte LittleEndian TestRules x value |-- P := by
+    store_bytes_Z LittleEndian TestRules x 4 value |-- P := by
   sep_apply hRule
   simpl_auto
 
@@ -186,21 +184,20 @@ example (x value : Int) :
     store_int Arch64 BigEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr_int Arch64 x ∧ value <= Int.max_signed ∧
-            value >= Int.min_signed))
-        (store_4byte BigEndian TestRules x value) := rfl
+          (valid_object Arch64 x 4 4 ∧ valid_signed_value 4 value))
+        (store_bytes_Z BigEndian TestRules x 4 value) := rfl
 
 example (x value : Int) :
     store_ptr Arch64 BigEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr Arch64 x ∧ valid_ptr_value Arch64 value))
-        (store_8byte BigEndian TestRules x value) := rfl
+          (valid_object Arch64 x 8 8 ∧ valid_ptr_value Arch64 value))
+        (store_bytes_Z BigEndian TestRules x 8 value) := rfl
 
 example (x value : Int) (P : TestRules.expr)
-    (hGuard : isvalidptr Arch64 x ∧ valid_ptr_value Arch64 value)
+    (hGuard : valid_object Arch64 x 8 8 ∧ valid_ptr_value Arch64 value)
     (hRule : store_ptr Arch64 BigEndian TestRules x value |-- P) :
-    store_8byte BigEndian TestRules x value |-- P := by
+    store_bytes_Z BigEndian TestRules x 8 value |-- P := by
   sep_apply hRule
   simpl_auto
 
@@ -234,33 +231,31 @@ example (x value : Int) :
     store_int Arch64 LittleEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr_int Arch64 x ∧ value <= Int.max_signed ∧
-            value >= Int.min_signed))
-        (store_4byte LittleEndian TestRules x value) := rfl
+          (valid_object Arch64 x 4 4 ∧ valid_signed_value 4 value))
+        (store_bytes_Z LittleEndian TestRules x 4 value) := rfl
 
 example (x value : Int) :
     store_ptr Arch64 LittleEndian TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (isvalidptr Arch64 x ∧ valid_ptr_value Arch64 value))
-        (store_8byte LittleEndian TestRules x value) := rfl
+          (valid_object Arch64 x 8 8 ∧ valid_ptr_value Arch64 value))
+        (store_bytes_Z LittleEndian TestRules x 8 value) := rfl
 
 example (x value : Int) (P : TestRules.expr)
-    (hGuard : isvalidptr Arch64 x ∧ valid_ptr_value Arch64 value)
+    (hGuard : valid_object Arch64 x 8 8 ∧ valid_ptr_value Arch64 value)
     (hRule : store_ptr Arch64 LittleEndian TestRules x value |-- P) :
-    store_8byte LittleEndian TestRules x value |-- P := by
+    store_bytes_Z LittleEndian TestRules x 8 value |-- P := by
   sep_apply hRule
   simpl_auto
 
 example (xi vi xp vp : Int) (P : TestRules.expr)
-    (hInt : isvalidptr_int Arch64 xi ∧ vi <= Int.max_signed ∧
-      vi >= Int.min_signed)
-    (hPtr : isvalidptr Arch64 xp ∧ valid_ptr_value Arch64 vp)
+    (hInt : valid_object Arch64 xi 4 4 ∧ valid_signed_value 4 vi)
+    (hPtr : valid_object Arch64 xp 8 8 ∧ valid_ptr_value Arch64 vp)
     (hRule :
       store_int Arch64 LittleEndian TestRules xi vi **
           store_ptr Arch64 LittleEndian TestRules xp vp |-- P) :
-    store_4byte LittleEndian TestRules xi vi **
-        store_8byte LittleEndian TestRules xp vp |-- P := by
+    store_bytes_Z LittleEndian TestRules xi 4 vi **
+        store_bytes_Z LittleEndian TestRules xp 8 vp |-- P := by
   sep_apply hRule
   simpl_auto
 
@@ -350,7 +345,56 @@ example (P Q R S : TestRules.expr) (h : P |-- Q) (hRS : R |-- S) :
     P ** R |-- Q ** S := by
   Goal_apply_finish h
 
-#print axioms DerivedPredSig.ptr_size_32_or_64
+#print axioms DerivedPredSig.ptr_align_power_two
 #print axioms DerivedPredSig.store_ptr
 
 end CommonAssertionArchTests
+
+namespace CommonAssertionGenericContracts
+open SimpleC.SL.CArch SimpleC.SL.CommonAssertion SimpleC.SL.CommonAssertion.DerivedPredSig
+private def Arch24 : CArchSig where
+  ptr_size := 3
+  ptr_align := 2
+  addr_max_unsigned := 65535
+  ptr_size_pos := by decide
+  ptr_align_power_two := ⟨1, rfl⟩
+  addr_max_unsigned_nonneg := by decide
+  addr_max_unsigned_fits_ptr := by decide
+
+example (C : SeparationLogicSig) (E : CEndianSig) (x v : Int) :
+    store_ptr Arch24 E C x v = C.andp
+      (C.coq_prop (valid_object Arch24 x 3 2 ∧ valid_ptr_value Arch24 v))
+      (store_bytes_Z E C x 3 v) := rfl
+
+example (v : Int) : ¬valid_signed_value 0 v := by
+  change ¬((0 : Int) ≤ v ∧ v < 0)
+  omega
+example (v : Int) : valid_unsigned_value 0 v ↔ v = 0 := by
+  change (0 ≤ v ∧ v < 1) ↔ v = 0
+  omega
+
+example (C : SeparationLogicSig) (P Q R : C.expr) :
+    C.derivable1 (C.iter_sepcon [P, Q, R]) (C.sepcon Q (C.iter_sepcon [P, R])) :=
+  C.iter_sepcon_split_remove_nth 1 [P, Q, R] C.emp (by simp)
+
+example (C : SeparationLogicSig) (P Q R S : C.expr) :
+    C.derivable1 (C.sepcon S (C.iter_sepcon [P, R])) (C.iter_sepcon [P, S, R]) :=
+  C.iter_sepcon_merge_remove_Znth 1 [P, Q, R] S (by change (0 : Int) ≤ 1 ∧ 1 < 3; omega)
+-- Both spellings of an uninitialized byte region retain their byte-count
+-- identity while concrete pointer widths can reduce inside that argument.
+example (C : SeparationLogicSig) (x : Int) :
+    C.derivable1
+      (undef_store_bytes C x (SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
+        SimpleC.SL.CNotation.FET_ptr).toNat)
+      (store_bytes_noninit C x 4) := by
+  letI : SacContext := ⟨C⟩
+  cancel
+
+example (C : SeparationLogicSig) (x : Int) :
+    C.derivable1 (store_bytes_noninit C x 4)
+      (undef_store_bytes C x (SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
+        SimpleC.SL.CNotation.FET_ptr).toNat) := by
+  letI : SacContext := ⟨C⟩
+  cancel
+
+end CommonAssertionGenericContracts

@@ -3,7 +3,7 @@ Import naive_C_Rules.
 Local Open Scope sac.
 
 Definition ptr_array2_strategy1 :=
-  forall (i : Z) (n : Z) (__default_app1_Z : (@list Z)) (p : Z) (rows : (@list (@list Z))),
+  forall (i : Z) (n : Z) (p : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -15,7 +15,7 @@ Definition ptr_array2_strategy1 :=
       TT &&
       emp **
       ((CharPtrArray2.missing_i p n i row_ptr rows)) **
-      ((CharArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)))
+      ((CharArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant)))
       ) ** (
       ALL (v : Z),
         TT &&
@@ -63,13 +63,13 @@ Definition ptr_array2_strategy5 :=
     ).
 
 Definition ptr_array2_strategy2 :=
-  forall (i : Z) (n : Z) (rows : (@list (@list Z))) (__default_app1_Z : (@list Z)) (row_ptr : Z) (p : Z),
+  forall (i : Z) (n : Z) (rows : (@list (@list Z))) (row_ptr : Z) (p : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((CharPtrArray2.missing_i p n i row_ptr rows)) **
-    ((CharArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z))) **
+    ((CharArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant))) **
     ((poly_store FET_ptr (p + (i * sizeof(PTR))) row_ptr))
     |--
     (

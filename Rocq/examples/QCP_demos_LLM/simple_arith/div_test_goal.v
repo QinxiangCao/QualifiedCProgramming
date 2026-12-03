@@ -6,64 +6,64 @@ Local Open Scope sac.
 (*----- Function div_test -----*)
 
 Definition div_test_safety_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (INT_MIN < a_pre)) (PreH2 : (a_pre <= INT_MAX)) (PreH3 : (INT_MIN < b_pre)) (PreH4 : (b_pre <= INT_MAX)) (PreH5 : (INT_MIN < c_pre)) (PreH6 : (c_pre <= INT_MAX)),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (INT_MIN < a)) (PreH2 : (a <= INT_MAX)) (PreH3 : (INT_MIN < b)) (PreH4 : (b <= INT_MAX)) (PreH5 : (INT_MIN < c)) (PreH6 : (c <= INT_MAX)),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "c" ) )) # Int  |-> c)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition div_test_safety_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre = 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c = 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "c" ) )) # Int  |-> c)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition div_test_safety_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre <> 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c <> 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
   ((( &( "d" ) )) # Int64  |->_)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "c" ) )) # Int  |-> c)
 |--
-  “ (((a_pre * b_pre ) <> (INT64_MIN)) \/ (c_pre <> (-1))) ”
-  &&  “ (c_pre <> 0) ”
+  “ (((a * b ) <> (INT64_MIN)) \/ (c <> (-1))) ”
+  &&  “ (c <> 0) ”
 .
 
 Definition div_test_safety_wit_4 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre <> 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c <> 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
   ((( &( "d" ) )) # Int64  |->_)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "c" ) )) # Int  |-> c)
 |--
-  “ ((a_pre * b_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (a_pre * b_pre )) ”
+  “ ((a * b ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (a * b )) ”
 .
 
 Definition div_test_safety_wit_5 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre <> 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
-  ((( &( "d" ) )) # Int64  |-> ((a_pre * b_pre ) ÷ c_pre ))
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c <> 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
+  ((( &( "d" ) )) # Int64  |-> ((a * b ) ÷ c ))
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "c" ) )) # Int  |-> c)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition div_test_safety_wit_6 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) < 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
-  ((( &( "d" ) )) # Int64  |-> ((a_pre * b_pre ) ÷ c_pre ))
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "c" ) )) # Int  |-> c_pre)
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) < 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
+  ((( &( "d" ) )) # Int64  |-> ((a * b ) ÷ c ))
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "c" ) )) # Int  |-> c)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -71,65 +71,65 @@ forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) <
 
 Definition div_test_return_wit_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) >= 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) >= 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
   TT && emp 
 |--
-  “ (((a_pre * b_pre ) ÷ c_pre ) = (Pos_Div ((a_pre * b_pre )) (c_pre) (0))) ”
+  “ (((a * b ) ÷ c ) = (Pos_Div ((a * b )) (c) (0))) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) >= 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) >= 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
   TT && emp 
 |--
-  “ (((a_pre * b_pre ) ÷ c_pre ) = (Pos_Div ((a_pre * b_pre )) (c_pre) (0))) ”
+  “ (((a * b ) ÷ c ) = (Pos_Div ((a * b )) (c) (0))) ”
   &&  emp
 ).
 
 Definition div_test_return_wit_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) >= 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
-  (((a_pre * b_pre ) ÷ c_pre ) = (Pos_Div ((a_pre * b_pre )) (c_pre) (0)))
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) >= 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
+  (((a * b ) ÷ c ) = (Pos_Div ((a * b )) (c) (0)))
 .
 
 Definition div_test_return_wit_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) < 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) < 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
   TT && emp 
 |--
-  “ (0 = (Pos_Div ((a_pre * b_pre )) (c_pre) (0))) ”
+  “ (0 = (Pos_Div ((a * b )) (c) (0))) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) < 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) < 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
   TT && emp 
 |--
-  “ (0 = (Pos_Div ((a_pre * b_pre )) (c_pre) (0))) ”
+  “ (0 = (Pos_Div ((a * b )) (c) (0))) ”
   &&  emp
 ).
 
 Definition div_test_return_wit_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (((a_pre * b_pre ) ÷ c_pre ) < 0)) (PreH2 : (c_pre <> 0)) (PreH3 : (INT_MIN < a_pre)) (PreH4 : (a_pre <= INT_MAX)) (PreH5 : (INT_MIN < b_pre)) (PreH6 : (b_pre <= INT_MAX)) (PreH7 : (INT_MIN < c_pre)) (PreH8 : (c_pre <= INT_MAX)),
-  (0 = (Pos_Div ((a_pre * b_pre )) (c_pre) (0)))
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (((a * b ) ÷ c ) < 0)) (PreH2 : (c <> 0)) (PreH3 : (INT_MIN < a)) (PreH4 : (a <= INT_MAX)) (PreH5 : (INT_MIN < b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (INT_MIN < c)) (PreH8 : (c <= INT_MAX)),
+  (0 = (Pos_Div ((a * b )) (c) (0)))
 .
 
 Definition div_test_return_wit_3 :=
 (
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre = 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c = 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
   TT && emp 
 |--
-  “ (0 = (Pos_Div ((a_pre * b_pre )) (c_pre) (0))) ”
+  “ (0 = (Pos_Div ((a * b )) (c) (0))) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre = 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c = 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
   TT && emp 
 |--
-  “ (0 = (Pos_Div ((a_pre * b_pre )) (0) (0))) ”
+  “ (0 = (Pos_Div ((a * b )) (0) (0))) ”
   &&  emp
 ).
 
 Definition div_test_return_wit_3_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (c_pre: Z) (PreH1 : (c_pre = 0)) (PreH2 : (INT_MIN < a_pre)) (PreH3 : (a_pre <= INT_MAX)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (INT_MIN < c_pre)) (PreH7 : (c_pre <= INT_MAX)),
-  (0 = (Pos_Div ((a_pre * b_pre )) (0) (0)))
+forall (a: Z) (b: Z) (c: Z)  (PreH1 : (c = 0)) (PreH2 : (INT_MIN < a)) (PreH3 : (a <= INT_MAX)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (INT_MIN < c)) (PreH7 : (c <= INT_MAX)),
+  (0 = (Pos_Div ((a * b )) (0) (0)))
 .
 
 Module Type VC_Correct.

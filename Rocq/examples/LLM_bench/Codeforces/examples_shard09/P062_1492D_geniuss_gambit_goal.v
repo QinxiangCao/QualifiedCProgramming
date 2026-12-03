@@ -9,159 +9,159 @@ From SimpleC.StdLib Require Import string_strategy_proof.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (1 <= b_pre)) (PreH3 : (0 <= k_pre)) (PreH4 : (k_pre <= (a_pre + b_pre ))) (PreH5 : ((a_pre + b_pre ) <= 200000)),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z)  (PreH1 : (0 <= a)) (PreH2 : (1 <= b)) (PreH3 : (0 <= k)) (PreH4 : (k <= (a + b ))) (PreH5 : ((a + b ) <= 200000)),
   ((( &( "n" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
-  **  (CharArray.undef_full x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.undef_full y_pre ((a_pre + b_pre ) + 1 ) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (CharArray.undef_full x ((a + b ) + 1 ) )
+  **  (CharArray.undef_full y ((a + b ) + 1 ) )
 |--
-  “ ((a_pre + b_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (a_pre + b_pre )) ”
+  “ ((a + b ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (a + b )) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (1 <= b_pre)) (PreH3 : (0 <= k_pre)) (PreH4 : (k_pre <= (a_pre + b_pre ))) (PreH5 : ((a_pre + b_pre ) <= 200000)),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z)  (PreH1 : (0 <= a)) (PreH2 : (1 <= b)) (PreH3 : (0 <= k)) (PreH4 : (k <= (a + b ))) (PreH5 : ((a + b ) <= 200000)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> (a_pre + b_pre ))
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
-  **  (CharArray.undef_full x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.undef_full y_pre ((a_pre + b_pre ) + 1 ) )
+  **  ((( &( "n" ) )) # Int  |-> (a + b ))
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (CharArray.undef_full x ((a + b ) + 1 ) )
+  **  (CharArray.undef_full y ((a + b ) + 1 ) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  (CharArray.full x_pre (i + 1 ) (app ((repeat_Z (49) (i))) ((cons (49) ((@nil Z))))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@repeat_Z Z) (49) (i))) (((@cons Z) (49) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full x_pre i (repeat_Z (49) (i)) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.full x i ((@repeat_Z Z) (49) (i)) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ (49 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 49) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (48) ((@nil Z))))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (48) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full x_pre i (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre ))))) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.full x i ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b ))))) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ (48 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 48) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre i (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre ))))) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.full x i ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b ))))) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH10 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ ((n + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (n + 1 )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH10 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (retval = y_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= n)) (PreH9 : ((n + 1 ) < INT_MAX)) (PreH10 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH11 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (0 <= INT_MAX) ”
@@ -169,29 +169,29 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_11 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (k_pre = 0)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a_pre b_pre k_pre )),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (k = 0)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a b k )),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre <> 0)) (PreH2 : (retval = y_pre)) (PreH3 : (n = (a_pre + b_pre ))) (PreH4 : (0 <= a_pre)) (PreH5 : (1 <= b_pre)) (PreH6 : (0 <= k_pre)) (PreH7 : (k_pre <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH12 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <> 0)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= n)) (PreH9 : ((n + 1 ) < INT_MAX)) (PreH10 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH11 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (0 <= INT_MAX) ”
@@ -199,14 +199,14 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_13 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (a_pre <> 0)) (PreH2 : (k_pre <> 0)) (PreH3 : (retval = y_pre)) (PreH4 : (n = (a_pre + b_pre ))) (PreH5 : (0 <= a_pre)) (PreH6 : (1 <= b_pre)) (PreH7 : (0 <= k_pre)) (PreH8 : (k_pre <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH13 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (a <> 0)) (PreH2 : (k <> 0)) (PreH3 : (n = (a + b ))) (PreH4 : (0 <= a)) (PreH5 : (1 <= b)) (PreH6 : (0 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH12 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (2 <= INT_MAX) ”
@@ -214,14 +214,14 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_14 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (b_pre >= 2)) (PreH2 : (a_pre <> 0)) (PreH3 : (k_pre <> 0)) (PreH4 : (retval = y_pre)) (PreH5 : (n = (a_pre + b_pre ))) (PreH6 : (0 <= a_pre)) (PreH7 : (1 <= b_pre)) (PreH8 : (0 <= k_pre)) (PreH9 : (k_pre <= n)) (PreH10 : (n <= 200000)) (PreH11 : (0 <= n)) (PreH12 : ((n + 1 ) < INT_MAX)) (PreH13 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH14 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b >= 2)) (PreH2 : (a <> 0)) (PreH3 : (k <> 0)) (PreH4 : (n = (a + b ))) (PreH5 : (0 <= a)) (PreH6 : (1 <= b)) (PreH7 : (0 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH13 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((n - 2 ) <= INT_MAX) ”
@@ -229,14 +229,14 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_15 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (b_pre >= 2)) (PreH2 : (a_pre <> 0)) (PreH3 : (k_pre <> 0)) (PreH4 : (retval = y_pre)) (PreH5 : (n = (a_pre + b_pre ))) (PreH6 : (0 <= a_pre)) (PreH7 : (1 <= b_pre)) (PreH8 : (0 <= k_pre)) (PreH9 : (k_pre <= n)) (PreH10 : (n <= 200000)) (PreH11 : (0 <= n)) (PreH12 : ((n + 1 ) < INT_MAX)) (PreH13 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH14 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b >= 2)) (PreH2 : (a <> 0)) (PreH3 : (k <> 0)) (PreH4 : (n = (a + b ))) (PreH5 : (0 <= a)) (PreH6 : (1 <= b)) (PreH7 : (0 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH13 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (2 <= INT_MAX) ”
@@ -244,78 +244,78 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_16 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k_pre > (n - 2 ))) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2 ))) (PreH9 : (GambitImpossible a b k )),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_17 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre < 2)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k )),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_18 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a_pre = 0)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = 0)) (PreH9 : (GambitImpossible a b k )),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_19 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre <= a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((b_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (b_pre - 1 )) ”
+  “ ((b - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (b - 1 )) ”
 .
 
 Definition solver_safety_wit_20 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre <= a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
@@ -323,33 +323,33 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_21 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre <= a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "i" ) )) # Int  |-> (b_pre - 1 ))
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  ((( &( "i" ) )) # Int  |-> (b - 1 ))
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((b_pre - 1 ) + k_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((b_pre - 1 ) + k_pre )) ”
+  “ (((b - 1 ) + k ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((b - 1 ) + k )) ”
 .
 
 Definition solver_safety_wit_22 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((n - 1 ) <= INT_MAX) ”
@@ -357,16 +357,16 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_23 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
@@ -374,119 +374,119 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z)
 .
 
 Definition solver_safety_wit_24 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |-> (n - 1 ))
   **  ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((n - 1 ) - k_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((n - 1 ) - k_pre )) ”
+  “ (((n - 1 ) - k ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((n - 1 ) - k )) ”
 .
 
 Definition solver_safety_wit_25 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  ((( &( "i" ) )) # Int  |-> (b_pre - 1 ))
-  **  ((( &( "j" ) )) # Int  |-> ((b_pre - 1 ) + k_pre ))
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  ((( &( "i" ) )) # Int  |-> (b - 1 ))
+  **  ((( &( "j" ) )) # Int  |-> ((b - 1 ) + k ))
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (48 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 48) ”
 .
 
 Definition solver_safety_wit_26 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k_pre ))
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k ))
   **  ((( &( "j" ) )) # Int  |-> (n - 1 ))
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (48 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 48) ”
 .
 
 Definition solver_safety_wit_27 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (replace_Znth ((b_pre - 1 )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) )
-  **  ((( &( "i" ) )) # Int  |-> (b_pre - 1 ))
-  **  ((( &( "j" ) )) # Int  |-> ((b_pre - 1 ) + k_pre ))
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@replace_Znth Z) ((b - 1 )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  ((( &( "i" ) )) # Int  |-> (b - 1 ))
+  **  ((( &( "j" ) )) # Int  |-> ((b - 1 ) + k ))
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (49 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 49) ”
 .
 
 Definition solver_safety_wit_28 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (replace_Znth (((n - 1 ) - k_pre )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) )
-  **  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k_pre ))
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (((n - 1 ) - k )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k ))
   **  ((( &( "j" ) )) # Int  |-> (n - 1 ))
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (49 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 49) ”
 .
 
 Definition solver_safety_wit_29 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i: Z) (j: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k_pre)) (PreH8 : (0 < a_pre)) (PreH9 : (2 <= b_pre)) (PreH10 : (k_pre <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k_pre)) (PreH15 : (k_pre > a_pre)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i = (j - k_pre ))) (PreH18 : (CanonicalGambit a_pre b_pre k_pre )),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k > a)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i = (j - k ))) (PreH18 : (CanonicalGambit a b k )),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (j) (49) ((replace_Znth (i) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (j) (49) (((@replace_Znth Z) (i) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_30 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i: Z) (j: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k_pre)) (PreH8 : (0 < a_pre)) (PreH9 : (2 <= b_pre)) (PreH10 : (k_pre <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k_pre)) (PreH15 : (k_pre <= a_pre)) (PreH16 : (i = (b_pre - 1 ))) (PreH17 : (j = (i + k_pre ))) (PreH18 : (CanonicalGambit a_pre b_pre k_pre )),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k <= a)) (PreH16 : (i = (b - 1 ))) (PreH17 : (j = (i + k ))) (PreH18 : (CanonicalGambit a b k )),
+  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (j) (49) ((replace_Znth (i) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (j) (49) (((@replace_Znth Z) (i) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -494,960 +494,935 @@ forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i: Z) (j: 
 
 Definition solver_entail_wit_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (1 <= b_pre)) (PreH3 : (0 <= k_pre)) (PreH4 : (k_pre <= (a_pre + b_pre ))) (PreH5 : ((a_pre + b_pre ) <= 200000)),
-  (CharArray.undef_full x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.undef_full y_pre ((a_pre + b_pre ) + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z)  (PreH1 : (0 <= a)) (PreH2 : (1 <= b)) (PreH3 : (0 <= k)) (PreH4 : (k <= (a + b ))) (PreH5 : ((a + b ) <= 200000)),
+  (CharArray.undef_full x ((a + b ) + 1 ) )
+  **  (CharArray.undef_full y ((a + b ) + 1 ) )
 |--
-  “ ((a_pre + b_pre ) = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= (a_pre + b_pre )) ”
-  &&  “ ((a_pre + b_pre ) <= 200000) ”
+  “ ((a + b ) = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= (a + b )) ”
+  &&  “ ((a + b ) <= 200000) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= b_pre) ”
-  &&  (CharArray.full x_pre 0 (repeat_Z (49) (0)) )
-  **  (CharArray.undef_seg x_pre 0 ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.undef_full y_pre ((a_pre + b_pre ) + 1 ) )
+  &&  “ (0 <= b) ”
+  &&  (CharArray.full x 0 ((@repeat_Z Z) (49) (0)) )
+  **  (CharArray.undef_seg x 0 ((a + b ) + 1 ) )
+  **  (CharArray.undef_full y ((a + b ) + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (1 <= b_pre)) (PreH3 : (0 <= k_pre)) (PreH4 : (k_pre <= (a_pre + b_pre ))) (PreH5 : ((a_pre + b_pre ) <= 200000)),
+forall (a: Z) (b: Z) (k: Z)  (PreH1 : (0 <= a)) (PreH2 : (1 <= b)) (PreH3 : (0 <= k)) (PreH4 : (k <= (a + b ))) (PreH5 : ((a + b ) <= 200000)),
   TT && emp 
 |--
-  “ ((repeat_Z (49) (0)) = (@nil Z)) ”
+  “ (((@repeat_Z Z) (49) (0)) = (@nil Z)) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (1 <= b_pre)) (PreH3 : (0 <= k_pre)) (PreH4 : (k_pre <= (a_pre + b_pre ))) (PreH5 : ((a_pre + b_pre ) <= 200000)),
-  ((repeat_Z (49) (0)) = (@nil Z))
+forall (a: Z) (b: Z) (k: Z)  (PreH1 : (0 <= a)) (PreH2 : (1 <= b)) (PreH3 : (0 <= k)) (PreH4 : (k <= (a + b ))) (PreH5 : ((a + b ) <= 200000)),
+  (((@repeat_Z Z) (49) (0)) = (@nil Z))
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  (CharArray.full x_pre (i + 1 ) (app ((repeat_Z (49) (i))) ((cons (49) ((@nil Z))))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@repeat_Z Z) (49) (i))) (((@cons Z) (49) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= b_pre) ”
-  &&  (CharArray.full x_pre (i + 1 ) (repeat_Z (49) ((i + 1 ))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  “ ((i + 1 ) <= b) ”
+  &&  (CharArray.full x (i + 1 ) ((@repeat_Z Z) (49) ((i + 1 ))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (i: Z) (n: Z) (PreH1 : (i < b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
+forall (a: Z) (b: Z) (k: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
   TT && emp 
 |--
-  “ ((app ((repeat_Z (49) (i))) ((cons (49) ((@nil Z))))) = (repeat_Z (49) ((i + 1 )))) ”
+  “ (((@app Z) (((@repeat_Z Z) (49) (i))) (((@cons Z) (49) ((@nil Z))))) = ((@repeat_Z Z) (49) ((i + 1 )))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (i: Z) (n: Z) (PreH1 : (i < b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  ((app ((repeat_Z (49) (i))) ((cons (49) ((@nil Z))))) = (repeat_Z (49) ((i + 1 ))))
+forall (a: Z) (b: Z) (k: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (((@app Z) (((@repeat_Z Z) (49) (i))) (((@cons Z) (49) ((@nil Z))))) = ((@repeat_Z Z) (49) ((i + 1 ))))
 .
 
 Definition solver_entail_wit_3 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  (CharArray.full x_pre i (repeat_Z (49) (i)) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i >= b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x i ((@repeat_Z Z) (49) (i)) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (b_pre <= b_pre) ”
-  &&  “ (b_pre <= n) ”
-  &&  (CharArray.full x_pre b_pre (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((b_pre - b_pre ))))) )
-  **  (CharArray.undef_seg x_pre b_pre (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  “ (b <= b) ”
+  &&  “ (b <= n) ”
+  &&  (CharArray.full x b ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((b - b ))))) )
+  **  (CharArray.undef_seg x b (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  (CharArray.full x_pre i (repeat_Z (49) (i)) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (n: Z) (i: Z)  (PreH1 : (i >= b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x i ((@repeat_Z Z) (49) (i)) )
 |--
-  (CharArray.full x_pre b_pre (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((b_pre - b_pre ))))) )
+  (CharArray.full x b ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((b - b ))))) )
 ).
 
 Definition solver_entail_wit_3_split_goal_spatial :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  (CharArray.full x_pre i (repeat_Z (49) (i)) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (n: Z) (i: Z)  (PreH1 : (i >= b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x i ((@repeat_Z Z) (49) (i)) )
 |--
-  (CharArray.full x_pre b_pre (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((b_pre - b_pre ))))) )
+  (CharArray.full x b ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((b - b ))))) )
 .
 
 Definition solver_entail_wit_4 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (48) ((@nil Z))))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (48) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (b_pre <= (i + 1 )) ”
+  &&  “ (b <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= n) ”
-  &&  (CharArray.full x_pre (i + 1 ) (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) (((i + 1 ) - b_pre ))))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  (CharArray.full x (i + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) (((i + 1 ) - b ))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (i: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
+forall (a: Z) (b: Z) (k: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
   TT && emp 
 |--
-  “ ((app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (48) ((@nil Z))))) = (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) (((i + 1 ) - b_pre )))))) ”
+  “ (((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (48) ((@nil Z))))) = ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) (((i + 1 ) - b )))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (i: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  ((app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (48) ((@nil Z))))) = (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) (((i + 1 ) - b_pre ))))))
+forall (a: Z) (b: Z) (k: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (48) ((@nil Z))))) = ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) (((i + 1 ) - b ))))))
 .
 
 Definition solver_entail_wit_5 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.undef_full y (n + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (0) ((@nil Z))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = ((a_pre + b_pre ) + 1 )) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = ((a + b ) + 1 )) ”
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 ).
 
 Definition solver_entail_wit_5_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (0) ((@nil Z))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = ((a_pre + b_pre ) + 1 )) ”
+  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = ((a + b ) + 1 )) ”
 .
 
 Definition solver_entail_wit_5_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (0) ((@nil Z))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
+  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
 .
 
 Definition solver_entail_wit_5_split_goal_spatial :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre (i + 1 ) (app ((app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre )))))) ((cons (0) ((@nil Z))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 .
 
 Definition solver_entail_wit_6 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre = 0)) (PreH2 : (retval = y_pre)) (PreH3 : (n = (a_pre + b_pre ))) (PreH4 : (0 <= a_pre)) (PreH5 : (1 <= b_pre)) (PreH6 : (0 <= k_pre)) (PreH7 : (k_pre <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH12 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k = 0)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= n)) (PreH9 : ((n + 1 ) < INT_MAX)) (PreH10 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH11 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (k_pre = 0) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (k = 0) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (CanonicalGambit a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (CanonicalGambit a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre = 0)) (PreH2 : (retval = y_pre)) (PreH3 : (n = (a_pre + b_pre ))) (PreH4 : (0 <= a_pre)) (PreH5 : (1 <= b_pre)) (PreH6 : (0 <= k_pre)) (PreH7 : (k_pre <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH12 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (k = 0)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= n)) (PreH9 : ((n + 1 ) < INT_MAX)) (PreH10 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH11 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   TT && emp 
 |--
-  “ (CanonicalGambit a_pre b_pre 0 ) ”
+  “ (CanonicalGambit a b 0 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre = 0)) (PreH2 : (retval = y_pre)) (PreH3 : (n = (a_pre + b_pre ))) (PreH4 : (0 <= a_pre)) (PreH5 : (1 <= b_pre)) (PreH6 : (0 <= k_pre)) (PreH7 : (k_pre <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH12 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CanonicalGambit a_pre b_pre 0 )
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (k = 0)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= n)) (PreH9 : ((n + 1 ) < INT_MAX)) (PreH10 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH11 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CanonicalGambit a b 0 )
 .
 
 Definition solver_entail_wit_7_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (b_pre < 2)) (PreH2 : (a_pre <> 0)) (PreH3 : (k_pre <> 0)) (PreH4 : (retval = y_pre)) (PreH5 : (n = (a_pre + b_pre ))) (PreH6 : (0 <= a_pre)) (PreH7 : (1 <= b_pre)) (PreH8 : (0 <= k_pre)) (PreH9 : (k_pre <= n)) (PreH10 : (n <= 200000)) (PreH11 : (0 <= n)) (PreH12 : ((n + 1 ) < INT_MAX)) (PreH13 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH14 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b < 2)) (PreH2 : (a <> 0)) (PreH3 : (k <> 0)) (PreH4 : (n = (a + b ))) (PreH5 : (0 <= a)) (PreH6 : (1 <= b)) (PreH7 : (0 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH13 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  (“ (n = (a_pre + b_pre )) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  (“ (n = (a + b )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (k_pre > (n - 2 )) ”
-  &&  “ (GambitImpossible a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ))
+  &&  “ (k > (n - 2 )) ”
+  &&  “ (GambitImpossible a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ))
   ||
-  (“ (n = (a_pre + b_pre )) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  (“ (n = (a + b )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (b_pre < 2) ”
-  &&  “ (GambitImpossible a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ))
+  &&  “ (b < 2) ”
+  &&  “ (GambitImpossible a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ))
 .
 
 Definition solver_entail_wit_7_2 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (a_pre = 0)) (PreH2 : (k_pre <> 0)) (PreH3 : (retval = y_pre)) (PreH4 : (n = (a_pre + b_pre ))) (PreH5 : (0 <= a_pre)) (PreH6 : (1 <= b_pre)) (PreH7 : (0 <= k_pre)) (PreH8 : (k_pre <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH13 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (a = 0)) (PreH2 : (k <> 0)) (PreH3 : (n = (a + b ))) (PreH4 : (0 <= a)) (PreH5 : (1 <= b)) (PreH6 : (0 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH12 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  (“ (n = (a_pre + b_pre )) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  (“ (n = (a + b )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (k_pre > (n - 2 )) ”
-  &&  “ (GambitImpossible a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ))
+  &&  “ (k > (n - 2 )) ”
+  &&  “ (GambitImpossible a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ))
   ||
-  (“ (n = (a_pre + b_pre )) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  (“ (n = (a + b )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (b_pre < 2) ”
-  &&  “ (GambitImpossible a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ))
+  &&  “ (b < 2) ”
+  &&  “ (GambitImpossible a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ))
   ||
-  (“ (n = (a_pre + b_pre )) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  (“ (n = (a + b )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (a_pre = 0) ”
-  &&  “ (GambitImpossible a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ))
+  &&  “ (a = 0) ”
+  &&  “ (GambitImpossible a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ))
 .
 
 Definition solver_entail_wit_7_3 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > (n - 2 ))) (PreH2 : (b_pre >= 2)) (PreH3 : (a_pre <> 0)) (PreH4 : (k_pre <> 0)) (PreH5 : (retval = y_pre)) (PreH6 : (n = (a_pre + b_pre ))) (PreH7 : (0 <= a_pre)) (PreH8 : (1 <= b_pre)) (PreH9 : (0 <= k_pre)) (PreH10 : (k_pre <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH15 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > (n - 2 ))) (PreH2 : (b >= 2)) (PreH3 : (a <> 0)) (PreH4 : (k <> 0)) (PreH5 : (n = (a + b ))) (PreH6 : (0 <= a)) (PreH7 : (1 <= b)) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (n <= 200000)) (PreH11 : (0 <= n)) (PreH12 : ((n + 1 ) < INT_MAX)) (PreH13 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH14 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (k_pre > (n - 2 )) ”
-  &&  “ (GambitImpossible a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (k > (n - 2 )) ”
+  &&  “ (GambitImpossible a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > (n - 2 ))) (PreH2 : (b_pre >= 2)) (PreH3 : (a_pre <> 0)) (PreH4 : (k_pre <> 0)) (PreH5 : (retval = y_pre)) (PreH6 : (n = (a_pre + b_pre ))) (PreH7 : (0 <= a_pre)) (PreH8 : (1 <= b_pre)) (PreH9 : (0 <= k_pre)) (PreH10 : (k_pre <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH15 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (k > (n - 2 ))) (PreH2 : (b >= 2)) (PreH3 : (a <> 0)) (PreH4 : (k <> 0)) (PreH5 : (n = (a + b ))) (PreH6 : (0 <= a)) (PreH7 : (1 <= b)) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (n <= 200000)) (PreH11 : (0 <= n)) (PreH12 : ((n + 1 ) < INT_MAX)) (PreH13 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH14 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   TT && emp 
 |--
-  “ (GambitImpossible a_pre b_pre k_pre ) ”
+  “ (GambitImpossible a b k ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_3_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > (n - 2 ))) (PreH2 : (b_pre >= 2)) (PreH3 : (a_pre <> 0)) (PreH4 : (k_pre <> 0)) (PreH5 : (retval = y_pre)) (PreH6 : (n = (a_pre + b_pre ))) (PreH7 : (0 <= a_pre)) (PreH8 : (1 <= b_pre)) (PreH9 : (0 <= k_pre)) (PreH10 : (k_pre <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH15 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (GambitImpossible a_pre b_pre k_pre )
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (k > (n - 2 ))) (PreH2 : (b >= 2)) (PreH3 : (a <> 0)) (PreH4 : (k <> 0)) (PreH5 : (n = (a + b ))) (PreH6 : (0 <= a)) (PreH7 : (1 <= b)) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (n <= 200000)) (PreH11 : (0 <= n)) (PreH12 : ((n + 1 ) < INT_MAX)) (PreH13 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH14 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (GambitImpossible a b k )
 .
 
 Definition solver_entail_wit_8_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre <= a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  ((( &( "j" ) )) # Int  |-> ((b_pre - 1 ) + k_pre ))
-  **  ((( &( "i" ) )) # Int  |-> (b_pre - 1 ))
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  ((( &( "j" ) )) # Int  |-> ((b - 1 ) + k ))
+  **  ((( &( "i" ) )) # Int  |-> (b - 1 ))
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (1 <= (b_pre - 1 )) ”
-  &&  “ ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre )) ”
-  &&  “ (((b_pre - 1 ) + k_pre ) < n) ”
-  &&  “ (k_pre <= INT_MAX) ”
-  &&  “ (b_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (k_pre >= INT_MIN) ”
-  &&  “ (b_pre >= INT_MIN) ”
-  &&  “ (a_pre >= INT_MIN) ”
-  &&  “ (k_pre <= a_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (b_pre >= 2) ”
-  &&  “ (a_pre <> 0) ”
-  &&  “ (k_pre <> 0) ”
-  &&  “ (retval = y_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (1 <= (b - 1 )) ”
+  &&  “ ((b - 1 ) < ((b - 1 ) + k )) ”
+  &&  “ (((b - 1 ) + k ) < n) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (k >= INT_MIN) ”
+  &&  “ (b >= INT_MIN) ”
+  &&  “ (a >= INT_MIN) ”
+  &&  “ (k <= a) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (b >= 2) ”
+  &&  “ (a <> 0) ”
+  &&  “ (k <> 0) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  ((( &( "i" ) )) # Int  |-> (b_pre - 1 ))
-  **  ((( &( "j" ) )) # Int  |-> ((b_pre - 1 ) + k_pre ))
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  ((( &( "i" ) )) # Int  |-> (b - 1 ))
+  **  ((( &( "j" ) )) # Int  |-> ((b - 1 ) + k ))
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
 .
 
 Definition solver_entail_wit_8_2 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (k_pre > a_pre)) (PreH2 : (k_pre <= (n - 2 ))) (PreH3 : (b_pre >= 2)) (PreH4 : (a_pre <> 0)) (PreH5 : (k_pre <> 0)) (PreH6 : (retval = y_pre)) (PreH7 : (n = (a_pre + b_pre ))) (PreH8 : (0 <= a_pre)) (PreH9 : (1 <= b_pre)) (PreH10 : (0 <= k_pre)) (PreH11 : (k_pre <= n)) (PreH12 : (n <= 200000)) (PreH13 : (0 <= n)) (PreH14 : ((n + 1 ) < INT_MAX)) (PreH15 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH16 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |-> (n - 1 ))
-  **  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k_pre ))
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k ))
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
   **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (1 <= ((n - 1 ) - k_pre )) ”
-  &&  “ (((n - 1 ) - k_pre ) < (n - 1 )) ”
+  “ (1 <= ((n - 1 ) - k )) ”
+  &&  “ (((n - 1 ) - k ) < (n - 1 )) ”
   &&  “ ((n - 1 ) < n) ”
-  &&  “ (k_pre <= INT_MAX) ”
-  &&  “ (b_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (k_pre >= INT_MIN) ”
-  &&  “ (b_pre >= INT_MIN) ”
-  &&  “ (a_pre >= INT_MIN) ”
-  &&  “ (k_pre > a_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (b_pre >= 2) ”
-  &&  “ (a_pre <> 0) ”
-  &&  “ (k_pre <> 0) ”
-  &&  “ (retval = y_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (k >= INT_MIN) ”
+  &&  “ (b >= INT_MIN) ”
+  &&  “ (a >= INT_MIN) ”
+  &&  “ (k > a) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (b >= 2) ”
+  &&  “ (a <> 0) ”
+  &&  “ (k <> 0) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k_pre ))
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k ))
   **  ((( &( "j" ) )) # Int  |-> (n - 1 ))
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
 .
 
 Definition solver_entail_wit_9_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (replace_Znth (((b_pre - 1 ) + k_pre )) (49) ((replace_Znth ((b_pre - 1 )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (((b - 1 ) + k )) (49) (((@replace_Znth Z) ((b - 1 )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 < a_pre) ”
-  &&  “ (2 <= b_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (1 <= (b_pre - 1 )) ”
-  &&  “ ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre )) ”
-  &&  “ (((b_pre - 1 ) + k_pre ) < n) ”
-  &&  “ ((((b_pre - 1 ) + k_pre ) - (b_pre - 1 ) ) = k_pre) ”
-  &&  “ (k_pre <= a_pre) ”
-  &&  “ ((b_pre - 1 ) = (b_pre - 1 )) ”
-  &&  “ (((b_pre - 1 ) + k_pre ) = ((b_pre - 1 ) + k_pre )) ”
-  &&  “ (CanonicalGambit a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (((b_pre - 1 ) + k_pre )) (49) ((replace_Znth ((b_pre - 1 )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+  &&  “ (0 < k) ”
+  &&  “ (0 < a) ”
+  &&  “ (2 <= b) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (1 <= (b - 1 )) ”
+  &&  “ ((b - 1 ) < ((b - 1 ) + k )) ”
+  &&  “ (((b - 1 ) + k ) < n) ”
+  &&  “ ((((b - 1 ) + k ) - (b - 1 ) ) = k) ”
+  &&  “ (k <= a) ”
+  &&  “ ((b - 1 ) = (b - 1 )) ”
+  &&  “ (((b - 1 ) + k ) = ((b - 1 ) + k )) ”
+  &&  “ (CanonicalGambit a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (((b - 1 ) + k )) (49) (((@replace_Znth Z) ((b - 1 )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   TT && emp 
 |--
-  “ (CanonicalGambit a_pre b_pre k_pre ) ”
+  “ (CanonicalGambit a b k ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_9_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CanonicalGambit a_pre b_pre k_pre )
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CanonicalGambit a b k )
 .
 
 Definition solver_entail_wit_9_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (replace_Znth ((n - 1 )) (49) ((replace_Znth (((n - 1 ) - k_pre )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@replace_Znth Z) ((n - 1 )) (49) (((@replace_Znth Z) (((n - 1 ) - k )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (0 < k_pre) ”
-  &&  “ (0 < a_pre) ”
-  &&  “ (2 <= b_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (1 <= ((n - 1 ) - k_pre )) ”
-  &&  “ (((n - 1 ) - k_pre ) < (n - 1 )) ”
+  &&  “ (0 < k) ”
+  &&  “ (0 < a) ”
+  &&  “ (2 <= b) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (1 <= ((n - 1 ) - k )) ”
+  &&  “ (((n - 1 ) - k ) < (n - 1 )) ”
   &&  “ ((n - 1 ) < n) ”
-  &&  “ (((n - 1 ) - ((n - 1 ) - k_pre ) ) = k_pre) ”
-  &&  “ (k_pre > a_pre) ”
+  &&  “ (((n - 1 ) - ((n - 1 ) - k ) ) = k) ”
+  &&  “ (k > a) ”
   &&  “ ((n - 1 ) = (n - 1 )) ”
-  &&  “ (((n - 1 ) - k_pre ) = ((n - 1 ) - k_pre )) ”
-  &&  “ (CanonicalGambit a_pre b_pre k_pre ) ”
-  &&  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth ((n - 1 )) (49) ((replace_Znth (((n - 1 ) - k_pre )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+  &&  “ (((n - 1 ) - k ) = ((n - 1 ) - k )) ”
+  &&  “ (CanonicalGambit a b k ) ”
+  &&  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) ((n - 1 )) (49) (((@replace_Znth Z) (((n - 1 ) - k )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   TT && emp 
 |--
-  “ (CanonicalGambit a_pre b_pre k_pre ) ”
+  “ (CanonicalGambit a b k ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_9_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CanonicalGambit a_pre b_pre k_pre )
+forall (a: Z) (b: Z) (k: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CanonicalGambit a b k )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i_2: Z) (j: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k_pre)) (PreH8 : (0 < a_pre)) (PreH9 : (2 <= b_pre)) (PreH10 : (k_pre <= (n - 2 ))) (PreH11 : (1 <= i_2)) (PreH12 : (i_2 < j)) (PreH13 : (j < n)) (PreH14 : ((j - i_2 ) = k_pre)) (PreH15 : (k_pre > a_pre)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i_2 = (j - k_pre ))) (PreH18 : (CanonicalGambit a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (j) (49) ((replace_Znth (i_2) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k > a)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i = (j - k ))) (PreH18 : (CanonicalGambit a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (j) (49) (((@replace_Znth Z) (i) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 |--
-  EX (ybytes: (@list Z)) (xbytes: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (out: (@option ((@list Z) * (@list Z)))),
-  “ (Spec a_pre b_pre k_pre out ) ”
-  &&  “ (out = (Some ((pair (xs) (ys))))) ”
+  EX (out: (@option ((@list Z) * (@list Z))))  (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys))))) ”
   &&  “ (1 = 1) ”
-  &&  “ ((Zlength (xs)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ys)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (xbytes)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ybytes)) = (a_pre + b_pre )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (a_pre + b_pre ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
-  &&  (CharArray.full x_pre ((a_pre + b_pre ) + 1 ) (app (xbytes) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full y_pre ((a_pre + b_pre ) + 1 ) (app (ybytes) ((cons (0) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < (a + b ))) -> (((Znth i_2 xbytes 0) = ((Znth i_2 xs 0) + 48 )) /\ ((Znth i_2 ybytes 0) = ((Znth i_2 ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i_2: Z) (j: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k_pre)) (PreH8 : (0 < a_pre)) (PreH9 : (2 <= b_pre)) (PreH10 : (k_pre <= (n - 2 ))) (PreH11 : (1 <= i_2)) (PreH12 : (i_2 < j)) (PreH13 : (j < n)) (PreH14 : ((j - i_2 ) = k_pre)) (PreH15 : (k_pre > a_pre)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i_2 = (j - k_pre ))) (PreH18 : (CanonicalGambit a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (j) (49) ((replace_Znth (i_2) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k > a)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i = (j - k ))) (PreH18 : (CanonicalGambit a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (j) (49) (((@replace_Znth Z) (i) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 |--
-  EX (ybytes: (@list Z)) (xbytes: (@list Z)) (xs: (@list Z)) (ys: (@list Z)),
-  “ (Spec a_pre b_pre k_pre (Some ((pair (xs) (ys)))) ) ”
-  &&  “ ((Zlength (xs)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ys)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (xbytes)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ybytes)) = (a_pre + b_pre )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (a_pre + b_pre ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
-  &&  (CharArray.full x_pre ((a_pre + b_pre ) + 1 ) (app (xbytes) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full y_pre ((a_pre + b_pre ) + 1 ) (app (ybytes) ((cons (0) ((@nil Z))))) )
+  EX (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys)))) ) ”
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < (a + b ))) -> (((Znth i_2 xbytes 0) = ((Znth i_2 xs 0) + 48 )) /\ ((Znth i_2 ybytes 0) = ((Znth i_2 ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) )
 ).
 
 Definition solver_return_wit_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i_2: Z) (j: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k_pre)) (PreH8 : (0 < a_pre)) (PreH9 : (2 <= b_pre)) (PreH10 : (k_pre <= (n - 2 ))) (PreH11 : (1 <= i_2)) (PreH12 : (i_2 < j)) (PreH13 : (j < n)) (PreH14 : ((j - i_2 ) = k_pre)) (PreH15 : (k_pre <= a_pre)) (PreH16 : (i_2 = (b_pre - 1 ))) (PreH17 : (j = (i_2 + k_pre ))) (PreH18 : (CanonicalGambit a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (j) (49) ((replace_Znth (i_2) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k <= a)) (PreH16 : (i = (b - 1 ))) (PreH17 : (j = (i + k ))) (PreH18 : (CanonicalGambit a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (j) (49) (((@replace_Znth Z) (i) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 |--
-  EX (ybytes: (@list Z)) (xbytes: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (out: (@option ((@list Z) * (@list Z)))),
-  “ (Spec a_pre b_pre k_pre out ) ”
-  &&  “ (out = (Some ((pair (xs) (ys))))) ”
+  EX (out: (@option ((@list Z) * (@list Z))))  (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys))))) ”
   &&  “ (1 = 1) ”
-  &&  “ ((Zlength (xs)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ys)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (xbytes)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ybytes)) = (a_pre + b_pre )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (a_pre + b_pre ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
-  &&  (CharArray.full x_pre ((a_pre + b_pre ) + 1 ) (app (xbytes) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full y_pre ((a_pre + b_pre ) + 1 ) (app (ybytes) ((cons (0) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < (a + b ))) -> (((Znth i_2 xbytes 0) = ((Znth i_2 xs 0) + 48 )) /\ ((Znth i_2 ybytes 0) = ((Znth i_2 ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (i_2: Z) (j: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k_pre)) (PreH8 : (0 < a_pre)) (PreH9 : (2 <= b_pre)) (PreH10 : (k_pre <= (n - 2 ))) (PreH11 : (1 <= i_2)) (PreH12 : (i_2 < j)) (PreH13 : (j < n)) (PreH14 : ((j - i_2 ) = k_pre)) (PreH15 : (k_pre <= a_pre)) (PreH16 : (i_2 = (b_pre - 1 ))) (PreH17 : (j = (i_2 + k_pre ))) (PreH18 : (CanonicalGambit a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (replace_Znth (j) (49) ((replace_Znth (i_2) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k <= a)) (PreH16 : (i = (b - 1 ))) (PreH17 : (j = (i + k ))) (PreH18 : (CanonicalGambit a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (j) (49) (((@replace_Znth Z) (i) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))))) )
 |--
-  EX (ybytes: (@list Z)) (xbytes: (@list Z)) (xs: (@list Z)) (ys: (@list Z)),
-  “ (Spec a_pre b_pre k_pre (Some ((pair (xs) (ys)))) ) ”
-  &&  “ ((Zlength (xs)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ys)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (xbytes)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ybytes)) = (a_pre + b_pre )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (a_pre + b_pre ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
-  &&  (CharArray.full x_pre ((a_pre + b_pre ) + 1 ) (app (xbytes) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full y_pre ((a_pre + b_pre ) + 1 ) (app (ybytes) ((cons (0) ((@nil Z))))) )
+  EX (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys)))) ) ”
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < (a + b ))) -> (((Znth i_2 xbytes 0) = ((Znth i_2 xs 0) + 48 )) /\ ((Znth i_2 ybytes 0) = ((Znth i_2 ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) )
 ).
 
 Definition solver_return_wit_3 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k_pre > (n - 2 ))) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2 ))) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  EX (out: (@option ((@list Z) * (@list Z)))),
-  “ (Spec a_pre b_pre k_pre out ) ”
-  &&  “ (out = None) ”
+  EX (out: (@option ((@list Z) * (@list Z)))) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = (@None ((@list Z) * (@list Z)))) ”
   &&  “ (0 = 0) ”
-  &&  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k_pre > (n - 2 ))) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2 ))) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (Spec a_pre b_pre k_pre None ) ”
-  &&  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  “ (Spec a b k (@None ((@list Z) * (@list Z))) ) ”
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 ).
 
 Definition solver_return_wit_3_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k_pre > (n - 2 ))) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2 ))) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (Spec a_pre b_pre k_pre None ) ”
+  “ (Spec a b k (@None ((@list Z) * (@list Z))) ) ”
 .
 
 Definition solver_return_wit_3_split_goal_spatial :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k_pre > (n - 2 ))) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2 ))) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 .
 
 Definition solver_return_wit_4 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre < 2)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  EX (out: (@option ((@list Z) * (@list Z)))),
-  “ (Spec a_pre b_pre k_pre out ) ”
-  &&  “ (out = None) ”
+  EX (out: (@option ((@list Z) * (@list Z)))) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = (@None ((@list Z) * (@list Z)))) ”
   &&  “ (0 = 0) ”
-  &&  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre < 2)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (Spec a_pre b_pre k_pre None ) ”
-  &&  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  “ (Spec a b k (@None ((@list Z) * (@list Z))) ) ”
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 ).
 
 Definition solver_return_wit_4_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre < 2)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (Spec a_pre b_pre k_pre None ) ”
+  “ (Spec a b k (@None ((@list Z) * (@list Z))) ) ”
 .
 
 Definition solver_return_wit_4_split_goal_spatial :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre < 2)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 .
 
 Definition solver_return_wit_5 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a_pre = 0)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = 0)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  EX (out: (@option ((@list Z) * (@list Z)))),
-  “ (Spec a_pre b_pre k_pre out ) ”
-  &&  “ (out = None) ”
+  EX (out: (@option ((@list Z) * (@list Z)))) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = (@None ((@list Z) * (@list Z)))) ”
   &&  “ (0 = 0) ”
-  &&  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a_pre = 0)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = 0)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (Spec 0 b_pre k_pre None ) ”
-  &&  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  “ (Spec 0 b k (@None ((@list Z) * (@list Z))) ) ”
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 ).
 
 Definition solver_return_wit_5_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a_pre = 0)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = 0)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (Spec 0 b_pre k_pre None ) ”
+  “ (Spec 0 b k (@None ((@list Z) * (@list Z))) ) ”
 .
 
 Definition solver_return_wit_5_split_goal_spatial :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 < k_pre)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a_pre = 0)) (PreH9 : (GambitImpossible a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = 0)) (PreH9 : (GambitImpossible a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  (CharArray.full_shape x_pre ((a_pre + b_pre ) + 1 ) )
-  **  (CharArray.full_shape y_pre ((a_pre + b_pre ) + 1 ) )
+  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) )
 .
 
 Definition solver_return_wit_6 :=
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (k_pre = 0)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (k = 0)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  EX (ybytes: (@list Z)) (xbytes: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (out: (@option ((@list Z) * (@list Z)))),
-  “ (Spec a_pre b_pre k_pre out ) ”
-  &&  “ (out = (Some ((pair (xs) (ys))))) ”
+  EX (out: (@option ((@list Z) * (@list Z))))  (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys))))) ”
   &&  “ (1 = 1) ”
-  &&  “ ((Zlength (xs)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ys)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (xbytes)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ybytes)) = (a_pre + b_pre )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (a_pre + b_pre ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
-  &&  (CharArray.full x_pre ((a_pre + b_pre ) + 1 ) (app (xbytes) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full y_pre ((a_pre + b_pre ) + 1 ) (app (ybytes) ((cons (0) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (a + b ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (k_pre = 0)) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a_pre b_pre k_pre )),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (k = 0)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a b k )),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  EX (ybytes: (@list Z)) (xbytes: (@list Z)) (xs: (@list Z)) (ys: (@list Z)),
-  “ (Spec a_pre b_pre k_pre (Some ((pair (xs) (ys)))) ) ”
-  &&  “ ((Zlength (xs)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ys)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (xbytes)) = (a_pre + b_pre )) ”
-  &&  “ ((Zlength (ybytes)) = (a_pre + b_pre )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (a_pre + b_pre ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
-  &&  (CharArray.full x_pre ((a_pre + b_pre ) + 1 ) (app (xbytes) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full y_pre ((a_pre + b_pre ) + 1 ) (app (ybytes) ((cons (0) ((@nil Z))))) )
+  EX (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys)))) ) ”
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (a + b ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) )
 ).
 
 Definition solver_partial_solve_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < b_pre)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b_pre)),
-  (CharArray.full x_pre i (repeat_Z (49) (i)) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x i ((@repeat_Z Z) (49) (i)) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
-  “ (i < b_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (i < b) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= b_pre) ”
-  &&  (((x_pre + (i * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.full x_pre i (repeat_Z (49) (i)) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  “ (i <= b) ”
+  &&  (((x + (i * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.full x i ((@repeat_Z Z) (49) (i)) )
+  **  (CharArray.undef_full y (n + 1 ) )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre i (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre ))))) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x i ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b ))))) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ (i < n) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (b_pre <= i) ”
+  &&  “ (b <= i) ”
   &&  “ (i <= n) ”
-  &&  (((x_pre + (i * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg x_pre (i + 1 ) (n + 1 ) )
-  **  (CharArray.full x_pre i (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre ))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  (((x + (i * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  (CharArray.full x i ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b ))))) )
+  **  (CharArray.undef_full y (n + 1 ) )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (i: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (a_pre + b_pre ))) (PreH3 : (0 <= a_pre)) (PreH4 : (1 <= b_pre)) (PreH5 : (0 <= k_pre)) (PreH6 : (k_pre <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b_pre <= i)) (PreH9 : (i <= n)),
-  (CharArray.full x_pre i (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre ))))) )
-  **  (CharArray.undef_seg x_pre i (n + 1 ) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x i ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b ))))) )
+  **  (CharArray.undef_seg x i (n + 1 ) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
   “ (i >= n) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
-  &&  “ (b_pre <= i) ”
+  &&  “ (b <= i) ”
   &&  “ (i <= n) ”
-  &&  (((x_pre + (n * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_missing_i x_pre n i (n + 1 ) )
-  **  (CharArray.full x_pre i (app ((repeat_Z (49) (b_pre))) ((repeat_Z (48) ((i - b_pre ))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+  &&  (((x + (n * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_missing_i x n i (n + 1 ) )
+  **  (CharArray.full x i ((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b ))))) )
+  **  (CharArray.undef_full y (n + 1 ) )
 .
 
-Definition solver_partial_solve_wit_4_pure :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH10 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
+Definition solver_partial_solve_wit_4 :=
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.undef_full y (n + 1 ) )
 |--
-  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
+  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
   &&  “ (0 <= (n + 1 )) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-.
-
-Definition solver_partial_solve_wit_4_aux :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (PreH1 : (n = (a_pre + b_pre ))) (PreH2 : (0 <= a_pre)) (PreH3 : (1 <= b_pre)) (PreH4 : (0 <= k_pre)) (PreH5 : (k_pre <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH10 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.undef_full y_pre (n + 1 ) )
-|--
-  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  “ (0 <= (n + 1 )) ”
-  &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  (CharArray.undef_full y_pre (n + 1 ) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  (CharArray.undef_full y (n + 1 ) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 .
-
-Definition solver_partial_solve_wit_4 := solver_partial_solve_wit_4_pure -> solver_partial_solve_wit_4_aux.
 
 Definition solver_partial_solve_wit_5 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (1 <= (b_pre - 1 )) ”
-  &&  “ ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre )) ”
-  &&  “ (((b_pre - 1 ) + k_pre ) < n) ”
-  &&  “ (k_pre <= INT_MAX) ”
-  &&  “ (b_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (k_pre >= INT_MIN) ”
-  &&  “ (b_pre >= INT_MIN) ”
-  &&  “ (a_pre >= INT_MIN) ”
-  &&  “ (k_pre <= a_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (b_pre >= 2) ”
-  &&  “ (a_pre <> 0) ”
-  &&  “ (k_pre <> 0) ”
-  &&  “ (retval = y_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (1 <= (b - 1 )) ”
+  &&  “ ((b - 1 ) < ((b - 1 ) + k )) ”
+  &&  “ (((b - 1 ) + k ) < n) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (k >= INT_MIN) ”
+  &&  “ (b >= INT_MIN) ”
+  &&  “ (a >= INT_MIN) ”
+  &&  “ (k <= a) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (b >= 2) ”
+  &&  “ (a <> 0) ”
+  &&  “ (k <> 0) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  (((y_pre + ((b_pre - 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.missing_i y_pre (b_pre - 1 ) 0 (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  (((y + ((b - 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.missing_i y (b - 1 ) 0 (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 .
 
 Definition solver_partial_solve_wit_6 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (1 <= ((n - 1 ) - k_pre )) ”
-  &&  “ (((n - 1 ) - k_pre ) < (n - 1 )) ”
+  “ (1 <= ((n - 1 ) - k )) ”
+  &&  “ (((n - 1 ) - k ) < (n - 1 )) ”
   &&  “ ((n - 1 ) < n) ”
-  &&  “ (k_pre <= INT_MAX) ”
-  &&  “ (b_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (k_pre >= INT_MIN) ”
-  &&  “ (b_pre >= INT_MIN) ”
-  &&  “ (a_pre >= INT_MIN) ”
-  &&  “ (k_pre > a_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (b_pre >= 2) ”
-  &&  “ (a_pre <> 0) ”
-  &&  “ (k_pre <> 0) ”
-  &&  “ (retval = y_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (k >= INT_MIN) ”
+  &&  “ (b >= INT_MIN) ”
+  &&  “ (a >= INT_MIN) ”
+  &&  “ (k > a) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (b >= 2) ”
+  &&  “ (a <> 0) ”
+  &&  “ (k <> 0) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  (((y_pre + (((n - 1 ) - k_pre ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.missing_i y_pre ((n - 1 ) - k_pre ) 0 (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  (((y + (((n - 1 ) - k ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.missing_i y ((n - 1 ) - k ) 0 (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 .
 
 Definition solver_partial_solve_wit_7 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= (b_pre - 1 ))) (PreH2 : ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre ))) (PreH3 : (((b_pre - 1 ) + k_pre ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre <= a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (replace_Znth ((b_pre - 1 )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@replace_Znth Z) ((b - 1 )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (1 <= (b_pre - 1 )) ”
-  &&  “ ((b_pre - 1 ) < ((b_pre - 1 ) + k_pre )) ”
-  &&  “ (((b_pre - 1 ) + k_pre ) < n) ”
-  &&  “ (k_pre <= INT_MAX) ”
-  &&  “ (b_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (k_pre >= INT_MIN) ”
-  &&  “ (b_pre >= INT_MIN) ”
-  &&  “ (a_pre >= INT_MIN) ”
-  &&  “ (k_pre <= a_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (b_pre >= 2) ”
-  &&  “ (a_pre <> 0) ”
-  &&  “ (k_pre <> 0) ”
-  &&  “ (retval = y_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  “ (1 <= (b - 1 )) ”
+  &&  “ ((b - 1 ) < ((b - 1 ) + k )) ”
+  &&  “ (((b - 1 ) + k ) < n) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (k >= INT_MIN) ”
+  &&  “ (b >= INT_MIN) ”
+  &&  “ (a >= INT_MIN) ”
+  &&  “ (k <= a) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (b >= 2) ”
+  &&  “ (a <> 0) ”
+  &&  “ (k <> 0) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  (((y_pre + (((b_pre - 1 ) + k_pre ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.missing_i y_pre ((b_pre - 1 ) + k_pre ) 0 (n + 1 ) (replace_Znth ((b_pre - 1 )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  (((y + (((b - 1 ) + k ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.missing_i y ((b - 1 ) + k ) 0 (n + 1 ) ((@replace_Znth Z) ((b - 1 )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 .
 
 Definition solver_partial_solve_wit_8 :=
-forall (a_pre: Z) (b_pre: Z) (k_pre: Z) (x_pre: Z) (y_pre: Z) (n: Z) (retval: Z) (PreH1 : (1 <= ((n - 1 ) - k_pre ))) (PreH2 : (((n - 1 ) - k_pre ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k_pre <= INT_MAX)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (a_pre <= INT_MAX)) (PreH7 : (k_pre >= INT_MIN)) (PreH8 : (b_pre >= INT_MIN)) (PreH9 : (a_pre >= INT_MIN)) (PreH10 : (k_pre > a_pre)) (PreH11 : (k_pre <= (n - 2 ))) (PreH12 : (b_pre >= 2)) (PreH13 : (a_pre <> 0)) (PreH14 : (k_pre <> 0)) (PreH15 : (retval = y_pre)) (PreH16 : (n = (a_pre + b_pre ))) (PreH17 : (0 <= a_pre)) (PreH18 : (1 <= b_pre)) (PreH19 : (0 <= k_pre)) (PreH20 : (k_pre <= n)) (PreH21 : (n <= 200000)) (PreH22 : (0 <= n)) (PreH23 : ((n + 1 ) < INT_MAX)) (PreH24 : (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )) (PreH25 : ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 ))),
-  (CharArray.full y_pre (n + 1 ) (replace_Znth (((n - 1 ) - k_pre )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
+  (CharArray.full y (n + 1 ) ((@replace_Znth Z) (((n - 1 ) - k )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 |--
-  “ (1 <= ((n - 1 ) - k_pre )) ”
-  &&  “ (((n - 1 ) - k_pre ) < (n - 1 )) ”
+  “ (1 <= ((n - 1 ) - k )) ”
+  &&  “ (((n - 1 ) - k ) < (n - 1 )) ”
   &&  “ ((n - 1 ) < n) ”
-  &&  “ (k_pre <= INT_MAX) ”
-  &&  “ (b_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (k_pre >= INT_MIN) ”
-  &&  “ (b_pre >= INT_MIN) ”
-  &&  “ (a_pre >= INT_MIN) ”
-  &&  “ (k_pre > a_pre) ”
-  &&  “ (k_pre <= (n - 2 )) ”
-  &&  “ (b_pre >= 2) ”
-  &&  “ (a_pre <> 0) ”
-  &&  “ (k_pre <> 0) ”
-  &&  “ (retval = y_pre) ”
-  &&  “ (n = (a_pre + b_pre )) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (1 <= b_pre) ”
-  &&  “ (0 <= k_pre) ”
-  &&  “ (k_pre <= n) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (k >= INT_MIN) ”
+  &&  “ (b >= INT_MIN) ”
+  &&  “ (a >= INT_MIN) ”
+  &&  “ (k > a) ”
+  &&  “ (k <= (n - 2 )) ”
+  &&  “ (b >= 2) ”
+  &&  “ (a <> 0) ”
+  &&  “ (k <> 0) ”
+  &&  “ (n = (a + b )) ”
+  &&  “ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (0 <= n) ”
   &&  “ ((n + 1 ) < INT_MAX) ”
-  &&  “ (all_ascii (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) ) ”
-  &&  “ ((Zlength ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) = (n + 1 )) ”
-  &&  (((y_pre + ((n - 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.missing_i y_pre (n - 1 ) 0 (n + 1 ) (replace_Znth (((n - 1 ) - k_pre )) (48) ((app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))))) )
-  **  (CharArray.full x_pre (n + 1 ) (app ((repeat_Z (49) (b_pre))) ((app ((repeat_Z (48) (a_pre))) ((cons (0) ((@nil Z))))))) )
+  &&  “ (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 )) ”
+  &&  (((y + ((n - 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.missing_i y (n - 1 ) 0 (n + 1 ) ((@replace_Znth Z) (((n - 1 ) - k )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
 .
 
 Module Type VC_Correct.
@@ -1506,7 +1481,6 @@ Axiom proof_of_solver_return_wit_6 : solver_return_wit_6.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Axiom proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
-Axiom proof_of_solver_partial_solve_wit_4_pure : solver_partial_solve_wit_4_pure.
 Axiom proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4.
 Axiom proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5.
 Axiom proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6.

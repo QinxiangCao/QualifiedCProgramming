@@ -9,11 +9,11 @@ Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (factor_search_profile_initial__search_initialization n_pre
+    (factor_search_profile_initial__search_initialization n
       ltac:(lia)) as (Hstate & Hprofile).
   Exists (@nil Z) (@nil Z).
   split_pure_spatial.
-  - cancel (Int64Array.undef_full out_pre 64).
+  - cancel (Int64Array.undef_full out 64).
   - split_pures; dump_pre_spatial; try lia; assumption.
 Qed.
 
@@ -22,12 +22,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (factor_extract_initial__search_initialization
-      n_pre value p best_prime best_exp ps_2 es_2
+      n value p best_prime best_exp ps es
       PreH1 ltac:(exact PreH2) PreH15)
     as (Hguard & Hstate & Horigin).
-  Exists ps_2 es_2.
+  Exists ps es.
   split_pure_spatial.
-  - cancel (Int64Array.undef_full out_pre 64).
+  - cancel (Int64Array.undef_full out 64).
   - split_pures; dump_pre_spatial; try lia; assumption.
 Qed.
 
@@ -38,27 +38,27 @@ Proof.
   { rewrite <- Z.rem_mod_nonneg by lia. exact PreH1. }
   pose proof (Z.quot_div_nonneg value p ltac:(lia) ltac:(lia)) as Hquot.
   pose proof (factor_extract_core_step__search_initialization
-    n_pre value p e best_prime best_exp ps_2 es_2
+    n value p e best_prime best_exp ps es
     Hmod PreH16 PreH17) as (Hstate_next & Horigin_next).
   pose proof (factor_extract_guard_step__search_initialization
     value p e PreH6 Hmod PreH8 PreH15) as Hguard_next.
   assert (Hguard_quot : FactorExtractGuard (value ÷ p) p (e + 1)).
   { rewrite Hquot. exact Hguard_next. }
   assert (Hstate_quot :
-      FactorExtractState n_pre (value ÷ p) p (e + 1)
+      FactorExtractState n (value ÷ p) p (e + 1)
         best_prime best_exp).
   { rewrite Hquot. exact Hstate_next. }
   assert (Horigin_quot :
-      FactorExtractOrigin n_pre (value ÷ p) p (e + 1)
-        best_prime best_exp ps_2 es_2).
+      FactorExtractOrigin n (value ÷ p) p (e + 1)
+        best_prime best_exp ps es).
   { rewrite Hquot. exact Horigin_next. }
   pose proof Hstate_next as Hstate_data.
   unfold FactorExtractState in Hstate_data.
   destruct Hstate_data as
     (_ & Hvalue_next & _ & He_next & _ & _ & _ & _).
-  Exists ps_2 es_2.
+  Exists ps es.
   split_pure_spatial.
-  - cancel (Int64Array.undef_full out_pre 64).
+  - cancel (Int64Array.undef_full out 64).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia.
@@ -76,16 +76,16 @@ Proof.
   pose proof (factor_extract_exit_positive__search_initialization
     value p e PreH8 Hzero Hmod) as He_positive.
   pose proof (factor_extract_successor_profiles__extraction_lifecycle
-    n_pre value p e best_prime best_exp ps_2 es_2
+    n value p e best_prime best_exp ps es
     Hmod He_positive PreH15 PreH16 PreH17)
     as (Hsuccess_gt & Hsuccess_le).
   pose proof (factor_extract_profile_from_successors__search_initialization
-    n_pre value p e best_prime best_exp ps_2 es_2
+    n value p e best_prime best_exp ps es
     Hmod He_positive PreH15 PreH16 PreH17 Hsuccess_gt Hsuccess_le)
     as Hprofile.
-  Exists ps_2 es_2.
+  Exists ps es.
   split_pure_spatial.
-  - cancel (Int64Array.undef_full out_pre 64).
+  - cancel (Int64Array.undef_full out 64).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia.
@@ -111,7 +111,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (ps_2 ++ p :: nil) (es_2 ++ e :: nil).
+  Exists (ps ++ p :: nil) (es ++ e :: nil).
   unfold FactorExtractProfile in PreH18.
   destruct PreH18 as
     (_ & _ & _ & _ & _ & _ & _ & _ & Hsuccess_gt & _).
@@ -127,14 +127,14 @@ Proof.
     (Hn & Hvalue & Hp & Hsquare & Hexp & Hprime &
      Hvalue_div & Hbest_div & Hpast).
   split_pure_spatial.
-  - cancel (Int64Array.undef_full out_pre 64).
+  - cancel (Int64Array.undef_full out 64).
   - split_pures; dump_pre_spatial; try assumption; try nia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (ps_2 ++ p :: nil) (es_2 ++ e :: nil).
+  Exists (ps ++ p :: nil) (es ++ e :: nil).
   unfold FactorExtractProfile in PreH18.
   destruct PreH18 as
     (_ & _ & _ & _ & _ & _ & _ & _ & _ & Hsuccess_le).
@@ -150,7 +150,7 @@ Proof.
     (Hn & Hvalue & Hp & Hsquare & Hexp & Hprime &
      Hvalue_div & Hbest_div & Hpast).
   split_pure_spatial.
-  - cancel (Int64Array.undef_full out_pre 64).
+  - cancel (Int64Array.undef_full out 64).
   - split_pures; dump_pre_spatial; try assumption; try nia.
 Qed.
 
@@ -160,12 +160,12 @@ Proof.
   rewrite Z.rem_mod_nonneg in PreH1 by lia.
   pose proof
     (factor_search_profile_skip__search_transitions
-       n_pre value p best_prime best_exp ps_2 es_2 PreH1 PreH2 PreH15)
+       n value p best_prime best_exp ps es PreH1 PreH2 PreH15)
     as Hprofile.
   assert (Hstate :
-      FactorSearchState n_pre value (p + 1) best_prime best_exp).
+      FactorSearchState n value (p + 1) best_prime best_exp).
   { exact (proj1 Hprofile). }
-  Exists ps_2 es_2.
+  Exists ps es.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -192,7 +192,7 @@ Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (output_prefix_step__output_construction
-    n_pre best_prime best_exp i rest written_2 PreH1 PreH15) as Hstep.
+    n best_prime best_exp i rest written PreH1 PreH15) as Hstep.
   rewrite Z.quot_div_nonneg by lia.
   exact (proj1 Hstep).
 Qed.
@@ -201,7 +201,7 @@ Lemma proof_of_solver_entail_wit_8_split_goal_2 : solver_entail_wit_8_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (output_prefix_step__output_construction
-    n_pre best_prime best_exp i rest written_2 PreH1 PreH15) as Hstep.
+    n best_prime best_exp i rest written PreH1 PreH15) as Hstep.
   rewrite Z.quot_div_nonneg by lia.
   exact (proj1 (proj2 Hstep)).
 Qed.
@@ -210,7 +210,7 @@ Lemma proof_of_solver_entail_wit_8_split_goal_3 : solver_entail_wit_8_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (output_prefix_step__output_construction
-    n_pre best_prime best_exp i rest written_2 PreH1 PreH15) as Hstep.
+    n best_prime best_exp i rest written PreH1 PreH15) as Hstep.
   rewrite Z.quot_div_nonneg by lia.
   exact (proj2 (proj2 Hstep)).
 Qed.
@@ -228,7 +228,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hi : i = best_exp - 1) by lia.
   subst i.
-  Exists written_2.
+  Exists written.
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -240,14 +240,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (final_output_from_prefix__final_result
-       n_pre best_prime best_exp rest written PreH11 PreH12)
+       n best_prime best_exp rest written PreH11 PreH12)
     as [Hfinal Hspec].
   Exists (written ++ (rest :: nil)).
   split_pure_spatial.
   - replace (best_exp - 1 + 1) with best_exp by lia.
-    sep_apply (Int64Array.seg_to_full out_pre 0 best_exp
+    sep_apply (Int64Array.seg_to_full out 0 best_exp
       (written ++ (rest :: nil))).
-    replace (out_pre + 0 * sizeof(INT64)) with out_pre by lia.
+    replace (out + 0 * sizeof(INT64)) with out by lia.
     replace (best_exp - 0) with best_exp by lia.
     cancel.
   - split_pures.

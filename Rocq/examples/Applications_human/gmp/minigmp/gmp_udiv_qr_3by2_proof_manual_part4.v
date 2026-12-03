@@ -50,8 +50,8 @@ Proof.
   assert (Hminus: unsigned_last_nbits (-1) 32 = 4294967295).
   { replace (-1) with (4294967295 - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32; lia. }
-  assert (Heq_qpre: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre + 4294967296 ^ 2 =
-                     qpre * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+  assert (Heq_qpre: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 + 4294967296 ^ 2 =
+                     qpre * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite <- PreH3. exact PreH29. }
   Right.
   Exists qpre.
@@ -80,8 +80,8 @@ Proof.
   assert (Hminus: unsigned_last_nbits (-1) 32 = 4294967295).
   { replace (-1) with (4294967295 - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32; lia. }
-  assert (Heq_qpre: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-                     qpre * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+  assert (Heq_qpre: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+                     qpre * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite <- PreH3. exact PreH29. }
   change (4294967296 ÷ 2) with 2147483648 in *.
   Right.

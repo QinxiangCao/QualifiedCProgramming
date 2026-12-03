@@ -34,7 +34,7 @@ private abbrev Endian := SacContext.endian
 private abbrev R := SacContext.rules
 
 example : front_end_type_value FET_bool = Int := rfl
-example : sizeof_front_end_type_of_ptr_size Arch.ptr_size_Z FET_bool = 1 := rfl
+example : CNotationSig.sizeof_front_end_type Arch FET_bool = 1 := rfl
 example : sizeof(BOOL) = (1 : Int) := CNotationSig.sizeof_bool Arch
 
 example (x : Int) : (x # BOOL : rvalue_expr) = RE_const x FET_bool := rfl
@@ -51,11 +51,11 @@ example (x : Int) : (x # BOOL |->_) = undef_store_bool Arch R x := rfl
 
 example (x v : Int) :
     store_bool Arch R x v =
-      R.andp (R.coq_prop (isvalidptr_char Arch x ∧ (v = 0 ∨ v = 1)))
+      R.andp (R.coq_prop (valid_object Arch x 1 1 ∧ (v = 0 ∨ v = 1)))
         (store_byte R x v) := rfl
 example (x : Int) :
     undef_store_bool Arch R x =
-      R.andp (R.coq_prop (isvalidptr_char Arch x)) (store_byte_noninit R x) := rfl
+      R.andp (R.coq_prop (valid_object Arch x 1 1)) (store_byte_noninit R x) := rfl
 example (x v : Int) :
     poly_store Arch Endian R FET_bool x v = store_bool Arch R x v := rfl
 example (x v : Int) :
@@ -180,7 +180,7 @@ example (x lo : Int) :
     R.derivable1 ((E Arch Endian R).undefstoreA x lo) (store_align_n Arch R 1) :=
   (E Arch Endian R).undefstore_to_align x lo
 example : 0 < (E Arch Endian R).sizeA ∧ (E Arch Endian R).sizeA < Int.max_unsigned :=
-  (E Arch Endian R).sizeA_valid
+  by change (0 : Int) < 1 ∧ 1 < Int.max_unsigned; decide
 
 example (x n : Int) :
     R.logic_equiv ((A Arch Endian R).full x n [])
@@ -212,7 +212,7 @@ open SimpleC.SL.Mem
 open SimpleC.SL.Assertion
 
 theorem bool_heap (Arch : CArchSig) (x v : Int)
-    (hx : isvalidptr_char Arch x) (hv : v = 0 ∨ v = 1) :
+    (hx : valid_object Arch x 1 1) (hv : v = 0 ∨ v = 1) :
     store_bool Arch SL x v (single_byte_mem x v) :=
   ⟨⟨hx, hv⟩, v, Byte.eqm_refl v, rfl⟩
 
@@ -225,19 +225,18 @@ theorem invalid_bool (Arch : CArchSig) (x v : Int) (m : mem)
 
 example (Arch : CArchSig) :
     store_bool Arch SL 0 0 (single_byte_mem 0 0) :=
-  bool_heap Arch 0 0 ⟨by omega, by
-    change 0 <= Arch.addr_max_unsigned
-    have := Arch.addr_max_unsigned_ge_7
-    omega⟩ (Or.inl rfl)
+  bool_heap Arch 0 0 ⟨⟨by omega, by decide, by have := Arch.addr_max_unsigned_nonneg; omega⟩, by simp [CArchSig.aligned, Z.modulo]⟩ (Or.inl rfl)
 example (Arch : CArchSig) :
     store_bool Arch SL Arch.addr_max_unsigned 1 (single_byte_mem Arch.addr_max_unsigned 1) :=
-  bool_heap Arch _ 1 ⟨by have := Arch.addr_max_unsigned_ge_7; omega, le_refl _⟩ (Or.inr rfl)
+  bool_heap Arch _ 1 ⟨⟨Arch.addr_max_unsigned_nonneg, by decide, by omega⟩, by simp [CArchSig.aligned, Z.modulo]⟩ (Or.inr rfl)
 
 example (Arch : CArchSig) (x : Int) :
-    undef_store_bool Arch SL x = undef_store_uchar Arch SL x := rfl
-example (Arch : CArchSig) (x : Int) (hx : isvalidptr_char Arch x) :
+    undef_store_bool Arch SL x = undef_store_uchar Arch SL x := by
+  simp only [undef_store_bool, undef_store_uchar, undef_store_integer, undef_store_bytes_one_eq]
+  rfl
+example (Arch : CArchSig) (x : Int) (hx : valid_object Arch x 1 1) :
     undef_store_bool Arch SL x (single_Noninit_mem x) := ⟨hx, Or.inl rfl⟩
-example (Arch : CArchSig) (x : Int) (hx : isvalidptr_char Arch x) :
+example (Arch : CArchSig) (x : Int) (hx : valid_object Arch x 1 1) :
     undef_store_bool Arch SL x (single_byte_mem x 42) := ⟨hx, Or.inr ⟨42, rfl⟩⟩
 example (Arch : CArchSig) (x : Int) (m : mem) :
     ¬store_bool Arch SL x (-1) m := invalid_bool Arch x (-1) m (by decide)
@@ -248,21 +247,23 @@ example (Arch : CArchSig) (x : Int) (m : mem) :
 example (Arch : CArchSig) (v : Int) (m : mem) :
     ¬store_bool Arch SL (-1) v m := by
   intro h
-  have : 0 <= (-1 : Int) := h.1.1.1
+  have : 0 <= (-1 : Int) := h.1.1.1.1
   omega
 example (Arch : CArchSig) (v : Int) (m : mem) :
     ¬store_bool Arch SL (Arch.addr_max_unsigned + 1) v m := by
   intro h
-  have : Arch.addr_max_unsigned + 1 <= Arch.addr_max_unsigned := h.1.1.2
+  have : Arch.addr_max_unsigned + 1 + 1 - 1 <= Arch.addr_max_unsigned := h.1.1.1.2.2
   omega
 example (m : mem) : ¬store_bool Arch32 SL 4294967296 1 m := by
   intro h
-  have : (4294967296 : Int) <= 4294967295 := h.1.1.2
+  have : (4294967296 : Int) <= 4294967295 := h.1.1.1.2.2
   omega
 example : store_bool Arch64 SL 4294967296 1 (single_byte_mem 4294967296 1) :=
   bool_heap Arch64 _ _ (by
-    change 0 <= (4294967296 : Int) ∧ (4294967296 : Int) <= 18446744073709551615
-    decide) (Or.inr rfl)
+    constructor
+    · change 0 <= (4294967296 : Int) ∧ 0 <= (1 : Int) ∧ 4294967296 + 1 - 1 <= 18446744073709551615
+      decide
+    · simp [CArchSig.aligned, Z.modulo]) (Or.inr rfl)
 
 end HeapSemantics
 

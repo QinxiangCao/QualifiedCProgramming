@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P002_1382A_common_subsequence_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P002_1382A_common_subsequence_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
 
 private theorem subsequence_member (x : Int) (xs l : List Int)
     (h : ListLib.is_subsequence (x :: xs) l) :
@@ -44,37 +44,23 @@ private theorem singleton_subsequence (x : Int) (l : List Int) (k : Int)
       · rw [Znth_cons 0 k a l (by omega)] at hv
         exact hv
 
-theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
-  unfold solver_entail_wit_1_split_goal_1
-  intro right left n_pre m_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
-  dump_pre_spatial
-  exact PreH6
-
-theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2 := by
-  unfold solver_entail_wit_1_split_goal_2
-  intro right left n_pre m_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
-  dump_pre_spatial
-  exact PreH5
-
 theorem proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial := by
   unfold solver_entail_wit_1_split_goal_spatial
-  intro right left n_pre m_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+  intro left right n_pre m_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
   simp only [SimpleC.SL.CommonAssertion.DerivedPredSig.sizeof_char, Int.zero_mul, Int.add_zero, Int.one_mul]
   cancel
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
   right
-  intro right left n_pre m_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+  intro left right n_pre m_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
   simp only [SimpleC.SL.CommonAssertion.DerivedPredSig.sizeof_char, Int.zero_mul, Int.add_zero, Int.one_mul]
-  split_pure_spatial
-  · cancel
-  · split_pures <;> dump_pre_spatial <;> assumption
+  cancel
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   unfold solver_entail_wit_2
   right
-  intro right left n_pre m_pre retval k_4 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro left right n_pre m_pre retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   simp only [SimpleC.SL.CommonAssertion.DerivedPredSig.sizeof_char, Int.zero_mul, Int.add_zero, Int.one_mul]
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (List.replicate 1001 (0 : Int)) ?_
   split_pure_spatial
@@ -93,60 +79,70 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
           change Znth v (List.replicate 1001 (0 : Int)) 0 = 0 at h
           omega))
 
-theorem proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1 := by
-  unfold solver_entail_wit_3_split_goal_1
-  intro right left n_pre m_pre k_4 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  have previous_PreH1 : ((0:Int)<=1001) := by omega
-  simpa only [Zlength_replace_Znth] using PreH12
-
 theorem proof_of_solver_entail_wit_3 : solver_entail_wit_3 := by
   unfold solver_entail_wit_3
   right
-  intro right left n_pre m_pre k_4 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  have previous_PreH1 : ((0:Int)<=1001) := by omega
+  intro left right n m seen i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  have hb := H8 i ⟨H10,H1⟩
+  have hsame : Znth (Znth i left 0) (replace_Znth (Znth i left 0) 1 seen) 0 = 1 :=
+    Znth_replace_Znth_Same 0 seen (Znth i left 0) 1 (by omega)
+  have hother (v : Int) (hv : 0 ≤ v ∧ v < 1001) (he : v ≠ Znth i left 0) :
+      Znth v (replace_Znth (Znth i left 0) 1 seen) 0 = Znth v seen 0 :=
+    Znth_replace_Znth_Diff 0 seen (Znth i left 0) v 1 (by omega) (by omega) (Ne.symm he)
+  have hcover : ∀ v, ((0 ≤ v ∧ v < 1001) ∧ Znth v (replace_Znth (Znth i left 0) 1 seen) 0 = 1) →
+      ∃ k, (0 ≤ k ∧ k < i+1) ∧ Znth k left 0 = v := by
+    intro v hv
+    by_cases he : v = Znth i left 0
+    · exact ⟨i,⟨H10,by omega⟩,he.symm⟩
+    · rw [hother v hv.1 he] at hv
+      obtain ⟨k,hk,hval⟩ := H15 v hv
+      exact ⟨k,⟨hk.1,by omega⟩,hval⟩
+  have hprefix : ∀ k, (0 ≤ k ∧ k < i+1) →
+      Znth (Znth k left 0) (replace_Znth (Znth i left 0) 1 seen) 0 = 1 := by
+    intro k hk
+    by_cases he : Znth k left 0 = Znth i left 0
+    · rw [he]; exact hsame
+    · rw [hother _ (by have := H8 k (by omega); omega) he]
+      have hki : k < i := by
+        by_contra h
+        have hke : k = i := by omega
+        exact he (congrArg (fun t => Znth t left 0) hke)
+      exact H14 k ⟨hk.1,hki⟩
+  have hbits : ∀ v, (0 ≤ v ∧ v < 1001) →
+      Znth v (replace_Znth (Znth i left 0) 1 seen) 0 = 0 ∨ Znth v (replace_Znth (Znth i left 0) 1 seen) 0 = 1 := by
+    intro v hv
+    by_cases he : v = Znth i left 0
+    · rw [he]; exact Or.inr hsame
+    · rw [hother v hv he]; exact H13 v hv
   split_pure_spatial
   · cancel
-  · dump_pre_spatial
-    simpa only [Zlength_replace_Znth] using PreH12
+  · split_pures <;> dump_pre_spatial
+    all_goals first | exact hcover | exact hprefix | exact hbits | (simpa only [Zlength_replace_Znth] using H12)
+
 
 theorem proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1 := by
   unfold solver_entail_wit_4_split_goal_1
-  intro right left n_pre m_pre k_9 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro left right n_pre m_pre seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   intro k hk
   omega
 
 theorem proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2 := by
   unfold solver_entail_wit_4_split_goal_2
-  intro right left n_pre m_pre k_9 seen_l_2 i k_4 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro left right n_pre m_pre seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   intro v hv
   obtain ⟨k, hk, heq⟩ := PreH15 v hv
   exact ⟨k, ⟨hk.1, by omega⟩, heq⟩
 
 theorem proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3 := by
   unfold solver_entail_wit_4_split_goal_3
-  intro right left n_pre m_pre k_9 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro left right n_pre m_pre seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   intro k hk
   exact PreH14 k ⟨hk.1, by omega⟩
-
-theorem proof_of_solver_entail_wit_4_split_goal_4 : solver_entail_wit_4_split_goal_4 := by
-  unfold solver_entail_wit_4_split_goal_4
-  intro right left n_pre m_pre k_9 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  exact PreH13
-
-theorem proof_of_solver_entail_wit_4_split_goal_5 : solver_entail_wit_4_split_goal_5 := by
-  unfold solver_entail_wit_4_split_goal_5
-  intro right left n_pre m_pre k_9 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  exact PreH9
-
-theorem proof_of_solver_entail_wit_4_split_goal_6 : solver_entail_wit_4_split_goal_6 := by
-  unfold solver_entail_wit_4_split_goal_6
-  intro right left n_pre m_pre k_9 seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  exact PreH8
 
 theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
   unfold solver_entail_wit_4
   right
-  intro right left n_pre m_pre k_9 seen_l_2 i k_4 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro left right n_pre m_pre seen_l_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hi : i = n_pre := by omega
   subst i
   split_pure_spatial
@@ -156,9 +152,20 @@ theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
       | assumption
       | exact (fun k hk => False.elim (by omega))
 
+theorem proof_of_solver_entail_wit_5 : solver_entail_wit_5 := by
+  right
+  intro left right n m seen j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  split_pure_spatial
+  · cancel
+  · dump_pre_spatial
+    intro k hk
+    by_cases he : k = j
+    · subst k; exact H17
+    · exact H16 k ⟨hk.1,by omega⟩
+
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1
-  intro right left a_pre n_pre b_pre m_pre k_4 seen_l j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro left right a_pre n_pre b_pre m_pre seen_l j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hspec : Spec left right none := by
     left
     refine ⟨rfl, ?_⟩
@@ -182,7 +189,7 @@ theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
 
 theorem proof_of_solver_return_wit_2 : solver_return_wit_2 := by
   unfold solver_return_wit_2
-  intro right left a_pre n_pre b_pre m_pre k_4 seen_l j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro left right a_pre n_pre b_pre m_pre seen_l j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have previous_PreH1 : ((0:Int)<=1001) := by omega
   have hx := PreH9 j ⟨PreH10, PreH1⟩
   have hxrange : 0 ≤ Znth j right 0 ∧ Znth j right 0 < 1001 := by omega

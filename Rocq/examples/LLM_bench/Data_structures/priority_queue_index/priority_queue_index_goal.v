@@ -6,89 +6,89 @@ Local Open Scope sac.
 (*----- Function push -----*)
 
 Definition push_safety_wit_1 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (0 <= child)) (PreH4 : (child <= n_pre)) (PreH5 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH6 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "data_x" ) )) # Int  |-> data_x_pre)
-  **  ((( &( "key_x" ) )) # Int  |-> key_x_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (0 <= child)) (PreH4 : (child <= n)) (PreH5 : (PushSource key_written data_written S_before n data_x key_x )) (PreH6 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "data_x" ) )) # Int  |-> data_x)
+  **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  **  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition push_safety_wit_2 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child > 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "data_x" ) )) # Int  |-> data_x_pre)
-  **  ((( &( "key_x" ) )) # Int  |-> key_x_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "data_x" ) )) # Int  |-> data_x)
+  **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  **  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ (((child - 1 ) <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition push_safety_wit_3 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child > 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "data_x" ) )) # Int  |-> data_x_pre)
-  **  ((( &( "key_x" ) )) # Int  |-> key_x_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "data_x" ) )) # Int  |-> data_x)
+  **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  **  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((child - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (child - 1 )) ”
 .
 
 Definition push_safety_wit_4 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child > 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "data_x" ) )) # Int  |-> data_x_pre)
-  **  ((( &( "key_x" ) )) # Int  |-> key_x_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "data_x" ) )) # Int  |-> data_x)
+  **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  **  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition push_safety_wit_5 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child > 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "data_x" ) )) # Int  |-> data_x_pre)
-  **  ((( &( "key_x" ) )) # Int  |-> key_x_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "data_x" ) )) # Int  |-> data_x)
+  **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  **  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -96,1979 +96,1979 @@ forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (da
 
 Definition push_entail_wit_1 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)),
-  (store_heap key_pre data_pre S_before n_pre )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)),
+  (store_heap key data S_before n )
 |--
-  EX (key_base: (@list Z)) (data_base: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
-  &&  “ (heap_representation S_before key_base data_base n_pre ) ”
-  &&  (IntArray.full key_pre n_pre key_base )
-  **  (IntArray.undef_seg key_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre n_pre data_base )
-  **  (IntArray.undef_seg data_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  EX (key_base: (@list Z))  (data_base: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  “ (heap_representation S_before key_base data_base n ) ”
+  &&  (IntArray.full key n key_base )
+  **  (IntArray.undef_seg key n (n + 1 ) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data n data_base )
+  **  (IntArray.undef_seg data n (n + 1 ) )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)),
-  (store_heap key_pre data_pre S_before n_pre )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)),
+  (store_heap key data S_before n )
 |--
-  EX (key_base: (@list Z)) (data_base: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
-  &&  “ (heap_representation S_before key_base data_base n_pre ) ”
-  &&  (IntArray.full key_pre n_pre key_base )
-  **  (IntArray.undef_seg key_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre n_pre data_base )
-  **  (IntArray.undef_seg data_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  EX (key_base: (@list Z))  (data_base: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  “ (heap_representation S_before key_base data_base n ) ”
+  &&  (IntArray.full key n key_base )
+  **  (IntArray.undef_seg key n (n + 1 ) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data n data_base )
+  **  (IntArray.undef_seg data n (n + 1 ) )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 ).
 
 Definition push_entail_wit_2 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_base: (@list Z)) (data_base: (@list Z)) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n_pre )),
-  (IntArray.full data_pre (n_pre + 1 ) (app (data_base) ((cons (data_x_pre) ((@nil Z))))) )
-  **  (IntArray.full key_pre (n_pre + 1 ) (app (key_base) ((cons (key_x_pre) ((@nil Z))))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_base: (@list Z)) (data_base: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n )),
+  (IntArray.full data (n + 1 ) ((@app Z) (data_base) (((@cons Z) (data_x) ((@nil Z))))) )
+  **  (IntArray.full key (n + 1 ) ((@app Z) (key_base) (((@cons Z) (key_x) ((@nil Z))))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= n_pre) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre n_pre data_x_pre key_x_pre ) ”
-  &&  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  EX (key_written: (@list Z))  (data_written: (@list Z))  (key_current: (@list Z))  (data_current: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= n) ”
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n n data_x key_x ) ”
+  &&  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_base: (@list Z)) (data_base: (@list Z)) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n_pre )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (data_x: Z) (key_x: Z) (key_base: (@list Z)) (data_base: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n )),
   TT && emp 
 |--
-  EX (key_written: (@list Z)) (data_written: (@list Z)),
-  “ (n_pre <= n_pre) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written (app (key_base) ((cons (key_x_pre) ((@nil Z))))) (app (data_base) ((cons (data_x_pre) ((@nil Z))))) n_pre n_pre data_x_pre key_x_pre ) ”
+  EX (key_written: (@list Z))  (data_written: (@list Z)) ,
+  “ (n <= n) ”
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written ((@app Z) (key_base) (((@cons Z) (key_x) ((@nil Z))))) ((@app Z) (data_base) (((@cons Z) (data_x) ((@nil Z))))) n n data_x key_x ) ”
   &&  emp
 ).
 
 Definition push_entail_wit_3 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (child: Z) (PreH1 : (child > 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current_2 )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current_2 )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  EX (key_written_2: (@list Z))  (data_written_2: (@list Z))  (key_current_2: (@list Z))  (data_current_2: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= ((child - 1 ) ÷ 2 )) ”
   &&  “ (((child - 1 ) ÷ 2 ) < child) ”
-  &&  “ (((child - 1 ) ÷ 2 ) <= n_pre) ”
+  &&  “ (((child - 1 ) ÷ 2 ) <= n) ”
   &&  “ (((child - 1 ) ÷ 2 ) = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written_2 data_written_2 S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n child data_x key_x ) ”
+  &&  (IntArray.full key (n + 1 ) key_current_2 )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current_2 )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (child: Z) (PreH1 : (child > 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   TT && emp 
 |--
-  EX (key_written: (@list Z)) (data_written: (@list Z)),
+  EX (key_written_2: (@list Z))  (data_written_2: (@list Z)) ,
   “ (0 < child) ”
   &&  “ (0 <= ((child - 1 ) ÷ 2 )) ”
   &&  “ (((child - 1 ) ÷ 2 ) < child) ”
-  &&  “ (((child - 1 ) ÷ 2 ) <= n_pre) ”
+  &&  “ (((child - 1 ) ÷ 2 ) <= n) ”
   &&  “ (((child - 1 ) ÷ 2 ) = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current_2 data_current_2 n_pre child data_x_pre key_x_pre ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 key_current data_current n child data_x key_x ) ”
   &&  emp
 ).
 
 Definition push_entail_wit_4 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) <= (Znth child key_current_2 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current_2 )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current_2 )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  EX (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  EX (key_written_2: (@list Z))  (data_written_2: (@list Z))  (key_current_2: (@list Z))  (data_current_2: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Znth parent key_current 0) <= (Znth child key_current 0)) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushResult S_before key_current data_current n_pre data_x_pre key_x_pre ) ”
-  &&  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ ((Znth parent key_current_2 0) <= (Znth child key_current_2 0)) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_before n data_x key_x ) ”
+  &&  “ (PushResult S_before key_current_2 data_current_2 n data_x key_x ) ”
+  &&  (IntArray.full key (n + 1 ) key_current_2 )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current_2 )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) <= (Znth child key_current_2 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   TT && emp 
 |--
-  “ (PushResult S_before key_current_2 data_current_2 n_pre data_x_pre key_x_pre ) ”
+  “ (PushResult S_before key_current data_current n data_x key_x ) ”
   &&  emp
 ).
 
 Definition push_entail_wit_4_split_goal_1 :=
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) <= (Znth child key_current_2 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
-  (PushResult S_before key_current_2 data_current_2 n_pre data_x_pre key_x_pre )
+forall (S_before: (@multiset (Z * Z))) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (PushResult S_before key_current data_current n data_x key_x )
 .
 
 Definition push_entail_wit_5 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) > (Znth child key_current_2 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
-  (IntArray.full data_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent data_current_2 0)) ((replace_Znth (parent) ((Znth child data_current_2 0)) (data_current_2)))) )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current_2 0)) ((replace_Znth (parent) ((Znth child key_current_2 0)) (key_current_2)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full data (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent data_current 0)) (((@replace_Znth Z) (parent) ((Znth child data_current 0)) (data_current)))) )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  EX (key_written_2: (@list Z))  (data_written_2: (@list Z))  (key_current_2: (@list Z))  (data_current_2: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 <= parent) ”
-  &&  “ (parent <= n_pre) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre parent data_x_pre key_x_pre ) ”
-  &&  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (parent <= n) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n parent data_x key_x ) ”
+  &&  (IntArray.full key (n + 1 ) key_current_2 )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current_2 )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) > (Znth child key_current_2 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written_2 data_written_2 S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 n_pre child data_x_pre key_x_pre )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
   TT && emp 
 |--
-  EX (key_written: (@list Z)) (data_written: (@list Z)),
-  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written (replace_Znth (child) ((Znth (heap_parent (child)) key_current_2 0)) ((replace_Znth ((heap_parent (child))) ((Znth child key_current_2 0)) (key_current_2)))) (replace_Znth (child) ((Znth (heap_parent (child)) data_current_2 0)) ((replace_Znth ((heap_parent (child))) ((Znth child data_current_2 0)) (data_current_2)))) n_pre (heap_parent (child)) data_x_pre key_x_pre ) ”
+  EX (key_written_2: (@list Z))  (data_written_2: (@list Z)) ,
+  “ (PushSource key_written_2 data_written_2 S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 ((@replace_Znth Z) (child) ((Znth (heap_parent (child)) key_current 0)) (((@replace_Znth Z) ((heap_parent (child))) ((Znth child key_current 0)) (key_current)))) ((@replace_Znth Z) (child) ((Znth (heap_parent (child)) data_current 0)) (((@replace_Znth Z) ((heap_parent (child))) ((Znth child data_current 0)) (data_current)))) n (heap_parent (child)) data_x key_x ) ”
   &&  emp
 ).
 
 Definition push_return_wit_1 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child <= 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  (store_heap key_pre data_pre (multiset_insert (S_before) ((heap_item (key_x_pre) (data_x_pre)))) (n_pre + 1 ) )
+  (store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child <= 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  (store_heap key_pre data_pre (multiset_insert (S_before) ((heap_item (key_x_pre) (data_x_pre)))) (n_pre + 1 ) )
+  (store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )
 ).
 
 Definition push_return_wit_1_split_goal_spatial :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (child: Z) (PreH1 : (child <= 0)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n_pre)) (PreH6 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH7 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 <= child)) (PreH5 : (child <= n)) (PreH6 : (PushSource key_written data_written S_before n data_x key_x )) (PreH7 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  (store_heap key_pre data_pre (multiset_insert (S_before) ((heap_item (key_x_pre) (data_x_pre)))) (n_pre + 1 ) )
+  (store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )
 .
 
 Definition push_return_wit_2 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n_pre)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n_pre)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushResult S_before key_current data_current n_pre data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushResult S_before key_current data_current n data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  (store_heap key_pre data_pre (multiset_insert (S_before) ((heap_item (key_x_pre) (data_x_pre)))) (n_pre + 1 ) )
+  (store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n_pre)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n_pre)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushResult S_before key_current data_current n_pre data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushResult S_before key_current data_current n data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  (store_heap key_pre data_pre (multiset_insert (S_before) ((heap_item (key_x_pre) (data_x_pre)))) (n_pre + 1 ) )
+  (store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )
 ).
 
 Definition push_return_wit_2_split_goal_spatial :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n_pre)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n_pre)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushResult S_before key_current data_current n_pre data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushResult S_before key_current data_current n data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  (store_heap key_pre data_pre (multiset_insert (S_before) ((heap_item (key_x_pre) (data_x_pre)))) (n_pre + 1 ) )
+  (store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )
 .
 
 Definition push_partial_solve_wit_1 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_base: (@list Z)) (data_base: (@list Z)) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n_pre )),
-  (IntArray.full key_pre n_pre key_base )
-  **  (IntArray.undef_seg key_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre n_pre data_base )
-  **  (IntArray.undef_seg data_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (key_base: (@list Z)) (data_base: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n )),
+  (IntArray.full key n key_base )
+  **  (IntArray.undef_seg key n (n + 1 ) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data n data_base )
+  **  (IntArray.undef_seg data n (n + 1 ) )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
-  &&  “ (heap_representation S_before key_base data_base n_pre ) ”
-  &&  (((key_pre + (n_pre * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.full key_pre n_pre key_base )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre n_pre data_base )
-  **  (IntArray.undef_seg data_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  “ (heap_representation S_before key_base data_base n ) ”
+  &&  (((key + (n * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.full key n key_base )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data n data_base )
+  **  (IntArray.undef_seg data n (n + 1 ) )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_2 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_x_pre: Z) (key_base: (@list Z)) (data_base: (@list Z)) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) (app (key_base) ((cons (key_x_pre) ((@nil Z))))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre n_pre data_base )
-  **  (IntArray.undef_seg data_pre n_pre (n_pre + 1 ) )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (key_x: Z) (key_base: (@list Z)) (data_base: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (heap_representation S_before key_base data_base n )),
+  (IntArray.full key (n + 1 ) ((@app Z) (key_base) (((@cons Z) (key_x) ((@nil Z))))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data n data_base )
+  **  (IntArray.undef_seg data n (n + 1 ) )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
-  &&  “ (heap_representation S_before key_base data_base n_pre ) ”
-  &&  (((data_pre + (n_pre * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.full key_pre (n_pre + 1 ) (app (key_base) ((cons (key_x_pre) ((@nil Z))))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre n_pre data_base )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  “ (heap_representation S_before key_base data_base n ) ”
+  &&  (((data + (n * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.full key (n + 1 ) ((@app Z) (key_base) (((@cons Z) (key_x) ((@nil Z))))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data n data_base )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_3 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n_pre)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n_pre)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH10 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : (PushSource key_written data_written S_before n data_x key_x )) (PreH10 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((key_pre + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
-  **  (IntArray.missing_i key_pre parent 0 (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((key + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
+  **  (IntArray.missing_i key parent 0 (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_4 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n_pre)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n_pre)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH10 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < heap_capacity)) (PreH3 : (0 < child)) (PreH4 : (child <= n)) (PreH5 : (0 <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent <= n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : (PushSource key_written data_written S_before n data_x key_x )) (PreH10 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((key_pre + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
-  **  (IntArray.missing_i key_pre child 0 (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((key + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
+  **  (IntArray.missing_i key child 0 (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_5 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((key_pre + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
-  **  (IntArray.missing_i key_pre parent 0 (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((key + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
+  **  (IntArray.missing_i key parent 0 (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_6 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((key_pre + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
-  **  (IntArray.missing_i key_pre child 0 (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((key + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
+  **  (IntArray.missing_i key child 0 (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_7 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((key_pre + (parent * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre parent 0 (n_pre + 1 ) key_current )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((key + (parent * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key parent 0 (n + 1 ) key_current )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_8 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (parent) ((Znth child key_current 0)) (key_current)) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((key_pre + (child * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre child 0 (n_pre + 1 ) (replace_Znth (parent) ((Znth child key_current 0)) (key_current)) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((key + (child * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key child 0 (n + 1 ) ((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_9 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((data_pre + (parent * sizeof(INT)))) # Int  |-> (Znth parent data_current 0))
-  **  (IntArray.missing_i data_pre parent 0 (n_pre + 1 ) data_current )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((data + (parent * sizeof(INT)))) # Int  |-> (Znth parent data_current 0))
+  **  (IntArray.missing_i data parent 0 (n + 1 ) data_current )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_10 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((data_pre + (child * sizeof(INT)))) # Int  |-> (Znth child data_current 0))
-  **  (IntArray.missing_i data_pre child 0 (n_pre + 1 ) data_current )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((data + (child * sizeof(INT)))) # Int  |-> (Znth child data_current 0))
+  **  (IntArray.missing_i data child 0 (n + 1 ) data_current )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_11 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full data_pre (n_pre + 1 ) data_current )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full data (n + 1 ) data_current )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((data_pre + (parent * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre parent 0 (n_pre + 1 ) data_current )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((data + (parent * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data parent 0 (n + 1 ) data_current )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 Definition push_partial_solve_wit_12 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_x_pre: Z) (key_x_pre: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n_pre)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n_pre)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre )) (PreH11 : (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre )),
-  (IntArray.full data_pre (n_pre + 1 ) (replace_Znth (parent) ((Znth child data_current 0)) (data_current)) )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_x: Z) (key_x: Z) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (0 <= n)) (PreH3 : (n < heap_capacity)) (PreH4 : (0 < child)) (PreH5 : (child <= n)) (PreH6 : (0 <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent <= n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (PushSource key_written data_written S_before n data_x key_x )) (PreH11 : (PushLoopState key_written data_written key_current data_current n child data_x key_x )),
+  (IntArray.full data (n + 1 ) ((@replace_Znth Z) (parent) ((Znth child data_current 0)) (data_current)) )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre < heap_capacity) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
   &&  “ (0 < child) ”
-  &&  “ (child <= n_pre) ”
+  &&  “ (child <= n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
-  &&  “ (parent <= n_pre) ”
+  &&  “ (parent <= n) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ (PushSource key_written data_written S_before n_pre data_x_pre key_x_pre ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current n_pre child data_x_pre key_x_pre ) ”
-  &&  (((data_pre + (child * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre child 0 (n_pre + 1 ) (replace_Znth (parent) ((Znth child data_current 0)) (data_current)) )
-  **  (IntArray.full key_pre (n_pre + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.undef_seg key_pre (n_pre + 1 ) heap_capacity )
-  **  (IntArray.undef_seg data_pre (n_pre + 1 ) heap_capacity )
+  &&  “ (PushSource key_written data_written S_before n data_x key_x ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current n child data_x key_x ) ”
+  &&  (((data + (child * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data child 0 (n + 1 ) ((@replace_Znth Z) (parent) ((Znth child data_current 0)) (data_current)) )
+  **  (IntArray.full key (n + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.undef_seg key (n + 1 ) heap_capacity )
+  **  (IntArray.undef_seg data (n + 1 ) heap_capacity )
 .
 
 (*----- Function build -----*)
 
 Definition build_safety_wit_1 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : ((Zlength (key_input)) = n_pre)) (PreH4 : ((Zlength (data_input)) = n_pre)),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (((@Zlength Z) (key_input)) = n)) (PreH4 : (((@Zlength Z) (data_input)) = n)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_safety_wit_2 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)) (PreH4 : ((Zlength (key_input)) = n_pre)) (PreH5 : ((Zlength (data_input)) = n_pre)),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)) (PreH4 : (((@Zlength Z) (key_input)) = n)) (PreH5 : (((@Zlength Z) (data_input)) = n)),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ False ”
 .
 
 Definition build_safety_wit_3 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n_pre)) (PreH7 : (0 <= child)) (PreH8 : (child <= i)) (PreH9 : ((Zlength (key_input)) = n_pre)) (PreH10 : ((Zlength (data_input)) = n_pre)) (PreH11 : (BuildPrefixState S_prefix key_input data_input i )) (PreH12 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH13 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= child)) (PreH8 : (child <= i)) (PreH9 : (((@Zlength Z) (key_input)) = n)) (PreH10 : (((@Zlength Z) (data_input)) = n)) (PreH11 : (BuildPrefixState S_prefix key_input data_input i )) (PreH12 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH13 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "data_x" ) )) # Int  |-> data_x)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition build_safety_wit_4 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "data_x" ) )) # Int  |-> data_x)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (((child - 1 ) <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition build_safety_wit_5 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "data_x" ) )) # Int  |-> data_x)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((child - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (child - 1 )) ”
 .
 
 Definition build_safety_wit_6 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "data_x" ) )) # Int  |-> data_x)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_safety_wit_7 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   ((( &( "parent" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "data_x" ) )) # Int  |-> data_x)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "key_x" ) )) # Int  |-> key_x)
   **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition build_safety_wit_8 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition build_safety_wit_9 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n_pre)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition build_entail_wit_1 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : ((Zlength (key_input)) = n_pre)) (PreH4 : ((Zlength (data_input)) = n_pre)),
-  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (((@Zlength Z) (key_input)) = n)) (PreH4 : (((@Zlength Z) (data_input)) = n)),
+  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (“ (n_pre = 0) ”
+  (“ (n = 0) ”
   &&  “ (1 = 1) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity ))
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity ))
   ||
-  (EX (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  (EX (S_prefix: (@multiset (Z * Z)))  (key_prefix: (@list Z))  (data_prefix: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input 1 ) ”
   &&  “ (heap_representation S_prefix key_prefix data_prefix 1 ) ”
-  &&  (IntArray.full key_pre 1 key_prefix )
-  **  (IntArray.seg key_pre 1 n_pre (sublist (1) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre 1 data_prefix )
-  **  (IntArray.seg data_pre 1 n_pre (sublist (1) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity ))
+  &&  (IntArray.full key 1 key_prefix )
+  **  (IntArray.seg key 1 n ((@sublist Z) (1) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data 1 data_prefix )
+  **  (IntArray.seg data 1 n ((@sublist Z) (1) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity ))
 .
 
 Definition build_entail_wit_2 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix_2: (@multiset (Z * Z))) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH9 : (heap_representation S_prefix_2 key_prefix data_prefix i )),
-  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.full key i key_prefix )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ ((Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0) = (Znth i data_input 0)) ”
-  &&  “ ((Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0) = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written: (@list Z))  (data_written: (@list Z))  (key_current: (@list Z))  (data_current: (@list Z)) ,
+  “ ((Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0) = (Znth i data_input 0)) ”
+  &&  “ ((Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0) = (Znth i key_input 0)) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= i) ”
   &&  “ (i <= i) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i (Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0) (Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0) ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current i i (Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0) (Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0) ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written data_written S_prefix_2 i (Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0) (Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0) ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current i i (Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0) (Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0) ) ”
+  &&  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix_2: (@multiset (Z * Z))) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH9 : (heap_representation S_prefix_2 key_prefix data_prefix i )),
-  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.full data_pre i data_prefix )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.full key i key_prefix )
+  **  (IntArray.full data i data_prefix )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ ((Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0) = (Znth i data_input 0)) ”
-  &&  “ ((Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0) = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written: (@list Z))  (data_written: (@list Z))  (key_current: (@list Z))  (data_current: (@list Z)) ,
+  “ ((Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0) = (Znth i data_input 0)) ”
+  &&  “ ((Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0) = (Znth i key_input 0)) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= i) ”
   &&  “ (i <= i) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i (Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0) (Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0) ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current i i (Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0) (Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0) ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written data_written S_prefix_2 i (Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0) (Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0) ) ”
+  &&  “ (PushLoopState key_written data_written key_current data_current i i (Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0) (Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0) ) ”
+  &&  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
 ).
 
 Definition build_entail_wit_3 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (S_prefix_2: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH13 : (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x )) (PreH14 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current_2 )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current_2 )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written_2: (@list Z))  (data_written_2: (@list Z))  (key_current_2: (@list Z))  (data_current_2: (@list Z)) ,
   “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= ((child - 1 ) ÷ 2 )) ”
   &&  “ (((child - 1 ) ÷ 2 ) < child) ”
   &&  “ (((child - 1 ) ÷ 2 ) <= i) ”
   &&  “ (((child - 1 ) ÷ 2 ) = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x ) ”
+  &&  (IntArray.full key (i + 1 ) key_current_2 )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current_2 )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (n_pre: Z) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (S_prefix_2: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH13 : (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x )) (PreH14 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child > 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   TT && emp 
 |--
-  EX (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written_2: (@list Z))  (data_written_2: (@list Z)) ,
   “ (0 < child) ”
   &&  “ (0 <= ((child - 1 ) ÷ 2 )) ”
   &&  “ (((child - 1 ) ÷ 2 ) < child) ”
   &&  “ (((child - 1 ) ÷ 2 ) <= i) ”
   &&  “ (((child - 1 ) ÷ 2 ) = (heap_parent (child))) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i (Znth i data_input 0) (Znth i key_input 0) ) ”
-  &&  “ (PushLoopState key_written data_written key_current_2 data_current_2 i child (Znth i data_input 0) (Znth i key_input 0) ) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_prefix_2 i (Znth i data_input 0) (Znth i key_input 0) ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 key_current data_current i child (Znth i data_input 0) (Znth i key_input 0) ) ”
   &&  emp
 ).
 
 Definition build_entail_wit_4 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix_2: (@multiset (Z * Z))) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) <= (Znth child key_current_2 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH17 : (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x )) (PreH18 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current_2 )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current_2 )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))) (key_current: (@list Z)),
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written_2: (@list Z))  (data_written_2: (@list Z))  (key_current_2: (@list Z))  (data_current_2: (@list Z)) ,
   “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Znth parent key_current 0) <= (Znth child key_current 0)) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
-  &&  “ (PushResult S_prefix key_current data_current i data_x key_x ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  “ ((Znth parent key_current_2 0) <= (Znth child key_current_2 0)) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x ) ”
+  &&  “ (PushResult S_prefix_2 key_current_2 data_current_2 i data_x key_x ) ”
+  &&  (IntArray.full key (i + 1 ) key_current_2 )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current_2 )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (n_pre: Z) (S_prefix_2: (@multiset (Z * Z))) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) <= (Znth child key_current_2 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH17 : (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x )) (PreH18 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   TT && emp 
 |--
-  EX (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i (Znth i data_input 0) (Znth i key_input 0) ) ”
-  &&  “ (PushResult S_prefix key_current_2 data_current_2 i (Znth i data_input 0) (Znth i key_input 0) ) ”
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written_2: (@list Z))  (data_written_2: (@list Z)) ,
+  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_prefix_2 i (Znth i data_input 0) (Znth i key_input 0) ) ”
+  &&  “ (PushResult S_prefix_2 key_current data_current i (Znth i data_input 0) (Znth i key_input 0) ) ”
   &&  emp
 ).
 
 Definition build_entail_wit_5 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix_2: (@multiset (Z * Z))) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) > (Znth child key_current_2 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH17 : (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x )) (PreH18 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x )),
-  (IntArray.full data_pre (i + 1 ) (replace_Znth (child) ((Znth parent data_current_2 0)) ((replace_Znth (parent) ((Znth child data_current_2 0)) (data_current_2)))) )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current_2 0)) ((replace_Znth (parent) ((Znth child key_current_2 0)) (key_current_2)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full data (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent data_current 0)) (((@replace_Znth Z) (parent) ((Znth child data_current 0)) (data_current)))) )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written_2: (@list Z))  (data_written_2: (@list Z))  (key_current_2: (@list Z))  (data_current_2: (@list Z)) ,
   “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent <= i) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
-  &&  “ (PushLoopState key_written data_written key_current data_current i parent data_x key_x ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i parent data_x key_x ) ”
+  &&  (IntArray.full key (i + 1 ) key_current_2 )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current_2 )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (n_pre: Z) (S_prefix_2: (@multiset (Z * Z))) (key_written_2: (@list Z)) (data_written_2: (@list Z)) (key_current_2: (@list Z)) (data_current_2: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current_2 0) > (Znth child key_current_2 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH17 : (PushSource key_written_2 data_written_2 S_prefix_2 i data_x key_x )) (PreH18 : (PushLoopState key_written_2 data_written_2 key_current_2 data_current_2 i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   TT && emp 
 |--
-  EX (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ (BuildPrefixState S_prefix key_input data_input i ) ”
-  &&  “ (PushSource key_written data_written S_prefix i (Znth i data_input 0) (Znth i key_input 0) ) ”
-  &&  “ (PushLoopState key_written data_written (replace_Znth (child) ((Znth (heap_parent (child)) key_current_2 0)) ((replace_Znth ((heap_parent (child))) ((Znth child key_current_2 0)) (key_current_2)))) (replace_Znth (child) ((Znth (heap_parent (child)) data_current_2 0)) ((replace_Znth ((heap_parent (child))) ((Znth child data_current_2 0)) (data_current_2)))) i (heap_parent (child)) (Znth i data_input 0) (Znth i key_input 0) ) ”
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_written_2: (@list Z))  (data_written_2: (@list Z)) ,
+  “ (BuildPrefixState S_prefix_2 key_input data_input i ) ”
+  &&  “ (PushSource key_written_2 data_written_2 S_prefix_2 i (Znth i data_input 0) (Znth i key_input 0) ) ”
+  &&  “ (PushLoopState key_written_2 data_written_2 ((@replace_Znth Z) (child) ((Znth (heap_parent (child)) key_current 0)) (((@replace_Znth Z) ((heap_parent (child))) ((Znth child key_current 0)) (key_current)))) ((@replace_Znth Z) (child) ((Znth (heap_parent (child)) data_current 0)) (((@replace_Znth Z) ((heap_parent (child))) ((Znth child data_current 0)) (data_current)))) i (heap_parent (child)) (Znth i data_input 0) (Znth i key_input 0) ) ”
   &&  emp
 ).
 
 Definition build_entail_wit_6_1 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix_2: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix_2 i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_prefix: (@list Z))  (data_prefix: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input (i + 1 ) ) ”
-  &&  “ (heap_representation S_prefix key_prefix data_prefix (i + 1 ) ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_prefix )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_prefix )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input (i + 1 ) ) ”
+  &&  “ (heap_representation S_prefix_2 key_prefix data_prefix (i + 1 ) ) ”
+  &&  (IntArray.full key (i + 1 ) key_prefix )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_prefix )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (n_pre: Z) (key_current: (@list Z)) (data_current: (@list Z)) (key_written: (@list Z)) (data_written: (@list Z)) (S_prefix_2: (@multiset (Z * Z))) (child: Z) (key_x: Z) (i: Z) (data_x: Z) (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : ((Zlength (key_input)) = n_pre)) (PreH11 : ((Zlength (data_input)) = n_pre)) (PreH12 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix_2 i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
   TT && emp 
 |--
-  EX (S_prefix: (@multiset (Z * Z))),
+  EX (S_prefix_2: (@multiset (Z * Z))) ,
   “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= (Zlength (key_input))) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input (i + 1 ) ) ”
-  &&  “ (heap_representation S_prefix key_current data_current (i + 1 ) ) ”
+  &&  “ ((i + 1 ) <= ((@Zlength Z) (key_input))) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input (i + 1 ) ) ”
+  &&  “ (heap_representation S_prefix_2 key_current data_current (i + 1 ) ) ”
   &&  emp
 ).
 
 Definition build_entail_wit_6_2 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix_2: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n_pre)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix_2 i data_x key_x )) (PreH18 : (PushResult S_prefix_2 key_current data_current i data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (S_prefix_2: (@multiset (Z * Z)))  (key_prefix: (@list Z))  (data_prefix: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input (i + 1 ) ) ”
-  &&  “ (heap_representation S_prefix key_prefix data_prefix (i + 1 ) ) ”
-  &&  (IntArray.full key_pre (i + 1 ) key_prefix )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_prefix )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input (i + 1 ) ) ”
+  &&  “ (heap_representation S_prefix_2 key_prefix data_prefix (i + 1 ) ) ”
+  &&  (IntArray.full key (i + 1 ) key_prefix )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_prefix )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (n_pre: Z) (S_prefix_2: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n_pre)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix_2 key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix_2 i data_x key_x )) (PreH18 : (PushResult S_prefix_2 key_current data_current i data_x key_x )),
+forall (key_input: (@list Z)) (data_input: (@list Z)) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x )),
   TT && emp 
 |--
-  EX (S_prefix: (@multiset (Z * Z))),
+  EX (S_prefix_2: (@multiset (Z * Z))) ,
   “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= (Zlength (key_input))) ”
-  &&  “ (BuildPrefixState S_prefix key_input data_input (i + 1 ) ) ”
-  &&  “ (heap_representation S_prefix key_current data_current (i + 1 ) ) ”
+  &&  “ ((i + 1 ) <= ((@Zlength Z) (key_input))) ”
+  &&  “ (BuildPrefixState S_prefix_2 key_input data_input (i + 1 ) ) ”
+  &&  “ (heap_representation S_prefix_2 key_current data_current (i + 1 ) ) ”
   &&  emp
 ).
 
 Definition build_return_wit_1 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)) (PreH4 : ((Zlength (key_input)) = n_pre)) (PreH5 : ((Zlength (data_input)) = n_pre)),
-  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)) (PreH4 : (((@Zlength Z) (key_input)) = n)) (PreH5 : (((@Zlength Z) (data_input)) = n)),
+  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (store_heap key_pre data_pre (list_to_multiset ((pair_list (key_input) (data_input)))) n_pre )
+  (store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)) (PreH4 : ((Zlength (key_input)) = n_pre)) (PreH5 : ((Zlength (data_input)) = n_pre)),
-  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)) (PreH4 : (((@Zlength Z) (key_input)) = n)) (PreH5 : (((@Zlength Z) (data_input)) = n)),
+  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (store_heap key_pre data_pre (list_to_multiset ((pair_list (key_input) (data_input)))) n_pre )
+  (store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )
 ).
 
 Definition build_return_wit_1_split_goal_spatial :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)) (PreH4 : ((Zlength (key_input)) = n_pre)) (PreH5 : ((Zlength (data_input)) = n_pre)),
-  (IntArray.full key_pre n_pre key_input )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre data_input )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)) (PreH4 : (((@Zlength Z) (key_input)) = n)) (PreH5 : (((@Zlength Z) (data_input)) = n)),
+  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (store_heap key_pre data_pre (list_to_multiset ((pair_list (key_input) (data_input)))) n_pre )
+  (store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )
 .
 
 Definition build_return_wit_2 :=
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
-  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.full key i key_prefix )
+  **  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (store_heap key_pre data_pre (list_to_multiset ((pair_list (key_input) (data_input)))) n_pre )
+  (store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )
 ) \/
 (
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
-  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.full key i key_prefix )
+  **  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (store_heap key_pre data_pre (list_to_multiset ((pair_list (key_input) (data_input)))) n_pre )
+  (store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )
 ).
 
 Definition build_return_wit_2_split_goal_spatial :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
-  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.full key i key_prefix )
+  **  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  (store_heap key_pre data_pre (list_to_multiset ((pair_list (key_input) (data_input)))) n_pre )
+  (store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )
 .
 
 Definition build_partial_solve_wit_1 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
-  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.full key i key_prefix )
+  **  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (heap_representation S_prefix key_prefix data_prefix i ) ”
-  &&  (((data_pre + (i * sizeof(INT)))) # Int  |-> (Znth (i - i ) (sublist (i) (n_pre) (data_input)) 0))
-  **  (IntArray.missing_i data_pre i i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((data + (i * sizeof(INT)))) # Int  |-> (Znth (i - i ) ((@sublist Z) (i) (n) (data_input)) 0))
+  **  (IntArray.missing_i data i i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.full key i key_prefix )
+  **  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_2 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (S_prefix: (@multiset (Z * Z))) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (key_input)) = n_pre)) (PreH7 : ((Zlength (data_input)) = n_pre)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
-  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.seg key_pre i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_prefix: (@list Z)) (data_prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= heap_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (key_input)) = n)) (PreH7 : (((@Zlength Z) (data_input)) = n)) (PreH8 : (BuildPrefixState S_prefix key_input data_input i )) (PreH9 : (heap_representation S_prefix key_prefix data_prefix i )),
+  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.full key i key_prefix )
+  **  (IntArray.seg key i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (heap_representation S_prefix key_prefix data_prefix i ) ”
-  &&  (((key_pre + (i * sizeof(INT)))) # Int  |-> (Znth (i - i ) (sublist (i) (n_pre) (key_input)) 0))
-  **  (IntArray.missing_i key_pre i i n_pre (sublist (i) (n_pre) (key_input)) )
-  **  (IntArray.seg data_pre i n_pre (sublist (i) (n_pre) (data_input)) )
-  **  (IntArray.full key_pre i key_prefix )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre i data_prefix )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (i * sizeof(INT)))) # Int  |-> (Znth (i - i ) ((@sublist Z) (i) (n) (key_input)) 0))
+  **  (IntArray.missing_i key i i n ((@sublist Z) (i) (n) (key_input)) )
+  **  (IntArray.seg data i n ((@sublist Z) (i) (n) (data_input)) )
+  **  (IntArray.full key i key_prefix )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data i data_prefix )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_3 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n_pre)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Zlength (key_input)) = n_pre)) (PreH14 : ((Zlength (data_input)) = n_pre)) (PreH15 : (BuildPrefixState S_prefix key_input data_input i )) (PreH16 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH17 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : (((@Zlength Z) (key_input)) = n)) (PreH14 : (((@Zlength Z) (data_input)) = n)) (PreH15 : (BuildPrefixState S_prefix key_input data_input i )) (PreH16 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH17 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((key_pre + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
-  **  (IntArray.missing_i key_pre parent 0 (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
+  **  (IntArray.missing_i key parent 0 (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_4 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n_pre)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Zlength (key_input)) = n_pre)) (PreH14 : ((Zlength (data_input)) = n_pre)) (PreH15 : (BuildPrefixState S_prefix key_input data_input i )) (PreH16 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH17 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : (((@Zlength Z) (key_input)) = n)) (PreH14 : (((@Zlength Z) (data_input)) = n)) (PreH15 : (BuildPrefixState S_prefix key_input data_input i )) (PreH16 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH17 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((key_pre + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
-  **  (IntArray.missing_i key_pre child 0 (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
+  **  (IntArray.missing_i key child 0 (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_5 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((key_pre + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
-  **  (IntArray.missing_i key_pre parent 0 (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (parent * sizeof(INT)))) # Int  |-> (Znth parent key_current 0))
+  **  (IntArray.missing_i key parent 0 (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_6 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((key_pre + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
-  **  (IntArray.missing_i key_pre child 0 (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (child * sizeof(INT)))) # Int  |-> (Znth child key_current 0))
+  **  (IntArray.missing_i key child 0 (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_7 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((key_pre + (parent * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre parent 0 (i + 1 ) key_current )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (parent * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key parent 0 (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_8 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) (replace_Znth (parent) ((Znth child key_current 0)) (key_current)) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((key_pre + (child * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre child 0 (i + 1 ) (replace_Znth (parent) ((Znth child key_current 0)) (key_current)) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((key + (child * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key child 0 (i + 1 ) ((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_9 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((data_pre + (parent * sizeof(INT)))) # Int  |-> (Znth parent data_current 0))
-  **  (IntArray.missing_i data_pre parent 0 (i + 1 ) data_current )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((data + (parent * sizeof(INT)))) # Int  |-> (Znth parent data_current 0))
+  **  (IntArray.missing_i data parent 0 (i + 1 ) data_current )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_10 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((data_pre + (child * sizeof(INT)))) # Int  |-> (Znth child data_current 0))
-  **  (IntArray.missing_i data_pre child 0 (i + 1 ) data_current )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((data + (child * sizeof(INT)))) # Int  |-> (Znth child data_current 0))
+  **  (IntArray.missing_i data child 0 (i + 1 ) data_current )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_11 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full data_pre (i + 1 ) data_current )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((data_pre + (parent * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre parent 0 (i + 1 ) data_current )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((data + (parent * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data parent 0 (i + 1 ) data_current )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 Definition build_partial_solve_wit_12 :=
-forall (data_input: (@list Z)) (key_input: (@list Z)) (key_pre: Z) (data_pre: Z) (n_pre: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z) (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : ((Zlength (key_input)) = n_pre)) (PreH15 : ((Zlength (data_input)) = n_pre)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
-  (IntArray.full data_pre (i + 1 ) (replace_Znth (parent) ((Znth child data_current 0)) (data_current)) )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : ((Znth parent key_current 0) > (Znth child key_current 0))) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 < child)) (PreH9 : (child <= i)) (PreH10 : (0 <= parent)) (PreH11 : (parent < child)) (PreH12 : (parent <= i)) (PreH13 : (parent = (heap_parent (child)))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  (IntArray.full data (i + 1 ) ((@replace_Znth Z) (parent) ((Znth child data_current 0)) (data_current)) )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
   “ ((Znth parent key_current 0) > (Znth child key_current 0)) ”
   &&  “ (data_x = (Znth i data_input 0)) ”
   &&  “ (key_x = (Znth i key_input 0)) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 < child) ”
   &&  “ (child <= i) ”
   &&  “ (0 <= parent) ”
   &&  “ (parent < child) ”
   &&  “ (parent <= i) ”
   &&  “ (parent = (heap_parent (child))) ”
-  &&  “ ((Zlength (key_input)) = n_pre) ”
-  &&  “ ((Zlength (data_input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
   &&  “ (BuildPrefixState S_prefix key_input data_input i ) ”
   &&  “ (PushSource key_written data_written S_prefix i data_x key_x ) ”
   &&  “ (PushLoopState key_written data_written key_current data_current i child data_x key_x ) ”
-  &&  (((data_pre + (child * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre child 0 (i + 1 ) (replace_Znth (parent) ((Znth child data_current 0)) (data_current)) )
-  **  (IntArray.full key_pre (i + 1 ) (replace_Znth (child) ((Znth parent key_current 0)) ((replace_Znth (parent) ((Znth child key_current 0)) (key_current)))) )
-  **  (IntArray.seg key_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (key_input)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.seg data_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (data_input)) )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (((data + (child * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data child 0 (i + 1 ) ((@replace_Znth Z) (parent) ((Znth child data_current 0)) (data_current)) )
+  **  (IntArray.full key (i + 1 ) ((@replace_Znth Z) (child) ((Znth parent key_current 0)) (((@replace_Znth Z) (parent) ((Znth child key_current 0)) (key_current)))) )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
 .
 
 (*----- Function pop -----*)
 
 Definition pop_safety_wit_1 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n_pre )) (PreH4 : (PrefixMinimum before_key before_data n_pre popped )) (PreH5 : (multiset_minimum S_before popped )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n )) (PreH4 : (PrefixMinimum before_key before_data n popped )) (PreH5 : (multiset_minimum S_before popped )),
   ((( &( "result_key" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition pop_safety_wit_2 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n_pre )) (PreH4 : (PrefixMinimum before_key before_data n_pre popped )) (PreH5 : (multiset_minimum S_before popped )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n )) (PreH4 : (PrefixMinimum before_key before_data n popped )) (PreH5 : (multiset_minimum S_before popped )),
   ((( &( "result_data" ) )) # Int  |->_)
-  **  (IntArray.full key_pre n_pre before_key )
+  **  (IntArray.full key n before_key )
   **  ((( &( "result_key" ) )) # Int  |-> (Znth 0 before_key 0))
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition pop_safety_wit_3 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (heap_representation S_before before_key before_data n_pre )) (PreH6 : (PrefixMinimum before_key before_data n_pre popped )) (PreH7 : (multiset_minimum S_before popped )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (heap_representation S_before before_key before_data n )) (PreH6 : (PrefixMinimum before_key before_data n popped )) (PreH7 : (multiset_minimum S_before popped )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_4 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition pop_safety_wit_5 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition pop_safety_wit_6 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_7 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition pop_safety_wit_8 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition pop_safety_wit_9 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_10 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
   ((( &( "idx" ) )) # Int  |->_)
-  **  (IntArray.full data_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_data 0)) (before_data)) )
-  **  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (IntArray.full data n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_data 0)) (before_data)) )
+  **  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition pop_safety_wit_11 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n_pre )) (PreH10 : (PrefixMinimum before_key before_data n_pre popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n )) (PreH10 : (PrefixMinimum before_key before_data n popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition pop_safety_wit_12 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n_pre )) (PreH10 : (PrefixMinimum before_key before_data n_pre popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n )) (PreH10 : (PrefixMinimum before_key before_data n popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (((idx * 2 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((idx * 2 ) + 1 )) ”
 .
 
 Definition pop_safety_wit_13 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n_pre )) (PreH10 : (PrefixMinimum before_key before_data n_pre popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n )) (PreH10 : (PrefixMinimum before_key before_data n popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((idx * 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (idx * 2 )) ”
 .
 
 Definition pop_safety_wit_14 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n_pre )) (PreH10 : (PrefixMinimum before_key before_data n_pre popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n )) (PreH10 : (PrefixMinimum before_key before_data n popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition pop_safety_wit_15 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n_pre )) (PreH10 : (PrefixMinimum before_key before_data n_pre popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n )) (PreH10 : (PrefixMinimum before_key before_data n popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_16 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n_pre )) (PreH10 : (PrefixMinimum before_key before_data n_pre popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (0 <= ((idx * 2 ) + 1 ))) (PreH8 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH9 : (heap_representation S_before before_key before_data n )) (PreH10 : (PrefixMinimum before_key before_data n popped )) (PreH11 : (multiset_minimum S_before popped )) (PreH12 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_17 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   ((( &( "left" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (((idx * 2 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((idx * 2 ) + 1 )) ”
 .
 
 Definition pop_safety_wit_18 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   ((( &( "left" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((idx * 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (idx * 2 )) ”
 .
 
 Definition pop_safety_wit_19 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   ((( &( "left" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition pop_safety_wit_20 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   ((( &( "left" ) )) # Int  |->_)
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_21 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "left" ) )) # Int  |-> ((idx * 2 ) + 1 ))
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((((idx * 2 ) + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((idx * 2 ) + 1 ) + 1 )) ”
 .
 
 Definition pop_safety_wit_22 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "left" ) )) # Int  |-> ((idx * 2 ) + 1 ))
-  **  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pop_safety_wit_23 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (smallest = left)) (PreH10 : (0 <= left)) (PreH11 : (left < (n_pre - 1 ))) (PreH12 : (0 <= right)) (PreH13 : (right <= (n_pre - 1 ))) (PreH14 : (heap_representation S_before before_key before_data n_pre )) (PreH15 : (PrefixMinimum before_key before_data n_pre popped )) (PreH16 : (multiset_minimum S_before popped )) (PreH17 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (smallest = left)) (PreH10 : (0 <= left)) (PreH11 : (left < (n - 1 ))) (PreH12 : (0 <= right)) (PreH13 : (right <= (n - 1 ))) (PreH14 : (heap_representation S_before before_key before_data n )) (PreH15 : (PrefixMinimum before_key before_data n popped )) (PreH16 : (multiset_minimum S_before popped )) (PreH17 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
   **  ((( &( "left" ) )) # Int  |-> left)
   **  ((( &( "right" ) )) # Int  |-> right)
   **  ((( &( "smallest" ) )) # Int  |-> smallest)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition pop_safety_wit_24 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (smallest = left)) (PreH10 : (0 <= left)) (PreH11 : (left < (n_pre - 1 ))) (PreH12 : (0 <= right)) (PreH13 : (right <= (n_pre - 1 ))) (PreH14 : (heap_representation S_before before_key before_data n_pre )) (PreH15 : (PrefixMinimum before_key before_data n_pre popped )) (PreH16 : (multiset_minimum S_before popped )) (PreH17 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  ((( &( "key" ) )) # Ptr  |-> key_pre)
-  **  ((( &( "data" ) )) # Ptr  |-> data_pre)
-  **  ((( &( "data_out" ) )) # Ptr  |-> data_out_pre)
-  **  ((( &( "key_out" ) )) # Ptr  |-> key_out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (smallest = left)) (PreH10 : (0 <= left)) (PreH11 : (left < (n - 1 ))) (PreH12 : (0 <= right)) (PreH13 : (right <= (n - 1 ))) (PreH14 : (heap_representation S_before before_key before_data n )) (PreH15 : (PrefixMinimum before_key before_data n popped )) (PreH16 : (multiset_minimum S_before popped )) (PreH17 : (PopLoopState before_key before_data current_key current_data n idx )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "data_out" ) )) # Ptr  |-> data_out)
+  **  ((( &( "key_out" ) )) # Ptr  |-> key_out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "result_key" ) )) # Int  |-> result_key)
   **  ((( &( "result_data" ) )) # Int  |-> result_data)
   **  ((( &( "idx" ) )) # Int  |-> idx)
   **  ((( &( "left" ) )) # Int  |-> left)
   **  ((( &( "right" ) )) # Int  |-> right)
   **  ((( &( "smallest" ) )) # Int  |-> smallest)
-  **  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  **  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -2076,1162 +2076,1145 @@ forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (da
 
 Definition pop_entail_wit_1 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (PreH1 : (1 <= n_pre)),
-  (store_heap key_pre data_pre S_before n_pre )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z)  (PreH1 : (1 <= n)),
+  (store_heap key data S_before n )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (popped: (Z * Z)) (before_key: (@list Z)) (before_data: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  EX (before_key: (@list Z))  (before_data: (@list Z))  (popped: (Z * Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)),
-  (store_heap key_pre data_pre S_before n_pre )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z)  (PreH1 : (1 <= n)),
+  (store_heap key data S_before n )
 |--
-  EX (popped: (Z * Z)) (before_key: (@list Z)) (before_data: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  EX (before_key: (@list Z))  (before_data: (@list Z))  (popped: (Z * Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+  &&  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
 ).
 
 Definition pop_entail_wit_2 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped_2: (Z * Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n_pre )) (PreH4 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH5 : (multiset_minimum S_before popped_2 )),
-  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n )) (PreH4 : (PrefixMinimum before_key before_data n popped )) (PreH5 : (multiset_minimum S_before popped )),
+  (IntArray.full data n before_data )
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (before_key_2: (@list Z)) (before_data_2: (@list Z)) (popped: (Z * Z)),
-  “ ((Znth 0 before_key 0) = (item_key (popped))) ”
-  &&  “ ((Znth 0 before_data 0) = (item_data (popped))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (heap_representation S_before before_key_2 before_data_2 n_pre ) ”
-  &&  “ (PrefixMinimum before_key_2 before_data_2 n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (IntArray.full key_pre n_pre before_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ ((Znth 0 before_key 0) = (item_key (popped_2))) ”
+  &&  “ ((Znth 0 before_data 0) = (item_data (popped_2))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (IntArray.full key n before_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped_2: (Z * Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n_pre )) (PreH4 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH5 : (multiset_minimum S_before popped_2 )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n )) (PreH4 : (PrefixMinimum before_key before_data n popped )) (PreH5 : (multiset_minimum S_before popped )),
   TT && emp 
 |--
-  EX (popped: (Z * Z)),
-  “ ((Znth 0 before_key 0) = (item_key (popped))) ”
-  &&  “ ((Znth 0 before_data 0) = (item_data (popped))) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
+  EX (popped_2: (Z * Z)) ,
+  “ ((Znth 0 before_key 0) = (item_key (popped_2))) ”
+  &&  “ ((Znth 0 before_data 0) = (item_data (popped_2))) ”
+  &&  “ (PrefixMinimum before_key before_data n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_3 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (n_pre = 1)) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n_pre )) (PreH7 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH8 : (multiset_minimum S_before popped_2 )),
-  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n = 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n )) (PreH7 : (PrefixMinimum before_key before_data n popped )) (PreH8 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (popped: (Z * Z)),
-  “ (n_pre = 1) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) 0 )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  EX (popped_2: (Z * Z)) ,
+  “ (n = 1) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) 0 )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (n_pre = 1)) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n_pre )) (PreH7 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH8 : (multiset_minimum S_before popped_2 )),
-  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n = 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n )) (PreH7 : (PrefixMinimum before_key before_data n popped )) (PreH8 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (popped: (Z * Z)),
-  “ (n_pre = 1) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) 0 )
+  EX (popped_2: (Z * Z)) ,
+  “ (n = 1) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) 0 )
 ).
 
 Definition pop_entail_wit_4 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (n_pre <> 1)) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH7 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH8 : (multiset_minimum S_before popped_2 )),
-  (IntArray.full key_pre n_pre before_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n <> 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n )) (PreH7 : (PrefixMinimum before_key before_data n popped )) (PreH8 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (0 <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (0 <= (n - 1 )) ”
+  &&  “ ((n - 1 ) < n) ”
+  &&  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (IntArray.full key n before_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (n_pre <> 1)) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH7 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH8 : (multiset_minimum S_before popped_2 )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n <> 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n )) (PreH7 : (PrefixMinimum before_key before_data n popped )) (PreH8 : (multiset_minimum S_before popped )),
   TT && emp 
 |--
-  EX (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (0 <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ (PrefixMinimum before_key_2 before_data_2 n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
+  “ ((n - 1 ) <= INT_MAX) ”
   &&  emp
 ).
 
+Definition pop_entail_wit_4_split_goal_1 :=
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n <> 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (heap_representation S_before before_key before_data n )) (PreH7 : (PrefixMinimum before_key before_data n popped )) (PreH8 : (multiset_minimum S_before popped )),
+  ((n - 1 ) <= INT_MAX)
+.
+
 Definition pop_entail_wit_5 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped_2)))) (PreH2 : (result_data = (item_data (popped_2)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH9 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH10 : (multiset_minimum S_before popped_2 )),
-  (IntArray.full data_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_data_2 0)) (before_data_2)) )
-  **  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key_2 0)) (before_key_2)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full data n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_data 0)) (before_data)) )
+  **  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key: (@list Z))  (current_data: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 < (n_pre - 1 )) ”
+  &&  “ (0 < (n - 1 )) ”
   &&  “ (0 <= ((0 * 2 ) + 1 )) ”
   &&  “ (((0 * 2 ) + 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre 0 ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key current_data n 0 ) ”
+  &&  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped_2)))) (PreH2 : (result_data = (item_data (popped_2)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH9 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH10 : (multiset_minimum S_before popped_2 )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 < (n_pre - 1 )) ”
+  &&  “ (0 < (n - 1 )) ”
   &&  “ (0 <= ((0 * 2 ) + 1 )) ”
   &&  “ (((0 * 2 ) + 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data (replace_Znth (0) ((Znth (n_pre - 1 ) before_key_2 0)) (before_key_2)) (replace_Znth (0) ((Znth (n_pre - 1 ) before_data_2 0)) (before_data_2)) n_pre 0 ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_data 0)) (before_data)) n 0 ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_6 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (idx: Z) (result_data: Z) (popped_2: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH11 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH12 : (multiset_minimum S_before popped_2 )) (PreH13 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
-  (IntArray.full key_pre n_pre current_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key_2: (@list Z))  (current_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (((idx * 2 ) + 1 ) = ((idx * 2 ) + 1 )) ”
   &&  “ ((((idx * 2 ) + 1 ) + 1 ) = (((idx * 2 ) + 1 ) + 1 )) ”
   &&  “ (((idx * 2 ) + 1 ) = ((idx * 2 ) + 1 )) ”
   &&  “ (0 <= ((idx * 2 ) + 1 )) ”
-  &&  “ (((idx * 2 ) + 1 ) < (n_pre - 1 )) ”
+  &&  “ (((idx * 2 ) + 1 ) < (n - 1 )) ”
   &&  “ (0 <= (((idx * 2 ) + 1 ) + 1 )) ”
-  &&  “ ((((idx * 2 ) + 1 ) + 1 ) <= (n_pre - 1 )) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ ((((idx * 2 ) + 1 ) + 1 ) <= (n - 1 )) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n idx ) ”
+  &&  (IntArray.full key n current_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (idx: Z) (result_data: Z) (popped_2: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH11 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH12 : (multiset_minimum S_before popped_2 )) (PreH13 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
   &&  “ (0 <= (((idx * 2 ) + 1 ) + 1 )) ”
-  &&  “ ((((idx * 2 ) + 1 ) + 1 ) <= (n_pre - 1 )) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key_2 current_data_2 n_pre idx ) ”
+  &&  “ ((((idx * 2 ) + 1 ) + 1 ) <= (n - 1 )) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key current_data n idx ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_7_1 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth right current_key_2 0) < (Znth left current_key_2 0))) (PreH2 : (right < (n_pre - 1 ))) (PreH3 : (result_key = (item_key (popped_2)))) (PreH4 : (result_data = (item_data (popped_2)))) (PreH5 : (1 < n_pre)) (PreH6 : (n_pre <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n_pre - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n_pre - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n_pre - 1 ))) (PreH16 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH17 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH18 : (multiset_minimum S_before popped_2 )) (PreH19 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
-  (IntArray.full key_pre n_pre current_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth right current_key 0) < (Znth left current_key 0))) (PreH2 : (right < (n - 1 ))) (PreH3 : (result_key = (item_key (popped)))) (PreH4 : (result_data = (item_data (popped)))) (PreH5 : (1 < n)) (PreH6 : (n <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n - 1 ))) (PreH16 : (heap_representation S_before before_key before_data n )) (PreH17 : (PrefixMinimum before_key before_data n popped )) (PreH18 : (multiset_minimum S_before popped )) (PreH19 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key_2: (@list Z))  (current_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= right) ”
-  &&  “ (right < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx right ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (right < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key_2 (n - 1 ) idx right ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n idx ) ”
+  &&  (IntArray.full key n current_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth right current_key_2 0) < (Znth left current_key_2 0))) (PreH2 : (right < (n_pre - 1 ))) (PreH3 : (result_key = (item_key (popped_2)))) (PreH4 : (result_data = (item_data (popped_2)))) (PreH5 : (1 < n_pre)) (PreH6 : (n_pre <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n_pre - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n_pre - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n_pre - 1 ))) (PreH16 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH17 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH18 : (multiset_minimum S_before popped_2 )) (PreH19 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth right current_key 0) < (Znth left current_key 0))) (PreH2 : (right < (n - 1 ))) (PreH3 : (result_key = (item_key (popped)))) (PreH4 : (result_data = (item_data (popped)))) (PreH5 : (1 < n)) (PreH6 : (n <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n - 1 ))) (PreH16 : (heap_representation S_before before_key before_data n )) (PreH17 : (PrefixMinimum before_key before_data n popped )) (PreH18 : (multiset_minimum S_before popped )) (PreH19 : (PopLoopState before_key before_data current_key current_data n idx )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
-  &&  “ (PopSelectedChild current_key_2 (n_pre - 1 ) idx (left + 1 ) ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key_2 current_data_2 n_pre idx ) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx (left + 1 ) ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key current_data n idx ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_7_2 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (right >= (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n_pre - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n_pre - 1 ))) (PreH15 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH16 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH17 : (multiset_minimum S_before popped_2 )) (PreH18 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
-  (IntArray.full key_pre n_pre current_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (right >= (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n - 1 ))) (PreH15 : (heap_representation S_before before_key before_data n )) (PreH16 : (PrefixMinimum before_key before_data n popped )) (PreH17 : (multiset_minimum S_before popped )) (PreH18 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key_2: (@list Z))  (current_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key_2 (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n idx ) ”
+  &&  (IntArray.full key n current_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (right >= (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n_pre - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n_pre - 1 ))) (PreH15 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH16 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH17 : (multiset_minimum S_before popped_2 )) (PreH18 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (right >= (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n - 1 ))) (PreH15 : (heap_representation S_before before_key before_data n )) (PreH16 : (PrefixMinimum before_key before_data n popped )) (PreH17 : (multiset_minimum S_before popped )) (PreH18 : (PopLoopState before_key before_data current_key current_data n idx )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
-  &&  “ (PopSelectedChild current_key_2 (n_pre - 1 ) idx left ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key_2 current_data_2 n_pre idx ) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx left ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key current_data n idx ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_7_3 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth right current_key_2 0) >= (Znth left current_key_2 0))) (PreH2 : (right < (n_pre - 1 ))) (PreH3 : (result_key = (item_key (popped_2)))) (PreH4 : (result_data = (item_data (popped_2)))) (PreH5 : (1 < n_pre)) (PreH6 : (n_pre <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n_pre - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n_pre - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n_pre - 1 ))) (PreH16 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH17 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH18 : (multiset_minimum S_before popped_2 )) (PreH19 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
-  (IntArray.full key_pre n_pre current_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth right current_key 0) >= (Znth left current_key 0))) (PreH2 : (right < (n - 1 ))) (PreH3 : (result_key = (item_key (popped)))) (PreH4 : (result_data = (item_data (popped)))) (PreH5 : (1 < n)) (PreH6 : (n <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n - 1 ))) (PreH16 : (heap_representation S_before before_key before_data n )) (PreH17 : (PrefixMinimum before_key before_data n popped )) (PreH18 : (multiset_minimum S_before popped )) (PreH19 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key_2: (@list Z))  (current_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key_2 (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n idx ) ”
+  &&  (IntArray.full key n current_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth right current_key_2 0) >= (Znth left current_key_2 0))) (PreH2 : (right < (n_pre - 1 ))) (PreH3 : (result_key = (item_key (popped_2)))) (PreH4 : (result_data = (item_data (popped_2)))) (PreH5 : (1 < n_pre)) (PreH6 : (n_pre <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n_pre - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n_pre - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n_pre - 1 ))) (PreH16 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH17 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH18 : (multiset_minimum S_before popped_2 )) (PreH19 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth right current_key 0) >= (Znth left current_key 0))) (PreH2 : (right < (n - 1 ))) (PreH3 : (result_key = (item_key (popped)))) (PreH4 : (result_data = (item_data (popped)))) (PreH5 : (1 < n)) (PreH6 : (n <= heap_capacity)) (PreH7 : (0 <= idx)) (PreH8 : (idx < (n - 1 ))) (PreH9 : (left = ((idx * 2 ) + 1 ))) (PreH10 : (right = (left + 1 ))) (PreH11 : (smallest = left)) (PreH12 : (0 <= left)) (PreH13 : (left < (n - 1 ))) (PreH14 : (0 <= right)) (PreH15 : (right <= (n - 1 ))) (PreH16 : (heap_representation S_before before_key before_data n )) (PreH17 : (PrefixMinimum before_key before_data n popped )) (PreH18 : (multiset_minimum S_before popped )) (PreH19 : (PopLoopState before_key before_data current_key current_data n idx )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
-  &&  “ (PopSelectedChild current_key_2 (n_pre - 1 ) idx left ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key_2 current_data_2 n_pre idx ) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx left ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key current_data n idx ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_8 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key_2 0) <= (Znth smallest current_key_2 0))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key_2 (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH14 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH15 : (multiset_minimum S_before popped_2 )) (PreH16 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
-  (IntArray.full key_pre n_pre current_key_2 )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data_2 )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) <= (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key_2: (@list Z))  (current_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= left) ”
-  &&  “ (left < (n_pre - 1 )) ”
+  &&  “ (left < (n - 1 )) ”
   &&  “ (0 <= right) ”
-  &&  “ (right <= (n_pre - 1 )) ”
+  &&  “ (right <= (n - 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ ((Znth idx current_key 0) <= (Znth smallest current_key 0)) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopReadyState before_key before_data current_key current_data n_pre popped ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ ((Znth idx current_key_2 0) <= (Znth smallest current_key_2 0)) ”
+  &&  “ (PopSelectedChild current_key_2 (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopReadyState before_key_2 before_data_2 current_key_2 current_data_2 n popped_2 ) ”
+  &&  (IntArray.full key n current_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key_2 0) <= (Znth smallest current_key_2 0))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key_2 (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH14 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH15 : (multiset_minimum S_before popped_2 )) (PreH16 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) <= (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
   &&  “ (0 <= ((idx * 2 ) + 1 )) ”
-  &&  “ (((idx * 2 ) + 1 ) < (n_pre - 1 )) ”
+  &&  “ (((idx * 2 ) + 1 ) < (n - 1 )) ”
   &&  “ (0 <= (left + 1 )) ”
-  &&  “ ((left + 1 ) <= (n_pre - 1 )) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopReadyState before_key before_data current_key_2 current_data_2 n_pre popped ) ”
+  &&  “ ((left + 1 ) <= (n - 1 )) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopReadyState before_key_2 before_data_2 current_key current_data n popped ) ”
   &&  emp
 ).
 
 Definition pop_entail_wit_9 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key_2 0) > (Znth smallest current_key_2 0))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key_2 (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH14 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH15 : (multiset_minimum S_before popped_2 )) (PreH16 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
-  (IntArray.full data_pre n_pre (replace_Znth (smallest) ((Znth idx current_data_2 0)) ((replace_Znth (idx) ((Znth smallest current_data_2 0)) (current_data_2)))) )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key_2 0)) ((replace_Znth (idx) ((Znth smallest current_key_2 0)) (current_key_2)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full data n ((@replace_Znth Z) (smallest) ((Znth idx current_data 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_data 0)) (current_data)))) )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  EX (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z))  (current_key_2: (@list Z))  (current_data_2: (@list Z))  (popped_2: (Z * Z)) ,
+  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
+  &&  “ (smallest < (n - 1 )) ”
   &&  “ (0 <= ((smallest * 2 ) + 1 )) ”
   &&  “ (((smallest * 2 ) + 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre smallest ) ”
-  &&  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped_2 ) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n smallest ) ”
+  &&  (IntArray.full key n current_key_2 )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data_2 )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (n_pre: Z) (before_key_2: (@list Z)) (before_data_2: (@list Z)) (current_key_2: (@list Z)) (current_data_2: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key_2 0) > (Znth smallest current_key_2 0))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key_2 (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key_2 before_data_2 n_pre )) (PreH14 : (PrefixMinimum before_key_2 before_data_2 n_pre popped_2 )) (PreH15 : (multiset_minimum S_before popped_2 )) (PreH16 : (PopLoopState before_key_2 before_data_2 current_key_2 current_data_2 n_pre idx )),
+forall (S_before: (@multiset (Z * Z))) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
   TT && emp 
 |--
-  EX (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)),
-  “ ((item_key (popped_2)) = (item_key (popped))) ”
-  &&  “ ((item_data (popped_2)) = (item_data (popped))) ”
+  EX (before_key_2: (@list Z))  (before_data_2: (@list Z)) ,
+  “ ((item_data (popped)) = (item_data (popped))) ”
   &&  “ (0 <= ((smallest * 2 ) + 1 )) ”
   &&  “ (((smallest * 2 ) + 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data (replace_Znth (smallest) ((Znth idx current_key_2 0)) ((replace_Znth (idx) ((Znth smallest current_key_2 0)) (current_key_2)))) (replace_Znth (smallest) ((Znth idx current_data_2 0)) ((replace_Znth (idx) ((Znth smallest current_data_2 0)) (current_data_2)))) n_pre smallest ) ”
+  &&  “ (heap_representation S_before before_key_2 before_data_2 n ) ”
+  &&  “ (PrefixMinimum before_key_2 before_data_2 n popped ) ”
+  &&  “ (PopLoopState before_key_2 before_data_2 ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) ((@replace_Znth Z) (smallest) ((Znth idx current_data 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_data 0)) (current_data)))) n smallest ) ”
   &&  emp
 ).
 
 Definition pop_return_wit_1 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped_2: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) >= (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH12 : (multiset_minimum S_before popped_2 )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |-> result_data)
-  **  ((key_out_pre) # Int  |-> result_key)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) >= (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |-> result_data)
+  **  ((key_out) # Int  |-> result_key)
 |--
-  EX (data_out_v: Z) (popped: (Z * Z)) (key_out_v: Z),
-  “ (key_out_v = (item_key (popped))) ”
-  &&  “ (data_out_v = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  ((key_out_pre) # Int  |-> key_out_v)
-  **  ((data_out_pre) # Int  |-> data_out_v)
-  **  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) (n_pre - 1 ) )
+  EX (popped_2: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
+  “ (key_out_v = (item_key (popped_2))) ”
+  &&  “ (data_out_v = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  ((key_out) # Int  |-> key_out_v)
+  **  ((data_out) # Int  |-> data_out_v)
+  **  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) (n - 1 ) )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (current_key: (@list Z)) (current_data: (@list Z)) (before_key: (@list Z)) (before_data: (@list Z)) (idx: Z) (result_data: Z) (popped_2: (Z * Z)) (result_key: Z) (PreH1 : (((idx * 2 ) + 1 ) >= (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n_pre )) (PreH11 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH12 : (multiset_minimum S_before popped_2 )) (PreH13 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z)  (PreH1 : (((idx * 2 ) + 1 ) >= (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (0 <= ((idx * 2 ) + 1 ))) (PreH9 : (((idx * 2 ) + 1 ) <= INT_MAX)) (PreH10 : (heap_representation S_before before_key before_data n )) (PreH11 : (PrefixMinimum before_key before_data n popped )) (PreH12 : (multiset_minimum S_before popped )) (PreH13 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (popped: (Z * Z)),
-  “ (result_data = (item_data (popped))) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) (n_pre - 1 ) )
+  EX (popped_2: (Z * Z)) ,
+  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) (n - 1 ) )
 ).
 
 Definition pop_return_wit_2 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (result_key = (item_key (popped_2)))) (PreH2 : (result_data = (item_data (popped_2)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= left)) (PreH10 : (left < (n_pre - 1 ))) (PreH11 : (0 <= right)) (PreH12 : (right <= (n_pre - 1 ))) (PreH13 : (0 <= smallest)) (PreH14 : (smallest < (n_pre - 1 ))) (PreH15 : ((Znth idx current_key 0) <= (Znth smallest current_key 0))) (PreH16 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH17 : (heap_representation S_before before_key before_data n_pre )) (PreH18 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH19 : (multiset_minimum S_before popped_2 )) (PreH20 : (PopReadyState before_key before_data current_key current_data n_pre popped_2 )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |-> result_data)
-  **  ((key_out_pre) # Int  |-> result_key)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= left)) (PreH10 : (left < (n - 1 ))) (PreH11 : (0 <= right)) (PreH12 : (right <= (n - 1 ))) (PreH13 : (0 <= smallest)) (PreH14 : (smallest < (n - 1 ))) (PreH15 : ((Znth idx current_key 0) <= (Znth smallest current_key 0))) (PreH16 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH17 : (heap_representation S_before before_key before_data n )) (PreH18 : (PrefixMinimum before_key before_data n popped )) (PreH19 : (multiset_minimum S_before popped )) (PreH20 : (PopReadyState before_key before_data current_key current_data n popped )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |-> result_data)
+  **  ((key_out) # Int  |-> result_key)
 |--
-  EX (data_out_v: Z) (popped: (Z * Z)) (key_out_v: Z),
-  “ (key_out_v = (item_key (popped))) ”
-  &&  “ (data_out_v = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  ((key_out_pre) # Int  |-> key_out_v)
-  **  ((data_out_pre) # Int  |-> data_out_v)
-  **  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) (n_pre - 1 ) )
+  EX (popped_2: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
+  “ (key_out_v = (item_key (popped_2))) ”
+  &&  “ (data_out_v = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  ((key_out) # Int  |-> key_out_v)
+  **  ((data_out) # Int  |-> data_out_v)
+  **  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) (n - 1 ) )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (result_key = (item_key (popped_2)))) (PreH2 : (result_data = (item_data (popped_2)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= left)) (PreH10 : (left < (n_pre - 1 ))) (PreH11 : (0 <= right)) (PreH12 : (right <= (n_pre - 1 ))) (PreH13 : (0 <= smallest)) (PreH14 : (smallest < (n_pre - 1 ))) (PreH15 : ((Znth idx current_key 0) <= (Znth smallest current_key 0))) (PreH16 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH17 : (heap_representation S_before before_key before_data n_pre )) (PreH18 : (PrefixMinimum before_key before_data n_pre popped_2 )) (PreH19 : (multiset_minimum S_before popped_2 )) (PreH20 : (PopReadyState before_key before_data current_key current_data n_pre popped_2 )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= left)) (PreH10 : (left < (n - 1 ))) (PreH11 : (0 <= right)) (PreH12 : (right <= (n - 1 ))) (PreH13 : (0 <= smallest)) (PreH14 : (smallest < (n - 1 ))) (PreH15 : ((Znth idx current_key 0) <= (Znth smallest current_key 0))) (PreH16 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH17 : (heap_representation S_before before_key before_data n )) (PreH18 : (PrefixMinimum before_key before_data n popped )) (PreH19 : (multiset_minimum S_before popped )) (PreH20 : (PopReadyState before_key before_data current_key current_data n popped )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
 |--
-  EX (popped: (Z * Z)),
-  “ (result_data = (item_data (popped))) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) (n_pre - 1 ) )
+  EX (popped_2: (Z * Z)) ,
+  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) (n - 1 ) )
 ).
 
 Definition pop_return_wit_3 :=
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (n_pre = 1)) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (multiset_minimum S_before popped_2 )),
-  (store_heap key_pre data_pre (multiset_remove (S_before) (popped_2)) 0 )
-  **  ((data_out_pre) # Int  |-> result_data)
-  **  ((key_out_pre) # Int  |-> result_key)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n = 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (multiset_minimum S_before popped )),
+  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped)) 0 )
+  **  ((data_out) # Int  |-> result_data)
+  **  ((key_out) # Int  |-> result_key)
 |--
-  EX (data_out_v: Z) (popped: (Z * Z)) (key_out_v: Z),
-  “ (key_out_v = (item_key (popped))) ”
-  &&  “ (data_out_v = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  ((key_out_pre) # Int  |-> key_out_v)
-  **  ((data_out_pre) # Int  |-> data_out_v)
-  **  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) (n_pre - 1 ) )
+  EX (popped_2: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
+  “ (key_out_v = (item_key (popped_2))) ”
+  &&  “ (data_out_v = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  ((key_out) # Int  |-> key_out_v)
+  **  ((data_out) # Int  |-> data_out_v)
+  **  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) (n - 1 ) )
 ) \/
 (
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (popped_2: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (n_pre = 1)) (PreH2 : (result_key = (item_key (popped_2)))) (PreH3 : (result_data = (item_data (popped_2)))) (PreH4 : (multiset_minimum S_before popped_2 )),
-  (store_heap key_pre data_pre (multiset_remove (S_before) (popped_2)) 0 )
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (n = 1)) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (multiset_minimum S_before popped )),
+  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped)) 0 )
 |--
-  EX (popped: (Z * Z)),
-  “ (result_data = (item_data (popped))) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_key = (item_key (popped))) ”
-  &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (multiset_minimum S_before popped ) ”
-  &&  (store_heap key_pre data_pre (multiset_remove (S_before) (popped)) (n_pre - 1 ) )
+  EX (popped_2: (Z * Z)) ,
+  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_key = (item_key (popped_2))) ”
+  &&  “ (result_data = (item_data (popped_2))) ”
+  &&  “ (multiset_minimum S_before popped_2 ) ”
+  &&  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped_2)) (n - 1 ) )
 ).
 
 Definition pop_partial_solve_wit_1 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n_pre )) (PreH4 : (PrefixMinimum before_key before_data n_pre popped )) (PreH5 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n )) (PreH4 : (PrefixMinimum before_key before_data n popped )) (PreH5 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (((key_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 before_key 0))
-  **  (IntArray.missing_i key_pre 0 0 n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (((key + (0 * sizeof(INT)))) # Int  |-> (Znth 0 before_key 0))
+  **  (IntArray.missing_i key 0 0 n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_2 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n_pre )) (PreH4 : (PrefixMinimum before_key before_data n_pre popped )) (PreH5 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (heap_representation S_before before_key before_data n )) (PreH4 : (PrefixMinimum before_key before_data n popped )) (PreH5 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  “ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (((data_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 before_data 0))
-  **  (IntArray.missing_i data_pre 0 0 n_pre before_data )
-  **  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (((data + (0 * sizeof(INT)))) # Int  |-> (Znth 0 before_data 0))
+  **  (IntArray.missing_i data 0 0 n before_data )
+  **  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_3 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (0 <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (0 <= (n - 1 )) ”
+  &&  “ ((n - 1 ) < n) ”
+  &&  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (((key_pre + ((n_pre - 1 ) * sizeof(INT)))) # Int  |-> (Znth (n_pre - 1 ) before_key 0))
-  **  (IntArray.missing_i key_pre (n_pre - 1 ) 0 n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (((key + ((n - 1 ) * sizeof(INT)))) # Int  |-> (Znth (n - 1 ) before_key 0))
+  **  (IntArray.missing_i key (n - 1 ) 0 n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_4 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full key n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (0 <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (0 <= (n - 1 )) ”
+  &&  “ ((n - 1 ) < n) ”
+  &&  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (((key_pre + (0 * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre 0 0 n_pre before_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (((key + (0 * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key 0 0 n before_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_5 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n before_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (0 <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (0 <= (n - 1 )) ”
+  &&  “ ((n - 1 ) < n) ”
+  &&  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (((data_pre + ((n_pre - 1 ) * sizeof(INT)))) # Int  |-> (Znth (n_pre - 1 ) before_data 0))
-  **  (IntArray.missing_i data_pre (n_pre - 1 ) 0 n_pre before_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (((data + ((n - 1 ) * sizeof(INT)))) # Int  |-> (Znth (n - 1 ) before_data 0))
+  **  (IntArray.missing_i data (n - 1 ) 0 n before_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_6 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= (n_pre - 1 ))) (PreH6 : ((n_pre - 1 ) < n_pre)) (PreH7 : ((n_pre - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n_pre )) (PreH9 : (PrefixMinimum before_key before_data n_pre popped )) (PreH10 : (multiset_minimum S_before popped )),
-  (IntArray.full data_pre n_pre before_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= (n - 1 ))) (PreH6 : ((n - 1 ) < n)) (PreH7 : ((n - 1 ) <= INT_MAX)) (PreH8 : (heap_representation S_before before_key before_data n )) (PreH9 : (PrefixMinimum before_key before_data n popped )) (PreH10 : (multiset_minimum S_before popped )),
+  (IntArray.full data n before_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
-  &&  “ (0 <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (0 <= (n - 1 )) ”
+  &&  “ ((n - 1 ) < n) ”
+  &&  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  (((data_pre + (0 * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre 0 0 n_pre before_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (0) ((Znth (n_pre - 1 ) before_key 0)) (before_key)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  (((data + (0 * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data 0 0 n before_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (0) ((Znth (n - 1 ) before_key 0)) (before_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_7 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (right < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n_pre - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n_pre - 1 ))) (PreH15 : (heap_representation S_before before_key before_data n_pre )) (PreH16 : (PrefixMinimum before_key before_data n_pre popped )) (PreH17 : (multiset_minimum S_before popped )) (PreH18 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (right < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n - 1 ))) (PreH15 : (heap_representation S_before before_key before_data n )) (PreH16 : (PrefixMinimum before_key before_data n popped )) (PreH17 : (multiset_minimum S_before popped )) (PreH18 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ (right < (n_pre - 1 )) ”
+  “ (right < (n - 1 )) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (smallest = left) ”
   &&  “ (0 <= left) ”
-  &&  “ (left < (n_pre - 1 )) ”
+  &&  “ (left < (n - 1 )) ”
   &&  “ (0 <= right) ”
-  &&  “ (right <= (n_pre - 1 )) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (right <= (n - 1 )) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (right * sizeof(INT)))) # Int  |-> (Znth right current_key 0))
-  **  (IntArray.missing_i key_pre right 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (right * sizeof(INT)))) # Int  |-> (Znth right current_key 0))
+  **  (IntArray.missing_i key right 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_8 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (right < (n_pre - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n_pre - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n_pre - 1 ))) (PreH15 : (heap_representation S_before before_key before_data n_pre )) (PreH16 : (PrefixMinimum before_key before_data n_pre popped )) (PreH17 : (multiset_minimum S_before popped )) (PreH18 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (right < (n - 1 ))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (smallest = left)) (PreH11 : (0 <= left)) (PreH12 : (left < (n - 1 ))) (PreH13 : (0 <= right)) (PreH14 : (right <= (n - 1 ))) (PreH15 : (heap_representation S_before before_key before_data n )) (PreH16 : (PrefixMinimum before_key before_data n popped )) (PreH17 : (multiset_minimum S_before popped )) (PreH18 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
-  “ (right < (n_pre - 1 )) ”
+  “ (right < (n - 1 )) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (smallest = left) ”
   &&  “ (0 <= left) ”
-  &&  “ (left < (n_pre - 1 )) ”
+  &&  “ (left < (n - 1 )) ”
   &&  “ (0 <= right) ”
-  &&  “ (right <= (n_pre - 1 )) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (right <= (n - 1 )) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (left * sizeof(INT)))) # Int  |-> (Znth left current_key 0))
-  **  (IntArray.missing_i key_pre left 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (left * sizeof(INT)))) # Int  |-> (Znth left current_key 0))
+  **  (IntArray.missing_i key left 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_9 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= smallest)) (PreH10 : (smallest < (n_pre - 1 ))) (PreH11 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH12 : (heap_representation S_before before_key before_data n_pre )) (PreH13 : (PrefixMinimum before_key before_data n_pre popped )) (PreH14 : (multiset_minimum S_before popped )) (PreH15 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= smallest)) (PreH10 : (smallest < (n - 1 ))) (PreH11 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH12 : (heap_representation S_before before_key before_data n )) (PreH13 : (PrefixMinimum before_key before_data n popped )) (PreH14 : (multiset_minimum S_before popped )) (PreH15 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (idx * sizeof(INT)))) # Int  |-> (Znth idx current_key 0))
-  **  (IntArray.missing_i key_pre idx 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (idx * sizeof(INT)))) # Int  |-> (Znth idx current_key 0))
+  **  (IntArray.missing_i key idx 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_10 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n_pre)) (PreH4 : (n_pre <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n_pre - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= smallest)) (PreH10 : (smallest < (n_pre - 1 ))) (PreH11 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH12 : (heap_representation S_before before_key before_data n_pre )) (PreH13 : (PrefixMinimum before_key before_data n_pre popped )) (PreH14 : (multiset_minimum S_before popped )) (PreH15 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : (result_key = (item_key (popped)))) (PreH2 : (result_data = (item_data (popped)))) (PreH3 : (1 < n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (0 <= idx)) (PreH6 : (idx < (n - 1 ))) (PreH7 : (left = ((idx * 2 ) + 1 ))) (PreH8 : (right = (left + 1 ))) (PreH9 : (0 <= smallest)) (PreH10 : (smallest < (n - 1 ))) (PreH11 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH12 : (heap_representation S_before before_key before_data n )) (PreH13 : (PrefixMinimum before_key before_data n popped )) (PreH14 : (multiset_minimum S_before popped )) (PreH15 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (smallest * sizeof(INT)))) # Int  |-> (Znth smallest current_key 0))
-  **  (IntArray.missing_i key_pre smallest 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (smallest * sizeof(INT)))) # Int  |-> (Znth smallest current_key 0))
+  **  (IntArray.missing_i key smallest 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_11 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (idx * sizeof(INT)))) # Int  |-> (Znth idx current_key 0))
-  **  (IntArray.missing_i key_pre idx 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (idx * sizeof(INT)))) # Int  |-> (Znth idx current_key 0))
+  **  (IntArray.missing_i key idx 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_12 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (smallest * sizeof(INT)))) # Int  |-> (Znth smallest current_key 0))
-  **  (IntArray.missing_i key_pre smallest 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (smallest * sizeof(INT)))) # Int  |-> (Znth smallest current_key 0))
+  **  (IntArray.missing_i key smallest 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_13 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (idx * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre idx 0 n_pre current_key )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (idx * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key idx 0 n current_key )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_14 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre (replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n ((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((key_pre + (smallest * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i key_pre smallest 0 n_pre (replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((key + (smallest * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i key smallest 0 n ((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_15 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n current_data )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((data_pre + (idx * sizeof(INT)))) # Int  |-> (Znth idx current_data 0))
-  **  (IntArray.missing_i data_pre idx 0 n_pre current_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((data + (idx * sizeof(INT)))) # Int  |-> (Znth idx current_data 0))
+  **  (IntArray.missing_i data idx 0 n current_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_16 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full data n current_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((data_pre + (smallest * sizeof(INT)))) # Int  |-> (Znth smallest current_data 0))
-  **  (IntArray.missing_i data_pre smallest 0 n_pre current_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((data + (smallest * sizeof(INT)))) # Int  |-> (Znth smallest current_data 0))
+  **  (IntArray.missing_i data smallest 0 n current_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_17 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full data_pre n_pre current_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full data n current_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((data_pre + (idx * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre idx 0 n_pre current_data )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((data + (idx * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data idx 0 n current_data )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Definition pop_partial_solve_wit_18 :=
-forall (S_before: (@multiset (Z * Z))) (key_pre: Z) (data_pre: Z) (n_pre: Z) (data_out_pre: Z) (key_out_pre: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z) (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n_pre)) (PreH5 : (n_pre <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n_pre - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n_pre - 1 ))) (PreH12 : (PopSelectedChild current_key (n_pre - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n_pre )) (PreH14 : (PrefixMinimum before_key before_data n_pre popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n_pre idx )),
-  (IntArray.full data_pre n_pre (replace_Znth (idx) ((Znth smallest current_data 0)) (current_data)) )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+forall (S_before: (@multiset (Z * Z))) (key: Z) (data: Z) (n: Z) (data_out: Z) (key_out: Z) (before_key: (@list Z)) (before_data: (@list Z)) (current_key: (@list Z)) (current_data: (@list Z)) (popped: (Z * Z)) (result_key: Z) (result_data: Z) (idx: Z) (left: Z) (right: Z) (smallest: Z)  (PreH1 : ((Znth idx current_key 0) > (Znth smallest current_key 0))) (PreH2 : (result_key = (item_key (popped)))) (PreH3 : (result_data = (item_data (popped)))) (PreH4 : (1 < n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (0 <= idx)) (PreH7 : (idx < (n - 1 ))) (PreH8 : (left = ((idx * 2 ) + 1 ))) (PreH9 : (right = (left + 1 ))) (PreH10 : (0 <= smallest)) (PreH11 : (smallest < (n - 1 ))) (PreH12 : (PopSelectedChild current_key (n - 1 ) idx smallest )) (PreH13 : (heap_representation S_before before_key before_data n )) (PreH14 : (PrefixMinimum before_key before_data n popped )) (PreH15 : (multiset_minimum S_before popped )) (PreH16 : (PopLoopState before_key before_data current_key current_data n idx )),
+  (IntArray.full data n ((@replace_Znth Z) (idx) ((Znth smallest current_data 0)) (current_data)) )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 |--
   “ ((Znth idx current_key 0) > (Znth smallest current_key 0)) ”
   &&  “ (result_key = (item_key (popped))) ”
   &&  “ (result_data = (item_data (popped))) ”
-  &&  “ (1 < n_pre) ”
-  &&  “ (n_pre <= heap_capacity) ”
+  &&  “ (1 < n) ”
+  &&  “ (n <= heap_capacity) ”
   &&  “ (0 <= idx) ”
-  &&  “ (idx < (n_pre - 1 )) ”
+  &&  “ (idx < (n - 1 )) ”
   &&  “ (left = ((idx * 2 ) + 1 )) ”
   &&  “ (right = (left + 1 )) ”
   &&  “ (0 <= smallest) ”
-  &&  “ (smallest < (n_pre - 1 )) ”
-  &&  “ (PopSelectedChild current_key (n_pre - 1 ) idx smallest ) ”
-  &&  “ (heap_representation S_before before_key before_data n_pre ) ”
-  &&  “ (PrefixMinimum before_key before_data n_pre popped ) ”
+  &&  “ (smallest < (n - 1 )) ”
+  &&  “ (PopSelectedChild current_key (n - 1 ) idx smallest ) ”
+  &&  “ (heap_representation S_before before_key before_data n ) ”
+  &&  “ (PrefixMinimum before_key before_data n popped ) ”
   &&  “ (multiset_minimum S_before popped ) ”
-  &&  “ (PopLoopState before_key before_data current_key current_data n_pre idx ) ”
-  &&  (((data_pre + (smallest * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i data_pre smallest 0 n_pre (replace_Znth (idx) ((Znth smallest current_data 0)) (current_data)) )
-  **  (IntArray.full key_pre n_pre (replace_Znth (smallest) ((Znth idx current_key 0)) ((replace_Znth (idx) ((Znth smallest current_key 0)) (current_key)))) )
-  **  (IntArray.undef_seg key_pre n_pre heap_capacity )
-  **  (IntArray.undef_seg data_pre n_pre heap_capacity )
-  **  ((data_out_pre) # Int  |->_)
-  **  ((key_out_pre) # Int  |->_)
+  &&  “ (PopLoopState before_key before_data current_key current_data n idx ) ”
+  &&  (((data + (smallest * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i data smallest 0 n ((@replace_Znth Z) (idx) ((Znth smallest current_data 0)) (current_data)) )
+  **  (IntArray.full key n ((@replace_Znth Z) (smallest) ((Znth idx current_key 0)) (((@replace_Znth Z) (idx) ((Znth smallest current_key 0)) (current_key)))) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.undef_seg data n heap_capacity )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)
 .
 
 Module Type VC_Correct.

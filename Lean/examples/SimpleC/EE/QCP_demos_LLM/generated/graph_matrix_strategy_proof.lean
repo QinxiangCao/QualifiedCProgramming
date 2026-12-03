@@ -18,9 +18,16 @@ open scoped SimpleC.SL.SAC
 local instance graph_matrixStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
+private noncomputable abbrev proofRules : AggregateRules :=
+  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+
+private theorem IntArray_context_eq : proofRules.IntArray = naive_C_Rules.IntArray := rfl
+private theorem IntArray2_context_eq : proofRules.IntArray2 = naive_C_Rules.IntArray2 := rfl
+private theorem IntPtrArray2_context_eq : proofRules.IntPtrArray2 = naive_C_Rules.IntPtrArray2 := rfl
+
 theorem graph_matrix_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy2 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy2
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   subst size
@@ -37,13 +44,13 @@ theorem graph_matrix_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.
 
 theorem graph_matrix_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy3 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy3
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem graph_matrix_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy4 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy4
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   subst w
@@ -60,13 +67,13 @@ theorem graph_matrix_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generated.
 
 theorem graph_matrix_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy6 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy6
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem graph_matrix_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy7 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy7
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   prop_apply (naive_C_Rules.IntPtrArray2.full_Zlength p size rows)
@@ -80,7 +87,7 @@ theorem graph_matrix_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.
 
 theorem graph_matrix_strategy8_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy8 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy8
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   subst read_ptr
@@ -93,7 +100,7 @@ theorem graph_matrix_strategy8_correctness : SimpleC.EE.QCP_demos_LLM.generated.
 
 theorem graph_matrix_strategy9_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy9 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy9
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   prop_apply (GraphMatrixPtr.missing_i_rows_Zlength p size i row_ptr rows)
@@ -104,7 +111,7 @@ theorem graph_matrix_strategy9_correctness : SimpleC.EE.QCP_demos_LLM.generated.
 
 theorem graph_matrix_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy10 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy10
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   prop_apply (GraphMatrixPtr.missing_i_rows_Zlength p size i row_ptr rows)
@@ -115,7 +122,7 @@ theorem graph_matrix_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated
 
 theorem graph_matrix_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy11 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy11
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   pureIntros
   sep_apply (naive_C_Rules.IntPtrArray2.missing_i_merge_to_full p i size row_ptr rows (Znth i rows []) (by omega))
@@ -125,7 +132,7 @@ theorem graph_matrix_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated
 
 theorem graph_matrix_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy1 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy1
-  simp only [GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
+  simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 

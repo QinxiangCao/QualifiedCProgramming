@@ -9,590 +9,629 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Data_structures.binary_indexed_tree.binary_indexed_tree_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance binary_indexed_tree_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def lowbit_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (PreH1 : (1 <= x_pre)) (PreH2 : (x_pre <= INT_MAX)) ,
-  ((( &( "x" ) )) # Int |-> (x_pre))
+  forall (x : Int) ,
+forall (PreH1 : (1 <= x)) (PreH2 : (x <= INT_MAX)) ,
+  ((( &( "x" ) )) # Int |-> (x))
 |--
-  “ (x_pre ≠ (INT_MIN)) ”
+  “ (x ≠ (INT_MIN)) ”
 
 noncomputable def lowbit_return_wit_1 : Prop :=
   (
-forall (x_pre : Int) (PreH1 : (1 <= x_pre)) (PreH2 : (x_pre <= INT_MAX)) ,
+forall (x : Int) ,
+forall (PreH1 : (1 <= x)) (PreH2 : (x <= INT_MAX)) ,
   TT && emp 
 |--
-  “ ((Z.land x_pre (-x_pre)) = (FenwickLowbit (x_pre))) ”
+  “ ((Z.land x (-x)) = (FenwickLowbit (x))) ”
   &&  emp
-) \/
+) ∨
 (
-forall (x_pre : Int) (PreH1 : (1 <= x_pre)) (PreH2 : (x_pre <= INT_MAX)) ,
+forall (x : Int) ,
+forall (PreH1 : (1 <= x)) (PreH2 : (x <= INT_MAX)) ,
   TT && emp 
 |--
-  “ ((Z.land x_pre (-x_pre)) = (FenwickLowbit (x_pre))) ”
+  “ ((Z.land x (-x)) = (FenwickLowbit (x))) ”
   &&  emp
 )
 
 noncomputable def lowbit_return_wit_1_split_goal_1 : Prop :=
-  forall (x_pre : Int) (PreH1 : (1 <= x_pre)) (PreH2 : (x_pre <= INT_MAX)) ,
-  ((Z.land x_pre (-x_pre)) = (FenwickLowbit (x_pre)))
+  forall (x : Int) ,
+forall (PreH1 : (1 <= x)) (PreH2 : (x <= INT_MAX)) ,
+  ((Z.land x (-x)) = (FenwickLowbit (x)))
 
 noncomputable def add_safety_wit_1 : Prop :=
   (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ (((Znth pos bit_cur (0 : Int)) + delta_pre) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth pos bit_cur (0 : Int)) + delta_pre)) ”
-) \/
+  “ (((Znth pos_2 bit_cur (0 : Int)) + delta) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth pos_2 bit_cur (0 : Int)) + delta)) ”
+) ∨
 (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ (((Znth pos bit_cur (0 : Int)) + delta_pre) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth pos bit_cur (0 : Int)) + delta_pre)) ”
+  “ (((Znth pos_2 bit_cur (0 : Int)) + delta) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth pos_2 bit_cur (0 : Int)) + delta)) ”
 )
 
 noncomputable def add_safety_wit_1_split_goal_1 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ (((Znth pos bit_cur (0 : Int)) + delta_pre) <= INT_MAX) ”
+  “ (((Znth pos_2 bit_cur (0 : Int)) + delta) <= INT_MAX) ”
 
 noncomputable def add_safety_wit_1_split_goal_2 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ ((INT_MIN) <= ((Znth pos bit_cur (0 : Int)) + delta_pre)) ”
+  “ ((INT_MIN) <= ((Znth pos_2 bit_cur (0 : Int)) + delta)) ”
 
 noncomputable def add_safety_wit_2 : Prop :=
   (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ ((pos + retval) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (pos + retval)) ”
-) \/
+  “ ((pos_2 + retval) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (pos_2 + retval)) ”
+) ∨
 (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ ((pos + retval) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (pos + retval)) ”
+  “ ((pos_2 + retval) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (pos_2 + retval)) ”
 )
 
 noncomputable def add_safety_wit_2_split_goal_1 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ ((pos + retval) <= INT_MAX) ”
+  “ ((pos_2 + retval) <= INT_MAX) ”
 
 noncomputable def add_safety_wit_2_split_goal_2 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "delta" ) )) # Int |-> (delta))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
 |--
-  “ ((INT_MIN) <= (pos + retval)) ”
+  “ ((INT_MIN) <= (pos_2 + retval)) ”
 
 noncomputable def add_entail_wit_1 : Prop :=
   (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : ((2 * n_pre) <= INT_MAX)) (PreH3 : (1 <= pos_pre)) (PreH4 : (pos_pre <= n_pre)) (PreH5 : (FenwickRep a bit_l n_pre)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo_3 : Int) , forall (hi_3 : Int) , ((((1 <= lo_3) ∧ (lo_3 <= hi_3)) ∧ (hi_3 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) ,
-  (intArray.full bit_pre (n_pre + 1) bit_l)
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : ((2 * n) <= INT_MAX)) (PreH3 : (1 <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) ,
+  (intArray.full bit (n + 1) bit_l)
 |--
   EX bit_cur : (List Int),
-  “ (1 <= n_pre) ” &&
-  “ ((2 * n_pre) <= INT_MAX) ” &&
-  “ (1 <= pos_pre) ” &&
-  “ (pos_pre <= n_pre) ” &&
-  “ (1 <= pos_pre) ” &&
-  “ (pos_pre <= (2 * n_pre)) ” &&
-  “ (FenwickRep a bit_l n_pre) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX))) ” &&
-  “ (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos_pre delta_pre) ”
-  &&  (intArray.full bit_pre (n_pre + 1) bit_cur)
-) \/
+  “ (1 <= n) ” &&
+  “ ((2 * n) <= INT_MAX) ” &&
+  “ (1 <= pos) ” &&
+  “ (pos <= n) ” &&
+  “ (1 <= pos) ” &&
+  “ (pos <= (2 * n)) ” &&
+  “ (FenwickRep a bit_l n) ” &&
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX))) ” &&
+  “ (FenwickAddProgress bit_l bit_cur n pos pos delta) ”
+  &&  (intArray.full bit (n + 1) bit_cur)
+) ∨
 (
-forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : ((2 * n_pre) <= INT_MAX)) (PreH3 : (1 <= pos_pre)) (PreH4 : (pos_pre <= n_pre)) (PreH5 : (FenwickRep a bit_l n_pre)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo_3 : Int) , forall (hi_3 : Int) , ((((1 <= lo_3) ∧ (lo_3 <= hi_3)) ∧ (hi_3 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) ,
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : ((2 * n) <= INT_MAX)) (PreH3 : (1 <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) ,
   TT && emp 
 |--
-  “ (FenwickAddProgress bit_l bit_l n_pre pos_pre pos_pre delta_pre) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX))) ”
+  “ (FenwickAddProgress bit_l bit_l n pos pos delta) ”
   &&  emp
 )
 
 noncomputable def add_entail_wit_1_split_goal_1 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : ((2 * n_pre) <= INT_MAX)) (PreH3 : (1 <= pos_pre)) (PreH4 : (pos_pre <= n_pre)) (PreH5 : (FenwickRep a bit_l n_pre)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo_3 : Int) , forall (hi_3 : Int) , ((((1 <= lo_3) ∧ (lo_3 <= hi_3)) ∧ (hi_3 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) ,
-  (FenwickAddProgress bit_l bit_l n_pre pos_pre pos_pre delta_pre)
-
-noncomputable def add_entail_wit_1_split_goal_2 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : ((2 * n_pre) <= INT_MAX)) (PreH3 : (1 <= pos_pre)) (PreH4 : (pos_pre <= n_pre)) (PreH5 : (FenwickRep a bit_l n_pre)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo_3 : Int) , forall (hi_3 : Int) , ((((1 <= lo_3) ∧ (lo_3 <= hi_3)) ∧ (hi_3 <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo_3) ((hi_3 + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) ,
-  forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : ((2 * n) <= INT_MAX)) (PreH3 : (1 <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH7 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) ,
+  (FenwickAddProgress bit_l bit_l n pos pos delta)
 
 noncomputable def add_entail_wit_2 : Prop :=
   (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur_2 : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur_2 n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur_2 (0 : Int)) + delta_pre)) (bit_cur_2)))
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
 |--
-  EX bit_cur : (List Int),
-  “ (1 <= n_pre) ” &&
-  “ ((2 * n_pre) <= INT_MAX) ” &&
-  “ (1 <= pos_pre) ” &&
-  “ (pos_pre <= n_pre) ” &&
-  “ (1 <= (pos + retval)) ” &&
-  “ ((pos + retval) <= (2 * n_pre)) ” &&
-  “ (FenwickRep a bit_l n_pre) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX))) ” &&
-  “ (FenwickAddProgress bit_l bit_cur n_pre pos_pre (pos + retval) delta_pre) ”
-  &&  (intArray.full bit_pre (n_pre + 1) bit_cur)
-) \/
+  EX bit_cur_2 : (List Int),
+  “ (1 <= n) ” &&
+  “ ((2 * n) <= INT_MAX) ” &&
+  “ (1 <= pos) ” &&
+  “ (pos <= n) ” &&
+  “ (1 <= (pos_2 + retval)) ” &&
+  “ ((pos_2 + retval) <= (2 * n)) ” &&
+  “ (FenwickRep a bit_l n) ” &&
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX))) ” &&
+  “ (FenwickAddProgress bit_l bit_cur_2 n pos (pos_2 + retval) delta) ”
+  &&  (intArray.full bit (n + 1) bit_cur_2)
+) ∨
 (
-forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur_2 : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur_2 n_pre pos_pre pos delta_pre)) ,
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
   TT && emp 
 |--
-  “ (FenwickAddProgress bit_l (replace_Znth (pos) (((Znth pos bit_cur_2 (0 : Int)) + delta_pre)) (bit_cur_2)) n_pre pos_pre (pos + retval) delta_pre) ” &&
-  “ ((pos + retval) <= (2 * n_pre)) ” &&
-  “ (1 <= (pos + retval)) ”
+  “ (FenwickAddProgress bit_l ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)) n pos (pos_2 + retval) delta) ” &&
+  “ ((pos_2 + retval) <= (2 * n)) ” &&
+  “ (1 <= (pos_2 + retval)) ”
   &&  emp
 )
 
 noncomputable def add_entail_wit_2_split_goal_1 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur_2 : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur_2 n_pre pos_pre pos delta_pre)) ,
-  (FenwickAddProgress bit_l (replace_Znth (pos) (((Znth pos bit_cur_2 (0 : Int)) + delta_pre)) (bit_cur_2)) n_pre pos_pre (pos + retval) delta_pre)
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (FenwickAddProgress bit_l ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)) n pos (pos_2 + retval) delta)
 
 noncomputable def add_entail_wit_2_split_goal_2 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur_2 : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur_2 n_pre pos_pre pos delta_pre)) ,
-  ((pos + retval) <= (2 * n_pre))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  ((pos_2 + retval) <= (2 * n))
 
 noncomputable def add_entail_wit_2_split_goal_3 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur_2 : (List Int)) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos <= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : ((2 * n_pre) <= INT_MAX)) (PreH5 : (1 <= pos_pre)) (PreH6 : (pos_pre <= n_pre)) (PreH7 : (1 <= pos)) (PreH8 : (pos <= (2 * n_pre))) (PreH9 : (FenwickRep a bit_l n_pre)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur_2 n_pre pos_pre pos delta_pre)) ,
-  (1 <= (pos + retval))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 <= n)) (PreH3 : (1 <= n)) (PreH4 : ((2 * n) <= INT_MAX)) (PreH5 : (1 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (1 <= pos_2)) (PreH8 : (pos_2 <= (2 * n))) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH11 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (1 <= (pos_2 + retval))
 
 noncomputable def add_return_wit_1 : Prop :=
   (
-forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos > n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
+forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 > n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
 |--
   EX bit_l1 : (List Int),
-  “ (FenwickRep (FenwickAddArray (a) (pos_pre) (delta_pre)) bit_l1 n_pre) ”
-  &&  (intArray.full bit_pre (n_pre + 1) bit_l1)
-) \/
+  “ (FenwickRep (FenwickAddArray (a) (pos) (delta)) bit_l1 n) ”
+  &&  (intArray.full bit (n + 1) bit_l1)
+) ∨
 (
-forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos > n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 > n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
   TT && emp 
 |--
-  “ (FenwickRep (FenwickAddArray (a) (pos_pre) (delta_pre)) bit_cur n_pre) ”
+  “ (FenwickRep (FenwickAddArray (a) (pos) (delta)) bit_cur n) ”
   &&  emp
 )
 
 noncomputable def add_return_wit_1_split_goal_1 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos > n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (FenwickRep (FenwickAddArray (a) (pos_pre) (delta_pre)) bit_cur n_pre)
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 > n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (FenwickRep (FenwickAddArray (a) (pos) (delta)) bit_cur n)
 
 noncomputable def add_partial_solve_wit_1 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
 |--
-  “ (pos <= n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ ((2 * n_pre) <= INT_MAX) ” &&
-  “ (1 <= pos_pre) ” &&
-  “ (pos_pre <= n_pre) ” &&
+  “ (pos_2 <= n) ” &&
+  “ (1 <= n) ” &&
+  “ ((2 * n) <= INT_MAX) ” &&
   “ (1 <= pos) ” &&
-  “ (pos <= (2 * n_pre)) ” &&
-  “ (FenwickRep a bit_l n_pre) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX))) ” &&
-  “ (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre) ”
-  &&  (((bit_pre + (pos * sizeof(INT)))) # Int |-> ((Znth pos bit_cur (0 : Int))))
-  ** (intArray.missing_i bit_pre pos (0 : Int) (n_pre + 1) bit_cur)
+  “ (pos <= n) ” &&
+  “ (1 <= pos_2) ” &&
+  “ (pos_2 <= (2 * n)) ” &&
+  “ (FenwickRep a bit_l n) ” &&
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX))) ” &&
+  “ (FenwickAddProgress bit_l bit_cur n pos pos_2 delta) ”
+  &&  (((bit + (pos_2 * sizeof(INT)))) # Int |-> ((Znth pos_2 bit_cur (0 : Int))))
+  ** (intArray.missing_i bit pos_2 (0 : Int) (n + 1) bit_cur)
 
 noncomputable def add_partial_solve_wit_2 : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) bit_cur)
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) bit_cur)
 |--
-  “ (pos <= n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ ((2 * n_pre) <= INT_MAX) ” &&
-  “ (1 <= pos_pre) ” &&
-  “ (pos_pre <= n_pre) ” &&
+  “ (pos_2 <= n) ” &&
+  “ (1 <= n) ” &&
+  “ ((2 * n) <= INT_MAX) ” &&
   “ (1 <= pos) ” &&
-  “ (pos <= (2 * n_pre)) ” &&
-  “ (FenwickRep a bit_l n_pre) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX))) ” &&
-  “ (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre) ”
-  &&  (((bit_pre + (pos * sizeof(INT)))) # Int |->_)
-  ** (intArray.missing_i bit_pre pos (0 : Int) (n_pre + 1) bit_cur)
+  “ (pos <= n) ” &&
+  “ (1 <= pos_2) ” &&
+  “ (pos_2 <= (2 * n)) ” &&
+  “ (FenwickRep a bit_l n) ” &&
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX))) ” &&
+  “ (FenwickAddProgress bit_l bit_cur n pos pos_2 delta) ”
+  &&  (((bit + (pos_2 * sizeof(INT)))) # Int |->_)
+  ** (intArray.missing_i bit pos_2 (0 : Int) (n + 1) bit_cur)
 
-noncomputable def add_partial_solve_wit_3_pure : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "delta" ) )) # Int |-> (delta_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
+noncomputable def add_partial_solve_wit_3 : Prop :=
+  forall (a : (List Int)) (bit_l : (List Int)) (bit : Int) (n : Int) (pos : Int) (delta : Int) (bit_cur : (List Int)) (pos_2 : Int) ,
+forall (PreH1 : (pos_2 <= n)) (PreH2 : (1 <= n)) (PreH3 : ((2 * n) <= INT_MAX)) (PreH4 : (1 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (1 <= pos_2)) (PreH7 : (pos_2 <= (2 * n))) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n pos pos_2 delta)) ,
+  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
 |--
+  “ (1 <= pos_2) ” &&
+  “ (pos_2 <= INT_MAX) ” &&
+  “ (pos_2 <= n) ” &&
+  “ (1 <= n) ” &&
+  “ ((2 * n) <= INT_MAX) ” &&
   “ (1 <= pos) ” &&
-  “ (pos <= INT_MAX) ”
-
-noncomputable def add_partial_solve_wit_3_aux : Prop :=
-  forall (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (n_pre : Int) (pos_pre : Int) (delta_pre : Int) (bit_cur : (List Int)) (pos : Int) (PreH1 : (pos <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : ((2 * n_pre) <= INT_MAX)) (PreH4 : (1 <= pos_pre)) (PreH5 : (pos_pre <= n_pre)) (PreH6 : (1 <= pos)) (PreH7 : (pos <= (2 * n_pre))) (PreH8 : (FenwickRep a bit_l n_pre)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX)))) (PreH10 : (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre)) ,
-  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-|--
-  “ (1 <= pos) ” &&
-  “ (pos <= INT_MAX) ” &&
-  “ (pos <= n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ ((2 * n_pre) <= INT_MAX) ” &&
-  “ (1 <= pos_pre) ” &&
-  “ (pos_pre <= n_pre) ” &&
-  “ (1 <= pos) ” &&
-  “ (pos <= (2 * n_pre)) ” &&
-  “ (FenwickRep a bit_l n_pre) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n_pre)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre))))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) ((FenwickAddArray (a) (pos_pre) (delta_pre)))))) <= INT_MAX))) ” &&
-  “ (FenwickAddProgress bit_l bit_cur n_pre pos_pre pos delta_pre) ”
-  &&  (intArray.full bit_pre (n_pre + 1) (replace_Znth (pos) (((Znth pos bit_cur (0 : Int)) + delta_pre)) (bit_cur)))
-
-noncomputable def add_partial_solve_wit_3 : Prop := add_partial_solve_wit_3_pure -> add_partial_solve_wit_3_aux
+  “ (pos <= n) ” &&
+  “ (1 <= pos_2) ” &&
+  “ (pos_2 <= (2 * n)) ” &&
+  “ (FenwickRep a bit_l n) ” &&
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta))))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX))) ” &&
+  “ (FenwickAddProgress bit_l bit_cur n pos pos_2 delta) ”
+  &&  (intArray.full bit (n + 1) ((@replace_Znth Int) (pos_2) (((Znth pos_2 bit_cur (0 : Int)) + delta)) (bit_cur)))
 
 noncomputable def query_safety_wit_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos_pre)) (PreH4 : (pos_pre <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) ,
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) ,
   ((( &( "sum" ) )) # Int |->_)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos_pre))
-  ** (intArray.full bit_pre (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** (intArray.full bit (n + 1) bit_l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def query_safety_wit_2 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos)) (PreH4 : (pos <= pos_pre)) (PreH5 : (pos_pre <= n)) (PreH6 : (INT_MIN <= sum)) (PreH7 : (sum <= INT_MAX)) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH10 : (FenwickQueryState a pos_pre pos sum)) ,
-  ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (intArray.full bit_pre (n + 1) bit_l)
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos_2)) (PreH4 : (pos_2 <= pos)) (PreH5 : (pos <= n)) (PreH6 : (INT_MIN <= sum_2)) (PreH7 : (sum_2 <= INT_MAX)) (PreH8 : (FenwickRep a bit_l n)) (PreH9 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH10 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> (sum_2))
+  ** (intArray.full bit (n + 1) bit_l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def query_safety_wit_3 : Prop :=
   (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> (sum_2))
 |--
-  “ ((sum + (Znth pos bit_l (0 : Int))) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (sum + (Znth pos bit_l (0 : Int)))) ”
-) \/
+  “ ((sum_2 + (Znth pos_2 bit_l (0 : Int))) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ”
+) ∨
 (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> (sum_2))
 |--
-  “ ((sum + (Znth pos bit_l (0 : Int))) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (sum + (Znth pos bit_l (0 : Int)))) ”
+  “ ((sum_2 + (Znth pos_2 bit_l (0 : Int))) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ”
 )
 
 noncomputable def query_safety_wit_3_split_goal_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> (sum_2))
 |--
-  “ ((sum + (Znth pos bit_l (0 : Int))) <= INT_MAX) ”
+  “ ((sum_2 + (Znth pos_2 bit_l (0 : Int))) <= INT_MAX) ”
 
 noncomputable def query_safety_wit_3_split_goal_2 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> (sum_2))
 |--
-  “ ((INT_MIN) <= (sum + (Znth pos bit_l (0 : Int)))) ”
+  “ ((INT_MIN) <= (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ”
 
 noncomputable def query_safety_wit_4 : Prop :=
   (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth pos bit_l (0 : Int)))))
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> ((sum_2 + (Znth pos_2 bit_l (0 : Int)))))
 |--
-  “ ((pos - retval) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (pos - retval)) ”
-) \/
+  “ ((pos_2 - retval) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (pos_2 - retval)) ”
+) ∨
 (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth pos bit_l (0 : Int)))))
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> ((sum_2 + (Znth pos_2 bit_l (0 : Int)))))
 |--
-  “ ((pos - retval) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (pos - retval)) ”
+  “ ((pos_2 - retval) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (pos_2 - retval)) ”
 )
 
 noncomputable def query_safety_wit_4_split_goal_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth pos bit_l (0 : Int)))))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> ((sum_2 + (Znth pos_2 bit_l (0 : Int)))))
 |--
-  “ ((pos - retval) <= INT_MAX) ”
+  “ ((pos_2 - retval) <= INT_MAX) ”
 
 noncomputable def query_safety_wit_4_split_goal_2 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth pos bit_l (0 : Int)))))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
+  ** ((( &( "bit" ) )) # Ptr |-> (bit))
+  ** ((( &( "pos" ) )) # Int |-> (pos_2))
+  ** ((( &( "sum" ) )) # Int |-> ((sum_2 + (Znth pos_2 bit_l (0 : Int)))))
 |--
-  “ ((INT_MIN) <= (pos - retval)) ”
+  “ ((INT_MIN) <= (pos_2 - retval)) ”
 
 noncomputable def query_entail_wit_1 : Prop :=
   (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos_pre)) (PreH4 : (pos_pre <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) ,
-  (intArray.full bit_pre (n + 1) bit_l)
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) ,
+  (intArray.full bit (n + 1) bit_l)
 |--
   “ (1 <= n) ” &&
   “ (n <= INT_MAX) ” &&
-  “ ((0 : Int) <= pos_pre) ” &&
-  “ (pos_pre <= pos_pre) ” &&
-  “ (pos_pre <= n) ” &&
+  “ ((0 : Int) <= pos) ” &&
+  “ (pos <= pos) ” &&
+  “ (pos <= n) ” &&
   “ (INT_MIN <= (0 : Int)) ” &&
   “ ((0 : Int) <= INT_MAX) ” &&
   “ (FenwickRep a bit_l n) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
-  “ (FenwickQueryState a pos_pre pos_pre (0 : Int)) ”
-  &&  (intArray.full bit_pre (n + 1) bit_l)
-) \/
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
+  “ (FenwickQueryState a pos pos (0 : Int)) ”
+  &&  (intArray.full bit (n + 1) bit_l)
+) ∨
 (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos_pre)) (PreH4 : (pos_pre <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) ,
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) ,
   TT && emp 
 |--
-  “ (FenwickQueryState a pos_pre pos_pre (0 : Int)) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX))) ”
+  “ (FenwickQueryState a pos pos (0 : Int)) ”
   &&  emp
 )
 
 noncomputable def query_entail_wit_1_split_goal_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos_pre)) (PreH4 : (pos_pre <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) ,
-  (FenwickQueryState a pos_pre pos_pre (0 : Int))
-
-noncomputable def query_entail_wit_1_split_goal_2 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos_pre)) (PreH4 : (pos_pre <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo_2 : Int) , forall (hi_2 : Int) , ((((1 <= lo_2) ∧ (lo_2 <= hi_2)) ∧ (hi_2 <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo_2) ((hi_2 + 1)) (a)))) <= INT_MAX)))) ,
-  forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= pos)) (PreH4 : (pos <= n)) (PreH5 : (FenwickRep a bit_l n)) (PreH6 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) ,
+  (FenwickQueryState a pos pos (0 : Int))
 
 noncomputable def query_entail_wit_2 : Prop :=
   (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
 |--
   “ (1 <= n) ” &&
   “ (n <= INT_MAX) ” &&
-  “ ((0 : Int) <= (pos - retval)) ” &&
-  “ ((pos - retval) <= pos_pre) ” &&
-  “ (pos_pre <= n) ” &&
-  “ (INT_MIN <= (sum + (Znth pos bit_l (0 : Int)))) ” &&
-  “ ((sum + (Znth pos bit_l (0 : Int))) <= INT_MAX) ” &&
+  “ ((0 : Int) <= (pos_2 - retval)) ” &&
+  “ ((pos_2 - retval) <= pos) ” &&
+  “ (pos <= n) ” &&
+  “ (INT_MIN <= (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ” &&
+  “ ((sum_2 + (Znth pos_2 bit_l (0 : Int))) <= INT_MAX) ” &&
   “ (FenwickRep a bit_l n) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
-  “ (FenwickQueryState a pos_pre (pos - retval) (sum + (Znth pos bit_l (0 : Int)))) ”
-  &&  (intArray.full bit_pre (n + 1) bit_l)
-) \/
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
+  “ (FenwickQueryState a pos (pos_2 - retval) (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ”
+  &&  (intArray.full bit (n + 1) bit_l)
+) ∨
 (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
   TT && emp 
 |--
-  “ (FenwickQueryState a pos_pre (pos - retval) (sum + (Znth pos bit_l (0 : Int)))) ” &&
-  “ ((sum + (Znth pos bit_l (0 : Int))) <= INT_MAX) ” &&
-  “ (INT_MIN <= (sum + (Znth pos bit_l (0 : Int)))) ” &&
-  “ ((pos - retval) <= pos_pre) ” &&
-  “ ((0 : Int) <= (pos - retval)) ”
+  “ (FenwickQueryState a pos (pos_2 - retval) (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ” &&
+  “ ((sum_2 + (Znth pos_2 bit_l (0 : Int))) <= INT_MAX) ” &&
+  “ (INT_MIN <= (sum_2 + (Znth pos_2 bit_l (0 : Int)))) ” &&
+  “ ((pos_2 - retval) <= pos) ” &&
+  “ ((0 : Int) <= (pos_2 - retval)) ”
   &&  emp
 )
 
 noncomputable def query_entail_wit_2_split_goal_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (FenwickQueryState a pos_pre (pos - retval) (sum + (Znth pos bit_l (0 : Int))))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (FenwickQueryState a pos (pos_2 - retval) (sum_2 + (Znth pos_2 bit_l (0 : Int))))
 
 noncomputable def query_entail_wit_2_split_goal_2 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  ((sum + (Znth pos bit_l (0 : Int))) <= INT_MAX)
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  ((sum_2 + (Znth pos_2 bit_l (0 : Int))) <= INT_MAX)
 
 noncomputable def query_entail_wit_2_split_goal_3 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  (INT_MIN <= (sum + (Znth pos bit_l (0 : Int))))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (INT_MIN <= (sum_2 + (Znth pos_2 bit_l (0 : Int))))
 
 noncomputable def query_entail_wit_2_split_goal_4 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  ((pos - retval) <= pos_pre)
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  ((pos_2 - retval) <= pos)
 
 noncomputable def query_entail_wit_2_split_goal_5 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (retval : Int) (PreH1 : (retval = (FenwickLowbit (pos)))) (PreH2 : (pos > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos <= pos_pre)) (PreH7 : (pos_pre <= n)) (PreH8 : (INT_MIN <= sum)) (PreH9 : (sum <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos_pre pos sum)) ,
-  ((0 : Int) <= (pos - retval))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval = (FenwickLowbit (pos_2)))) (PreH2 : (pos_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= pos_2)) (PreH6 : (pos_2 <= pos)) (PreH7 : (pos <= n)) (PreH8 : (INT_MIN <= sum_2)) (PreH9 : (sum_2 <= INT_MAX)) (PreH10 : (FenwickRep a bit_l n)) (PreH11 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH12 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  ((0 : Int) <= (pos_2 - retval))
 
 noncomputable def query_return_wit_1 : Prop :=
   (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
 |--
-  “ (sum = (FenwickPrefixSum (a) (pos_pre))) ”
-  &&  (intArray.full bit_pre (n + 1) bit_l)
-) \/
+  “ (sum_2 = (FenwickPrefixSum (a) (pos))) ”
+  &&  (intArray.full bit (n + 1) bit_l)
+) ∨
 (
-forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
+forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
   TT && emp 
 |--
-  “ (sum = (FenwickPrefixSum (a) (pos_pre))) ”
+  “ (sum_2 = (FenwickPrefixSum (a) (pos))) ”
   &&  emp
 )
 
 noncomputable def query_return_wit_1_split_goal_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (sum = (FenwickPrefixSum (a) (pos_pre)))
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (sum_2 = (FenwickPrefixSum (a) (pos)))
 
 noncomputable def query_partial_solve_wit_1 : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
 |--
-  “ (pos > (0 : Int)) ” &&
+  “ (pos_2 > (0 : Int)) ” &&
   “ (1 <= n) ” &&
   “ (n <= INT_MAX) ” &&
-  “ ((0 : Int) <= pos) ” &&
-  “ (pos <= pos_pre) ” &&
-  “ (pos_pre <= n) ” &&
-  “ (INT_MIN <= sum) ” &&
-  “ (sum <= INT_MAX) ” &&
+  “ ((0 : Int) <= pos_2) ” &&
+  “ (pos_2 <= pos) ” &&
+  “ (pos <= n) ” &&
+  “ (INT_MIN <= sum_2) ” &&
+  “ (sum_2 <= INT_MAX) ” &&
   “ (FenwickRep a bit_l n) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
-  “ (FenwickQueryState a pos_pre pos sum) ”
-  &&  (((bit_pre + (pos * sizeof(INT)))) # Int |-> ((Znth pos bit_l (0 : Int))))
-  ** (intArray.missing_i bit_pre pos (0 : Int) (n + 1) bit_l)
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
+  “ (FenwickQueryState a pos pos_2 sum_2) ”
+  &&  (((bit + (pos_2 * sizeof(INT)))) # Int |-> ((Znth pos_2 bit_l (0 : Int))))
+  ** (intArray.missing_i bit pos_2 (0 : Int) (n + 1) bit_l)
 
-noncomputable def query_partial_solve_wit_2_pure : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-  ** ((( &( "bit" ) )) # Ptr |-> (bit_pre))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth pos bit_l (0 : Int)))))
+noncomputable def query_partial_solve_wit_2 : Prop :=
+  forall (a : (List Int)) (bit_l : (List Int)) (n : Int) (bit : Int) (pos : Int) (pos_2 : Int) (sum_2 : Int) ,
+forall (PreH1 : (pos_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos_2)) (PreH5 : (pos_2 <= pos)) (PreH6 : (pos <= n)) (PreH7 : (INT_MIN <= sum_2)) (PreH8 : (sum_2 <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos pos_2 sum_2)) ,
+  (intArray.full bit (n + 1) bit_l)
 |--
-  “ (1 <= pos) ” &&
-  “ (pos <= INT_MAX) ”
-
-noncomputable def query_partial_solve_wit_2_aux : Prop :=
-  forall (n : Int) (bit_l : (List Int)) (a : (List Int)) (bit_pre : Int) (pos_pre : Int) (sum : Int) (pos : Int) (PreH1 : (pos > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= pos)) (PreH5 : (pos <= pos_pre)) (PreH6 : (pos_pre <= n)) (PreH7 : (INT_MIN <= sum)) (PreH8 : (sum <= INT_MAX)) (PreH9 : (FenwickRep a bit_l n)) (PreH10 : forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX)))) (PreH11 : (FenwickQueryState a pos_pre pos sum)) ,
-  (intArray.full bit_pre (n + 1) bit_l)
-|--
-  “ (1 <= pos) ” &&
-  “ (pos <= INT_MAX) ” &&
-  “ (pos > (0 : Int)) ” &&
+  “ (1 <= pos_2) ” &&
+  “ (pos_2 <= INT_MAX) ” &&
+  “ (pos_2 > (0 : Int)) ” &&
   “ (1 <= n) ” &&
   “ (n <= INT_MAX) ” &&
-  “ ((0 : Int) <= pos) ” &&
-  “ (pos <= pos_pre) ” &&
-  “ (pos_pre <= n) ” &&
-  “ (INT_MIN <= sum) ” &&
-  “ (sum <= INT_MAX) ” &&
+  “ ((0 : Int) <= pos_2) ” &&
+  “ (pos_2 <= pos) ” &&
+  “ (pos <= n) ” &&
+  “ (INT_MIN <= sum_2) ” &&
+  “ (sum_2 <= INT_MAX) ” &&
   “ (FenwickRep a bit_l n) ” &&
-  “ forall (lo : Int) , forall (hi : Int) , ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum ((sublist (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum ((sublist (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
-  “ (FenwickQueryState a pos_pre pos sum) ”
-  &&  (intArray.full bit_pre (n + 1) bit_l)
-
-noncomputable def query_partial_solve_wit_2 : Prop := query_partial_solve_wit_2_pure -> query_partial_solve_wit_2_aux
+  “ forall (lo : Int), forall (hi : Int), ((((1 <= lo) ∧ (lo <= hi)) ∧ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a))))) ∧ ((ListLib.sum (((@sublist Int) (lo) ((hi + 1)) (a)))) <= INT_MAX))) ” &&
+  “ (FenwickQueryState a pos pos_2 sum_2) ”
+  &&  (intArray.full bit (n + 1) bit_l)
 
 
 structure VC_Correct : Type where
   proof_of_lowbit_safety_wit_1 : lowbit_safety_wit_1
   proof_of_add_partial_solve_wit_1 : add_partial_solve_wit_1
   proof_of_add_partial_solve_wit_2 : add_partial_solve_wit_2
-  proof_of_add_partial_solve_wit_3_pure : add_partial_solve_wit_3_pure
   proof_of_add_partial_solve_wit_3 : add_partial_solve_wit_3
   proof_of_query_safety_wit_1 : query_safety_wit_1
   proof_of_query_safety_wit_2 : query_safety_wit_2
   proof_of_query_partial_solve_wit_1 : query_partial_solve_wit_1
-  proof_of_query_partial_solve_wit_2_pure : query_partial_solve_wit_2_pure
   proof_of_query_partial_solve_wit_2 : query_partial_solve_wit_2
   proof_of_lowbit_return_wit_1 : lowbit_return_wit_1
   proof_of_add_safety_wit_1 : add_safety_wit_1

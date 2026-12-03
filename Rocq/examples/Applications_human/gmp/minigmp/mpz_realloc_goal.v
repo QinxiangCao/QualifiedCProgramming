@@ -10,81 +10,81 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_realloc -----*)
 
 Definition mpz_realloc_safety_wit_1_preserving :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (PreH1 : (size_pre >= cap_preserving)) (PreH2 : (size_pre <= INT_MAX)) (PreH3 : (cap_preserving >= 0)) (PreH4 : (cap_preserving <= INT_MAX)) (PreH5 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH6 : (same_sign n_preserving old_preserving )),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "size" ) )) # Int  |-> size_pre)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z)  (PreH1 : (size >= cap)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= 0)) (PreH4 : (cap <= INT_MAX)) (PreH5 : ((Zabs (old)) <= cap)) (PreH6 : (same_sign n old )),
+  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpz_realloc_safety_wit_2_raw :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (PreH1 : (size_pre >= cap_raw)) (PreH2 : (size_pre <= INT_MAX)) (PreH3 : (cap_raw >= 0)) (PreH4 : (cap_raw <= INT_MAX)) (PreH5 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "size" ) )) # Int  |-> size_pre)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z)  (PreH1 : (size >= cap)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= 0)) (PreH4 : (cap <= INT_MAX)) (PreH5 : ((Zabs (sz)) <= (Z.max (size) (1)))),
+  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpz_realloc_safety_wit_3_raw :=
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw <> 0)),
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap <> 0)),
   ((( &( "size" ) )) # Int  |-> retval)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
   **  (UIntArray.undef_full retval_2 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
   “ False ”
 .
 
 Definition mpz_realloc_safety_wit_4_raw :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw = 0)),
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   “ False ”
 .
 
 Definition mpz_realloc_safety_wit_5_preserving :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval_2 (Zabs (old_preserving)) retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpz_realloc_safety_wit_6_preserving :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -92,809 +92,807 @@ forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving
 
 Definition mpz_realloc_return_wit_1_preserving :=
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  EX (r__mp_alloc: Z),
-  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (r__mp_alloc = (Z.max (size_pre) (1))) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  EX (r__mp_alloc: Z) ,
+  “ (same_sign n old ) ”
+  &&  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
 |--
-  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
 ).
 
 Definition mpz_realloc_return_wit_1_preserving_split_goal_spatial :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
 |--
-  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
 .
 
 Definition mpz_realloc_return_wit_2_raw :=
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  EX (r__mp_alloc: Z),
-  “ (r__mp_alloc = (Z.max (size_pre) (1))) ”
-  &&  (UIntArray.undef_full retval (Z.max (size_pre) (1)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  EX (r__mp_alloc: Z) ,
+  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (UIntArray.undef_full retval_2 (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 ) \/
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (UIntArray.undef_full ptr_raw cap_raw )
+forall (ptr: Z) (sz: Z) (cap: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (UIntArray.undef_full ptr cap )
 |--
-  (UIntArray.undef_full retval (Z.max (size_pre) (1)) )
+  (UIntArray.undef_full retval_2 (Z.max (size) (1)) )
 ).
 
 Definition mpz_realloc_return_wit_2_raw_split_goal_spatial :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (UIntArray.undef_full ptr_raw cap_raw )
+forall (ptr: Z) (sz: Z) (cap: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (UIntArray.undef_full ptr cap )
 |--
-  (UIntArray.undef_full retval (Z.max (size_pre) (1)) )
+  (UIntArray.undef_full retval_2 (Z.max (size) (1)) )
 .
 
-Definition mpz_realloc_return_wit_3_preserving :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) retval_2 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
-|--
-  EX (r__mp_alloc: Z),
-  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (r__mp_alloc = (Z.max (size_pre) (1))) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
-.
-
-Definition mpz_realloc_return_wit_4_raw :=
+Definition mpz_realloc_return_wit_3_raw :=
 (
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw <> 0)),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
-  **  (UIntArray.undef_full retval retval_2 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap <> 0)),
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full retval_2 retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  EX (r__mp_alloc: Z),
-  “ (r__mp_alloc = (Z.max (size_pre) (1))) ”
-  &&  (UIntArray.undef_full retval (Z.max (size_pre) (1)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  EX (r__mp_alloc: Z) ,
+  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (UIntArray.undef_full retval_2 (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 ) \/
 (
-forall (cap_raw: Z) (sz_raw: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw <> 0)),
-  (UIntArray.undef_full retval retval_2 )
+forall (sz: Z) (cap: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap <> 0)),
+  (UIntArray.undef_full retval_2 retval )
 |--
-  (UIntArray.undef_full retval (Z.max (size_pre) (1)) )
+  (UIntArray.undef_full retval_2 (Z.max (size) (1)) )
 ).
 
-Definition mpz_realloc_return_wit_4_raw_split_goal_spatial :=
-forall (cap_raw: Z) (sz_raw: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 <= retval_2)) (PreH2 : (retval_3 = (Zabs (sz_raw)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_raw)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_raw >= 0)) (PreH7 : (cap_raw <= INT_MAX)) (PreH8 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH9 : (cap_raw <> 0)),
-  (UIntArray.undef_full retval retval_2 )
+Definition mpz_realloc_return_wit_3_raw_split_goal_spatial :=
+forall (sz: Z) (cap: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (sz)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH9 : (cap <> 0)),
+  (UIntArray.undef_full retval_2 retval )
 |--
-  (UIntArray.undef_full retval (Z.max (size_pre) (1)) )
+  (UIntArray.undef_full retval_2 (Z.max (size) (1)) )
+.
+
+Definition mpz_realloc_return_wit_4_preserving :=
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <= retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+|--
+  EX (r__mp_alloc: Z) ,
+  “ (same_sign n old ) ”
+  &&  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 .
 
 Definition mpz_realloc_return_wit_5_preserving :=
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  EX (r__mp_alloc: Z),
-  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (r__mp_alloc = (Z.max (size_pre) (1))) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  EX (r__mp_alloc: Z) ,
+  “ (same_sign n old ) ”
+  &&  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
 |--
-  “ (0 = old_preserving) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
+  “ (0 = old) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
 ).
 
 Definition mpz_realloc_return_wit_5_preserving_split_goal_1 :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
 |--
-  “ (0 = old_preserving) ”
+  “ (0 = old) ”
 .
 
 Definition mpz_realloc_return_wit_5_preserving_split_goal_spatial :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving = 0)),
-  (UIntArray.undef_full retval retval_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap = 0)),
+  (UIntArray.undef_full retval_2 retval )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
 |--
-  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
 .
 
 Definition mpz_realloc_return_wit_6_preserving :=
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval_2: Z) (retval: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) retval_2 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > retval)) (PreH2 : (retval_3 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  EX (r__mp_alloc: Z),
-  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (r__mp_alloc = (Z.max (size_pre) (1))) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval (Zabs (old_preserving)) (Z.max (size_pre) (1)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  EX (r__mp_alloc: Z) ,
+  “ (same_sign n old ) ”
+  &&  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (size_pre: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving <> 0)),
+forall (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap <> 0)),
   TT && emp 
 |--
-  “ (0 = old_preserving) ”
+  “ (0 = old) ”
   &&  emp
 ).
 
 Definition mpz_realloc_return_wit_6_preserving_split_goal_1 :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (size_pre: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 > retval_2)) (PreH2 : (retval_3 = (Zabs (old_preserving)))) (PreH3 : (retval_2 = (Z.max (size_pre) (1)))) (PreH4 : (size_pre >= cap_preserving)) (PreH5 : (size_pre <= INT_MAX)) (PreH6 : (cap_preserving >= 0)) (PreH7 : (cap_preserving <= INT_MAX)) (PreH8 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH9 : (same_sign n_preserving old_preserving )) (PreH10 : (cap_preserving <> 0)),
-  (0 = old_preserving)
+forall (old: Z) (cap: Z) (n: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 = (Zabs (old)))) (PreH3 : (retval = (Z.max (size) (1)))) (PreH4 : (size >= cap)) (PreH5 : (size <= INT_MAX)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs (old)) <= cap)) (PreH9 : (same_sign n old )) (PreH10 : (cap <> 0)),
+  (0 = old)
 .
 
 Definition mpz_realloc_partial_solve_wit_1_preserving :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (PreH1 : (size_pre >= cap_preserving)) (PreH2 : (size_pre <= INT_MAX)) (PreH3 : (cap_preserving >= 0)) (PreH4 : (cap_preserving <= INT_MAX)) (PreH5 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH6 : (same_sign n_preserving old_preserving )),
-  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z)  (PreH1 : (size >= cap)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= 0)) (PreH4 : (cap <= INT_MAX)) (PreH5 : ((Zabs (old)) <= cap)) (PreH6 : (same_sign n old )),
+  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (size_pre >= cap_preserving) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_preserving >= 0) ”
-  &&  “ (cap_preserving <= INT_MAX) ”
-  &&  “ ((Zabs (old_preserving)) <= cap_preserving) ”
-  &&  “ (same_sign n_preserving old_preserving ) ”
-  &&  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
 Definition mpz_realloc_partial_solve_wit_2_raw :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (PreH1 : (size_pre >= cap_raw)) (PreH2 : (size_pre <= INT_MAX)) (PreH3 : (cap_raw >= 0)) (PreH4 : (cap_raw <= INT_MAX)) (PreH5 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))),
-  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z)  (PreH1 : (size >= cap)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= 0)) (PreH4 : (cap <= INT_MAX)) (PreH5 : ((Zabs (sz)) <= (Z.max (size) (1)))),
+  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
 Definition mpz_realloc_partial_solve_wit_3_raw :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw <> 0)),
-  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap <> 0)),
+  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  “ (cap_raw <> 0) ”
-  &&  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  “ (cap <> 0) ”
+  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 .
 
-Definition mpz_realloc_partial_solve_wit_4_raw_pure :=
+Definition mpz_realloc_partial_solve_wit_4_preserving_pure :=
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw <> 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
-  **  (mpd_store_Z_compact UINT_MOD ptr_raw 0 0 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  (UIntArray.undef_seg ptr_raw 0 cap_raw )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap <> 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (cap_raw >= 0) ”
-  &&  “ (retval >= cap_raw) ”
+  “ (retval >= cap) ”
 ) \/
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz_raw >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (cap_raw >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_raw)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_raw >= 0)) (PreH10 : (cap_raw <= INT_MAX)) (PreH11 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH12 : (cap_raw <> 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
-  **  (mpd_store_Z_compact UINT_MOD ptr_raw 0 0 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  (UIntArray.undef_seg ptr_raw 0 cap_raw )
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (old >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (old)) <= cap)) (PreH12 : (same_sign n old )) (PreH13 : (cap <> 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (retval >= cap_raw) ”
+  “ (retval >= cap) ”
 ).
 
-Definition mpz_realloc_partial_solve_wit_4_raw_pure_split_goal_1 :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz_raw >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (cap_raw >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_raw)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_raw >= 0)) (PreH10 : (cap_raw <= INT_MAX)) (PreH11 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH12 : (cap_raw <> 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
-  **  (mpd_store_Z_compact UINT_MOD ptr_raw 0 0 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  (UIntArray.undef_seg ptr_raw 0 cap_raw )
+Definition mpz_realloc_partial_solve_wit_4_preserving_pure_split_goal_1 :=
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (old >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (old)) <= cap)) (PreH12 : (same_sign n old )) (PreH13 : (cap <> 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (retval >= cap_raw) ”
+  “ (retval >= cap) ”
 .
 
-Definition mpz_realloc_partial_solve_wit_4_raw_aux :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw <> 0)),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
-  **  (mpd_store_Z_compact UINT_MOD ptr_raw 0 0 )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  (UIntArray.undef_seg ptr_raw 0 cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+Definition mpz_realloc_partial_solve_wit_4_preserving_aux :=
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
-  “ (cap_raw >= 0) ”
-  &&  “ (retval >= cap_raw) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  “ (cap_raw <> 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD ptr_raw 0 0 )
-  **  (UIntArray.undef_seg ptr_raw 0 cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  “ (cap >= 0) ”
+  &&  “ (retval >= cap) ”
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  “ (cap <> 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
-Definition mpz_realloc_partial_solve_wit_4_raw := mpz_realloc_partial_solve_wit_4_raw_pure -> mpz_realloc_partial_solve_wit_4_raw_aux.
+Definition mpz_realloc_partial_solve_wit_4_preserving := mpz_realloc_partial_solve_wit_4_preserving_pure -> mpz_realloc_partial_solve_wit_4_preserving_aux.
 
-Definition mpz_realloc_partial_solve_wit_5_preserving_pure :=
+Definition mpz_realloc_partial_solve_wit_5_raw_pure :=
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving <> 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap <> 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (mpd_store_Z_compact UINT_MOD ptr 0 0 )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  (UIntArray.undef_seg ptr 0 cap )
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (cap_preserving >= 0) ”
-  &&  “ (retval >= cap_preserving) ”
+  “ (retval >= cap) ”
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap_preserving >= INT_MIN)) (PreH4 : (old_preserving >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_preserving)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_preserving >= 0)) (PreH10 : (cap_preserving <= INT_MAX)) (PreH11 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH12 : (same_sign n_preserving old_preserving )) (PreH13 : (cap_preserving <> 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (cap >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH12 : (cap <> 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (mpd_store_Z_compact UINT_MOD ptr 0 0 )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  (UIntArray.undef_seg ptr 0 cap )
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (retval >= cap_preserving) ”
+  “ (retval >= cap) ”
 ).
 
-Definition mpz_realloc_partial_solve_wit_5_preserving_pure_split_goal_1 :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap_preserving >= INT_MIN)) (PreH4 : (old_preserving >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_preserving)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_preserving >= 0)) (PreH10 : (cap_preserving <= INT_MAX)) (PreH11 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH12 : (same_sign n_preserving old_preserving )) (PreH13 : (cap_preserving <> 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+Definition mpz_realloc_partial_solve_wit_5_raw_pure_split_goal_1 :=
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (cap >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH12 : (cap <> 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (mpd_store_Z_compact UINT_MOD ptr 0 0 )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  (UIntArray.undef_seg ptr 0 cap )
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (retval >= cap_preserving) ”
+  “ (retval >= cap) ”
 .
 
-Definition mpz_realloc_partial_solve_wit_5_preserving_aux :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+Definition mpz_realloc_partial_solve_wit_5_raw_aux :=
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap <> 0)),
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (mpd_store_Z_compact UINT_MOD ptr 0 0 )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  (UIntArray.undef_seg ptr 0 cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (cap_preserving >= 0) ”
-  &&  “ (retval >= cap_preserving) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_preserving) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_preserving >= 0) ”
-  &&  “ (cap_preserving <= INT_MAX) ”
-  &&  “ ((Zabs (old_preserving)) <= cap_preserving) ”
-  &&  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (cap_preserving <> 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  “ (cap >= 0) ”
+  &&  “ (retval >= cap) ”
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  “ (cap <> 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr 0 0 )
+  **  (UIntArray.undef_seg ptr 0 cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 .
 
-Definition mpz_realloc_partial_solve_wit_5_preserving := mpz_realloc_partial_solve_wit_5_preserving_pure -> mpz_realloc_partial_solve_wit_5_preserving_aux.
+Definition mpz_realloc_partial_solve_wit_5_raw := mpz_realloc_partial_solve_wit_5_raw_pure -> mpz_realloc_partial_solve_wit_5_raw_aux.
 
 Definition mpz_realloc_partial_solve_wit_6_raw :=
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw <> 0)),
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap <> 0)),
   (mpd_store_Z_compact UINT_MOD retval_2 0 0 )
   **  (UIntArray.undef_seg retval_2 0 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  “ (cap_raw <> 0) ”
-  &&  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  “ (cap <> 0) ”
+  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
   **  (mpd_store_Z_compact UINT_MOD retval_2 0 0 )
   **  (UIntArray.undef_seg retval_2 0 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 .
 
 Definition mpz_realloc_partial_solve_wit_7_raw_pure :=
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw = 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap = 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
 ) \/
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap_raw >= INT_MIN)) (PreH4 : (sz_raw >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_raw)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_raw >= 0)) (PreH10 : (cap_raw <= INT_MAX)) (PreH11 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH12 : (cap_raw = 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (sz >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH12 : (cap = 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
 ).
 
 Definition mpz_realloc_partial_solve_wit_7_raw_pure_split_goal_1 :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap_raw >= INT_MIN)) (PreH4 : (sz_raw >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_raw)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_raw >= 0)) (PreH10 : (cap_raw <= INT_MAX)) (PreH11 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH12 : (cap_raw = 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (sz >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH12 : (cap = 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
 .
 
 Definition mpz_realloc_partial_solve_wit_7_raw_aux :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw = 0)),
-  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap = 0)),
+  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  “ (cap_raw = 0) ”
-  &&  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_raw)
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  “ (cap = 0) ”
+  &&  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
 Definition mpz_realloc_partial_solve_wit_7_raw := mpz_realloc_partial_solve_wit_7_raw_pure -> mpz_realloc_partial_solve_wit_7_raw_aux.
 
 Definition mpz_realloc_partial_solve_wit_8_preserving_pure :=
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving = 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap = 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap_preserving >= INT_MIN)) (PreH4 : (old_preserving >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_preserving)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_preserving >= 0)) (PreH10 : (cap_preserving <= INT_MAX)) (PreH11 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH12 : (same_sign n_preserving old_preserving )) (PreH13 : (cap_preserving = 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (old >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (old)) <= cap)) (PreH12 : (same_sign n old )) (PreH13 : (cap = 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
 ).
 
 Definition mpz_realloc_partial_solve_wit_8_preserving_pure_split_goal_1 :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap_preserving >= INT_MIN)) (PreH4 : (old_preserving >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size_pre) (1)))) (PreH7 : (size_pre >= cap_preserving)) (PreH8 : (size_pre <= INT_MAX)) (PreH9 : (cap_preserving >= 0)) (PreH10 : (cap_preserving <= INT_MAX)) (PreH11 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH12 : (same_sign n_preserving old_preserving )) (PreH13 : (cap_preserving = 0)),
-  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (old >= INT_MIN)) (PreH5 : (retval >= INT_MIN)) (PreH6 : (retval = (Z.max (size) (1)))) (PreH7 : (size >= cap)) (PreH8 : (size <= INT_MAX)) (PreH9 : (cap >= 0)) (PreH10 : (cap <= INT_MAX)) (PreH11 : ((Zabs (old)) <= cap)) (PreH12 : (same_sign n old )) (PreH13 : (cap = 0)),
+  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
 .
 
 Definition mpz_realloc_partial_solve_wit_8_preserving_aux :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving = 0)),
-  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap = 0)),
+  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 |--
   “ (retval >= 0) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_preserving) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_preserving >= 0) ”
-  &&  “ (cap_preserving <= INT_MAX) ”
-  &&  “ ((Zabs (old_preserving)) <= cap_preserving) ”
-  &&  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (cap_preserving = 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_preserving)
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  “ (cap = 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
 Definition mpz_realloc_partial_solve_wit_8_preserving := mpz_realloc_partial_solve_wit_8_preserving_pure -> mpz_realloc_partial_solve_wit_8_preserving_aux.
 
-Definition mpz_realloc_partial_solve_wit_9_raw_pure :=
+Definition mpz_realloc_partial_solve_wit_9_preserving_pure :=
 (
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw <> 0)),
-  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
-  **  (UIntArray.undef_full retval_2 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "size" ) )) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (sz_raw <= INT_MAX) ”
-  &&  “ (INT_MIN < sz_raw) ”
+  “ (old <= INT_MAX) ”
+  &&  “ (INT_MIN < old) ”
 ) \/
 (
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz_raw >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_raw)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_raw >= 0)) (PreH9 : (cap_raw <= INT_MAX)) (PreH10 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH11 : (cap_raw <> 0)),
-  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
-  **  (UIntArray.undef_full retval_2 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (old)) <= cap)) (PreH11 : (same_sign n old )) (PreH12 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "size" ) )) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (INT_MIN < sz_raw) ”
+  “ (INT_MIN < old) ”
 ).
 
-Definition mpz_realloc_partial_solve_wit_9_raw_pure_split_goal_1 :=
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz_raw >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_raw)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_raw >= 0)) (PreH9 : (cap_raw <= INT_MAX)) (PreH10 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH11 : (cap_raw <> 0)),
-  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
-  **  (UIntArray.undef_full retval_2 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-|--
-  “ (INT_MIN < sz_raw) ”
-.
-
-Definition mpz_realloc_partial_solve_wit_9_raw_aux :=
-forall (cap_raw: Z) (sz_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw <> 0)),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
-  **  (UIntArray.undef_full retval_2 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-|--
-  “ (sz_raw <= INT_MAX) ”
-  &&  “ (INT_MIN < sz_raw) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  “ (cap_raw <> 0) ”
-  &&  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
-  **  (UIntArray.undef_full retval_2 retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-.
-
-Definition mpz_realloc_partial_solve_wit_9_raw := mpz_realloc_partial_solve_wit_9_raw_pure -> mpz_realloc_partial_solve_wit_9_raw_aux.
-
-Definition mpz_realloc_partial_solve_wit_10_preserving_pure :=
-(
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval_2 (Zabs (old_preserving)) retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+Definition mpz_realloc_partial_solve_wit_9_preserving_pure_split_goal_1 :=
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (old)) <= cap)) (PreH11 : (same_sign n old )) (PreH12 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (old_preserving <= INT_MAX) ”
-  &&  “ (INT_MIN < old_preserving) ”
+  “ (INT_MIN < old) ”
+.
+
+Definition mpz_realloc_partial_solve_wit_9_preserving_aux :=
+forall (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap <> 0)),
+  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+|--
+  “ (INT_MIN < old) ”
+  &&  “ (old <= INT_MAX) ”
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  “ (cap <> 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval_2 (Zabs (old)) retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+.
+
+Definition mpz_realloc_partial_solve_wit_9_preserving := mpz_realloc_partial_solve_wit_9_preserving_pure -> mpz_realloc_partial_solve_wit_9_preserving_aux.
+
+Definition mpz_realloc_partial_solve_wit_10_raw_pure :=
+(
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap <> 0)),
+  ((( &( "size" ) )) # Int  |-> retval)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full retval_2 retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+|--
+  “ (sz <= INT_MAX) ”
+  &&  “ (INT_MIN < sz) ”
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old_preserving >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_preserving)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_preserving >= 0)) (PreH9 : (cap_preserving <= INT_MAX)) (PreH10 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH11 : (same_sign n_preserving old_preserving )) (PreH12 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval_2 (Zabs (old_preserving)) retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH11 : (cap <> 0)),
+  ((( &( "size" ) )) # Int  |-> retval)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full retval_2 retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (INT_MIN < old_preserving) ”
+  “ (INT_MIN < sz) ”
 ).
 
-Definition mpz_realloc_partial_solve_wit_10_preserving_pure_split_goal_1 :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old_preserving >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_preserving)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_preserving >= 0)) (PreH9 : (cap_preserving <= INT_MAX)) (PreH10 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH11 : (same_sign n_preserving old_preserving )) (PreH12 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval_2 (Zabs (old_preserving)) retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "size" ) )) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+Definition mpz_realloc_partial_solve_wit_10_raw_pure_split_goal_1 :=
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH11 : (cap <> 0)),
+  ((( &( "size" ) )) # Int  |-> retval)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full retval_2 retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (INT_MIN < old_preserving) ”
+  “ (INT_MIN < sz) ”
 .
 
-Definition mpz_realloc_partial_solve_wit_10_preserving_aux :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving <> 0)),
-  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval_2 (Zabs (old_preserving)) retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+Definition mpz_realloc_partial_solve_wit_10_raw_aux :=
+forall (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap <> 0)),
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full retval_2 retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 |--
-  “ (old_preserving <= INT_MAX) ”
-  &&  “ (INT_MIN < old_preserving) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_preserving) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_preserving >= 0) ”
-  &&  “ (cap_preserving <= INT_MAX) ”
-  &&  “ ((Zabs (old_preserving)) <= cap_preserving) ”
-  &&  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (cap_preserving <> 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg retval_2 (Zabs (old_preserving)) retval )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  “ (INT_MIN < sz) ”
+  &&  “ (sz <= INT_MAX) ”
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  “ (cap <> 0) ”
+  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full retval_2 retval )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
 .
 
-Definition mpz_realloc_partial_solve_wit_10_preserving := mpz_realloc_partial_solve_wit_10_preserving_pure -> mpz_realloc_partial_solve_wit_10_preserving_aux.
+Definition mpz_realloc_partial_solve_wit_10_raw := mpz_realloc_partial_solve_wit_10_raw_pure -> mpz_realloc_partial_solve_wit_10_raw_aux.
 
 Definition mpz_realloc_partial_solve_wit_11_raw_pure :=
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw = 0)),
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (sz_raw <= INT_MAX) ”
-  &&  “ (INT_MIN < sz_raw) ”
+  “ (sz <= INT_MAX) ”
+  &&  “ (INT_MIN < sz) ”
 ) \/
 (
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz_raw >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_raw)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_raw >= 0)) (PreH9 : (cap_raw <= INT_MAX)) (PreH10 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH11 : (cap_raw = 0)),
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH11 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (INT_MIN < sz_raw) ”
+  “ (INT_MIN < sz) ”
 ).
 
 Definition mpz_realloc_partial_solve_wit_11_raw_pure_split_goal_1 :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (sz_raw <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz_raw >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_raw)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_raw >= 0)) (PreH9 : (cap_raw <= INT_MAX)) (PreH10 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH11 : (cap_raw = 0)),
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (sz <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (sz >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH11 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (INT_MIN < sz_raw) ”
+  “ (INT_MIN < sz) ”
 .
 
 Definition mpz_realloc_partial_solve_wit_11_raw_aux :=
-forall (cap_raw: Z) (sz_raw: Z) (ptr_raw: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_raw)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_raw >= 0)) (PreH5 : (cap_raw <= INT_MAX)) (PreH6 : ((Zabs (sz_raw)) <= (Z.max (size_pre) (1)))) (PreH7 : (cap_raw = 0)),
+forall (ptr: Z) (sz: Z) (cap: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (sz)) <= (Z.max (size) (1)))) (PreH7 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (sz_raw <= INT_MAX) ”
-  &&  “ (INT_MIN < sz_raw) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_raw) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_raw >= 0) ”
-  &&  “ (cap_raw <= INT_MAX) ”
-  &&  “ ((Zabs (sz_raw)) <= (Z.max (size_pre) (1))) ”
-  &&  “ (cap_raw = 0) ”
+  “ (INT_MIN < sz) ”
+  &&  “ (sz <= INT_MAX) ”
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  “ (cap = 0) ”
   &&  (UIntArray.undef_full retval_2 retval )
-  **  (UIntArray.undef_full ptr_raw cap_raw )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz_raw)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 .
 
 Definition mpz_realloc_partial_solve_wit_11_raw := mpz_realloc_partial_solve_wit_11_raw_pure -> mpz_realloc_partial_solve_wit_11_raw_aux.
 
 Definition mpz_realloc_partial_solve_wit_12_preserving_pure :=
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving = 0)),
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (old_preserving <= INT_MAX) ”
-  &&  “ (INT_MIN < old_preserving) ”
+  “ (old <= INT_MAX) ”
+  &&  “ (INT_MIN < old) ”
 ) \/
 (
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old_preserving >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_preserving)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_preserving >= 0)) (PreH9 : (cap_preserving <= INT_MAX)) (PreH10 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH11 : (same_sign n_preserving old_preserving )) (PreH12 : (cap_preserving = 0)),
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (old)) <= cap)) (PreH11 : (same_sign n old )) (PreH12 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (INT_MIN < old_preserving) ”
+  “ (INT_MIN < old) ”
 ).
 
 Definition mpz_realloc_partial_solve_wit_12_preserving_pure_split_goal_1 :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (old_preserving <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old_preserving >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size_pre) (1)))) (PreH6 : (size_pre >= cap_preserving)) (PreH7 : (size_pre <= INT_MAX)) (PreH8 : (cap_preserving >= 0)) (PreH9 : (cap_preserving <= INT_MAX)) (PreH10 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH11 : (same_sign n_preserving old_preserving )) (PreH12 : (cap_preserving = 0)),
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (old <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (old >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (retval = (Z.max (size) (1)))) (PreH6 : (size >= cap)) (PreH7 : (size <= INT_MAX)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : ((Zabs (old)) <= cap)) (PreH11 : (same_sign n old )) (PreH12 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "size" ) )) # Int  |-> retval)
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (INT_MIN < old_preserving) ”
+  “ (INT_MIN < old) ”
 .
 
 Definition mpz_realloc_partial_solve_wit_12_preserving_aux :=
-forall (n_preserving: Z) (cap_preserving: Z) (old_preserving: Z) (ptr_preserving: Z) (r_pre: Z) (size_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval = (Z.max (size_pre) (1)))) (PreH2 : (size_pre >= cap_preserving)) (PreH3 : (size_pre <= INT_MAX)) (PreH4 : (cap_preserving >= 0)) (PreH5 : (cap_preserving <= INT_MAX)) (PreH6 : ((Zabs (old_preserving)) <= cap_preserving)) (PreH7 : (same_sign n_preserving old_preserving )) (PreH8 : (cap_preserving = 0)),
+forall (ptr: Z) (old: Z) (cap: Z) (n: Z) (r: Z) (size: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval = (Z.max (size) (1)))) (PreH2 : (size >= cap)) (PreH3 : (size <= INT_MAX)) (PreH4 : (cap >= 0)) (PreH5 : (cap <= INT_MAX)) (PreH6 : ((Zabs (old)) <= cap)) (PreH7 : (same_sign n old )) (PreH8 : (cap = 0)),
   (UIntArray.undef_full retval_2 retval )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
-  “ (old_preserving <= INT_MAX) ”
-  &&  “ (INT_MIN < old_preserving) ”
-  &&  “ (retval = (Z.max (size_pre) (1))) ”
-  &&  “ (size_pre >= cap_preserving) ”
-  &&  “ (size_pre <= INT_MAX) ”
-  &&  “ (cap_preserving >= 0) ”
-  &&  “ (cap_preserving <= INT_MAX) ”
-  &&  “ ((Zabs (old_preserving)) <= cap_preserving) ”
-  &&  “ (same_sign n_preserving old_preserving ) ”
-  &&  “ (cap_preserving = 0) ”
+  “ (INT_MIN < old) ”
+  &&  “ (old <= INT_MAX) ”
+  &&  “ (retval = (Z.max (size) (1))) ”
+  &&  “ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  “ (cap = 0) ”
   &&  (UIntArray.undef_full retval_2 retval )
-  **  (mpd_store_Z_compact UINT_MOD ptr_preserving (Zabs (n_preserving)) (Zabs (old_preserving)) )
-  **  (UIntArray.undef_seg ptr_preserving (Zabs (old_preserving)) cap_preserving )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old_preserving)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 .
 
 Definition mpz_realloc_partial_solve_wit_12_preserving := mpz_realloc_partial_solve_wit_12_preserving_pure -> mpz_realloc_partial_solve_wit_12_preserving_aux.
 
 Definition mpz_realloc_which_implies_wit_1 :=
 (
-forall (r: Z) (r__mp_alloc: Z) (r__mp_d: Z),
+forall (r: Z) (r__mp_alloc: Z) (r__mp_d: Z) ,
   ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
   **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> r__mp_d)
   **  (UIntArray.undef_full r__mp_d r__mp_alloc )
@@ -905,14 +903,14 @@ forall (r: Z) (r__mp_alloc: Z) (r__mp_d: Z),
   **  (UIntArray.undef_seg r__mp_d 0 r__mp_alloc )
 ) \/
 (
-forall (r__mp_d: Z),
+forall (r__mp_d: Z) ,
   TT && emp 
 |--
   (mpd_store_Z_compact UINT_MOD r__mp_d 0 0 )
 ).
 
 Definition mpz_realloc_which_implies_wit_1_split_goal_spatial :=
-forall (r__mp_d: Z),
+forall (r__mp_d: Z) ,
   TT && emp 
 |--
   (mpd_store_Z_compact UINT_MOD r__mp_d 0 0 )
@@ -920,7 +918,7 @@ forall (r__mp_d: Z),
 
 Definition mpz_realloc_which_implies_wit_2 :=
 (
-forall (r: Z) (r__mp_d: Z) (size: Z),
+forall (r: Z) (r__mp_d: Z) (size: Z) ,
   ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> r__mp_d)
   **  (mpd_store_Z_compact UINT_MOD r__mp_d 0 0 )
   **  (UIntArray.undef_seg r__mp_d 0 size )
@@ -929,7 +927,7 @@ forall (r: Z) (r__mp_d: Z) (size: Z),
   **  (UIntArray.undef_full r__mp_d size )
 ) \/
 (
-forall (r__mp_d: Z) (size: Z),
+forall (r__mp_d: Z) (size: Z) ,
   (mpd_store_Z_compact UINT_MOD r__mp_d 0 0 )
   **  (UIntArray.undef_seg r__mp_d 0 size )
 |--
@@ -937,7 +935,7 @@ forall (r__mp_d: Z) (size: Z),
 ).
 
 Definition mpz_realloc_which_implies_wit_2_split_goal_spatial :=
-forall (r__mp_d: Z) (size: Z),
+forall (r__mp_d: Z) (size: Z) ,
   (mpd_store_Z_compact UINT_MOD r__mp_d 0 0 )
   **  (UIntArray.undef_seg r__mp_d 0 size )
 |--
@@ -957,26 +955,26 @@ Axiom proof_of_mpz_realloc_safety_wit_5_preserving : mpz_realloc_safety_wit_5_pr
 Axiom proof_of_mpz_realloc_safety_wit_6_preserving : mpz_realloc_safety_wit_6_preserving.
 Axiom proof_of_mpz_realloc_return_wit_1_preserving : mpz_realloc_return_wit_1_preserving.
 Axiom proof_of_mpz_realloc_return_wit_2_raw : mpz_realloc_return_wit_2_raw.
-Axiom proof_of_mpz_realloc_return_wit_3_preserving : mpz_realloc_return_wit_3_preserving.
-Axiom proof_of_mpz_realloc_return_wit_4_raw : mpz_realloc_return_wit_4_raw.
+Axiom proof_of_mpz_realloc_return_wit_3_raw : mpz_realloc_return_wit_3_raw.
+Axiom proof_of_mpz_realloc_return_wit_4_preserving : mpz_realloc_return_wit_4_preserving.
 Axiom proof_of_mpz_realloc_return_wit_5_preserving : mpz_realloc_return_wit_5_preserving.
 Axiom proof_of_mpz_realloc_return_wit_6_preserving : mpz_realloc_return_wit_6_preserving.
 Axiom proof_of_mpz_realloc_partial_solve_wit_1_preserving : mpz_realloc_partial_solve_wit_1_preserving.
 Axiom proof_of_mpz_realloc_partial_solve_wit_2_raw : mpz_realloc_partial_solve_wit_2_raw.
 Axiom proof_of_mpz_realloc_partial_solve_wit_3_raw : mpz_realloc_partial_solve_wit_3_raw.
-Axiom proof_of_mpz_realloc_partial_solve_wit_4_raw_pure : mpz_realloc_partial_solve_wit_4_raw_pure.
-Axiom proof_of_mpz_realloc_partial_solve_wit_4_raw : mpz_realloc_partial_solve_wit_4_raw.
-Axiom proof_of_mpz_realloc_partial_solve_wit_5_preserving_pure : mpz_realloc_partial_solve_wit_5_preserving_pure.
-Axiom proof_of_mpz_realloc_partial_solve_wit_5_preserving : mpz_realloc_partial_solve_wit_5_preserving.
+Axiom proof_of_mpz_realloc_partial_solve_wit_4_preserving_pure : mpz_realloc_partial_solve_wit_4_preserving_pure.
+Axiom proof_of_mpz_realloc_partial_solve_wit_4_preserving : mpz_realloc_partial_solve_wit_4_preserving.
+Axiom proof_of_mpz_realloc_partial_solve_wit_5_raw_pure : mpz_realloc_partial_solve_wit_5_raw_pure.
+Axiom proof_of_mpz_realloc_partial_solve_wit_5_raw : mpz_realloc_partial_solve_wit_5_raw.
 Axiom proof_of_mpz_realloc_partial_solve_wit_6_raw : mpz_realloc_partial_solve_wit_6_raw.
 Axiom proof_of_mpz_realloc_partial_solve_wit_7_raw_pure : mpz_realloc_partial_solve_wit_7_raw_pure.
 Axiom proof_of_mpz_realloc_partial_solve_wit_7_raw : mpz_realloc_partial_solve_wit_7_raw.
 Axiom proof_of_mpz_realloc_partial_solve_wit_8_preserving_pure : mpz_realloc_partial_solve_wit_8_preserving_pure.
 Axiom proof_of_mpz_realloc_partial_solve_wit_8_preserving : mpz_realloc_partial_solve_wit_8_preserving.
-Axiom proof_of_mpz_realloc_partial_solve_wit_9_raw_pure : mpz_realloc_partial_solve_wit_9_raw_pure.
-Axiom proof_of_mpz_realloc_partial_solve_wit_9_raw : mpz_realloc_partial_solve_wit_9_raw.
-Axiom proof_of_mpz_realloc_partial_solve_wit_10_preserving_pure : mpz_realloc_partial_solve_wit_10_preserving_pure.
-Axiom proof_of_mpz_realloc_partial_solve_wit_10_preserving : mpz_realloc_partial_solve_wit_10_preserving.
+Axiom proof_of_mpz_realloc_partial_solve_wit_9_preserving_pure : mpz_realloc_partial_solve_wit_9_preserving_pure.
+Axiom proof_of_mpz_realloc_partial_solve_wit_9_preserving : mpz_realloc_partial_solve_wit_9_preserving.
+Axiom proof_of_mpz_realloc_partial_solve_wit_10_raw_pure : mpz_realloc_partial_solve_wit_10_raw_pure.
+Axiom proof_of_mpz_realloc_partial_solve_wit_10_raw : mpz_realloc_partial_solve_wit_10_raw.
 Axiom proof_of_mpz_realloc_partial_solve_wit_11_raw_pure : mpz_realloc_partial_solve_wit_11_raw_pure.
 Axiom proof_of_mpz_realloc_partial_solve_wit_11_raw : mpz_realloc_partial_solve_wit_11_raw.
 Axiom proof_of_mpz_realloc_partial_solve_wit_12_preserving_pure : mpz_realloc_partial_solve_wit_12_preserving_pure.

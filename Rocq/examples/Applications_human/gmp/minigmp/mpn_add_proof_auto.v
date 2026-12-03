@@ -37,52 +37,28 @@ Proof. Admitted.
 Lemma proof_of_mpn_add_entail_wit_9_rp_eq_bp : mpn_add_entail_wit_9_rp_eq_bp.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_partial_solve_wit_1_rp_eq_ap_pure : mpn_add_partial_solve_wit_1_rp_eq_ap_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_partial_solve_wit_1_rp_eq_ap : mpn_add_partial_solve_wit_1_rp_eq_ap.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_partial_solve_wit_2_rp_eq_bp_pure : mpn_add_partial_solve_wit_2_rp_eq_bp_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_2_rp_eq_bp : mpn_add_partial_solve_wit_2_rp_eq_bp.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_partial_solve_wit_3_non_alias_pure : mpn_add_partial_solve_wit_3_non_alias_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_partial_solve_wit_3_non_alias : mpn_add_partial_solve_wit_3_non_alias.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_partial_solve_wit_4_non_alias_pure : mpn_add_partial_solve_wit_4_non_alias_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_4_non_alias : mpn_add_partial_solve_wit_4_non_alias.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_partial_solve_wit_5_non_alias_pure : mpn_add_partial_solve_wit_5_non_alias_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_partial_solve_wit_5_non_alias : mpn_add_partial_solve_wit_5_non_alias.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_partial_solve_wit_6_rp_eq_ap_pure : mpn_add_partial_solve_wit_6_rp_eq_ap_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_partial_solve_wit_6_rp_eq_ap : mpn_add_partial_solve_wit_6_rp_eq_ap.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_partial_solve_wit_7_rp_eq_bp_pure : mpn_add_partial_solve_wit_7_rp_eq_bp_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_7_rp_eq_bp : mpn_add_partial_solve_wit_7_rp_eq_bp.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_8_non_alias : mpn_add_partial_solve_wit_8_non_alias.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_partial_solve_wit_9_rp_eq_ap_pure : mpn_add_partial_solve_wit_9_rp_eq_ap_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_9_rp_eq_ap : mpn_add_partial_solve_wit_9_rp_eq_ap.

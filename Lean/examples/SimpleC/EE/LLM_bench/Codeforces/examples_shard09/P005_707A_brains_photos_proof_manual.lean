@@ -20,14 +20,6 @@ theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_go
   intro photo n m default h1 h2 h3 h4 h5 h6 h7
   exact pre_rectangular_facts__initialization photo n m default h5 h6
 
-theorem proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3 := by
-  intro photo n m default h1 h2 h3 h4 h5 h6 h7
-  exact h7
-
-theorem proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4 := by
-  intro photo n m default h1 h2 h3 h4 h5 h6 h7
-  exact h6
-
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
   right
@@ -38,8 +30,17 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
     all_goals first
       | exact proof_of_solver_entail_wit_1_split_goal_1 photo n m default h1 h2 h3 h4 h5 h6 h7
       | exact proof_of_solver_entail_wit_1_split_goal_2 photo n m default h1 h2 h3 h4 h5 h6 h7
-      | exact proof_of_solver_entail_wit_1_split_goal_3 photo n m default h1 h2 h3 h4 h5 h6 h7
-      | exact proof_of_solver_entail_wit_1_split_goal_4 photo n m default h1 h2 h3 h4 h5 h6 h7
+
+theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
+  right
+  intro photo n m i default h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  split_pure_spatial
+  · cancel
+  · dump_pre_spatial
+    intro k hk
+    by_cases he : k = i
+    · subst k; exact ⟨⟨h3,h2⟩,h1⟩
+    · exact h15 k ⟨hk.1,by omega⟩
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

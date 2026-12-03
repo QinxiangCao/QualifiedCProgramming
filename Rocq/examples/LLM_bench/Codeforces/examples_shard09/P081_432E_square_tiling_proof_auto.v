@@ -475,9 +475,6 @@ Proof. Admitted.
 Lemma proof_of_cell_colour_safety_wit_6 : cell_colour_safety_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_cell_colour_partial_solve_wit_1_pure : cell_colour_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_cell_colour_partial_solve_wit_1 : cell_colour_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -805,19 +802,10 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_4_colour_found_pure : solver_partial_solve_wit_4_colour_found_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_4_colour_found : solver_partial_solve_wit_4_colour_found.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_5_colour_found_pure : solver_partial_solve_wit_5_colour_found_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_5_colour_found : solver_partial_solve_wit_5_colour_found.

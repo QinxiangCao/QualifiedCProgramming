@@ -31,9 +31,6 @@ Proof. Admitted.
 Lemma proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_3 : dfs_adjacency_matrix_2Darray_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_4_pure : dfs_adjacency_matrix_2Darray_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_4 : dfs_adjacency_matrix_2Darray_partial_solve_wit_4.
 Proof. Admitted.
 

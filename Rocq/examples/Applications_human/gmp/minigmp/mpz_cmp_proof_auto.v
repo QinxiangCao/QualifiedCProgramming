@@ -25,13 +25,7 @@ Proof. Admitted.
 Lemma proof_of_mpz_cmp_partial_solve_wit_2 : mpz_cmp_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_mpz_cmp_partial_solve_wit_3_pure : mpz_cmp_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_cmp_partial_solve_wit_3 : mpz_cmp_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_mpz_cmp_partial_solve_wit_4_pure : mpz_cmp_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_cmp_partial_solve_wit_4 : mpz_cmp_partial_solve_wit_4.

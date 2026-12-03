@@ -26,32 +26,32 @@ Qed.
 Lemma proof_of_modpow_entail_wit_2_1_split_goal_2 : modpow_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
-  pose proof (Z.rem_bound_pos (r*a) 998244853 ltac:(nia) ltac:(lia)); lia.
+  pose proof (Z.rem_bound_pos (r*a_2) 998244853 ltac:(nia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_1_split_goal_3 : modpow_entail_wit_2_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(idtac).
-  pose proof (Z.rem_bound_pos (r*a) 998244853 ltac:(nia) ltac:(lia)); lia.
+  pose proof (Z.rem_bound_pos (r*a_2) 998244853 ltac:(nia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_1_split_goal_4 : modpow_entail_wit_2_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(idtac).
-  pose proof (Z.rem_bound_pos (a*a) 998244853 ltac:(nia) ltac:(lia)); lia.
+  pose proof (Z.rem_bound_pos (a_2*a_2) 998244853 ltac:(nia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_1_split_goal_5 : modpow_entail_wit_2_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(idtac).
-  pose proof (Z.rem_bound_pos (a*a) 998244853 ltac:(nia) ltac:(lia)); lia.
+  pose proof (Z.rem_bound_pos (a_2*a_2) 998244853 ltac:(nia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_1_split_goal_6 : modpow_entail_wit_2_1_split_goal_6.
 Proof.
   LLM_pre_process ltac:(idtac).
-  rewrite (proj1 (P080_parity_shift__modpow e)).
-  apply Z.le_trans with e; [apply Z.div_le_upper_bound; lia | exact PreH2].
+  rewrite (proj1 (P080_parity_shift__modpow e_2)).
+  apply Z.le_trans with e_2; [apply Z.div_le_upper_bound; lia | exact PreH2].
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_1_split_goal_7 : modpow_entail_wit_2_1_split_goal_7.
@@ -81,20 +81,20 @@ Qed.
 Lemma proof_of_modpow_entail_wit_2_2_split_goal_2 : modpow_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
-  pose proof (Z.rem_bound_pos (a*a) 998244853 ltac:(nia) ltac:(lia)); lia.
+  pose proof (Z.rem_bound_pos (a_2*a_2) 998244853 ltac:(nia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_2_split_goal_3 : modpow_entail_wit_2_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(idtac).
-  pose proof (Z.rem_bound_pos (a*a) 998244853 ltac:(nia) ltac:(lia)); lia.
+  pose proof (Z.rem_bound_pos (a_2*a_2) 998244853 ltac:(nia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_2_split_goal_4 : modpow_entail_wit_2_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(idtac).
-  rewrite (proj1 (P080_parity_shift__modpow e)).
-  apply Z.le_trans with e; [apply Z.div_le_upper_bound; lia | exact PreH2].
+  rewrite (proj1 (P080_parity_shift__modpow e_2)).
+  apply Z.le_trans with e_2; [apply Z.div_le_upper_bound; lia | exact PreH2].
 Qed.
 
 Lemma proof_of_modpow_entail_wit_2_2_split_goal_5 : modpow_entail_wit_2_2_split_goal_5.
@@ -116,7 +116,7 @@ Qed.
 Lemma proof_of_modpow_return_wit_1_split_goal_1 : modpow_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
-  subst e. rewrite Z.pow_0_r, Z.mul_1_r, Z.rem_small in PreH9 by lia. exact PreH9.
+  subst e_2. rewrite Z.pow_0_r, Z.mul_1_r, Z.rem_small in PreH9 by lia. exact PreH9.
 Qed.
 
 Lemma proof_of_modpow_return_wit_1 : modpow_return_wit_1.
@@ -827,8 +827,8 @@ Proof.
 LLM_pre_process ltac:(idtac).
 Exists (1 :: nil).
 split_pure_spatial.
-- cancel (Int64Array.undef_seg retval 1 (n_pre + m_pre + 1)).
-  cancel (Int64Array.undef_full retval_2 (n_pre + m_pre + 1)).
+- cancel (Int64Array.undef_seg retval 1 (n + m + 1)).
+  cancel (Int64Array.undef_full retval_2 (n + m + 1)).
   apply (Int64Array.seg_single retval 0 1).
 - split_pures; dump_pre_spatial; try lia; try reflexivity.
   intros j Hj. assert (j=0) by lia. subst j.
@@ -837,26 +837,45 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_ge_dec j i).
+  - rewrite app_Znth1 by lia. apply PreH10. lia.
+  - assert (j=i) by lia. subst j. rewrite app_Znth2 by lia.
+    rewrite PreH9, Z.sub_diag, Znth0_cons.
+    replace (i-1-0) with (i-1) by lia.
+    pose proof (PreH10 (i-1) ltac:(lia)) as [[Hval Hlo] Hhi].
+    rewrite Z.rem_mod_nonneg by nia.
+    pose proof (Z.mod_pos_bound (Znth (i-1) fl 0 * i) 998244853 ltac:(lia)).
+    split; [split|]; try lia.
+    rewrite Hval, P080_factorial_rem__inverse_factorials, Z.mul_mod_idemp_l by lia.
+    rewrite P080_factorial_rem__inverse_factorials.
+    replace i with ((i-1)+1) at 3 by lia.
+    rewrite P080Factorial_succ by lia. f_equal. ring.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
+Proof.
 LLM_pre_process ltac:(idtac).
 rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
-aggressive_pre_process.
-Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(auto).
   assert (Hi : i = N+1) by (clear - PreH4 PreH11; lia). rewrite Hi in *.
-  Exists (retval :: nil) fl_2.
+  Exists fl (retval :: nil).
   split_pure_spatial.
   - unfold Int64Array.full, store_array.
-    fold (Int64Array.seg fac 0 (N+1) fl_2).
+    fold (Int64Array.seg fac 0 (N+1) fl).
     sep_apply_l_atomic (Int64Array.seg_single ifac N retval).
-    cancel (Int64Array.seg fac 0 (N+1) fl_2).
+    cancel (Int64Array.seg fac 0 (N+1) fl).
     cancel (Int64Array.undef_seg ifac 0 N).
     cancel (Int64Array.seg ifac N (N+1) (retval :: nil)).
   - split_pures; dump_pre_spatial; try assumption; try solve [match goal with |- _ <= _ => clear PreH1; lia | |- _ = _ => clear PreH1; lia end].
@@ -880,14 +899,14 @@ Proof.
   LLM_pre_process ltac:(auto).
   replace (i-i) with 0 by lia.
   rewrite Z.rem_mod_nonneg by (pose proof (PreH13 0 ltac:(lia)); nia).
-  Exists (((Znth 0 il_2 0*i) mod 998244853)::il_2) fl_2.
+  Exists fl (((Znth 0 il 0*i) mod 998244853)::il).
   split_pure_spatial.
-  - rewrite (Int64Array.seg_unfold ifac (i-1) (N+1) il_2 ((Znth 0 il_2 0*i) mod 998244853)).
+  - rewrite (Int64Array.seg_unfold ifac (i-1) (N+1) il ((Znth 0 il 0*i) mod 998244853)).
     replace (i-1+1) with i by lia.
-    cancel (Int64Array.full fac (N+1) fl_2).
+    cancel (Int64Array.full fac (N+1) fl).
     cancel (Int64Array.undef_seg ifac 0 (i-1)).
-    cancel (Int64Array.seg ifac i (N+1) il_2).
-    cancel ((ifac+(i-1)*sizeof(INT64)) # Int64 |-> ((Znth 0 il_2 0*i) mod 998244853)).
+    cancel (Int64Array.seg ifac i (N+1) il).
+    cancel ((ifac+(i-1)*sizeof(INT64)) # Int64 |-> ((Znth 0 il 0*i) mod 998244853)).
   - split_pures; dump_pre_spatial; try assumption; try solve [match goal with |- _ <= _ => lia | |- _ = _ => lia end].
     + rewrite Zlength_cons. lia.
     + unfold P080InverseFactorials in *. intros j Hj.
@@ -907,7 +926,7 @@ Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
 LLM_pre_process ltac:(idtac).
 subst i.
-Exists (repeat_Z 0 ((n_pre+1)*(m_pre+1))) (repeat_Z 0 ((n_pre+1)*(m_pre+1))) il_2 fl_2.
+Exists fl il (repeat_Z 0 ((n+1)*(m+1))) (repeat_Z 0 ((n+1)*(m+1))).
 split_pure_spatial.
 - unfold Int64Array.full, Int64Array.seg, store_array. cancel.
 - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -919,50 +938,68 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
 Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  rewrite Znth_replace_Znth_Diff by (try nia; lia). apply PreH19. lia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  replace (0*W+y) with y by lia.
+  destruct (Z.eq_dec j y) as [->|Hneq].
+  - rewrite Znth_replace_Znth_Same by nia. reflexivity.
+  - rewrite Znth_replace_Znth_Diff by nia. apply PreH18. lia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_6_split_goal_3 : solver_entail_wit_6_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  pose proof (PreH15 j H) as [[Hlo Hhi] Hd].
+  replace (0*W+y) with y by lia.
+  destruct (Z.eq_dec j y) as [->|Hneq].
+  - rewrite Znth_replace_Znth_Same by nia. repeat split; lia.
+  - rewrite Znth_replace_Znth_Diff by nia. apply PreH15. exact H.
+Qed.
+
+Lemma proof_of_solver_entail_wit_6_split_goal_4 : solver_entail_wit_6_split_goal_4.
+Proof.
 LLM_pre_process ltac:(idtac).
 rewrite Zlength_replace_Znth. rewrite <- PreH3. exact PreH10.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
-aggressive_pre_process.
-Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_6_split_goal_3.
+  - Goal_apply proof_of_solver_entail_wit_6_split_goal_4.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_7_split_goal_1 : solver_entail_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
-  assert (Ey : y = m_pre + 1) by lia.
+  assert (Ey : y = m + 1) by lia.
   unfold P080Tables. intros r c Hr Hc.
-  assert (EW : W = m_pre + 1) by lia.
-  assert (B : 0 <= r * (m_pre + 1) + c < (n_pre + 1) * W).
+  assert (EW : W = m + 1) by lia.
+  assert (B : 0 <= r * (m + 1) + c < (n + 1) * W).
   { rewrite EW. apply P080_flat_bounds__table_boundaries; assumption. }
   split.
   - intros E. assert (Er : r = 0) by lia. subst r.
-    replace (0 * (m_pre + 1) + c) with c by ring.
+    replace (0 * (m + 1) + c) with c by ring.
     rewrite PreH18 by lia. rewrite PreH20 by nia.
     pose proof (P080_spec_boundaries__table_boundaries c ltac:(lia)) as [Hs [Hk _]]. split; [symmetry; exact Hk|exact Hs].
   - intros E. split; [apply PreH19|apply PreH20]; nia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_2 : solver_entail_wit_7_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  apply PreH15; assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_3 : solver_entail_wit_7_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  apply PreH14; assumption.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_3.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal_1.
@@ -980,13 +1017,13 @@ Lemma proof_of_solver_entail_wit_9_split_goal_1 : solver_entail_wit_9_split_goal
 Proof.
   LLM_pre_process ltac:(idtac).
   intros r c Hr Hc.
-  assert (B : 0 <= r * (m_pre + 1) + c < Zlength dl_2).
+  assert (B : 0 <= r * (m + 1) + c < Zlength dl).
   { rewrite PreH17, PreH9. apply P080_flat_bounds__table_boundaries; assumption. }
-  assert (Bx : 0 <= x * (m_pre + 1) + 0 < Zlength dl_2).
+  assert (Bx : 0 <= x * (m + 1) + 0 < Zlength dl).
   { rewrite PreH17, PreH9. apply P080_flat_bounds__table_boundaries; lia. }
   specialize (PreH24 r c Hr Hc). destruct PreH24 as [Old Future].
-  destruct (Z.eq_dec (r * (m_pre + 1) + c) (x * (m_pre + 1) + 0)) as [E|E].
-  - pose proof (P080_flat_index_injective__table_boundaries m_pre r c x 0 PreH12 Hc ltac:(lia) E) as [Er Ec]. subst r c.
+  destruct (Z.eq_dec (r * (m + 1) + c) (x * (m + 1) + 0)) as [E|E].
+  - pose proof (P080_flat_index_injective__table_boundaries m r c x 0 PreH12 Hc ltac:(lia) E) as [Er Ec]. subst r c.
     split.
     + intros _. rewrite Znth_replace_Znth_Same by assumption.
       specialize (Future ltac:(right; split; lia)).
@@ -1003,8 +1040,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_9_split_goal_2 : solver_entail_wit_9_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
-  destruct (Z.eq_dec j_2 (x * W + 0)) as [E|E].
-  - subst j_2. rewrite Znth_replace_Znth_Same by lia.
+  destruct (Z.eq_dec j (x * W + 0)) as [E|E].
+  - subst j. rewrite Znth_replace_Znth_Same by lia.
     specialize (PreH21 (x * W + 0) ltac:(lia)). lia.
   - rewrite Znth_replace_Znth_Diff by lia. apply PreH21. assumption.
 Qed.
@@ -1012,14 +1049,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_9_split_goal_3 : solver_entail_wit_9_split_goal_3.
 Proof.
   LLM_pre_process ltac:(idtac).
-  apply PreH20; assumption.
-Qed.
-
-Lemma proof_of_solver_entail_wit_9_split_goal_4 : solver_entail_wit_9_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(idtac).
   rewrite Zlength_replace_Znth, PreH17, PreH9. reflexivity.
 Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
 Proof.
@@ -1027,7 +1064,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_9_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_9_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_9_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_4.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_10_split_goal_1 : solver_entail_wit_10_split_goal_1.
@@ -1071,13 +1107,26 @@ Proof.
     pose proof (P080ZeroCount_range x (y-1)).
     rewrite Z.rem_mod_nonneg by lia.
     symmetry. apply P080_zero_count_recurrence__dp_semantics; lia.
-  - eapply P080_cell_value__dp_semantics with (N:=n_pre+m_pre); try eassumption; lia.
+  - eapply P080_cell_value__dp_semantics with (N:=n+m); try eassumption; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_1_split_goal_2 : solver_entail_wit_11_1_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(idtac).
-  rewrite Zlength_replace_Znth. nia.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec j (x*W+y)) as [Heq|Hneq].
+  - subst j. rewrite !Znth_replace_Znth_Same by lia.
+    pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as [[Hk1 _] _].
+    pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as [[Hk2 _] _].
+    assert (Hsum : 0 <= (Znth ((x-1)*W+y) kl 0 + Znth (x*W+(y-1)) kl 0) % 998244853 < 998244853).
+    { apply Z.rem_bound_pos; lia. }
+    repeat split; try lia;
+    match goal with |- context[Z.rem (Z.rem ?a 998244853 + 998244853) 998244853] =>
+      pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Ha;
+      change (Z.abs (a % 998244853) < 998244853) in Ha;
+      apply Z.abs_lt in Ha;
+      pose proof (Z.rem_bound_pos (a % 998244853 + 998244853) 998244853 ltac:(lia) ltac:(lia)); lia
+    end.
+  - repeat rewrite Znth_replace_Znth_Diff by lia. apply PreH30. exact H.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_1_split_goal_3 : solver_entail_wit_11_1_split_goal_3.
@@ -1086,12 +1135,23 @@ Proof.
   rewrite Zlength_replace_Znth. nia.
 Qed.
 
+Lemma proof_of_solver_entail_wit_11_1_split_goal_4 : solver_entail_wit_11_1_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  rewrite Zlength_replace_Znth. nia.
+Qed.
+
+
+
+
+
 Lemma proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_3.
+  - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_4.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_11_2_split_goal_1 : solver_entail_wit_11_2_split_goal_1.
@@ -1109,20 +1169,43 @@ Proof.
   replace (x+y-1-x) with (y-1) by lia.
   eapply P080_table_step_D__dp_semantics; try eassumption; try lia.
   - rewrite P080_zero_count_impossible__dp_semantics by lia. exact HKcur.
-  - eapply P080_cell_value__dp_semantics with (N:=n_pre+m_pre); try eassumption; lia.
+  - eapply P080_cell_value__dp_semantics with (N:=n+m); try eassumption; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_2_split_goal_2 : solver_entail_wit_11_2_split_goal_2.
 Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec j (x*W+y)) as [Heq|Hneq].
+  - subst j. rewrite !Znth_replace_Znth_Same by lia.
+    pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as [[Hk1 _] _].
+    pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as [[Hk2 _] _].
+    assert (Hsum : 0 <= (Znth ((x-1)*W+y) kl 0 + Znth (x*W+(y-1)) kl 0) % 998244853 < 998244853).
+    { apply Z.rem_bound_pos; lia. }
+    pose proof (PreH30 (x*W+y) H) as [[Hkcur _] _].
+    repeat split; try lia;
+    match goal with |- context[Z.rem (Z.rem ?a 998244853 + 998244853) 998244853] =>
+      pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Ha;
+      change (Z.abs (a % 998244853) < 998244853) in Ha;
+      apply Z.abs_lt in Ha;
+      pose proof (Z.rem_bound_pos (a % 998244853 + 998244853) 998244853 ltac:(lia) ltac:(lia)); lia
+    end.
+  - repeat rewrite Znth_replace_Znth_Diff by lia. apply PreH30. exact H.
+Qed.
+
+Lemma proof_of_solver_entail_wit_11_2_split_goal_3 : solver_entail_wit_11_2_split_goal_3.
+Proof.
   LLM_pre_process ltac:(idtac).
   rewrite Zlength_replace_Znth. nia.
 Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_11_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_11_2_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_11_2_split_goal_3.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_12_split_goal_1 : solver_entail_wit_12_split_goal_1.
@@ -1137,24 +1220,14 @@ Proof.
   - apply Hfuture. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_2 : solver_entail_wit_12_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia).
-  apply PreH15. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_3 : solver_entail_wit_12_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-  apply PreH14. assumption.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_12 : solver_entail_wit_12.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_12_split_goal_1.
-  Goal_apply proof_of_solver_entail_wit_12_split_goal_2.
-  Goal_apply proof_of_solver_entail_wit_12_split_goal_3.
+  - Goal_apply proof_of_solver_entail_wit_12_split_goal_1.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_13_split_goal_1 : solver_entail_wit_13_split_goal_1.
@@ -1171,7 +1244,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hx : x = n_pre + 1) by lia.
+  assert (Hx : x = n + 1) by lia.
   subst x. eapply P080Tables_exit; eauto.
 Qed.
 
@@ -1185,7 +1258,7 @@ Lemma proof_of_solver_partial_solve_wit_7_pure_split_goal_1 : solver_partial_sol
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (PreH16 ((n_pre + m_pre) - 0) ltac:(lia)) as Hr.
+  pose proof (PreH16 ((n + m) - 0) ltac:(lia)) as Hr.
   lia.
 Qed.
 
@@ -1193,23 +1266,7 @@ Lemma proof_of_solver_partial_solve_wit_7_pure_split_goal_2 : solver_partial_sol
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (PreH16 ((n_pre + m_pre) - 0) ltac:(lia)) as Hr.
-  lia.
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_7_pure_split_goal_3 : solver_partial_solve_wit_7_pure_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  pose proof (PreH16 ((n_pre + m_pre) - 0) ltac:(lia)) as Hr.
-  lia.
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_7_pure_split_goal_4 : solver_partial_solve_wit_7_pure_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  pose proof (PreH16 ((n_pre + m_pre) - 0) ltac:(lia)) as Hr.
+  pose proof (PreH16 ((n + m) - 0) ltac:(lia)) as Hr.
   lia.
 Qed.
 
@@ -1218,6 +1275,4 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_partial_solve_wit_7_pure_split_goal_1.
   - Goal_apply proof_of_solver_partial_solve_wit_7_pure_split_goal_2.
-  - Goal_apply proof_of_solver_partial_solve_wit_7_pure_split_goal_3.
-  - Goal_apply proof_of_solver_partial_solve_wit_7_pure_split_goal_4.
 Qed. 

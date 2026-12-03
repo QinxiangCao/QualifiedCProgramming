@@ -52,9 +52,6 @@ theorem proof_of_build_safety_wit_3 : SimpleC.EE.LLM_bench.Data_structures.prior
 theorem proof_of_build_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.build_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_build_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.build_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_build_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.build_partial_solve_wit_2 := by
   sorry
 
@@ -163,13 +160,7 @@ theorem proof_of_heap_sort_safety_wit_3 : SimpleC.EE.LLM_bench.Data_structures.p
 theorem proof_of_heap_sort_safety_wit_4 : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.heap_sort_safety_wit_4 := by
   sorry
 
-theorem proof_of_heap_sort_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.heap_sort_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_heap_sort_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.heap_sort_partial_solve_wit_1 := by
-  sorry
-
-theorem proof_of_heap_sort_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.heap_sort_partial_solve_wit_2_pure := by
   sorry
 
 theorem proof_of_heap_sort_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_goal.heap_sort_partial_solve_wit_2 := by

@@ -76,9 +76,6 @@ theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_safety_wit_24 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_1 := by
   sorry
 
@@ -92,9 +89,6 @@ theorem proof_of_solver_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Codeforces.ex
   sorry
 
 theorem proof_of_solver_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_5 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_6_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_6_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_6 := by
@@ -112,13 +106,7 @@ theorem proof_of_solver_partial_solve_wit_9 : SimpleC.EE.LLM_bench.Codeforces.ex
 theorem proof_of_solver_partial_solve_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_10 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_11_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_11_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_11 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_12_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_12_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_goal.solver_partial_solve_wit_12 := by

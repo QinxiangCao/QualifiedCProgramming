@@ -256,6 +256,23 @@ Definition int64_array_strategy13 :=
       ((Int64Array.full p n l))
       ).
 
+Definition int64_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((Int64Array.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((Int64Array.undef_full p n))
+    ).
+
 Definition int64_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type int64_array_Strategy_Correct.
   Axiom int64_array_strategy9_correctness : int64_array_strategy9.
   Axiom int64_array_strategy10_correctness : int64_array_strategy10.
   Axiom int64_array_strategy13_correctness : int64_array_strategy13.
+  Axiom int64_array_strategy104_correctness : int64_array_strategy104.
   Axiom int64_array_strategy2_correctness : int64_array_strategy2.
   Axiom int64_array_strategy11_correctness : int64_array_strategy11.
   Axiom int64_array_strategy31_correctness : int64_array_strategy31.

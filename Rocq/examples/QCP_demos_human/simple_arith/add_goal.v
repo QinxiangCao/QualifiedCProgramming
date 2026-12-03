@@ -5,164 +5,164 @@ Local Open Scope sac.
 (*----- Function add -----*)
 
 Definition add_safety_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (0 <= x_pre)) (PreH2 : (x_pre <= 100)) (PreH3 : (0 <= y_pre)) (PreH4 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (0 <= x)) (PreH2 : (x <= 100)) (PreH3 : (0 <= y)) (PreH4 : (y <= 100)),
   ((( &( "z" ) )) # Int  |->_)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
 |--
-  “ ((x_pre + y_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x_pre + y_pre )) ”
+  “ ((x + y ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + y )) ”
 .
 
 Definition add_return_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (0 <= x_pre)) (PreH2 : (x_pre <= 100)) (PreH3 : (0 <= y_pre)) (PreH4 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (0 <= x)) (PreH2 : (x <= 100)) (PreH3 : (0 <= y)) (PreH4 : (y <= 100)),
   TT && emp 
 |--
-  “ ((x_pre + y_pre ) = (x_pre + y_pre )) ”
+  “ ((x + y ) = (x + y )) ”
   &&  emp
 .
 
 (*----- Function slow_add -----*)
 
 Definition slow_add_safety_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (0 <= x)) (PreH2 : (x <= 100)) (PreH3 : (0 <= y)) (PreH4 : (y <= 200)) (PreH5 : ((x + y ) = (x_pre + y_pre ))) (PreH6 : (0 <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : (0 <= y_pre)) (PreH9 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "y" ) )) # Int  |-> y)
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (0 <= x_2)) (PreH2 : (x_2 <= 100)) (PreH3 : (0 <= y_2)) (PreH4 : (y_2 <= 200)) (PreH5 : ((x_2 + y_2 ) = (x + y ))) (PreH6 : (0 <= x)) (PreH7 : (x <= 100)) (PreH8 : (0 <= y)) (PreH9 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> x_2)
+  **  ((( &( "y" ) )) # Int  |-> y_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition slow_add_safety_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (x > 0)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 200)) (PreH6 : ((x + y ) = (x_pre + y_pre ))) (PreH7 : (0 <= x_pre)) (PreH8 : (x_pre <= 100)) (PreH9 : (0 <= y_pre)) (PreH10 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "y" ) )) # Int  |-> y)
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x_2 > 0)) (PreH2 : (0 <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : (0 <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((x_2 + y_2 ) = (x + y ))) (PreH7 : (0 <= x)) (PreH8 : (x <= 100)) (PreH9 : (0 <= y)) (PreH10 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> x_2)
+  **  ((( &( "y" ) )) # Int  |-> y_2)
 |--
-  “ ((x - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x - 1 )) ”
+  “ ((x_2 - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x_2 - 1 )) ”
 .
 
 Definition slow_add_safety_wit_3 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (x > 0)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 200)) (PreH6 : ((x + y ) = (x_pre + y_pre ))) (PreH7 : (0 <= x_pre)) (PreH8 : (x_pre <= 100)) (PreH9 : (0 <= y_pre)) (PreH10 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "y" ) )) # Int  |-> y)
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x_2 > 0)) (PreH2 : (0 <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : (0 <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((x_2 + y_2 ) = (x + y ))) (PreH7 : (0 <= x)) (PreH8 : (x <= 100)) (PreH9 : (0 <= y)) (PreH10 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> x_2)
+  **  ((( &( "y" ) )) # Int  |-> y_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition slow_add_safety_wit_4 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (x > 0)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 200)) (PreH6 : ((x + y ) = (x_pre + y_pre ))) (PreH7 : (0 <= x_pre)) (PreH8 : (x_pre <= 100)) (PreH9 : (0 <= y_pre)) (PreH10 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> (x - 1 ))
-  **  ((( &( "y" ) )) # Int  |-> y)
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x_2 > 0)) (PreH2 : (0 <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : (0 <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((x_2 + y_2 ) = (x + y ))) (PreH7 : (0 <= x)) (PreH8 : (x <= 100)) (PreH9 : (0 <= y)) (PreH10 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> (x_2 - 1 ))
+  **  ((( &( "y" ) )) # Int  |-> y_2)
 |--
-  “ ((y + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (y + 1 )) ”
+  “ ((y_2 + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (y_2 + 1 )) ”
 .
 
 Definition slow_add_safety_wit_5 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (x > 0)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 200)) (PreH6 : ((x + y ) = (x_pre + y_pre ))) (PreH7 : (0 <= x_pre)) (PreH8 : (x_pre <= 100)) (PreH9 : (0 <= y_pre)) (PreH10 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> (x - 1 ))
-  **  ((( &( "y" ) )) # Int  |-> y)
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x_2 > 0)) (PreH2 : (0 <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : (0 <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((x_2 + y_2 ) = (x + y ))) (PreH7 : (0 <= x)) (PreH8 : (x <= 100)) (PreH9 : (0 <= y)) (PreH10 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> (x_2 - 1 ))
+  **  ((( &( "y" ) )) # Int  |-> y_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition slow_add_entail_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (0 <= x_pre)) (PreH2 : (x_pre <= 100)) (PreH3 : (0 <= y_pre)) (PreH4 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (0 <= x)) (PreH2 : (x <= 100)) (PreH3 : (0 <= y)) (PreH4 : (y <= 100)),
   TT && emp 
 |--
-  “ (0 <= x_pre) ”
-  &&  “ (x_pre <= 100) ”
-  &&  “ (0 <= y_pre) ”
-  &&  “ (y_pre <= 200) ”
-  &&  “ ((x_pre + y_pre ) = (x_pre + y_pre )) ”
-  &&  “ (0 <= x_pre) ”
-  &&  “ (x_pre <= 100) ”
-  &&  “ (0 <= y_pre) ”
-  &&  “ (y_pre <= 100) ”
+  “ (0 <= x) ”
+  &&  “ (x <= 100) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 200) ”
+  &&  “ ((x + y ) = (x + y )) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x <= 100) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 100) ”
   &&  emp
 .
 
 Definition slow_add_entail_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (x > 0)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 200)) (PreH6 : ((x + y ) = (x_pre + y_pre ))) (PreH7 : (0 <= x_pre)) (PreH8 : (x_pre <= 100)) (PreH9 : (0 <= y_pre)) (PreH10 : (y_pre <= 100)),
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x_2 > 0)) (PreH2 : (0 <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : (0 <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((x_2 + y_2 ) = (x + y ))) (PreH7 : (0 <= x)) (PreH8 : (x <= 100)) (PreH9 : (0 <= y)) (PreH10 : (y <= 100)),
   TT && emp 
 |--
-  “ (0 <= (x - 1 )) ”
-  &&  “ ((x - 1 ) <= 100) ”
-  &&  “ (0 <= (y + 1 )) ”
-  &&  “ ((y + 1 ) <= 200) ”
-  &&  “ (((x - 1 ) + (y + 1 ) ) = (x_pre + y_pre )) ”
-  &&  “ (0 <= x_pre) ”
-  &&  “ (x_pre <= 100) ”
-  &&  “ (0 <= y_pre) ”
-  &&  “ (y_pre <= 100) ”
+  “ (0 <= (x_2 - 1 )) ”
+  &&  “ ((x_2 - 1 ) <= 100) ”
+  &&  “ (0 <= (y_2 + 1 )) ”
+  &&  “ ((y_2 + 1 ) <= 200) ”
+  &&  “ (((x_2 - 1 ) + (y_2 + 1 ) ) = (x + y )) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x <= 100) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 100) ”
   &&  emp
 .
 
 Definition slow_add_return_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (PreH1 : (x <= 0)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 200)) (PreH6 : ((x + y ) = (x_pre + y_pre ))) (PreH7 : (0 <= x_pre)) (PreH8 : (x_pre <= 100)) (PreH9 : (0 <= y_pre)) (PreH10 : (y_pre <= 100)),
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x_2 <= 0)) (PreH2 : (0 <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : (0 <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((x_2 + y_2 ) = (x + y ))) (PreH7 : (0 <= x)) (PreH8 : (x <= 100)) (PreH9 : (0 <= y)) (PreH10 : (y <= 100)),
   TT && emp 
 |--
-  “ (y = (x_pre + y_pre )) ”
+  “ (y_2 = (x + y )) ”
   &&  emp
 .
 
 (*----- Function add1_1 -----*)
 
 Definition add1_1_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (INT_MIN <= x_pre)) (PreH2 : (x_pre < INT_MAX)),
+forall (x: Z)  (PreH1 : (INT_MIN <= x)) (PreH2 : (x < INT_MAX)),
   ((( &( "y" ) )) # Int  |->_)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
+  **  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ ((x_pre + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x_pre + 1 )) ”
+  “ ((x + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + 1 )) ”
 .
 
 Definition add1_1_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (INT_MIN <= x_pre)) (PreH2 : (x_pre < INT_MAX)),
+forall (x: Z)  (PreH1 : (INT_MIN <= x)) (PreH2 : (x < INT_MAX)),
   ((( &( "y" ) )) # Int  |->_)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
+  **  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition add1_1_return_wit_1 :=
-forall (x_pre: Z) (PreH1 : (INT_MIN <= x_pre)) (PreH2 : (x_pre < INT_MAX)),
+forall (x: Z)  (PreH1 : (INT_MIN <= x)) (PreH2 : (x < INT_MAX)),
   TT && emp 
 |--
-  “ ((x_pre + 1 ) = (x_pre + 1 )) ”
+  “ ((x + 1 ) = (x + 1 )) ”
   &&  emp
 .
 
 (*----- Function add1_2 -----*)
 
 Definition add1_2_safety_wit_1 :=
-forall (v: Z) (x_pre: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((x_pre) # Int  |-> v)
+forall (v: Z) (x: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((x) # Int  |-> v)
 |--
   “ ((v + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
 Definition add1_2_return_wit_1 :=
-forall (v: Z) (x_pre: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
-  ((x_pre) # Int  |-> (v + 1 ))
+forall (v: Z) (x: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
+  ((x) # Int  |-> (v + 1 ))
 |--
-  EX (x_v: Z),
+  EX (x_v: Z) ,
   “ (x_v = (v + 1 )) ”
-  &&  ((x_pre) # Int  |-> x_v)
+  &&  ((x) # Int  |-> x_v)
 .
 
 (*----- Function add1_3 -----*)
 
 Definition add1_3_safety_wit_1 :=
-forall (v: Z) (x_pre: Z) (x_v: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((x_pre) # Ptr  |-> x_v)
+forall (v: Z) (x: Z) (x_v: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((x) # Ptr  |-> x_v)
   **  ((x_v) # Int  |-> v)
 |--
   “ ((v + 1 ) <= INT_MAX) ”
@@ -170,9 +170,9 @@ forall (v: Z) (x_pre: Z) (x_v: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX
 .
 
 Definition add1_3_safety_wit_2 :=
-forall (v: Z) (x_pre: Z) (x_v: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((x_pre) # Ptr  |-> x_v)
+forall (v: Z) (x: Z) (x_v: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((x) # Ptr  |-> x_v)
   **  ((x_v) # Int  |-> v)
 |--
   “ (1 <= INT_MAX) ”
@@ -180,14 +180,14 @@ forall (v: Z) (x_pre: Z) (x_v: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX
 .
 
 Definition add1_3_return_wit_1 :=
-forall (v: Z) (x_pre: Z) (x_v_2: Z) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
-  ((x_pre) # Ptr  |-> x_v_2)
-  **  ((x_v_2) # Int  |-> (v + 1 ))
+forall (v: Z) (x: Z) (x_v: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
+  ((x) # Ptr  |-> x_v)
+  **  ((x_v) # Int  |-> (v + 1 ))
 |--
-  EX (x_v_v: Z) (x_v: Z),
+  EX (x_v_2: Z)  (x_v_v: Z) ,
   “ (x_v_v = (v + 1 )) ”
-  &&  ((x_pre) # Ptr  |-> x_v)
-  **  ((x_v) # Int  |-> x_v_v)
+  &&  ((x) # Ptr  |-> x_v_2)
+  **  ((x_v_2) # Int  |-> x_v_v)
 .
 
 Module Type VC_Correct.

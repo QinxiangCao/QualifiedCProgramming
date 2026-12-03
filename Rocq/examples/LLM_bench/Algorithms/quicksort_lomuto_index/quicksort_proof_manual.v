@@ -79,14 +79,14 @@ Lemma proof_of_partition_entail_wit_2_1_split_goal_2 : partition_entail_wit_2_1_
 Proof.
   LLM_pre_process ltac:(int_auto).
   all: quicksort_bounds.
-  all: assert (Hsame : i_2 + 1 = j_2) by lia; rewrite Hsame; lia.
+  all: assert (Hsame : i + 1 = j) by lia; rewrite Hsame; lia.
 Qed.
 
 Lemma proof_of_partition_entail_wit_2_1_split_goal_3 : partition_entail_wit_2_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(auto).
-  assert (IndexedPreH14 : forall (k: Z) , (((low_pre <= k) /\ (k <= i_2)) -> ((Znth k l1_2 0) <= pivot_2))) by quicksort_bounds.
-  assert (IndexedPreH15 : forall (k_2: Z) , (((i_2 < k_2) /\ (k_2 < j_2)) -> (pivot_2 < (Znth k_2 l1_2 0)))) by quicksort_bounds.
+  assert (IndexedPreH14 : forall (k: Z) , (((low <= k) /\ (k <= i)) -> ((Znth k l1 0) <= pivot))) by quicksort_bounds.
+  assert (IndexedPreH15 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1 0)))) by quicksort_bounds.
 
   rewrite !Zlength_replace_Znth in PreH1.
   rewrite Znth_replace_Znth_Diff by (rewrite ?Zlength_replace_Znth in *; lia).
@@ -98,8 +98,8 @@ Qed.
 Lemma proof_of_partition_entail_wit_2_1_split_goal_4 : partition_entail_wit_2_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(auto).
-  assert (IndexedPreH15 : forall (k_2: Z) , (((i_2 < k_2) /\ (k_2 < j_2)) -> (pivot_2 < (Znth k_2 l1_2 0)))) by quicksort_bounds.
-  assert (IndexedPreH14 : forall (k: Z) , (((low_pre <= k) /\ (k <= i_2)) -> ((Znth k l1_2 0) <= pivot_2))) by quicksort_bounds.
+  assert (IndexedPreH15 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1 0)))) by quicksort_bounds.
+  assert (IndexedPreH14 : forall (k: Z) , (((low <= k) /\ (k <= i)) -> ((Znth k l1 0) <= pivot))) by quicksort_bounds.
 
   rewrite !Zlength_replace_Znth in PreH1.
   eapply same_outside_range_trans.
@@ -110,8 +110,8 @@ Qed.
 Lemma proof_of_partition_entail_wit_2_1_split_goal_5 : partition_entail_wit_2_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(auto).
-  assert (IndexedPreH15 : forall (k_2: Z) , (((i_2 < k_2) /\ (k_2 < j_2)) -> (pivot_2 < (Znth k_2 l1_2 0)))) by quicksort_bounds.
-  assert (IndexedPreH14 : forall (k: Z) , (((low_pre <= k) /\ (k <= i_2)) -> ((Znth k l1_2 0) <= pivot_2))) by quicksort_bounds.
+  assert (IndexedPreH15 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1 0)))) by quicksort_bounds.
+  assert (IndexedPreH14 : forall (k: Z) , (((low <= k) /\ (k <= i)) -> ((Znth k l1 0) <= pivot))) by quicksort_bounds.
 
   rewrite !Zlength_replace_Znth in PreH1.
   eapply Permutation_trans.
@@ -133,7 +133,7 @@ Lemma proof_of_partition_entail_wit_2_2_split_goal_1 : partition_entail_wit_2_2_
 Proof.
   LLM_pre_process ltac:(int_auto).
   all: quicksort_bounds.
-  all: destruct (Z.eq_dec index j_2) as [Heq | Hneq]; [subst index; lia | apply PreH15; lia].
+  all: destruct (Z.eq_dec index j) as [Heq | Hneq]; [subst index; lia | apply PreH15; lia].
 Qed.
 
 Lemma proof_of_partition_entail_wit_2_2 : partition_entail_wit_2_2.
@@ -145,32 +145,32 @@ Qed.
 Lemma proof_of_partition_return_wit_1_split_goal_1 : partition_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(auto).
-  assert (IndexedPreH13 : forall (k: Z) , (((low_pre <= k) /\ (k <= i)) -> ((Znth k l1_2 0) <= pivot))) by quicksort_bounds.
-  assert (IndexedPreH14 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1_2 0)))) by quicksort_bounds.
+  assert (IndexedPreH13 : forall (k: Z) , (((low <= k) /\ (k <= i)) -> ((Znth k l1 0) <= pivot))) by quicksort_bounds.
+  assert (IndexedPreH14 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1 0)))) by quicksort_bounds.
 
-  assert (Hlenarr : high_pre < Zlength l1_2).
+  assert (Hlenarr : high < Zlength l1).
   {
     rewrite !Zlength_replace_Znth in PreH1.
     lia.
   }
-  assert (Hj : j = high_pre) by lia.
+  assert (Hj : j = high) by lia.
   subst j.
   rewrite <- PreH12.
-  apply (partitioned_at_after_lomuto_final_swap l1_2 low_pre high_pre pivot i) ; auto.
+  apply (partitioned_at_after_lomuto_final_swap l1 low high pivot i) ; auto.
 Qed.
 
 Lemma proof_of_partition_return_wit_1_split_goal_2 : partition_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(auto).
-  assert (IndexedPreH14 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1_2 0)))) by quicksort_bounds.
-  assert (IndexedPreH13 : forall (k: Z) , (((low_pre <= k) /\ (k <= i)) -> ((Znth k l1_2 0) <= pivot))) by quicksort_bounds.
+  assert (IndexedPreH14 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1 0)))) by quicksort_bounds.
+  assert (IndexedPreH13 : forall (k: Z) , (((low <= k) /\ (k <= i)) -> ((Znth k l1 0) <= pivot))) by quicksort_bounds.
 
-  assert (Hlenarr : high_pre < Zlength l1_2).
+  assert (Hlenarr : high < Zlength l1).
   {
     rewrite !Zlength_replace_Znth in PreH1.
     lia.
   }
-  assert (Hj : j = high_pre) by lia.
+  assert (Hj : j = high) by lia.
   subst j.
   eapply same_outside_range_trans.
   - exact PreH11.
@@ -181,15 +181,15 @@ Qed.
 Lemma proof_of_partition_return_wit_1_split_goal_3 : partition_return_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(auto).
-  assert (IndexedPreH14 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1_2 0)))) by quicksort_bounds.
-  assert (IndexedPreH13 : forall (k: Z) , (((low_pre <= k) /\ (k <= i)) -> ((Znth k l1_2 0) <= pivot))) by quicksort_bounds.
+  assert (IndexedPreH14 : forall (k_2: Z) , (((i < k_2) /\ (k_2 < j)) -> (pivot < (Znth k_2 l1 0)))) by quicksort_bounds.
+  assert (IndexedPreH13 : forall (k: Z) , (((low <= k) /\ (k <= i)) -> ((Znth k l1 0) <= pivot))) by quicksort_bounds.
 
-  assert (Hlenarr : high_pre < Zlength l1_2).
+  assert (Hlenarr : high < Zlength l1).
   {
     rewrite !Zlength_replace_Znth in PreH1.
     lia.
   }
-  assert (Hj : j = high_pre) by lia.
+  assert (Hj : j = high) by lia.
   subst j.
   eapply Permutation_trans.
   - exact PreH10.
@@ -214,7 +214,7 @@ Proof.
   destruct Hsame34_len as [Hlen34 Heq34].
   pose proof PreH7 as Hsame23_len.
   destruct Hsame23_len as [Hlen23 _].
-  assert (Hpart3 : partitioned_at l1_3 left_pre right_pre retval).
+  assert (Hpart3 : partitioned_at l1_2 left right retval).
   {
     eapply partitioned_at_preserved_by_left_local.
     + exact PreH6.
@@ -223,7 +223,7 @@ Proof.
     + rewrite Hlen23, Hlen34, PreH1; lia.
     + exact PreH14.
   }
-  assert (Hpart : partitioned_at l1_4 left_pre right_pre retval).
+  assert (Hpart : partitioned_at l1_3 left right retval).
   {
     eapply partitioned_at_preserved_by_right_local.
     + exact PreH2.
@@ -232,7 +232,7 @@ Proof.
     + rewrite Hlen34, PreH1; lia.
     + exact Hpart3.
   }
-  assert (Hleft_sorted4 : range_nondecreasing l1_4 left_pre (retval - 1)).
+  assert (Hleft_sorted4 : range_nondecreasing l1_3 left (retval - 1)).
   {
     eapply range_nondecreasing_ext_local.
     + exact Hlen34.
@@ -255,18 +255,18 @@ Lemma proof_of_quicksort_range_return_wit_1_split_goal_2 : quicksort_range_retur
 Proof.
   LLM_pre_process ltac:(auto).
 
-  assert (Hsame23_full : same_outside_range l1_2 l1_3 left_pre right_pre).
+  assert (Hsame23_full : same_outside_range l1 l1_2 left right).
   {
     eapply (same_outside_range_weaken
-              l1_2 l1_3 left_pre (retval - 1) left_pre right_pre).
+              l1 l1_2 left (retval - 1) left right).
     + lia.
     + lia.
     + exact PreH7.
   }
-  assert (Hsame34_full : same_outside_range l1_3 l1_4 left_pre right_pre).
+  assert (Hsame34_full : same_outside_range l1_2 l1_3 left right).
   {
     eapply (same_outside_range_weaken
-              l1_3 l1_4 (retval + 1) right_pre left_pre right_pre).
+              l1_2 l1_3 (retval + 1) right left right).
     + lia.
     + lia.
     + exact PreH3.
@@ -303,7 +303,7 @@ Proof.
 
   pose proof PreH3 as Hsame23_len.
   destruct Hsame23_len as [Hlen23 _].
-  assert (Hpart : partitioned_at l1_3 left_pre right_pre retval).
+  assert (Hpart : partitioned_at l1_2 left right retval).
   {
     eapply partitioned_at_preserved_by_right_local.
     + exact PreH2.
@@ -324,10 +324,10 @@ Lemma proof_of_quicksort_range_return_wit_2_split_goal_2 : quicksort_range_retur
 Proof.
   LLM_pre_process ltac:(auto).
 
-  assert (Hsame23_full : same_outside_range l1_2 l1_3 left_pre right_pre).
+  assert (Hsame23_full : same_outside_range l1 l1_2 left right).
   {
     eapply (same_outside_range_weaken
-              l1_2 l1_3 (retval + 1) right_pre left_pre right_pre).
+              l1 l1_2 (retval + 1) right left right).
     + lia.
     + lia.
     + exact PreH3.
@@ -360,7 +360,7 @@ Proof.
 
   pose proof PreH4 as Hsame23_len.
   destruct Hsame23_len as [Hlen23 _].
-  assert (Hpart : partitioned_at l1_3 left_pre right_pre retval).
+  assert (Hpart : partitioned_at l1_2 left right retval).
   {
     eapply partitioned_at_preserved_by_left_local.
     + exact PreH3.
@@ -381,10 +381,10 @@ Lemma proof_of_quicksort_range_return_wit_3_split_goal_2 : quicksort_range_retur
 Proof.
   LLM_pre_process ltac:(auto).
 
-  assert (Hsame23_full : same_outside_range l1_2 l1_3 left_pre right_pre).
+  assert (Hsame23_full : same_outside_range l1 l1_2 left right).
   {
     eapply (same_outside_range_weaken
-              l1_2 l1_3 left_pre (retval - 1) left_pre right_pre).
+              l1 l1_2 left (retval - 1) left right).
     + lia.
     + lia.
     + exact PreH4.

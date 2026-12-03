@@ -6,96 +6,96 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z)  (PreH1 : (1 <= ((@Zlength Z) (wants_data)))) (PreH2 : (((@Zlength Z) (wants_data)) <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (wants_data)))),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "answer" ) )) # Int  |-> 1)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full wants_pre n_pre wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full wants n wants_data )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z)  (PreH1 : (1 <= ((@Zlength Z) (wants_data)))) (PreH2 : (((@Zlength Z) (wants_data)) <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (wants_data)))),
   ((( &( "answer" ) )) # Int  |->_)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full wants_pre n_pre wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full wants n wants_data )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z)  (PreH1 : (1 <= ((@Zlength Z) (wants_data)))) (PreH2 : (((@Zlength Z) (wants_data)) <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (wants_data)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "best" ) )) # Int  |-> 0)
   **  ((( &( "answer" ) )) # Int  |-> 1)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (IntArray.full wants_pre n_pre wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full wants n wants_data )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
   **  ((( &( "turns" ) )) # Int  |->_)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
   **  ((( &( "best" ) )) # Int  |-> best)
 |--
-  “ (((((Znth i wants_data 0) + m_pre ) - 1 ) <> (INT_MIN)) \/ (m_pre <> (-1))) ”
-  &&  “ (m_pre <> 0) ”
+  “ (((((Znth i wants_data 0) + m ) - 1 ) <> (INT_MIN)) \/ (m <> (-1))) ”
+  &&  “ (m <> 0) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
   **  ((( &( "turns" ) )) # Int  |->_)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
   **  ((( &( "best" ) )) # Int  |-> best)
 |--
-  “ ((((Znth i wants_data 0) + m_pre ) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((Znth i wants_data 0) + m_pre ) - 1 )) ”
+  “ ((((Znth i wants_data 0) + m ) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((Znth i wants_data 0) + m ) - 1 )) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
   **  ((( &( "turns" ) )) # Int  |->_)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
   **  ((( &( "best" ) )) # Int  |-> best)
 |--
-  “ (((Znth i wants_data 0) + m_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth i wants_data 0) + m_pre )) ”
+  “ (((Znth i wants_data 0) + m ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth i wants_data 0) + m )) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
   **  ((( &( "turns" ) )) # Int  |->_)
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
   **  ((( &( "best" ) )) # Int  |-> best)
@@ -105,55 +105,55 @@ forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (a
 .
 
 Definition solver_safety_wit_8 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) >= best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
-  **  ((( &( "turns" ) )) # Int  |-> ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ))
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
+  **  ((( &( "turns" ) )) # Int  |-> ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ))
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
-  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ))
+  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) >= best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
-  **  ((( &( "turns" ) )) # Int  |-> ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ))
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
+  **  ((( &( "turns" ) )) # Int  |-> ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ))
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
-  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ))
+  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ))
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) >= best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> (i + 1 ))
-  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ))
+  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) < best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
-  **  ((( &( "wants" ) )) # Ptr  |-> wants_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> answer)
   **  ((( &( "best" ) )) # Int  |-> best)
@@ -164,134 +164,128 @@ forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (a
 
 Definition solver_entail_wit_1 :=
 (
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z)  (PreH1 : (1 <= ((@Zlength Z) (wants_data)))) (PreH2 : (((@Zlength Z) (wants_data)) <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (wants_data)))),
+  (IntArray.full wants n wants_data )
 |--
-  “ (1 <= (Zlength (wants_data))) ”
-  &&  “ ((Zlength (wants_data)) <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
-  &&  “ (n_pre = (Zlength (wants_data))) ”
+  “ (1 <= ((@Zlength Z) (wants_data))) ”
+  &&  “ (((@Zlength Z) (wants_data)) <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
+  &&  “ (n = ((@Zlength Z) (wants_data))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (LastMaxPrefix m_pre wants_data 0 0 1 ) ”
-  &&  (IntArray.full wants_pre n_pre wants_data )
+  &&  “ (0 <= n) ”
+  &&  “ (LastMaxPrefix m wants_data 0 0 1 ) ”
+  &&  (IntArray.full wants n wants_data )
 ) \/
 (
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
+forall (wants_data: (@list Z)) (n: Z) (m: Z)  (PreH1 : (1 <= ((@Zlength Z) (wants_data)))) (PreH2 : (((@Zlength Z) (wants_data)) <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (wants_data)))),
   TT && emp 
 |--
-  “ (LastMaxPrefix m_pre wants_data 0 0 1 ) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
+  “ (LastMaxPrefix m wants_data 0 0 1 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
-  (LastMaxPrefix m_pre wants_data 0 0 1 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= (Zlength (wants_data)))) (PreH2 : ((Zlength (wants_data)) <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n_pre = (Zlength (wants_data)))),
-  forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))
+forall (wants_data: (@list Z)) (n: Z) (m: Z)  (PreH1 : (1 <= ((@Zlength Z) (wants_data)))) (PreH2 : (((@Zlength Z) (wants_data)) <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (wants_data)))),
+  (LastMaxPrefix m wants_data 0 0 1 )
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) >= best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
 |--
-  “ (1 <= (Zlength (wants_data))) ”
-  &&  “ ((Zlength (wants_data)) <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
-  &&  “ (n_pre = (Zlength (wants_data))) ”
+  “ (1 <= ((@Zlength Z) (wants_data))) ”
+  &&  “ (((@Zlength Z) (wants_data)) <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
+  &&  “ (n = ((@Zlength Z) (wants_data))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (LastMaxPrefix m_pre wants_data (i + 1 ) ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) (i + 1 ) ) ”
-  &&  (IntArray.full wants_pre n_pre wants_data )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (LastMaxPrefix m wants_data (i + 1 ) ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) (i + 1 ) ) ”
+  &&  (IntArray.full wants n wants_data )
 ) \/
 (
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) >= best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
+forall (wants_data: (@list Z)) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
   TT && emp 
 |--
-  “ (LastMaxPrefix m_pre wants_data (i + 1 ) ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) (i + 1 ) ) ”
+  “ (LastMaxPrefix m wants_data (i + 1 ) ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) (i + 1 ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) >= best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (LastMaxPrefix m_pre wants_data (i + 1 ) ((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) (i + 1 ) )
+forall (wants_data: (@list Z)) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (LastMaxPrefix m wants_data (i + 1 ) ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) (i + 1 ) )
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) < best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
 |--
-  “ (1 <= (Zlength (wants_data))) ”
-  &&  “ ((Zlength (wants_data)) <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
-  &&  “ (n_pre = (Zlength (wants_data))) ”
+  “ (1 <= ((@Zlength Z) (wants_data))) ”
+  &&  “ (((@Zlength Z) (wants_data)) <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
+  &&  “ (n = ((@Zlength Z) (wants_data))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (LastMaxPrefix m_pre wants_data (i + 1 ) best answer ) ”
-  &&  (IntArray.full wants_pre n_pre wants_data )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (LastMaxPrefix m wants_data (i + 1 ) best answer ) ”
+  &&  (IntArray.full wants n wants_data )
 ) \/
 (
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) < best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
+forall (wants_data: (@list Z)) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
   TT && emp 
 |--
-  “ (LastMaxPrefix m_pre wants_data (i + 1 ) best answer ) ”
+  “ (LastMaxPrefix m wants_data (i + 1 ) best answer ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (((((Znth i wants_data 0) + m_pre ) - 1 ) ÷ m_pre ) < best)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (wants_data)))) (PreH4 : ((Zlength (wants_data)) <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n_pre = (Zlength (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (LastMaxPrefix m_pre wants_data (i + 1 ) best answer )
+forall (wants_data: (@list Z)) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (LastMaxPrefix m wants_data (i + 1 ) best answer )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
 |--
-  “ (Spec m_pre wants_data answer ) ”
-  &&  (IntArray.full wants_pre n_pre wants_data )
+  “ (Spec m wants_data answer ) ”
+  &&  (IntArray.full wants n wants_data )
 ) \/
 (
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
+forall (wants_data: (@list Z)) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
   TT && emp 
 |--
-  “ (Spec m_pre wants_data answer ) ”
+  “ (Spec m wants_data answer ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (wants_data: (@list Z)) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (Spec m_pre wants_data answer )
+forall (wants_data: (@list Z)) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (Spec m wants_data answer )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (wants_data: (@list Z)) (wants_pre: Z) (n_pre: Z) (m_pre: Z) (best: Z) (answer: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (wants_data)))) (PreH3 : ((Zlength (wants_data)) <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n_pre = (Zlength (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (LastMaxPrefix m_pre wants_data i best answer )),
-  (IntArray.full wants_pre n_pre wants_data )
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (wants_data)))) (PreH3 : (((@Zlength Z) (wants_data)) <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH7 : (n = ((@Zlength Z) (wants_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= (Zlength (wants_data))) ”
-  &&  “ ((Zlength (wants_data)) <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < (Zlength (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
-  &&  “ (n_pre = (Zlength (wants_data))) ”
+  “ (i < n) ”
+  &&  “ (1 <= ((@Zlength Z) (wants_data))) ”
+  &&  “ (((@Zlength Z) (wants_data)) <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100))) ”
+  &&  “ (n = ((@Zlength Z) (wants_data))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (LastMaxPrefix m_pre wants_data i best answer ) ”
-  &&  (((wants_pre + (i * sizeof(INT)))) # Int  |-> (Znth i wants_data 0))
-  **  (IntArray.missing_i wants_pre i 0 n_pre wants_data )
+  &&  “ (i <= n) ”
+  &&  “ (LastMaxPrefix m wants_data i best answer ) ”
+  &&  (((wants + (i * sizeof(INT)))) # Int  |-> (Znth i wants_data 0))
+  **  (IntArray.missing_i wants i 0 n wants_data )
 .
 
 Module Type VC_Correct.

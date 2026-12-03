@@ -6,50 +6,50 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre > b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
-  **  ((( &( "b" ) )) # Int64  |-> b_pre)
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a > b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
-  **  ((( &( "b" ) )) # Int64  |-> b_pre)
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
 |--
-  “ ((((n_pre + a_pre ) - 1 ) <> (INT64_MIN)) \/ (a_pre <> (-1))) ”
-  &&  “ (a_pre <> 0) ”
+  “ ((((n + a ) - 1 ) <> (INT64_MIN)) \/ (a <> (-1))) ”
+  &&  “ (a <> 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
-  **  ((( &( "b" ) )) # Int64  |-> b_pre)
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
 |--
-  “ (((n_pre + a_pre ) - 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((n_pre + a_pre ) - 1 )) ”
+  “ (((n + a ) - 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((n + a ) - 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
-  **  ((( &( "b" ) )) # Int64  |-> b_pre)
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
 |--
-  “ ((n_pre + a_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (n_pre + a_pre )) ”
+  “ ((n + a ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (n + a )) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
-  **  ((( &( "b" ) )) # Int64  |-> b_pre)
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -57,44 +57,44 @@ forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <
 
 Definition solver_return_wit_1 :=
 (
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
   TT && emp 
 |--
-  “ (Spec n_pre a_pre b_pre (((n_pre + a_pre ) - 1 ) ÷ a_pre ) ) ”
+  “ (Spec n a b (((n + a ) - 1 ) ÷ a ) ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
   TT && emp 
 |--
-  “ (Spec n_pre a_pre b_pre (((n_pre + a_pre ) - 1 ) ÷ a_pre ) ) ”
+  “ (Spec n a b (((n + a ) - 1 ) ÷ a ) ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre <= b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  (Spec n_pre a_pre b_pre (((n_pre + a_pre ) - 1 ) ÷ a_pre ) )
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a <= b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  (Spec n a b (((n + a ) - 1 ) ÷ a ) )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre > b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a > b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
   TT && emp 
 |--
-  “ (Spec n_pre a_pre b_pre 1 ) ”
+  “ (Spec n a b 1 ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre > b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a > b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
   TT && emp 
 |--
-  “ (Spec n_pre a_pre b_pre 1 ) ”
+  “ (Spec n a b 1 ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (n_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (a_pre > b_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 10000000)) (PreH4 : (1 <= a_pre)) (PreH5 : (a_pre <= 50)) (PreH6 : (1 <= b_pre)) (PreH7 : (b_pre <= 50)),
-  (Spec n_pre a_pre b_pre 1 )
+forall (n: Z) (a: Z) (b: Z)  (PreH1 : (a > b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000000)) (PreH4 : (1 <= a)) (PreH5 : (a <= 50)) (PreH6 : (1 <= b)) (PreH7 : (b <= 50)),
+  (Spec n a b 1 )
 .
 
 Module Type VC_Correct.

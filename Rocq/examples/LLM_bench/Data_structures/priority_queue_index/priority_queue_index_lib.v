@@ -148,10 +148,10 @@ Proof.
     sep_apply
       (IntArray.undef_seg_merge_to_undef_seg
         p size (size + 1) heap_capacity ltac:(lia)).
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - assert (size = heap_capacity) by lia.
     subst size.
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma undef_seg_to_heap_tail :
@@ -166,10 +166,10 @@ Proof.
     sep_apply
       (IntArray.undef_seg_split_to_undef_seg
         p size (size + 1) heap_capacity ltac:(lia)).
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - assert (size = heap_capacity) by lia.
     subst size.
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma concrete_arrays_to_store_heap__build_finalization :
@@ -189,7 +189,7 @@ Proof.
     (undef_seg_to_heap_tail key size Hbounds).
   sep_apply_l_atomic
     (undef_seg_to_heap_tail data size Hbounds).
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Definition heap_retired_pair
@@ -1673,7 +1673,7 @@ Proof.
     rewrite Zsublist_Zsublist by lia.
     f_equal; lia.
   }
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma build_append_next_cell__build_progress :
@@ -1722,7 +1722,7 @@ Proof.
       heap 0 (i + 1) (prefix ++ [Znth i input 0])).
   replace (heap + 0 * sizeof(INT)) with heap by lia.
   replace (i + 1 - 0) with (i + 1) by lia.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   all:
     try (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia);
     try (rewrite Zlength_sublist by lia; lia);
@@ -2098,7 +2098,7 @@ Proof.
       rewrite IntArray.full_empty.
       sep_apply IntArray.full_to_seg.
       sep_apply IntArray.seg_to_undef_seg.
-      entailer!.
+      Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
     + rewrite !Zlength_cons in Hlength.
       pose proof (Zlength_nonneg before).
       lia.
@@ -2147,7 +2147,7 @@ Proof.
       data before_data Hdata_length).
   unfold heap_spare.
   replace (0 + 1) with 1 by lia.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma heap_children_characterization__pop_child_selection :
@@ -2798,9 +2798,8 @@ Proof.
   unfold heap_spare.
   replace (size - 1 + 1) with size by lia.
   replace (p + 0 * sizeof(INT)) with p by lia.
-  entailer!.
   replace (size - 1 - 0) with (size - 1) by lia.
-  cancel.
+  repeat progress cancel; reflexivity.
 Qed.
 
 Lemma pop_ready_write_result__pop_finalization :
@@ -2933,5 +2932,5 @@ Proof.
   sep_apply_l_atomic
     (full_retire_last_with_tail__pop_finalization
       data size result_data ltac:(lia) Hcapacity Hresult_data_length).
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.

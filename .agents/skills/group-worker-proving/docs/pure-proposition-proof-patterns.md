@@ -94,7 +94,7 @@ CannotSplit l m cap
 
 ## CNF 与 SAT 谓词
 
-对 CDCLLib 名称（`models`、`cnf_sat`、`cnf_unsat`、`entails_clause`、`cnf_with_units`、计数器、`cdcl_view`），使用 `Rocq/cdcllib/sat_shared_lib.v` 与 `cdcl_shared_lib.v` 中的 lemma。不重述共享定义，也不以 case 名或 group 后缀复制 lemma。对强化的 case invariant，先用 `proj1` 或 `formal_case_lib` 中的 `_elim` 取出共享谓词。CDCLLib 名称经由 seed `formal_case_lib` 的 `From CDCLLib Require Export` 可见；`group_worker_lib` 只能新增 `Coq` / `Coq.*` import，不能自行添加 `From CDCLLib Require`，seed 未导出所需 CDCLLib 文件时按 annotation/spec 缺口写 blocker。
+对 CDCLLib 名称（`models`、`cnf_sat`、`cnf_unsat`、`entails_clause`、`cnf_with_units`、计数器、`cdcl_view`），使用 `Rocq/examples/Applications_human/cdcllib/sat_shared_lib.v` 与 `cdcl_shared_lib.v` 中的 lemma。不重述共享定义，也不以 case 名或 group 后缀复制 lemma。对强化的 case invariant，先用 `proj1` 或 `formal_case_lib` 中的 `_elim` 取出共享谓词。CDCLLib 名称经由 seed `formal_case_lib` 的 `From CDCLLib Require Export` 可见；`group_worker_lib` 只能新增 `Coq` / `Coq.*` import，不能自行添加 `From CDCLLib Require`，seed 未导出所需 CDCLLib 文件时按 annotation/spec 缺口写 blocker。
 
 - 单点更新：`sat_function_update_eq` / `_neq`，不 `unfold` 后对 `Z.eq_dec` 分情况；
 - 取反：`eval_literal_neg`、`eval_partial_literal_neg`、`literal_neg_involutive`；

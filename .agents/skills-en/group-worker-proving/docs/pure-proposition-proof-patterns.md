@@ -94,7 +94,7 @@ Prove new or adapted forms as group-local helpers with the current helper suffix
 
 ## CNF and SAT predicates
 
-For CDCLLib names (`models`, `cnf_sat`, `cnf_unsat`, `entails_clause`, `cnf_with_units`, the counters, `cdcl_view`), use the lemmas in `Rocq/cdcllib/sat_shared_lib.v` and `cdcl_shared_lib.v`. Do not restate a shared definition or copy a lemma under a case name or group suffix. For a strengthened case invariant, first get the shared predicate with `proj1` or the `_elim` in `formal_case_lib`. CDCLLib names are visible through the seed `formal_case_lib`'s `From CDCLLib Require Export`; `group_worker_lib` may add only `Coq` / `Coq.*` imports, never a `From CDCLLib Require`, so when the seed does not export the needed CDCLLib file, write an annotation/spec-gap blocker.
+For CDCLLib names (`models`, `cnf_sat`, `cnf_unsat`, `entails_clause`, `cnf_with_units`, the counters, `cdcl_view`), use the lemmas in `Rocq/examples/Applications_human/cdcllib/sat_shared_lib.v` and `cdcl_shared_lib.v`. Do not restate a shared definition or copy a lemma under a case name or group suffix. For a strengthened case invariant, first get the shared predicate with `proj1` or the `_elim` in `formal_case_lib`. CDCLLib names are visible through the seed `formal_case_lib`'s `From CDCLLib Require Export`; `group_worker_lib` may add only `Coq` / `Coq.*` imports, never a `From CDCLLib Require`, so when the seed does not export the needed CDCLLib file, write an annotation/spec-gap blocker.
 
 - point updates: `sat_function_update_eq` / `_neq`, not `unfold` plus a case split on `Z.eq_dec`;
 - negation: `eval_literal_neg`, `eval_partial_literal_neg`, `literal_neg_involutive`;

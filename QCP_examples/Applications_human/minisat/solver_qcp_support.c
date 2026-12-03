@@ -1538,12 +1538,12 @@ static void sortrnd(void** array, int size, double* seed)
          */
 
         for (;;) {
+            /*@ Given current */
             do i++;
             /* This cut follows i++. Use the invariant at i-1 so its stopper
                may equal i; the valid read bound is i < size, including the
                last element. */
-            /*@ Inv Assert exists (current : list Z) seed_value_now
-                                 seed_shadow_now,
+            /*@ Inv Assert exists seed_value_now seed_shadow_now,
                            array == array@pre && size == size@pre &&
                            seed == seed@pre &&
                            sortrnd_left_scan_inv(
@@ -1564,8 +1564,7 @@ static void sortrnd(void** array, int size, double* seed)
             do j--;
             /* This cut follows j--. Use the right-scan invariant at j+1 so
                its stopper may equal j; index 0 is a valid stopping point. */
-            /*@ Inv Assert exists (current : list Z) seed_value_now
-                                 seed_shadow_now,
+            /*@ Inv Assert exists seed_value_now seed_shadow_now,
                            array == array@pre && size == size@pre &&
                            seed == seed@pre &&
                            sortrnd_right_scan_inv(
@@ -1589,7 +1588,8 @@ static void sortrnd(void** array, int size, double* seed)
             tmp = array[i]; array[i] = array[j]; array[j] = tmp;
         }
 
-        /*@ exists (current : list Z) seed_split seed_shadow_split,
+        /*@ Given current */
+        /*@ exists seed_split seed_shadow_split,
               array == array@pre && size == size@pre &&
               seed == seed@pre &&
               Permutation(srt_origin, current) &&
@@ -1603,7 +1603,7 @@ static void sortrnd(void** array, int size, double* seed)
               learnt_sort_rep(srt_db, srt_activities) *
               store(seed, seed_split) * has_permission(&tmp)
          */
-        /*@ Given current seed_split seed_shadow_split */
+        /*@ Given seed_split seed_shadow_split */
         /*@ Permutation(srt_origin, current) &&
               Zlength(current) == size && 0 <= i && i <= size &&
               learnt_sort_segment_domain(srt_db, current) &&

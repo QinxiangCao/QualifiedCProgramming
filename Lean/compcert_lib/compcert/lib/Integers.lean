@@ -771,3 +771,36 @@ abbrev ltu_add_repr_of_ltu_repr := CompCert.Int64.ltu_add_repr_of_ltu_repr
 abbrev and_zero_l := CompCert.Int64.and_zero_l
 
 end Int64
+namespace Zbits
+
+/-- The signed representative of the low `n` bits, as characterized by
+`Zsign_ext_range` and `eqmod_Zsign_ext` in CompCert's Zbits.v. -/
+def Zsign_ext (n x : Int) : Int :=
+  if n ≤ 0 then 0 else
+    let r := Z.modulo x (Z.pow 2 n)
+    if r < Z.pow 2 (n - 1) then r else r - Z.pow 2 n
+
+end Zbits
+
+namespace CompCert.Int
+
+abbrev modulus := _root_.Int.modulus
+
+structure int where
+  mkint ::
+  intval : _root_.Int
+  intrange : -1 < intval ∧ intval < modulus
+  deriving DecidableEq
+
+export int (mkint intval intrange)
+
+def unsigned (x : int) : _root_.Int := x.intval
+
+def repr (x : _root_.Int) : int :=
+  ⟨Z.modulo x modulus, by
+    have := _root_.Int.fmod_nonneg_of_pos x (by decide : (0 : _root_.Int) < modulus)
+    exact ⟨by change -1 < x.fmod modulus; omega, _root_.Int.fmod_lt_of_pos x (by decide)⟩⟩
+
+def sign_ext (n : _root_.Int) (x : int) : int := repr (Zbits.Zsign_ext n (unsigned x))
+
+end CompCert.Int

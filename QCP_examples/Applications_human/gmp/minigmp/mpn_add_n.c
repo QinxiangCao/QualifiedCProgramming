@@ -42,42 +42,42 @@ mpn_add_n (unsigned int *rp, unsigned int *ap, unsigned int *bp, int n)
 */
 {
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_a_non_alias, n) *
-    mpd_store_Z(UINT_MOD, bp, val_b_non_alias, n)
-      $ non_alias
+    mpd_store_Z(UINT_MOD, ap, val_a, n) *
+    mpd_store_Z(UINT_MOD, bp, val_b, n)
+      $ (non_alias) non_alias
     which implies
     exists l_a l_b,
       Zlength(l_a) == n && Zlength(l_b) == n &&
-      list_to_Z(UINT_MOD, l_a) == val_a_non_alias &&
-      list_to_Z(UINT_MOD, l_b) == val_b_non_alias &&
+      list_to_Z(UINT_MOD, l_a) == val_a &&
+      list_to_Z(UINT_MOD, l_b) == val_b &&
       list_within_bound(UINT_MOD, l_a) &&
       list_within_bound(UINT_MOD, l_b) &&
       UIntArray::full(ap, n, l_a) *
       UIntArray::full(bp, n, l_b)
   */
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_a_rp_eq_ap, n) *
-    mpd_store_Z(UINT_MOD, bp, val_b_rp_eq_ap, n)
-      $ rp_eq_ap
+    mpd_store_Z(UINT_MOD, ap, val_a, n) *
+    mpd_store_Z(UINT_MOD, bp, val_b, n)
+      $ (rp_eq_ap) rp_eq_ap
     which implies
     exists l_a l_b,
       Zlength(l_a) == n && Zlength(l_b) == n &&
-      list_to_Z(UINT_MOD, l_a) == val_a_rp_eq_ap &&
-      list_to_Z(UINT_MOD, l_b) == val_b_rp_eq_ap &&
+      list_to_Z(UINT_MOD, l_a) == val_a &&
+      list_to_Z(UINT_MOD, l_b) == val_b &&
       list_within_bound(UINT_MOD, l_a) &&
       list_within_bound(UINT_MOD, l_b) &&
       UIntArray::full(ap, n, l_a) *
       UIntArray::full(bp, n, l_b)
   */
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_a_rp_eq_bp, n) *
-    mpd_store_Z(UINT_MOD, bp, val_b_rp_eq_bp, n)
-      $ rp_eq_bp
+    mpd_store_Z(UINT_MOD, ap, val_a, n) *
+    mpd_store_Z(UINT_MOD, bp, val_b, n)
+      $ (rp_eq_bp) rp_eq_bp
     which implies
     exists l_a l_b,
       Zlength(l_a) == n && Zlength(l_b) == n &&
-      list_to_Z(UINT_MOD, l_a) == val_a_rp_eq_bp &&
-      list_to_Z(UINT_MOD, l_b) == val_b_rp_eq_bp &&
+      list_to_Z(UINT_MOD, l_a) == val_a &&
+      list_to_Z(UINT_MOD, l_b) == val_b &&
       list_within_bound(UINT_MOD, l_a) &&
       list_within_bound(UINT_MOD, l_b) &&
       UIntArray::full(ap, n, l_a) *
@@ -90,14 +90,14 @@ mpn_add_n (unsigned int *rp, unsigned int *ap, unsigned int *bp, int n)
   cy = 0;
   /*@ Given l_a l_b */
   /*@
-    n >= 0 && UIntArray::full(ap, n, l_a) $ rp_eq_ap
+    n >= 0 && UIntArray::full(ap, n, l_a) $ (rp_eq_ap) rp_eq_ap
     which implies
     n >= 0 &&
     UIntArray::seg(ap, 0, 0, nil) *
     UIntArray::seg(ap, 0, Zlength(l_a), sublist(0, Zlength(l_a), l_a))
   */
   /*@
-    n >= 0 && Zlength(l_a) == n && UIntArray::full(bp, n, l_b) $ rp_eq_bp
+    n >= 0 && Zlength(l_a) == n && UIntArray::full(bp, n, l_b) $ (rp_eq_bp) rp_eq_bp
     which implies
     n >= 0 &&
     UIntArray::seg(bp, 0, 0, nil) *
@@ -107,7 +107,7 @@ mpn_add_n (unsigned int *rp, unsigned int *ap, unsigned int *bp, int n)
     rp == ap &&
     UIntArray::seg(ap, 0, 0, nil) *
     UIntArray::seg(ap, 0, Zlength(l_a), sublist(0, Zlength(l_a), l_a))
-      $ rp_eq_ap
+      $ (rp_eq_ap) rp_eq_ap
     which implies
     rp == ap &&
     UIntArray::seg(rp, 0, 0, nil) *
@@ -117,7 +117,7 @@ mpn_add_n (unsigned int *rp, unsigned int *ap, unsigned int *bp, int n)
     rp == bp &&
     UIntArray::seg(bp, 0, 0, nil) *
     UIntArray::seg(bp, 0, Zlength(l_a), sublist(0, Zlength(l_a), l_b))
-      $ rp_eq_bp
+      $ (rp_eq_bp) rp_eq_bp
     which implies
     rp == bp &&
     UIntArray::seg(rp, 0, 0, nil) *
@@ -179,13 +179,13 @@ mpn_add_n (unsigned int *rp, unsigned int *ap, unsigned int *bp, int n)
     unsigned int a, b, r;
     /*@
       rp == ap && UIntArray::seg(rp, i, Zlength(l_a), sublist(i, Zlength(l_a), l_a))
-        $ rp_eq_ap
+        $ (rp_eq_ap) rp_eq_ap
       which implies
       rp == ap && UIntArray::seg(ap, i, Zlength(l_a), sublist(i, Zlength(l_a), l_a))
     */
     /*@
       rp == bp && UIntArray::seg(rp, i, Zlength(l_a), sublist(i, Zlength(l_a), l_b))
-        $ rp_eq_bp
+        $ (rp_eq_bp) rp_eq_bp
       which implies
       rp == bp && UIntArray::seg(bp, i, Zlength(l_a), sublist(i, Zlength(l_a), l_b))
     */
@@ -196,13 +196,13 @@ mpn_add_n (unsigned int *rp, unsigned int *ap, unsigned int *bp, int n)
     cy += (r < b);
     /*@
       rp == ap && UIntArray::seg(ap, i, Zlength(l_a), sublist(i, Zlength(l_a), l_a))
-        $ rp_eq_ap
+        $ (rp_eq_ap) rp_eq_ap
       which implies
       rp == ap && UIntArray::seg(rp, i, Zlength(l_a), sublist(i, Zlength(l_a), l_a))
     */
     /*@
       rp == bp && UIntArray::seg(bp, i, Zlength(l_a), sublist(i, Zlength(l_a), l_b))
-        $ rp_eq_bp
+        $ (rp_eq_bp) rp_eq_bp
       which implies
       rp == bp && UIntArray::seg(rp, i, Zlength(l_a), sublist(i, Zlength(l_a), l_b))
     */

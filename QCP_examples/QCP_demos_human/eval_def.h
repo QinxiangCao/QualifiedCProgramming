@@ -1,5 +1,7 @@
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.eval_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.eval_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
 /*@ Extern Coq (expr :: *) */
 /*@ Extern Coq (binop :: *) */

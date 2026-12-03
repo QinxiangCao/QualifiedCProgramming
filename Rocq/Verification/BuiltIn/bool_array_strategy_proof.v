@@ -3,6 +3,14 @@ From SimpleC.Verification.BuiltIn Require Import bool_array_strategy_goal.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Lemma bool_array_strategy104_correctness : bool_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply (BoolArray.full_to_undef_full p n l).
+  cancel.
+Qed.
+
+
 Lemma bool_array_strategy101_correctness : bool_array_strategy101.
 Proof.
   pre_process_default.

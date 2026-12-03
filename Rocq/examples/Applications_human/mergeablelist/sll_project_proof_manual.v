@@ -9,7 +9,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold sll_pt.
   destruct l.
-  - Intros. subst next_pre.
+  - Intros. subst next.
     Right.
     Exists (&(retval # "sll" ->ₛ"next")).
     simpl sllbseg.
@@ -21,10 +21,10 @@ Proof.
     Left.
     Exists pt.
     simpl sllbseg.
-    Exists next_pre.
+    Exists next.
     split_pure_spatial.
     + normalize.
-      cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data_pre); cancel.
+      cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data); cancel.
     + repeat split_pures; dump_pre_spatial;
         try assumption; try reflexivity; discriminate.
 Qed.
@@ -51,7 +51,7 @@ Proof.
   destruct l_rest as [ | a l0].
   - simpl sll. Intros. tauto.
   - simpl sll. Intros. Intros y.
-    Exists y a l0.
+    Exists l0 a y.
     split_pure_spatial.
     + cancel. reflexivity.
     + dump_pre_spatial; reflexivity.
@@ -72,11 +72,11 @@ Qed.
 Lemma proof_of_map_list_entail_wit_2 : map_list_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (l1_2 ++ (p_data :: nil)) l2_new.
+  Exists (l1 ++ (p_data :: nil)) l2_new.
   split_pure_spatial.
   - sep_apply sllseg_len1; try easy.
-    sep_apply (sllseg_sllseg head_pre).
-    assert (H_eq: map_mult x_pre (l1_2 ++ p_data :: nil) = map_mult x_pre l1_2 ++ unsigned_last_nbits (x_pre * p_data) 32 :: nil).
+    sep_apply (sllseg_sllseg head).
+    assert (H_eq: map_mult x (l1 ++ p_data :: nil) = map_mult x l1 ++ unsigned_last_nbits (x * p_data) 32 :: nil).
     { unfold map_mult. rewrite map_app. simpl. reflexivity. }
     rewrite H_eq. cancel.
   - repeat split_pures; dump_pre_spatial;
@@ -107,7 +107,7 @@ Proof.
   destruct l2 as [ | a l0].
   - simpl sll. Intros. tauto.
   - simpl sll. Intros. Intros y.
-    Exists y a l0.
+    Exists l0 a y.
     split_pure_spatial.
   + cancel (&(p # "sll" ->ₛ "data") # UInt |-> a).
     cancel (&(p # "sll" ->ₛ "next") # Ptr |-> y).
@@ -123,13 +123,13 @@ Proof.
   Intros.
   simpl sllbseg.
   Exists retval.
-  subst pt_new_2.
+  subst pt_new.
   subst l.
   simpl sllbseg.
   normalize.
   split_pure_spatial.
-  - cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data_pre).
-    cancel (&(box_pre # "sllb" ->ₛ "head") # Ptr |-> retval).
+  - cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data).
+    cancel (&(box # "sllb" ->ₛ "head") # Ptr |-> retval).
     reflexivity.
   - repeat split_pures; dump_pre_spatial; try assumption; reflexivity.
 Qed.
@@ -148,10 +148,10 @@ Proof.
   Intros.
   simpl sllbseg.
   Exists retval.
-  subst pt_new_2.
+  subst pt_new.
   split_pure_spatial.
-  - cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data_pre).
-    cancel (&(box_pre # "sllb" ->ₛ "head") # Ptr |-> retval).
+  - cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data).
+    cancel (&(box # "sllb" ->ₛ "head") # Ptr |-> retval).
     reflexivity.
   - dump_pre_spatial; assumption.
 Qed.
@@ -179,7 +179,7 @@ Proof.
   destruct l2.
   + Intros. subst h2.
     rewrite app_nil_r.
-    sep_apply (sllbseg_2_sllb b1_pre pt1 l1).
+    sep_apply (sllbseg_2_sllb b1 pt1 l1).
     cancel.
     assumption.
   + Intros. tauto.
@@ -201,8 +201,8 @@ Proof.
   + Intros.
     clear H.
     assert (h2 <> 0) as H by exact PreH1.
-    sep_apply (sllbseg_append_sllbseg (&(b1_pre # "sllb" ->ₛ"head")) pt1 l1 h2 pt2 z l2 H).
-    sep_apply (sllbseg_2_sllb b1_pre pt2 (l1 ++ z :: l2) PreH2).
+    sep_apply (sllbseg_append_sllbseg (&(b1 # "sllb" ->ₛ"head")) pt1 l1 h2 pt2 z l2 H).
+    sep_apply (sllbseg_2_sllb b1 pt2 (l1 ++ z :: l2) PreH2).
     cancel.
 Qed.
 
@@ -219,7 +219,7 @@ Proof.
   Intros pt1.
   sep_apply (sllb_2_sll_pt b2 l2).
   Intros h2 pt2.
-  Exists pt2 h2 pt1.
+  Exists pt1 h2 pt2.
   split_pure_spatial.
   - cancel (&(b2 # "sllb" ->ₛ "head") # Ptr |-> h2).
     cancel (&(b2 # "sllb" ->ₛ "ptail") # Ptr |-> pt2).
@@ -245,11 +245,11 @@ Qed.
 Lemma proof_of_sll_length_entail_wit_2 : sll_length_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (l1_2 ++ (head_data :: nil)) l3.
+  Exists (l1 ++ (head_data :: nil)) l3.
   simpl.
   split_pure_spatial.
   - sep_apply sllseg_len1.
-    + sep_apply (sllseg_sllseg head_pre). cancel.
+    + sep_apply (sllseg_sllseg head). cancel.
     + exact PreH5.
   - repeat split_pures; dump_pre_spatial;
       try assumption; try reflexivity.
@@ -259,7 +259,7 @@ Proof.
       apply unsigned_last_nbits_eq.
       rewrite PreH2, PreH1 in PreH4.
       rewrite Zlength_app, Zlength_cons in PreH4.
-      pose proof (Zlength_nonneg l1_2).
+      pose proof (Zlength_nonneg l1).
       pose proof (Zlength_nonneg l3). lia.
 Qed.
 
@@ -306,7 +306,7 @@ Proof.
   destruct l2 as [ | a l0].
   - simpl sll. Intros. tauto.
   - simpl sll. Intros. Intros x.
-    Exists x a l0.
+    Exists l0 a x.
     split_pure_spatial.
     + cancel.
       reflexivity.
@@ -338,10 +338,10 @@ Qed.
 Lemma proof_of_sll2array_entail_wit_2 : sll2array_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (l1_2 ++ p_data :: nil) l3.
+  Exists (l1 ++ p_data :: nil) l3.
   split_pure_spatial.
   - sep_apply sllseg_len1; try easy.
-    sep_apply (sllseg_sllseg head_pre).
+    sep_apply (sllseg_sllseg head).
     cancel.
   - repeat split_pures; dump_pre_spatial;
       try assumption; try reflexivity.
@@ -396,12 +396,12 @@ Proof.
   destruct l2 as [ | a l0].
   - simpl sll. Intros. tauto.
   - simpl sll. Intros. Intros y.
-    Exists y a l0.
+    Exists l0 a y.
     split_pure_spatial.
     + cancel (&(p # "sll" ->ₛ "data") # UInt |-> a).
       cancel (&(p # "sll" ->ₛ "next") # Ptr |-> y).
       cancel (sll y l0).
-      cancel (sllseg head_pre p l1).
+      cancel (sllseg head p l1).
       reflexivity.
     + split_pures; dump_pre_spatial; try assumption; reflexivity.
 Qed.

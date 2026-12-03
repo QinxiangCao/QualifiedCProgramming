@@ -9,530 +9,530 @@ From SimpleC.StdLib Require Import string_strategy_proof.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "ru" ) )) # Int  |-> (-1))
   **  ((( &( "p" ) )) # Int  |-> 4)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "ru" ) )) # Int  |-> (-1))
   **  ((( &( "p" ) )) # Int  |-> 3)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "ru" ) )) # Int  |->_)
   **  ((( &( "p" ) )) # Int  |-> 4)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "ru" ) )) # Int  |->_)
   **  ((( &( "p" ) )) # Int  |-> 4)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "ru" ) )) # Int  |->_)
   **  ((( &( "p" ) )) # Int  |-> 3)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "ru" ) )) # Int  |->_)
   **  ((( &( "p" ) )) # Int  |-> 3)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : (retval = (string_length (plain)))) (PreH2 : (1 <= (Zlength (plain)))) (PreH3 : ((Zlength (plain)) <= 50)) (PreH4 : (Pre plain )) (PreH5 : (valid_string plain )) (PreH6 : ((string_length (plain)) = (Zlength (plain)))) (PreH7 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : (retval = (string_length (plain)))) (PreH2 : (1 <= ((@Zlength Z) (plain)))) (PreH3 : (((@Zlength Z) (plain)) <= 50)) (PreH4 : (Pre plain )) (PreH5 : (valid_string plain )) (PreH6 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH7 : ((string_length (plain)) < INT_MAX)),
   ((( &( "p" ) )) # Int  |->_)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : (retval = (string_length (plain)))) (PreH2 : (1 <= (Zlength (plain)))) (PreH3 : ((Zlength (plain)) <= 50)) (PreH4 : (Pre plain )) (PreH5 : (valid_string plain )) (PreH6 : ((string_length (plain)) = (Zlength (plain)))) (PreH7 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : (retval = (string_length (plain)))) (PreH2 : (1 <= ((@Zlength Z) (plain)))) (PreH3 : (((@Zlength Z) (plain)) <= 50)) (PreH4 : (Pre plain )) (PreH5 : (valid_string plain )) (PreH6 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH7 : ((string_length (plain)) < INT_MAX)),
   ((( &( "p" ) )) # Int  |->_)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (104 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 104) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "p" ) )) # Int  |->_)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (4 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 4) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "p" ) )) # Int  |->_)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "ru" ) )) # Int  |-> (-1))
   **  ((( &( "p" ) )) # Int  |-> 4)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((4 + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (4 + 1 )) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "ru" ) )) # Int  |-> (-1))
   **  ((( &( "p" ) )) # Int  |-> 4)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_13 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "ru" ) )) # Int  |-> (-1))
   **  ((( &( "p" ) )) # Int  |-> 3)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((3 + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (3 + 1 )) ”
 .
 
 Definition solver_safety_wit_14 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "ru" ) )) # Int  |-> (-1))
   **  ((( &( "p" ) )) # Int  |-> 3)
-  **  (store_string s_pre plain )
+  **  (store_string s plain )
   **  ((( &( "n" ) )) # Int  |-> retval)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (CharArray.undef_full out_pre 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_15 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_16 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_17 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_18 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= i)) (PreH8 : (i <= marker)) (PreH9 : ((marker + 1 ) < n)) (PreH10 : ((Znth marker plain 0) = 114)) (PreH11 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH12 : (ru = (-1))) (PreH13 : (k = 0)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_19 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ False ”
 .
 
 Definition solver_safety_wit_20 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ False ”
 .
 
 Definition solver_safety_wit_21 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (114 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 114) ”
 .
 
 Definition solver_safety_wit_22 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (114 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 114) ”
 .
 
 Definition solver_safety_wit_23 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_24 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_25 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_26 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_27 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (117 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 117) ”
 .
 
 Definition solver_safety_wit_28 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (117 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 117) ”
 .
 
 Definition solver_safety_wit_29 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_30 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_31 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_32 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_33 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_34 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_35 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -544,12 +544,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_36 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -561,12 +561,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_37 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -578,12 +578,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_38 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -595,204 +595,204 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_39 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (58 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 58) ”
 .
 
 Definition solver_safety_wit_40 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (58 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 58) ”
 .
 
 Definition solver_safety_wit_41 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition solver_safety_wit_42 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition solver_safety_wit_43 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (47 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 47) ”
 .
 
 Definition solver_safety_wit_44 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (47 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 47) ”
 .
 
 Definition solver_safety_wit_45 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (((k + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((k + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_46 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (((k + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((k + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_47 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (47 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 47) ”
 .
 
 Definition solver_safety_wit_48 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (47 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 47) ”
 .
 
 Definition solver_safety_wit_49 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((((k + 1 ) + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((k + 1 ) + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_50 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((((k + 1 ) + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((k + 1 ) + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_51 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -804,12 +804,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_52 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -821,12 +821,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_53 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -838,12 +838,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_54 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -855,400 +855,400 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_55 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (46 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 46) ”
 .
 
 Definition solver_safety_wit_56 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (46 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 46) ”
 .
 
 Definition solver_safety_wit_57 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition solver_safety_wit_58 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition solver_safety_wit_59 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (114 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 114) ”
 .
 
 Definition solver_safety_wit_60 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (114 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 114) ”
 .
 
 Definition solver_safety_wit_61 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (((k + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((k + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_62 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (((k + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((k + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_63 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (117 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 117) ”
 .
 
 Definition solver_safety_wit_64 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (117 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 117) ”
 .
 
 Definition solver_safety_wit_65 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((((k + 1 ) + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((k + 1 ) + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_66 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> ((k + 1 ) + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((((k + 1 ) + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((k + 1 ) + 1 ) + 1 )) ”
 .
 
 Definition solver_safety_wit_67 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ ((ru + 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (ru + 2 )) ”
 .
 
 Definition solver_safety_wit_68 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ ((ru + 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (ru + 2 )) ”
 .
 
 Definition solver_safety_wit_69 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_70 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (ru + 6 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_71 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (47 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 47) ”
 .
 
 Definition solver_safety_wit_72 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (47 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 47) ”
 .
 
 Definition solver_safety_wit_73 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition solver_safety_wit_74 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
 Definition solver_safety_wit_75 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((ru + 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (ru + 2 )) ”
 .
 
 Definition solver_safety_wit_76 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_77 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((ru + 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (ru + 2 )) ”
 .
 
 Definition solver_safety_wit_78 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   ((( &( "i" ) )) # Int  |->_)
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_79 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -1260,12 +1260,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_80 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -1277,12 +1277,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_81 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -1294,12 +1294,12 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_82 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
@@ -1311,32 +1311,32 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
 .
 
 Definition solver_safety_wit_83 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = (Zlength (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_84 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = (Zlength (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ru" ) )) # Int  |-> ru)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1344,70 +1344,70 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p
 
 Definition solver_entail_wit_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
-  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
+  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ (1 <= (Zlength (plain))) ”
-  &&  “ ((Zlength (plain)) <= 50) ”
+  “ (1 <= ((@Zlength Z) (plain))) ”
+  &&  “ (((@Zlength Z) (plain)) <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (valid_string plain ) ”
-  &&  “ ((string_length (plain)) = (Zlength (plain))) ”
+  &&  “ ((string_length (plain)) = ((@Zlength Z) (plain))) ”
   &&  “ ((string_length (plain)) < INT_MAX) ”
-  &&  (store_string s_pre plain )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (store_string s plain )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (s_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
-  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
+  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((string_length (plain)) < INT_MAX) ”
-  &&  “ ((string_length (plain)) = (Zlength (plain))) ”
+  &&  “ ((string_length (plain)) = ((@Zlength Z) (plain))) ”
   &&  “ (valid_string plain ) ”
-  &&  (CharArray.full s_pre ((string_length (plain)) + 1 ) (c_string (plain)) )
+  &&  (CharArray.full s ((string_length (plain)) + 1 ) (c_string (plain)) )
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (plain: (@list Z)) (s_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
-  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
+  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ ((string_length (plain)) < INT_MAX) ”
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (plain: (@list Z)) (s_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
-  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
+  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ ((string_length (plain)) = (Zlength (plain))) ”
+  “ ((string_length (plain)) = ((@Zlength Z) (plain))) ”
 .
 
 Definition solver_entail_wit_1_split_goal_3 :=
-forall (plain: (@list Z)) (s_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
-  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
+  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (valid_string plain ) ”
 .
 
 Definition solver_entail_wit_1_split_goal_spatial :=
-forall (plain: (@list Z)) (s_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
-  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (plain)))) -> ((97 <= (Znth i plain 0)) /\ ((Znth i plain 0) <= 122)))) (PreH4 : (Pre plain )),
+  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  (CharArray.full s_pre ((string_length (plain)) + 1 ) (c_string (plain)) )
+  (CharArray.full s ((string_length (plain)) + 1 ) (c_string (plain)) )
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
-  (store_string s_pre plain )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+  (store_string s plain )
+  **  (CharArray.undef_full out 72 )
 |--
-  EX (marker: Z),
-  “ (retval = (Zlength (plain))) ”
+  EX (marker: Z) ,
+  “ (retval = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= retval) ”
   &&  “ (retval <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (4 = 4) ”
-  &&  “ ((sublist (0) (4) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (4) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((4 + 1 ) <= (4 + 1 )) ”
   &&  “ ((4 + 1 ) <= marker) ”
   &&  “ ((marker + 1 ) < retval) ”
@@ -1415,40 +1415,40 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
   &&  “ ((-1) = (-1)) ”
   &&  “ (0 = 0) ”
-  &&  (CharArray.full s_pre (retval + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (retval + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (s_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
-  (CharArray.full s_pre ((string_length (plain)) + 1 ) (c_string (plain)) )
+forall (plain: (@list Z)) (s: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) = 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+  (CharArray.full s ((string_length (plain)) + 1 ) (c_string (plain)) )
 |--
-  EX (marker: Z),
-  “ (retval = (Zlength (plain))) ”
+  EX (marker: Z) ,
+  “ (retval = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= retval) ”
   &&  “ (retval <= 50) ”
   &&  “ (Pre plain ) ”
-  &&  “ ((sublist (0) (4) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (4) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((4 + 1 ) <= (4 + 1 )) ”
   &&  “ ((4 + 1 ) <= marker) ”
   &&  “ ((marker + 1 ) < retval) ”
   &&  “ ((Znth marker plain 0) = 114) ”
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
-  &&  (CharArray.full s_pre (retval + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (CharArray.full s (retval + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 ).
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
-  (store_string s_pre plain )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+  (store_string s plain )
+  **  (CharArray.undef_full out 72 )
 |--
-  EX (marker: Z),
-  “ (retval = (Zlength (plain))) ”
+  EX (marker: Z) ,
+  “ (retval = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= retval) ”
   &&  “ (retval <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (3 = 3) ”
-  &&  “ ((sublist (0) (3) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (3) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((3 + 1 ) <= (3 + 1 )) ”
   &&  “ ((3 + 1 ) <= marker) ”
   &&  “ ((marker + 1 ) < retval) ”
@@ -1456,49 +1456,49 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (retval: Z) (PreH1 : ((Znth 0 
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
   &&  “ ((-1) = (-1)) ”
   &&  “ (0 = 0) ”
-  &&  (CharArray.full s_pre (retval + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (retval + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (s_pre: Z) (retval: Z) (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= (Zlength (plain)))) (PreH4 : ((Zlength (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = (Zlength (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
-  (CharArray.full s_pre ((string_length (plain)) + 1 ) (c_string (plain)) )
+forall (plain: (@list Z)) (s: Z) (retval: Z)  (PreH1 : ((Znth 0 (c_string (plain)) 0) <> 104)) (PreH2 : (retval = (string_length (plain)))) (PreH3 : (1 <= ((@Zlength Z) (plain)))) (PreH4 : (((@Zlength Z) (plain)) <= 50)) (PreH5 : (Pre plain )) (PreH6 : (valid_string plain )) (PreH7 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH8 : ((string_length (plain)) < INT_MAX)),
+  (CharArray.full s ((string_length (plain)) + 1 ) (c_string (plain)) )
 |--
-  EX (marker: Z),
-  “ (retval = (Zlength (plain))) ”
+  EX (marker: Z) ,
+  “ (retval = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= retval) ”
   &&  “ (retval <= 50) ”
   &&  “ (Pre plain ) ”
-  &&  “ ((sublist (0) (3) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (3) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((3 + 1 ) <= (3 + 1 )) ”
   &&  “ ((3 + 1 ) <= marker) ”
   &&  “ ((marker + 1 ) < retval) ”
   &&  “ ((Znth marker plain 0) = 114) ”
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
-  &&  (CharArray.full s_pre (retval + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (CharArray.full s (retval + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 ).
 
 Definition solver_entail_wit_3_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= i) ”
   &&  “ ((i + 1 ) < n) ”
   &&  “ ((Znth i plain 0) = 114) ”
   &&  “ ((Znth (i + 1 ) plain 0) = 117) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   TT && emp 
 |--
   “ ((Znth (i + 1 ) plain 0) = 117) ”
@@ -1507,37 +1507,37 @@ forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1
 ).
 
 Definition solver_entail_wit_3_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   ((Znth (i + 1 ) plain 0) = 117)
 .
 
 Definition solver_entail_wit_3_1_split_goal_2 :=
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   ((Znth i plain 0) = 114)
 .
 
 Definition solver_entail_wit_3_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= i) ”
   &&  “ ((i + 1 ) < n) ”
   &&  “ ((Znth i plain 0) = 114) ”
   &&  “ ((Znth (i + 1 ) plain 0) = 117) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   TT && emp 
 |--
   “ ((Znth (i + 1 ) plain 0) = 117) ”
@@ -1546,171 +1546,171 @@ forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1
 ).
 
 Definition solver_entail_wit_3_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   ((Znth (i + 1 ) plain 0) = 117)
 .
 
 Definition solver_entail_wit_3_2_split_goal_2 :=
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   ((Znth i plain 0) = 114)
 .
 
 Definition solver_entail_wit_4_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker_2)) (PreH11 : ((marker_2 + 1 ) < n)) (PreH12 : ((Znth marker_2 plain 0) = 114)) (PreH13 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  EX (marker: Z),
-  “ (n = (Zlength (plain))) ”
+  EX (marker_2: Z) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < n) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < n) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker_2)) (PreH11 : ((marker_2 + 1 ) < n)) (PreH12 : ((Znth marker_2 plain 0) = 114)) (PreH13 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
   TT && emp 
 |--
-  EX (marker: Z),
+  EX (marker_2: Z) ,
   “ ((4 + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < (Zlength (plain))) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < ((@Zlength Z) (plain))) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker_2)) (PreH11 : ((marker_2 + 1 ) < n)) (PreH12 : ((Znth marker_2 plain 0) = 114)) (PreH13 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  EX (marker: Z),
-  “ (n = (Zlength (plain))) ”
+  EX (marker_2: Z) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < n) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < n) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker_2)) (PreH11 : ((marker_2 + 1 ) < n)) (PreH12 : ((Znth marker_2 plain 0) = 114)) (PreH13 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
   TT && emp 
 |--
-  EX (marker: Z),
+  EX (marker_2: Z) ,
   “ ((3 + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < (Zlength (plain))) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < ((@Zlength Z) (plain))) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_3 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker_2)) (PreH12 : ((marker_2 + 1 ) < n)) (PreH13 : ((Znth marker_2 plain 0) = 114)) (PreH14 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  EX (marker: Z),
-  “ (n = (Zlength (plain))) ”
+  EX (marker_2: Z) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < n) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < n) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker_2)) (PreH12 : ((marker_2 + 1 ) < n)) (PreH13 : ((Znth marker_2 plain 0) = 114)) (PreH14 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 3)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   TT && emp 
 |--
-  EX (marker: Z),
+  EX (marker_2: Z) ,
   “ ((3 + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < (Zlength (plain))) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < ((@Zlength Z) (plain))) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_4 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker_2)) (PreH12 : ((marker_2 + 1 ) < n)) (PreH13 : ((Znth marker_2 plain 0) = 114)) (PreH14 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  EX (marker: Z),
-  “ (n = (Zlength (plain))) ”
+  EX (marker_2: Z) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < n) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < n) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (ru: Z) (marker_2: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = (Zlength (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker_2)) (PreH12 : ((marker_2 + 1 ) < n)) (PreH13 : ((Znth marker_2 plain 0) = 114)) (PreH14 : ((Znth (marker_2 + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
+forall (plain: (@list Z)) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) <> 117)) (PreH2 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (plain)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (Pre plain )) (PreH8 : (p = 4)) (PreH9 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH10 : ((p + 1 ) <= i)) (PreH11 : (i <= marker)) (PreH12 : ((marker + 1 ) < n)) (PreH13 : ((Znth marker plain 0) = 114)) (PreH14 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH15 : (ru = (-1))) (PreH16 : (k = 0)),
   TT && emp 
 |--
-  EX (marker: Z),
+  EX (marker_2: Z) ,
   “ ((4 + 1 ) <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= marker) ”
-  &&  “ ((marker + 1 ) < (Zlength (plain))) ”
-  &&  “ ((Znth marker plain 0) = 114) ”
-  &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
+  &&  “ ((i + 1 ) <= marker_2) ”
+  &&  “ ((marker_2 + 1 ) < ((@Zlength Z) (plain))) ”
+  &&  “ ((Znth marker_2 plain 0) = 114) ”
+  &&  “ ((Znth (marker_2 + 1 ) plain 0) = 117) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_5_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -1718,38 +1718,38 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ (0 <= 0) ”
   &&  “ (0 <= p) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (0) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (0) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
-  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+  (CharArray.undef_full out 72 )
 |--
-  (CharArray.seg out_pre 0 k (sublist (0) (0) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  (CharArray.seg out 0 k ((@sublist Z) (0) (0) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 ).
 
 Definition solver_entail_wit_5_1_split_goal_spatial :=
-forall (plain: (@list Z)) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
-  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+  (CharArray.undef_full out 72 )
 |--
-  (CharArray.seg out_pre 0 k (sublist (0) (0) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  (CharArray.seg out 0 k ((@sublist Z) (0) (0) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_entail_wit_5_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -1757,39 +1757,39 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ (0 <= 0) ”
   &&  “ (0 <= p) ”
   &&  “ (k = 0) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (0) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (0) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
-  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+  (CharArray.undef_full out 72 )
 |--
-  (CharArray.seg out_pre 0 k (sublist (0) (0) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  (CharArray.seg out 0 k ((@sublist Z) (0) (0) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 ).
 
 Definition solver_entail_wit_5_2_split_goal_spatial :=
-forall (plain: (@list Z)) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
-  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = 0)),
+  (CharArray.undef_full out 72 )
 |--
-  (CharArray.seg out_pre 0 k (sublist (0) (0) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  (CharArray.seg out 0 k ((@sublist Z) (0) (0) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_entail_wit_6_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -1797,36 +1797,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= p) ”
   &&  “ ((k + 1 ) = (i + 1 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (sublist (0) ((i + 1 )) (plain)) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@sublist Z) (0) ((i + 1 )) (plain)) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
   TT && emp 
 |--
-  “ ((app ((sublist (0) (k) (plain))) ((cons ((Znth k (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (sublist (0) ((k + 1 )) (plain))) ”
+  “ (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@sublist Z) (0) ((i + 1 )) (plain))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  ((app ((sublist (0) (k) (plain))) ((cons ((Znth k (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (sublist (0) ((k + 1 )) (plain)))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@sublist Z) (0) ((i + 1 )) (plain)))
 .
 
 Definition solver_entail_wit_6_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -1834,106 +1834,106 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= p) ”
   &&  “ ((k + 1 ) = (i + 1 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (sublist (0) ((i + 1 )) (plain)) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@sublist Z) (0) ((i + 1 )) (plain)) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
   TT && emp 
 |--
-  “ ((app ((sublist (0) (k) (plain))) ((cons ((Znth k (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (sublist (0) ((k + 1 )) (plain))) ”
+  “ (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@sublist Z) (0) ((i + 1 )) (plain))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  ((app ((sublist (0) (k) (plain))) ((cons ((Znth k (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (sublist (0) ((k + 1 )) (plain)))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@sublist Z) (0) ((i + 1 )) (plain)))
 .
 
 Definition solver_entail_wit_7_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
   &&  “ ((Znth (ru + 1 ) plain 0) = 117) ”
   &&  “ ((((k + 1 ) + 1 ) + 1 ) = (p + 3 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((sublist (0) (p) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
   TT && emp 
 |--
-  “ ((app ((app ((app ((sublist (0) (k) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))))) ”
+  “ (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  ((app ((app ((app ((sublist (0) (k) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))))
 .
 
 Definition solver_entail_wit_7_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
   &&  “ ((Znth (ru + 1 ) plain 0) = 117) ”
   &&  “ ((((k + 1 ) + 1 ) + 1 ) = (p + 3 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((sublist (0) (p) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
   TT && emp 
 |--
-  “ ((app ((app ((app ((sublist (0) (k) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))))) ”
+  “ (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  ((app ((app ((app ((sublist (0) (k) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z)))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))))
 .
 
 Definition solver_entail_wit_8_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -1941,36 +1941,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ (p <= p) ”
   &&  “ (p <= ru) ”
   &&  “ (k = (p + 3 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (p) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (p) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
   TT && emp 
 |--
-  “ ((app ((sublist (0) (3) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) (3) (plain))))))) ”
+  “ (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) (3) (plain))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_8_1_split_goal_1 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
-  ((app ((sublist (0) (3) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) (3) (plain)))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
+  (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) (3) (plain)))))))
 .
 
 Definition solver_entail_wit_8_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -1978,36 +1978,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ (p <= p) ”
   &&  “ (p <= ru) ”
   &&  “ (k = (p + 3 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (p) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (p) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
   TT && emp 
 |--
-  “ ((app ((sublist (0) (4) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) (4) (plain))))))) ”
+  “ (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) (4) (plain))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_8_2_split_goal_1 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
-  ((app ((sublist (0) (4) (plain))) ((cons (58) ((cons (47) ((cons (47) ((@nil Z))))))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) (4) (plain)))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH7 : ((p + 1 ) <= ru)) (PreH8 : ((ru + 1 ) < n)) (PreH9 : ((Znth ru plain 0) = 114)) (PreH10 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH11 : (k = (p + 3 ))),
+  (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z))))))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) (4) (plain)))))))
 .
 
 Definition solver_entail_wit_9_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2015,36 +2015,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= ru) ”
   &&  “ ((k + 1 ) = ((i + 1 ) + 3 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) ((i + 1 )) (plain)))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) ((i + 1 )) (plain)))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
   TT && emp 
 |--
-  “ ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) ((i + 1 )) (plain))))))) ”
+  “ (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) ((i + 1 )) (plain))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_9_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) ((i + 1 )) (plain)))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) ((i + 1 )) (plain)))))))
 .
 
 Definition solver_entail_wit_9_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2052,106 +2052,106 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= ru) ”
   &&  “ ((k + 1 ) = ((i + 1 ) + 3 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) ((i + 1 )) (plain)))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) ((i + 1 )) (plain)))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
   TT && emp 
 |--
-  “ ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) ((i + 1 )) (plain))))))) ”
+  “ (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) ((i + 1 )) (plain))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_9_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) (i) (plain))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) ((i + 1 )) (plain)))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) (i) (plain))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) ((i + 1 )) (plain)))))))
 .
 
 Definition solver_entail_wit_10_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
   &&  “ ((Znth (ru + 1 ) plain 0) = 117) ”
   &&  “ ((((k + 1 ) + 1 ) + 1 ) = (ru + 6 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
   TT && emp 
 |--
-  “ ((app ((app ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ”
+  “ (((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_10_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  ((app ((app ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (3) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (3) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))))
 .
 
 Definition solver_entail_wit_10_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
   &&  “ ((Znth (ru + 1 ) plain 0) = 117) ”
   &&  “ ((((k + 1 ) + 1 ) + 1 ) = (ru + 6 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (((k + 1 ) + 1 ) + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (((k + 1 ) + 1 ) + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
   TT && emp 
 |--
-  “ ((app ((app ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ”
+  “ (((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_10_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  ((app ((app ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (4) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z)))))) ((cons (117) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (((@app Z) (((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (4) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z)))))) (((@cons Z) (117) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))))
 .
 
 Definition solver_entail_wit_11_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2159,36 +2159,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ ((ru + 2 ) <= (ru + 2 )) ”
   &&  “ ((ru + 2 ) <= n) ”
   &&  “ ((k + 1 ) = ((ru + 2 ) + 5 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((ru + 2 )) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((ru + 2 )) (plain)))))))))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   TT && emp 
 |--
-  “ ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((ru + 2 )) (plain))))))))))))) ”
+  “ (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((ru + 2 )) (plain))))))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_11_1_split_goal_1 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((ru + 2 )) (plain)))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((ru + 2 )) (plain)))))))))))))
 .
 
 Definition solver_entail_wit_11_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2196,36 +2196,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ ((ru + 2 ) <= (ru + 2 )) ”
   &&  “ ((ru + 2 ) <= n) ”
   &&  “ ((k + 1 ) = ((ru + 2 ) + 5 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((ru + 2 )) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((ru + 2 )) (plain)))))))))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   TT && emp 
 |--
-  “ ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((ru + 2 )) (plain))))))))))))) ”
+  “ (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((ru + 2 )) (plain))))))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_11_2_split_goal_1 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))) ((cons (47) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((ru + 2 )) (plain)))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))) (((@cons Z) (47) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((ru + 2 )) (plain)))))))))))))
 .
 
 Definition solver_entail_wit_12_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2233,36 +2233,36 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((ru + 2 ) <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= n) ”
   &&  “ ((k + 1 ) = ((i + 1 ) + 5 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((i + 1 )) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((i + 1 )) (plain)))))))))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
   TT && emp 
 |--
-  “ ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((i + 1 )) (plain))))))))))))) ”
+  “ (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((i + 1 )) (plain))))))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_12_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  ((app ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((i + 1 )) (plain)))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (((@app Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((i + 1 )) (plain)))))))))))))
 .
 
 Definition solver_entail_wit_12_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2270,32 +2270,32 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((ru + 2 ) <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= n) ”
   &&  “ ((k + 1 ) = ((i + 1 ) + 5 )) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((i + 1 )) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((i + 1 )) (plain)))))))))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
   TT && emp 
 |--
-  “ ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((i + 1 )) (plain))))))))))))) ”
+  “ (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((i + 1 )) (plain))))))))))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_12_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  ((app ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))) ((cons ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) ((i + 1 )) (plain)))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (((@app Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))) (((@cons Z) ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) = ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) ((i + 1 )) (plain)))))))))))))
 .
 
 Definition solver_entail_wit_13_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  EX (address: (@list Z)),
-  “ (n = (Zlength (plain))) ”
+  EX (address: (@list Z)) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
@@ -2303,41 +2303,41 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ (Spec plain address ) ”
-  &&  “ (k = (Zlength (address))) ”
+  &&  “ (k = ((@Zlength Z) (address))) ”
   &&  “ (0 <= k) ”
   &&  “ (k < 72) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
   TT && emp 
 |--
-  “ ((i + 5 ) = (Zlength ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))))) ”
-  &&  “ (Spec plain (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) ) ”
+  “ ((i + 5 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))))) ”
+  &&  “ (Spec plain ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_13_1_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  ((i + 5 ) = (Zlength ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  ((i + 5 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))))))
 .
 
 Definition solver_entail_wit_13_1_split_goal_2 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (Spec plain (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (Spec plain ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
 .
 
 Definition solver_entail_wit_13_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  EX (address: (@list Z)),
-  “ (n = (Zlength (plain))) ”
+  EX (address: (@list Z)) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
@@ -2345,41 +2345,41 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ (Spec plain address ) ”
-  &&  “ (k = (Zlength (address))) ”
+  &&  “ (k = ((@Zlength Z) (address))) ”
   &&  “ (0 <= k) ”
   &&  “ (k < 72) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
   TT && emp 
 |--
-  “ ((i + 5 ) = (Zlength ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain))))))))))))))) ”
-  &&  “ (Spec plain (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) ) ”
+  “ ((i + 5 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain))))))))))))))) ”
+  &&  “ (Spec plain ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_13_2_split_goal_1 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  ((i + 5 ) = (Zlength ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  ((i + 5 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))))))
 .
 
 Definition solver_entail_wit_13_2_split_goal_2 :=
-forall (plain: (@list Z)) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (Spec plain (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (Spec plain ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
 .
 
 Definition solver_entail_wit_13_3 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  EX (address: (@list Z)),
-  “ (n = (Zlength (plain))) ”
+  EX (address: (@list Z)) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
@@ -2387,41 +2387,41 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ (Spec plain address ) ”
-  &&  “ (k = (Zlength (address))) ”
+  &&  “ (k = ((@Zlength Z) (address))) ”
   &&  “ (0 <= k) ”
   &&  “ (k < 72) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   TT && emp 
 |--
-  “ ((ru + 6 ) = (Zlength ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))))) ”
-  &&  “ (Spec plain (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) ) ”
+  “ ((ru + 6 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))))) ”
+  &&  “ (Spec plain ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_13_3_split_goal_1 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  ((ru + 6 ) = (Zlength ((app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  ((ru + 6 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))))))
 .
 
 Definition solver_entail_wit_13_3_split_goal_2 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (Spec plain (app ((sublist (0) (3) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (3) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (Spec plain ((@app Z) (((@sublist Z) (0) (3) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (3) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
 .
 
 Definition solver_entail_wit_13_4 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  EX (address: (@list Z)),
-  “ (n = (Zlength (plain))) ”
+  EX (address: (@list Z)) ,
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
@@ -2429,127 +2429,113 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ (Spec plain address ) ”
-  &&  “ (k = (Zlength (address))) ”
+  &&  “ (k = ((@Zlength Z) (address))) ”
   &&  “ (0 <= k) ”
   &&  “ (k < 72) ”
-  &&  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 ) \/
 (
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
   TT && emp 
 |--
-  “ ((ru + 6 ) = (Zlength ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))))))))))) ”
-  &&  “ (Spec plain (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) ) ”
+  “ ((ru + 6 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))))))))))) ”
+  &&  “ (Spec plain ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_13_4_split_goal_1 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  ((ru + 6 ) = (Zlength ((app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))))))
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  ((ru + 6 ) = ((@Zlength Z) (((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))))))
 .
 
 Definition solver_entail_wit_13_4_split_goal_2 :=
-forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (Spec plain (app ((sublist (0) (4) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (4) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
+forall (plain: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) >= n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (Spec plain ((@app Z) (((@sublist Z) (0) (4) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (4) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address_2: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address_2 )) (PreH9 : (k = (Zlength (address_2)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app (address_2) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (address) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (address: (@list Z)),
-  “ (Spec plain address ) ”
-  &&  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full out_pre ((Zlength (address)) + 1 ) (app (address) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((Zlength (address)) + 1 ) 72 )
+  EX (address_2: (@list Z)) ,
+  “ (Spec plain address_2 ) ”
+  &&  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full out (((@Zlength Z) (address_2)) + 1 ) ((@app Z) (address_2) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((@Zlength Z) (address_2)) + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address_2: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address_2 )) (PreH9 : (k = (Zlength (address_2)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app (address_2) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (address) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (address: (@list Z)),
-  “ (Spec plain address ) ”
-  &&  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full out_pre ((Zlength (address)) + 1 ) (app (address) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((Zlength (address)) + 1 ) 72 )
+  EX (address_2: (@list Z)) ,
+  “ (Spec plain address_2 ) ”
+  &&  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full out (((@Zlength Z) (address_2)) + 1 ) ((@app Z) (address_2) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((@Zlength Z) (address_2)) + 1 ) 72 )
 ).
 
 Definition solver_return_wit_2 :=
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address_2: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address_2 )) (PreH9 : (k = (Zlength (address_2)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app (address_2) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (address) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (address: (@list Z)),
-  “ (Spec plain address ) ”
-  &&  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full out_pre ((Zlength (address)) + 1 ) (app (address) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((Zlength (address)) + 1 ) 72 )
+  EX (address_2: (@list Z)) ,
+  “ (Spec plain address_2 ) ”
+  &&  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full out (((@Zlength Z) (address_2)) + 1 ) ((@app Z) (address_2) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((@Zlength Z) (address_2)) + 1 ) 72 )
 ) \/
 (
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address_2: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address_2 )) (PreH9 : (k = (Zlength (address_2)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app (address_2) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (address) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (address: (@list Z)),
-  “ (Spec plain address ) ”
-  &&  (CharArray.full s_pre ((Zlength (plain)) + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full out_pre ((Zlength (address)) + 1 ) (app (address) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((Zlength (address)) + 1 ) 72 )
+  EX (address_2: (@list Z)) ,
+  “ (Spec plain address_2 ) ”
+  &&  (CharArray.full s (((@Zlength Z) (plain)) + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full out (((@Zlength Z) (address_2)) + 1 ) ((@app Z) (address_2) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((@Zlength Z) (address_2)) + 1 ) 72 )
 ).
 
-Definition solver_partial_solve_wit_1_pure :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : (Pre plain )) (PreH4 : (valid_string plain )) (PreH5 : ((string_length (plain)) = (Zlength (plain)))) (PreH6 : ((string_length (plain)) < INT_MAX)),
-  ((( &( "n" ) )) # Int  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (store_string s_pre plain )
-  **  (CharArray.undef_full out_pre 72 )
+Definition solver_partial_solve_wit_1 :=
+forall (plain: (@list Z)) (s: Z) (out: Z)  (PreH1 : (1 <= ((@Zlength Z) (plain)))) (PreH2 : (((@Zlength Z) (plain)) <= 50)) (PreH3 : (Pre plain )) (PreH4 : (valid_string plain )) (PreH5 : ((string_length (plain)) = ((@Zlength Z) (plain)))) (PreH6 : ((string_length (plain)) < INT_MAX)),
+  (store_string s plain )
+  **  (CharArray.undef_full out 72 )
 |--
   “ (valid_string plain ) ”
   &&  “ ((string_length (plain)) < INT_MAX) ”
-.
-
-Definition solver_partial_solve_wit_1_aux :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (PreH1 : (1 <= (Zlength (plain)))) (PreH2 : ((Zlength (plain)) <= 50)) (PreH3 : (Pre plain )) (PreH4 : (valid_string plain )) (PreH5 : ((string_length (plain)) = (Zlength (plain)))) (PreH6 : ((string_length (plain)) < INT_MAX)),
-  (store_string s_pre plain )
-  **  (CharArray.undef_full out_pre 72 )
-|--
-  “ (valid_string plain ) ”
-  &&  “ ((string_length (plain)) < INT_MAX) ”
-  &&  “ (1 <= (Zlength (plain))) ”
-  &&  “ ((Zlength (plain)) <= 50) ”
+  &&  “ (1 <= ((@Zlength Z) (plain))) ”
+  &&  “ (((@Zlength Z) (plain)) <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (valid_string plain ) ”
-  &&  “ ((string_length (plain)) = (Zlength (plain))) ”
+  &&  “ ((string_length (plain)) = ((@Zlength Z) (plain))) ”
   &&  “ ((string_length (plain)) < INT_MAX) ”
-  &&  (store_string s_pre plain )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (store_string s plain )
+  **  (CharArray.undef_full out 72 )
 .
 
-Definition solver_partial_solve_wit_1 := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux.
-
 Definition solver_partial_solve_wit_2 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= i) ”
   &&  “ (i <= marker) ”
   &&  “ ((marker + 1 ) < n) ”
@@ -2557,23 +2543,23 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i:
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= i)) (PreH9 : (i <= marker)) (PreH10 : ((marker + 1 ) < n)) (PreH11 : ((Znth marker plain 0) = 114)) (PreH12 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH13 : (ru = (-1))) (PreH14 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
   “ ((i + 1 ) < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= i) ”
   &&  “ (i <= marker) ”
   &&  “ ((marker + 1 ) < n) ”
@@ -2581,24 +2567,24 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i:
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 4)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114) ”
+  “ ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114) ”
   &&  “ ((i + 1 ) < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= i) ”
   &&  “ (i <= marker) ”
   &&  “ ((marker + 1 ) < n) ”
@@ -2606,24 +2592,24 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i:
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (((s_pre + ((i + 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre (i + 1 ) 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (((s + ((i + 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s (i + 1 ) 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 .
 
 Definition solver_partial_solve_wit_5 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i: Z) (p: Z) (n: Z) (PreH1 : ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = (Zlength (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (marker: Z) (n: Z) (p: Z) (i: Z) (ru: Z) (k: Z)  (PreH1 : ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (plain)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (Pre plain )) (PreH7 : (p = 3)) (PreH8 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH9 : ((p + 1 ) <= i)) (PreH10 : (i <= marker)) (PreH11 : ((marker + 1 ) < n)) (PreH12 : ((Znth marker plain 0) = 114)) (PreH13 : ((Znth (marker + 1 ) plain 0) = 117)) (PreH14 : (ru = (-1))) (PreH15 : (k = 0)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 |--
-  “ ((Znth i (app (plain) ((cons (0) ((@nil Z))))) 0) = 114) ”
+  “ ((Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0) = 114) ”
   &&  “ ((i + 1 ) < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= i) ”
   &&  “ (i <= marker) ”
   &&  “ ((marker + 1 ) < n) ”
@@ -2631,24 +2617,24 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (ru: Z) (marker: Z) (i:
   &&  “ ((Znth (marker + 1 ) plain 0) = 117) ”
   &&  “ (ru = (-1)) ”
   &&  “ (k = 0) ”
-  &&  (((s_pre + ((i + 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (i + 1 ) (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre (i + 1 ) 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_full out_pre 72 )
+  &&  (((s + ((i + 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (i + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s (i + 1 ) 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full out 72 )
 .
 
 Definition solver_partial_solve_wit_6 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2656,25 +2642,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_partial_solve_wit_7 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2682,25 +2668,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
 .
 
 Definition solver_partial_solve_wit_8 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2708,25 +2694,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_partial_solve_wit_9 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2734,25 +2720,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
 .
 
 Definition solver_partial_solve_wit_10 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i >= p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2760,25 +2746,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
 .
 
 Definition solver_partial_solve_wit_11 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i >= p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2786,25 +2772,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (sublist (0) (i) (plain)) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@sublist Z) (0) (i) (plain)) )
 .
 
 Definition solver_partial_solve_wit_12 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2812,25 +2798,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_13 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2838,25 +2824,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_14 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2864,25 +2850,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_15 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= p)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= p)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (0 <= i)) (PreH13 : (i <= p)) (PreH14 : (k = i)),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= p) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2890,25 +2876,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (0 <= i) ”
   &&  “ (i <= p) ”
   &&  “ (k = i) ”
-  &&  (((out_pre + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((sublist (0) (i) (plain))) ((cons (58) ((@nil Z)))))) ((cons (47) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (i) (plain))) (((@cons Z) (58) ((@nil Z)))))) (((@cons Z) (47) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_16 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2916,25 +2902,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_partial_solve_wit_17 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2942,25 +2928,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
 .
 
 Definition solver_partial_solve_wit_18 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2968,25 +2954,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_partial_solve_wit_19 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -2994,25 +2980,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
 .
 
 Definition solver_partial_solve_wit_20 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i >= ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3020,25 +3006,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
 .
 
 Definition solver_partial_solve_wit_21 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i >= ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3046,25 +3032,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain)))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain)))))) )
 .
 
 Definition solver_partial_solve_wit_22 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3072,25 +3058,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_23 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3098,25 +3084,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 (k + 1 ) (app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + ((k + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 (k + 1 ) ((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_24 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3124,25 +3110,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_25 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i >= ru)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
-  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.undef_seg out_pre ((k + 1 ) + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i >= ru)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (p <= i)) (PreH13 : (i <= ru)) (PreH14 : (k = (i + 3 ))),
+  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((k + 1 ) + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (i >= ru) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3150,73 +3136,73 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ (p <= i) ”
   &&  “ (i <= ru) ”
   &&  “ (k = (i + 3 )) ”
-  &&  (((out_pre + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (((k + 1 ) + 1 ) + 1 ) 72 )
-  **  (CharArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((sublist (p) (i) (plain))))))) ((cons (46) ((@nil Z)))))) ((cons (114) ((@nil Z))))) )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
+  &&  (((out + (((k + 1 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (((k + 1 ) + 1 ) + 1 ) 72 )
+  **  (CharArray.seg out 0 ((k + 1 ) + 1 ) ((@app Z) (((@app Z) (((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@sublist Z) (p) (i) (plain))))))) (((@cons Z) (46) ((@nil Z)))))) (((@cons Z) (114) ((@nil Z))))) )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_26 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ ((ru + 2 ) < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
   &&  “ ((Znth (ru + 1 ) plain 0) = 117) ”
   &&  “ (k = (ru + 6 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
 .
 
 Definition solver_partial_solve_wit_27 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : ((ru + 2 ) < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 1 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : (k = (ru + 6 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ ((ru + 2 ) < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
   &&  “ ((Znth (ru + 1 ) plain 0) = 117) ”
   &&  “ (k = (ru + 6 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((cons (46) ((cons (114) ((cons (117) ((@nil Z))))))))))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z))))))))))))) )
 .
 
 Definition solver_partial_solve_wit_28 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3224,25 +3210,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((ru + 2 ) <= i) ”
   &&  “ (i <= n) ”
   &&  “ (k = (i + 5 )) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_partial_solve_wit_29 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 3)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 3) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (102) ((cons (116) ((cons (112) ((@nil Z)))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (102) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3250,25 +3236,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((ru + 2 ) <= i) ”
   &&  “ (i <= n) ”
   &&  “ (k = (i + 5 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
 .
 
 Definition solver_partial_solve_wit_30 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3276,25 +3262,25 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((ru + 2 ) <= i) ”
   &&  “ (i <= n) ”
   &&  “ (k = (i + 5 )) ”
-  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (plain) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre i 0 (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+  &&  (((s + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s i 0 (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 .
 
 Definition solver_partial_solve_wit_31 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (n: Z) (PreH1 : (i < n)) (PreH2 : (n = (Zlength (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (n: Z) (p: Z) (ru: Z) (i: Z) (k: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (plain)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50)) (PreH5 : (Pre plain )) (PreH6 : (p = 4)) (PreH7 : (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z))))))))))) (PreH8 : ((p + 1 ) <= ru)) (PreH9 : ((ru + 2 ) < n)) (PreH10 : ((Znth ru plain 0) = 114)) (PreH11 : ((Znth (ru + 1 ) plain 0) = 117)) (PreH12 : ((ru + 2 ) <= i)) (PreH13 : (i <= n)) (PreH14 : (k = (i + 5 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
+  **  (CharArray.undef_seg out k 72 )
 |--
   “ (i < n) ”
-  &&  “ (n = (Zlength (plain))) ”
+  &&  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
   &&  “ (p = 4) ”
-  &&  “ ((sublist (0) (p) (plain)) = (cons (104) ((cons (116) ((cons (116) ((cons (112) ((@nil Z)))))))))) ”
+  &&  “ (((@sublist Z) (0) (p) (plain)) = ((@cons Z) (104) (((@cons Z) (116) (((@cons Z) (116) (((@cons Z) (112) ((@nil Z)))))))))) ”
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 2 ) < n) ”
   &&  “ ((Znth ru plain 0) = 114) ”
@@ -3302,19 +3288,19 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (k: Z) (i: Z) (ru: Z) (p: Z) (
   &&  “ ((ru + 2 ) <= i) ”
   &&  “ (i <= n) ”
   &&  “ (k = (i + 5 )) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k (app ((sublist (0) (p) (plain))) ((app ((cons (58) ((cons (47) ((cons (47) ((@nil Z)))))))) ((app ((sublist (p) (ru) (plain))) ((app ((cons (46) ((cons (114) ((cons (117) ((@nil Z)))))))) ((app ((cons (47) ((@nil Z)))) ((sublist ((ru + 2 )) (i) (plain)))))))))))) )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k ((@app Z) (((@sublist Z) (0) (p) (plain))) (((@app Z) (((@cons Z) (58) (((@cons Z) (47) (((@cons Z) (47) ((@nil Z)))))))) (((@app Z) (((@sublist Z) (p) (ru) (plain))) (((@app Z) (((@cons Z) (46) (((@cons Z) (114) (((@cons Z) (117) ((@nil Z)))))))) (((@app Z) (((@cons Z) (47) ((@nil Z)))) (((@sublist Z) ((ru + 2 )) (i) (plain)))))))))))) )
 .
 
 Definition solver_partial_solve_wit_32 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = (Zlength (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 3)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
@@ -3322,22 +3308,22 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ (Spec plain address ) ”
-  &&  “ (k = (Zlength (address))) ”
+  &&  “ (k = ((@Zlength Z) (address))) ”
   &&  “ (0 <= k) ”
   &&  “ (k < 72) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
 .
 
 Definition solver_partial_solve_wit_33 :=
-forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z) (PreH1 : (n = (Zlength (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = (Zlength (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
-  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
-  **  (CharArray.undef_seg out_pre k 72 )
+forall (plain: (@list Z)) (s: Z) (out: Z) (address: (@list Z)) (n: Z) (p: Z) (ru: Z) (k: Z)  (PreH1 : (n = ((@Zlength Z) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain )) (PreH5 : (p = 4)) (PreH6 : ((p + 1 ) <= ru)) (PreH7 : ((ru + 1 ) < n)) (PreH8 : (Spec plain address )) (PreH9 : (k = ((@Zlength Z) (address)))) (PreH10 : (0 <= k)) (PreH11 : (k < 72)),
+  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
+  **  (CharArray.undef_seg out k 72 )
 |--
-  “ (n = (Zlength (plain))) ”
+  “ (n = ((@Zlength Z) (plain))) ”
   &&  “ (1 <= n) ”
   &&  “ (n <= 50) ”
   &&  “ (Pre plain ) ”
@@ -3345,13 +3331,13 @@ forall (plain: (@list Z)) (s_pre: Z) (out_pre: Z) (address: (@list Z)) (n: Z) (p
   &&  “ ((p + 1 ) <= ru) ”
   &&  “ ((ru + 1 ) < n) ”
   &&  “ (Spec plain address ) ”
-  &&  “ (k = (Zlength (address))) ”
+  &&  “ (k = ((@Zlength Z) (address))) ”
   &&  “ (0 <= k) ”
   &&  “ (k < 72) ”
-  &&  (((out_pre + (k * sizeof(CHAR)))) # Char  |->_)
-  **  (CharArray.undef_seg out_pre (k + 1 ) 72 )
-  **  (CharArray.full s_pre (n + 1 ) (app (plain) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.seg out_pre 0 k address )
+  &&  (((out + (k * sizeof(CHAR)))) # Char  |->_)
+  **  (CharArray.undef_seg out (k + 1 ) 72 )
+  **  (CharArray.full s (n + 1 ) ((@app Z) (plain) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.seg out 0 k address )
 .
 
 Module Type VC_Correct.
@@ -3473,7 +3459,6 @@ Axiom proof_of_solver_entail_wit_13_3 : solver_entail_wit_13_3.
 Axiom proof_of_solver_entail_wit_13_4 : solver_entail_wit_13_4.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
 Axiom proof_of_solver_return_wit_2 : solver_return_wit_2.
-Axiom proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Axiom proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.

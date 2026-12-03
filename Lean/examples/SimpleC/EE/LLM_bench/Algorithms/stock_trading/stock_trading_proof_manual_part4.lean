@@ -11,8 +11,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open stock_trading_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
 
 local macro "finish_entail" : tactic => `(tactic| (
   split_pure_spatial

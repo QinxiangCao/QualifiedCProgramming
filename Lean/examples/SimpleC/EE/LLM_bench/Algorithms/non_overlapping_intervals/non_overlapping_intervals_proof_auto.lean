@@ -61,13 +61,7 @@ theorem proof_of_partition_intervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.
 theorem proof_of_partition_intervals_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_2 := by
   sorry
 
-theorem proof_of_partition_intervals_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_3_pure := by
-  sorry
-
 theorem proof_of_partition_intervals_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_3 := by
-  sorry
-
-theorem proof_of_partition_intervals_partial_solve_wit_4_pure : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_4_pure := by
   sorry
 
 theorem proof_of_partition_intervals_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_4 := by
@@ -85,16 +79,10 @@ theorem proof_of_quicksort_intervals_range_safety_wit_3 : SimpleC.EE.LLM_bench.A
 theorem proof_of_quicksort_intervals_range_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_4 := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_quicksort_intervals_range_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_1 := by
   sorry
 
 theorem proof_of_quicksort_intervals_range_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_quicksort_intervals_range_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_quicksort_intervals_range_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_3 := by
@@ -107,9 +95,6 @@ theorem proof_of_quicksort_intervals_safety_wit_2 : SimpleC.EE.LLM_bench.Algorit
   sorry
 
 theorem proof_of_quicksort_intervals_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_3 := by
-  sorry
-
-theorem proof_of_quicksort_intervals_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_partial_solve_wit_1_pure := by
   sorry
 
 theorem proof_of_quicksort_intervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_partial_solve_wit_1 := by
@@ -140,9 +125,6 @@ theorem proof_of_eraseOverlapIntervals_safety_wit_8 : SimpleC.EE.LLM_bench.Algor
   sorry
 
 theorem proof_of_eraseOverlapIntervals_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_9 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_1_pure := by
   sorry
 
 theorem proof_of_eraseOverlapIntervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_1 := by

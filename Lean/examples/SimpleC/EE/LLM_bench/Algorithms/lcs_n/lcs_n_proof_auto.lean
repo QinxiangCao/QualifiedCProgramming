@@ -154,9 +154,6 @@ theorem proof_of_longest_common_sequence_partial_solve_wit_3 : SimpleC.EE.LLM_be
 theorem proof_of_longest_common_sequence_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_goal.longest_common_sequence_partial_solve_wit_4 := by
   sorry
 
-theorem proof_of_longest_common_sequence_partial_solve_wit_5_pure : SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_goal.longest_common_sequence_partial_solve_wit_5_pure := by
-  sorry
-
 theorem proof_of_longest_common_sequence_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_goal.longest_common_sequence_partial_solve_wit_5 := by
   sorry
 
@@ -164,9 +161,6 @@ theorem proof_of_longest_common_sequence_partial_solve_wit_6 : SimpleC.EE.LLM_be
   sorry
 
 theorem proof_of_longest_common_sequence_partial_solve_wit_7 : SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_goal.longest_common_sequence_partial_solve_wit_7 := by
-  sorry
-
-theorem proof_of_longest_common_sequence_partial_solve_wit_8_pure : SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_goal.longest_common_sequence_partial_solve_wit_8_pure := by
   sorry
 
 theorem proof_of_longest_common_sequence_partial_solve_wit_8 : SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_goal.longest_common_sequence_partial_solve_wit_8 := by

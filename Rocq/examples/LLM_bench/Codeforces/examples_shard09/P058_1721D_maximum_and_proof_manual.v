@@ -14,24 +14,14 @@ Proof.
   auto.
 Qed.
 
-Lemma proof_of_feasible_entail_wit_1_split_goal_2 : feasible_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8. auto.
-Qed.
 
-Lemma proof_of_feasible_entail_wit_1_split_goal_3 : feasible_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. auto.
-Qed.
+
+
 
 Lemma proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_feasible_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_feasible_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_2_split_goal_1 : feasible_entail_wit_2_split_goal_1.
@@ -40,76 +30,51 @@ Proof.
   eapply masked_buffers_prefix_snoc__feasible_buffers; eauto; lia.
 Qed.
 
-Lemma proof_of_feasible_entail_wit_2_split_goal_2 : feasible_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9. auto.
-Qed.
 
-Lemma proof_of_feasible_entail_wit_2_split_goal_3 : feasible_entail_wit_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8. auto.
-Qed.
+
+
 
 Lemma proof_of_feasible_entail_wit_2 : feasible_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_feasible_entail_wit_2_split_goal_2.
-  - Goal_apply proof_of_feasible_entail_wit_2_split_goal_3.
 Qed.
 
-Lemma proof_of_feasible_entail_wit_3_split_goal_1 : feasible_entail_wit_3_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8. auto.
-Qed.
 
-Lemma proof_of_feasible_entail_wit_3_split_goal_2 : feasible_entail_wit_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. auto.
-Qed.
 
-Lemma proof_of_feasible_entail_wit_3 : feasible_entail_wit_3.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_feasible_entail_wit_3_split_goal_1.
-  - Goal_apply proof_of_feasible_entail_wit_3_split_goal_2.
-Qed.
+
 
 Lemma proof_of_feasible_entail_wit_4 : feasible_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
-  Exists ka_values_2 kb_values_2.
+  Exists ka_values kb_values.
   split_pure_spatial.
-  - rewrite (UIntArray.undef_seg_empty ka_pre n_pre).
-    rewrite (UIntArray.undef_seg_empty kb_pre n_pre).
+  - rewrite (UIntArray.undef_seg_empty ka n).
+    rewrite (UIntArray.undef_seg_empty kb n).
     sep_apply_l_atomic
-      (UIntArray.seg_to_full ka_pre 0 n_pre ka_values_2).
+      (UIntArray.seg_to_full ka 0 n ka_values).
     sep_apply_l_atomic
-      (UIntArray.seg_to_full kb_pre 0 n_pre kb_values_2).
-    replace (ka_pre + 0 * sizeof(UINT)) with ka_pre by lia.
-    replace (kb_pre + 0 * sizeof(UINT)) with kb_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
-    cancel (UIntArray.full ka_pre n_pre ka_values_2).
-    cancel (UIntArray.full kb_pre n_pre kb_values_2).
-    cancel (UIntArray.full a_pre n_pre left).
-    cancel (UIntArray.full b_pre n_pre right).
+      (UIntArray.seg_to_full kb 0 n kb_values).
+    replace (ka + 0 * sizeof(UINT)) with ka by lia.
+    replace (kb + 0 * sizeof(UINT)) with kb by lia.
+    replace (n - 0) with n by lia.
+    cancel (UIntArray.full ka n ka_values).
+    cancel (UIntArray.full kb n kb_values).
+    cancel (UIntArray.full a n left).
+    cancel (UIntArray.full b n right).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5 : feasible_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists l1_2 l1 ka_values_2 kb_values_2.
+  Exists ka_values kb_values l1 l1_2.
   split_pure_spatial.
-  - cancel (UIntArray.full a_pre n_pre left).
-    cancel (UIntArray.full b_pre n_pre right).
-    cancel (UIntArray.full ka_pre n_pre l1).
+  - cancel (UIntArray.full a n left).
+    cancel (UIntArray.full b n right).
+    cancel (UIntArray.full ka n l1).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
@@ -117,11 +82,11 @@ Qed.
 Lemma proof_of_feasible_entail_wit_6 : feasible_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists sorted_kb_2 sorted_ka_2 ka_values_2 kb_values_2.
+  Exists ka_values kb_values sorted_ka sorted_kb.
   split_pure_spatial.
-  - cancel (UIntArray.full a_pre n_pre left).
-    cancel (UIntArray.full b_pre n_pre right).
-    cancel (UIntArray.full ka_pre n_pre sorted_ka_2).
+  - cancel (UIntArray.full a n left).
+    cancel (UIntArray.full b n right).
+    cancel (UIntArray.full ka n sorted_ka).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     unfold sublist; simpl; reflexivity.
@@ -132,14 +97,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (masked_buffers_sorted_lengths__feasible_sort_compare
-       left right mask_pre ka_values_2 kb_values_2
-       sorted_ka_2 sorted_kb_2 n_pre
+       left right mask ka_values kb_values
+       sorted_ka sorted_kb n
        PreH5 PreH6 PreH13 PreH14 PreH15) as [Hlen_ka Hlen_kb].
-  Exists sorted_kb_2 sorted_ka_2 ka_values_2 kb_values_2.
+  Exists ka_values kb_values sorted_ka sorted_kb.
   split_pure_spatial.
-  - cancel (UIntArray.full a_pre n_pre left).
-    cancel (UIntArray.full b_pre n_pre right).
-    cancel (UIntArray.full ka_pre n_pre sorted_ka_2).
+  - cancel (UIntArray.full a n left).
+    cancel (UIntArray.full b n right).
+    cancel (UIntArray.full ka n sorted_ka).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     eapply sublist_prefix_snoc_from_znth_eq__feasible_sort_compare; eauto; lia.
@@ -152,14 +117,14 @@ Proof.
   intros _.
   eapply mask_feasible_from_complete_sorted_prefix__feasible_sort_compare;
     eauto; try lia.
-  now replace i with n_pre in PreH17 by lia.
+  now replace i with n in PreH17 by lia.
 Qed.
 
 Lemma proof_of_feasible_return_wit_1_split_goal_spatial : feasible_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (UIntArray.full_to_full_shape ka_pre n_pre sorted_ka).
-  sep_apply_l_atomic (UIntArray.full_to_full_shape kb_pre n_pre sorted_kb).
+  sep_apply_l_atomic (UIntArray.full_to_full_shape ka n sorted_ka).
+  sep_apply_l_atomic (UIntArray.full_to_full_shape kb n sorted_kb).
   cancel.
 Qed.
 
@@ -184,8 +149,8 @@ Qed.
 Lemma proof_of_feasible_return_wit_2_split_goal_spatial : feasible_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (UIntArray.full_to_full_shape kb_pre n_pre sorted_kb).
-  sep_apply_l_atomic (UIntArray.full_to_full_shape ka_pre n_pre sorted_ka).
+  sep_apply_l_atomic (UIntArray.full_to_full_shape kb n sorted_kb).
+  sep_apply_l_atomic (UIntArray.full_to_full_shape ka n sorted_ka).
   cancel.
 Qed.
 
@@ -212,24 +177,14 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto || assumption).
-  apply PreH4. exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto || assumption).
-  apply PreH3. exact H.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -280,9 +235,9 @@ Proof.
   - Left.
     split_pure_spatial.
     + sep_apply_l_atomic
-        (UIntArray.full_shape_to_undef_full ka_pre n_pre).
+        (UIntArray.full_shape_to_undef_full ka n).
       sep_apply_l_atomic
-        (UIntArray.full_shape_to_undef_full kb_pre n_pre).
+        (UIntArray.full_shape_to_undef_full kb n).
       cancel.
     + split_pures;
         try (dump_pre_spatial; lia);
@@ -320,9 +275,9 @@ Proof.
   - Left.
     split_pure_spatial.
     + sep_apply_l_atomic
-        (UIntArray.full_shape_to_undef_full ka_pre n_pre).
+        (UIntArray.full_shape_to_undef_full ka n).
       sep_apply_l_atomic
-        (UIntArray.full_shape_to_undef_full kb_pre n_pre).
+        (UIntArray.full_shape_to_undef_full kb n).
       cancel.
     + split_pures;
         try (dump_pre_spatial; lia);
@@ -339,21 +294,4 @@ Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   aggressive_pre_process.
   Goal_apply proof_of_solver_return_wit_1_split_goal_1.
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure_split_goal_1 : solver_partial_solve_wit_1_pure_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto || assumption).
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure_split_goal_2 : solver_partial_solve_wit_1_pure_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto || assumption).
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_1.
-  - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_2.
 Qed.

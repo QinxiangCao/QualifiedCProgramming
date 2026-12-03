@@ -44,7 +44,11 @@ elab_rules : command
       let actual ← apiTypeHash names
       unless actual = expected.toUInt64 do
         throwError "StoreAux API type hash changed: expected {expected}, got {actual}"
-      let allowedAxioms := #[``propext, ``Classical.choice, ``Quot.sound]
+      -- Canonical sizeof(PTR) references the existing CNotation size dispatcher;
+      -- collectAxioms also traverses its unused composite-type branches.
+      let allowedAxioms := #[``propext, ``Classical.choice, ``Quot.sound,
+        ``SimpleC.SL.CNotation.sizeof_alias_type, ``SimpleC.SL.CNotation.sizeof_enum_type,
+        ``SimpleC.SL.CNotation.sizeof_struct_type, ``SimpleC.SL.CNotation.sizeof_union_type]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -447,8 +451,75 @@ elab_rules : command
   undef_store_ptr_undef_store_int64,
   undef_store_ptr_align,
   store_ptr_align,
-  store_ptr_store_uint64
-] => 7317451647991912470
+  store_ptr_store_uint64,
+  StoreLibSig.store_bytes_eqm,
+  StoreLibSig.store_bytes_append,
+  StoreLibSig.store_bytes_Z_split,
+  StoreLibSig.byte_vector_ex_equiv,
+  StoreLibSig.store_bytes_Z_curried,
+  StoreLibSig.store_byte_undef_store_byte,
+  StoreLibSig.store_bytes_undef_store_bytes,
+  StoreLibSig.store_bytes_Z_undef_store_bytes,
+  StoreLibSig.store_byte_equiv_store_bytes_Z,
+  StoreLibSig.store_int_expand,
+  StoreLibSig.store_uint_expand,
+  StoreLibSig.undef_store_int_expand,
+  StoreLibSig.store_bytes_Z_2_unfold,
+  StoreLibSig.store_bytes_Z_4_unfold,
+  StoreLibSig.store_bytes_Z_8_unfold,
+  StoreLibSig.store_bytes_Z_value_eqm,
+  StoreLibSig.store_number_change,
+  StoreLibSig.store_number_valid_object,
+  StoreLibSig.store_number_value_range,
+  StoreLibSig.store_number_forget,
+  StoreLibSig.store_int_to_uint,
+  StoreLibSig.store_uint_to_int,
+  StoreLibSig.store_int_valid_object,
+  StoreLibSig.store_uint_valid_object,
+  StoreLibSig.undef_store_int_valid_object,
+  StoreLibSig.store_int_value_range,
+  StoreLibSig.store_uint_value_range,
+  StoreLibSig.store_int_forget,
+  StoreLibSig.store_uint_forget,
+  StoreLibSig.valid_object_byte_parts,
+  StoreLibSig.store_bytes_as_forward,
+  StoreLibSig.store_bytes_as_backward,
+  StoreLibSig.bytes_eqm_map,
+  StoreLibSig.store_bytes_as_bounds,
+  StoreLibSig.store_number_as_bytes,
+  StoreLibSig.signed_byte_store_equiv,
+  StoreLibSig.unsigned_byte_store_equiv,
+  StoreLibSig.signed_byte_normalize,
+  StoreLibSig.unsigned_byte_normalize,
+  StoreLibSig.store_number_as_poly_bytes,
+  StoreLibSig.store_number_as_char_bytes,
+  StoreLibSig.store_number_as_uchar_bytes,
+  StoreLibSig.merge_bytes_split,
+  StoreLibSig.signed_value_of_bytes,
+  StoreLibSig.unsigned_value_of_bytes,
+  StoreLibSig.merge_signed_value_of_bytes,
+  StoreLibSig.merge_unsigned_value_of_bytes,
+  StoreLibSig.signed_value_of_bytes_range,
+  StoreLibSig.unsigned_value_of_bytes_range,
+  StoreLibSig.signed_value_of_bytes_spec,
+  StoreLibSig.unsigned_value_of_bytes_spec,
+  StoreLibSig.store_number_split,
+  StoreLibSig.valid_object_8_split_4,
+  StoreLibSig.signed64_object_facts,
+  StoreLibSig.unsigned64_object_facts,
+  StoreLibSig.store_bool_undef_store_bool,
+  StoreLibSig.valid_store_bool,
+  StoreLibSig.dup_undef_store_byte,
+  StoreLibSig.dup_undef_store_bytes,
+  StoreLibSig.undef_store_int_exclusive,
+  StoreLibSig.undef_store_bool_align,
+  StoreLibSig.store_bool_align,
+  StoreLibSig.undef_store_bytes_align,
+  StoreLibSig.undef_store_int_footprint,
+  StoreLibSig.store_int_footprint,
+  StoreLibSig.store_uint_footprint,
+  StoreLibSig.store_align_n_range
+] => 15209239071080132462
 
 -- Big-endian byte order, modulo behavior, and vector recursion boundaries.
 example : StoreLibSig.bytes_eqm BigEndian 0 #v[] #v[] := trivial
@@ -549,22 +620,22 @@ example :
 example (x v : Int) :
     SL.derivable1 (DerivedPredSig.store_ptr Arch32 BigEndian SL x v)
       (DerivedPredSig.store_uint Arch32 BigEndian SL x v) :=
-  store_ptr_store_uint (Arch := Arch32) (Endian := BigEndian) SL x v rfl rfl
+  store_ptr_store_uint (Arch := Arch32) (Endian := BigEndian) SL x v rfl (by decide)
 
 example (x v : Int) :
     SL.derivable1 (DerivedPredSig.store_ptr Arch32 LittleEndian SL x v)
       (DerivedPredSig.store_uint Arch32 LittleEndian SL x v) :=
-  store_ptr_store_uint (Arch := Arch32) (Endian := LittleEndian) SL x v rfl rfl
+  store_ptr_store_uint (Arch := Arch32) (Endian := LittleEndian) SL x v rfl (by decide)
 
 example (x v : Int) :
     SL.derivable1 (DerivedPredSig.store_ptr Arch64 BigEndian SL x v)
       (DerivedPredSig.store_uint64 Arch64 BigEndian SL x v) :=
-  store_ptr_store_uint64 (Arch := Arch64) (Endian := BigEndian) SL x v rfl rfl
+  store_ptr_store_uint64 (Arch := Arch64) (Endian := BigEndian) SL x v rfl (by decide)
 
 example (x v : Int) :
     SL.derivable1 (DerivedPredSig.store_ptr Arch64 LittleEndian SL x v)
       (DerivedPredSig.store_uint64 Arch64 LittleEndian SL x v) :=
-  store_ptr_store_uint64 (Arch := Arch64) (Endian := LittleEndian) SL x v rfl rfl
+  store_ptr_store_uint64 (Arch := Arch64) (Endian := LittleEndian) SL x v rfl (by decide)
 
 example (x : Int) :
     SL.derivable1 (DerivedPredSig.undef_store_ptr Arch32 SL x)
@@ -603,7 +674,7 @@ example (x : Int) :
   entailer!
 
 example (x v : Int) : store_ptr SL x v |-- store_uint SL x v :=
-  store_ptr_store_uint (Arch := Arch32) (Endian := BigEndian) SL x v rfl rfl
+  store_ptr_store_uint (Arch := Arch32) (Endian := BigEndian) SL x v rfl (by decide)
 
 example (x : Int) : undef_store_short SL x |-- store_align_n SL 2 :=
   undef_store_short_align SL x
@@ -620,7 +691,7 @@ private theorem store_4byte_overlap_false (CRules : SeparationLogicSig)
         (store_4byte_noninit CRules (x + d)))
       (CRules.coq_prop False) := by
   intro state hstore
-  have hdisjoint := store_4byte_valid CRules x (x + d) state hstore
+  have hdisjoint := store_4byte_valid CRules x (x + d) state (by simpa only [undef_store_bytes_four_eq] using hstore)
   change x + 3 < x + d ∨ x + d + 3 < x at hdisjoint
   omega
 
@@ -763,7 +834,7 @@ example (x : Int) (value : fp32) :
 
 example (x : Int) (value : fp64) :
     store_finite_double SL x value |--
-      SL.coq_prop (fp64_isFinite value ∧ isvalidptr_double x) :=
+      SL.coq_prop (fp64_isFinite value ∧ valid_object Arch32 x 8 8) :=
   valid_store_finite_double SL x value
 
 example (x : Int) (value : fp32) :
@@ -788,55 +859,39 @@ example : store_align_n SL 2 ** store_align_n SL 3 |-- store_align_n SL 5 := by
 example : store_align4_n SL 3 |-- store_align_n SL 12 := by
   simpa using store_align4_to_store_align SL 3
 
--- StoreAux source call shape: pure introduction, two spatial applications, merge.
+-- Expand a short into individual bytes, derive footprints and merge them.
 example (x : Int) :
     DerivedPredSigCompat.undef_store_short SacContext.rules x |--
       store_align_n SacContext.rules 2 := by
   unfold DerivedPredSigCompat.undef_store_short DerivedPredSig.undef_store_short
-    DerivedPredSig.store_2byte_noninit
+    undef_store_integer undef_store_bytes
+  simp only [store_bytes_noninit]
   Intros
-  have hbyte0 : store_byte_noninit SacContext.rules x |--
-      store_align_n SacContext.rules 1 := store_byte_align1 SacContext.rules x (by
-    have hshort : DerivedPredSig.isvalidptr_short
-        SimpleC.SL.CArch.Arch32 x := by assumption
-    unfold DerivedPredSig.isvalidptr_short at hshort
-    have hbound : x + 1 <= Int.max_unsigned := by
-      change x + 1 <= SimpleC.SL.CArch.Arch32.addr_max_unsigned
-      exact hshort.2.1
-    unfold DerivedPredSig.isvalidptr_char
-    omega)
-  sep_apply hbyte0
-  have hbyte1 : store_byte_noninit SacContext.rules (x + 1) |--
-      store_align_n SacContext.rules 1 := store_byte_align1 SacContext.rules (x + 1) (by
-    have hshort : DerivedPredSig.isvalidptr_short
-        SimpleC.SL.CArch.Arch32 x := by assumption
-    unfold DerivedPredSig.isvalidptr_short at hshort
-    have hbound : x + 1 <= Int.max_unsigned := by
-      change x + 1 <= SimpleC.SL.CArch.Arch32.addr_max_unsigned
-      exact hshort.2.1
-    unfold DerivedPredSig.isvalidptr_char
-    omega)
-  sep_apply hbyte1
-  have hmerge : store_align_n SacContext.rules 1 ** store_align_n SacContext.rules 1 |--
-      store_align_n SacContext.rules 2 := by
-    simpa using store_align_merge SacContext.rules 1 1
-  sep_apply hmerge
-  entailer!
+  have hv : valid_object Arch32 x 2 2 := by assumption
+  have byte_valid (i : Int) (hi : 0 ≤ i ∧ i < 2) : valid_object Arch32 (x + i) 1 1 := by
+    constructor
+    · have h0 := hv.1.1; have hmax : x + 2 - 1 ≤ (4294967295 : Int) := hv.1.2.2
+      change 0 ≤ x + i ∧ 0 ≤ (1 : Int) ∧ x + i + 1 - 1 ≤ (4294967295 : Int)
+      omega
+    · simp [CArchSig.aligned, Z.modulo]
+  sep_apply (store_byte_align1 SacContext.rules x (by simpa using byte_valid 0 (by omega)))
+  sep_apply (store_byte_align1 SacContext.rules (x + 1) (byte_valid 1 (by omega)))
+  simpa using store_align_merge (Arch := Arch32) SacContext.rules 1 1
 
 -- StoreAux source call shape: derive pure disjointness facts without consuming space.
 example (x a : Int) (l : List Int) :
     DerivedPredSigCompat.store_align4_list SacContext.rules (a :: l) **
-      store_4byte_noninit SacContext.rules x |--
+      undef_store_bytes SacContext.rules x 4 |--
       “ Forall (fun x' => x + 3 < x' ∨ x' + 3 < x) (a :: l) ” := by
   simp only [DerivedPredSig.store_align4_list]
   Intros
-  have hhead : store_4byte_noninit SacContext.rules a **
-      store_4byte_noninit SacContext.rules x |--
+  have hhead : undef_store_bytes SacContext.rules a 4 **
+      undef_store_bytes SacContext.rules x 4 |--
       “ a + 3 < x ∨ x + 3 < a ” := store_4byte_valid SacContext.rules a x
   prop_apply hhead
   Intros
   have htail : DerivedPredSigCompat.store_align4_list SacContext.rules l **
-      store_4byte_noninit SacContext.rules x |--
+      undef_store_bytes SacContext.rules x 4 |--
       “ Forall (fun x' => x + 3 < x' ∨ x' + 3 < x) l ” :=
     store_align4_valid SacContext.rules x l
   prop_apply htail
@@ -857,5 +912,38 @@ example (x a : Int) (l : List Int) :
 #print axioms store_ptr_store_uint64
 #print axioms store_align_merge
 #print axioms store_align4_to_store_align
+
+-- Generic contracts do not impose a concrete pointer width or endian model.
+example (A : CArchSig) (E : CEndianSig) (C : SeparationLogicSig)
+    (n : Nat) (align x v : Int) :
+    C.derivable1 (store_integer A E C n align x v) (undef_store_integer A C n align x) :=
+  store_int_forget A E C n align x v
+
+example (C : SeparationLogicSig) (x : Int) :
+    store_bytes C x 0 #v[] = C.emp := rfl
+example (C : SeparationLogicSig) (x : Int) :
+    undef_store_bytes C x 0 = C.emp := rfl
+example (C : SeparationLogicSig) (x : Int) :
+    C.derivable1 (C.sepcon (undef_store_bytes C x 3) (undef_store_bytes C x 3)) (C.coq_prop False) :=
+  dup_undef_store_bytes C x 3 (by decide)
+
+example (A : CArchSig) (C : SeparationLogicSig) (align x : Int) :
+    C.derivable1 (undef_store_integer A C 0 align x) (store_align_n A C 0) :=
+  undef_store_int_footprint (Arch := A) C 0 align x
+
+private def Arch24 : CArchSig where
+  ptr_size := 3
+  ptr_align := 2
+  addr_max_unsigned := 65535
+  ptr_size_pos := by decide
+  ptr_align_power_two := ⟨1, rfl⟩
+  addr_max_unsigned_nonneg := by decide
+  addr_max_unsigned_fits_ptr := by decide
+
+example (C : SeparationLogicSig) (E : CEndianSig) (x v : Int) :
+    C.derivable1 (DerivedPredSig.store_ptr Arch24 E C x v)
+      (DerivedPredSig.store_align_n Arch24 C 3) :=
+  store_ptr_align (Arch := Arch24) (Endian := E) C x v
+example : ¬ (4 : Int) ∣ Arch24.ptr_align := by decide
 
 end StoreAuxTests

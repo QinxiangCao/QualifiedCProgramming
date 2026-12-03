@@ -5,6 +5,9 @@
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_LLM.union_find_err_rel_lib */
 /*@ Import Coq Local Open Scope monad */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.union_find_err_rel_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM.union_find_err_rel_lib */
+/*@ Printing Lean Name equiv := Eq */
 /*@ Extern Coq (uf_state :: *) */
 /*@ Extern Coq
       (uf_state_of: Z -> list Z -> list Z -> uf_state)

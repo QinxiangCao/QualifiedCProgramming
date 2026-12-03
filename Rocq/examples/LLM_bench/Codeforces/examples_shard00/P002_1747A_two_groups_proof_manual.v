@@ -73,11 +73,11 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
-  rewrite (sublist_self input n_pre) in PreH9 by
+  rewrite (sublist_self input n) in PreH9 by
     (symmetry; exact PreH5).
-  subst sum.
+  subst sum_2.
   subst retval.
   apply spec_abs_total__final_result.
 Qed.

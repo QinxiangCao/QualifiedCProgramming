@@ -12,8 +12,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open vec_goal vec_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
 
 private theorem ptr_size_Z_eq_sizeof : ptr_size_Z = sizeof(PTR) := by
   rfl
@@ -50,7 +50,7 @@ theorem proof_of_veci_new_which_implies_wit_1 : veci_new_which_implies_wit_1 := 
 
 theorem proof_of_veci_delete_return_wit_1_split_goal_spatial : veci_delete_return_wit_1_split_goal_spatial := by
   unfold veci_delete_return_wit_1_split_goal_spatial
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   unfold veci_shell
   split_pure_spatial
   · sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # "veci_t") ->ₛ "size")) (Zlength xs))
@@ -64,8 +64,8 @@ theorem proof_of_veci_delete_return_wit_1_split_goal_spatial : veci_delete_retur
 theorem proof_of_veci_delete_return_wit_1 : veci_delete_return_wit_1 := by
   unfold veci_delete_return_wit_1
   right
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
-  exact proof_of_veci_delete_return_wit_1_split_goal_spatial xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  exact proof_of_veci_delete_return_wit_1_split_goal_spatial xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
 
 theorem proof_of_veci_delete_which_implies_wit_1 : veci_delete_which_implies_wit_1 := by
@@ -79,8 +79,8 @@ theorem proof_of_veci_delete_which_implies_wit_1 : veci_delete_which_implies_wit
   intro cap
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
@@ -89,7 +89,7 @@ theorem proof_of_veci_delete_which_implies_wit_1 : veci_delete_which_implies_wit
 theorem proof_of_veci_begin_return_wit_1 : veci_begin_return_wit_1 := by
   unfold veci_begin_return_wit_1
   left
-  intro xs v_pre cap_2 buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  intro xs v_pre buf cap_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   refine Automation.exp_right_rule (CRules := naive_C_Rules) cap_2 ?_
   unfold veci_raw veci_header veci_buffer
   split_pure_spatial
@@ -109,8 +109,8 @@ theorem proof_of_veci_begin_which_implies_wit_1 : veci_begin_which_implies_wit_1
   intro cap
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
@@ -118,7 +118,7 @@ theorem proof_of_veci_begin_which_implies_wit_1 : veci_begin_which_implies_wit_1
 
 theorem proof_of_veci_size_return_wit_1_split_goal_spatial : veci_size_return_wit_1_split_goal_spatial := by
   unfold veci_size_return_wit_1_split_goal_spatial
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   unfold store_veci
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
@@ -132,8 +132,8 @@ theorem proof_of_veci_size_return_wit_1_split_goal_spatial : veci_size_return_wi
 theorem proof_of_veci_size_return_wit_1 : veci_size_return_wit_1 := by
   unfold veci_size_return_wit_1
   right
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
-  exact proof_of_veci_size_return_wit_1_split_goal_spatial xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  exact proof_of_veci_size_return_wit_1_split_goal_spatial xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
 
 theorem proof_of_veci_size_which_implies_wit_1 : veci_size_which_implies_wit_1 := by
@@ -147,8 +147,8 @@ theorem proof_of_veci_size_which_implies_wit_1 : veci_size_which_implies_wit_1 :
   intro cap
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
@@ -156,7 +156,7 @@ theorem proof_of_veci_size_which_implies_wit_1 : veci_size_which_implies_wit_1 :
 
 theorem proof_of_veci_resize_return_wit_1_split_goal_spatial : veci_resize_return_wit_1_split_goal_spatial := by
   unfold veci_resize_return_wit_1_split_goal_spatial
-  intro cap buf xs v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   unfold veci_raw veci_header veci_buffer
   have hlen : Zlength (sublist 0 k_pre xs) = k_pre := by
     simpa only [Int.sub_zero] using ListLib.Zlength_sublist 0 k_pre xs (by omega) PreH13
@@ -171,13 +171,13 @@ theorem proof_of_veci_resize_return_wit_1_split_goal_spatial : veci_resize_retur
 theorem proof_of_veci_resize_return_wit_1 : veci_resize_return_wit_1 := by
   unfold veci_resize_return_wit_1
   right
-  intro cap buf xs v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  exact proof_of_veci_resize_return_wit_1_split_goal_spatial cap buf xs v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  exact proof_of_veci_resize_return_wit_1_split_goal_spatial xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
 
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_1 : veci_resize_which_implies_wit_1_split_goal_1 := by
   unfold veci_resize_which_implies_wit_1_split_goal_1
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -187,7 +187,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_1 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_2 : veci_resize_which_implies_wit_1_split_goal_2 := by
   unfold veci_resize_which_implies_wit_1_split_goal_2
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -197,7 +197,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_2 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_3 : veci_resize_which_implies_wit_1_split_goal_3 := by
   unfold veci_resize_which_implies_wit_1_split_goal_3
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -207,7 +207,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_3 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_4 : veci_resize_which_implies_wit_1_split_goal_4 := by
   unfold veci_resize_which_implies_wit_1_split_goal_4
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -217,7 +217,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_4 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_5 : veci_resize_which_implies_wit_1_split_goal_5 := by
   unfold veci_resize_which_implies_wit_1_split_goal_5
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -227,7 +227,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_5 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_6 : veci_resize_which_implies_wit_1_split_goal_6 := by
   unfold veci_resize_which_implies_wit_1_split_goal_6
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -237,7 +237,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_6 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_7 : veci_resize_which_implies_wit_1_split_goal_7 := by
   unfold veci_resize_which_implies_wit_1_split_goal_7
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
@@ -247,7 +247,7 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_7 : veci_resize_whic
 
 theorem proof_of_veci_resize_which_implies_wit_1_split_goal_spatial : veci_resize_which_implies_wit_1_split_goal_spatial := by
   unfold veci_resize_which_implies_wit_1_split_goal_spatial
-  intro cap buf xs v
+  intro xs buf cap v
   unfold veci_raw
   Intros_p hraw
   unfold veci_header veci_buffer
@@ -257,48 +257,48 @@ theorem proof_of_veci_resize_which_implies_wit_1_split_goal_spatial : veci_resiz
 theorem proof_of_veci_resize_which_implies_wit_1 : veci_resize_which_implies_wit_1 := by
   unfold veci_resize_which_implies_wit_1
   right
-  intro cap buf xs v
+  intro xs buf cap v
   split_pure_spatial
-  · exact proof_of_veci_resize_which_implies_wit_1_split_goal_spatial cap buf xs v
+  · exact proof_of_veci_resize_which_implies_wit_1_split_goal_spatial xs buf cap v
   · split_pures
     all_goals first
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_1 cap buf xs v
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_2 cap buf xs v
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_3 cap buf xs v
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_4 cap buf xs v
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_5 cap buf xs v
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_6 cap buf xs v
-      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_7 cap buf xs v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_1 xs buf cap v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_2 xs buf cap v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_3 xs buf cap v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_4 xs buf cap v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_5 xs buf cap v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_6 xs buf cap v
+      | exact proof_of_veci_resize_which_implies_wit_1_split_goal_7 xs buf cap v
 
 
 theorem proof_of_veci_push_entail_wit_1_2_split_goal_1 : veci_push_entail_wit_1_2_split_goal_1 := by
   unfold veci_push_entail_wit_1_2_split_goal_1
-  intro cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   intro h
   exact ⟨rfl, rfl⟩
 
 
 theorem proof_of_veci_push_entail_wit_1_2_split_goal_2 : veci_push_entail_wit_1_2_split_goal_2 := by
   unfold veci_push_entail_wit_1_2_split_goal_2
-  intro cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   omega
 
 
 theorem proof_of_veci_push_entail_wit_1_2 : veci_push_entail_wit_1_2 := by
   unfold veci_push_entail_wit_1_2
   right
-  intro cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_veci_push_entail_wit_1_2_split_goal_1 cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-      | exact proof_of_veci_push_entail_wit_1_2_split_goal_2 cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      | exact proof_of_veci_push_entail_wit_1_2_split_goal_1 xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      | exact proof_of_veci_push_entail_wit_1_2_split_goal_2 xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
 
 
 theorem proof_of_veci_push_partial_solve_wit_2_pure_split_goal_1 : veci_push_partial_solve_wit_2_pure_split_goal_1 := by
   unfold veci_push_partial_solve_wit_2_pure_split_goal_1
-  intro cap buf xs v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro xs buf cap v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   have hg := (PreH18 PreH9).1.1
   obtain ⟨hstride, hcap, htwice, hnew, halloc, haddr⟩ := hg
   have he : cap * 2 + 1 = 2 * cap + 1 := by omega
@@ -311,79 +311,79 @@ theorem proof_of_veci_push_partial_solve_wit_2_pure_split_goal_1 : veci_push_par
 theorem proof_of_veci_push_partial_solve_wit_2_pure : veci_push_partial_solve_wit_2_pure := by
   unfold veci_push_partial_solve_wit_2_pure
   right
-  intro cap buf xs v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  exact proof_of_veci_push_partial_solve_wit_2_pure_split_goal_1 cap buf xs v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro xs buf cap v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  exact proof_of_veci_push_partial_solve_wit_2_pure_split_goal_1 xs buf cap v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_1 : veci_push_which_implies_wit_1_split_goal_1 := by
   unfold veci_push_which_implies_wit_1_split_goal_1
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_1 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_1 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_2 : veci_push_which_implies_wit_1_split_goal_2 := by
   unfold veci_push_which_implies_wit_1_split_goal_2
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_2 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_2 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_3 : veci_push_which_implies_wit_1_split_goal_3 := by
   unfold veci_push_which_implies_wit_1_split_goal_3
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_3 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_3 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_4 : veci_push_which_implies_wit_1_split_goal_4 := by
   unfold veci_push_which_implies_wit_1_split_goal_4
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_4 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_4 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_5 : veci_push_which_implies_wit_1_split_goal_5 := by
   unfold veci_push_which_implies_wit_1_split_goal_5
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_5 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_5 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_6 : veci_push_which_implies_wit_1_split_goal_6 := by
   unfold veci_push_which_implies_wit_1_split_goal_6
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_6 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_6 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_7 : veci_push_which_implies_wit_1_split_goal_7 := by
   unfold veci_push_which_implies_wit_1_split_goal_7
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_7 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_7 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1_split_goal_spatial : veci_push_which_implies_wit_1_split_goal_spatial := by
   unfold veci_push_which_implies_wit_1_split_goal_spatial
-  intro cap buf xs v
-  exact proof_of_veci_resize_which_implies_wit_1_split_goal_spatial cap buf xs v
+  intro xs buf cap v
+  exact proof_of_veci_resize_which_implies_wit_1_split_goal_spatial xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_1 : veci_push_which_implies_wit_1 := by
   unfold veci_push_which_implies_wit_1
   right
-  intro cap buf xs v
+  intro xs buf cap v
   split_pure_spatial
-  · exact proof_of_veci_push_which_implies_wit_1_split_goal_spatial cap buf xs v
+  · exact proof_of_veci_push_which_implies_wit_1_split_goal_spatial xs buf cap v
   · split_pures
     all_goals first
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_1 cap buf xs v
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_2 cap buf xs v
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_3 cap buf xs v
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_4 cap buf xs v
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_5 cap buf xs v
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_6 cap buf xs v
-      | exact proof_of_veci_push_which_implies_wit_1_split_goal_7 cap buf xs v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_1 xs buf cap v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_2 xs buf cap v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_3 xs buf cap v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_4 xs buf cap v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_5 xs buf cap v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_6 xs buf cap v
+      | exact proof_of_veci_push_which_implies_wit_1_split_goal_7 xs buf cap v
 
 
 theorem proof_of_veci_push_which_implies_wit_2 : veci_push_which_implies_wit_2 := by
   unfold veci_push_which_implies_wit_2
   left
-  intro cap buf xs v_pre curcap_2 curbuf_2 e PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro xs buf cap v_pre curbuf_2 curcap_2 e PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curbuf_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curcap_2 ?_
   unfold veci_raw veci_header veci_buffer
@@ -431,7 +431,7 @@ theorem proof_of_vecp_new_which_implies_wit_1 : vecp_new_which_implies_wit_1 := 
 
 theorem proof_of_vecp_delete_return_wit_1_split_goal_spatial : vecp_delete_return_wit_1_split_goal_spatial := by
   unfold vecp_delete_return_wit_1_split_goal_spatial
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   unfold vecp_shell
   split_pure_spatial
   · sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # "vecp_t") ->ₛ "size")) (Zlength xs))
@@ -445,8 +445,8 @@ theorem proof_of_vecp_delete_return_wit_1_split_goal_spatial : vecp_delete_retur
 theorem proof_of_vecp_delete_return_wit_1 : vecp_delete_return_wit_1 := by
   unfold vecp_delete_return_wit_1
   right
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
-  exact proof_of_vecp_delete_return_wit_1_split_goal_spatial xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  exact proof_of_vecp_delete_return_wit_1_split_goal_spatial xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
 
 theorem proof_of_vecp_delete_which_implies_wit_1 : vecp_delete_which_implies_wit_1 := by
@@ -461,8 +461,8 @@ theorem proof_of_vecp_delete_which_implies_wit_1 : vecp_delete_which_implies_wit
   intro cap
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
@@ -471,7 +471,7 @@ theorem proof_of_vecp_delete_which_implies_wit_1 : vecp_delete_which_implies_wit
 theorem proof_of_vecp_begin_return_wit_1 : vecp_begin_return_wit_1 := by
   unfold vecp_begin_return_wit_1
   left
-  intro xs v_pre cap_2 buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  intro xs v_pre buf cap_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   refine Automation.exp_right_rule (CRules := naive_C_Rules) cap_2 ?_
   unfold vecp_raw vecp_header vecp_buffer
   simp only [ptr_size_Z_eq_sizeof]
@@ -493,8 +493,8 @@ theorem proof_of_vecp_begin_which_implies_wit_1 : vecp_begin_which_implies_wit_1
   intro cap
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
@@ -502,7 +502,7 @@ theorem proof_of_vecp_begin_which_implies_wit_1 : vecp_begin_which_implies_wit_1
 
 theorem proof_of_vecp_size_return_wit_1_split_goal_spatial : vecp_size_return_wit_1_split_goal_spatial := by
   unfold vecp_size_return_wit_1_split_goal_spatial
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   unfold store_vecp
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
@@ -517,8 +517,8 @@ theorem proof_of_vecp_size_return_wit_1_split_goal_spatial : vecp_size_return_wi
 theorem proof_of_vecp_size_return_wit_1 : vecp_size_return_wit_1 := by
   unfold vecp_size_return_wit_1
   right
-  intro xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
-  exact proof_of_vecp_size_return_wit_1_split_goal_spatial xs v_pre cap buf PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  exact proof_of_vecp_size_return_wit_1_split_goal_spatial xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
 
 theorem proof_of_vecp_size_which_implies_wit_1 : vecp_size_which_implies_wit_1 := by
@@ -533,8 +533,8 @@ theorem proof_of_vecp_size_which_implies_wit_1 : vecp_size_which_implies_wit_1 :
   intro cap
   Intros_p hraw
   obtain ⟨hv, hbuf, h0, hcap, h4, hmax, halloc⟩ := hraw
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buf ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cap ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
@@ -542,7 +542,7 @@ theorem proof_of_vecp_size_which_implies_wit_1 : vecp_size_which_implies_wit_1 :
 
 theorem proof_of_vecp_resize_return_wit_1_split_goal_spatial : vecp_resize_return_wit_1_split_goal_spatial := by
   unfold vecp_resize_return_wit_1_split_goal_spatial
-  intro cap buf xs v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   unfold vecp_raw vecp_header vecp_buffer
   simp only [ptr_size_Z_eq_sizeof]
   have hlen : Zlength (sublist 0 k_pre xs) = k_pre := by
@@ -558,13 +558,13 @@ theorem proof_of_vecp_resize_return_wit_1_split_goal_spatial : vecp_resize_retur
 theorem proof_of_vecp_resize_return_wit_1 : vecp_resize_return_wit_1 := by
   unfold vecp_resize_return_wit_1
   right
-  intro cap buf xs v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  exact proof_of_vecp_resize_return_wit_1_split_goal_spatial cap buf xs v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  exact proof_of_vecp_resize_return_wit_1_split_goal_spatial xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
 
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_1 : vecp_resize_which_implies_wit_1_split_goal_1 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_1
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -575,7 +575,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_1 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_2 : vecp_resize_which_implies_wit_1_split_goal_2 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_2
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -586,7 +586,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_2 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_3 : vecp_resize_which_implies_wit_1_split_goal_3 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_3
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -597,7 +597,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_3 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_4 : vecp_resize_which_implies_wit_1_split_goal_4 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_4
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -608,7 +608,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_4 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_5 : vecp_resize_which_implies_wit_1_split_goal_5 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_5
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -619,7 +619,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_5 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_6 : vecp_resize_which_implies_wit_1_split_goal_6 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_6
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -630,7 +630,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_6 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_7 : vecp_resize_which_implies_wit_1_split_goal_7 := by
   unfold vecp_resize_which_implies_wit_1_split_goal_7
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   simp only [ptr_size_Z_eq_sizeof]
   Intros_p hraw
@@ -641,7 +641,7 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_7 : vecp_resize_whic
 
 theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial : vecp_resize_which_implies_wit_1_split_goal_spatial := by
   unfold vecp_resize_which_implies_wit_1_split_goal_spatial
-  intro cap buf xs v
+  intro xs buf cap v
   unfold vecp_raw
   Intros_p hraw
   unfold vecp_header vecp_buffer
@@ -651,48 +651,48 @@ theorem proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial : vecp_resiz
 theorem proof_of_vecp_resize_which_implies_wit_1 : vecp_resize_which_implies_wit_1 := by
   unfold vecp_resize_which_implies_wit_1
   right
-  intro cap buf xs v
+  intro xs buf cap v
   split_pure_spatial
-  · exact proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial cap buf xs v
+  · exact proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial xs buf cap v
   · split_pures
     all_goals first
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_1 cap buf xs v
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_2 cap buf xs v
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_3 cap buf xs v
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_4 cap buf xs v
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_5 cap buf xs v
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_6 cap buf xs v
-      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_7 cap buf xs v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_1 xs buf cap v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_2 xs buf cap v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_3 xs buf cap v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_4 xs buf cap v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_5 xs buf cap v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_6 xs buf cap v
+      | exact proof_of_vecp_resize_which_implies_wit_1_split_goal_7 xs buf cap v
 
 
 theorem proof_of_vecp_push_entail_wit_1_2_split_goal_1 : vecp_push_entail_wit_1_2_split_goal_1 := by
   unfold vecp_push_entail_wit_1_2_split_goal_1
-  intro cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   intro h
   exact ⟨rfl, rfl⟩
 
 
 theorem proof_of_vecp_push_entail_wit_1_2_split_goal_2 : vecp_push_entail_wit_1_2_split_goal_2 := by
   unfold vecp_push_entail_wit_1_2_split_goal_2
-  intro cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   omega
 
 
 theorem proof_of_vecp_push_entail_wit_1_2 : vecp_push_entail_wit_1_2 := by
   unfold vecp_push_entail_wit_1_2
   right
-  intro cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_vecp_push_entail_wit_1_2_split_goal_1 cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-      | exact proof_of_vecp_push_entail_wit_1_2_split_goal_2 cap buf xs v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      | exact proof_of_vecp_push_entail_wit_1_2_split_goal_1 xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      | exact proof_of_vecp_push_entail_wit_1_2_split_goal_2 xs buf cap v_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
 
 
 theorem proof_of_vecp_push_partial_solve_wit_2_pure_split_goal_1 : vecp_push_partial_solve_wit_2_pure_split_goal_1 := by
   unfold vecp_push_partial_solve_wit_2_pure_split_goal_1
-  intro cap buf xs v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro xs buf cap v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hg := (PreH16 PreH7).1.1
   obtain ⟨hstride, hcap, htwice, hnew, halloc, haddr⟩ := hg
   have he : cap * 2 + 1 = 2 * cap + 1 := by omega
@@ -705,79 +705,79 @@ theorem proof_of_vecp_push_partial_solve_wit_2_pure_split_goal_1 : vecp_push_par
 theorem proof_of_vecp_push_partial_solve_wit_2_pure : vecp_push_partial_solve_wit_2_pure := by
   unfold vecp_push_partial_solve_wit_2_pure
   right
-  intro cap buf xs v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-  exact proof_of_vecp_push_partial_solve_wit_2_pure_split_goal_1 cap buf xs v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro xs buf cap v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  exact proof_of_vecp_push_partial_solve_wit_2_pure_split_goal_1 xs buf cap v_pre e_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_1 : vecp_push_which_implies_wit_1_split_goal_1 := by
   unfold vecp_push_which_implies_wit_1_split_goal_1
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_1 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_1 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_2 : vecp_push_which_implies_wit_1_split_goal_2 := by
   unfold vecp_push_which_implies_wit_1_split_goal_2
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_2 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_2 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_3 : vecp_push_which_implies_wit_1_split_goal_3 := by
   unfold vecp_push_which_implies_wit_1_split_goal_3
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_3 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_3 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_4 : vecp_push_which_implies_wit_1_split_goal_4 := by
   unfold vecp_push_which_implies_wit_1_split_goal_4
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_4 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_4 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_5 : vecp_push_which_implies_wit_1_split_goal_5 := by
   unfold vecp_push_which_implies_wit_1_split_goal_5
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_5 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_5 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_6 : vecp_push_which_implies_wit_1_split_goal_6 := by
   unfold vecp_push_which_implies_wit_1_split_goal_6
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_6 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_6 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_7 : vecp_push_which_implies_wit_1_split_goal_7 := by
   unfold vecp_push_which_implies_wit_1_split_goal_7
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_7 cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_7 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1_split_goal_spatial : vecp_push_which_implies_wit_1_split_goal_spatial := by
   unfold vecp_push_which_implies_wit_1_split_goal_spatial
-  intro cap buf xs v
-  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial cap buf xs v
+  intro xs buf cap v
+  exact proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_1 : vecp_push_which_implies_wit_1 := by
   unfold vecp_push_which_implies_wit_1
   right
-  intro cap buf xs v
+  intro xs buf cap v
   split_pure_spatial
-  · exact proof_of_vecp_push_which_implies_wit_1_split_goal_spatial cap buf xs v
+  · exact proof_of_vecp_push_which_implies_wit_1_split_goal_spatial xs buf cap v
   · split_pures
     all_goals first
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_1 cap buf xs v
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_2 cap buf xs v
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_3 cap buf xs v
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_4 cap buf xs v
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_5 cap buf xs v
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_6 cap buf xs v
-      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_7 cap buf xs v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_1 xs buf cap v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_2 xs buf cap v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_3 xs buf cap v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_4 xs buf cap v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_5 xs buf cap v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_6 xs buf cap v
+      | exact proof_of_vecp_push_which_implies_wit_1_split_goal_7 xs buf cap v
 
 
 theorem proof_of_vecp_push_which_implies_wit_2 : vecp_push_which_implies_wit_2 := by
   unfold vecp_push_which_implies_wit_2
   left
-  intro cap buf xs v_pre curcap_2 curbuf_2 e PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro xs buf cap v_pre curbuf_2 curcap_2 e PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curbuf_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curcap_2 ?_
   unfold vecp_raw vecp_header vecp_buffer

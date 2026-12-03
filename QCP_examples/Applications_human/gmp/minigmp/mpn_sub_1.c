@@ -45,22 +45,22 @@ mpn_sub_1(unsigned int *rp, unsigned int *ap, int n, unsigned int b)
 /*@ non_alias */
 {
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_rp_eq_ap, n)
-    $ rp_eq_ap
+    mpd_store_Z(UINT_MOD, ap, val, n)
+    $ (rp_eq_ap) rp_eq_ap
     which implies
     exists l,
       Zlength(l) == n &&
-      list_to_Z(UINT_MOD, l) == val_rp_eq_ap &&
+      list_to_Z(UINT_MOD, l) == val &&
       list_within_bound(UINT_MOD, l) &&
       UIntArray::full(ap, n, l)
   */
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_non_alias, n)
-    $ non_alias
+    mpd_store_Z(UINT_MOD, ap, val, n)
+    $ (non_alias) non_alias
     which implies
     exists l,
       Zlength(l) == n &&
-      list_to_Z(UINT_MOD, l) == val_non_alias &&
+      list_to_Z(UINT_MOD, l) == val &&
       list_within_bound(UINT_MOD, l) &&
       UIntArray::full(ap, n, l)
   */
@@ -69,7 +69,7 @@ mpn_sub_1(unsigned int *rp, unsigned int *ap, int n, unsigned int b)
   i = 0;
   /*@
     n >= 0 && UIntArray::full(ap, n, l)
-    $ rp_eq_ap
+    $ (rp_eq_ap) rp_eq_ap
     which implies
     n >= 0 &&
     UIntArray::seg(ap, 0, 0, nil) *
@@ -79,46 +79,44 @@ mpn_sub_1(unsigned int *rp, unsigned int *ap, int n, unsigned int b)
     rp == ap &&
     UIntArray::seg(ap, 0, 0, nil) *
     UIntArray::seg(ap, 0, Zlength(l), sublist(0, Zlength(l), l))
-    $ rp_eq_ap
+    $ (rp_eq_ap) rp_eq_ap
     which implies
     rp == ap &&
     UIntArray::seg(rp, 0, 0, nil) *
     UIntArray::seg(rp, 0, Zlength(l), sublist(0, Zlength(l), l))
   */
   /*@ Assert
-      b == b0_rp_eq_ap && 0 <= b && b <= UINT_MAX &&
+      b == b0 && 0 <= b && b <= UINT_MAX &&
       i == 0 && rp == ap &&
       rp == rp@pre && ap == ap@pre && n == n@pre &&
       n > 0 &&
       Zlength(l) == n &&
-      list_to_Z(UINT_MOD, l) == val_rp_eq_ap &&
+      list_to_Z(UINT_MOD, l) == val &&
       list_within_bound(UINT_MOD, l) &&
       UIntArray::seg(rp, 0, 0, nil) *
       UIntArray::seg(rp, 0, Zlength(l), sublist(0, Zlength(l), l))
-      $ rp_eq_ap
+      $ (rp_eq_ap) rp_eq_ap
   */
   /*@ Assert
-      b == b0_non_alias && 0 <= b && b <= UINT_MAX &&
+      b == b0 && 0 <= b && b <= UINT_MAX &&
       i == 0 && rp != ap &&
       rp == rp@pre && ap == ap@pre && n == n@pre &&
       n > 0 &&
       Zlength(l) == n &&
-      list_to_Z(UINT_MOD, l) == val_non_alias &&
+      list_to_Z(UINT_MOD, l) == val &&
       list_within_bound(UINT_MOD, l) &&
       UIntArray::full(ap, n, l) *
       UIntArray::undef_full(rp, n)
-      $ non_alias
+      $ (non_alias) non_alias
   */
-  /*@ Branch name
-      rp_eq_ap: rp == ap;
-      non_alias: rp != ap
-  */
+  /*@ Branch name rp_eq_ap: rp == ap $ (rp_eq_ap) */
+  /*@ Branch name non_alias: rp != ap $ (non_alias) */
   do
     {
       /*@
         rp == ap && rp == rp@pre && ap == ap@pre && n == n@pre &&
         UIntArray::seg(rp, i, Zlength(l), sublist(i, Zlength(l), l))
-        $ rp_eq_ap
+        $ (rp_eq_ap) rp_eq_ap
         which implies
         rp == ap && rp == rp@pre && ap == ap@pre && n == n@pre &&
         UIntArray::seg(ap, i, Zlength(l), sublist(i, Zlength(l), l))
@@ -128,7 +126,7 @@ mpn_sub_1(unsigned int *rp, unsigned int *ap, int n, unsigned int b)
       /*@
         rp == ap && rp == rp@pre && ap == ap@pre && n == n@pre &&
         UIntArray::seg(ap, i, Zlength(l), sublist(i, Zlength(l), l))
-        $ rp_eq_ap
+        $ (rp_eq_ap) rp_eq_ap
         which implies
         rp == ap && rp == rp@pre && ap == ap@pre && n == n@pre &&
         UIntArray::seg(rp, i, Zlength(l), sublist(i, Zlength(l), l))
@@ -151,8 +149,8 @@ mpn_sub_1(unsigned int *rp, unsigned int *ap, int n, unsigned int b)
       list_within_bound(UINT_MOD, l') &&
       list_within_bound(UINT_MOD, l) &&
       Zlength(l) == n &&
-      list_to_Z(UINT_MOD, l) == val_rp_eq_ap &&
-      val2 - b * Z::pow(UINT_MOD, i) == val1 - b0_rp_eq_ap &&
+      list_to_Z(UINT_MOD, l) == val &&
+      val2 - b * Z::pow(UINT_MOD, i) == val1 - b0 &&
       UIntArray::seg(rp, 0, i, l') *
       UIntArray::seg(rp, i, Zlength(l), sublist(i, Zlength(l), l));
     non_alias:
@@ -168,8 +166,8 @@ mpn_sub_1(unsigned int *rp, unsigned int *ap, int n, unsigned int b)
       list_within_bound(UINT_MOD, l') &&
       list_within_bound(UINT_MOD, l) &&
       Zlength(l) == n &&
-      list_to_Z(UINT_MOD, l) == val_non_alias &&
-      val2 - b * Z::pow(UINT_MOD, i) == val1 - b0_non_alias &&
+      list_to_Z(UINT_MOD, l) == val &&
+      val2 - b * Z::pow(UINT_MOD, i) == val1 - b0 &&
       UIntArray::full(ap, n, l) *
       UIntArray::seg(rp, 0, i, l') *
       UIntArray::undef_seg(rp, i, n)

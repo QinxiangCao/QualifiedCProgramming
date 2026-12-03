@@ -460,55 +460,28 @@ Proof. Admitted.
 Lemma proof_of_mpz_mul_partial_solve_wit_39_neq : mpz_mul_partial_solve_wit_39_neq.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_partial_solve_wit_40_r_eq_op2_pure : mpz_mul_partial_solve_wit_40_r_eq_op2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_partial_solve_wit_40_r_eq_op2 : mpz_mul_partial_solve_wit_40_r_eq_op2.
-Proof. Admitted.
-
-Lemma proof_of_mpz_mul_partial_solve_wit_41_r_eq_op1_pure : mpz_mul_partial_solve_wit_41_r_eq_op1_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_partial_solve_wit_41_r_eq_op1 : mpz_mul_partial_solve_wit_41_r_eq_op1.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_partial_solve_wit_42_neq_pure : mpz_mul_partial_solve_wit_42_neq_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_partial_solve_wit_42_neq : mpz_mul_partial_solve_wit_42_neq.
-Proof. Admitted.
-
-Lemma proof_of_mpz_mul_partial_solve_wit_43_r_eq_op2_pure : mpz_mul_partial_solve_wit_43_r_eq_op2_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_partial_solve_wit_43_r_eq_op2 : mpz_mul_partial_solve_wit_43_r_eq_op2.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_partial_solve_wit_44_r_eq_op1_pure : mpz_mul_partial_solve_wit_44_r_eq_op1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_partial_solve_wit_44_r_eq_op1 : mpz_mul_partial_solve_wit_44_r_eq_op1.
-Proof. Admitted.
-
-Lemma proof_of_mpz_mul_partial_solve_wit_45_neq_pure : mpz_mul_partial_solve_wit_45_neq_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_partial_solve_wit_45_neq : mpz_mul_partial_solve_wit_45_neq.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_partial_solve_wit_46_r_eq_op2_pure : mpz_mul_partial_solve_wit_46_r_eq_op2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_partial_solve_wit_46_r_eq_op2 : mpz_mul_partial_solve_wit_46_r_eq_op2.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_partial_solve_wit_47_r_eq_op1_pure : mpz_mul_partial_solve_wit_47_r_eq_op1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_partial_solve_wit_47_r_eq_op1 : mpz_mul_partial_solve_wit_47_r_eq_op1.
-Proof. Admitted.
-
-Lemma proof_of_mpz_mul_partial_solve_wit_48_neq_pure : mpz_mul_partial_solve_wit_48_neq_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_partial_solve_wit_48_neq : mpz_mul_partial_solve_wit_48_neq.

@@ -188,7 +188,7 @@ Proof.
   Exists (@nil Z) weights_l.
   split_pure_spatial.
   - rewrite (IntArray.seg_empty (&( "work" )) 0 0).
-    sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "work" )) n_pre 8 ltac:(lia)).
+    sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "work" )) n 8 ltac:(lia)).
     split_pure_spatial.
     + cancel.
     + dump_pre_spatial; lia.
@@ -199,7 +199,7 @@ Qed.
 Lemma proof_of_huffman_cost_entail_wit_2 : huffman_cost_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct remaining_2 as [| next tail].
+  destruct remaining as [| next tail].
   - rewrite app_nil_r in *.
     rewrite Zlength_correct in *.
     subst weights_l.
@@ -208,15 +208,15 @@ Proof.
     {
       rewrite PreH7.
       rewrite app_Znth2 by lia.
-      replace (i - Zlength copied_2) with 0 by lia.
+      replace (i - Zlength copied) with 0 by lia.
       reflexivity.
     }
-    Exists (copied_2 ++ (Znth i weights_l 0 :: nil)) tail.
+    Exists (copied ++ (Znth i weights_l 0 :: nil)) tail.
     split_pure_spatial.
     + cancel (IntArray.seg (&( "work" )) 0 (i + 1)
-        (copied_2 ++ (Znth i weights_l 0 :: nil))).
-      cancel (IntArray.full weights_pre n_pre weights_l).
-      cancel (IntArray.undef_seg (&( "work" )) (i + 1) n_pre).
+        (copied ++ (Znth i weights_l 0 :: nil))).
+      cancel (IntArray.full weights n weights_l).
+      cancel (IntArray.undef_seg (&( "work" )) (i + 1) n).
       cancel.
     + split_pures.
       * dump_pre_spatial; lia.
@@ -239,7 +239,7 @@ Qed.
 Lemma proof_of_huffman_cost_entail_wit_3 : huffman_cost_entail_wit_3.
 Proof.
   huffman_prepare.
-  assert (Hi: i = n_pre) by lia.
+  assert (Hi: i = n) by lia.
   subst i.
   assert (Hremaining: remaining = nil).
   {
@@ -254,12 +254,12 @@ Proof.
   Exists weights_l.
   split_pure_spatial.
   - rewrite PreH4.
-    rewrite (IntArray.undef_seg_empty (&( "work" )) n_pre).
-    sep_apply_l_atomic (IntArray.seg_to_full (&( "work" )) 0 n_pre weights_l).
+    rewrite (IntArray.undef_seg_empty (&( "work" )) n).
+    sep_apply_l_atomic (IntArray.seg_to_full (&( "work" )) 0 n weights_l).
     replace ((&( "work" )) + 0 * sizeof(INT)) with (&( "work" )) by lia.
-    replace (n_pre - 0) with n_pre by lia.
-    cancel (IntArray.full (&( "work" )) n_pre weights_l).
-    cancel (IntArray.full weights_pre n_pre weights_l).
+    replace (n - 0) with n by lia.
+    cancel (IntArray.full (&( "work" )) n weights_l).
+    cancel (IntArray.full weights n weights_l).
     cancel.
   - split_pures.
     + dump_pre_spatial; lia.
@@ -274,10 +274,10 @@ Proof.
     + dump_pre_spatial; lia.
     + dump_pre_spatial.
       apply huffman_prefix_forall_iff; [lia|]. intros k Hk.
-      pose proof (huffman_input_live_bounds__copy_initialization weights_l n_pre PreH4 Hinput k Hk). lia.
+      pose proof (huffman_input_live_bounds__copy_initialization weights_l n PreH4 Hinput k Hk). lia.
     + dump_pre_spatial.
       apply huffman_prefix_forall_iff; [lia|]. intros k Hk.
-      apply Z.le_ge. pose proof (huffman_input_live_bounds__copy_initialization weights_l n_pre PreH4 Hinput k Hk). lia.
+      apply Z.le_ge. pose proof (huffman_input_live_bounds__copy_initialization weights_l n PreH4 Hinput k Hk). lia.
     + dump_pre_spatial.
       rewrite <- PreH4.
       apply huffman_initial_progress__copy_initialization; auto.
@@ -443,12 +443,12 @@ Lemma proof_of_huffman_cost_entail_wit_9_split_goal_1 : huffman_cost_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess.
-  replace (total + (x + Znth second work_l_2 0))
-    with (total + x + Znth second work_l_2 0) by lia.
+  replace (total + (x + Znth second work_l 0))
+    with (total + x + Znth second work_l 0) by lia.
   apply huffman_progress_after_merge__merge_transition.
   - rewrite Zlength_replace_Znth; lia.
   - eapply huffman_pair_ready_after_removal__removals_bounds
-      with (n := n_pre) (scanned := i); eauto; lia.
+      with (n := n) (scanned := i); eauto; lia.
 Qed.
 
 Lemma proof_of_huffman_cost_entail_wit_9_split_goal_2 : huffman_cost_entail_wit_9_split_goal_2.
@@ -456,7 +456,7 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess.
   pose proof (huffman_residual_charge_bounds__removals_bounds
-    weights_l work_l_2 active x second total n_pre
+    weights_l work_l active x second total n
     ltac:(assumption) ltac:(assumption) ltac:(lia) Hinput
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(assumption)) as Hb.
   apply huffman_prefix_forall_iff; [repeat rewrite Zlength_replace_Znth; lia|].
@@ -479,7 +479,7 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess.
   pose proof (huffman_residual_charge_bounds__removals_bounds
-    weights_l work_l_2 active x second total n_pre
+    weights_l work_l active x second total n
     ltac:(assumption) ltac:(assumption) ltac:(lia) Hinput
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(assumption)) as Hb.
   apply huffman_prefix_forall_iff; [repeat rewrite Zlength_replace_Znth; lia|].
@@ -502,7 +502,7 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess.
   pose proof (huffman_residual_charge_bounds__removals_bounds
-    weights_l work_l_2 active x second total n_pre
+    weights_l work_l active x second total n
     ltac:(assumption) ltac:(assumption) ltac:(lia) Hinput
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(assumption)) as Hb.
   lia.
@@ -548,9 +548,9 @@ Proof.
     exact Hinput_optimal.
   }
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.full_to_undef_full (&( "work" )) n_pre work_l).
-    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "work" )) n_pre).
-    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "work" )) 0 n_pre 8 ltac:(lia)).
+  - sep_apply_l_atomic (IntArray.full_to_undef_full (&( "work" )) n work_l).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "work" )) n).
+    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "work" )) 0 n 8 ltac:(lia)).
     simpl. replace ((&( "work" )) + 0) with (&( "work" )) by lia. cancel.
   - split_pures; dump_pre_spatial; auto.
 Qed.

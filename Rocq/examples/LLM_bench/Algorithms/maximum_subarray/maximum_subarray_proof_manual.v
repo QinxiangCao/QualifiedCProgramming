@@ -43,14 +43,14 @@ Lemma proof_of_max_sub_array_safety_wit_6_split_goal_1 : max_sub_array_safety_wi
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (input_Znth_bounds l i PreH13 PreH14 ltac:(lia)).
-  entailer!.
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Lemma proof_of_max_sub_array_safety_wit_6_split_goal_2 : max_sub_array_safety_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (input_Znth_bounds l i PreH13 PreH14 ltac:(lia)).
-  entailer!.
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Lemma proof_of_max_sub_array_safety_wit_6 : max_sub_array_safety_wit_6.
@@ -129,7 +129,7 @@ Proof.
   assert (Hsuffix : MaxSuffixSumPrefix l (i + 1) retval).
   { subst retval. apply MaxSuffixSumPrefix_step; try lia; assumption. }
   assert (Hbound : retval <= 1000000000).
-  { eapply (MaxSuffixSumPrefix_upper_bound l (i + 1) retval n_pre); try lia; try exact Hsuffix.
+  { eapply (MaxSuffixSumPrefix_upper_bound l (i + 1) retval n); try lia; try exact Hsuffix.
     intros k Hk. pose proof (input_Znth_bounds l k PreH15 PreH16 ltac:(lia)); lia. }
   subst retval_2; unfold max_Z; apply Z.max_lub; lia.
 Qed.
@@ -148,7 +148,7 @@ Proof.
   assert (Hsuffix : MaxSuffixSumPrefix l (i + 1) retval).
   { subst retval. apply MaxSuffixSumPrefix_step; try lia; assumption. }
   assert (Hbound : retval <= 1000000000).
-  { eapply (MaxSuffixSumPrefix_upper_bound l (i + 1) retval n_pre); try lia; try exact Hsuffix.
+  { eapply (MaxSuffixSumPrefix_upper_bound l (i + 1) retval n); try lia; try exact Hsuffix.
     intros k Hk. pose proof (input_Znth_bounds l k PreH15 PreH16 ltac:(lia)); lia. }
   exact Hbound.
 Qed.
@@ -176,7 +176,7 @@ Qed.
 Lemma proof_of_max_sub_array_return_wit_1_split_goal_1 : max_sub_array_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (i = n_pre) by lia. subst i; assumption.
+  assert (i = n) by lia. subst i; assumption.
 Qed.
 
 Lemma proof_of_max_sub_array_return_wit_1 : max_sub_array_return_wit_1.

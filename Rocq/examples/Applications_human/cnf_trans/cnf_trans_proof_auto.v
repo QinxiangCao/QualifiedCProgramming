@@ -34,13 +34,7 @@ Proof. Admitted.
 Lemma proof_of_clause_gen_unary_safety_wit_9 : clause_gen_unary_safety_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_unary_partial_solve_wit_1_pure : clause_gen_unary_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_unary_partial_solve_wit_1 : clause_gen_unary_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_unary_partial_solve_wit_2_pure : clause_gen_unary_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_unary_partial_solve_wit_2 : clause_gen_unary_partial_solve_wit_2.
@@ -472,25 +466,13 @@ Proof. Admitted.
 Lemma proof_of_clause_gen_binary_safety_wit_136 : clause_gen_binary_safety_wit_136.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_1_pure : clause_gen_binary_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_1 : clause_gen_binary_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_2_pure : clause_gen_binary_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_2 : clause_gen_binary_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_3_pure : clause_gen_binary_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_3 : clause_gen_binary_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_4_pure : clause_gen_binary_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_4 : clause_gen_binary_partial_solve_wit_4.
@@ -733,133 +715,67 @@ Proof. Admitted.
 Lemma proof_of_clause_gen_binary_partial_solve_wit_83 : clause_gen_binary_partial_solve_wit_83.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_84_pure : clause_gen_binary_partial_solve_wit_84_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_84 : clause_gen_binary_partial_solve_wit_84.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_85_pure : clause_gen_binary_partial_solve_wit_85_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_85 : clause_gen_binary_partial_solve_wit_85.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_86_pure : clause_gen_binary_partial_solve_wit_86_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_86 : clause_gen_binary_partial_solve_wit_86.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_87_pure : clause_gen_binary_partial_solve_wit_87_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_87 : clause_gen_binary_partial_solve_wit_87.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_88_pure : clause_gen_binary_partial_solve_wit_88_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_88 : clause_gen_binary_partial_solve_wit_88.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_89_pure : clause_gen_binary_partial_solve_wit_89_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_89 : clause_gen_binary_partial_solve_wit_89.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_90_pure : clause_gen_binary_partial_solve_wit_90_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_90 : clause_gen_binary_partial_solve_wit_90.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_91_pure : clause_gen_binary_partial_solve_wit_91_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_91 : clause_gen_binary_partial_solve_wit_91.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_92_pure : clause_gen_binary_partial_solve_wit_92_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_92 : clause_gen_binary_partial_solve_wit_92.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_93_pure : clause_gen_binary_partial_solve_wit_93_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_93 : clause_gen_binary_partial_solve_wit_93.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_94_pure : clause_gen_binary_partial_solve_wit_94_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_94 : clause_gen_binary_partial_solve_wit_94.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_95_pure : clause_gen_binary_partial_solve_wit_95_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_95 : clause_gen_binary_partial_solve_wit_95.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_96_pure : clause_gen_binary_partial_solve_wit_96_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_96 : clause_gen_binary_partial_solve_wit_96.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_97_pure : clause_gen_binary_partial_solve_wit_97_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_97 : clause_gen_binary_partial_solve_wit_97.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_98_pure : clause_gen_binary_partial_solve_wit_98_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_98 : clause_gen_binary_partial_solve_wit_98.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_99_pure : clause_gen_binary_partial_solve_wit_99_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_99 : clause_gen_binary_partial_solve_wit_99.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_100_pure : clause_gen_binary_partial_solve_wit_100_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_100 : clause_gen_binary_partial_solve_wit_100.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_101_pure : clause_gen_binary_partial_solve_wit_101_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_101 : clause_gen_binary_partial_solve_wit_101.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_102_pure : clause_gen_binary_partial_solve_wit_102_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_102 : clause_gen_binary_partial_solve_wit_102.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_103_pure : clause_gen_binary_partial_solve_wit_103_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_103 : clause_gen_binary_partial_solve_wit_103.
 Proof. Admitted.
 
-Lemma proof_of_clause_gen_binary_partial_solve_wit_104_pure : clause_gen_binary_partial_solve_wit_104_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_gen_binary_partial_solve_wit_104 : clause_gen_binary_partial_solve_wit_104.
-Proof. Admitted.
-
-Lemma proof_of_clause_gen_binary_partial_solve_wit_105_pure : clause_gen_binary_partial_solve_wit_105_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_gen_binary_partial_solve_wit_105 : clause_gen_binary_partial_solve_wit_105.
@@ -892,64 +808,37 @@ Proof. Admitted.
 Lemma proof_of_prop2cnf_entail_wit_1 : prop2cnf_entail_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_1 : prop2cnf_partial_solve_wit_1.
+Lemma proof_of_prop2cnf_entail_wit_3 : prop2cnf_entail_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_2_pure : prop2cnf_partial_solve_wit_2_pure.
+Lemma proof_of_prop2cnf_partial_solve_wit_1 : prop2cnf_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_2 : prop2cnf_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_3_pure : prop2cnf_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_3 : prop2cnf_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_4_pure : prop2cnf_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_4 : prop2cnf_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_5_pure : prop2cnf_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_5 : prop2cnf_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_6_pure : prop2cnf_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_6 : prop2cnf_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_7_pure : prop2cnf_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_7 : prop2cnf_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_8_pure : prop2cnf_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_8 : prop2cnf_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_9_pure : prop2cnf_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_9 : prop2cnf_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_10_pure : prop2cnf_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_10 : prop2cnf_partial_solve_wit_10.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_11_pure : prop2cnf_partial_solve_wit_11_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_11 : prop2cnf_partial_solve_wit_11.
@@ -958,37 +847,19 @@ Proof. Admitted.
 Lemma proof_of_prop2cnf_partial_solve_wit_12 : prop2cnf_partial_solve_wit_12.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_13_pure : prop2cnf_partial_solve_wit_13_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_13 : prop2cnf_partial_solve_wit_13.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_14_pure : prop2cnf_partial_solve_wit_14_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_14 : prop2cnf_partial_solve_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_15_pure : prop2cnf_partial_solve_wit_15_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_15 : prop2cnf_partial_solve_wit_15.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_16_pure : prop2cnf_partial_solve_wit_16_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_16 : prop2cnf_partial_solve_wit_16.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_17_pure : prop2cnf_partial_solve_wit_17_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_17 : prop2cnf_partial_solve_wit_17.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_18_pure : prop2cnf_partial_solve_wit_18_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_18 : prop2cnf_partial_solve_wit_18.
@@ -997,37 +868,19 @@ Proof. Admitted.
 Lemma proof_of_prop2cnf_partial_solve_wit_19 : prop2cnf_partial_solve_wit_19.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_20_pure : prop2cnf_partial_solve_wit_20_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_20 : prop2cnf_partial_solve_wit_20.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_21_pure : prop2cnf_partial_solve_wit_21_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_21 : prop2cnf_partial_solve_wit_21.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_22_pure : prop2cnf_partial_solve_wit_22_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_22 : prop2cnf_partial_solve_wit_22.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_23_pure : prop2cnf_partial_solve_wit_23_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_23 : prop2cnf_partial_solve_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_24_pure : prop2cnf_partial_solve_wit_24_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_24 : prop2cnf_partial_solve_wit_24.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_25_pure : prop2cnf_partial_solve_wit_25_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_25 : prop2cnf_partial_solve_wit_25.
@@ -1036,49 +889,25 @@ Proof. Admitted.
 Lemma proof_of_prop2cnf_partial_solve_wit_26 : prop2cnf_partial_solve_wit_26.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_27_pure : prop2cnf_partial_solve_wit_27_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_27 : prop2cnf_partial_solve_wit_27.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_28_pure : prop2cnf_partial_solve_wit_28_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_28 : prop2cnf_partial_solve_wit_28.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_29_pure : prop2cnf_partial_solve_wit_29_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_29 : prop2cnf_partial_solve_wit_29.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_30_pure : prop2cnf_partial_solve_wit_30_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_30 : prop2cnf_partial_solve_wit_30.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_31_pure : prop2cnf_partial_solve_wit_31_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_31 : prop2cnf_partial_solve_wit_31.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_32_pure : prop2cnf_partial_solve_wit_32_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_32 : prop2cnf_partial_solve_wit_32.
 Proof. Admitted.
 
-Lemma proof_of_prop2cnf_partial_solve_wit_33_pure : prop2cnf_partial_solve_wit_33_pure.
-Proof. Admitted.
-
 Lemma proof_of_prop2cnf_partial_solve_wit_33 : prop2cnf_partial_solve_wit_33.
-Proof. Admitted.
-
-Lemma proof_of_prop2cnf_partial_solve_wit_34_pure : prop2cnf_partial_solve_wit_34_pure.
 Proof. Admitted.
 
 Lemma proof_of_prop2cnf_partial_solve_wit_34 : prop2cnf_partial_solve_wit_34.

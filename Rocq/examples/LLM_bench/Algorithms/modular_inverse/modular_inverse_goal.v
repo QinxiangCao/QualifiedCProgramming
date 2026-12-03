@@ -6,128 +6,126 @@ Local Open Scope sac.
 (*----- Function modular_inverse -----*)
 
 Definition modular_inverse_safety_wit_1 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH2 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (1 < modulus_pre)) (PreH4 : (0 < a_pre)) (PreH5 : (a_pre < modulus_pre)) (PreH6 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : (retval = (Zgcd (a) (modulus)))) (PreH2 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH3 : (1 < modulus)) (PreH4 : (0 < a)) (PreH5 : (a < modulus)) (PreH6 : ((Zgcd (a) (modulus)) = 1)),
   ((( &( "inverse" ) )) # Int  |->_)
   **  ((( &( "x" ) )) # Int  |-> x_v)
   **  ((( &( "y" ) )) # Int  |-> y_v)
   **  ((( &( "g" ) )) # Int  |-> retval)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
-  “ ((x_v <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ ((x_v <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_inverse_safety_wit_2 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH2 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (1 < modulus_pre)) (PreH4 : (0 < a_pre)) (PreH5 : (a_pre < modulus_pre)) (PreH6 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
-  ((( &( "inverse" ) )) # Int  |-> (x_v % ( modulus_pre ) ))
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : (retval = (Zgcd (a) (modulus)))) (PreH2 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH3 : (1 < modulus)) (PreH4 : (0 < a)) (PreH5 : (a < modulus)) (PreH6 : ((Zgcd (a) (modulus)) = 1)),
+  ((( &( "inverse" ) )) # Int  |-> (x_v % ( modulus ) ))
   **  ((( &( "x" ) )) # Int  |-> x_v)
   **  ((( &( "y" ) )) # Int  |-> y_v)
   **  ((( &( "g" ) )) # Int  |-> retval)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition modular_inverse_safety_wit_3 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) < 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
-  ((( &( "inverse" ) )) # Int  |-> (x_v % ( modulus_pre ) ))
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) < 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
+  ((( &( "inverse" ) )) # Int  |-> (x_v % ( modulus ) ))
   **  ((( &( "x" ) )) # Int  |-> x_v)
   **  ((( &( "y" ) )) # Int  |-> y_v)
   **  ((( &( "g" ) )) # Int  |-> retval)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
-  “ (((x_v % ( modulus_pre ) ) + modulus_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((x_v % ( modulus_pre ) ) + modulus_pre )) ”
+  “ (((x_v % ( modulus ) ) + modulus ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((x_v % ( modulus ) ) + modulus )) ”
 .
 
 Definition modular_inverse_return_wit_1 :=
 (
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) < 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) < 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (0 <= ((x_v % ( modulus_pre ) ) + modulus_pre )) ”
-  &&  “ (((x_v % ( modulus_pre ) ) + modulus_pre ) < modulus_pre) ”
-  &&  “ (ModularInverse a_pre modulus_pre ((x_v % ( modulus_pre ) ) + modulus_pre ) ) ”
+  “ (0 <= ((x_v % ( modulus ) ) + modulus )) ”
+  &&  “ (((x_v % ( modulus ) ) + modulus ) < modulus) ”
+  &&  “ (ModularInverse a modulus ((x_v % ( modulus ) ) + modulus ) ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) < 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) < 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (ModularInverse a_pre modulus_pre ((x_v % ( modulus_pre ) ) + modulus_pre ) ) ”
-  &&  “ (0 <= ((x_v % ( modulus_pre ) ) + modulus_pre )) ”
+  “ (ModularInverse a modulus ((x_v % ( modulus ) ) + modulus ) ) ”
+  &&  “ (0 <= ((x_v % ( modulus ) ) + modulus )) ”
   &&  emp
 ).
 
 Definition modular_inverse_return_wit_1_split_goal_1 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) < 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
-  (ModularInverse a_pre modulus_pre ((x_v % ( modulus_pre ) ) + modulus_pre ) )
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) < 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
+  (ModularInverse a modulus ((x_v % ( modulus ) ) + modulus ) )
 .
 
 Definition modular_inverse_return_wit_1_split_goal_2 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) < 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
-  (0 <= ((x_v % ( modulus_pre ) ) + modulus_pre ))
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) < 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
+  (0 <= ((x_v % ( modulus ) ) + modulus ))
 .
 
 Definition modular_inverse_return_wit_2 :=
 (
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) >= 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) >= 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (0 <= (x_v % ( modulus_pre ) )) ”
-  &&  “ ((x_v % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (ModularInverse a_pre modulus_pre (x_v % ( modulus_pre ) ) ) ”
+  “ (0 <= (x_v % ( modulus ) )) ”
+  &&  “ ((x_v % ( modulus ) ) < modulus) ”
+  &&  “ (ModularInverse a modulus (x_v % ( modulus ) ) ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) >= 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) >= 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (ModularInverse a_pre modulus_pre (x_v % ( modulus_pre ) ) ) ”
-  &&  “ ((x_v % ( modulus_pre ) ) < modulus_pre) ”
+  “ (ModularInverse a modulus (x_v % ( modulus ) ) ) ”
+  &&  “ ((x_v % ( modulus ) ) < modulus) ”
   &&  emp
 ).
 
 Definition modular_inverse_return_wit_2_split_goal_1 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) >= 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
-  (ModularInverse a_pre modulus_pre (x_v % ( modulus_pre ) ) )
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) >= 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
+  (ModularInverse a modulus (x_v % ( modulus ) ) )
 .
 
 Definition modular_inverse_return_wit_2_split_goal_2 :=
-forall (a_pre: Z) (modulus_pre: Z) (y_v: Z) (x_v: Z) (retval: Z) (PreH1 : ((x_v % ( modulus_pre ) ) >= 0)) (PreH2 : (retval = (Zgcd (a_pre) (modulus_pre)))) (PreH3 : (((a_pre * x_v ) + (modulus_pre * y_v ) ) = (Zgcd (a_pre) (modulus_pre)))) (PreH4 : (1 < modulus_pre)) (PreH5 : (0 < a_pre)) (PreH6 : (a_pre < modulus_pre)) (PreH7 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
-  ((x_v % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (modulus: Z) (retval: Z) (x_v: Z) (y_v: Z)  (PreH1 : ((x_v % ( modulus ) ) >= 0)) (PreH2 : (retval = (Zgcd (a) (modulus)))) (PreH3 : (((a * x_v ) + (modulus * y_v ) ) = (Zgcd (a) (modulus)))) (PreH4 : (1 < modulus)) (PreH5 : (0 < a)) (PreH6 : (a < modulus)) (PreH7 : ((Zgcd (a) (modulus)) = 1)),
+  ((x_v % ( modulus ) ) < modulus)
 .
 
 Definition modular_inverse_partial_solve_wit_1_pure :=
-forall (a_pre: Z) (modulus_pre: Z) (PreH1 : (1 < modulus_pre)) (PreH2 : (0 < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z)  (PreH1 : (1 < modulus)) (PreH2 : (0 < a)) (PreH3 : (a < modulus)) (PreH4 : ((Zgcd (a) (modulus)) = 1)),
   ((( &( "g" ) )) # Int  |->_)
   **  ((( &( "y" ) )) # Int  |->_)
   **  ((( &( "x" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
-  “ (INT_MIN < a_pre) ”
-  &&  “ (INT_MIN < modulus_pre) ”
-  &&  “ (modulus_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
+  “ (modulus <= INT_MAX) ”
+  &&  “ (a <= INT_MAX) ”
 .
 
 Definition modular_inverse_partial_solve_wit_1_aux :=
-forall (a_pre: Z) (modulus_pre: Z) (PreH1 : (1 < modulus_pre)) (PreH2 : (0 < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : ((Zgcd (a_pre) (modulus_pre)) = 1)),
+forall (a: Z) (modulus: Z)  (PreH1 : (1 < modulus)) (PreH2 : (0 < a)) (PreH3 : (a < modulus)) (PreH4 : ((Zgcd (a) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (INT_MIN < a_pre) ”
-  &&  “ (INT_MIN < modulus_pre) ”
-  &&  “ (modulus_pre <= INT_MAX) ”
-  &&  “ (a_pre <= INT_MAX) ”
-  &&  “ (1 < modulus_pre) ”
-  &&  “ (0 < a_pre) ”
-  &&  “ (a_pre < modulus_pre) ”
-  &&  “ ((Zgcd (a_pre) (modulus_pre)) = 1) ”
+  “ (INT_MIN < a) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (INT_MIN < modulus) ”
+  &&  “ (modulus <= INT_MAX) ”
+  &&  “ (1 < modulus) ”
+  &&  “ (0 < a) ”
+  &&  “ (a < modulus) ”
+  &&  “ ((Zgcd (a) (modulus)) = 1) ”
   &&  emp
 .
 

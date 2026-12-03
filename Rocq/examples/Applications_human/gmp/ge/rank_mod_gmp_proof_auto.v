@@ -194,13 +194,7 @@ Proof. Admitted.
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_1 : rank_mod_gmp_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_rank_mod_gmp_partial_solve_wit_2_pure : rank_mod_gmp_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_2 : rank_mod_gmp_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_rank_mod_gmp_partial_solve_wit_3_pure : rank_mod_gmp_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_3 : rank_mod_gmp_partial_solve_wit_3.
@@ -230,9 +224,6 @@ Proof. Admitted.
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_11 : rank_mod_gmp_partial_solve_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_rank_mod_gmp_partial_solve_wit_12_pure : rank_mod_gmp_partial_solve_wit_12_pure.
-Proof. Admitted.
-
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_12 : rank_mod_gmp_partial_solve_wit_12.
 Proof. Admitted.
 
@@ -240,9 +231,6 @@ Lemma proof_of_rank_mod_gmp_partial_solve_wit_13 : rank_mod_gmp_partial_solve_wi
 Proof. Admitted.
 
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_14 : rank_mod_gmp_partial_solve_wit_14.
-Proof. Admitted.
-
-Lemma proof_of_rank_mod_gmp_partial_solve_wit_15_pure : rank_mod_gmp_partial_solve_wit_15_pure.
 Proof. Admitted.
 
 Lemma proof_of_rank_mod_gmp_partial_solve_wit_15 : rank_mod_gmp_partial_solve_wit_15.

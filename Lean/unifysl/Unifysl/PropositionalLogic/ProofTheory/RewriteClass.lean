@@ -282,7 +282,7 @@ instance derivable1s_andp_proper :
       (fun x y : @Language.expr L => x && y) where
   proper := by
     intro x1 x2 hx y1 y2 hy
-    exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) (x1 && y1) x2 y2
+    exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) (x1 && y1) x2 y2
       (derivable1_trans (x1 && y1) x1 x2
         (AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1) x1 y1) hx)
       (derivable1_trans (x1 && y1) y1 y2

@@ -256,6 +256,23 @@ Definition uchar_array_strategy13 :=
       ((UCharArray.full p n l))
       ).
 
+Definition uchar_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((UCharArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((UCharArray.undef_full p n))
+    ).
+
 Definition uchar_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type uchar_array_Strategy_Correct.
   Axiom uchar_array_strategy9_correctness : uchar_array_strategy9.
   Axiom uchar_array_strategy10_correctness : uchar_array_strategy10.
   Axiom uchar_array_strategy13_correctness : uchar_array_strategy13.
+  Axiom uchar_array_strategy104_correctness : uchar_array_strategy104.
   Axiom uchar_array_strategy2_correctness : uchar_array_strategy2.
   Axiom uchar_array_strategy11_correctness : uchar_array_strategy11.
   Axiom uchar_array_strategy31_correctness : uchar_array_strategy31.

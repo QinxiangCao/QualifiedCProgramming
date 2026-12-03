@@ -106,16 +106,10 @@ Proof. Admitted.
 Lemma proof_of_veci_push_partial_solve_wit_1 : veci_push_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_veci_push_partial_solve_wit_2_pure : veci_push_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_veci_push_partial_solve_wit_2 : veci_push_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_veci_push_partial_solve_wit_3 : veci_push_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_veci_push_partial_solve_wit_4_pure : veci_push_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_veci_push_partial_solve_wit_4 : veci_push_partial_solve_wit_4.
@@ -143,9 +137,6 @@ Lemma proof_of_vecp_new_safety_wit_2 : vecp_new_safety_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_vecp_new_partial_solve_wit_1 : vecp_new_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_vecp_new_partial_solve_wit_2_pure : vecp_new_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_vecp_new_partial_solve_wit_2 : vecp_new_partial_solve_wit_2.
@@ -205,16 +196,10 @@ Proof. Admitted.
 Lemma proof_of_vecp_push_partial_solve_wit_1 : vecp_push_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_vecp_push_partial_solve_wit_2_pure : vecp_push_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_vecp_push_partial_solve_wit_2 : vecp_push_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_vecp_push_partial_solve_wit_3 : vecp_push_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_vecp_push_partial_solve_wit_4_pure : vecp_push_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_vecp_push_partial_solve_wit_4 : vecp_push_partial_solve_wit_4.
@@ -265,9 +250,6 @@ Proof. Admitted.
 Lemma proof_of_vecp_remove_partial_solve_wit_3 : vecp_remove_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_vecp_remove_partial_solve_wit_4_pure : vecp_remove_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_vecp_remove_partial_solve_wit_4 : vecp_remove_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -280,16 +262,10 @@ Proof. Admitted.
 Lemma proof_of_vecp_remove_partial_solve_wit_7 : vecp_remove_partial_solve_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_vecp_remove_partial_solve_wit_8_pure : vecp_remove_partial_solve_wit_8_pure.
-Proof. Admitted.
-
 Lemma proof_of_vecp_remove_partial_solve_wit_8 : vecp_remove_partial_solve_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_vecp_remove_partial_solve_wit_9 : vecp_remove_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_vecp_remove_partial_solve_wit_10_pure : vecp_remove_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_vecp_remove_partial_solve_wit_10 : vecp_remove_partial_solve_wit_10.

@@ -18,39 +18,39 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 (*----- Function glibc_slist_clean_iter_back_2 -----*)
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (PreH1 : (range l1_low_level_spec )) (PreH2 : (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1_low_level_spec)) X_low_level_spec )),
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (range l1 )) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1)) X )),
   ((( &( "sum" ) )) # Int  |->_)
   **  ((( &( "node" ) )) # Ptr  |->_)
   **  ((( &( "prev" ) )) # Ptr  |->_)
   **  ((( &( "stop" ) )) # Ptr  |->_)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  (sllseg x_pre 0 l1_low_level_spec )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (sllseg x 0 l1 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_2 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (PreH1 : (range l1_low_level_spec )) (PreH2 : (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1_low_level_spec)) X_low_level_spec )),
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (range l1 )) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1)) X )),
   ((( &( "sum" ) )) # Int  |->_)
   **  ((( &( "node" ) )) # Ptr  |->_)
   **  ((( &( "prev" ) )) # Ptr  |->_)
   **  ((( &( "stop" ) )) # Ptr  |-> 0)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  (sllseg x_pre 0 l1_low_level_spec )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (sllseg x 0 l1 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_3 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z)) (PreH1 : (x_pre <> st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x <> st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "prev" ) )) # Ptr  |->_)
   **  ((( &( "node" ) )) # Ptr  |->_)
   **  ((( &( "stop" ) )) # Ptr  |-> st)
   **  ((( &( "sum" ) )) # Int  |-> s)
-  **  (sllseg x_pre st l1_1 )
+  **  (sllseg x st l1_1 )
   **  (sll st ldone )
 |--
   “ (0 <= INT_MAX) ”
@@ -59,13 +59,13 @@ forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (un
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_4 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (y = st)) (PreH2 : (l2_1 = (cons (v) (lrest)))) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (x_pre <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range (app (lpre) (l2_1)) )) (PreH9 : (range l1_low_level_spec )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (y = st)) (PreH2 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH3 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH4 : (node <> 0)) (PreH5 : (x <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range ((@app Z) (lpre) (l2_1)) )) (PreH9 : (range l1 )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
   **  ((( &( "stop" ) )) # Ptr  |-> st)
   **  ((( &( "sum" ) )) # Int  |-> s)
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
@@ -75,13 +75,13 @@ forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (un
   &&  “ ((INT_MIN) <= (s + v )) ”
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (y = st)) (PreH2 : (l2_1 = (cons (v) (lrest)))) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (x_pre <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range (app (lpre) (l2_1)) )) (PreH9 : (range l1_low_level_spec )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (y = st)) (PreH2 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH3 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH4 : (node <> 0)) (PreH5 : (x <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range ((@app Z) (lpre) (l2_1)) )) (PreH9 : (range l1 )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
   **  ((( &( "stop" ) )) # Ptr  |-> st)
   **  ((( &( "sum" ) )) # Int  |-> s)
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
@@ -92,13 +92,13 @@ forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (un
 ).
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_4_split_goal_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (y = st)) (PreH2 : (l2_1 = (cons (v) (lrest)))) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (x_pre <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range (app (lpre) (l2_1)) )) (PreH9 : (range l1_low_level_spec )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (y = st)) (PreH2 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH3 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH4 : (node <> 0)) (PreH5 : (x <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range ((@app Z) (lpre) (l2_1)) )) (PreH9 : (range l1 )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
   **  ((( &( "stop" ) )) # Ptr  |-> st)
   **  ((( &( "sum" ) )) # Int  |-> s)
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
@@ -108,13 +108,13 @@ forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (un
 .
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_4_split_goal_2 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (y = st)) (PreH2 : (l2_1 = (cons (v) (lrest)))) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (x_pre <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range (app (lpre) (l2_1)) )) (PreH9 : (range l1_low_level_spec )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (y = st)) (PreH2 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH3 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH4 : (node <> 0)) (PreH5 : (x <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range ((@app Z) (lpre) (l2_1)) )) (PreH9 : (range l1 )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
   **  ((( &( "stop" ) )) # Ptr  |-> st)
   **  ((( &( "sum" ) )) # Int  |-> s)
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
@@ -124,13 +124,13 @@ forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (un
 .
 
 Definition glibc_slist_clean_iter_back_2_safety_wit_5 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (y = st)) (PreH2 : (l2_1 = (cons (v) (lrest)))) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (x_pre <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range (app (lpre) (l2_1)) )) (PreH9 : (range l1_low_level_spec )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (y = st)) (PreH2 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH3 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH4 : (node <> 0)) (PreH5 : (x <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range ((@app Z) (lpre) (l2_1)) )) (PreH9 : (range l1 )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
   **  ((( &( "stop" ) )) # Ptr  |-> node)
   **  ((( &( "sum" ) )) # Int  |-> (s + v ))
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
@@ -142,266 +142,238 @@ forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (un
 
 Definition glibc_slist_clean_iter_back_2_entail_wit_1 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (PreH1 : (range l1_low_level_spec )) (PreH2 : (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1_low_level_spec)) X_low_level_spec )),
-  (sllseg x_pre 0 l1_low_level_spec )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (range l1 )) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1)) X )),
+  (sllseg x 0 l1 )
 |--
-  EX (l1_1: (@list Z)) (ldone: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (0))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec ) ”
+  EX (l1_1: (@list Z))  (ldone: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (0))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X ) ”
   &&  “ (range l1_1 ) ”
   &&  “ ((INT_MIN) <= 0) ”
   &&  “ (0 <= INT_MAX) ”
-  &&  “ (range l1_low_level_spec ) ”
-  &&  (sllseg x_pre 0 l1_1 )
+  &&  “ (range l1 ) ”
+  &&  (sllseg x 0 l1_1 )
   **  (sll 0 ldone )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (PreH1 : (range l1_low_level_spec )) (PreH2 : (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1_low_level_spec)) X_low_level_spec )),
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z))  (PreH1 : (range l1 )) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1)) X )),
   TT && emp 
 |--
-  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_low_level_spec) (0))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_low_level_spec) ((@nil Z))))))) X_low_level_spec ) ”
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1) (0))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1) ((@nil Z))))))) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_iter_back_2_entail_wit_1_split_goal_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (PreH1 : (range l1_low_level_spec )) (PreH2 : (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1_low_level_spec)) X_low_level_spec )),
-  (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_low_level_spec) (0))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_low_level_spec) ((@nil Z))))))) X_low_level_spec )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z))  (PreH1 : (range l1 )) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1)) X )),
+  ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1) (0))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1) ((@nil Z))))))) X )
 .
 
 Definition glibc_slist_clean_iter_back_2_entail_wit_2 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone_2: (@list Z)) (PreH1 : (x_pre <> st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone_2)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  (sllseg x_pre st l1_1 )
-  **  (sll st ldone_2 )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x <> st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  (sllseg x st l1_1 )
+  **  (sll st ldone )
 |--
-  EX (y: Z) (ldone: (@list Z)) (lpre: (@list Z)) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)),
-  “ (l2_1 = (cons (v) (lrest))) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec ) ”
-  &&  “ (x_pre <> 0) ”
-  &&  “ (x_pre <> st) ”
+  EX (lpre: (@list Z))  (l2_1: (@list Z))  (ldone_2: (@list Z))  (y: Z)  (v: Z)  (lrest: (@list Z)) ,
+  “ (l2_1 = ((@cons Z) (v) (lrest))) ”
+  &&  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone_2))) (((@app Z) (lpre) (l2_1))) (s)))) X ) ”
+  &&  “ (x <> 0) ”
+  &&  “ (x <> st) ”
   &&  “ (range lpre ) ”
   &&  “ (range l2_1 ) ”
-  &&  “ (range (app (lpre) (l2_1)) ) ”
-  &&  “ (range l1_low_level_spec ) ”
+  &&  “ (range ((@app Z) (lpre) (l2_1)) ) ”
+  &&  “ (range l1 ) ”
   &&  “ ((INT_MIN) <= s) ”
   &&  “ (s <= INT_MAX) ”
-  &&  “ (glibc_slist_clean_iter_back_2_prev_case 0 lpre x_pre x_pre ) ”
-  &&  (sllseg x_pre x_pre lpre )
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> v)
+  &&  “ (glibc_slist_clean_iter_back_2_prev_case 0 lpre x x ) ”
+  &&  (sllseg x x lpre )
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
-  **  (sll st ldone )
+  **  (sll st ldone_2 )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone_2: (@list Z)) (PreH1 : (x_pre <> st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone_2)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  (sllseg x_pre st l1_1 )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x <> st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  (sllseg x st l1_1 )
 |--
-  EX (y: Z) (v: Z) (lrest: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 ((cons (v) (lrest))) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app ((@nil Z)) ((cons (v) (lrest))))) (ldone_2))) ((app ((@nil Z)) ((cons (v) (lrest))))) (s)))) X_low_level_spec ) ”
-  &&  “ (x_pre <> 0) ”
-  &&  “ (x_pre <> st) ”
+  EX (y: Z)  (v: Z)  (lrest: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (((@cons Z) (v) (lrest))) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) ((@nil Z)) (((@cons Z) (v) (lrest))))) (ldone))) (((@app Z) ((@nil Z)) (((@cons Z) (v) (lrest))))) (s)))) X ) ”
+  &&  “ (x <> 0) ”
+  &&  “ (x <> st) ”
   &&  “ (range (@nil Z) ) ”
-  &&  “ (range (cons (v) (lrest)) ) ”
-  &&  “ (range (app ((@nil Z)) ((cons (v) (lrest)))) ) ”
-  &&  “ (range l1_low_level_spec ) ”
+  &&  “ (range ((@cons Z) (v) (lrest)) ) ”
+  &&  “ (range ((@app Z) ((@nil Z)) (((@cons Z) (v) (lrest)))) ) ”
+  &&  “ (range l1 ) ”
   &&  “ ((INT_MIN) <= s) ”
   &&  “ (s <= INT_MAX) ”
-  &&  “ (glibc_slist_clean_iter_back_2_prev_case 0 (@nil Z) x_pre x_pre ) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> v)
+  &&  “ (glibc_slist_clean_iter_back_2_prev_case 0 (@nil Z) x x ) ”
+  &&  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
 ).
 
 Definition glibc_slist_clean_iter_back_2_entail_wit_3 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y_2: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre_2: (@list Z)) (s: Z) (v_2: Z) (lrest_2: (@list Z)) (l2_1_2: (@list Z)) (PreH1 : (y_2 <> st)) (PreH2 : (l2_1_2 = (cons (v_2) (lrest_2)))) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1_2) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre_2) (l2_1_2))) (ldone_2))) ((app (lpre_2) (l2_1_2))) (s)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (x_pre <> st)) (PreH6 : (range lpre_2 )) (PreH7 : (range l2_1_2 )) (PreH8 : (range (app (lpre_2) (l2_1_2)) )) (PreH9 : (range l1_low_level_spec )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre_2 node x_pre )),
-  (sllseg x_pre node lpre_2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  (sllseg y_2 st lrest_2 )
-  **  (sll st ldone_2 )
-|--
-  EX (y: Z) (ldone: (@list Z)) (lpre: (@list Z)) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)),
-  “ (l2_1 = (cons (v) (lrest))) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec ) ”
-  &&  “ (y_2 <> 0) ”
-  &&  “ (x_pre <> st) ”
-  &&  “ (range lpre ) ”
-  &&  “ (range l2_1 ) ”
-  &&  “ (range (app (lpre) (l2_1)) ) ”
-  &&  “ (range l1_low_level_spec ) ”
-  &&  “ ((INT_MIN) <= s) ”
-  &&  “ (s <= INT_MAX) ”
-  &&  “ (glibc_slist_clean_iter_back_2_prev_case node lpre y_2 x_pre ) ”
-  &&  (sllseg x_pre y_2 lpre )
-  **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> v)
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (y <> st)) (PreH2 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH3 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH4 : (node <> 0)) (PreH5 : (x <> st)) (PreH6 : (range lpre )) (PreH7 : (range l2_1 )) (PreH8 : (range ((@app Z) (lpre) (l2_1)) )) (PreH9 : (range l1 )) (PreH10 : ((INT_MIN) <= s)) (PreH11 : (s <= INT_MAX)) (PreH12 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  (sllseg x node lpre )
+  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
   **  (sll st ldone )
-) \/
-(
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y_2: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre_2: (@list Z)) (s: Z) (v_2: Z) (lrest_2: (@list Z)) (l2_1_2: (@list Z)) (PreH1 : (v_2 <= INT_MAX)) (PreH2 : (v_2 >= INT_MIN)) (PreH3 : (y_2 <> st)) (PreH4 : (l2_1_2 = (cons (v_2) (lrest_2)))) (PreH5 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1_2) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre_2) (l2_1_2))) (ldone_2))) ((app (lpre_2) (l2_1_2))) (s)))) X_low_level_spec )) (PreH6 : (node <> 0)) (PreH7 : (x_pre <> st)) (PreH8 : (range lpre_2 )) (PreH9 : (range l2_1_2 )) (PreH10 : (range (app (lpre_2) (l2_1_2)) )) (PreH11 : (range l1_low_level_spec )) (PreH12 : ((INT_MIN) <= s)) (PreH13 : (s <= INT_MAX)) (PreH14 : (glibc_slist_clean_iter_back_2_prev_case p lpre_2 node x_pre )),
-  (sllseg x_pre node lpre_2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  (sllseg y_2 st lrest_2 )
 |--
-  EX (y: Z) (lpre: (@list Z)) (v: Z) (lrest: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 ((cons (v) (lrest))) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) ((cons (v) (lrest))))) (ldone_2))) ((app (lpre) ((cons (v) (lrest))))) (s)))) X_low_level_spec ) ”
-  &&  “ (y_2 <> 0) ”
-  &&  “ (x_pre <> st) ”
-  &&  “ (range lpre ) ”
-  &&  “ (range (cons (v) (lrest)) ) ”
-  &&  “ (range (app (lpre) ((cons (v) (lrest)))) ) ”
-  &&  “ (range l1_low_level_spec ) ”
+  EX (lpre_2: (@list Z))  (l2_1_2: (@list Z))  (ldone_2: (@list Z))  (y_2: Z)  (v_2: Z)  (lrest_2: (@list Z)) ,
+  “ (l2_1_2 = ((@cons Z) (v_2) (lrest_2))) ”
+  &&  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1_2) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre_2) (l2_1_2))) (ldone_2))) (((@app Z) (lpre_2) (l2_1_2))) (s)))) X ) ”
+  &&  “ (y <> 0) ”
+  &&  “ (x <> st) ”
+  &&  “ (range lpre_2 ) ”
+  &&  “ (range l2_1_2 ) ”
+  &&  “ (range ((@app Z) (lpre_2) (l2_1_2)) ) ”
+  &&  “ (range l1 ) ”
   &&  “ ((INT_MIN) <= s) ”
   &&  “ (s <= INT_MAX) ”
-  &&  “ (glibc_slist_clean_iter_back_2_prev_case node lpre y_2 x_pre ) ”
-  &&  (sllseg x_pre y_2 lpre )
-  **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> v)
+  &&  “ (glibc_slist_clean_iter_back_2_prev_case node lpre_2 y x ) ”
+  &&  (sllseg x y lpre_2 )
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  (sllseg y_2 st lrest_2 )
+  **  (sll st ldone_2 )
+) \/
+(
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (y <> st)) (PreH4 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH5 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH6 : (node <> 0)) (PreH7 : (x <> st)) (PreH8 : (range lpre )) (PreH9 : (range l2_1 )) (PreH10 : (range ((@app Z) (lpre) (l2_1)) )) (PreH11 : (range l1 )) (PreH12 : ((INT_MIN) <= s)) (PreH13 : (s <= INT_MAX)) (PreH14 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  (sllseg x node lpre )
+  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
+|--
+  EX (lpre_2: (@list Z))  (y_2: Z)  (v_2: Z)  (lrest_2: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (((@cons Z) (v_2) (lrest_2))) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre_2) (((@cons Z) (v_2) (lrest_2))))) (ldone))) (((@app Z) (lpre_2) (((@cons Z) (v_2) (lrest_2))))) (s)))) X ) ”
+  &&  “ (y <> 0) ”
+  &&  “ (x <> st) ”
+  &&  “ (range lpre_2 ) ”
+  &&  “ (range ((@cons Z) (v_2) (lrest_2)) ) ”
+  &&  “ (range ((@app Z) (lpre_2) (((@cons Z) (v_2) (lrest_2)))) ) ”
+  &&  “ (range l1 ) ”
+  &&  “ ((INT_MIN) <= s) ”
+  &&  “ (s <= INT_MAX) ”
+  &&  “ (glibc_slist_clean_iter_back_2_prev_case node lpre_2 y x ) ”
+  &&  (sllseg x y lpre_2 )
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  (sllseg y_2 st lrest_2 )
 ).
 
 Definition glibc_slist_clean_iter_back_2_entail_wit_4 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p = 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (p = 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH4 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH5 : (node <> 0)) (PreH6 : (x <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range ((@app Z) (lpre) (l2_1)) )) (PreH10 : (range l1 )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
   ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
   **  ((( &( "stop" ) )) # Ptr  |-> node)
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
-  **  (sll st ldone_2 )
+  **  (sll st ldone )
 |--
-  EX (v_2: Z) (ldone: (@list Z)),
-  “ (safeExec ATrue (return ((maketuple ((cons (v_2) (ldone))) ((s + v ))))) X_low_level_spec ) ”
-  &&  “ (x_pre <> 0) ”
-  &&  ((( &( "node" ) )) # Ptr  |-> x_pre)
+  EX (ldone_2: (@list Z))  (v_2: Z) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (((@cons Z) (v_2) (ldone_2))) ((s + v ))))) X ) ”
+  &&  “ (x <> 0) ”
+  &&  ((( &( "node" ) )) # Ptr  |-> x)
   **  ((( &( "prev" ) )) # Ptr  |-> 0)
-  **  ((( &( "stop" ) )) # Ptr  |-> x_pre)
-  **  (sll x_pre (cons (v_2) (ldone)) )
+  **  ((( &( "stop" ) )) # Ptr  |-> x)
+  **  (sll x ((@cons Z) (v_2) (ldone_2)) )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (p = 0)) (PreH4 : (y = st)) (PreH5 : (l2_1 = (cons (v) (lrest)))) (PreH6 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH7 : (node <> 0)) (PreH8 : (x_pre <> st)) (PreH9 : (range lpre )) (PreH10 : (range l2_1 )) (PreH11 : (range (app (lpre) (l2_1)) )) (PreH12 : (range l1_low_level_spec )) (PreH13 : ((INT_MIN) <= s)) (PreH14 : (s <= INT_MAX)) (PreH15 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  (sllseg x_pre node lpre )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (p = 0)) (PreH4 : (y = st)) (PreH5 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH6 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH7 : (node <> 0)) (PreH8 : (x <> st)) (PreH9 : (range lpre )) (PreH10 : (range l2_1 )) (PreH11 : (range ((@app Z) (lpre) (l2_1)) )) (PreH12 : (range l1 )) (PreH13 : ((INT_MIN) <= s)) (PreH14 : (s <= INT_MAX)) (PreH15 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
+  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
-  **  (sll st ldone_2 )
+  **  (sll st ldone )
 |--
-  EX (y_2: Z) (v_2: Z) (ldone: (@list Z)),
-  “ (x_pre <> 0) ”
+  EX (ldone_2: (@list Z))  (v_2: Z)  (y_2: Z) ,
+  “ (x <> 0) ”
   &&  “ (p = 0) ”
-  &&  “ (node = x_pre) ”
-  &&  “ (safeExec ATrue (return ((maketuple ((cons (v_2) (ldone))) ((s + v ))))) X_low_level_spec ) ”
-  &&  “ (x_pre <> 0) ”
-  &&  (sll y_2 ldone )
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  &&  “ (node = x) ”
+  &&  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (((@cons Z) (v_2) (ldone_2))) ((s + v ))))) X ) ”
+  &&  “ (x <> 0) ”
+  &&  (sll y_2 ldone_2 )
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> v_2)
 ).
 
 Definition glibc_slist_clean_iter_back_2_entail_wit_5 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH4 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH5 : (node <> 0)) (PreH6 : (x <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range ((@app Z) (lpre) (l2_1)) )) (PreH10 : (range l1 )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
   ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "prev" ) )) # Ptr  |-> p)
-  **  (sllseg x_pre node lpre )
+  **  (sllseg x node lpre )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  (sllseg y st lrest )
-  **  (sll st ldone_2 )
+  **  (sll st ldone )
 |--
-  EX (l1_1: (@list Z)) (ldone: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) ((s + v )))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec ) ”
+  EX (l1_1: (@list Z))  (ldone_2: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) ((s + v )))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone_2)))))) X ) ”
   &&  “ (range l1_1 ) ”
   &&  “ ((INT_MIN) <= (s + v )) ”
   &&  “ ((s + v ) <= INT_MAX) ”
-  &&  “ (range l1_low_level_spec ) ”
+  &&  “ (range l1 ) ”
   &&  ((( &( "prev" ) )) # Ptr  |->_)
   **  ((( &( "node" ) )) # Ptr  |->_)
-  **  (sllseg x_pre node l1_1 )
-  **  (sll node ldone )
+  **  (sllseg x node l1_1 )
+  **  (sll node ldone_2 )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (p: Z) (st: Z) (s: Z) (lpre: (@list Z)) (l2_1: (@list Z)) (ldone: (@list Z)) (y: Z) (v: Z) (lrest: (@list Z)) (node: Z)  (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = ((@cons Z) (v) (lrest)))) (PreH4 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont (((@app Z) (((@app Z) (lpre) (l2_1))) (ldone))) (((@app Z) (lpre) (l2_1))) (s)))) X )) (PreH5 : (node <> 0)) (PreH6 : (x <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range ((@app Z) (lpre) (l2_1)) )) (PreH10 : (range l1 )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x )),
   (sllseg y st lrest )
 |--
-  “ ((s + v ) <= INT_MAX) ”
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (lpre) ((s + v )))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (lpre) (((@cons Z) (v) (ldone)))))))) X ) ”
   &&  “ ((INT_MIN) <= (s + v )) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (lpre) ((s + v )))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (lpre) ((cons (v) (ldone_2)))))))) X_low_level_spec ) ”
+  &&  “ ((s + v ) <= INT_MAX) ”
   &&  emp
 ).
 
-Definition glibc_slist_clean_iter_back_2_entail_wit_5_split_goal_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  (sllseg y st lrest )
-|--
-  “ ((s + v ) <= INT_MAX) ”
-.
-
-Definition glibc_slist_clean_iter_back_2_entail_wit_5_split_goal_2 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  (sllseg y st lrest )
-|--
-  “ ((INT_MIN) <= (s + v )) ”
-.
-
-Definition glibc_slist_clean_iter_back_2_entail_wit_5_split_goal_3 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  (sllseg y st lrest )
-|--
-  “ (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (lpre) ((s + v )))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (lpre) ((cons (v) (ldone_2)))))))) X_low_level_spec ) ”
-.
-
-Definition glibc_slist_clean_iter_back_2_entail_wit_5_split_goal_spatial :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (y: Z) (p: Z) (st: Z) (node: Z) (ldone_2: (@list Z)) (lpre: (@list Z)) (s: Z) (v: Z) (lrest: (@list Z)) (l2_1: (@list Z)) (PreH1 : (p <> 0)) (PreH2 : (y = st)) (PreH3 : (l2_1 = (cons (v) (lrest)))) (PreH4 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop2 (l2_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop2_cont ((app ((app (lpre) (l2_1))) (ldone_2))) ((app (lpre) (l2_1))) (s)))) X_low_level_spec )) (PreH5 : (node <> 0)) (PreH6 : (x_pre <> st)) (PreH7 : (range lpre )) (PreH8 : (range l2_1 )) (PreH9 : (range (app (lpre) (l2_1)) )) (PreH10 : (range l1_low_level_spec )) (PreH11 : ((INT_MIN) <= s)) (PreH12 : (s <= INT_MAX)) (PreH13 : (glibc_slist_clean_iter_back_2_prev_case p lpre node x_pre )),
-  (sllseg y st lrest )
-|--
-  TT && emp 
-.
-
 Definition glibc_slist_clean_iter_back_2_return_wit_1 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z)) (PreH1 : (x_pre = st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  (sllseg x_pre st l1_1 )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x = st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  (sllseg x st l1_1 )
   **  (sll st ldone )
 |--
-  EX (l2: (@list Z)) (r: Z),
-  “ (safeExec ATrue (return ((maketuple (l2) (r)))) X_low_level_spec ) ”
+  EX (l2: (@list Z))  (r: Z) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (l2) (r)))) X ) ”
   &&  “ (s = r) ”
-  &&  (sll x_pre l2 )
+  &&  (sll x l2 )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z)) (PreH1 : (x_pre = st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  (sllseg x_pre st l1_1 )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x = st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  (sllseg x st l1_1 )
 |--
-  “ (safeExec ATrue (return ((maketuple (ldone) (s)))) X_low_level_spec ) ”
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (ldone) (s)))) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_iter_back_2_return_wit_1_split_goal_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z)) (PreH1 : (x_pre = st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  (sllseg x_pre st l1_1 )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x = st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  (sllseg x st l1_1 )
 |--
-  “ (safeExec ATrue (return ((maketuple (ldone) (s)))) X_low_level_spec ) ”
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (ldone) (s)))) X ) ”
 .
 
 Definition glibc_slist_clean_iter_back_2_return_wit_1_split_goal_spatial :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z)) (PreH1 : (x_pre = st)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end ((app (l1_1) (ldone)))))) X_low_level_spec )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1_low_level_spec )),
-  (sllseg x_pre st l1_1 )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (st: Z) (s: Z) (l1_1: (@list Z)) (ldone: (@list Z))  (PreH1 : (x = st)) (PreH2 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ ((@list Z) * Z) ((@list Z) * Z)) ((glibc_slist_clean_iter_back_2_M_loop1 (l1_1) (s))) ((glibc_slist_clean_iter_back_2_M_loop1_end (((@app Z) (l1_1) (ldone)))))) X )) (PreH3 : (range l1_1 )) (PreH4 : ((INT_MIN) <= s)) (PreH5 : (s <= INT_MAX)) (PreH6 : (range l1 )),
+  (sllseg x st l1_1 )
 |--
   TT && emp 
 .
 
 Definition glibc_slist_clean_iter_back_2_return_wit_2 :=
-forall (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop))) (x_pre: Z) (ldone: (@list Z)) (v: Z) (sum: Z) (PreH1 : (safeExec ATrue (return ((maketuple ((cons (v) (ldone))) (sum)))) X_low_level_spec )) (PreH2 : (x_pre <> 0)),
-  (sll x_pre (cons (v) (ldone)) )
+forall (X: (((@list Z) * Z) -> (unit -> Prop))) (x: Z) (ldone: (@list Z)) (v: Z) (sum: Z)  (PreH1 : ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (((@cons Z) (v) (ldone))) (sum)))) X )) (PreH2 : (x <> 0)),
+  (sll x ((@cons Z) (v) (ldone)) )
 |--
-  EX (l2: (@list Z)) (r: Z),
-  “ (safeExec ATrue (return ((maketuple (l2) (r)))) X_low_level_spec ) ”
+  EX (l2: (@list Z))  (r: Z) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (l2) (r)))) X ) ”
   &&  “ (sum = r) ”
-  &&  (sll x_pre l2 )
+  &&  (sll x l2 )
 .
 
 (* Shallow FunAssertion specs for glibc_slist_clean_iter_back_2. *)
@@ -412,47 +384,47 @@ Definition glibc_slist_clean_iter_back_2_low_level_spec : Spec glibc_slist_clean
 ALL (X: (((@list Z) * Z) -> (unit -> Prop))),
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"], i32)%ctype
-  (fun x_pre =>
+  (fun x =>
   (“ (range l1 ) ”
-  &&  “ (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1)) X ) ”
-  &&  (sllseg x_pre 0 l1 )))
-  (fun x_pre retval =>
-  (EX (l2: (@list Z)) (r: Z),
-  “ (safeExec ATrue (return ((maketuple (l2) (r)))) X ) ”
+  &&  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1)) X ) ”
+  &&  (sllseg x 0 l1 )))
+  (fun x retval =>
+  (EX (l2: (@list Z))  (r: Z) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (l2) (r)))) X ) ”
   &&  “ (retval = r) ”
-  &&  (sll x_pre l2 )))
+  &&  (sll x l2 )))
   F.
 
 Definition glibc_slist_clean_iter_back_2_high_level_spec : Spec glibc_slist_clean_iter_back_2_sig :=
   fun F =>
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"], i32)%ctype
-  (fun x_pre =>
+  (fun x =>
   (“ (range l1 ) ”
-  &&  (sllseg x_pre 0 l1 )))
-  (fun x_pre retval =>
+  &&  (sllseg x 0 l1 )))
+  (fun x retval =>
   (“ (retval = (list_sum (l1))) ”
-  &&  (sll x_pre l1 )))
+  &&  (sll x l1 )))
   F.
 
 Definition glibc_slist_clean_iter_back_2_low_level_spec_entail_high_level_spec :=
-forall (x_pre: Z) (l1_high_level_spec: (@list Z)),
-  (“ (range l1_high_level_spec ) ”
-  &&  (sllseg x_pre 0 l1_high_level_spec ))
+forall (l1: (@list Z)) (x: Z) ,
+  (“ (range l1 ) ”
+  &&  (sllseg x 0 l1 ))
 |--
-EX (X_low_level_spec: (((@list Z) * Z) -> (unit -> Prop)))(l1_low_level_spec: (@list Z)),
-  (“ (range l1_low_level_spec ) ”
-  &&  “ (safeExec ATrue (glibc_slist_clean_iter_back_2_M (l1_low_level_spec)) X_low_level_spec ) ”
-  &&  (sllseg x_pre 0 l1_low_level_spec ))
+EX (X: (((@list Z) * Z) -> (unit -> Prop))) (l1_2: (@list Z)) ,
+  (“ (range l1_2 ) ”
+  &&  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) (glibc_slist_clean_iter_back_2_M (l1_2)) X ) ”
+  &&  (sllseg x 0 l1_2 ))
   **
   (ALL (retval: Z),
-  (EX (l2: (@list Z)) (r: Z),
-  “ (safeExec ATrue (return ((maketuple (l2) (r)))) X_low_level_spec ) ”
+  (EX (l2: (@list Z))  (r: Z) ,
+  “ ((@safeExec unit ((@list Z) * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * Z)) (((@maketuple (@list Z) Z) (l2) (r)))) X ) ”
   &&  “ (retval = r) ”
-  &&  (sll x_pre l2 ))
+  &&  (sll x l2 ))
   -*
-  (“ (retval = (list_sum (l1_high_level_spec))) ”
-  &&  (sll x_pre l1_high_level_spec )))
+  (“ (retval = (list_sum (l1))) ”
+  &&  (sll x l1 )))
 .
 
 Module Type VC_Correct.

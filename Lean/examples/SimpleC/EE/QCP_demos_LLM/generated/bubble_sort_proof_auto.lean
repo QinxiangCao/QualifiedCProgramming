@@ -61,9 +61,6 @@ theorem proof_of_bubble_sort_safety_wit_18 : SimpleC.EE.QCP_demos_LLM.generated.
 theorem proof_of_bubble_sort_safety_wit_19 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_19 := by
   sorry
 
-theorem proof_of_bubble_sort_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_entail_wit_3_2 := by
-  sorry
-
 theorem proof_of_bubble_sort_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_1 := by
   sorry
 
@@ -148,9 +145,6 @@ theorem proof_of_bubble_sort_alter_safety_wit_21_normal : SimpleC.EE.QCP_demos_L
 theorem proof_of_bubble_sort_alter_entail_wit_1_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_entail_wit_1_zero := by
   sorry
 
-theorem proof_of_bubble_sort_alter_entail_wit_4_2_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_entail_wit_4_2_normal := by
-  sorry
-
 theorem proof_of_bubble_sort_alter_partial_solve_wit_1_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_1_normal := by
   sorry
 
@@ -233,9 +227,6 @@ theorem proof_of_bubble_sort_alter1_safety_wit_21_normal : SimpleC.EE.QCP_demos_
   sorry
 
 theorem proof_of_bubble_sort_alter1_entail_wit_1_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_entail_wit_1_zero := by
-  sorry
-
-theorem proof_of_bubble_sort_alter1_entail_wit_4_2_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_entail_wit_4_2_normal := by
   sorry
 
 theorem proof_of_bubble_sort_alter1_partial_solve_wit_1_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_1_normal := by

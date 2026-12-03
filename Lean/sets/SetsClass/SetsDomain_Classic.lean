@@ -1,12 +1,12 @@
 import SetsClass.SetsDomain
 
-universe u
+universe u v i j
 
-class SETS_Classical_Properties (T : Type u) [Sets.SETS T] : Prop where
+class SETS_Classical_Properties (T : Type u) [Sets.SETS.{u,i,j} T] : Prop where
   union_complement_self : forall x : T,
     Sets.equiv (Sets.union x (Sets.complement x)) Sets.full
 
-noncomputable instance Prop_SETS_Classical_Properties : SETS_Classical_Properties Prop where
+noncomputable instance Prop_SETS_Classical_Properties : SETS_Classical_Properties.{0,i,j} Prop where
   union_complement_self := by
     intro P
     constructor
@@ -15,8 +15,8 @@ noncomputable instance Prop_SETS_Classical_Properties : SETS_Classical_Propertie
     · intro
       exact Classical.em P
 
-noncomputable instance lift_SETS_Classical_Properties (A B : Type u)
-    [Sets.SETS B] [SETS_Classical_Properties B] :
+noncomputable instance lift_SETS_Classical_Properties (A : Type u) (B : Type v)
+    [Sets.SETS.{v,i,j} B] [SETS_Classical_Properties B] :
     SETS_Classical_Properties (A -> B) where
   union_complement_self := by
     intro x a

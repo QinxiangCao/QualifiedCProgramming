@@ -159,9 +159,9 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_neq) &&
           op1size_neq != 0 &&
           op2size_neq != 0 &&
-          same_sign(z1_neq, op1size_neq) &&
-          same_sign(z2_neq, op2size_neq) &&
-          same_sign(old_neq, rsize_neq) &&
+          same_sign(z1, op1size_neq) &&
+          same_sign(z2, op2size_neq) &&
+          same_sign(old, rsize_neq) &&
           Zabs(rsize_neq) <= rcap_neq &&
           rcap_neq >= 0 &&
           rcap_neq <= INT_MAX &&
@@ -169,8 +169,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_neq) == vn &&
           list_within_bound(UINT_MOD, l1_neq) &&
           list_within_bound(UINT_MOD, l2_neq) &&
-          list_to_Z(UINT_MOD, l1_neq) == Zabs(z1_neq) &&
-          list_to_Z(UINT_MOD, l2_neq) == Zabs(z2_neq) &&
+          list_to_Z(UINT_MOD, l1_neq) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_neq) == Zabs(z2) &&
           last(l1_neq, 1) >= 1 &&
           last(l2_neq, 1) >= 1 &&
           rop->_mp_size == rsize_neq &&
@@ -191,8 +191,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           store(&(op2->_mp_alloc), op2cap_neq) *
           UIntArray::full(op2ptr_neq, vn, l2_neq) *
           UIntArray::undef_seg(op2ptr_neq, vn, op2cap_neq) *
-          mpd_store_Z_compact(UINT_MOD, rptr_neq, Zabs(old_neq), Zabs(rsize_neq)) *
-          UIntArray::undef_seg(rptr_neq, Zabs(rsize_neq), rcap_neq) $ neq */
+          mpd_store_Z_compact(UINT_MOD, rptr_neq, Zabs(old), Zabs(rsize_neq)) *
+          UIntArray::undef_seg(rptr_neq, Zabs(rsize_neq), rcap_neq) $ (neq) neq */
   /*@ Assert
         exists rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1,
           rop == rop@pre &&
@@ -212,8 +212,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_r_eq_op1) &&
           op1size_r_eq_op1 != 0 &&
           op2size_r_eq_op1 != 0 &&
-          same_sign(z1_r_eq_op1, op1size_r_eq_op1) &&
-          same_sign(z2_r_eq_op1, op2size_r_eq_op1) &&
+          same_sign(z1, op1size_r_eq_op1) &&
+          same_sign(z2, op2size_r_eq_op1) &&
           rptr_r_eq_op1 == op1ptr_r_eq_op1 &&
           rsize_r_eq_op1 == op1size_r_eq_op1 &&
           rcap_r_eq_op1 == op1cap_r_eq_op1 &&
@@ -224,8 +224,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_r_eq_op1) == vn &&
           list_within_bound(UINT_MOD, l1_r_eq_op1) &&
           list_within_bound(UINT_MOD, l2_r_eq_op1) &&
-          list_to_Z(UINT_MOD, l1_r_eq_op1) == Zabs(z1_r_eq_op1) &&
-          list_to_Z(UINT_MOD, l2_r_eq_op1) == Zabs(z2_r_eq_op1) &&
+          list_to_Z(UINT_MOD, l1_r_eq_op1) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_r_eq_op1) == Zabs(z2) &&
           last(l1_r_eq_op1, 1) >= 1 &&
           last(l2_r_eq_op1, 1) >= 1 &&
           has_permission(&rp) *
@@ -242,7 +242,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           store(&(op2->_mp_size), op2size_r_eq_op1) *
           store(&(op2->_mp_alloc), op2cap_r_eq_op1) *
           UIntArray::full(op2ptr_r_eq_op1, vn, l2_r_eq_op1) *
-          UIntArray::undef_seg(op2ptr_r_eq_op1, vn, op2cap_r_eq_op1) $ r_eq_op1 */
+          UIntArray::undef_seg(op2ptr_r_eq_op1, vn, op2cap_r_eq_op1) $ (r_eq_op1) r_eq_op1 */
   /*@ Assert
         exists rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2,
           rop == rop@pre &&
@@ -262,8 +262,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_r_eq_op2) &&
           op1size_r_eq_op2 != 0 &&
           op2size_r_eq_op2 != 0 &&
-          same_sign(z1_r_eq_op2, op1size_r_eq_op2) &&
-          same_sign(z2_r_eq_op2, op2size_r_eq_op2) &&
+          same_sign(z1, op1size_r_eq_op2) &&
+          same_sign(z2, op2size_r_eq_op2) &&
           rptr_r_eq_op2 == op2ptr_r_eq_op2 &&
           rsize_r_eq_op2 == op2size_r_eq_op2 &&
           rcap_r_eq_op2 == op2cap_r_eq_op2 &&
@@ -274,8 +274,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_r_eq_op2) == vn &&
           list_within_bound(UINT_MOD, l1_r_eq_op2) &&
           list_within_bound(UINT_MOD, l2_r_eq_op2) &&
-          list_to_Z(UINT_MOD, l1_r_eq_op2) == Zabs(z1_r_eq_op2) &&
-          list_to_Z(UINT_MOD, l2_r_eq_op2) == Zabs(z2_r_eq_op2) &&
+          list_to_Z(UINT_MOD, l1_r_eq_op2) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_r_eq_op2) == Zabs(z2) &&
           last(l1_r_eq_op2, 1) >= 1 &&
           last(l2_r_eq_op2, 1) >= 1 &&
           has_permission(&rp) *
@@ -292,7 +292,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           store(&(op2->_mp_size), op2size_r_eq_op2) *
           store(&(op2->_mp_alloc), op2cap_r_eq_op2) *
           UIntArray::full(op2ptr_r_eq_op2, vn, l2_r_eq_op2) *
-          UIntArray::undef_seg(op2ptr_r_eq_op2, vn, op2cap_r_eq_op2) $ r_eq_op2 */
+          UIntArray::undef_seg(op2ptr_r_eq_op2, vn, op2cap_r_eq_op2) $ (r_eq_op2) r_eq_op2 */
   t = malloc_mpz_struct();
   mpz_init2(t, ((unsigned long long)(un + vn)) * ((unsigned long long)32))
     /*@ where alloc = un + vn */;
@@ -318,16 +318,16 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_neq) &&
           op1size_neq != 0 &&
           op2size_neq != 0 &&
-          same_sign(z1_neq, op1size_neq) &&
-          same_sign(z2_neq, op2size_neq) &&
-          same_sign(old_neq, rsize_neq) &&
+          same_sign(z1, op1size_neq) &&
+          same_sign(z2, op2size_neq) &&
+          same_sign(old, rsize_neq) &&
           Zabs(rsize_neq) <= rcap_neq &&
           Zlength(l1_neq) == un &&
           Zlength(l2_neq) == vn &&
           list_within_bound(UINT_MOD, l1_neq) &&
           list_within_bound(UINT_MOD, l2_neq) &&
-          list_to_Z(UINT_MOD, l1_neq) == Zabs(z1_neq) &&
-          list_to_Z(UINT_MOD, l2_neq) == Zabs(z2_neq) &&
+          list_to_Z(UINT_MOD, l1_neq) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_neq) == Zabs(z2) &&
           last(l1_neq, 1) >= 1 &&
           last(l2_neq, 1) >= 1 &&
           rop->_mp_size == rsize_neq &&
@@ -338,7 +338,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           t->_mp_size == 0 &&
           t->_mp_alloc == un + vn &&
           t->_mp_d == rp &&
-          mpd_store_Z_compact(UINT_MOD, rptr_neq, Zabs(old_neq), Zabs(rsize_neq)) *
+          mpd_store_Z_compact(UINT_MOD, rptr_neq, Zabs(old), Zabs(rsize_neq)) *
           UIntArray::undef_seg(rptr_neq, Zabs(rsize_neq), rcap_neq) *
           store(&(op1->_mp_d), op1ptr_neq) *
           store(&(op1->_mp_size), op1size_neq) *
@@ -351,7 +351,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           UIntArray::full(op2ptr_neq, vn, l2_neq) *
           UIntArray::undef_seg(op2ptr_neq, vn, op2cap_neq) *
           has_permission(&high) *
-          UIntArray::undef_full(rp, un + vn) $ neq */
+          UIntArray::undef_full(rp, un + vn) $ (neq) neq */
   /*@ Assert
         exists rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1,
           rop == rop@pre &&
@@ -371,8 +371,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_r_eq_op1) &&
           op1size_r_eq_op1 != 0 &&
           op2size_r_eq_op1 != 0 &&
-          same_sign(z1_r_eq_op1, op1size_r_eq_op1) &&
-          same_sign(z2_r_eq_op1, op2size_r_eq_op1) &&
+          same_sign(z1, op1size_r_eq_op1) &&
+          same_sign(z2, op2size_r_eq_op1) &&
           rptr_r_eq_op1 == op1ptr_r_eq_op1 &&
           rsize_r_eq_op1 == op1size_r_eq_op1 &&
           rcap_r_eq_op1 == op1cap_r_eq_op1 &&
@@ -381,8 +381,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_r_eq_op1) == vn &&
           list_within_bound(UINT_MOD, l1_r_eq_op1) &&
           list_within_bound(UINT_MOD, l2_r_eq_op1) &&
-          list_to_Z(UINT_MOD, l1_r_eq_op1) == Zabs(z1_r_eq_op1) &&
-          list_to_Z(UINT_MOD, l2_r_eq_op1) == Zabs(z2_r_eq_op1) &&
+          list_to_Z(UINT_MOD, l1_r_eq_op1) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_r_eq_op1) == Zabs(z2) &&
           last(l1_r_eq_op1, 1) >= 1 &&
           last(l2_r_eq_op1, 1) >= 1 &&
           up == op1ptr_r_eq_op1 &&
@@ -401,7 +401,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           UIntArray::full(op2ptr_r_eq_op1, vn, l2_r_eq_op1) *
           UIntArray::undef_seg(op2ptr_r_eq_op1, vn, op2cap_r_eq_op1) *
           has_permission(&high) *
-          UIntArray::undef_full(rp, un + vn) $ r_eq_op1 */
+          UIntArray::undef_full(rp, un + vn) $ (r_eq_op1) r_eq_op1 */
   /*@ Assert
         exists rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2,
           rop == rop@pre &&
@@ -421,8 +421,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_r_eq_op2) &&
           op1size_r_eq_op2 != 0 &&
           op2size_r_eq_op2 != 0 &&
-          same_sign(z1_r_eq_op2, op1size_r_eq_op2) &&
-          same_sign(z2_r_eq_op2, op2size_r_eq_op2) &&
+          same_sign(z1, op1size_r_eq_op2) &&
+          same_sign(z2, op2size_r_eq_op2) &&
           rptr_r_eq_op2 == op2ptr_r_eq_op2 &&
           rsize_r_eq_op2 == op2size_r_eq_op2 &&
           rcap_r_eq_op2 == op2cap_r_eq_op2 &&
@@ -431,8 +431,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_r_eq_op2) == vn &&
           list_within_bound(UINT_MOD, l1_r_eq_op2) &&
           list_within_bound(UINT_MOD, l2_r_eq_op2) &&
-          list_to_Z(UINT_MOD, l1_r_eq_op2) == Zabs(z1_r_eq_op2) &&
-          list_to_Z(UINT_MOD, l2_r_eq_op2) == Zabs(z2_r_eq_op2) &&
+          list_to_Z(UINT_MOD, l1_r_eq_op2) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_r_eq_op2) == Zabs(z2) &&
           last(l1_r_eq_op2, 1) >= 1 &&
           last(l2_r_eq_op2, 1) >= 1 &&
           up == op1ptr_r_eq_op2 &&
@@ -451,15 +451,15 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           UIntArray::full(op2ptr_r_eq_op2, vn, l2_r_eq_op2) *
           UIntArray::undef_seg(op2ptr_r_eq_op2, vn, op2cap_r_eq_op2) *
           has_permission(&high) *
-          UIntArray::undef_full(rp, un + vn) $ r_eq_op2 */
+          UIntArray::undef_full(rp, un + vn) $ (r_eq_op2) r_eq_op2 */
   if (un >= vn) {
-    /*@ Given rptr_neq rsize_neq rcap_neq op1ptr_neq op1size_neq op1cap_neq op2ptr_neq op2size_neq op2cap_neq l1_neq l2_neq $ neq */
-  /*@ Given rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1 $ r_eq_op1 */
-  /*@ Given rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2 $ r_eq_op2 */
+    /*@ Given rptr_neq rsize_neq rcap_neq op1ptr_neq op1size_neq op1cap_neq op2ptr_neq op2size_neq op2cap_neq l1_neq l2_neq $ (neq) neq */
+  /*@ Given rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1 $ (r_eq_op1) r_eq_op1 */
+  /*@ Given rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2 $ (r_eq_op2) r_eq_op2 */
     mpn_mul(rp, up, un, vp, vn)
-      /*@ where l_src = l1_neq, l_vp = l2_neq $ neq
-        where l_src = l1_r_eq_op1, l_vp = l2_r_eq_op1 $ r_eq_op1
-        where l_src = l1_r_eq_op2, l_vp = l2_r_eq_op2 $ r_eq_op2 */;
+      /*@ where l_src = l1_neq, l_vp = l2_neq $ (neq) neq
+        where l_src = l1_r_eq_op1, l_vp = l2_r_eq_op1 $ (r_eq_op1) r_eq_op1
+        where l_src = l1_r_eq_op2, l_vp = l2_r_eq_op2 $ (r_eq_op2) r_eq_op2 */;
   } else {
     /*@ Assert
         exists rptr_neq rsize_neq rcap_neq op1ptr_neq op1size_neq op1cap_neq op2ptr_neq op2size_neq op2cap_neq l1_neq l2_neq,
@@ -480,16 +480,16 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_neq) &&
           op1size_neq != 0 &&
           op2size_neq != 0 &&
-          same_sign(z1_neq, op1size_neq) &&
-          same_sign(z2_neq, op2size_neq) &&
-          same_sign(old_neq, rsize_neq) &&
+          same_sign(z1, op1size_neq) &&
+          same_sign(z2, op2size_neq) &&
+          same_sign(old, rsize_neq) &&
           Zabs(rsize_neq) <= rcap_neq &&
           Zlength(l1_neq) == un &&
           Zlength(l2_neq) == vn &&
           list_within_bound(UINT_MOD, l1_neq) &&
           list_within_bound(UINT_MOD, l2_neq) &&
-          list_to_Z(UINT_MOD, l1_neq) == Zabs(z1_neq) &&
-          list_to_Z(UINT_MOD, l2_neq) == Zabs(z2_neq) &&
+          list_to_Z(UINT_MOD, l1_neq) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_neq) == Zabs(z2) &&
           last(l1_neq, 1) >= 1 &&
           last(l2_neq, 1) >= 1 &&
           rop->_mp_size == rsize_neq &&
@@ -500,7 +500,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           t->_mp_size == 0 &&
           t->_mp_alloc == un + vn &&
           t->_mp_d == rp &&
-          mpd_store_Z_compact(UINT_MOD, rptr_neq, Zabs(old_neq), Zabs(rsize_neq)) *
+          mpd_store_Z_compact(UINT_MOD, rptr_neq, Zabs(old), Zabs(rsize_neq)) *
           UIntArray::undef_seg(rptr_neq, Zabs(rsize_neq), rcap_neq) *
           store(&(op1->_mp_d), op1ptr_neq) *
           store(&(op1->_mp_size), op1size_neq) *
@@ -513,7 +513,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           UIntArray::full(vp, vn, l2_neq) *
           UIntArray::undef_seg(vp, vn, op2cap_neq) *
           has_permission(&high) *
-          UIntArray::undef_full(rp, vn + un) $ neq */
+          UIntArray::undef_full(rp, vn + un) $ (neq) neq */
   /*@ Assert
         exists rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1,
           rop == rop@pre &&
@@ -534,8 +534,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_r_eq_op1) &&
           op1size_r_eq_op1 != 0 &&
           op2size_r_eq_op1 != 0 &&
-          same_sign(z1_r_eq_op1, op1size_r_eq_op1) &&
-          same_sign(z2_r_eq_op1, op2size_r_eq_op1) &&
+          same_sign(z1, op1size_r_eq_op1) &&
+          same_sign(z2, op2size_r_eq_op1) &&
           rptr_r_eq_op1 == op1ptr_r_eq_op1 &&
           rsize_r_eq_op1 == op1size_r_eq_op1 &&
           rcap_r_eq_op1 == op1cap_r_eq_op1 &&
@@ -544,8 +544,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_r_eq_op1) == vn &&
           list_within_bound(UINT_MOD, l1_r_eq_op1) &&
           list_within_bound(UINT_MOD, l2_r_eq_op1) &&
-          list_to_Z(UINT_MOD, l1_r_eq_op1) == Zabs(z1_r_eq_op1) &&
-          list_to_Z(UINT_MOD, l2_r_eq_op1) == Zabs(z2_r_eq_op1) &&
+          list_to_Z(UINT_MOD, l1_r_eq_op1) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_r_eq_op1) == Zabs(z2) &&
           last(l1_r_eq_op1, 1) >= 1 &&
           last(l2_r_eq_op1, 1) >= 1 &&
           up == op1ptr_r_eq_op1 &&
@@ -564,7 +564,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           UIntArray::full(vp, vn, l2_r_eq_op1) *
           UIntArray::undef_seg(vp, vn, op2cap_r_eq_op1) *
           has_permission(&high) *
-          UIntArray::undef_full(rp, vn + un) $ r_eq_op1 */
+          UIntArray::undef_full(rp, vn + un) $ (r_eq_op1) r_eq_op1 */
   /*@ Assert
         exists rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2,
           rop == rop@pre &&
@@ -585,8 +585,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           vn == Zabs(op2size_r_eq_op2) &&
           op1size_r_eq_op2 != 0 &&
           op2size_r_eq_op2 != 0 &&
-          same_sign(z1_r_eq_op2, op1size_r_eq_op2) &&
-          same_sign(z2_r_eq_op2, op2size_r_eq_op2) &&
+          same_sign(z1, op1size_r_eq_op2) &&
+          same_sign(z2, op2size_r_eq_op2) &&
           rptr_r_eq_op2 == op2ptr_r_eq_op2 &&
           rsize_r_eq_op2 == op2size_r_eq_op2 &&
           rcap_r_eq_op2 == op2cap_r_eq_op2 &&
@@ -595,8 +595,8 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           Zlength(l2_r_eq_op2) == vn &&
           list_within_bound(UINT_MOD, l1_r_eq_op2) &&
           list_within_bound(UINT_MOD, l2_r_eq_op2) &&
-          list_to_Z(UINT_MOD, l1_r_eq_op2) == Zabs(z1_r_eq_op2) &&
-          list_to_Z(UINT_MOD, l2_r_eq_op2) == Zabs(z2_r_eq_op2) &&
+          list_to_Z(UINT_MOD, l1_r_eq_op2) == Zabs(z1) &&
+          list_to_Z(UINT_MOD, l2_r_eq_op2) == Zabs(z2) &&
           last(l1_r_eq_op2, 1) >= 1 &&
           last(l2_r_eq_op2, 1) >= 1 &&
           up == op1ptr_r_eq_op2 &&
@@ -615,14 +615,14 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
           UIntArray::full(vp, vn, l2_r_eq_op2) *
           UIntArray::undef_seg(vp, vn, op2cap_r_eq_op2) *
           has_permission(&high) *
-          UIntArray::undef_full(rp, vn + un) $ r_eq_op2 */
-    /*@ Given rptr_neq rsize_neq rcap_neq op1ptr_neq op1size_neq op1cap_neq op2ptr_neq op2size_neq op2cap_neq l1_neq l2_neq $ neq */
-  /*@ Given rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1 $ r_eq_op1 */
-  /*@ Given rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2 $ r_eq_op2 */
+          UIntArray::undef_full(rp, vn + un) $ (r_eq_op2) r_eq_op2 */
+    /*@ Given rptr_neq rsize_neq rcap_neq op1ptr_neq op1size_neq op1cap_neq op2ptr_neq op2size_neq op2cap_neq l1_neq l2_neq $ (neq) neq */
+  /*@ Given rptr_r_eq_op1 rsize_r_eq_op1 rcap_r_eq_op1 op1ptr_r_eq_op1 op1size_r_eq_op1 op1cap_r_eq_op1 op2ptr_r_eq_op1 op2size_r_eq_op1 op2cap_r_eq_op1 l1_r_eq_op1 l2_r_eq_op1 $ (r_eq_op1) r_eq_op1 */
+  /*@ Given rptr_r_eq_op2 rsize_r_eq_op2 rcap_r_eq_op2 op1ptr_r_eq_op2 op1size_r_eq_op2 op1cap_r_eq_op2 op2ptr_r_eq_op2 op2size_r_eq_op2 op2cap_r_eq_op2 l1_r_eq_op2 l2_r_eq_op2 $ (r_eq_op2) r_eq_op2 */
     mpn_mul(rp, vp, vn, up, un)
-      /*@ where l_src = l2_neq, l_vp = l1_neq $ neq
-        where l_src = l2_r_eq_op1, l_vp = l1_r_eq_op1 $ r_eq_op1
-        where l_src = l2_r_eq_op2, l_vp = l1_r_eq_op2 $ r_eq_op2 */;
+      /*@ where l_src = l2_neq, l_vp = l1_neq $ (neq) neq
+        where l_src = l2_r_eq_op1, l_vp = l1_r_eq_op1 $ (r_eq_op1) r_eq_op1
+        where l_src = l2_r_eq_op2, l_vp = l1_r_eq_op2 $ (r_eq_op2) r_eq_op2 */;
   }
 
   rn = un + vn;
@@ -638,10 +638,10 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
         rop == rop@pre &&
         op1 == op1@pre &&
         op2 == op2@pre &&
-        store_Z(rop, old_neq) *
-        store_Z(op1, z1_neq) *
-        store_Z(op2, z2_neq) *
-        store_Z(t, z1_neq * z2_neq) *
+        store_Z(rop, old) *
+        store_Z(op1, z1) *
+        store_Z(op2, z2) *
+        store_Z(t, z1 * z2) *
         has_permission(&sign) *
         has_permission(&un) *
         has_permission(&vn) *
@@ -649,15 +649,15 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
         has_permission(&rp) *
         has_permission(&up) *
         has_permission(&vp) *
-        has_permission(&high) $ neq */
+        has_permission(&high) $ (neq) neq */
   /*@ Assert
         rop == rop@pre &&
         rop == op1 &&
         op1 == op1@pre &&
         op2 == op2@pre &&
-        store_Z(op1, z1_r_eq_op1) *
-        store_Z(op2, z2_r_eq_op1) *
-        store_Z(t, z1_r_eq_op1 * z2_r_eq_op1) *
+        store_Z(op1, z1) *
+        store_Z(op2, z2) *
+        store_Z(t, z1 * z2) *
         has_permission(&sign) *
         has_permission(&un) *
         has_permission(&vn) *
@@ -665,15 +665,15 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
         has_permission(&rp) *
         has_permission(&up) *
         has_permission(&vp) *
-        has_permission(&high) $ r_eq_op1 */
+        has_permission(&high) $ (r_eq_op1) r_eq_op1 */
   /*@ Assert
         rop == rop@pre &&
         rop == op2 &&
         op1 == op1@pre &&
         op2 == op2@pre &&
-        store_Z(op1, z1_r_eq_op2) *
-        store_Z(op2, z2_r_eq_op2) *
-        store_Z(t, z1_r_eq_op2 * z2_r_eq_op2) *
+        store_Z(op1, z1) *
+        store_Z(op2, z2) *
+        store_Z(t, z1 * z2) *
         has_permission(&sign) *
         has_permission(&un) *
         has_permission(&vn) *
@@ -681,7 +681,7 @@ void mpz_mul(mpz_ptr rop, mpz_srcptr op1, mpz_srcptr op2)
         has_permission(&rp) *
         has_permission(&up) *
         has_permission(&vp) *
-        has_permission(&high) $ r_eq_op2 */
+        has_permission(&high) $ (r_eq_op2) r_eq_op2 */
   mpz_swap(rop, t);
   mpz_clear(t);
   free_mpz_struct(t);

@@ -232,16 +232,10 @@ theorem proof_of_array_to_list_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated
 theorem proof_of_array_to_list_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal.array_to_list_return_wit_1 := by
   sorry
 
-theorem proof_of_array_to_list_partial_solve_wit_1_pure : SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal.array_to_list_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_array_to_list_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal.array_to_list_partial_solve_wit_1 := by
   sorry
 
 theorem proof_of_array_to_list_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal.array_to_list_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_array_to_list_partial_solve_wit_3_pure : SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal.array_to_list_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_array_to_list_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal.array_to_list_partial_solve_wit_3 := by

@@ -475,9 +475,6 @@ theorem proof_of_cell_colour_safety_wit_5 : SimpleC.EE.LLM_bench.Codeforces.exam
 theorem proof_of_cell_colour_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.cell_colour_safety_wit_6 := by
   sorry
 
-theorem proof_of_cell_colour_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.cell_colour_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_cell_colour_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.cell_colour_partial_solve_wit_1 := by
   sorry
 
@@ -805,19 +802,10 @@ theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.ex
 theorem proof_of_solver_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_2 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_3_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_3 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_4_colour_found_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_4_colour_found_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_4_colour_found : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_4_colour_found := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_5_colour_found_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_5_colour_found_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_5_colour_found : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal.solver_partial_solve_wit_5_colour_found := by

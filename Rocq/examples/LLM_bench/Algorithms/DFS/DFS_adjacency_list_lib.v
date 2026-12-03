@@ -319,9 +319,9 @@ Proof.
   rewrite HZouter, HZinner.
   cbn [fst snd].
   unfold DFSAdjacencyList.row_block.
-  entailer!.
+  Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   all: try lia.
-  all: entailer!.
+  all: Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 Lemma store_graph_merge__execution_representation :
   forall adjacency g row_ptrs node_addrs rows u,
@@ -373,8 +373,8 @@ Proof.
         by (symmetry; exact Hptrs).
       exact Hi.
     - exact (eq_trans Hptrs (eq_sym Hinner_len)). }
-  eapply derivable1_trans with
-    (y :=
+  transitivity
+    (
       ((((adjacency + u * (sizeof(PTR))) # Ptr |-> Znth u row_ptrs 0) **
         PtrArray.missing_i
           adjacency u 0 (ZSimpleGraph.vertex_count g) row_ptrs) **
@@ -384,7 +384,7 @@ Proof.
               (combine row_ptrs (combine node_addrs rows)))) **
         DFSAdjacencyList.addressed_sll
           (Znth u row_ptrs 0) (Znth u node_addrs nil) (Znth u rows nil)))).
-  { entailer!. }
+  { Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia. }
   sep_apply (PtrArray.missing_i_merge_to_full adjacency u
     (ZSimpleGraph.vertex_count g) (Znth u row_ptrs 0) row_ptrs Hi).
   rewrite replace_Znth_Znth by lia.
@@ -410,12 +410,12 @@ Proof.
       (map DFSAdjacencyList.row_block
         (remove_Znth u
           (combine row_ptrs (combine node_addrs rows))))).
-  { entailer!. }
+  { Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia. }
   rewrite Horder_lists.
   rewrite Hmerge_lists.
   rewrite <- HZinner, <- HZouter.
   rewrite replace_Znth_Znth by exact Hcombine.
-  entailer!.
+  Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 Lemma graph_except_model__execution_representation :
   forall adjacency g row_ptrs node_addrs rows u,
@@ -425,7 +425,7 @@ Proof.
   intros.
   unfold DFSAdjacencyList.graph_except.
   Intros.
-  entailer!.
+  Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia; tauto.
 Qed.
 
 Lemma addressed_sllseg_append__dfs_flow :
@@ -441,8 +441,8 @@ Proof.
     intros x y z addrs2 values1 values2;
     destruct values1 as [|datum values1]; simpl.
   - Intros_p Hxy. subst x. cancel.
-  - entailer!.
-  - entailer!.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - Intros next.
     Exists next.
     split_pure_spatial.
@@ -464,8 +464,8 @@ Proof.
     intros x y addrs2 values1 values2;
     destruct values1 as [|datum values1]; simpl.
   - Intros_p Hxy. subst x. cancel.
-  - entailer!.
-  - entailer!.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - Intros next.
     Exists next.
     split_pure_spatial.
@@ -483,9 +483,9 @@ Proof.
   revert x.
   induction addrs as [|node addrs IH];
     intros x values; destruct values as [|datum values]; simpl.
-  - entailer!.
-  - entailer!.
-  - entailer!.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
+  - Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - Intros next.
     Exists next.
     split_pure_spatial.
@@ -512,7 +512,7 @@ Proof.
   induction prefix_addrs as [|head prefix_addrs IH];
     intros x suffix_addrs prefix_values datum suffix_values Hlen;
     destruct prefix_values as [|value prefix_values].
-  - simpl. Intros next. Exists next. entailer!.
+  - simpl. Intros next. Exists next. Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - rewrite !Zlength_correct in Hlen. simpl in Hlen. lia.
   - rewrite !Zlength_correct in Hlen. simpl in Hlen. lia.
   - assert (Htail : Zlength prefix_addrs = Zlength prefix_values).
@@ -524,5 +524,5 @@ Proof.
     Exists tail_next.
     simpl DFSAdjacencyList.addressed_sllseg.
     Exists next.
-    entailer!.
+    Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.

@@ -97,25 +97,13 @@ theorem proof_of_quicksort_range_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms
 theorem proof_of_quicksort_range_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_safety_wit_12 := by
   sorry
 
-theorem proof_of_quicksort_range_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_quicksort_range_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_1 := by
-  sorry
-
-theorem proof_of_quicksort_range_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_2_pure := by
   sorry
 
 theorem proof_of_quicksort_range_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_2 := by
   sorry
 
-theorem proof_of_quicksort_range_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_3_pure := by
-  sorry
-
 theorem proof_of_quicksort_range_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_3 := by
-  sorry
-
-theorem proof_of_quicksort_range_partial_solve_wit_4_pure : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_4_pure := by
   sorry
 
 theorem proof_of_quicksort_range_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_range_partial_solve_wit_4 := by
@@ -131,9 +119,6 @@ theorem proof_of_quicksort_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.quicks
   sorry
 
 theorem proof_of_quicksort_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_safety_wit_4 := by
-  sorry
-
-theorem proof_of_quicksort_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_partial_solve_wit_1_pure := by
   sorry
 
 theorem proof_of_quicksort_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2.quicksort_goal.quicksort_partial_solve_wit_1 := by

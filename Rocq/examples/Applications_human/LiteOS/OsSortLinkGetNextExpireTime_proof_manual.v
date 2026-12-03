@@ -24,7 +24,7 @@ Lemma proof_of_LOS_ListEmpty_highSpec_entail_getfirstSpec :
   LOS_ListEmpty_highSpec_entail_getfirstSpec.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists A storeA_getfirstSpec l_getfirstSpec.
+  Exists A storeA l.
   cancel.
   Intros_r retval_2.
   wand_elim.
@@ -34,12 +34,12 @@ Proof.
     unfold store_dll.
     Intros h pt.
     unfold dllseg.
-    destruct l_getfirstSpec.
+    destruct l.
     + contradiction.
     + Intros z.
       Right.
-      Exists d l_getfirstSpec.
-      repeat (split_pure_spatial || split_pures).
+      Exists d l.
+      repeat progress (split_pure_spatial || split_pures).
       Exists h pt z.
       split_pure_spatial.
       * repeat cancel.
@@ -141,13 +141,13 @@ Proof.
     assert (l = nil).
     apply Hmap_nil.
     auto.
-    Exists SysTick_pre.
+    Exists SysTick.
     split_pure_spatial.
     - unfold store_sorted_dll.
       split_pure_spatial.
-      + cancel (&( "SysTick") # Ptr |-> SysTick_pre).
+      + cancel (&( "SysTick") # Ptr |-> SysTick).
         cancel (store_dll (storesortedLinkNode storeA)
-          &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink")
+          &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink")
           (map sortedLinkNodeMapping l)).
         cancel.
       + dump_pre_spatial.
@@ -178,14 +178,14 @@ Proof.
       rewrite <- PreH6.
       exact PreH1.
     }
-    Exists SysTick_4.
+    Exists SysTick_2.
     unfold store_sorted_dll.
     split_pure_spatial.
-    - assert (h = &( retval_3 # "SortLinkList" ->ₛ "sortLinkNode")) as Hhead by lia.
+    - assert (h = &( retval_2 # "SortLinkList" ->ₛ "sortLinkNode")) as Hhead by lia.
       rewrite <- Hhead.
       pose proof dllseg_shift_rev_to_dllseg (storesortedLinkNode storeA) h
-        (&( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink"))
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink")
+        (&( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink"))
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink")
         (map sortedLinkNodeMapping l) as Hdll.
       sep_apply Hdll.
       Intros py.
@@ -193,17 +193,17 @@ Proof.
       Exists h py.
       csimpl.
       simpl.
-      assert (x_lSpec_pstNext = h) as Hnext by lia.
+      assert (x_pstNext = h) as Hnext by lia.
       rewrite Hnext.
       cancel (&(
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstPrev")
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstPrev")
         # Ptr |-> py).
       cancel (&(
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext")
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext")
         # Ptr |-> h).
       cancel (dllseg (storesortedLinkNode storeA) h
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink")
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink") py
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink")
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") py
         (map sortedLinkNodeMapping l)).
       cancel.
     - repeat split_pures; dump_pre_spatial; try assumption; try lia.
@@ -295,7 +295,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     Left.
     Left.
-    Exists SysTick_4.
+    Exists SysTick_2.
     assert (Hresp: getFirstNodeResponseTime l =
       getFirstNodeResponseTime (map sortedLinkNodeMapping l)).
     {
@@ -308,11 +308,11 @@ Proof.
       destruct l; auto.
     }
     unfold store_sorted_dll.
-    assert (h = &( retval_3 # "SortLinkList" ->ₛ "sortLinkNode")) as Hhead by lia.
+    assert (h = &( retval_2 # "SortLinkList" ->ₛ "sortLinkNode")) as Hhead by lia.
     rewrite <- Hhead.
     pose proof dllseg_shift_rev_to_dllseg (storesortedLinkNode storeA) h
-      (&( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink"))
-      &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink")
+      (&( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink"))
+      &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink")
       (map sortedLinkNodeMapping l) as Hdll.
     sep_apply Hdll.
     Intros py.
@@ -320,18 +320,18 @@ Proof.
     Exists h py.
     csimpl.
     simpl.
-    assert (x_lSpec_pstNext = h) as Hnext by lia.
+    assert (x_pstNext = h) as Hnext by lia.
     rewrite Hnext.
     split_pure_spatial.
     - cancel (&(
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstPrev")
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstPrev")
         # Ptr |-> py).
       cancel (&(
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext")
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext")
         # Ptr |-> h).
       cancel (dllseg (storesortedLinkNode storeA) h
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink")
-        &( sortLinkHead_pre # "SortLinkAttribute" ->ₛ "sortLink") py
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink")
+        &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") py
         (map sortedLinkNodeMapping l)).
       cancel.
     - repeat split_pures; dump_pre_spatial; try assumption; try lia.
@@ -351,7 +351,7 @@ Proof.
     unfold store_sorted_dll.
     unfold store_dll.
     Intros h pt.
-    Exists pt h.
+    Exists h pt.
     csimpl.
     split_pure_spatial.
     - cancel (&( &( sortLinkHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext")
@@ -514,11 +514,11 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   Intros x_lSpec_pstNext.
   sep_apply (dllseg_shift_rev_split_a
-    (storesortedLinkNode storeA_lSpec)
-    x_lSpec &( targetSortList_pre # "SortLinkList" ->ₛ "sortLinkNode")
-    l_lSpec ltac:(assumption)).
+    (storesortedLinkNode storeA)
+    x &( targetSortList # "SortLinkList" ->ₛ "sortLinkNode")
+    l ltac:(assumption)).
   Intros a t y l1.
-  Exists A storeA_lSpec a t.
+  Exists A storeA a t.
   cancel.
   Intros_r retval.
   wand_elim.
@@ -527,23 +527,23 @@ Proof.
   - Intros.
     Right.
     sep_apply (dllseg_shift_rev_concat_a
-      (storesortedLinkNode storeA_lSpec)
-      x_lSpec y
-      &( targetSortList_pre # "SortLinkList" ->ₛ "sortLinkNode")
-      a t l_lSpec l1 ltac:(assumption)).
+      (storesortedLinkNode storeA)
+      x y
+      &( targetSortList # "SortLinkList" ->ₛ "sortLinkNode")
+      a t l l1 ltac:(assumption)).
     Exists x_lSpec_pstNext.
     split_pure_spatial.
     + rewrite H1; cancel.
-    + rewrite H1; simpl; entailer!.
+    + rewrite H1; simpl; LLM_pre_process ltac:(lia || int_auto).
   - Intros.
     Left.
     sep_apply (dllseg_shift_rev_concat_a
-      (storesortedLinkNode storeA_lSpec)
-      x_lSpec y
-      &( targetSortList_pre # "SortLinkList" ->ₛ "sortLinkNode")
-      a t l_lSpec l1 ltac:(assumption)).
+      (storesortedLinkNode storeA)
+      x y
+      &( targetSortList # "SortLinkList" ->ₛ "sortLinkNode")
+      a t l l1 ltac:(assumption)).
     Exists x_lSpec_pstNext.
     split_pure_spatial.
     + rewrite H1; cancel.
-    + rewrite H1; simpl; entailer!.
+    + rewrite H1; simpl; LLM_pre_process ltac:(lia || int_auto).
 Qed.

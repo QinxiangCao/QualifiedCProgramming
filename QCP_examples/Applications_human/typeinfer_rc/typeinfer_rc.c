@@ -112,26 +112,26 @@ void free_atype(struct atype *t)
   t->refcnt = t->refcnt - 1;
   if (t->refcnt == 0) {
     if (t->t == AT_ARROW) {
-      /*@ exists n, rc_valid(M_nonnull) && node_at(M_nonnull, t, n) &&
-            rc_count(M_nonnull, t) == 1 && rc_reserved(M_nonnull, t) > 0 && node_tag(n) == 1 &&
-            store_world_missing(M_nonnull, cons(field_key(t, Tag), cons(field_key(t, RefCount), nil)))
+      /*@ exists n, rc_valid(M) && node_at(M, t, n) &&
+            rc_count(M, t) == 1 && rc_reserved(M, t) > 0 && node_tag(n) == 1 &&
+            store_world_missing(M, cons(field_key(t, Tag), cons(field_key(t, RefCount), nil)))
             which implies
-          node_tag(n) == 1 && rc_valid(rc_delete(M_nonnull, t, n)) &&
+          node_tag(n) == 1 && rc_valid(rc_delete(M, t, n)) &&
           store(&(t->d.ARROW.from), struct atype *, node_a(n)) *
           store(&(t->d.ARROW.to), struct atype *, node_b(n)) *
-          store_world(rc_delete(M_nonnull, t, n))
+          store_world(rc_delete(M, t, n))
       */
       free_atype(t->d.ARROW.from) /*@ where(nonnull) */;
       free_atype(t->d.ARROW.to) /*@ where(nonnull) */;
     } else if (t->t == AT_APP) {
-      /*@ exists n, rc_valid(M_nonnull) && node_at(M_nonnull, t, n) &&
-            rc_count(M_nonnull, t) == 1 && rc_reserved(M_nonnull, t) > 0 && node_tag(n) == 2 &&
-            store_world_missing(M_nonnull, cons(field_key(t, Tag), cons(field_key(t, RefCount), nil)))
+      /*@ exists n, rc_valid(M) && node_at(M, t, n) &&
+            rc_count(M, t) == 1 && rc_reserved(M, t) > 0 && node_tag(n) == 2 &&
+            store_world_missing(M, cons(field_key(t, Tag), cons(field_key(t, RefCount), nil)))
             which implies
-          node_tag(n) == 2 && rc_valid(rc_delete(M_nonnull, t, n)) &&
+          node_tag(n) == 2 && rc_valid(rc_delete(M, t, n)) &&
           store(&(t->d.APP.tfn), struct atype *, node_a(n)) *
           store(&(t->d.APP.rand), struct atype *, node_b(n)) *
-          store_world(rc_delete(M_nonnull, t, n))
+          store_world(rc_delete(M, t, n))
       */
       free_atype(t->d.APP.tfn) /*@ where(nonnull) */;
       free_atype(t->d.APP.rand) /*@ where(nonnull) */;
@@ -139,7 +139,7 @@ void free_atype(struct atype *t)
     /* This semantic release checkpoint is not a view-only fold. */
     /*@ Assert exists M_post n,
           t == t@pre &&
-          release_rel(M_nonnull, t, M_post) && rc_valid(M_post) &&
+          release_rel(M, t, M_post) && rc_valid(M_post) &&
           store_world(M_post) * store(&(t->refcnt), int, 0) *
           store_node_payload(t, n) $ nonnull
     */

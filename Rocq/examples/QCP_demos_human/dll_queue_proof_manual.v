@@ -1,140 +1,115 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_human Require Import dll_queue_goal.
+From SimpleC.EE.QCP_demos_human Require Import dll_queue_proof_auto.
 Import naive_C_Rules.
-From SimpleC.EE.QCP_demos_human Require Import dll_queue_lib.
+Require Import SimpleC.EE.QCP_demos_human.dll_queue_lib.
 Local Open Scope sac.
+
+Lemma proof_of_enqueue_return_wit_1_split_goal_spatial : enqueue_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (dllseg_head_zero q_head 0 0 q_tail l ltac:(assumption)).
+  Intros.
+  subst.
+  unfold store_queue, NULL.
+  Exists retval retval.
+  simpl app.
+  sep_apply_l_atomic (dllseg_len1 retval 0 0 x ltac:(assumption)).
+  repeat progress cancel; try reflexivity.
+Qed.
 
 Lemma proof_of_enqueue_return_wit_1 : enqueue_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst.
-  unfold store_queue.
-  sep_apply dllseg_head_zero; [ | tauto ].
-  Intros.
-  subst.
-  Exists retval retval.
-  sep_apply dllseg_len1; [ | tauto ].
-  cancel.
-  change NULL with 0.
-  change (nil +:: x_pre) with (x_pre :: nil).
-  cancel.
+  aggressive_pre_process.
+  Goal_apply proof_of_enqueue_return_wit_1_split_goal_spatial.
+Qed.
+
+Lemma proof_of_enqueue_return_wit_2_split_goal_spatial : enqueue_return_wit_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (dllseg_len1 q_tail q_tail_prev retval q_tail_data ltac:(assumption)).
+  sep_apply_l_atomic (dllseg_len1 retval q_tail 0 x ltac:(assumption)).
+  sep_apply_l_atomic (dllseg_dllseg q_head q_tail retval 0 q_tail_prev q_tail l0 (q_tail_data :: nil)).
+  sep_apply_l_atomic (dllseg_dllseg q_head retval 0 0 q_tail retval (l0 ++ q_tail_data :: nil) (x :: nil)).
+  unfold store_queue, NULL.
+  Exists q_head retval.
+  subst l.
+  repeat progress cancel; try reflexivity.
+
 Qed.
 
 Lemma proof_of_enqueue_return_wit_2 : enqueue_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst.
-  unfold store_queue.
-  Exists q_head retval.
-  sep_apply (dllseg_len1 q_tail); [ | tauto ].
-  sep_apply (dllseg_len1 retval); [ | tauto ].
-  sep_apply (dllseg_dllseg q_tail).
-  sep_apply (dllseg_dllseg q_head).
-  cancel.
-  change NULL with 0.
-  cancel.
-  rewrite app_assoc.
-  cancel.
+  aggressive_pre_process.
+  Goal_apply proof_of_enqueue_return_wit_2_split_goal_spatial.
 Qed.
 
 Lemma proof_of_enqueue_which_implies_wit_1 : enqueue_which_implies_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  intros.
-  unfold store_queue.
-  Intros h t; Exists h t.
-  change NULL with 0.
-  cancel (dllseg h 0 0 t l).
-  cancel (&((q)  # "queue" ->ₛ "head") # Ptr  |-> h).
-  cancel (&((q)  # "queue" ->ₛ "tail") # Ptr  |-> t).
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold store_queue, NULL.
+  Intros h t.
+  Exists t h.
+  repeat progress cancel; try reflexivity.
 Qed.
 
 Lemma proof_of_enqueue_which_implies_wit_2 : enqueue_which_implies_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  sep_apply dllseg_head_neq_destruct_tail; [ | tauto ].
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (dllseg_head_neq_destruct_tail q_head 0 0 q_tail l ltac:(assumption)).
   Intros z l0 a.
-  Exists z 0 l0 a.
+  Exists l0 a 0 z.
   split_pure_spatial.
-  - cancel (&((q)  # "queue" ->ₛ "tail") # Ptr  |-> q_tail).
-    cancel (&((q_tail)  # "list" ->ₛ "data") # Int  |-> a).
-    cancel (&((q_tail)  # "list" ->ₛ "next") # Ptr  |-> 0).
-    cancel (&((q_tail)  # "list" ->ₛ "prev") # Ptr  |-> z).
-    cancel (&((q)  # "queue" ->ₛ "head") # Ptr  |-> q_head).
-    cancel (dllseg q_head q_tail 0 z l0).
-  - repeat split_pures; dump_pre_spatial; try assumption; try reflexivity.
+  - repeat progress cancel; try reflexivity.
+  - split_pures; dump_pre_spatial; auto.
+Qed.
+
+Lemma proof_of_dequeue_return_wit_1_split_goal_spatial : dequeue_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (dllseg_head_zero q_head_next 0 q_head q_tail l PreH1).
+  Intros. subst.
+  unfold store_queue. Exists 0 0. simpl.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma proof_of_dequeue_return_wit_1 : dequeue_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst.
-  unfold store_queue.
-  sep_apply dllseg_head_zero; [ | tauto ].
-  Intros.
-  subst.
-  Exists 0 0.
-  simpl.
-  repeat (split_pure_spatial || split_pures).
-  - cancel.
-  - dump_pre_spatial. unfold NULL. reflexivity.
-  - dump_pre_spatial. unfold NULL. reflexivity.
-  - dump_pre_spatial. reflexivity.
+  aggressive_pre_process.
+  Goal_apply proof_of_dequeue_return_wit_1_split_goal_spatial.
+Qed.
+
+Lemma proof_of_dequeue_return_wit_2_split_goal_spatial : dequeue_return_wit_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst l.
+  unfold store_queue. Exists q_head_next q_tail. simpl.
+  Exists q_head_next_2.
+  unfold NULL.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_dequeue_return_wit_2 : dequeue_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst.
-  unfold store_queue.
-  Exists q_head_next q_tail.
-  simpl.
-  Exists q_head_next_2.
-  change NULL with 0.
-  repeat (split_pure_spatial || split_pures).
-  - cancel (&(q_head_next # "list" ->ₛ "data") # Int |-> q_head_data).
-    cancel (&(q_head_next # "list" ->ₛ "next") # Ptr |-> q_head_next_2).
-    cancel (&(q_head_next # "list" ->ₛ "prev") # Ptr |-> 0).
-    cancel (dllseg q_head_next_2 0 q_head_next q_tail l0).
-    cancel (&(q_pre # "queue" ->ₛ "head") # Ptr |-> q_head_next).
-    cancel (&(q_pre # "queue" ->ₛ "tail") # Ptr |-> q_tail).
-  - dump_pre_spatial. reflexivity.
-  - dump_pre_spatial. tauto.
+  aggressive_pre_process.
+  Goal_apply proof_of_dequeue_return_wit_2_split_goal_spatial.
 Qed.
 
 Lemma proof_of_dequeue_which_implies_wit_1 : dequeue_which_implies_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold store_queue.
-  Intros h t.
-  simpl.
-  Intros h_next.
-  Exists h_next t 0 h.
-  change NULL with 0.
-  split_pure_spatial.
-  - cancel (&((q)  # "queue" ->ₛ "head") # Ptr  |-> h).
-    cancel (&((h)  # "list" ->ₛ "prev") # Ptr  |-> 0).
-    cancel (&((h)  # "list" ->ₛ "data") # Int  |-> x).
-    cancel (&((q)  # "queue" ->ₛ "tail") # Ptr  |-> t).
-    cancel (&((h)  # "list" ->ₛ "next") # Ptr  |-> h_next).
-    cancel (dllseg h_next 0 h t l).
-  - dump_pre_spatial.
-    reflexivity.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold store_queue. Intros h t. simpl. Intros n.
+  Exists h 0 t n.
+  unfold NULL.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma proof_of_dequeue_which_implies_wit_2 : dequeue_which_implies_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  sep_apply dllseg_head_neq; [ | tauto ].
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (dllseg_head_neq q_head 0 p q_tail l PreH1).
   Intros z a l0.
-  Exists z a l0.
-  split_pure_spatial.
-  - cancel (&((q)  # "queue" ->ₛ "head") # Ptr  |-> q_head).
-    cancel (&((q_head)  # "list" ->ₛ "data") # Int  |-> a).
-    cancel (&((q_head)  # "list" ->ₛ "prev") # Ptr  |-> p).
-    cancel (&((q)  # "queue" ->ₛ "tail") # Ptr  |-> q_tail).
-    cancel (&((q_head)  # "list" ->ₛ "next") # Ptr  |-> z).
-    cancel (dllseg z 0 q_head q_tail l0).
-  - dump_pre_spatial.
-    assumption.
+  Exists l0 a z.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
+

@@ -103,16 +103,10 @@ Proof. Admitted.
 Lemma proof_of_mpz_gcd_partial_solve_wit_9 : mpz_gcd_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_mpz_gcd_partial_solve_wit_10_pure : mpz_gcd_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_gcd_partial_solve_wit_10 : mpz_gcd_partial_solve_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_11 : mpz_gcd_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_mpz_gcd_partial_solve_wit_12_pure : mpz_gcd_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_12 : mpz_gcd_partial_solve_wit_12.
@@ -136,25 +130,13 @@ Proof. Admitted.
 Lemma proof_of_mpz_gcd_partial_solve_wit_18 : mpz_gcd_partial_solve_wit_18.
 Proof. Admitted.
 
-Lemma proof_of_mpz_gcd_partial_solve_wit_19_pure : mpz_gcd_partial_solve_wit_19_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_gcd_partial_solve_wit_19 : mpz_gcd_partial_solve_wit_19.
-Proof. Admitted.
-
-Lemma proof_of_mpz_gcd_partial_solve_wit_20_pure : mpz_gcd_partial_solve_wit_20_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_20 : mpz_gcd_partial_solve_wit_20.
 Proof. Admitted.
 
-Lemma proof_of_mpz_gcd_partial_solve_wit_21_pure : mpz_gcd_partial_solve_wit_21_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_gcd_partial_solve_wit_21 : mpz_gcd_partial_solve_wit_21.
-Proof. Admitted.
-
-Lemma proof_of_mpz_gcd_partial_solve_wit_22_pure : mpz_gcd_partial_solve_wit_22_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_22 : mpz_gcd_partial_solve_wit_22.
@@ -184,9 +166,6 @@ Proof. Admitted.
 Lemma proof_of_mpz_gcd_partial_solve_wit_30 : mpz_gcd_partial_solve_wit_30.
 Proof. Admitted.
 
-Lemma proof_of_mpz_gcd_partial_solve_wit_31_pure : mpz_gcd_partial_solve_wit_31_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_gcd_partial_solve_wit_31 : mpz_gcd_partial_solve_wit_31.
 Proof. Admitted.
 
@@ -205,13 +184,7 @@ Proof. Admitted.
 Lemma proof_of_mpz_gcd_partial_solve_wit_36 : mpz_gcd_partial_solve_wit_36.
 Proof. Admitted.
 
-Lemma proof_of_mpz_gcd_partial_solve_wit_37_pure : mpz_gcd_partial_solve_wit_37_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_gcd_partial_solve_wit_37 : mpz_gcd_partial_solve_wit_37.
-Proof. Admitted.
-
-Lemma proof_of_mpz_gcd_partial_solve_wit_38_pure : mpz_gcd_partial_solve_wit_38_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_38 : mpz_gcd_partial_solve_wit_38.
@@ -226,13 +199,7 @@ Proof. Admitted.
 Lemma proof_of_mpz_gcd_partial_solve_wit_41 : mpz_gcd_partial_solve_wit_41.
 Proof. Admitted.
 
-Lemma proof_of_mpz_gcd_partial_solve_wit_42_pure : mpz_gcd_partial_solve_wit_42_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_gcd_partial_solve_wit_42 : mpz_gcd_partial_solve_wit_42.
-Proof. Admitted.
-
-Lemma proof_of_mpz_gcd_partial_solve_wit_43_pure : mpz_gcd_partial_solve_wit_43_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_43 : mpz_gcd_partial_solve_wit_43.
@@ -248,9 +215,6 @@ Lemma proof_of_mpz_gcd_partial_solve_wit_46 : mpz_gcd_partial_solve_wit_46.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_47 : mpz_gcd_partial_solve_wit_47.
-Proof. Admitted.
-
-Lemma proof_of_mpz_gcd_partial_solve_wit_48_pure : mpz_gcd_partial_solve_wit_48_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_gcd_partial_solve_wit_48 : mpz_gcd_partial_solve_wit_48.

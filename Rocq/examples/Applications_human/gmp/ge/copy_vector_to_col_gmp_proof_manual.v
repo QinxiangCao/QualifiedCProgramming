@@ -41,27 +41,27 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hcopy :
     partial_rep_matrix_col_copy
-      (replace_Znth (i * n_pre + col_pre)
-        (Znth i lx_low_level_spec 0) linv_cur_2)
-      n_pre col_pre (i + 1) B_low_level_spec X_low_level_spec).
+      (replace_Znth (i * n + col)
+        (Znth i lx 0) linv_cur)
+      n col (i + 1) B X).
   {
-    replace (i * n_pre + col_pre) with
-      (row_major_index n_pre i col_pre)
+    replace (i * n + col) with
+      (row_major_index n i col)
       by (unfold row_major_index; lia).
     eapply partial_rep_matrix_col_copy_update_next; eauto; try lia.
-    eapply (rep_vector_nth lx_low_level_spec n_pre X_low_level_spec i);
+    eapply (rep_vector_nth lx n X i);
       eauto; lia.
   }
-  destruct (Z.eq_dec (i + 1) n_pre) as [Hdone | Hnot_done].
+  destruct (Z.eq_dec (i + 1) n) as [Hdone | Hnot_done].
   - Right.
-    Exists (replace_Znth (i * n_pre + col_pre)
-      (Znth i lx_low_level_spec 0) linv_cur_2).
+    Exists (replace_Znth (i * n + col)
+      (Znth i lx 0) linv_cur).
     repeat split_pure_spatial.
     + cancel.
     + repeat split_pures; dump_pre_spatial; try assumption; try lia.
   - Left. Left. Right.
-    Exists (replace_Znth (i * n_pre + col_pre)
-      (Znth i lx_low_level_spec 0) linv_cur_2).
+    Exists (replace_Znth (i * n + col)
+      (Znth i lx 0) linv_cur).
     repeat split_pure_spatial.
     + cancel.
     + repeat split_pures; dump_pre_spatial; try assumption; try nia.
@@ -72,7 +72,7 @@ Lemma proof_of_copy_vector_to_col_gmp_return_wit_1_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   apply partial_rep_matrix_col_copy_finish.
-  replace i with n_pre in * by lia.
+  replace i with n in * by lia.
   assumption.
 Qed.
 
@@ -88,7 +88,7 @@ Lemma proof_of_copy_vector_to_col_gmp_return_wit_2_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   apply partial_rep_matrix_col_copy_finish.
-  replace i with n_pre in * by lia.
+  replace i with n in * by lia.
   assumption.
 Qed.
 
@@ -103,7 +103,7 @@ Lemma proof_of_copy_vector_to_col_gmp_return_wit_3_split_goal_1 :
   copy_vector_to_col_gmp_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace i with n_pre in * by lia.
+  replace i with n in * by lia.
   apply partial_rep_matrix_col_copy_finish; assumption.
 Qed.
 
@@ -118,7 +118,7 @@ Lemma proof_of_copy_vector_to_col_gmp_return_wit_4_split_goal_1 :
   copy_vector_to_col_gmp_return_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace i with n_pre in * by lia.
+  replace i with n in * by lia.
   apply partial_rep_matrix_col_copy_finish; assumption.
 Qed.
 

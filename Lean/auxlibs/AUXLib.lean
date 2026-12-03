@@ -1,7 +1,13 @@
 import AUXLib.Axioms
+import AUXLib.Bool
 import AUXLib.Feq
+import AUXLib.Option
+import AUXLib.ProjNotations
+import AUXLib.ListDec
+import AUXLib.Decision
 import AUXLib.EqDec
 import AUXLib.ListLib
+import AUXLib.MonotonicList
 import AUXLib.IntAuto
 import AUXLib.Idents
 import AUXLib.Morphisms
@@ -11,6 +17,8 @@ import AUXLib.OrdersDecFact
 import AUXLib.BinaryTree
 import AUXLib.SetoidRewrite
 import AUXLib.VMap
+import AUXLib.Vec
+import AUXLib.Tactics
 import AUXLib.Arithmetic
 import AUXLib.Sorting
 import AUXLib.NumberTheory

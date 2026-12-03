@@ -113,46 +113,46 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
 {
   unsigned int cy;
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_a_rp_eq_ap, an) &&
+    mpd_store_Z(UINT_MOD, ap, val_a, an) &&
     an >= bn && bn >= 0 && an <= INT_MAX && bn <= INT_MAX
-    $ rp_eq_ap
+    $ (rp_eq_ap) rp_eq_ap
     which implies
       exists val_a_low val_a_high,
-        val_a_rp_eq_ap == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+        val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
         mpd_store_Z(UINT_MOD, ap, val_a_low, bn) *
         mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn)
   */
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_a_rp_eq_bp, an) &&
+    mpd_store_Z(UINT_MOD, ap, val_a, an) &&
     an >= bn && bn >= 0 && an <= INT_MAX && bn <= INT_MAX
-    $ rp_eq_bp
+    $ (rp_eq_bp) rp_eq_bp
     which implies
       exists val_a_low val_a_high,
-        val_a_rp_eq_bp == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+        val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
         mpd_store_Z(UINT_MOD, ap, val_a_low, bn) *
         mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn)
   */
   /*@
-    mpd_store_Z(UINT_MOD, ap, val_a_non_alias, an) &&
+    mpd_store_Z(UINT_MOD, ap, val_a, an) &&
     an >= bn && an > 0 && bn >= 0
-    $ non_alias
+    $ (non_alias) non_alias
     which implies
       exists val_a_low val_a_high,
-        val_a_non_alias == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+        val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
         mpd_store_Z(UINT_MOD, ap, val_a_low, bn) *
         mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn)
   */
   /*@ Given val_a_low val_a_high */
   /*@ an >= bn && bn >= 0 && UIntArray::undef_full(rp, an)
-      $ non_alias
+      $ (non_alias) non_alias
       which implies
         UIntArray::undef_full(rp, bn) *
         UIntArray::undef_full(rp + bn * sizeof(unsigned int), an - bn)
   */
   cy = mpn_sub_n(rp, ap, bp, bn)
-    /*@ where (non_alias) $ non_alias
-        where (rp_eq_ap) val_a = val_a_low, val_b = val_b_rp_eq_ap $ rp_eq_ap
-        where (rp_eq_bp) val_a = val_a_low, val_b = val_b_rp_eq_bp $ rp_eq_bp */;
+    /*@ where (non_alias) $ (non_alias) non_alias
+        where (rp_eq_ap) val_a = val_a_low, val_b = val_b $ (rp_eq_ap) rp_eq_ap
+        where (rp_eq_bp) val_a = val_a_low, val_b = val_b $ (rp_eq_bp) rp_eq_bp */;
   /*@ 0 <= cy && cy <= UINT_MAX by local */
   /*@ Assert
     exists val_r_low,
@@ -162,13 +162,13 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
       an >= bn && an > 0 && bn >= 0 &&
       an <= INT_MAX && bn <= INT_MAX &&
       0 <= cy && cy <= UINT_MAX &&
-      val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b_rp_eq_bp &&
-      val_a_rp_eq_bp == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+      val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b &&
+      val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
       mpd_store_Z(UINT_MOD, ap, val_a_low, bn) *
       mpd_store_Z(UINT_MOD, rp, val_r_low, bn) *
       mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn) *
       UIntArray::undef_full(rp + bn * sizeof(unsigned int), an - bn)
-      $ rp_eq_bp
+      $ (rp_eq_bp) rp_eq_bp
   */
   /*@ Assert
     exists val_r_low,
@@ -178,12 +178,12 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
       an >= bn && an > 0 && bn >= 0 &&
       an <= INT_MAX && bn <= INT_MAX &&
       0 <= cy && cy <= UINT_MAX &&
-      val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b_rp_eq_ap &&
-      val_a_rp_eq_ap == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+      val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b &&
+      val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
       mpd_store_Z(UINT_MOD, rp, val_r_low, bn) *
-      mpd_store_Z(UINT_MOD, bp, val_b_rp_eq_ap, bn) *
+      mpd_store_Z(UINT_MOD, bp, val_b, bn) *
       mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn)
-      $ rp_eq_ap
+      $ (rp_eq_ap) rp_eq_ap
   */
   /*@ Assert
     exists val_r_low,
@@ -191,14 +191,14 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
       an == an@pre && bn == bn@pre &&
       an >= bn && an > 0 && bn >= 0 &&
       0 <= cy && cy <= UINT_MAX &&
-      val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b_non_alias &&
-      val_a_non_alias == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+      val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b &&
+      val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
       mpd_store_Z(UINT_MOD, ap, val_a_low, bn) *
-      mpd_store_Z(UINT_MOD, bp, val_b_non_alias, bn) *
+      mpd_store_Z(UINT_MOD, bp, val_b, bn) *
       mpd_store_Z(UINT_MOD, rp, val_r_low, bn) *
       mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn) *
       UIntArray::undef_full(rp + bn * sizeof(unsigned int), an - bn)
-      $ non_alias
+      $ (non_alias) non_alias
   */
   if (an > bn) {
     /*@ Assert
@@ -210,13 +210,13 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
         an <= INT_MAX && bn <= INT_MAX &&
         an - bn > 0 &&
         0 <= cy && cy <= UINT_MAX &&
-        val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b_rp_eq_bp &&
-        val_a_rp_eq_bp == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+        val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b &&
+        val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
         mpd_store_Z(UINT_MOD, ap, val_a_low, bn) *
         mpd_store_Z(UINT_MOD, rp, val_r_low, bn) *
         mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn) *
         UIntArray::undef_full(rp + bn * sizeof(unsigned int), an - bn)
-        $ rp_eq_bp
+        $ (rp_eq_bp) rp_eq_bp
     */
     /*@ Assert
       exists val_r_low,
@@ -227,17 +227,17 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
         an <= INT_MAX && bn <= INT_MAX &&
         an - bn > 0 &&
         0 <= cy && cy <= UINT_MAX &&
-        val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b_rp_eq_ap &&
-        val_a_rp_eq_ap == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
+        val_r_low - cy * Z::pow(UINT_MOD, bn) == val_a_low - val_b &&
+        val_a == val_a_low + val_a_high * Z::pow(UINT_MOD, bn) &&
         mpd_store_Z(UINT_MOD, rp, val_r_low, bn) *
-        mpd_store_Z(UINT_MOD, bp, val_b_rp_eq_ap, bn) *
+        mpd_store_Z(UINT_MOD, bp, val_b, bn) *
         mpd_store_Z(UINT_MOD, ap + bn * sizeof(unsigned int), val_a_high, an - bn)
-        $ rp_eq_ap
+        $ (rp_eq_ap) rp_eq_ap
     */
     cy = mpn_sub_1(rp + bn, ap + bn, an - bn, cy)
-      /*@ where (non_alias) $ non_alias
-          where (rp_eq_ap) val = val_a_high, b0 = cy $ rp_eq_ap
-          where (non_alias) val = val_a_high, b0 = cy $ rp_eq_bp */;
+      /*@ where (non_alias) $ (non_alias) non_alias
+          where (rp_eq_ap) val = val_a_high, b0 = cy $ (rp_eq_ap) rp_eq_ap
+          where (non_alias) val = val_a_high, b0 = cy $ (rp_eq_bp) rp_eq_bp */;
     /*@ 0 <= cy && cy <= UINT_MAX by local */
   }
   /*@ Assert
@@ -246,10 +246,10 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
       rp == rp@pre && ap == ap@pre && bp == bp@pre &&
       an == an@pre && bn == bn@pre &&
       0 <= cy && cy <= UINT_MAX &&
-      val_r_out - cy * Z::pow(UINT_MOD, an) == val_a_rp_eq_bp - val_b_rp_eq_bp &&
-      mpd_store_Z(UINT_MOD, ap, val_a_rp_eq_bp, an) *
+      val_r_out - cy * Z::pow(UINT_MOD, an) == val_a - val_b &&
+      mpd_store_Z(UINT_MOD, ap, val_a, an) *
       mpd_store_Z(UINT_MOD, rp, val_r_out, an)
-      $ rp_eq_bp
+      $ (rp_eq_bp) rp_eq_bp
   */
   /*@ Assert
     exists val_r_out,
@@ -257,10 +257,10 @@ mpn_sub(unsigned int *rp, unsigned int *ap, int an, unsigned int *bp, int bn)
       rp == rp@pre && ap == ap@pre && bp == bp@pre &&
       an == an@pre && bn == bn@pre &&
       0 <= cy && cy <= UINT_MAX &&
-      val_r_out - cy * Z::pow(UINT_MOD, an) == val_a_rp_eq_ap - val_b_rp_eq_ap &&
+      val_r_out - cy * Z::pow(UINT_MOD, an) == val_a - val_b &&
       mpd_store_Z(UINT_MOD, rp, val_r_out, an) *
-      mpd_store_Z(UINT_MOD, bp, val_b_rp_eq_ap, bn)
-      $ rp_eq_ap
+      mpd_store_Z(UINT_MOD, bp, val_b, bn)
+      $ (rp_eq_ap) rp_eq_ap
   */
   return cy;
 }

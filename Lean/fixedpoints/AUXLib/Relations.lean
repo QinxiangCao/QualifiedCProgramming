@@ -80,8 +80,12 @@ class Bot (A : Type) where
 abbrev omega_lub {A : Type} [o : OmegaLub A] : (Nat -> A) -> A := o.omega_lub
 abbrev bot {A : Type} [b : Bot A] : A := b.bot
 
+namespace Relations
 def increasing {A : Type} [Order A] (l : Nat -> A) : Prop :=
   forall n, order_rel (l n) (l (n + 1))
+end Relations
+
+export Relations (increasing)
 
 def is_least {A : Type} [Order A] (a : A) : Prop := forall a', order_rel a a'
 

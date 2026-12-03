@@ -145,9 +145,6 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_47 : solver_safety_wit_47.
 Proof. Admitted.
 
-Lemma proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

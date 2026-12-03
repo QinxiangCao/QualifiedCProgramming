@@ -91,6 +91,14 @@ Qed.
 
 Lemma proof_of_lower_bound_ll_entail_wit_3_1_split_goal_1 : lower_bound_ll_entail_wit_3_1_split_goal_1.
 Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  rewrite Z.sub_0_r in PreH1.
+  pose proof (increasing_order__compression values i ((l+r) ÷ 2)
+    PreH19 ltac:(lia) ltac:(lia)) as Hle. lia.
+Qed.
+
+Lemma proof_of_lower_bound_ll_entail_wit_3_1_split_goal_2 : lower_bound_ll_entail_wit_3_1_split_goal_2.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
   pose proof (Z.div_mod (l + r) 2 ltac:(lia)) as Hdiv.
@@ -101,10 +109,19 @@ Qed.
 Lemma proof_of_lower_bound_ll_entail_wit_3_1 : lower_bound_ll_entail_wit_3_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_lower_bound_ll_entail_wit_3_1_split_goal_1.
+  - Goal_apply proof_of_lower_bound_ll_entail_wit_3_1_split_goal_1.
+  - Goal_apply proof_of_lower_bound_ll_entail_wit_3_1_split_goal_2.
 Qed.
 
 Lemma proof_of_lower_bound_ll_entail_wit_3_2_split_goal_1 : lower_bound_ll_entail_wit_3_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  rewrite Z.sub_0_r in PreH1.
+  pose proof (increasing_order__compression values ((l+r) ÷ 2) i
+    PreH19 ltac:(lia) ltac:(lia)) as Hle. lia.
+Qed.
+
+Lemma proof_of_lower_bound_ll_entail_wit_3_2_split_goal_2 : lower_bound_ll_entail_wit_3_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
@@ -116,7 +133,8 @@ Qed.
 Lemma proof_of_lower_bound_ll_entail_wit_3_2 : lower_bound_ll_entail_wit_3_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_lower_bound_ll_entail_wit_3_2_split_goal_1.
+  - Goal_apply proof_of_lower_bound_ll_entail_wit_3_2_split_goal_1.
+  - Goal_apply proof_of_lower_bound_ll_entail_wit_3_2_split_goal_2.
 Qed.
 
 Lemma proof_of_lower_bound_ll_return_wit_1_split_goal_1 : lower_bound_ll_return_wit_1_split_goal_1.
@@ -261,38 +279,34 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  exact H.
-Qed.
-
-Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
-  subst n_pre.
+  subst n.
   rewrite (sublist_self values (Zlength values)) by reflexivity.
   reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
+Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
 Proof.
-  exact proof_of_solver_entail_wit_3_split_goal_2.
+  exact proof_of_solver_entail_wit_3_split_goal_1.
 Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (compression_state_init__compression sorted_2) as Hstate.
-  Exists sorted_2 sorted_2.
+  pose proof (compression_state_init__compression sorted) as Hstate.
+  Exists sorted sorted.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; auto; try lia; try exact Hstate.
@@ -303,9 +317,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (compression_state_insert_new__compression
-      sorted_2 i un storage_2 PreH14 ltac:(lia)
+      sorted i un storage PreH14 ltac:(lia)
       ltac:(left; exact PreH1) PreH19) as Hstate.
-  Exists (replace_Znth un (Znth i storage_2 0) storage_2) sorted_2.
+  Exists sorted (replace_Znth un (Znth i storage 0) storage).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; auto; try lia; try exact Hstate;
@@ -317,9 +331,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (compression_state_insert_new__compression
-      sorted_2 i un storage_2 PreH15 ltac:(lia)
+      sorted i un storage PreH15 ltac:(lia)
       ltac:(right; exact PreH1) PreH20) as Hstate.
-  Exists (replace_Znth un (Znth i storage_2 0) storage_2) sorted_2.
+  Exists sorted (replace_Znth un (Znth i storage 0) storage).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; auto; try lia; try exact Hstate;
@@ -331,21 +345,25 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (compression_state_skip_duplicate__compression
-      sorted_2 i un storage_2 ltac:(lia) PreH1 PreH20) as Hstate.
-  Exists storage_2 sorted_2.
+      sorted i un storage ltac:(lia) PreH1 PreH20) as Hstate.
+  Exists sorted storage.
+  set (storage_buffer := Int64Array.full vals n storage).
+  set (input_buffer := Int64Array.full input n values).
+  set (work_buffer := Int64Array.full a n values).
+  clearbody storage_buffer input_buffer work_buffer.
   split_pure_spatial.
-  - cancel.
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto; try lia; try exact Hstate.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   pose proof
     (compression_state_finish__compression
-      sorted_2 un storage ltac:(lia)
+      sorted un storage ltac:(lia)
       ltac:(rewrite PreH10; exact PreH18))
     as [Hun [Hkeys_length [Htail_length Hkeys]]].
   assert (Hvalue_bounds :
@@ -359,18 +377,18 @@ Proof.
   }
   pose proof
     (unique_keys_bounds__compression
-      values sorted_2 (sublist 0 un storage)
+      values sorted (sublist 0 un storage)
       (-1000000000) 1000000000
       Hvalue_bounds PreH12 Hkeys) as Hkey_bounds.
   sep_apply_l_atomic
-    (Int64Array.full_split_to_seg vals un n_pre storage).
+    (Int64Array.full_split_to_seg vals un n storage).
   - dump_pre_spatial. lia.
-  - Exists (sublist un n_pre storage) (sublist 0 un storage) sorted_2.
+  - Exists sorted (sublist 0 un storage) (sublist un n storage).
     split_pure_spatial.
-    + cancel (Int64Array.full input_pre n_pre values).
-      cancel (Int64Array.full a n_pre values).
+    + cancel (Int64Array.full input n values).
+      cancel (Int64Array.full a n values).
       cancel (Int64Array.seg vals 0 un (sublist 0 un storage)).
-      cancel (Int64Array.seg vals un n_pre (sublist un n_pre storage)).
+      cancel (Int64Array.seg vals un n (sublist un n storage)).
     + split_pures.
       * dump_pre_spatial. exact PreH2.
       * dump_pre_spatial. exact PreH3.
@@ -398,14 +416,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (repeat_Z 0 un) (repeat_Z 0 un) tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (repeat_Z 0 un) (repeat_Z 0 un).
   assert (Hzero_length : Zlength (repeat_Z 0 un) = un).
   { unfold repeat_Z. rewrite Zlength_correct, repeat_length. lia. }
   assert (Hzero_at : forall j, 0 <= j < un ->
     Znth j (repeat_Z 0 un) 0 = 0).
   { intros j Hj. unfold repeat_Z. rewrite Znth_repeat. reflexivity. }
   assert (Hright :
-    RightBuildState values 0 keys_2 (repeat_Z 0 un)).
+    RightBuildState values 0 keys (repeat_Z 0 un)).
   {
     unfold RightBuildState, FrequencyProfile.
     split; [lia |].
@@ -418,10 +436,10 @@ Proof.
     intros x Hx. lia.
   }
   split_pure_spatial.
-  - cancel (Int64Array.full input_pre n_pre values).
-    cancel (Int64Array.full a n_pre values).
-    cancel (Int64Array.seg vals 0 un keys_2).
-    cancel (Int64Array.seg vals un n_pre tail_2).
+  - cancel (Int64Array.full input n values).
+    cancel (Int64Array.full a n values).
+    cancel (Int64Array.seg vals 0 un keys).
+    cancel (Int64Array.seg vals un n tail).
     cancel (Int64Array.full retval un (repeat_Z 0 un)).
     cancel (Int64Array.full retval_2 un (repeat_Z 0 un)).
   - split_pures; try (dump_pre_spatial; assumption); try (dump_pre_spatial; lia).
@@ -433,19 +451,19 @@ Qed.
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists right_data_2 left_data_2 tail_2 keys_2 sorted_2.
-  assert (Hkey : KeyAt keys_2 (Znth i values 0) retval).
+  Exists sorted keys tail left_data right_data.
+  assert (Hkey : KeyAt keys (Znth i values 0) retval).
   {
     eapply lower_bound_unique_key__right_frequency;
       try eassumption; lia.
   }
   split_pure_spatial.
-  - cancel (Int64Array.full input_pre n_pre values).
-    cancel (Int64Array.full a n_pre values).
-    cancel (Int64Array.seg vals 0 un keys_2).
-    cancel (Int64Array.seg vals un n_pre tail_2).
-    cancel (Int64Array.full left un left_data_2).
-    cancel (Int64Array.full right un right_data_2).
+  - cancel (Int64Array.full input n values).
+    cancel (Int64Array.full a n values).
+    cancel (Int64Array.seg vals 0 un keys).
+    cancel (Int64Array.seg vals un n tail).
+    cancel (Int64Array.full left un left_data).
+    cancel (Int64Array.full right un right_data).
   - split_pures; try (dump_pre_spatial; assumption); try (dump_pre_spatial; lia).
     dump_pre_spatial. unfold KeyAt in Hkey. lia.
 Qed.
@@ -454,9 +472,9 @@ Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   set (new_right :=
-    replace_Znth index (Znth index right_data_2 0 + 1) right_data_2).
-  Exists new_right left_data_2 tail_2 keys_2 sorted_2.
-  assert (Hright : RightBuildState values (i + 1) keys_2 new_right).
+    replace_Znth index (Znth index right_data 0 + 1) right_data).
+  Exists sorted keys tail left_data new_right.
+  assert (Hright : RightBuildState values (i + 1) keys new_right).
   {
     unfold RightBuildState in PreH27 |- *.
     unfold new_right.
@@ -476,13 +494,13 @@ Proof.
   }
   split_pure_spatial.
   - unfold new_right.
-    cancel (Int64Array.full input_pre n_pre values).
-    cancel (Int64Array.full a n_pre values).
-    cancel (Int64Array.seg vals 0 un keys_2).
-    cancel (Int64Array.seg vals un n_pre tail_2).
-    cancel (Int64Array.full left un left_data_2).
+    cancel (Int64Array.full input n values).
+    cancel (Int64Array.full a n values).
+    cancel (Int64Array.seg vals 0 un keys).
+    cancel (Int64Array.seg vals un n tail).
+    cancel (Int64Array.full left un left_data).
     cancel (Int64Array.full right un
-      (replace_Znth index (Znth index right_data_2 0 + 1) right_data_2)).
+      (replace_Znth index (Znth index right_data 0 + 1) right_data)).
   - split_pures; try (dump_pre_spatial; assumption); try (dump_pre_spatial; lia).
     dump_pre_spatial. unfold new_right.
     rewrite Zlength_replace_Znth. lia.
@@ -491,11 +509,11 @@ Qed.
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hiend : i = n_pre) by lia.
+  assert (Hiend : i = n) by lia.
   subst i.
-  subst left_data_2.
+  subst left_data.
   assert (Hleft :
-    FrequencyProfile values 0 0 keys_2 (repeat_Z 0 un)).
+    FrequencyProfile values 0 0 keys (repeat_Z 0 un)).
   {
     unfold FrequencyProfile.
     split.
@@ -512,16 +530,16 @@ Proof.
       intros x Hx. lia.
   }
   assert (Hright :
-    FrequencyProfile values 0 (Zlength values) keys_2 right_data_2).
+    FrequencyProfile values 0 (Zlength values) keys right_data).
   {
     unfold RightBuildState in PreH25.
     rewrite <- PreH6.
     exact PreH25.
   }
   pose proof (counting_state_zero__counting_init
-    k_pre values keys_2 (repeat_Z 0 un) right_data_2 Hleft Hright)
+    k values keys (repeat_Z 0 un) right_data Hleft Hright)
     as Hstate.
-  Exists right_data_2 (repeat_Z 0 un) tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (repeat_Z 0 un) right_data.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -534,12 +552,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hi : 0 <= i < Zlength values) by lia.
   pose proof (lower_bound_key_at__counting_init
-    values sorted_2 keys_2 i retval Hi PreH21 PreH23 PreH3) as Hkey.
+    values sorted keys i retval Hi PreH21 PreH23 PreH3) as Hkey.
   pose proof PreH30 as Hstate_parts.
   unfold CountingState in Hstate_parts.
   destruct Hstate_parts as [_ [Hright_profile _]].
   pose proof (frequency_profile_current_positive__counting_init
-    values i keys_2 right_data_2 retval Hi Hkey Hright_profile)
+    values i keys right_data retval Hi Hkey Hright_profile)
     as Hpositive.
   assert (Hretval : retval < un).
   {
@@ -548,7 +566,7 @@ Proof.
     lia.
   }
   pose proof (PreH32 retval ltac:(lia)) as Hright_bound.
-  Exists right_data_2 left_data_2 tail_2 keys_2 sorted_2.
+  Exists sorted keys tail left_data right_data.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -557,31 +575,29 @@ Qed.
 Lemma proof_of_solver_entail_wit_12_1 : solver_entail_wit_12_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hpred : KeyAt keys_2 (Znth i values 0 ÷ k_pre) retval).
+  assert (Hpred : KeyAt keys (Znth i values 0 ÷ k) retval).
   { unfold KeyAt. replace (retval - 0) with retval in PreH3 by lia.
     split; [rewrite PreH28; lia | exact PreH3]. }
-  assert (Hsucc : KeyAt keys_2 (Znth i values 0 * k_pre) retval_2).
+  assert (Hsucc : KeyAt keys (Znth i values 0 * k) retval_2).
   { unfold KeyAt. replace (retval_2 - 0) with retval_2 in PreH1 by lia.
     split; [rewrite PreH28; lia | exact PreH1]. }
   pose proof (counting_state_advance_hit__counting_transitions
-    k_pre values i keys_2 left_data_2 right_data_2 ans sorted_2
+    k values i keys left_data right_data ans sorted
     ix retval retval_2 ltac:(rewrite <- PreH16; lia) PreH17 PreH34
     PreH39 PreH11 Hpred Hsucc PreH40) as Hnew.
   pose proof (counting_state_bounds__counting_transitions _ _ _ _ _ _ _ Hnew)
     as Hans_bounds.
-  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2))
+  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data))
     by exact (proj1 Hnew).
-  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys_2
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2))
+  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data))
     by exact (proj1 (proj2 Hnew)).
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hleft_new) as Hleft_bounds.
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hright_new) as Hright_bounds.
-  Exists (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2)
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (replace_Znth ix (Znth ix left_data 0 + 1) left_data) (replace_Znth ix (Znth ix right_data 0 - 1) right_data).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -598,11 +614,11 @@ Lemma proof_of_solver_entail_wit_12_2 : solver_entail_wit_12_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (lower_bound_absent_from_values__counting_transitions
-    values sorted_2 keys_2 (Znth i values 0 * k_pre) retval_2
+    values sorted keys (Znth i values 0 * k) retval_2
     PreH31 PreH33 PreH6 ltac:(left; rewrite PreH27; lia)) as Habs.
-  assert (Hnew : CountingState k_pre values (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2) ans).
+  assert (Hnew : CountingState k values (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data)
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data) ans).
   { eapply counting_state_advance_miss__counting_transitions.
     - rewrite <- PreH15. lia.
     - exact PreH33.
@@ -611,19 +627,17 @@ Proof.
     - right. intros z Hz. apply Habs. lia. }
   pose proof (counting_state_bounds__counting_transitions _ _ _ _ _ _ _ Hnew)
     as Hans_bounds.
-  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2))
+  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data))
     by exact (proj1 Hnew).
-  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys_2
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2))
+  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data))
     by exact (proj1 (proj2 Hnew)).
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hleft_new) as Hleft_bounds.
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hright_new) as Hright_bounds.
-  Exists (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2)
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (replace_Znth ix (Znth ix left_data 0 + 1) left_data) (replace_Znth ix (Znth ix right_data 0 - 1) right_data).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -640,11 +654,11 @@ Lemma proof_of_solver_entail_wit_12_3 : solver_entail_wit_12_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (lower_bound_absent_from_values__counting_transitions
-    values sorted_2 keys_2 (Znth i values 0 ÷ k_pre) retval
+    values sorted keys (Znth i values 0 ÷ k) retval
     PreH29 PreH31 PreH7 ltac:(left; rewrite PreH25; lia)) as Habs.
-  assert (Hnew : CountingState k_pre values (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2) ans).
+  assert (Hnew : CountingState k values (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data)
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data) ans).
   { eapply counting_state_advance_miss__counting_transitions.
     - rewrite <- PreH13. lia.
     - exact PreH31.
@@ -653,23 +667,21 @@ Proof.
     - left. intros x Hx Heq.
       apply (Habs x ltac:(lia)).
       pose proof (quotient_times_divisor__counting_transitions
-        (Znth i values 0) k_pre PreH8) as Hexact.
+        (Znth i values 0) k PreH8) as Hexact.
       nia. }
   pose proof (counting_state_bounds__counting_transitions _ _ _ _ _ _ _ Hnew)
     as Hans_bounds.
-  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2))
+  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data))
     by exact (proj1 Hnew).
-  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys_2
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2))
+  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data))
     by exact (proj1 (proj2 Hnew)).
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hleft_new) as Hleft_bounds.
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hright_new) as Hright_bounds.
-  Exists (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2)
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (replace_Znth ix (Znth ix left_data 0 + 1) left_data) (replace_Znth ix (Znth ix right_data 0 - 1) right_data).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -687,11 +699,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (retval - 0) with retval in PreH1 by lia.
   pose proof (lower_bound_absent_from_values__counting_transitions
-    values sorted_2 keys_2 (Znth i values 0 ÷ k_pre) retval
+    values sorted keys (Znth i values 0 ÷ k) retval
     PreH30 PreH32 PreH8 ltac:(right; exact PreH1)) as Habs.
-  assert (Hnew : CountingState k_pre values (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2) ans).
+  assert (Hnew : CountingState k values (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data)
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data) ans).
   { eapply counting_state_advance_miss__counting_transitions.
     - rewrite <- PreH14. lia.
     - exact PreH32.
@@ -700,23 +712,21 @@ Proof.
     - left. intros x Hx Heq.
       apply (Habs x ltac:(lia)).
       pose proof (quotient_times_divisor__counting_transitions
-        (Znth i values 0) k_pre PreH9) as Hexact.
+        (Znth i values 0) k PreH9) as Hexact.
       nia. }
   pose proof (counting_state_bounds__counting_transitions _ _ _ _ _ _ _ Hnew)
     as Hans_bounds.
-  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2))
+  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data))
     by exact (proj1 Hnew).
-  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys_2
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2))
+  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data))
     by exact (proj1 (proj2 Hnew)).
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hleft_new) as Hleft_bounds.
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hright_new) as Hright_bounds.
-  Exists (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2)
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (replace_Znth ix (Znth ix left_data 0 + 1) left_data) (replace_Znth ix (Znth ix right_data 0 - 1) right_data).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -734,11 +744,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (retval_2 - 0) with retval_2 in PreH1 by lia.
   pose proof (lower_bound_absent_from_values__counting_transitions
-    values sorted_2 keys_2 (Znth i values 0 * k_pre) retval_2
+    values sorted keys (Znth i values 0 * k) retval_2
     PreH32 PreH34 PreH7 ltac:(right; exact PreH1)) as Habs.
-  assert (Hnew : CountingState k_pre values (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2) ans).
+  assert (Hnew : CountingState k values (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data)
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data) ans).
   { eapply counting_state_advance_miss__counting_transitions.
     - rewrite <- PreH16. lia.
     - exact PreH34.
@@ -747,19 +757,17 @@ Proof.
     - right. intros z Hz. apply Habs. lia. }
   pose proof (counting_state_bounds__counting_transitions _ _ _ _ _ _ _ Hnew)
     as Hans_bounds.
-  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2))
+  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data))
     by exact (proj1 Hnew).
-  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys_2
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2))
+  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data))
     by exact (proj1 (proj2 Hnew)).
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hleft_new) as Hleft_bounds.
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hright_new) as Hright_bounds.
-  Exists (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2)
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (replace_Znth ix (Znth ix left_data 0 + 1) left_data) (replace_Znth ix (Znth ix right_data 0 - 1) right_data).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -775,9 +783,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_12_6 : solver_entail_wit_12_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hnew : CountingState k_pre values (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2) ans).
+  assert (Hnew : CountingState k values (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data)
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data) ans).
   { eapply counting_state_advance_mod_miss__counting_transitions.
     - rewrite <- PreH6. lia.
     - exact PreH7.
@@ -787,19 +795,17 @@ Proof.
     - exact PreH30. }
   pose proof (counting_state_bounds__counting_transitions _ _ _ _ _ _ _ Hnew)
     as Hans_bounds.
-  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys_2
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2))
+  assert (Hleft_new : FrequencyProfile values 0 (i + 1) keys
+    (replace_Znth ix (Znth ix left_data 0 + 1) left_data))
     by exact (proj1 Hnew).
-  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys_2
-    (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2))
+  assert (Hright_new : FrequencyProfile values (i + 1) (Zlength values) keys
+    (replace_Znth ix (Znth ix right_data 0 - 1) right_data))
     by exact (proj1 (proj2 Hnew)).
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hleft_new) as Hleft_bounds.
   pose proof (frequency_profile_bounds__counting_transitions
     _ _ _ _ _ Hright_new) as Hright_bounds.
-  Exists (replace_Znth ix (Znth ix right_data_2 0 - 1) right_data_2)
-    (replace_Znth ix (Znth ix left_data_2 0 + 1) left_data_2)
-    tail_2 keys_2 sorted_2.
+  Exists sorted keys tail (replace_Znth ix (Znth ix left_data 0 + 1) left_data) (replace_Znth ix (Znth ix right_data 0 - 1) right_data).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -815,18 +821,18 @@ Qed.
 Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia. subst i.
-  assert (Hspec : Spec k_pre values ans).
+  assert (i = n) by lia. subst i.
+  assert (Hspec : Spec k values ans).
   { apply counting_state_at_end__final_result with
-      (keys := keys_2) (left := left_data_2) (right := right_data_2).
+      (keys := keys) (left := left_data) (right := right_data).
     rewrite <- PreH6. exact PreH27. }
-  Exists right_data_2 left_data_2 tail_2 keys_2.
+  Exists keys tail left_data right_data.
   split_pure_spatial.
   - sep_apply_l_atomic
-      (Int64Array.seg_merge_to_full vals 0 un n_pre keys_2 tail_2
+      (Int64Array.seg_merge_to_full vals 0 un n keys tail
         ltac:(lia)).
     replace (vals + 0 * sizeof(INT64)) with vals by lia.
-    replace (n_pre - 0) with n_pre by lia.
+    replace (n - 0) with n by lia.
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
@@ -839,7 +845,7 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_17_pure : solver_partial_solve_wit_17_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_17_pure_split_goal_1.
+  pose proof (@proof_of_solver_partial_solve_wit_17_pure_split_goal_1 values input n k sorted keys tail left_data right_data a vals left right un i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_21_pure_split_goal_1 : solver_partial_solve_wit_21_pure_split_goal_1.
@@ -850,7 +856,7 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_21_pure : solver_partial_solve_wit_21_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_21_pure_split_goal_1.
+  pose proof (@proof_of_solver_partial_solve_wit_21_pure_split_goal_1 values input n k sorted keys tail left_data right_data a vals left right un i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_27_pure_split_goal_1 : solver_partial_solve_wit_27_pure_split_goal_1.
@@ -861,7 +867,7 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_27_pure : solver_partial_solve_wit_27_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_27_pure_split_goal_1.
+  pose proof (@proof_of_solver_partial_solve_wit_27_pure_split_goal_1 values input n k sorted keys tail left_data right_data a vals left right un i ans ix PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_28_pure_split_goal_1 : solver_partial_solve_wit_28_pure_split_goal_1.
@@ -872,5 +878,5 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_28_pure : solver_partial_solve_wit_28_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_28_pure_split_goal_1.
+  pose proof (@proof_of_solver_partial_solve_wit_28_pure_split_goal_1 values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.

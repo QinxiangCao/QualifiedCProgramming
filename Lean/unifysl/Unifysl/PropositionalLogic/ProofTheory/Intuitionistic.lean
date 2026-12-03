@@ -215,7 +215,7 @@ class TrueSequentCalculus (L : Language.{u}) [TrueLanguage L]
 
 class AndDeduction (L : Language.{u}) [AndLanguage L]
     (GammaD1 : Derivable1 L) : Prop where
-  derivable1s_truep_intros :
+  derivable1s_andp_intros :
     forall x y z : @Language.expr L,
       @Derivable1.derivable1 L GammaD1 x y ->
       @Derivable1.derivable1 L GammaD1 x z ->
@@ -585,13 +585,13 @@ theorem derivables_truep_intros {L : Language.{u}} [TrueLanguage L]
     forall Phi : context (L := L), @Derivable.derivable L Gamma Phi TT :=
   TrueSequentCalculus.derivables_truep_intros (Gamma := Gamma)
 
-theorem derivable1s_truep_intros {L : Language.{u}} [AndLanguage L]
+theorem derivable1s_andp_intros {L : Language.{u}} [AndLanguage L]
     [GammaD1 : Derivable1 L] [AndDeduction L GammaD1] :
     forall x y z : @Language.expr L,
       @Derivable1.derivable1 L GammaD1 x y ->
       @Derivable1.derivable1 L GammaD1 x z ->
       @Derivable1.derivable1 L GammaD1 x (y && z) :=
-  AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+  AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
 
 theorem derivable1s_impp_andp_adjoint {L : Language.{u}} [MinimumLanguage L]
     [AndLanguage L] [GammaD1 : Derivable1 L]
@@ -637,7 +637,7 @@ variable [andpD : AndDeduction L GammaD1]
 theorem derivable1_andp_comm :
     forall x y : @Language.expr L, (x && y) |-- (y && x) := by
   intro x y
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
     (x && y) y x
     (AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) x y)
     (AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1) x y)
@@ -657,8 +657,8 @@ theorem derivable1_andp_assoc :
   have hz : s |-- z :=
     AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (x && y) z
   have hyz : s |-- (y && z) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s y z hy hz
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s y z hy hz
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
     s x (y && z) hx hyz
 
 variable [adjD : ImpAndAdjointDeduction L GammaD1]
@@ -682,7 +682,7 @@ theorem derivable1_impp_mono :
     AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) s y1
   have hx1 : (s && y1) |-- x1 := derivable1_trans (s && y1) y1 x1 hy1 hyx
   have hpair : (s && y1) |-- ((x1 ⟶ x2) && x1) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
       (s && y1) (x1 ⟶ x2) x1 hs hx1
   have hx2 : (s && y1) |-- x2 :=
     derivable1_trans (s && y1) ((x1 ⟶ x2) && x1) x2 hpair
@@ -714,7 +714,7 @@ theorem derivable1_orp_elim' [OrLanguage L] [orpD : OrDeduction L GammaD1] :
         (AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1)
           (x ⟶ z) (y ⟶ z))
     have hpair : (s && x) |-- ((x ⟶ z) && x) :=
-      AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+      AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
         (s && x) (x ⟶ z) x hsxToImp hsxToX
     exact derivable1_trans (x && s) (s && x) z hcomm
       (derivable1_trans (s && x) ((x ⟶ z) && x) z hpair
@@ -732,7 +732,7 @@ theorem derivable1_orp_elim' [OrLanguage L] [orpD : OrDeduction L GammaD1] :
         (AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1)
           (x ⟶ z) (y ⟶ z))
     have hpair : (s && y) |-- ((y ⟶ z) && y) :=
-      AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+      AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
         (s && y) (y ⟶ z) y hsyToImp hsyToY
     exact derivable1_trans (y && s) (s && y) z hcomm
       (derivable1_trans (s && y) ((y ⟶ z) && y) z hpair
@@ -780,7 +780,7 @@ theorem derivable1_negp_r [FalseLanguage L] [NegLanguage L]
         (GammaD1 := GammaD1) (~~ t) FF hfalseToNotT
     exact derivable1_trans t (~~ (~~ t)) (~~ FF) hdn hcontra
   have htPair : t |-- (t && (~~ FF)) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
       t t (~~ FF) (derivable1_refl t) htNotFalse
   have htToNotX : t |-- (~~ x) :=
     derivable1_trans t (t && (~~ FF)) (~~ x) htPair
@@ -826,7 +826,7 @@ theorem Deduction2Axiomatization_GammaD1P :
       (ImpAndAdjointDeduction.derivable1s_impp_andp_adjoint
         (GammaD1 := GammaD1) (f ⟶ f) x y).mp hf
     have hpair : x |-- ((f ⟶ f) && x) :=
-      AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+      AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
         x (f ⟶ f) x (derivable1_impp_self_from_source x f) (derivable1_refl x)
     exact derivable1_trans x ((f ⟶ f) && x) y hpair hfAdj
 
@@ -859,16 +859,16 @@ private theorem intuitionistic_derivable1_axiom2 :
   have hsx : s |-- x :=
     AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (a && b) x
   have hpairBX : s |-- (b && x) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s b x hsb hsx
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s b x hsb hsx
   have hsy : s |-- y :=
     derivable1_trans s (b && x) y hpairBX (derivable1_andp_modus_ponens x y)
   have hpairAX : s |-- (a && x) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s a x hsa hsx
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s a x hsa hsx
   have hyz : s |-- (y ⟶ z) :=
     derivable1_trans s (a && x) (y ⟶ z) hpairAX
       (derivable1_andp_modus_ponens x (y ⟶ z))
   have hpairYZ : s |-- ((y ⟶ z) && y) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
       s (y ⟶ z) y hyz hsy
   exact derivable1_trans s ((y ⟶ z) && y) z hpairYZ
     (derivable1_andp_modus_ponens y z)
@@ -2628,7 +2628,7 @@ theorem derivable1s_andp_mono {L : Language.{u}} [AndLanguage L]
   have hy' : @Derivable1.derivable1 L GammaD1 (x1 && y1) y2 :=
     derivable1_trans (x1 && y1) y1 y2
       (AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) x1 y1) hy
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
     (x1 && y1) x2 y2 hx' hy'
 
 private theorem derivable1_andp_assoc_rev {L : Language.{u}} [AndLanguage L]
@@ -2649,15 +2649,15 @@ private theorem derivable1_andp_assoc_rev {L : Language.{u}} [AndLanguage L]
     derivable1_trans s (y && z) z hyz
       (AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) y z)
   have hxy : @Derivable1.derivable1 L GammaD1 s (x && y) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s x y hx hy
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s (x && y) z hxy hz
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s x y hx hy
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s (x && y) z hxy hz
 
 private theorem derivable1_andp_comm_no_min {L : Language.{u}} [AndLanguage L]
     [GammaD1 : Derivable1 L] [AndDeduction L GammaD1] :
     forall x y : @Language.expr L,
       @Derivable1.derivable1 L GammaD1 (x && y) (y && x) := by
   intro x y
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) (x && y) y x
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) (x && y) y x
     (AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) x y)
     (AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1) x y)
 
@@ -2679,8 +2679,8 @@ private theorem derivable1_andp_assoc_no_min {L : Language.{u}} [AndLanguage L]
   have hz : @Derivable1.derivable1 L GammaD1 s z :=
     AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (x && y) z
   have hyz : @Derivable1.derivable1 L GammaD1 s (y && z) :=
-    AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s y z hy hz
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) s x (y && z) hx hyz
+    AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s y z hy hz
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) s x (y && z) hx hyz
 
 private theorem derivable1_orp_assoc_rev {L : Language.{u}} [OrLanguage L]
     [GammaD1 : Derivable1 L] [BasicDeduction L GammaD1]
@@ -2744,13 +2744,13 @@ theorem Deduction2LogicEquiv_truepandpE [AndLanguage L] [TrueLanguage L]
   · intro x
     exact (__logic_equiv_derivable1 (L := L) (x && TT) x).mpr
       ⟨AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1) x TT,
-        AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) x x TT
+        AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) x x TT
           (derivable1_refl x)
           (TrueDeduction.derivable1_truep_intros (GammaD1 := GammaD1) x)⟩
   · intro x
     exact (__logic_equiv_derivable1 (L := L) (TT && x) x).mpr
       ⟨AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) TT x,
-        AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) x TT x
+        AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) x TT x
           (TrueDeduction.derivable1_truep_intros (GammaD1 := GammaD1) x)
           (derivable1_refl x)⟩
 

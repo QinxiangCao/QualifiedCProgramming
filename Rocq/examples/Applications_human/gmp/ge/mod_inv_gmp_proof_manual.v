@@ -26,7 +26,7 @@ Lemma proof_of_mpz_odd_positive_entail_wit_1_split_goal_spatial :
   mpz_odd_positive_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply (store_Z_to_store_Z_read0_nonzero x_pre z); try lia.
+  sep_apply (store_Z_to_store_Z_read0_nonzero x z); try lia.
   cancel.
 Qed.
 
@@ -46,7 +46,7 @@ Proof.
   unfold mpd_store_Z_compact_read0.
   Intros data.
   destruct H1 as [Hval [Hlast [Hbound Hlen]]].
-  Exists ptr data cap size.
+  Exists ptr size cap data.
   sep_apply (UIntArray.full_split_to_seg ptr 1 (Zmax (Zabs size) 1)
                 (mpd_read0_data data)).
   - split_pure_spatial.
@@ -219,7 +219,7 @@ Proof.
   intros.
   exfalso.
   rewrite Z.pow_1_r in PreH1.
-  pose proof (Z.quot_pos zexp_2 2 ltac:(lia) ltac:(lia)).
+  pose proof (Z.quot_pos zexp 2 ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -232,21 +232,21 @@ Proof.
   unfold mod_norm_spec in PreH3, PreH4.
   destruct PreH3 as [_ [[Hout2_lo Hout2_hi] _]].
   destruct PreH4 as [_ [[Hout_lo Hout_hi] _]].
-  assert (Hsame : same_sign 0 (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hsame : same_sign 0 (Z.quot zexp (Z.pow 2 1))).
   { unfold same_sign; left; lia. }
-  assert (Hret : mpz_div_qr_ret_ok 0 (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hret : mpz_div_qr_ret_ok 0 (Z.quot zexp (Z.pow 2 1))).
   { unfold mpz_div_qr_ret_ok; split; intros; lia. }
-  assert (Hzexp_pos : zexp_2 > 0).
+  assert (Hzexp_pos : zexp > 0).
   { unfold mpz_div_qr_ret_ok in PreH24.
     destruct PreH24 as [_ Hnonzero].
-    assert (Hzexp_nonzero : zexp_2 <> 0) by (apply Hnonzero; lia).
+    assert (Hzexp_nonzero : zexp <> 0) by (apply Hnonzero; lia).
     lia. }
   assert (Hloop :
-    mod_inv_pow_loop zp_low_level_spec za_low_level_spec out out_2
-      (Z.quot zexp_2 (Z.pow 2 1))).
+    mod_inv_pow_loop zp za out out_2
+      (Z.quot zexp (Z.pow 2 1))).
   { eapply (mod_inv_pow_loop_step_odd
-              zp_low_level_spec za_low_level_spec
-              zresult_2 zbase_2 zexp_2 out out_2);
+              zp za
+              zresult zbase zexp out out_2);
       [exact PreH25 | exact Hzexp_pos | exact PreH6 |
        exact Hres_norm | exact Hbase_norm]. }
   rewrite PreH1 in Hloop.
@@ -322,21 +322,21 @@ Proof.
   unfold mod_norm_spec in PreH3, PreH4.
   destruct PreH3 as [_ [[Hout2_lo Hout2_hi] _]].
   destruct PreH4 as [_ [[Hout_lo Hout_hi] _]].
-  assert (Hsame : same_sign retval (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hsame : same_sign retval_2 (Z.quot zexp (Z.pow 2 1))).
   { unfold same_sign; left; lia. }
-  assert (Hret : mpz_div_qr_ret_ok retval (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hret : mpz_div_qr_ret_ok retval_2 (Z.quot zexp (Z.pow 2 1))).
   { unfold mpz_div_qr_ret_ok; split; intros; lia. }
-  assert (Hzexp_pos : zexp_2 > 0).
+  assert (Hzexp_pos : zexp > 0).
   { unfold mpz_div_qr_ret_ok in PreH24.
     destruct PreH24 as [_ Hnonzero].
-    assert (Hzexp_nonzero : zexp_2 <> 0) by (apply Hnonzero; lia).
+    assert (Hzexp_nonzero : zexp <> 0) by (apply Hnonzero; lia).
     lia. }
   assert (Hloop :
-    mod_inv_pow_loop zp_low_level_spec za_low_level_spec out out_2
-      (Z.quot zexp_2 (Z.pow 2 1))).
+    mod_inv_pow_loop zp za out out_2
+      (Z.quot zexp (Z.pow 2 1))).
   { eapply (mod_inv_pow_loop_step_odd
-              zp_low_level_spec za_low_level_spec
-              zresult_2 zbase_2 zexp_2 out out_2);
+              zp za
+              zresult zbase zexp out out_2);
       [exact PreH25 | exact Hzexp_pos | exact PreH6 |
        exact Hres_norm | exact Hbase_norm]. }
   exact Hloop.
@@ -408,7 +408,7 @@ Proof.
   intros.
   exfalso.
   rewrite Z.pow_1_r in PreH1.
-  pose proof (Z.quot_pos zexp_2 2 ltac:(lia) ltac:(lia)).
+  pose proof (Z.quot_pos zexp 2 ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -419,21 +419,21 @@ Proof.
   pose proof PreH3 as Hbase_norm.
   unfold mod_norm_spec in PreH3.
   destruct PreH3 as [_ [[Hout_lo Hout_hi] _]].
-  assert (Hsame : same_sign 0 (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hsame : same_sign 0 (Z.quot zexp (Z.pow 2 1))).
   { unfold same_sign; left; lia. }
-  assert (Hret : mpz_div_qr_ret_ok 0 (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hret : mpz_div_qr_ret_ok 0 (Z.quot zexp (Z.pow 2 1))).
   { unfold mpz_div_qr_ret_ok; split; intros; lia. }
-  assert (Hzexp_pos : zexp_2 > 0).
+  assert (Hzexp_pos : zexp > 0).
   { unfold mpz_div_qr_ret_ok in PreH23.
     destruct PreH23 as [_ Hnonzero].
-    assert (Hzexp_nonzero : zexp_2 <> 0) by (apply Hnonzero; lia).
+    assert (Hzexp_nonzero : zexp <> 0) by (apply Hnonzero; lia).
     lia. }
   assert (Hloop :
-    mod_inv_pow_loop zp_low_level_spec za_low_level_spec zresult_2 out
-      (Z.quot zexp_2 (Z.pow 2 1))).
+    mod_inv_pow_loop zp za zresult out
+      (Z.quot zexp (Z.pow 2 1))).
   { eapply (mod_inv_pow_loop_step_even
-              zp_low_level_spec za_low_level_spec
-              zresult_2 zbase_2 zexp_2 out);
+              zp za
+              zresult zbase zexp out);
       [exact PreH24 | exact Hzexp_pos | exact PreH5 | exact Hbase_norm]. }
   rewrite PreH1 in Hloop.
   exact Hloop.
@@ -488,21 +488,21 @@ Proof.
   pose proof PreH3 as Hbase_norm.
   unfold mod_norm_spec in PreH3.
   destruct PreH3 as [_ [[Hout_lo Hout_hi] _]].
-  assert (Hsame : same_sign retval (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hsame : same_sign retval_2 (Z.quot zexp (Z.pow 2 1))).
   { unfold same_sign; left; lia. }
-  assert (Hret : mpz_div_qr_ret_ok retval (Z.quot zexp_2 (Z.pow 2 1))).
+  assert (Hret : mpz_div_qr_ret_ok retval_2 (Z.quot zexp (Z.pow 2 1))).
   { unfold mpz_div_qr_ret_ok; split; intros; lia. }
-  assert (Hzexp_pos : zexp_2 > 0).
+  assert (Hzexp_pos : zexp > 0).
   { unfold mpz_div_qr_ret_ok in PreH23.
     destruct PreH23 as [_ Hnonzero].
-    assert (Hzexp_nonzero : zexp_2 <> 0) by (apply Hnonzero; lia).
+    assert (Hzexp_nonzero : zexp <> 0) by (apply Hnonzero; lia).
     lia. }
   assert (Hloop :
-    mod_inv_pow_loop zp_low_level_spec za_low_level_spec zresult_2 out
-      (Z.quot zexp_2 (Z.pow 2 1))).
+    mod_inv_pow_loop zp za zresult out
+      (Z.quot zexp (Z.pow 2 1))).
   { eapply (mod_inv_pow_loop_step_even
-              zp_low_level_spec za_low_level_spec
-              zresult_2 zbase_2 zexp_2 out);
+              zp za
+              zresult zbase zexp out);
       [exact PreH24 | exact Hzexp_pos | exact PreH5 | exact Hbase_norm]. }
   exact Hloop.
 Qed.

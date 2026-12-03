@@ -622,13 +622,7 @@ Proof. Admitted.
 Lemma proof_of_partition_points_partial_solve_wit_5 : partition_points_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_partition_points_partial_solve_wit_6_pure : partition_points_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_points_partial_solve_wit_6 : partition_points_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_partition_points_partial_solve_wit_7_pure : partition_points_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_points_partial_solve_wit_7 : partition_points_partial_solve_wit_7.
@@ -653,9 +647,6 @@ Lemma proof_of_quicksort_points_range_safety_wit_6 : quicksort_points_range_safe
 Proof. Admitted.
 
 Lemma proof_of_quicksort_points_range_safety_wit_7 : quicksort_points_range_safety_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_points_range_partial_solve_wit_1_pure : quicksort_points_range_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_points_range_partial_solve_wit_1 : quicksort_points_range_partial_solve_wit_1.

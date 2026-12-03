@@ -101,4 +101,40 @@ instance f_eq2_equiv (A1 : Type u) (A2 : Type v) (B : Type w) :
     intro f g h hfg hgh
     exact (f_eq2_trans A1 A2 B).trans f g h hfg hgh
 
+
+-- Rocq priority 1000 is a fallback; Lean searches larger priorities first.
+instance (priority := 100) f_eq_dep_app_proper {A : Type u} {B : A → Type v} (x : A) :
+    Proper (@f_eq_dep A B ==> Eq) (fun f => f x) where
+  proper _ _ h := h x
+
+instance (priority := 100) feq_app_proper {A : Type u} {B : Type v} :
+    Proper (f_eq ==> Eq ==> Eq) (fun (f : A → B) (x : A) => f x) where
+  proper _ _ h _ _ e := by cases e; exact h _
+
+-- Evaluation at a fixed argument is the unary specialization of the source instance.
+private instance (priority := 100) feqAppAt {A : Type u} {B : Type v} (x : A) :
+    Proper (@f_eq A B ==> Eq) (fun f => f x) where
+  proper f g h := (feq_app_proper (A := A) (B := B)).proper f g h x x rfl
+
+def f_eq3 {A1 : Type u} {A2 : Type v} {A3 : Type w} {B : Type z}
+    (f g : A1 → A2 → A3 → B) : Prop := ∀ x y z, f x y z = g x y z
+
+instance f_eq3_refl (A1 : Type u) (A2 : Type v) (A3 : Type w) (B : Type z) :
+    Reflexive (@f_eq3 A1 A2 A3 B) where
+  refl _ _ _ _ := rfl
+
+instance f_eq3_symm (A1 : Type u) (A2 : Type v) (A3 : Type w) (B : Type z) :
+    Symmetric (@f_eq3 A1 A2 A3 B) where
+  symm _ _ h x y z := (h x y z).symm
+
+instance f_eq3_trans (A1 : Type u) (A2 : Type v) (A3 : Type w) (B : Type z) :
+    Transitive (@f_eq3 A1 A2 A3 B) where
+  trans _ _ _ h h' x y z := (h x y z).trans (h' x y z)
+
+instance f_eq3_equiv (A1 : Type u) (A2 : Type v) (A3 : Type w) (B : Type z) :
+    Equivalence (@f_eq3 A1 A2 A3 B) where
+  refl _ _ _ _ := rfl
+  symm _ _ h x y z := (h x y z).symm
+  trans _ _ _ h h' x y z := (h x y z).trans (h' x y z)
+
 end AUXLib

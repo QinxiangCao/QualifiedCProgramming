@@ -18,6 +18,13 @@ setup guides.
 - Visual Studio Code
 - VS Code Dev Containers extension
 
+QCP binaries are downloaded separately starting with 2.2.0. To generate VCs
+or use QIDE/MCP in the container, first follow the
+[Linux binary installation instructions](binaries.md#linux) on the host so
+`bin/linux/` is included in the Docker build context. Even on a Windows or
+macOS host, a Linux container needs the Linux archive. Building the checked-in
+Rocq libraries alone does not require QCP binaries.
+
 ## Build the Docker Image
 
 From the repository root:

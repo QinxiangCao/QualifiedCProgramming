@@ -1882,3 +1882,16 @@ Proof.
   - apply Hcomponents; exact Hi.
   - rewrite Hpairs; exact Hi.
 Qed.
+
+
+Lemma Znth_app_left__safety :
+  forall (l1 l2 : list Z) (d i : Z),
+    0 <= i < Zlength l1 ->
+    Znth i (l1 ++ l2) d = Znth i l1 d.
+Proof.
+  intros l1 l2 d i Hi.
+  unfold Znth.
+  rewrite app_nth1; [reflexivity |].
+  rewrite Zlength_correct in Hi.
+  lia.
+Qed.

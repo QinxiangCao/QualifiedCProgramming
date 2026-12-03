@@ -160,9 +160,6 @@ Proof. Admitted.
 Lemma proof_of_concatenating_numbers_dp_partial_solve_wit_2 : concatenating_numbers_dp_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_concatenating_numbers_dp_partial_solve_wit_3_pure : concatenating_numbers_dp_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_concatenating_numbers_dp_partial_solve_wit_3 : concatenating_numbers_dp_partial_solve_wit_3.
 Proof. Admitted.
 

@@ -37,7 +37,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
   rewrite Z.rem_mod_nonneg by (try apply Z.div_pos; lia).
-  destruct (shirt_trace_exists__wins_scan score_pre) as [values Htrace].
+  destruct (shirt_trace_exists__wins_scan score) as [values Htrace].
   unfold ShirtScanState.
   exists values.
   split; [exact Htrace |].
@@ -53,7 +53,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
   rewrite Z.rem_mod_nonneg by (try apply Z.div_pos; lia).
-  pose proof (Z.mod_pos_bound (score_pre / 50) 475 ltac:(lia)) as Hmod.
+  pose proof (Z.mod_pos_bound (score / 50) 475 ltac:(lia)) as Hmod.
   lia.
 Qed.
 
@@ -62,7 +62,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
   rewrite Z.rem_mod_nonneg by (try apply Z.div_pos; lia).
-  pose proof (Z.mod_pos_bound (score_pre / 50) 475 ltac:(lia)) as Hmod.
+  pose proof (Z.mod_pos_bound (score / 50) 475 ltac:(lia)) as Hmod.
   lia.
 Qed.
 
@@ -115,7 +115,7 @@ Proof.
   intro Hselection.
   destruct Hselection as
     [values2 [Hlen2 [Hseed2 [Hstep2 [j [Hj Hplace]]]]]].
-  assert (Htrace2 : ShirtTrace score_pre values2).
+  assert (Htrace2 : ShirtTrace score values2).
   {
     unfold ShirtTrace.
     repeat split; assumption.
@@ -126,7 +126,7 @@ Proof.
   subst i.
   apply (Hnomatch j Hj).
   rewrite (shirt_trace_unique_prefix__wins_scan
-    score_pre values1 values2 Htrace1 Htrace2 j ltac:(lia)).
+    score values1 values2 Htrace1 Htrace2 j ltac:(lia)).
   exact Hplace.
 Qed.
 
@@ -189,7 +189,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (alignment_search_full_window__alignment_search
-       x_pre y_pre score PreH5 (conj PreH8 PreH9) PreH10 PreH1) as Hwindow.
+       x y score PreH5 (conj PreH8 PreH9) PreH10 PreH1) as Hwindow.
   lia.
 Qed.
 
@@ -236,8 +236,8 @@ Proof.
   unfold CandidateSearch in PreH10.
   destruct PreH10 as [_ [Haligned _]].
   eapply (aligned_gap_at_least_fifty__candidate_transitions
-            x_pre score (x_pre + 50 * 475)); eauto.
-  replace (x_pre + 50 * 475 - x_pre) with (50 * 475) by ring.
+            x score (x + 50 * 475)); eauto.
+  replace (x + 50 * 475 - x) with (50 * 475) by ring.
   reflexivity.
 Qed.
 
@@ -264,7 +264,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (zero_success_is_spec__final_result p_pre x_pre y_pre score);
+  apply (zero_success_is_spec__final_result p x y score);
     assumption.
 Qed.
 
@@ -278,7 +278,7 @@ Lemma proof_of_solver_return_wit_2_split_goal_1 : solver_return_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
-  apply (first_winning_is_spec__final_result p_pre x_pre y_pre score).
+  apply (first_winning_is_spec__final_result p x y score).
   - lia.
   - exact PreH9.
 Qed.

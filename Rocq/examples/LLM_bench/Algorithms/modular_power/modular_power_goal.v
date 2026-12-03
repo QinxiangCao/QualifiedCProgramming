@@ -6,21 +6,21 @@ Local Open Scope sac.
 (*----- Function modular_power -----*)
 
 Definition modular_power_safety_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (0 <= b_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 100000)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (0 <= a)) (PreH2 : (a < modulus)) (PreH3 : (0 <= b)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 100000)),
   ((( &( "result" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition modular_power_safety_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (2 <= modulus_pre)) (PreH2 : (modulus_pre <= 100000)) (PreH3 : (0 <= a)) (PreH4 : (a < modulus_pre)) (PreH5 : (0 <= b)) (PreH6 : (0 <= result)) (PreH7 : (result < modulus_pre)) (PreH8 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (2 <= modulus)) (PreH2 : (modulus <= 100000)) (PreH3 : (0 <= a_2)) (PreH4 : (a_2 < modulus)) (PreH5 : (0 <= b_2)) (PreH6 : (0 <= result)) (PreH7 : (result < modulus)) (PreH8 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (0 <= INT_MAX) ”
@@ -28,21 +28,21 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 :
 .
 
 Definition modular_power_safety_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (b > 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 100000)) (PreH4 : (0 <= a)) (PreH5 : (a < modulus_pre)) (PreH6 : (0 <= b)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 100000)) (PreH4 : (0 <= a_2)) (PreH5 : (a_2 < modulus)) (PreH6 : (0 <= b_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_power_safety_wit_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (b > 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 100000)) (PreH4 : (0 <= a)) (PreH5 : (a < modulus_pre)) (PreH6 : (0 <= b)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 100000)) (PreH4 : (0 <= a_2)) (PreH5 : (a_2 < modulus)) (PreH6 : (0 <= b_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (2 <= INT_MAX) ”
@@ -50,10 +50,10 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 :
 .
 
 Definition modular_power_safety_wit_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (b > 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 100000)) (PreH4 : (0 <= a)) (PreH5 : (a < modulus_pre)) (PreH6 : (0 <= b)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 100000)) (PreH4 : (0 <= a_2)) (PreH5 : (a_2 < modulus)) (PreH6 : (0 <= b_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (1 <= INT_MAX) ”
@@ -61,109 +61,109 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 :
 .
 
 Definition modular_power_safety_wit_6 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ (((result * a ) <> (INT64_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((result * a_2 ) <> (INT64_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_power_safety_wit_7 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((result * a ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (result * a )) ”
+  “ ((result * a_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (result * a_2 )) ”
 .
 
 Definition modular_power_safety_wit_8 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
+  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)))
 |--
-  “ (((a * a ) <> (INT64_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((a_2 * a_2 ) <> (INT64_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_power_safety_wit_9 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
+  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)))
 |--
-  “ ((a * a ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (a * a )) ”
+  “ ((a_2 * a_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (a_2 * a_2 )) ”
 .
 
 Definition modular_power_safety_wit_10 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ (((a * a ) <> (INT64_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((a_2 * a_2 ) <> (INT64_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_power_safety_wit_11 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((a * a ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (a * a )) ”
+  “ ((a_2 * a_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (a_2 * a_2 )) ”
 .
 
 Definition modular_power_safety_wit_12 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)))
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)))
+  **  ((( &( "b" ) )) # Int  |-> b_2)
+  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)))
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_power_safety_wit_13 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)))
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)))
+  **  ((( &( "b" ) )) # Int  |-> b_2)
+  **  ((( &( "result" ) )) # Int  |-> (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)))
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition modular_power_safety_wit_14 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)))
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)))
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_power_safety_wit_15 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)))
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "a" ) )) # Int  |-> (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)))
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (2 <= INT_MAX) ”
@@ -172,155 +172,155 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 :
 
 Definition modular_power_entail_wit_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (0 <= b_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 100000)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (0 <= a)) (PreH2 : (a < modulus)) (PreH3 : (0 <= b)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 100000)),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 100000) ”
-  &&  “ (0 <= a_pre) ”
-  &&  “ (a_pre < modulus_pre) ”
-  &&  “ (0 <= b_pre) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 100000) ”
+  &&  “ (0 <= a) ”
+  &&  “ (a < modulus) ”
+  &&  “ (0 <= b) ”
   &&  “ (0 <= 1) ”
-  &&  “ (1 < modulus_pre) ”
-  &&  “ (ModularPowerProgress a_pre b_pre modulus_pre a_pre b_pre 1 ) ”
+  &&  “ (1 < modulus) ”
+  &&  “ (ModularPowerProgress a b modulus a b 1 ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (0 <= b_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 100000)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (0 <= a)) (PreH2 : (a < modulus)) (PreH3 : (0 <= b)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 100000)),
   TT && emp 
 |--
-  “ (ModularPowerProgress a_pre b_pre modulus_pre a_pre b_pre 1 ) ”
+  “ (ModularPowerProgress a b modulus a b 1 ) ”
   &&  emp
 ).
 
 Definition modular_power_entail_wit_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (0 <= b_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 100000)),
-  (ModularPowerProgress a_pre b_pre modulus_pre a_pre b_pre 1 )
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (0 <= a)) (PreH2 : (a < modulus)) (PreH3 : (0 <= b)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 100000)),
+  (ModularPowerProgress a b modulus a b 1 )
 .
 
 Definition modular_power_entail_wit_2_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 100000) ”
-  &&  “ (0 <= (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32))) ”
-  &&  “ ((signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) < modulus_pre) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ (0 <= (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32))) ”
-  &&  “ ((signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)) < modulus_pre) ”
-  &&  “ (ModularPowerProgress a_pre b_pre modulus_pre (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) (b ÷ 2 ) (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)) ) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 100000) ”
+  &&  “ (0 <= (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32))) ”
+  &&  “ ((signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) < modulus) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ (0 <= (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32))) ”
+  &&  “ ((signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)) < modulus) ”
+  &&  “ (ModularPowerProgress a b modulus (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) (b_2 ÷ 2 ) (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)) ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
   TT && emp 
 |--
-  “ (ModularPowerProgress a_pre b_pre modulus_pre (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) (b ÷ 2 ) (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)) ) ”
-  &&  “ ((signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)) < modulus_pre) ”
-  &&  “ (0 <= (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32))) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ ((signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) < modulus_pre) ”
-  &&  “ (0 <= (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32))) ”
+  “ (ModularPowerProgress a b modulus (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) (b_2 ÷ 2 ) (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)) ) ”
+  &&  “ ((signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)) < modulus) ”
+  &&  “ (0 <= (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32))) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ ((signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) < modulus) ”
+  &&  “ (0 <= (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32))) ”
   &&  emp
 ).
 
 Definition modular_power_entail_wit_2_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (ModularPowerProgress a_pre b_pre modulus_pre (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) (b ÷ 2 ) (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)) )
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (ModularPowerProgress a b modulus (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) (b_2 ÷ 2 ) (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)) )
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)) < modulus)
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (0 <= (signed_last_nbits (((result * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (0 <= (signed_last_nbits (((result * a_2 ) % ( modulus ) )) (32)))
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (0 <= (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (0 <= (b_2 ÷ 2 ))
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) < modulus)
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_6 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (0 <= (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (0 <= (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)))
 .
 
 Definition modular_power_entail_wit_2_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 100000) ”
-  &&  “ (0 <= (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32))) ”
-  &&  “ ((signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) < modulus_pre) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 100000) ”
+  &&  “ (0 <= (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32))) ”
+  &&  “ ((signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) < modulus) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
   &&  “ (0 <= result) ”
-  &&  “ (result < modulus_pre) ”
-  &&  “ (ModularPowerProgress a_pre b_pre modulus_pre (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) (b ÷ 2 ) result ) ”
+  &&  “ (result < modulus) ”
+  &&  “ (ModularPowerProgress a b modulus (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) (b_2 ÷ 2 ) result ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
   TT && emp 
 |--
-  “ (ModularPowerProgress a_pre b_pre modulus_pre (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) (b ÷ 2 ) result ) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ ((signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) < modulus_pre) ”
-  &&  “ (0 <= (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32))) ”
+  “ (ModularPowerProgress a b modulus (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) (b_2 ÷ 2 ) result ) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ ((signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) < modulus) ”
+  &&  “ (0 <= (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32))) ”
   &&  emp
 ).
 
 Definition modular_power_entail_wit_2_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (ModularPowerProgress a_pre b_pre modulus_pre (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) (b ÷ 2 ) result )
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (ModularPowerProgress a b modulus (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) (b_2 ÷ 2 ) result )
 .
 
 Definition modular_power_entail_wit_2_2_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (0 <= (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (0 <= (b_2 ÷ 2 ))
 .
 
 Definition modular_power_entail_wit_2_2_split_goal_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  ((signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  ((signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)) < modulus)
 .
 
 Definition modular_power_entail_wit_2_2_split_goal_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 100000)) (PreH5 : (0 <= a)) (PreH6 : (a < modulus_pre)) (PreH7 : (0 <= b)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (0 <= (signed_last_nbits (((a * a ) % ( modulus_pre ) )) (32)))
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 100000)) (PreH5 : (0 <= a_2)) (PreH6 : (a_2 < modulus)) (PreH7 : (0 <= b_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (0 <= (signed_last_nbits (((a_2 * a_2 ) % ( modulus ) )) (32)))
 .
 
 Definition modular_power_return_wit_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (b <= 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 100000)) (PreH4 : (0 <= a)) (PreH5 : (a < modulus_pre)) (PreH6 : (0 <= b)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 100000)) (PreH4 : (0 <= a_2)) (PreH5 : (a_2 < modulus)) (PreH6 : (0 <= b_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (ModularPowerProgress a b modulus a_2 b_2 result )),
   TT && emp 
 |--
-  “ (ModularPower a_pre b_pre modulus_pre result ) ”
+  “ (ModularPower a b modulus result ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (b <= 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 100000)) (PreH4 : (0 <= a)) (PreH5 : (a < modulus_pre)) (PreH6 : (0 <= b)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 100000)) (PreH4 : (0 <= a_2)) (PreH5 : (a_2 < modulus)) (PreH6 : (0 <= b_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (ModularPowerProgress a b modulus a_2 b_2 result )),
   TT && emp 
 |--
-  “ (ModularPower a_pre b_pre modulus_pre result ) ”
+  “ (ModularPower a b modulus result ) ”
   &&  emp
 ).
 
 Definition modular_power_return_wit_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (result: Z) (b: Z) (a: Z) (PreH1 : (b <= 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 100000)) (PreH4 : (0 <= a)) (PreH5 : (a < modulus_pre)) (PreH6 : (0 <= b)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (ModularPowerProgress a_pre b_pre modulus_pre a b result )),
-  (ModularPower a_pre b_pre modulus_pre result )
+forall (a: Z) (b: Z) (modulus: Z) (a_2: Z) (b_2: Z) (result: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 100000)) (PreH4 : (0 <= a_2)) (PreH5 : (a_2 < modulus)) (PreH6 : (0 <= b_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (ModularPowerProgress a b modulus a_2 b_2 result )),
+  (ModularPower a b modulus result )
 .
 
 Module Type VC_Correct.

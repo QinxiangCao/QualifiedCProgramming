@@ -6,134 +6,134 @@ Local Open Scope sac.
 (*----- Function height -----*)
 
 Definition height_safety_wit_1 :=
-forall (A_pre: Z) (B_pre: Z) (i_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= i_pre)) (PreH6 : (i_pre <= 2000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
+forall (A: Z) (B: Z) (i: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= 2000000)),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "i" ) )) # Int64  |-> i)
 |--
-  “ ((A_pre + ((i_pre - 1 ) * B_pre ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (A_pre + ((i_pre - 1 ) * B_pre ) )) ”
+  “ ((A + ((i - 1 ) * B ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (A + ((i - 1 ) * B ) )) ”
 .
 
 Definition height_safety_wit_2 :=
-forall (A_pre: Z) (B_pre: Z) (i_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= i_pre)) (PreH6 : (i_pre <= 2000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
+forall (A: Z) (B: Z) (i: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= 2000000)),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "i" ) )) # Int64  |-> i)
 |--
-  “ (((i_pre - 1 ) * B_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((i_pre - 1 ) * B_pre )) ”
+  “ (((i - 1 ) * B ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((i - 1 ) * B )) ”
 .
 
 Definition height_safety_wit_3 :=
-forall (A_pre: Z) (B_pre: Z) (i_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= i_pre)) (PreH6 : (i_pre <= 2000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
+forall (A: Z) (B: Z) (i: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= 2000000)),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "i" ) )) # Int64  |-> i)
 |--
-  “ ((i_pre - 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (i_pre - 1 )) ”
+  “ ((i - 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (i - 1 )) ”
 .
 
 Definition height_safety_wit_4 :=
-forall (A_pre: Z) (B_pre: Z) (i_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= i_pre)) (PreH6 : (i_pre <= 2000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
+forall (A: Z) (B: Z) (i: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= 2000000)),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "i" ) )) # Int64  |-> i)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition height_return_wit_1 :=
-forall (A_pre: Z) (B_pre: Z) (i_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= i_pre)) (PreH6 : (i_pre <= 2000000)),
+forall (A: Z) (B: Z) (i: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= 2000000)),
   TT && emp 
 |--
-  “ ((A_pre + ((i_pre - 1 ) * B_pre ) ) = (A_pre + ((i_pre - 1 ) * B_pre ) )) ”
+  “ ((A + ((i - 1 ) * B ) ) = (A + ((i - 1 ) * B ) )) ”
   &&  emp
 .
 
 (*----- Function range_sum -----*)
 
 Definition range_sum_safety_wit_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= r_pre)) (PreH7 : (r_pre <= 2000000)),
+forall (A: Z) (B: Z) (l: Z) (r: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= r)) (PreH7 : (r <= 2000000)),
   ((( &( "cnt" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
-  “ (((r_pre - l_pre ) + 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((r_pre - l_pre ) + 1 )) ”
+  “ (((r - l ) + 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((r - l ) + 1 )) ”
 .
 
 Definition range_sum_safety_wit_2 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= r_pre)) (PreH7 : (r_pre <= 2000000)),
+forall (A: Z) (B: Z) (l: Z) (r: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= r)) (PreH7 : (r <= 2000000)),
   ((( &( "cnt" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
-  “ ((r_pre - l_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (r_pre - l_pre )) ”
+  “ ((r - l ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (r - l )) ”
 .
 
 Definition range_sum_safety_wit_3 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= r_pre)) (PreH7 : (r_pre <= 2000000)),
+forall (A: Z) (B: Z) (l: Z) (r: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= r)) (PreH7 : (r <= 2000000)),
   ((( &( "cnt" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition range_sum_safety_wit_4 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
-  ((( &( "cnt" ) )) # Int64  |-> ((r_pre - l_pre ) + 1 ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
+  ((( &( "cnt" ) )) # Int64  |-> ((r - l ) + 1 ))
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
-  “ ((((retval + retval_2 ) * ((r_pre - l_pre ) + 1 ) ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
+  “ ((((retval + retval_2 ) * ((r - l ) + 1 ) ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition range_sum_safety_wit_5 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
-  ((( &( "cnt" ) )) # Int64  |-> ((r_pre - l_pre ) + 1 ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
+  ((( &( "cnt" ) )) # Int64  |-> ((r - l ) + 1 ))
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
-  “ (((retval + retval_2 ) * ((r_pre - l_pre ) + 1 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((retval + retval_2 ) * ((r_pre - l_pre ) + 1 ) )) ”
+  “ (((retval + retval_2 ) * ((r - l ) + 1 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((retval + retval_2 ) * ((r - l ) + 1 ) )) ”
 .
 
 Definition range_sum_safety_wit_6 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
-  ((( &( "cnt" ) )) # Int64  |-> ((r_pre - l_pre ) + 1 ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
+  ((( &( "cnt" ) )) # Int64  |-> ((r - l ) + 1 ))
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ ((retval + retval_2 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (retval + retval_2 )) ”
 .
 
 Definition range_sum_safety_wit_7 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
-  ((( &( "cnt" ) )) # Int64  |-> ((r_pre - l_pre ) + 1 ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
+  ((( &( "cnt" ) )) # Int64  |-> ((r - l ) + 1 ))
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -141,135 +141,99 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (Pr
 
 Definition range_sum_return_wit_1 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
   TT && emp 
 |--
-  “ ((((retval + retval_2 ) * ((r_pre - l_pre ) + 1 ) ) ÷ 2 ) = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + ((r_pre - 1 ) * B_pre ) ) * ((r_pre - l_pre ) + 1 ) ) ÷ 2 )) ”
+  “ ((((retval + retval_2 ) * ((r - l ) + 1 ) ) ÷ 2 ) = (((((A + ((l - 1 ) * B ) ) + A ) + ((r - 1 ) * B ) ) * ((r - l ) + 1 ) ) ÷ 2 )) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
   TT && emp 
 |--
-  “ (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + (A_pre + ((r_pre - 1 ) * B_pre ) ) ) * ((r_pre - l_pre ) + 1 ) ) ÷ 2 ) = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + ((r_pre - 1 ) * B_pre ) ) * ((r_pre - l_pre ) + 1 ) ) ÷ 2 )) ”
+  “ (((((A + ((l - 1 ) * B ) ) + (A + ((r - 1 ) * B ) ) ) * ((r - l ) + 1 ) ) ÷ 2 ) = (((((A + ((l - 1 ) * B ) ) + A ) + ((r - 1 ) * B ) ) * ((r - l ) + 1 ) ) ÷ 2 )) ”
   &&  emp
 ).
 
 Definition range_sum_return_wit_1_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (A_pre + ((r_pre - 1 ) * B_pre ) ))) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= r_pre)) (PreH9 : (r_pre <= 2000000)),
-  (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + (A_pre + ((r_pre - 1 ) * B_pre ) ) ) * ((r_pre - l_pre ) + 1 ) ) ÷ 2 ) = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + ((r_pre - 1 ) * B_pre ) ) * ((r_pre - l_pre ) + 1 ) ) ÷ 2 ))
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (A + ((r - 1 ) * B ) ))) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= r)) (PreH9 : (r <= 2000000)),
+  (((((A + ((l - 1 ) * B ) ) + (A + ((r - 1 ) * B ) ) ) * ((r - l ) + 1 ) ) ÷ 2 ) = (((((A + ((l - 1 ) * B ) ) + A ) + ((r - 1 ) * B ) ) * ((r - l ) + 1 ) ) ÷ 2 ))
 .
 
-Definition range_sum_partial_solve_wit_1_pure :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= r_pre)) (PreH7 : (r_pre <= 2000000)),
-  ((( &( "cnt" ) )) # Int64  |-> ((r_pre - l_pre ) + 1 ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
-|--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 2000000) ”
-.
-
-Definition range_sum_partial_solve_wit_1_aux :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= r_pre)) (PreH7 : (r_pre <= 2000000)),
+Definition range_sum_partial_solve_wit_1 :=
+forall (A: Z) (B: Z) (l: Z) (r: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= r)) (PreH7 : (r <= 2000000)),
   TT && emp 
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 2000000) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= r_pre) ”
-  &&  “ (r_pre <= 2000000) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 2000000) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ (r <= 2000000) ”
   &&  emp
 .
 
-Definition range_sum_partial_solve_wit_1 := range_sum_partial_solve_wit_1_pure -> range_sum_partial_solve_wit_1_aux.
-
-Definition range_sum_partial_solve_wit_2_pure :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= r_pre)) (PreH8 : (r_pre <= 2000000)),
-  ((( &( "cnt" ) )) # Int64  |-> ((r_pre - l_pre ) + 1 ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "r" ) )) # Int64  |-> r_pre)
-|--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= r_pre) ”
-  &&  “ (r_pre <= 2000000) ”
-.
-
-Definition range_sum_partial_solve_wit_2_aux :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= r_pre)) (PreH8 : (r_pre <= 2000000)),
+Definition range_sum_partial_solve_wit_2 :=
+forall (A: Z) (B: Z) (l: Z) (r: Z) (retval: Z)  (PreH1 : (retval = (A + ((l - 1 ) * B ) ))) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= r)) (PreH8 : (r <= 2000000)),
   TT && emp 
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= r_pre) ”
-  &&  “ (r_pre <= 2000000) ”
-  &&  “ (retval = (A_pre + ((l_pre - 1 ) * B_pre ) )) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= r_pre) ”
-  &&  “ (r_pre <= 2000000) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= r) ”
+  &&  “ (r <= 2000000) ”
+  &&  “ (retval = (A + ((l - 1 ) * B ) )) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ (r <= 2000000) ”
   &&  emp
 .
-
-Definition range_sum_partial_solve_wit_2 := range_sum_partial_solve_wit_2_pure -> range_sum_partial_solve_wit_2_aux.
 
 (*----- Function answer_query -----*)
 
 Definition answer_query_safety_wit_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition answer_query_safety_wit_2 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition answer_query_safety_wit_3 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans: Z) (hi: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + ((hi - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)) (PreH13 : (l_pre <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l_pre <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "lo" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + ((hi - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)) (PreH13 : (l <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "lo" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
   “ ((hi * 2 ) <= INT64_MAX) ”
@@ -277,13 +241,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans: Z) (hi: Z) (
 .
 
 Definition answer_query_safety_wit_4 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans: Z) (hi: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + ((hi - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)) (PreH13 : (l_pre <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l_pre <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "lo" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + ((hi - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)) (PreH13 : (l <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "lo" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
   “ (2 <= INT_MAX) ”
@@ -292,13 +256,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans: Z) (hi: Z) (
 
 Definition answer_query_safety_wit_5 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -306,13 +270,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
   &&  “ ((INT64_MIN) <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -321,13 +285,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 ).
 
 Definition answer_query_safety_wit_5_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -335,13 +299,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_5_split_goal_2 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -349,13 +313,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_6 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -364,13 +328,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_7 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -379,13 +343,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_8 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -394,13 +358,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_9 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -409,13 +373,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_10 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -424,28 +388,28 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_11 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH2 : (retval <= t_pre)) (PreH3 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH4 : (lo < hi)) (PreH5 : (1 <= A_pre)) (PreH6 : (A_pre <= 1000000)) (PreH7 : (1 <= B_pre)) (PreH8 : (B_pre <= 1000000)) (PreH9 : (1 <= l_pre)) (PreH10 : (l_pre <= 1000000)) (PreH11 : (1 <= t_pre)) (PreH12 : (t_pre <= 1000000)) (PreH13 : (1 <= m_pre)) (PreH14 : (m_pre <= 1000000)) (PreH15 : (l_pre <= lo)) (PreH16 : (lo <= ans)) (PreH17 : (ans <= hi)) (PreH18 : (hi <= 2000000)) (PreH19 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH2 : (retval <= t)) (PreH3 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH4 : (lo < hi)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= l)) (PreH10 : (l <= 1000000)) (PreH11 : (1 <= t)) (PreH12 : (t <= 1000000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 1000000)) (PreH15 : (l <= lo)) (PreH16 : (lo <= ans)) (PreH17 : (ans <= hi)) (PreH18 : (hi <= 2000000)) (PreH19 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
-  “ ((t_pre * m_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (t_pre * m_pre )) ”
+  “ ((t * m ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (t * m )) ”
 .
 
 Definition answer_query_safety_wit_12 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A_pre)) (PreH5 : (A_pre <= 1000000)) (PreH6 : (1 <= B_pre)) (PreH7 : (B_pre <= 1000000)) (PreH8 : (1 <= l_pre)) (PreH9 : (l_pre <= 1000000)) (PreH10 : (1 <= t_pre)) (PreH11 : (t_pre <= 1000000)) (PreH12 : (1 <= m_pre)) (PreH13 : (m_pre <= 1000000)) (PreH14 : (l_pre <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A)) (PreH5 : (A <= 1000000)) (PreH6 : (1 <= B)) (PreH7 : (B <= 1000000)) (PreH8 : (1 <= l)) (PreH9 : (l <= 1000000)) (PreH10 : (1 <= t)) (PreH11 : (t <= 1000000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 1000000)) (PreH14 : (l <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -454,13 +418,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_13 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A_pre)) (PreH5 : (A_pre <= 1000000)) (PreH6 : (1 <= B_pre)) (PreH7 : (B_pre <= 1000000)) (PreH8 : (1 <= l_pre)) (PreH9 : (l_pre <= 1000000)) (PreH10 : (1 <= t_pre)) (PreH11 : (t_pre <= 1000000)) (PreH12 : (1 <= m_pre)) (PreH13 : (m_pre <= 1000000)) (PreH14 : (l_pre <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A)) (PreH5 : (A <= 1000000)) (PreH6 : (1 <= B)) (PreH7 : (B <= 1000000)) (PreH8 : (1 <= l)) (PreH9 : (l <= 1000000)) (PreH10 : (1 <= t)) (PreH11 : (t <= 1000000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 1000000)) (PreH14 : (l <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -470,13 +434,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 
 Definition answer_query_safety_wit_14 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -484,13 +448,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
   &&  “ ((INT64_MIN) <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -499,13 +463,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 ).
 
 Definition answer_query_safety_wit_14_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -513,13 +477,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_14_split_goal_2 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -527,13 +491,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_safety_wit_15 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -543,412 +507,370 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 
 Definition answer_query_entail_wit_1 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= l_pre) ”
-  &&  “ (l_pre <= 2000000) ”
-  &&  “ (l_pre <= ans) ”
+  EX (ans: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= l) ”
+  &&  “ (l <= 2000000) ”
+  &&  “ (l <= ans) ”
   &&  “ (ans <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (l_pre <= l_pre) ”
-  &&  “ (l_pre <= 2000000) ”
-  &&  “ (l_pre <= ans) ”
+  EX (ans: Z) ,
+  “ (l <= l) ”
+  &&  “ (l <= 2000000) ”
+  &&  “ (l <= ans) ”
   &&  “ (ans <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans ) ”
   &&  emp
 ).
 
 Definition answer_query_entail_wit_2 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans_2: Z) (hi: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + ((hi - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)) (PreH13 : (l_pre <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l_pre <= ans_2)) (PreH16 : (ans_2 <= 2000000)) (PreH17 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + ((hi - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)) (PreH13 : (l <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= (hi * 2 )) ”
+  EX (ans_2: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= (hi * 2 )) ”
   &&  “ ((hi * 2 ) <= 2000000) ”
-  &&  “ (l_pre <= ans) ”
-  &&  “ (ans <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (l <= ans_2) ”
+  &&  “ (ans_2 <= 2000000) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans_2: Z) (hi: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + ((hi - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)) (PreH13 : (l_pre <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l_pre <= ans_2)) (PreH16 : (ans_2 <= 2000000)) (PreH17 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + ((hi - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)) (PreH13 : (l <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (l_pre <= (hi * 2 )) ”
+  EX (ans_2: Z) ,
+  “ (l <= (hi * 2 )) ”
   &&  “ ((hi * 2 ) <= 2000000) ”
-  &&  “ (l_pre <= ans) ”
-  &&  “ (ans <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (l <= ans_2) ”
+  &&  “ (ans_2 <= 2000000) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ).
 
 Definition answer_query_entail_wit_3 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans_2: Z) (hi: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((hi - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)) (PreH13 : (l_pre <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l_pre <= ans_2)) (PreH16 : (ans_2 <= 2000000)) (PreH17 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((hi - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)) (PreH13 : (l <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= l_pre) ”
-  &&  “ (l_pre <= ans) ”
-  &&  “ (ans <= hi) ”
+  EX (ans_2: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= l) ”
+  &&  “ (l <= ans_2) ”
+  &&  “ (ans_2 <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans_2: Z) (hi: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((hi - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)) (PreH13 : (l_pre <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l_pre <= ans_2)) (PreH16 : (ans_2 <= 2000000)) (PreH17 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((hi - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)) (PreH13 : (l <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (l <= ans)) (PreH16 : (ans <= 2000000)) (PreH17 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (l_pre <= l_pre) ”
-  &&  “ (l_pre <= ans) ”
-  &&  “ (ans <= hi) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  EX (ans_2: Z) ,
+  “ (l <= l) ”
+  &&  “ (l <= ans_2) ”
+  &&  “ (ans_2 <= hi) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ).
 
 Definition answer_query_entail_wit_4 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans_2: Z) (lo: Z) (hi: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= 1000000)) (PreH7 : (1 <= t_pre)) (PreH8 : (t_pre <= 1000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000)) (PreH11 : (l_pre <= lo)) (PreH12 : (lo <= ans_2)) (PreH13 : (ans_2 <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= 1000000)) (PreH7 : (1 <= t)) (PreH8 : (t <= 1000000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 1000000)) (PreH11 : (l <= lo)) (PreH12 : (lo <= ans)) (PreH13 : (ans <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= lo) ”
-  &&  “ (lo <= ans) ”
-  &&  “ (ans <= hi) ”
+  EX (ans_2: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= lo) ”
+  &&  “ (lo <= ans_2) ”
+  &&  “ (ans_2 <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans_2: Z) (lo: Z) (hi: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= 1000000)) (PreH7 : (1 <= t_pre)) (PreH8 : (t_pre <= 1000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000)) (PreH11 : (l_pre <= lo)) (PreH12 : (lo <= ans_2)) (PreH13 : (ans_2 <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= 1000000)) (PreH7 : (1 <= t)) (PreH8 : (t <= 1000000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 1000000)) (PreH11 : (l <= lo)) (PreH12 : (lo <= ans)) (PreH13 : (ans <= hi)) (PreH14 : (hi <= 2000000)) (PreH15 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (lo <= ans) ”
-  &&  “ (ans <= hi) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  EX (ans_2: Z) ,
+  “ (lo <= ans_2) ”
+  &&  “ (ans_2 <= hi) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ).
 
 Definition answer_query_entail_wit_5_1 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans_2: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans_2)) (PreH18 : (ans_2 <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <= (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
-  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= ans) ”
-  &&  “ (ans <= hi) ”
+  EX (ans_2: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
+  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= ans_2) ”
+  &&  “ (ans_2 <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans_2: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans_2)) (PreH18 : (ans_2 <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <= (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (l_pre <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
-  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= ans) ”
-  &&  “ (ans <= hi) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  EX (ans_2: Z) ,
+  “ (l <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
+  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= ans_2) ”
+  &&  “ (ans_2 <= hi) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ).
 
 Definition answer_query_entail_wit_5_2 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans_2: Z) (lo: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A_pre)) (PreH5 : (A_pre <= 1000000)) (PreH6 : (1 <= B_pre)) (PreH7 : (B_pre <= 1000000)) (PreH8 : (1 <= l_pre)) (PreH9 : (l_pre <= 1000000)) (PreH10 : (1 <= t_pre)) (PreH11 : (t_pre <= 1000000)) (PreH12 : (1 <= m_pre)) (PreH13 : (m_pre <= 1000000)) (PreH14 : (l_pre <= lo)) (PreH15 : (lo <= ans_2)) (PreH16 : (ans_2 <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A)) (PreH5 : (A <= 1000000)) (PreH6 : (1 <= B)) (PreH7 : (B <= 1000000)) (PreH8 : (1 <= l)) (PreH9 : (l <= 1000000)) (PreH10 : (1 <= t)) (PreH11 : (t <= 1000000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 1000000)) (PreH14 : (l <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= lo) ”
-  &&  “ (lo <= ans) ”
-  &&  “ (ans <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
+  EX (ans_2: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= lo) ”
+  &&  “ (lo <= ans_2) ”
+  &&  “ (ans_2 <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
   &&  “ (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans_2: Z) (lo: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A_pre)) (PreH5 : (A_pre <= 1000000)) (PreH6 : (1 <= B_pre)) (PreH7 : (B_pre <= 1000000)) (PreH8 : (1 <= l_pre)) (PreH9 : (l_pre <= 1000000)) (PreH10 : (1 <= t_pre)) (PreH11 : (t_pre <= 1000000)) (PreH12 : (1 <= m_pre)) (PreH13 : (m_pre <= 1000000)) (PreH14 : (l_pre <= lo)) (PreH15 : (lo <= ans_2)) (PreH16 : (ans_2 <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A)) (PreH5 : (A <= 1000000)) (PreH6 : (1 <= B)) (PreH7 : (B <= 1000000)) (PreH8 : (1 <= l)) (PreH9 : (l <= 1000000)) (PreH10 : (1 <= t)) (PreH11 : (t <= 1000000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 1000000)) (PreH14 : (l <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (lo <= ans) ”
-  &&  “ (ans <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
+  EX (ans_2: Z) ,
+  “ (lo <= ans_2) ”
+  &&  “ (ans_2 <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
   &&  “ (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ).
 
 Definition answer_query_entail_wit_5_3 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans_2: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans_2)) (PreH18 : (ans_2 <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= lo) ”
-  &&  “ (lo <= ans) ”
-  &&  “ (ans <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
+  EX (ans_2: Z) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= lo) ”
+  &&  “ (lo <= ans_2) ”
+  &&  “ (ans_2 <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
   &&  “ (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans_2: Z) (lo: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > (t_pre * m_pre ))) (PreH2 : (retval_2 = (((((A_pre + ((l_pre - 1 ) * B_pre ) ) + A_pre ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l_pre ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t_pre)) (PreH4 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A_pre)) (PreH7 : (A_pre <= 1000000)) (PreH8 : (1 <= B_pre)) (PreH9 : (B_pre <= 1000000)) (PreH10 : (1 <= l_pre)) (PreH11 : (l_pre <= 1000000)) (PreH12 : (1 <= t_pre)) (PreH13 : (t_pre <= 1000000)) (PreH14 : (1 <= m_pre)) (PreH15 : (m_pre <= 1000000)) (PreH16 : (l_pre <= lo)) (PreH17 : (lo <= ans_2)) (PreH18 : (ans_2 <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans_2 )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 > (t * m ))) (PreH2 : (retval_2 = (((((A + ((l - 1 ) * B ) ) + A ) + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ) * (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - l ) + 1 ) ) ÷ 2 ))) (PreH3 : (retval <= t)) (PreH4 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH5 : (lo < hi)) (PreH6 : (1 <= A)) (PreH7 : (A <= 1000000)) (PreH8 : (1 <= B)) (PreH9 : (B <= 1000000)) (PreH10 : (1 <= l)) (PreH11 : (l <= 1000000)) (PreH12 : (1 <= t)) (PreH13 : (t <= 1000000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 1000000)) (PreH16 : (l <= lo)) (PreH17 : (lo <= ans)) (PreH18 : (ans <= hi)) (PreH19 : (hi <= 2000000)) (PreH20 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  EX (ans: Z),
-  “ (lo <= ans) ”
-  &&  “ (ans <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
+  EX (ans_2: Z) ,
+  “ (lo <= ans_2) ”
+  &&  “ (ans_2 <= ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 )) ”
   &&  “ (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans_2 ) ”
   &&  emp
 ).
 
 Definition answer_query_return_wit_1 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo >= hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo >= hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
   “ ((-1) <= lo) ”
   &&  “ (lo <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) lo ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) lo ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo >= hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo >= hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) lo ) ”
+  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) lo ) ”
   &&  emp
 ).
 
 Definition answer_query_return_wit_1_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo >= hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
-  (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) lo )
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo >= hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
+  (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) lo )
 .
 
 Definition answer_query_return_wit_2 :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
   TT && emp 
 |--
   “ ((-1) <= (-1)) ”
   &&  “ ((-1) <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) (-1) ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) (-1) ) ”
   &&  emp
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
   TT && emp 
 |--
-  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) (-1) ) ”
+  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) (-1) ) ”
   &&  emp
 ).
 
 Definition answer_query_return_wit_2_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (retval: Z) (PreH1 : (retval > t_pre)) (PreH2 : (retval = (A_pre + ((l_pre - 1 ) * B_pre ) ))) (PreH3 : (1 <= A_pre)) (PreH4 : (A_pre <= 1000000)) (PreH5 : (1 <= B_pre)) (PreH6 : (B_pre <= 1000000)) (PreH7 : (1 <= l_pre)) (PreH8 : (l_pre <= 1000000)) (PreH9 : (1 <= t_pre)) (PreH10 : (t_pre <= 1000000)) (PreH11 : (1 <= m_pre)) (PreH12 : (m_pre <= 1000000)),
-  (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) (-1) )
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (retval: Z)  (PreH1 : (retval > t)) (PreH2 : (retval = (A + ((l - 1 ) * B ) ))) (PreH3 : (1 <= A)) (PreH4 : (A <= 1000000)) (PreH5 : (1 <= B)) (PreH6 : (B <= 1000000)) (PreH7 : (1 <= l)) (PreH8 : (l <= 1000000)) (PreH9 : (1 <= t)) (PreH10 : (t <= 1000000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 1000000)),
+  (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) (-1) )
 .
 
-Definition answer_query_partial_solve_wit_1_pure :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= 1000000)) (PreH7 : (1 <= t_pre)) (PreH8 : (t_pre <= 1000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000)),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-|--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 2000000) ”
-.
-
-Definition answer_query_partial_solve_wit_1_aux :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= 1000000)) (PreH7 : (1 <= t_pre)) (PreH8 : (t_pre <= 1000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000)),
+Definition answer_query_partial_solve_wit_1 :=
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= 1000000)) (PreH7 : (1 <= t)) (PreH8 : (t <= 1000000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 1000000)),
   TT && emp 
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 2000000) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 2000000) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
   &&  emp
 .
 
-Definition answer_query_partial_solve_wit_1 := answer_query_partial_solve_wit_1_pure -> answer_query_partial_solve_wit_1_aux.
-
-Definition answer_query_partial_solve_wit_2_pure :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans: Z) (hi: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= 1000000)) (PreH7 : (1 <= t_pre)) (PreH8 : (t_pre <= 1000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000)) (PreH11 : (l_pre <= hi)) (PreH12 : (hi <= 2000000)) (PreH13 : (l_pre <= ans)) (PreH14 : (ans <= 2000000)) (PreH15 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
-  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "lo" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "hi" ) )) # Int64  |-> hi)
-|--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= hi) ”
-  &&  “ (hi <= 2000000) ”
-.
-
-Definition answer_query_partial_solve_wit_2_aux :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (ans: Z) (hi: Z) (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= l_pre)) (PreH6 : (l_pre <= 1000000)) (PreH7 : (1 <= t_pre)) (PreH8 : (t_pre <= 1000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000)) (PreH11 : (l_pre <= hi)) (PreH12 : (hi <= 2000000)) (PreH13 : (l_pre <= ans)) (PreH14 : (ans <= 2000000)) (PreH15 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+Definition answer_query_partial_solve_wit_2 :=
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (hi: Z)  (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= l)) (PreH6 : (l <= 1000000)) (PreH7 : (1 <= t)) (PreH8 : (t <= 1000000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 1000000)) (PreH11 : (l <= hi)) (PreH12 : (hi <= 2000000)) (PreH13 : (l <= ans)) (PreH14 : (ans <= 2000000)) (PreH15 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
   &&  “ (1 <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= hi) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (l_pre <= ans) ”
+  &&  “ (l <= ans) ”
   &&  “ (ans <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans ) ”
   &&  emp
 .
-
-Definition answer_query_partial_solve_wit_2 := answer_query_partial_solve_wit_2_pure -> answer_query_partial_solve_wit_2_aux.
 
 Definition answer_query_partial_solve_wit_3_pure :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= 2000000) ”
+  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= 2000000) ”
   &&  “ (1 <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m_pre <= INT64_MAX)) (PreH4 : (t_pre <= INT64_MAX)) (PreH5 : (l_pre <= INT64_MAX)) (PreH6 : (B_pre <= INT64_MAX)) (PreH7 : (A_pre <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m_pre >= INT64_MIN)) (PreH12 : (t_pre >= INT64_MIN)) (PreH13 : (l_pre >= INT64_MIN)) (PreH14 : (B_pre >= INT64_MIN)) (PreH15 : (A_pre >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (lo < hi)) (PreH18 : (1 <= A_pre)) (PreH19 : (A_pre <= 1000000)) (PreH20 : (1 <= B_pre)) (PreH21 : (B_pre <= 1000000)) (PreH22 : (1 <= l_pre)) (PreH23 : (l_pre <= 1000000)) (PreH24 : (1 <= t_pre)) (PreH25 : (t_pre <= 1000000)) (PreH26 : (1 <= m_pre)) (PreH27 : (m_pre <= 1000000)) (PreH28 : (l_pre <= lo)) (PreH29 : (lo <= ans)) (PreH30 : (ans <= hi)) (PreH31 : (hi <= 2000000)) (PreH32 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m <= INT64_MAX)) (PreH4 : (t <= INT64_MAX)) (PreH5 : (l <= INT64_MAX)) (PreH6 : (B <= INT64_MAX)) (PreH7 : (A <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m >= INT64_MIN)) (PreH12 : (t >= INT64_MIN)) (PreH13 : (l >= INT64_MIN)) (PreH14 : (B >= INT64_MIN)) (PreH15 : (A >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (lo < hi)) (PreH18 : (1 <= A)) (PreH19 : (A <= 1000000)) (PreH20 : (1 <= B)) (PreH21 : (B <= 1000000)) (PreH22 : (1 <= l)) (PreH23 : (l <= 1000000)) (PreH24 : (1 <= t)) (PreH25 : (t <= 1000000)) (PreH26 : (1 <= m)) (PreH27 : (m <= 1000000)) (PreH28 : (l <= lo)) (PreH29 : (lo <= ans)) (PreH30 : (ans <= hi)) (PreH31 : (hi <= 2000000)) (PreH32 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -957,13 +879,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 ).
 
 Definition answer_query_partial_solve_wit_3_pure_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m_pre <= INT64_MAX)) (PreH4 : (t_pre <= INT64_MAX)) (PreH5 : (l_pre <= INT64_MAX)) (PreH6 : (B_pre <= INT64_MAX)) (PreH7 : (A_pre <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m_pre >= INT64_MIN)) (PreH12 : (t_pre >= INT64_MIN)) (PreH13 : (l_pre >= INT64_MIN)) (PreH14 : (B_pre >= INT64_MIN)) (PreH15 : (A_pre >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (lo < hi)) (PreH18 : (1 <= A_pre)) (PreH19 : (A_pre <= 1000000)) (PreH20 : (1 <= B_pre)) (PreH21 : (B_pre <= 1000000)) (PreH22 : (1 <= l_pre)) (PreH23 : (l_pre <= 1000000)) (PreH24 : (1 <= t_pre)) (PreH25 : (t_pre <= 1000000)) (PreH26 : (1 <= m_pre)) (PreH27 : (m_pre <= 1000000)) (PreH28 : (l_pre <= lo)) (PreH29 : (lo <= ans)) (PreH30 : (ans <= hi)) (PreH31 : (hi <= 2000000)) (PreH32 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m <= INT64_MAX)) (PreH4 : (t <= INT64_MAX)) (PreH5 : (l <= INT64_MAX)) (PreH6 : (B <= INT64_MAX)) (PreH7 : (A <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m >= INT64_MIN)) (PreH12 : (t >= INT64_MIN)) (PreH13 : (l >= INT64_MIN)) (PreH14 : (B >= INT64_MIN)) (PreH15 : (A >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (lo < hi)) (PreH18 : (1 <= A)) (PreH19 : (A <= 1000000)) (PreH20 : (1 <= B)) (PreH21 : (B <= 1000000)) (PreH22 : (1 <= l)) (PreH23 : (l <= 1000000)) (PreH24 : (1 <= t)) (PreH25 : (t <= 1000000)) (PreH26 : (1 <= m)) (PreH27 : (m <= 1000000)) (PreH28 : (l <= lo)) (PreH29 : (lo <= ans)) (PreH30 : (ans <= hi)) (PreH31 : (hi <= 2000000)) (PreH32 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -971,13 +893,13 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_partial_solve_wit_3_pure_split_goal_2 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m_pre <= INT64_MAX)) (PreH4 : (t_pre <= INT64_MAX)) (PreH5 : (l_pre <= INT64_MAX)) (PreH6 : (B_pre <= INT64_MAX)) (PreH7 : (A_pre <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m_pre >= INT64_MIN)) (PreH12 : (t_pre >= INT64_MIN)) (PreH13 : (l_pre >= INT64_MIN)) (PreH14 : (B_pre >= INT64_MIN)) (PreH15 : (A_pre >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (lo < hi)) (PreH18 : (1 <= A_pre)) (PreH19 : (A_pre <= 1000000)) (PreH20 : (1 <= B_pre)) (PreH21 : (B_pre <= 1000000)) (PreH22 : (1 <= l_pre)) (PreH23 : (l_pre <= 1000000)) (PreH24 : (1 <= t_pre)) (PreH25 : (t_pre <= 1000000)) (PreH26 : (1 <= m_pre)) (PreH27 : (m_pre <= 1000000)) (PreH28 : (l_pre <= lo)) (PreH29 : (lo <= ans)) (PreH30 : (ans <= hi)) (PreH31 : (hi <= 2000000)) (PreH32 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m <= INT64_MAX)) (PreH4 : (t <= INT64_MAX)) (PreH5 : (l <= INT64_MAX)) (PreH6 : (B <= INT64_MAX)) (PreH7 : (A <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m >= INT64_MIN)) (PreH12 : (t >= INT64_MIN)) (PreH13 : (l >= INT64_MIN)) (PreH14 : (B >= INT64_MIN)) (PreH15 : (A >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (lo < hi)) (PreH18 : (1 <= A)) (PreH19 : (A <= 1000000)) (PreH20 : (1 <= B)) (PreH21 : (B <= 1000000)) (PreH22 : (1 <= l)) (PreH23 : (l <= 1000000)) (PreH24 : (1 <= t)) (PreH25 : (t <= 1000000)) (PreH26 : (1 <= m)) (PreH27 : (m <= 1000000)) (PreH28 : (l <= lo)) (PreH29 : (lo <= ans)) (PreH30 : (ans <= hi)) (PreH31 : (hi <= 2000000)) (PreH32 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
@@ -985,31 +907,31 @@ forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (
 .
 
 Definition answer_query_partial_solve_wit_3_aux :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (PreH1 : (lo < hi)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= l_pre)) (PreH7 : (l_pre <= 1000000)) (PreH8 : (1 <= t_pre)) (PreH9 : (t_pre <= 1000000)) (PreH10 : (1 <= m_pre)) (PreH11 : (m_pre <= 1000000)) (PreH12 : (l_pre <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z)  (PreH1 : (lo < hi)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= l)) (PreH7 : (l <= 1000000)) (PreH8 : (1 <= t)) (PreH9 : (t <= 1000000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 1000000)) (PreH12 : (l <= lo)) (PreH13 : (lo <= ans)) (PreH14 : (ans <= hi)) (PreH15 : (hi <= 2000000)) (PreH16 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= 2000000) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
   &&  “ (1 <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
+  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= 2000000) ”
   &&  “ (lo < hi) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= lo) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= lo) ”
   &&  “ (lo <= ans) ”
   &&  “ (ans <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans ) ”
   &&  emp
 .
 
@@ -1017,81 +939,75 @@ Definition answer_query_partial_solve_wit_3 := answer_query_partial_solve_wit_3_
 
 Definition answer_query_partial_solve_wit_4_pure :=
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A_pre)) (PreH5 : (A_pre <= 1000000)) (PreH6 : (1 <= B_pre)) (PreH7 : (B_pre <= 1000000)) (PreH8 : (1 <= l_pre)) (PreH9 : (l_pre <= 1000000)) (PreH10 : (1 <= t_pre)) (PreH11 : (t_pre <= 1000000)) (PreH12 : (1 <= m_pre)) (PreH13 : (m_pre <= 1000000)) (PreH14 : (l_pre <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A)) (PreH5 : (A <= 1000000)) (PreH6 : (1 <= B)) (PreH7 : (B <= 1000000)) (PreH8 : (1 <= l)) (PreH9 : (l <= 1000000)) (PreH10 : (1 <= t)) (PreH11 : (t <= 1000000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 1000000)) (PreH14 : (l <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= 2000000) ”
-  &&  “ (l_pre <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
+  “ (l <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
 ) \/
 (
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m_pre <= INT64_MAX)) (PreH4 : (t_pre <= INT64_MAX)) (PreH5 : (l_pre <= INT64_MAX)) (PreH6 : (B_pre <= INT64_MAX)) (PreH7 : (A_pre <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m_pre >= INT64_MIN)) (PreH12 : (t_pre >= INT64_MIN)) (PreH13 : (l_pre >= INT64_MIN)) (PreH14 : (B_pre >= INT64_MIN)) (PreH15 : (A_pre >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (retval <= t_pre)) (PreH18 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH19 : (lo < hi)) (PreH20 : (1 <= A_pre)) (PreH21 : (A_pre <= 1000000)) (PreH22 : (1 <= B_pre)) (PreH23 : (B_pre <= 1000000)) (PreH24 : (1 <= l_pre)) (PreH25 : (l_pre <= 1000000)) (PreH26 : (1 <= t_pre)) (PreH27 : (t_pre <= 1000000)) (PreH28 : (1 <= m_pre)) (PreH29 : (m_pre <= 1000000)) (PreH30 : (l_pre <= lo)) (PreH31 : (lo <= ans)) (PreH32 : (ans <= hi)) (PreH33 : (hi <= 2000000)) (PreH34 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m <= INT64_MAX)) (PreH4 : (t <= INT64_MAX)) (PreH5 : (l <= INT64_MAX)) (PreH6 : (B <= INT64_MAX)) (PreH7 : (A <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m >= INT64_MIN)) (PreH12 : (t >= INT64_MIN)) (PreH13 : (l >= INT64_MIN)) (PreH14 : (B >= INT64_MIN)) (PreH15 : (A >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (retval <= t)) (PreH18 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH19 : (lo < hi)) (PreH20 : (1 <= A)) (PreH21 : (A <= 1000000)) (PreH22 : (1 <= B)) (PreH23 : (B <= 1000000)) (PreH24 : (1 <= l)) (PreH25 : (l <= 1000000)) (PreH26 : (1 <= t)) (PreH27 : (t <= 1000000)) (PreH28 : (1 <= m)) (PreH29 : (m <= 1000000)) (PreH30 : (l <= lo)) (PreH31 : (lo <= ans)) (PreH32 : (ans <= hi)) (PreH33 : (hi <= 2000000)) (PreH34 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
-  “ (l_pre <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
+  “ (l <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
 ).
 
 Definition answer_query_partial_solve_wit_4_pure_split_goal_1 :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m_pre <= INT64_MAX)) (PreH4 : (t_pre <= INT64_MAX)) (PreH5 : (l_pre <= INT64_MAX)) (PreH6 : (B_pre <= INT64_MAX)) (PreH7 : (A_pre <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m_pre >= INT64_MIN)) (PreH12 : (t_pre >= INT64_MIN)) (PreH13 : (l_pre >= INT64_MIN)) (PreH14 : (B_pre >= INT64_MIN)) (PreH15 : (A_pre >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (retval <= t_pre)) (PreH18 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH19 : (lo < hi)) (PreH20 : (1 <= A_pre)) (PreH21 : (A_pre <= 1000000)) (PreH22 : (1 <= B_pre)) (PreH23 : (B_pre <= 1000000)) (PreH24 : (1 <= l_pre)) (PreH25 : (l_pre <= 1000000)) (PreH26 : (1 <= t_pre)) (PreH27 : (t_pre <= 1000000)) (PreH28 : (1 <= m_pre)) (PreH29 : (m_pre <= 1000000)) (PreH30 : (l_pre <= lo)) (PreH31 : (lo <= ans)) (PreH32 : (ans <= hi)) (PreH33 : (hi <= 2000000)) (PreH34 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (hi <= INT64_MAX)) (PreH2 : (lo <= INT64_MAX)) (PreH3 : (m <= INT64_MAX)) (PreH4 : (t <= INT64_MAX)) (PreH5 : (l <= INT64_MAX)) (PreH6 : (B <= INT64_MAX)) (PreH7 : (A <= INT64_MAX)) (PreH8 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= INT64_MAX)) (PreH9 : (hi >= INT64_MIN)) (PreH10 : (lo >= INT64_MIN)) (PreH11 : (m >= INT64_MIN)) (PreH12 : (t >= INT64_MIN)) (PreH13 : (l >= INT64_MIN)) (PreH14 : (B >= INT64_MIN)) (PreH15 : (A >= INT64_MIN)) (PreH16 : ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) >= INT64_MIN)) (PreH17 : (retval <= t)) (PreH18 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH19 : (lo < hi)) (PreH20 : (1 <= A)) (PreH21 : (A <= 1000000)) (PreH22 : (1 <= B)) (PreH23 : (B <= 1000000)) (PreH24 : (1 <= l)) (PreH25 : (l <= 1000000)) (PreH26 : (1 <= t)) (PreH27 : (t <= 1000000)) (PreH28 : (1 <= m)) (PreH29 : (m <= 1000000)) (PreH30 : (l <= lo)) (PreH31 : (lo <= ans)) (PreH32 : (ans <= hi)) (PreH33 : (hi <= 2000000)) (PreH34 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   ((( &( "mid" ) )) # Int64  |-> (lo + (((hi - lo ) + 1 ) ÷ 2 ) ))
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "l" ) )) # Int64  |-> l_pre)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "l" ) )) # Int64  |-> l)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "m" ) )) # Int64  |-> m)
   **  ((( &( "lo" ) )) # Int64  |-> lo)
   **  ((( &( "hi" ) )) # Int64  |-> hi)
 |--
-  “ (l_pre <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
+  “ (l <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
 .
 
 Definition answer_query_partial_solve_wit_4_aux :=
-forall (A_pre: Z) (B_pre: Z) (l_pre: Z) (t_pre: Z) (m_pre: Z) (hi: Z) (ans: Z) (lo: Z) (retval: Z) (PreH1 : (retval <= t_pre)) (PreH2 : (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A_pre)) (PreH5 : (A_pre <= 1000000)) (PreH6 : (1 <= B_pre)) (PreH7 : (B_pre <= 1000000)) (PreH8 : (1 <= l_pre)) (PreH9 : (l_pre <= 1000000)) (PreH10 : (1 <= t_pre)) (PreH11 : (t_pre <= 1000000)) (PreH12 : (1 <= m_pre)) (PreH13 : (m_pre <= 1000000)) (PreH14 : (l_pre <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans )),
+forall (A: Z) (B: Z) (l: Z) (t: Z) (m: Z) (ans: Z) (lo: Z) (hi: Z) (retval: Z)  (PreH1 : (retval <= t)) (PreH2 : (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) ))) (PreH3 : (lo < hi)) (PreH4 : (1 <= A)) (PreH5 : (A <= 1000000)) (PreH6 : (1 <= B)) (PreH7 : (B <= 1000000)) (PreH8 : (1 <= l)) (PreH9 : (l <= 1000000)) (PreH10 : (1 <= t)) (PreH11 : (t <= 1000000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 1000000)) (PreH14 : (l <= lo)) (PreH15 : (lo <= ans)) (PreH16 : (ans <= hi)) (PreH17 : (hi <= 2000000)) (PreH18 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans )),
   TT && emp 
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
   &&  “ ((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) <= 2000000) ”
-  &&  “ (l_pre <= (lo + (((hi - lo ) + 1 ) ÷ 2 ) )) ”
-  &&  “ (retval <= t_pre) ”
-  &&  “ (retval = (A_pre + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B_pre ) )) ”
+  &&  “ (retval <= t) ”
+  &&  “ (retval = (A + (((lo + (((hi - lo ) + 1 ) ÷ 2 ) ) - 1 ) * B ) )) ”
   &&  “ (lo < hi) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= l_pre) ”
-  &&  “ (l_pre <= 1000000) ”
-  &&  “ (1 <= t_pre) ”
-  &&  “ (t_pre <= 1000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000) ”
-  &&  “ (l_pre <= lo) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  “ (l <= lo) ”
   &&  “ (lo <= ans) ”
   &&  “ (ans <= hi) ”
   &&  “ (hi <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair (l_pre) (t_pre))) (m_pre)) ans ) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) ans ) ”
   &&  emp
 .
 
@@ -1100,38 +1016,38 @@ Definition answer_query_partial_solve_wit_4 := answer_query_partial_solve_wit_4_
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full_shape out_pre n_pre )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full_shape out n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) (retval: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A_pre B_pre (pair ((pair ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n_pre)) (PreH5 : (1 <= A_pre)) (PreH6 : (A_pre <= 1000000)) (PreH7 : (1 <= B_pre)) (PreH8 : (B_pre <= 1000000)) (PreH9 : (1 <= n_pre)) (PreH10 : (n_pre <= 100000)) (PreH11 : (n_pre = (Zlength (queries)))) (PreH12 : ((Zlength (left_limits)) = n_pre)) (PreH13 : ((Zlength (times)) = n_pre)) (PreH14 : ((Zlength (maxima)) = n_pre)) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH16 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n_pre)) (PreH19 : ((Zlength (result)) = i)) (PreH20 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.seg out_pre 0 (i + 1 ) (app (result) ((cons (retval) ((@nil Z))))) )
-  **  (Int64Array.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -1140,276 +1056,262 @@ forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries:
 
 Definition solver_entail_wit_1 :=
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full_shape out_pre n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
+  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full_shape out n )
 |--
-  EX (result: (@list Z)),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  EX (result: (@list Z)) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ ((Zlength (result)) = 0) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < 0)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 0 result )
-  **  (Int64Array.undef_seg out_pre 0 n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (((@Zlength Z) (result)) = 0) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) )) ”
+  &&  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 0 result )
+  **  (Int64Array.undef_seg out 0 n )
 ) \/
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full_shape out_pre n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
+  (Int64Array.full_shape out n )
 |--
-  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < 0)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 (@nil Z) 0) )) ”
-  &&  “ ((Zlength ((@nil Z))) = 0) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  (Int64Array.undef_seg out_pre 0 n_pre )
+  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k (@nil Z) 0) )) ”
+  &&  “ (((@Zlength Z) ((@nil Z))) = 0) ”
+  &&  (Int64Array.undef_seg out 0 n )
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full_shape out_pre n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
+  (Int64Array.full_shape out n )
 |--
-  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < 0)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 (@nil Z) 0) )) ”
+  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k (@nil Z) 0) )) ”
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full_shape out_pre n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
+  (Int64Array.full_shape out n )
 |--
-  “ ((Zlength ((@nil Z))) = 0) ”
-.
-
-Definition solver_entail_wit_1_split_goal_3 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full_shape out_pre n_pre )
-|--
-  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
-.
-
-Definition solver_entail_wit_1_split_goal_4 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full_shape out_pre n_pre )
-|--
-  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
+  “ (((@Zlength Z) ((@nil Z))) = 0) ”
 .
 
 Definition solver_entail_wit_1_split_goal_spatial :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (out_pre: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (1 <= A_pre)) (PreH2 : (A_pre <= 1000000)) (PreH3 : (1 <= B_pre)) (PreH4 : (B_pre <= 1000000)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((((((1 <= (fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth i queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((((Znth i_2 left_limits 0) = (fst ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth i_2 times 0) = (snd ((fst ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth i_2 maxima 0) = (snd ((Znth i_2 queries __default__Prod__Prod_Z_Z_Z))))))),
-  (Int64Array.full_shape out_pre n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
+  (Int64Array.full_shape out n )
 |--
-  (Int64Array.undef_seg out_pre 0 n_pre )
+  (Int64Array.undef_seg out 0 n )
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result_2: (@list Z)) (i: Z) (retval: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A_pre B_pre (pair ((pair ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n_pre)) (PreH5 : (1 <= A_pre)) (PreH6 : (A_pre <= 1000000)) (PreH7 : (1 <= B_pre)) (PreH8 : (B_pre <= 1000000)) (PreH9 : (1 <= n_pre)) (PreH10 : (n_pre <= 100000)) (PreH11 : (n_pre = (Zlength (queries)))) (PreH12 : ((Zlength (left_limits)) = n_pre)) (PreH13 : ((Zlength (times)) = n_pre)) (PreH14 : ((Zlength (maxima)) = n_pre)) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH16 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n_pre)) (PreH19 : ((Zlength (result_2)) = i)) (PreH20 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result_2 0) ))),
-  (Int64Array.seg out_pre 0 (i + 1 ) (app (result_2) ((cons (retval) ((@nil Z))))) )
-  **  (Int64Array.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
 |--
-  EX (result: (@list Z)),
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  EX (result_2: (@list Z)) ,
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((Zlength (result)) = (i + 1 )) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < (i + 1 ))) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 (i + 1 ) result )
-  **  (Int64Array.undef_seg out_pre (i + 1 ) n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (((@Zlength Z) (result_2)) = (i + 1 )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result_2 0) )) ”
+  &&  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 (i + 1 ) result_2 )
+  **  (Int64Array.undef_seg out (i + 1 ) n )
 ) \/
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (result_2: (@list Z)) (i: Z) (retval: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A_pre B_pre (pair ((pair ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n_pre)) (PreH5 : (1 <= A_pre)) (PreH6 : (A_pre <= 1000000)) (PreH7 : (1 <= B_pre)) (PreH8 : (B_pre <= 1000000)) (PreH9 : (1 <= n_pre)) (PreH10 : (n_pre <= 100000)) (PreH11 : (n_pre = (Zlength (queries)))) (PreH12 : ((Zlength (left_limits)) = n_pre)) (PreH13 : ((Zlength (times)) = n_pre)) (PreH14 : ((Zlength (maxima)) = n_pre)) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH16 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n_pre)) (PreH19 : ((Zlength (result_2)) = i)) (PreH20 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result_2 0) ))),
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
   TT && emp 
 |--
-  “ ((Zlength ((app (result_2) ((cons (retval) ((@nil Z))))))) = (i + 1 )) ”
+  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k ((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))) 0) )) ”
+  &&  “ (((@Zlength Z) (((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))))) = (i + 1 )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (result_2: (@list Z)) (i: Z) (retval: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A_pre B_pre (pair ((pair ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n_pre)) (PreH5 : (1 <= A_pre)) (PreH6 : (A_pre <= 1000000)) (PreH7 : (1 <= B_pre)) (PreH8 : (B_pre <= 1000000)) (PreH9 : (1 <= n_pre)) (PreH10 : (n_pre <= 100000)) (PreH11 : (n_pre = (Zlength (queries)))) (PreH12 : ((Zlength (left_limits)) = n_pre)) (PreH13 : ((Zlength (times)) = n_pre)) (PreH14 : ((Zlength (maxima)) = n_pre)) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH16 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n_pre)) (PreH19 : ((Zlength (result_2)) = i)) (PreH20 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result_2 0) ))),
-  ((Zlength ((app (result_2) ((cons (retval) ((@nil Z))))))) = (i + 1 ))
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k ((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))) 0) ))
+.
+
+Definition solver_entail_wit_2_split_goal_2 :=
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (((@Zlength Z) (((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))))) = (i + 1 ))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result_2: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i >= n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result_2)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result_2 0) ))),
-  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 i result_2 )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
-  EX (result: (@list Z)),
-  “ (Spec A_pre B_pre queries result ) ”
-  &&  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full out_pre n_pre result )
+  EX (result_2: (@list Z)) ,
+  “ (Spec A B queries result_2 ) ”
+  &&  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full out n result_2 )
 ) \/
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (result_2: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i >= n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result_2)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result_2 0) ))),
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
   TT && emp 
 |--
-  “ (Spec A_pre B_pre queries result_2 ) ”
+  “ (Spec A B queries result ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (n_pre: Z) (result_2: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i >= n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result_2)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result_2 0) ))),
-  (Spec A_pre B_pre queries result_2 )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (n: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Spec A B queries result )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i < n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  “ (i < n) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (result)) = i) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (((ql_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i left_limits 0))
-  **  (Int64Array.missing_i ql_pre i 0 n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (result)) = i) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) )) ”
+  &&  (((ql + (i * sizeof(INT64)))) # Int64  |-> (Znth i left_limits 0))
+  **  (Int64Array.missing_i ql i 0 n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i < n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  “ (i < n) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (result)) = i) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (((qt_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i times 0))
-  **  (Int64Array.missing_i qt_pre i 0 n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (result)) = i) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) )) ”
+  &&  (((qt + (i * sizeof(INT64)))) # Int64  |-> (Znth i times 0))
+  **  (Int64Array.missing_i qt i 0 n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i < n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  “ (i < n) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (result)) = i) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (((qm_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i maxima 0))
-  **  (Int64Array.missing_i qm_pre i 0 n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (result)) = i) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) )) ”
+  &&  (((qm + (i * sizeof(INT64)))) # Int64  |-> (Znth i maxima 0))
+  **  (Int64Array.missing_i qm i 0 n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 .
 
 Definition solver_partial_solve_wit_4_pure :=
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i < n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ ((Znth i maxima 0) <= 1000000) ”
+  “ ((Znth i maxima 0) <= 1000000) ”
   &&  “ (1 <= (Znth i maxima 0)) ”
   &&  “ ((Znth i times 0) <= 1000000) ”
   &&  “ (1 <= (Znth i times 0)) ”
@@ -1417,20 +1319,20 @@ forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries:
   &&  “ (1 <= (Znth i left_limits 0)) ”
 ) \/
 (
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ (1 <= (Znth i left_limits 0)) ”
   &&  “ ((Znth i left_limits 0) <= 1000000) ”
@@ -1441,197 +1343,197 @@ forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries:
 ).
 
 Definition solver_partial_solve_wit_4_pure_split_goal_1 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ (1 <= (Znth i left_limits 0)) ”
 .
 
 Definition solver_partial_solve_wit_4_pure_split_goal_2 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ ((Znth i left_limits 0) <= 1000000) ”
 .
 
 Definition solver_partial_solve_wit_4_pure_split_goal_3 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ (1 <= (Znth i times 0)) ”
 .
 
 Definition solver_partial_solve_wit_4_pure_split_goal_4 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ ((Znth i times 0) <= 1000000) ”
 .
 
 Definition solver_partial_solve_wit_4_pure_split_goal_5 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ (1 <= (Znth i maxima 0)) ”
 .
 
 Definition solver_partial_solve_wit_4_pure_split_goal_6 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (B_pre <= INT64_MAX)) (PreH2 : (A_pre <= INT64_MAX)) (PreH3 : (B_pre >= INT64_MIN)) (PreH4 : (A_pre >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n_pre <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n_pre >= INT_MIN)) (PreH9 : (i < n_pre)) (PreH10 : (1 <= A_pre)) (PreH11 : (A_pre <= 1000000)) (PreH12 : (1 <= B_pre)) (PreH13 : (B_pre <= 1000000)) (PreH14 : (1 <= n_pre)) (PreH15 : (n_pre <= 100000)) (PreH16 : (n_pre = (Zlength (queries)))) (PreH17 : ((Zlength (left_limits)) = n_pre)) (PreH18 : ((Zlength (times)) = n_pre)) (PreH19 : ((Zlength (maxima)) = n_pre)) (PreH20 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH21 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n_pre)) (PreH24 : ((Zlength (result)) = i)) (PreH25 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  ((( &( "A" ) )) # Int64  |-> A_pre)
-  **  ((( &( "B" ) )) # Int64  |-> B_pre)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql_pre)
-  **  ((( &( "qt" ) )) # Ptr  |-> qt_pre)
-  **  ((( &( "qm" ) )) # Ptr  |-> qm_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (B <= INT64_MAX)) (PreH2 : (A <= INT64_MAX)) (PreH3 : (B >= INT64_MIN)) (PreH4 : (A >= INT64_MIN)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < n)) (PreH10 : (1 <= A)) (PreH11 : (A <= 1000000)) (PreH12 : (1 <= B)) (PreH13 : (B <= 1000000)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH17 : (((@Zlength Z) (left_limits)) = n)) (PreH18 : (((@Zlength Z) (times)) = n)) (PreH19 : (((@Zlength Z) (maxima)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (((@Zlength Z) (result)) = i)) (PreH25 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ ((Znth i maxima 0) <= 1000000) ”
 .
 
 Definition solver_partial_solve_wit_4_aux :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : (i < n_pre)) (PreH2 : (1 <= A_pre)) (PreH3 : (A_pre <= 1000000)) (PreH4 : (1 <= B_pre)) (PreH5 : (B_pre <= 1000000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100000)) (PreH8 : (n_pre = (Zlength (queries)))) (PreH9 : ((Zlength (left_limits)) = n_pre)) (PreH10 : ((Zlength (times)) = n_pre)) (PreH11 : ((Zlength (maxima)) = n_pre)) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH13 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n_pre)) (PreH16 : ((Zlength (result)) = i)) (PreH17 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (1 <= A)) (PreH3 : (A <= 1000000)) (PreH4 : (1 <= B)) (PreH5 : (B <= 1000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Z) (result)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
-  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ ((Znth i maxima 0) <= 1000000) ”
-  &&  “ (1 <= (Znth i maxima 0)) ”
-  &&  “ ((Znth i times 0) <= 1000000) ”
-  &&  “ (1 <= (Znth i times 0)) ”
-  &&  “ ((Znth i left_limits 0) <= 1000000) ”
+  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
   &&  “ (1 <= (Znth i left_limits 0)) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  &&  “ ((Znth i left_limits 0) <= 1000000) ”
+  &&  “ (1 <= (Znth i times 0)) ”
+  &&  “ ((Znth i times 0) <= 1000000) ”
+  &&  “ (1 <= (Znth i maxima 0)) ”
+  &&  “ ((Znth i maxima 0) <= 1000000) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (result)) = i) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (result)) = i) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) )) ”
+  &&  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 .
 
 Definition solver_partial_solve_wit_4 := solver_partial_solve_wit_4_pure -> solver_partial_solve_wit_4_aux.
 
 Definition solver_partial_solve_wit_5 :=
-forall (maxima: (@list Z)) (times: (@list Z)) (left_limits: (@list Z)) (queries: (@list ((Z * Z) * Z))) (A_pre: Z) (B_pre: Z) (ql_pre: Z) (qt_pre: Z) (qm_pre: Z) (n_pre: Z) (out_pre: Z) (result: (@list Z)) (i: Z) (retval: Z) __default__Prod__Prod_Z_Z_Z (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A_pre B_pre (pair ((pair ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n_pre)) (PreH5 : (1 <= A_pre)) (PreH6 : (A_pre <= 1000000)) (PreH7 : (1 <= B_pre)) (PreH8 : (B_pre <= 1000000)) (PreH9 : (1 <= n_pre)) (PreH10 : (n_pre <= 100000)) (PreH11 : (n_pre = (Zlength (queries)))) (PreH12 : ((Zlength (left_limits)) = n_pre)) (PreH13 : ((Zlength (times)) = n_pre)) (PreH14 : ((Zlength (maxima)) = n_pre)) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000)))) (PreH16 : forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n_pre)) (PreH19 : ((Zlength (result)) = i)) (PreH20 : forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) ))),
-  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.seg out_pre 0 i result )
-  **  (Int64Array.undef_seg out_pre i n_pre )
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.seg out 0 i result )
+  **  (Int64Array.undef_seg out i n )
 |--
   “ ((-1) <= retval) ”
   &&  “ (retval <= 2000000) ”
-  &&  “ (QueryAnswer A_pre B_pre (pair ((pair ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval ) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= A_pre) ”
-  &&  “ (A_pre <= 1000000) ”
-  &&  “ (1 <= B_pre) ”
-  &&  “ (B_pre <= 1000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (queries))) ”
-  &&  “ ((Zlength (left_limits)) = n_pre) ”
-  &&  “ ((Zlength (times)) = n_pre) ”
-  &&  “ ((Zlength (maxima)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((((((1 <= (fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((fst ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((snd ((fst ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) <= 1000000)) /\ (1 <= (snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))))) /\ ((snd ((Znth k queries __default__Prod__Prod_Z_Z_Z))) <= 1000000))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((((Znth k_2 left_limits 0) = (fst ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) /\ ((Znth k_2 times 0) = (snd ((fst ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z))))))) /\ ((Znth k_2 maxima 0) = (snd ((Znth k_2 queries __default__Prod__Prod_Z_Z_Z)))))) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval ) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant)))))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (result)) = i) ”
-  &&  “ forall (k_3: Z), (((0 <= k_3) /\ (k_3 < i)) -> (QueryAnswer A_pre B_pre (Znth k_3 queries __default__Prod__Prod_Z_Z_Z) (Znth k_3 result 0) )) ”
-  &&  (((out_pre + (i * sizeof(INT64)))) # Int64  |->_)
-  **  (Int64Array.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full qm_pre n_pre maxima )
-  **  (Int64Array.full qt_pre n_pre times )
-  **  (Int64Array.full ql_pre n_pre left_limits )
-  **  (Int64Array.seg out_pre 0 i result )
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (result)) = i) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) )) ”
+  &&  (((out + (i * sizeof(INT64)))) # Int64  |->_)
+  **  (Int64Array.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  (Int64Array.seg out 0 i result )
 .
 
 Module Type VC_Correct.
@@ -1650,9 +1552,7 @@ Axiom proof_of_range_sum_safety_wit_5 : range_sum_safety_wit_5.
 Axiom proof_of_range_sum_safety_wit_6 : range_sum_safety_wit_6.
 Axiom proof_of_range_sum_safety_wit_7 : range_sum_safety_wit_7.
 Axiom proof_of_range_sum_return_wit_1 : range_sum_return_wit_1.
-Axiom proof_of_range_sum_partial_solve_wit_1_pure : range_sum_partial_solve_wit_1_pure.
 Axiom proof_of_range_sum_partial_solve_wit_1 : range_sum_partial_solve_wit_1.
-Axiom proof_of_range_sum_partial_solve_wit_2_pure : range_sum_partial_solve_wit_2_pure.
 Axiom proof_of_range_sum_partial_solve_wit_2 : range_sum_partial_solve_wit_2.
 Axiom proof_of_answer_query_safety_wit_1 : answer_query_safety_wit_1.
 Axiom proof_of_answer_query_safety_wit_2 : answer_query_safety_wit_2.
@@ -1678,9 +1578,7 @@ Axiom proof_of_answer_query_entail_wit_5_2 : answer_query_entail_wit_5_2.
 Axiom proof_of_answer_query_entail_wit_5_3 : answer_query_entail_wit_5_3.
 Axiom proof_of_answer_query_return_wit_1 : answer_query_return_wit_1.
 Axiom proof_of_answer_query_return_wit_2 : answer_query_return_wit_2.
-Axiom proof_of_answer_query_partial_solve_wit_1_pure : answer_query_partial_solve_wit_1_pure.
 Axiom proof_of_answer_query_partial_solve_wit_1 : answer_query_partial_solve_wit_1.
-Axiom proof_of_answer_query_partial_solve_wit_2_pure : answer_query_partial_solve_wit_2_pure.
 Axiom proof_of_answer_query_partial_solve_wit_2 : answer_query_partial_solve_wit_2.
 Axiom proof_of_answer_query_partial_solve_wit_3_pure : answer_query_partial_solve_wit_3_pure.
 Axiom proof_of_answer_query_partial_solve_wit_3 : answer_query_partial_solve_wit_3.

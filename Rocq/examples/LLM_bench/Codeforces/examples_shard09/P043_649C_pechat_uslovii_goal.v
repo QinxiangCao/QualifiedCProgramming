@@ -7,277 +7,277 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
   ((( &( "served" ) )) # Int  |->_)
-  **  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+  **  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "served" ) )) # Int  |-> 0)
-  **  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+  **  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : ((Zlength (sorted_pages)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (served = i)) (PreH8 : (0 <= x)) (PreH9 : (x <= x_pre)) (PreH10 : (0 <= y)) (PreH11 : (y <= y_pre)) (PreH12 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Z) (sorted_pages)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : (0 <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : (0 <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |->_)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (((Znth i sorted_pages 0) <> (INT64_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : ((Zlength (sorted_pages)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (served = i)) (PreH8 : (0 <= x)) (PreH9 : (x <= x_pre)) (PreH10 : (0 <= y)) (PreH11 : (y <= y_pre)) (PreH12 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Z) (sorted_pages)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : (0 <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : (0 <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |->_)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((x - x ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (x - x )) ”
+  “ ((x_2 - x_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (x_2 - x_2 )) ”
 .
 
 Definition solver_safety_wit_6 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (x - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
+  “ ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
 ) \/
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (x - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
+  “ ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
 ).
 
 Definition solver_safety_wit_6_split_goal_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
+  “ ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_6_split_goal_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> x)
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> x_2)
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((INT64_MIN) <= (x - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
+  “ ((INT64_MIN) <= (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
 .
 
 Definition solver_safety_wit_7 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ (((Znth i sorted_pages 0) - (2 * x ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * x ) )) ”
+  “ (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * x_2 ) )) ”
 ) \/
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ (((Znth i sorted_pages 0) - (2 * x ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * x ) )) ”
+  “ (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * x_2 ) )) ”
 ).
 
 Definition solver_safety_wit_7_split_goal_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ (((Znth i sorted_pages 0) - (2 * x ) ) <= INT64_MAX) ”
+  “ (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_7_split_goal_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * x ) )) ”
+  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * x_2 ) )) ”
 .
 
 Definition solver_safety_wit_8 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((2 * x ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (2 * x )) ”
+  “ ((2 * x_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (2 * x_2 )) ”
 ) \/
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((2 * x ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (2 * x )) ”
+  “ ((2 * x_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (2 * x_2 )) ”
 ).
 
 Definition solver_safety_wit_8_split_goal_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((2 * x ) <= INT64_MAX) ”
+  “ ((2 * x_2 ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_8_split_goal_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((INT64_MIN) <= (2 * x )) ”
+  “ ((INT64_MIN) <= (2 * x_2 )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -285,448 +285,448 @@ forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: 
 
 Definition solver_safety_wit_10 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) )) ”
 ) \/
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) )) ”
 ).
 
 Definition solver_safety_wit_10_split_goal_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_10_split_goal_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((INT64_MIN) <= ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) )) ”
 .
 
 Definition solver_safety_wit_11 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((2 * ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (2 * ((Znth i sorted_pages 0) ÷ 2 ) )) ”
 ) \/
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((2 * ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (2 * ((Znth i sorted_pages 0) ÷ 2 ) )) ”
 ).
 
 Definition solver_safety_wit_11_split_goal_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((2 * ((Znth i sorted_pages 0) ÷ 2 ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_11_split_goal_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((INT64_MIN) <= (2 * ((Znth i sorted_pages 0) ÷ 2 ) )) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> (Znth i sorted_pages 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_13 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_14 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted_pages)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (served = i)) (PreH9 : (0 <= x)) (PreH10 : (x <= x_pre)) (PreH11 : (0 <= y)) (PreH12 : (y <= y_pre)) (PreH13 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted_pages)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : (0 <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : (0 <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages )) (PreH15 : (mono_nondec sorted_pages )) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_15 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) <= y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((y - ((Znth i sorted_pages 0) - (2 * x ) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (y - ((Znth i sorted_pages 0) - (2 * x ) ) )) ”
+  “ ((y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) )) ”
 .
 
 Definition solver_safety_wit_16 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ ((y - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (y - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) )) ”
+  “ ((y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) )) ”
 .
 
 Definition solver_safety_wit_17 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) > y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_18 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_19 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_20 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) = 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x ) ) > y)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) = 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_21 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : ((x - x ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x ) ) > y)) (PreH4 : (((Znth i sorted_pages 0) - (2 * x ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - x_2 ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ False ”
 .
 
 Definition solver_safety_wit_22 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
-  “ (((x - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 )) ”
+  “ (((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 )) ”
 .
 
 Definition solver_safety_wit_23 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) <= y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> (y - ((Znth i sorted_pages 0) - (2 * x ) ) ))
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ))
 |--
   “ ((served + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (served + 1 )) ”
 .
 
 Definition solver_safety_wit_24 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> (y - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ))
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ))
 |--
   “ ((served + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (served + 1 )) ”
 .
 
 Definition solver_safety_wit_25 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((served + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (served + 1 )) ”
 .
 
 Definition solver_safety_wit_26 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  ((( &( "use" ) )) # Int64  |-> x)
-  **  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((( &( "use" ) )) # Int64  |-> x_2)
+  **  (IntArray.full a n sorted_pages )
+  **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * x_2 ) ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((served + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (served + 1 )) ”
 .
 
 Definition solver_safety_wit_27 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   ((( &( "use" ) )) # Int64  |-> ((Znth i sorted_pages 0) ÷ 2 ))
-  **  (IntArray.full a_pre n_pre sorted_pages )
+  **  (IntArray.full a n sorted_pages )
   **  ((( &( "pages" ) )) # Int64  |-> ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> served)
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((served + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (served + 1 )) ”
 .
 
 Definition solver_safety_wit_28 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) <= y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> (served + 1 ))
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> (y - ((Znth i sorted_pages 0) - (2 * x ) ) ))
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_29 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> (served + 1 ))
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> (y - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ))
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_30 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> (served + 1 ))
-  **  ((( &( "x" ) )) # Int64  |-> ((x - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_31 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * x ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> (served + 1 ))
-  **  ((( &( "x" ) )) # Int64  |-> (x - x ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - x_2 ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_32 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "served" ) )) # Int  |-> (served + 1 ))
-  **  ((( &( "x" ) )) # Int64  |-> (x - ((Znth i sorted_pages 0) ÷ 2 ) ))
-  **  ((( &( "y" ) )) # Int64  |-> y)
+  **  ((( &( "x" ) )) # Int64  |-> (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ))
+  **  ((( &( "y" ) )) # Int64  |-> y_2)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -734,423 +734,409 @@ forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: 
 
 Definition solver_entail_wit_1 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
-  (IntArray.full a_pre n_pre l1 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
+  (IntArray.full a n l1 )
 |--
-  EX (sorted_pages: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  EX (sorted_pages: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages)) = n) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
+  &&  “ (0 <= n) ”
   &&  “ (0 = 0) ”
-  &&  “ (0 <= x_pre) ”
-  &&  “ (x_pre <= x_pre) ”
-  &&  “ (0 <= y_pre) ”
-  &&  “ (y_pre <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x <= x) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
   &&  “ (Permutation page_counts sorted_pages ) ”
   &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre 0 x_pre y_pre ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (PrefixResourceState sorted_pages x y 0 x y ) ”
+  &&  (IntArray.full a n sorted_pages )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
   TT && emp 
 |--
-  “ (PrefixResourceState l1 x_pre y_pre 0 x_pre y_pre ) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j l1 0)) /\ ((Znth j l1 0) <= 10000))) ”
-  &&  “ ((Zlength (l1)) = n_pre) ”
+  “ (PrefixResourceState l1 x y 0 x y ) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j l1 0)) /\ ((Znth j l1 0) <= 10000))) ”
+  &&  “ (((@Zlength Z) (l1)) = n) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
-  (PrefixResourceState l1 x_pre y_pre 0 x_pre y_pre )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
+  (PrefixResourceState l1 x y 0 x y )
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j l1 0)) /\ ((Znth j l1 0) <= 10000)))
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
+  forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j l1 0)) /\ ((Znth j l1 0) <= 10000)))
 .
 
 Definition solver_entail_wit_1_split_goal_3 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (l1: (@list Z)) (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x_pre >= 0)) (PreH4 : (y_pre >= 0)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n_pre = (Zlength (page_counts)))),
-  ((Zlength (l1)) = n_pre)
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (l1: (@list Z))  (PreH1 : (Permutation page_counts l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (x >= 0)) (PreH4 : (y >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH8 : (n = ((@Zlength Z) (page_counts)))),
+  (((@Zlength Z) (l1)) = n)
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  EX (sorted_pages_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages_2)) = n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ ((served + 1 ) = (i + 1 )) ”
-  &&  “ (0 <= (x - x )) ”
-  &&  “ ((x - x ) <= x_pre) ”
-  &&  “ (0 <= (y - ((Znth i sorted_pages_2 0) - (2 * x ) ) )) ”
-  &&  “ ((y - ((Znth i sorted_pages_2 0) - (2 * x ) ) ) <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre (i + 1 ) (x - x ) (y - ((Znth i sorted_pages_2 0) - (2 * x ) ) ) ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (0 <= (x_2 - x_2 )) ”
+  &&  “ ((x_2 - x_2 ) <= x) ”
+  &&  “ (0 <= (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) )) ”
+  &&  “ ((y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ) <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000))) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  “ (mono_nondec sorted_pages_2 ) ”
+  &&  “ (PrefixResourceState sorted_pages_2 x y (i + 1 ) (x_2 - x_2 ) (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ) ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - x ) (y - ((Znth served sorted_pages_2 0) - (2 * x ) ) ) ) ”
+  “ (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - x_2 ) (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - x ) (y - ((Znth served sorted_pages_2 0) - (2 * x ) ) ) )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - x_2 ) (y_2 - ((Znth i sorted_pages 0) - (2 * x_2 ) ) ) )
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  EX (sorted_pages_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages_2)) = n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ ((served + 1 ) = (i + 1 )) ”
-  &&  “ (0 <= (x - ((Znth i sorted_pages_2 0) ÷ 2 ) )) ”
-  &&  “ ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) <= x_pre) ”
-  &&  “ (0 <= (y - ((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) )) ”
-  &&  “ ((y - ((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) ) <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre (i + 1 ) (x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) (y - ((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) ) ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (0 <= (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
+  &&  “ ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= x) ”
+  &&  “ (0 <= (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) )) ”
+  &&  “ ((y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ) <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000))) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  “ (mono_nondec sorted_pages_2 ) ”
+  &&  “ (PrefixResourceState sorted_pages_2 x y (i + 1 ) (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ) ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) (y - ((Znth served sorted_pages_2 0) - (2 * ((Znth served sorted_pages_2 0) ÷ 2 ) ) ) ) ) ”
-  &&  “ ((x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) <= x_pre) ”
+  “ (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ) ) ”
+  &&  “ ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= x) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) (y - ((Znth served sorted_pages_2 0) - (2 * ((Znth served sorted_pages_2 0) ÷ 2 ) ) ) ) )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) (y_2 - ((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) ) )
 .
 
 Definition solver_entail_wit_2_2_split_goal_2 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= y)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH4 : (i < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 200000)) (PreH7 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (served = i)) (PreH11 : (0 <= x)) (PreH12 : (x <= x_pre)) (PreH13 : (0 <= y)) (PreH14 : (y <= y_pre)) (PreH15 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages_2 )) (PreH17 : (mono_nondec sorted_pages_2 )) (PreH18 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  ((x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) <= x_pre)
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= y_2)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH3 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Z) (sorted_pages)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : (0 <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : (0 <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages )) (PreH17 : (mono_nondec sorted_pages )) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= x)
 .
 
 Definition solver_entail_wit_2_3 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  EX (sorted_pages_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages_2)) = n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ ((served + 1 ) = (i + 1 )) ”
-  &&  “ (0 <= ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) - 1 )) ”
-  &&  “ (((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) - 1 ) <= x_pre) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre (i + 1 ) ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) - 1 ) y ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (0 <= ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 )) ”
+  &&  “ (((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) <= x) ”
+  &&  “ (0 <= y_2) ”
+  &&  “ (y_2 <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000))) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  “ (mono_nondec sorted_pages_2 ) ”
+  &&  “ (PrefixResourceState sorted_pages_2 x y (i + 1 ) ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) y_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) ((x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) - 1 ) y ) ”
-  &&  “ (((x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) - 1 ) <= x_pre) ”
+  “ (PrefixResourceState sorted_pages x y (i + 1 ) ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) y_2 ) ”
+  &&  “ (((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) <= x) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_3_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) ((x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) - 1 ) y )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (PrefixResourceState sorted_pages x y (i + 1 ) ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) y_2 )
 .
 
 Definition solver_entail_wit_2_3_split_goal_2 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (((x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) - 1 ) <= x_pre)
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) > 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) - 1 ) <= x)
 .
 
 Definition solver_entail_wit_2_4 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages_2 )) (PreH16 : (mono_nondec sorted_pages_2 )) (PreH17 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  EX (sorted_pages_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages_2)) = n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ ((served + 1 ) = (i + 1 )) ”
-  &&  “ (0 <= (x - x )) ”
-  &&  “ ((x - x ) <= x_pre) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre (i + 1 ) (x - x ) y ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (0 <= (x_2 - x_2 )) ”
+  &&  “ ((x_2 - x_2 ) <= x) ”
+  &&  “ (0 <= y_2) ”
+  &&  “ (y_2 <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000))) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  “ (mono_nondec sorted_pages_2 ) ”
+  &&  “ (PrefixResourceState sorted_pages_2 x y (i + 1 ) (x_2 - x_2 ) y_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages_2 )) (PreH16 : (mono_nondec sorted_pages_2 )) (PreH17 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - x ) y ) ”
+  “ (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - x_2 ) y_2 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_4_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages_2 )) (PreH16 : (mono_nondec sorted_pages_2 )) (PreH17 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - x ) y )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - x_2 ) y_2 )
 .
 
 Definition solver_entail_wit_2_5 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages_2 )) (PreH16 : (mono_nondec sorted_pages_2 )) (PreH17 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  EX (sorted_pages_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages_2)) = n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ ((served + 1 ) = (i + 1 )) ”
-  &&  “ (0 <= (x - ((Znth i sorted_pages_2 0) ÷ 2 ) )) ”
-  &&  “ ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) <= x_pre) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre (i + 1 ) (x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) y ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (0 <= (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) )) ”
+  &&  “ ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= x) ”
+  &&  “ (0 <= y_2) ”
+  &&  “ (y_2 <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000))) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  “ (mono_nondec sorted_pages_2 ) ”
+  &&  “ (PrefixResourceState sorted_pages_2 x y (i + 1 ) (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) y_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages_2 )) (PreH16 : (mono_nondec sorted_pages_2 )) (PreH17 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) y ) ”
+  “ (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) y_2 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_5_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (served = i)) (PreH10 : (0 <= x)) (PreH11 : (x <= x_pre)) (PreH12 : (0 <= y)) (PreH13 : (y <= y_pre)) (PreH14 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages_2 )) (PreH16 : (mono_nondec sorted_pages_2 )) (PreH17 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (PrefixResourceState sorted_pages_2 x_pre y_pre (served + 1 ) (x - ((Znth served sorted_pages_2 0) ÷ 2 ) ) y )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted_pages)) = n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : (0 <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : (0 <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages )) (PreH16 : (mono_nondec sorted_pages )) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (PrefixResourceState sorted_pages x y (i + 1 ) (x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) y_2 )
 .
 
 Definition solver_entail_wit_3_1 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (served = i)) (PreH8 : (0 <= x)) (PreH9 : (x <= x_pre)) (PreH10 : (0 <= y)) (PreH11 : (y <= y_pre)) (PreH12 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages_2 )) (PreH14 : (mono_nondec sorted_pages_2 )) (PreH15 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Z) (sorted_pages)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : (0 <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : (0 <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
+  EX (sorted_pages_2: (@list Z)) ,
   “ (0 <= served) ”
-  &&  “ (served <= n_pre) ”
-  &&  “ (Spec page_counts x_pre y_pre served ) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (served <= n) ”
+  &&  “ (Spec page_counts x y served ) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (served = i)) (PreH8 : (0 <= x)) (PreH9 : (x <= x_pre)) (PreH10 : (0 <= y)) (PreH11 : (y <= y_pre)) (PreH12 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages_2 )) (PreH14 : (mono_nondec sorted_pages_2 )) (PreH15 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Z) (sorted_pages)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : (0 <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : (0 <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (Spec page_counts x_pre y_pre served ) ”
+  “ (Spec page_counts x y i ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_1_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (served = i)) (PreH8 : (0 <= x)) (PreH9 : (x <= x_pre)) (PreH10 : (0 <= y)) (PreH11 : (y <= y_pre)) (PreH12 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages_2 )) (PreH14 : (mono_nondec sorted_pages_2 )) (PreH15 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (Spec page_counts x_pre y_pre served )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Z) (sorted_pages)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : (0 <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : (0 <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (Spec page_counts x y i )
 .
 
 Definition solver_entail_wit_3_2 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <> 1)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages_2 )) (PreH18 : (mono_nondec sorted_pages_2 )) (PreH19 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <> 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
+  EX (sorted_pages_2: (@list Z)) ,
   “ (0 <= served) ”
-  &&  “ (served <= n_pre) ”
-  &&  “ (Spec page_counts x_pre y_pre served ) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (served <= n) ”
+  &&  “ (Spec page_counts x y served ) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <> 1)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages_2 )) (PreH18 : (mono_nondec sorted_pages_2 )) (PreH19 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <> 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (Spec page_counts x_pre y_pre served ) ”
+  “ (Spec page_counts x y i ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_2_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) <> 1)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages_2 )) (PreH18 : (mono_nondec sorted_pages_2 )) (PreH19 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (Spec page_counts x_pre y_pre served )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) <> 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (Spec page_counts x y i )
 .
 
 Definition solver_entail_wit_3_3 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <> 1)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > y)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH4 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages_2 )) (PreH18 : (mono_nondec sorted_pages_2 )) (PreH19 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <> 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
+  EX (sorted_pages_2: (@list Z)) ,
   “ (0 <= served) ”
-  &&  “ (served <= n_pre) ”
-  &&  “ (Spec page_counts x_pre y_pre served ) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (served <= n) ”
+  &&  “ (Spec page_counts x y served ) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <> 1)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > y)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH4 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages_2 )) (PreH18 : (mono_nondec sorted_pages_2 )) (PreH19 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <> 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (Spec page_counts x_pre y_pre served ) ”
+  “ (Spec page_counts x y i ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_3_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : (((Znth i sorted_pages_2 0) - (2 * x ) ) <> 1)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > y)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH4 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH5 : (i < n_pre)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 200000)) (PreH8 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (served = i)) (PreH12 : (0 <= x)) (PreH13 : (x <= x_pre)) (PreH14 : (0 <= y)) (PreH15 : (y <= y_pre)) (PreH16 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages_2 )) (PreH18 : (mono_nondec sorted_pages_2 )) (PreH19 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (Spec page_counts x_pre y_pre served )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) <> 1)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH4 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Z) (sorted_pages)) = n)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : (0 <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : (0 <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages )) (PreH18 : (mono_nondec sorted_pages )) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (Spec page_counts x y i )
 .
 
 Definition solver_entail_wit_3_4 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - x ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - x_2 ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
+  EX (sorted_pages_2: (@list Z)) ,
   “ (0 <= served) ”
-  &&  “ (served <= n_pre) ”
-  &&  “ (Spec page_counts x_pre y_pre served ) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (served <= n) ”
+  &&  “ (Spec page_counts x y served ) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - x ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - x_2 ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (Spec page_counts x_pre y_pre served ) ”
+  “ (Spec page_counts x y i ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_4_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - x ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * x ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * x ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) > x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (Spec page_counts x_pre y_pre served )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - x_2 ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * x_2 ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) > x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (Spec page_counts x y i )
 .
 
 Definition solver_entail_wit_3_5 :=
 (
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages_2 )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (sorted_pages: (@list Z)),
+  EX (sorted_pages_2: (@list Z)) ,
   “ (0 <= served) ”
-  &&  “ (served <= n_pre) ”
-  &&  “ (Spec page_counts x_pre y_pre served ) ”
-  &&  “ (Permutation page_counts sorted_pages ) ”
-  &&  (IntArray.full a_pre n_pre sorted_pages )
+  &&  “ (served <= n) ”
+  &&  “ (Spec page_counts x y served ) ”
+  &&  “ (Permutation page_counts sorted_pages_2 ) ”
+  &&  (IntArray.full a n sorted_pages_2 )
 ) \/
 (
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
   TT && emp 
 |--
-  “ (Spec page_counts x_pre y_pre served ) ”
+  “ (Spec page_counts x y i ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_5_split_goal_1 :=
-forall (page_counts: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages_2: (@list Z)) (PreH1 : ((x - ((Znth i sorted_pages_2 0) ÷ 2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > y)) (PreH4 : (((Znth i sorted_pages_2 0) - (2 * ((Znth i sorted_pages_2 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages_2 0) ÷ 2 ) <= x)) (PreH6 : (i < n_pre)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 200000)) (PreH9 : ((Zlength (sorted_pages_2)) = n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (served = i)) (PreH13 : (0 <= x)) (PreH14 : (x <= x_pre)) (PreH15 : (0 <= y)) (PreH16 : (y <= y_pre)) (PreH17 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages_2 0)) /\ ((Znth j sorted_pages_2 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages_2 )) (PreH19 : (mono_nondec sorted_pages_2 )) (PreH20 : (PrefixResourceState sorted_pages_2 x_pre y_pre i x y )),
-  (Spec page_counts x_pre y_pre served )
+forall (page_counts: (@list Z)) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : ((x_2 - ((Znth i sorted_pages 0) ÷ 2 ) ) <= 0)) (PreH2 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) = 1)) (PreH3 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > y_2)) (PreH4 : (((Znth i sorted_pages 0) - (2 * ((Znth i sorted_pages 0) ÷ 2 ) ) ) > 0)) (PreH5 : (((Znth i sorted_pages 0) ÷ 2 ) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Z) (sorted_pages)) = n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : (0 <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : (0 <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages )) (PreH19 : (mono_nondec sorted_pages )) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (Spec page_counts x y i )
 .
 
 Definition solver_return_wit_1 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (sorted_pages: (@list Z)) (served: Z) (PreH1 : (0 <= served)) (PreH2 : (served <= n_pre)) (PreH3 : (Spec page_counts x_pre y_pre served )) (PreH4 : (Permutation page_counts sorted_pages )),
-  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (served: Z)  (PreH1 : (0 <= served)) (PreH2 : (served <= n)) (PreH3 : (Spec page_counts x y served )) (PreH4 : (Permutation page_counts sorted_pages )),
+  (IntArray.full a n sorted_pages )
 |--
-  EX (pages_after: (@list Z)),
-  “ (Spec page_counts x_pre y_pre served ) ”
+  EX (pages_after: (@list Z)) ,
+  “ (Spec page_counts x y served ) ”
   &&  “ (Permutation page_counts pages_after ) ”
-  &&  (IntArray.full a_pre n_pre pages_after )
+  &&  (IntArray.full a n pages_after )
 .
 
-Definition solver_partial_solve_wit_1_pure :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (y_pre >= 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH6 : (n_pre = (Zlength (page_counts)))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
-  **  (IntArray.full a_pre n_pre page_counts )
+Definition solver_partial_solve_wit_1 :=
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z)  (PreH1 : (x >= 0)) (PreH2 : (y >= 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH6 : (n = ((@Zlength Z) (page_counts)))),
+  (IntArray.full a n page_counts )
 |--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
+  “ (0 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (x >= 0) ”
+  &&  “ (y >= 0) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000))) ”
+  &&  “ (n = ((@Zlength Z) (page_counts))) ”
+  &&  (IntArray.full a n page_counts )
 .
-
-Definition solver_partial_solve_wit_1_aux :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (y_pre >= 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000)))) (PreH6 : (n_pre = (Zlength (page_counts)))),
-  (IntArray.full a_pre n_pre page_counts )
-|--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (x_pre >= 0) ”
-  &&  “ (y_pre >= 0) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i page_counts 0)) /\ ((Znth i page_counts 0) <= 10000))) ”
-  &&  “ (n_pre = (Zlength (page_counts))) ”
-  &&  (IntArray.full a_pre n_pre page_counts )
-.
-
-Definition solver_partial_solve_wit_1 := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux.
 
 Definition solver_partial_solve_wit_2 :=
-forall (page_counts: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (y: Z) (x: Z) (served: Z) (i: Z) (sorted_pages: (@list Z)) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : ((Zlength (sorted_pages)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (served = i)) (PreH8 : (0 <= x)) (PreH9 : (x <= x_pre)) (PreH10 : (0 <= y)) (PreH11 : (y <= y_pre)) (PreH12 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x_pre y_pre i x y )),
-  (IntArray.full a_pre n_pre sorted_pages )
+forall (page_counts: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (sorted_pages: (@list Z)) (i: Z) (served: Z) (x_2: Z) (y_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Z) (sorted_pages)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : (0 <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : (0 <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages )) (PreH14 : (mono_nondec sorted_pages )) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2 )),
+  (IntArray.full a n sorted_pages )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted_pages)) = n_pre) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_pages)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (served = i) ”
-  &&  “ (0 <= x) ”
-  &&  “ (x <= x_pre) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y <= y_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
+  &&  “ (0 <= x_2) ”
+  &&  “ (x_2 <= x) ”
+  &&  “ (0 <= y_2) ”
+  &&  “ (y_2 <= y) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted_pages 0)) /\ ((Znth j sorted_pages 0) <= 10000))) ”
   &&  “ (Permutation page_counts sorted_pages ) ”
   &&  “ (mono_nondec sorted_pages ) ”
-  &&  “ (PrefixResourceState sorted_pages x_pre y_pre i x y ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i sorted_pages 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre sorted_pages )
+  &&  “ (PrefixResourceState sorted_pages x y i x_2 y_2 ) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i sorted_pages 0))
+  **  (IntArray.missing_i a i 0 n sorted_pages )
 .
 
 Module Type VC_Correct.
@@ -1200,7 +1186,6 @@ Axiom proof_of_solver_entail_wit_3_3 : solver_entail_wit_3_3.
 Axiom proof_of_solver_entail_wit_3_4 : solver_entail_wit_3_4.
 Axiom proof_of_solver_entail_wit_3_5 : solver_entail_wit_3_5.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
-Axiom proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 

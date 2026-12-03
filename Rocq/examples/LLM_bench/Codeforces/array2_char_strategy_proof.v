@@ -3,6 +3,7 @@ Require Import Coq.Bool.Bool.
 Require Import Coq.Lists.List.
 Require Import Coq.Strings.String.
 Require Import Coq.micromega.Psatz.
+From AUXLib Require Import Inhabited.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_goal.
 Import naive_C_Rules.
@@ -18,11 +19,11 @@ Proof.
   sep_apply_l_atomic (CharArray2.full_split_to_missing_i p i n m rows).
   - dump_pre_spatial.
     lia.
-  - rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+  - rewrite (Znth_indep rows i nil inhabitant) by lia.
     sep_apply_l_atomic
       (CharArray.full_split_to_missing_i
         (p + i * m * sizeof_front_end_type FET_char)
-        j m (Znth i rows __default_app1_Z) 0).
+        j m (Znth i rows inhabitant) 0).
     + dump_pre_spatial.
       lia.
     + cancel (CharArray2.missing_i p i 0 n m rows).
@@ -33,7 +34,7 @@ Proof.
         by (rewrite sizeof_char; lia).
       cancel (CharArray.missing_i
         (p + i * m * sizeof_front_end_type FET_char)
-        j 0 m (Znth i rows __default_app1_Z)).
+        j 0 m (Znth i rows inhabitant)).
       Intros_r v.
       apply_sepcon_adjoint.
       Intros_p Hval.
@@ -60,13 +61,13 @@ Proof.
   prop_apply (CharArray2.missing_i_Zlength p i 0 n m rows).
   Intros.
   pose proof (CharArray2.missing_i_merge_to_full
-        p i n m rows (Znth i rows __default_app1_Z)).
+        p i n m rows (Znth i rows inhabitant)) as Hmerge.
   change (CharArray2.ElemArray.full (CharArray2.row_addr p m i)
-m (Znth i rows __default_app1_Z)) with (CharArray.full (p + i * m * sizeof ( CHAR )) m
-(Znth i rows __default_app1_Z)) in H2.
+m (Znth i rows inhabitant)) with (CharArray.full (p + i * m * sizeof ( CHAR )) m
+(Znth i rows inhabitant)) in Hmerge.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
     by (rewrite sizeof_char; lia).
-  sep_apply H2 ; try lia.
+  sep_apply Hmerge ; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.
@@ -78,15 +79,15 @@ Proof.
   prop_apply (CharArray2.full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.full_split_to_missing_i p i n m rows) ; try lia.
   cancel (CharArray2.missing_i p i 0 n m rows).
-  replace (Znth i rows nil) with (Znth i rows __default_app1_Z).
-  change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m (Znth i rows __default_app1_Z)) with
-    (CharArray.full (p + i * m * sizeof ( CHAR )) m (Znth i rows __default_app1_Z)).
-  sep_apply (CharArray.full_split_to_missing_i (p + i * m * sizeof ( CHAR )) j m (Znth i rows __default_app1_Z ) 0) ; try lia.
+  replace (Znth i rows nil) with (Znth i rows inhabitant).
+  change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m (Znth i rows inhabitant)) with
+    (CharArray.full (p + i * m * sizeof ( CHAR )) m (Znth i rows inhabitant)).
+  sep_apply (CharArray.full_split_to_missing_i (p + i * m * sizeof ( CHAR )) j m (Znth i rows inhabitant ) 0) ; try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
     by (rewrite sizeof_char; lia).
   replace (p + (i * m + j) * 1) with (p + (i * m + j) * sizeof (CHAR))
     by (rewrite sizeof_char; lia).
-  cancel (CharArray.missing_i (p + i * m * sizeof (CHAR)) j 0 m (Znth i rows __default_app1_Z)).
+  cancel (CharArray.missing_i (p + i * m * sizeof (CHAR)) j 0 m (Znth i rows inhabitant)).
   apply derivable1s_allp_r.
   intro v.
   pre_process_default.
@@ -104,13 +105,13 @@ Proof.
   prop_apply (CharArray2.full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.full_split_to_missing_i p i n m rows) ; try lia.
   cancel (CharArray2.missing_i p i 0 n m rows).
-  replace (Znth i rows nil) with (Znth i rows __default_app1_Z).
-  change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m (Znth i rows __default_app1_Z)) with
-    (CharArray.full (p + i * m * sizeof ( CHAR )) m (Znth i rows __default_app1_Z)).
-  sep_apply (CharArray.full_split_to_missing_i (p + i * m * sizeof ( CHAR )) j m (Znth i rows __default_app1_Z ) 0) ; try lia.
+  replace (Znth i rows nil) with (Znth i rows inhabitant).
+  change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m (Znth i rows inhabitant)) with
+    (CharArray.full (p + i * m * sizeof ( CHAR )) m (Znth i rows inhabitant)).
+  sep_apply (CharArray.full_split_to_missing_i (p + i * m * sizeof ( CHAR )) j m (Znth i rows inhabitant ) 0) ; try lia.
   replace (p + i * (m * sizeof (CHAR)))
     with (p + i * m * sizeof (CHAR)) by lia.
-  cancel (CharArray.missing_i (p + i * m * sizeof (CHAR)) j 0 m (Znth i rows __default_app1_Z)).
+  cancel (CharArray.missing_i (p + i * m * sizeof (CHAR)) j 0 m (Znth i rows inhabitant)).
   apply derivable1s_allp_r.
   intro v.
   pre_process_default.
@@ -129,11 +130,11 @@ Proof.
   prop_apply (CharArray2.missing_i_Zlength p i 0 n m rows).
   Intros.
   pose proof (CharArray2.missing_i_merge_to_full
-        p i n m rows (Znth i rows __default_app1_Z)) as Hmerge.
+        p i n m rows (Znth i rows inhabitant)) as Hmerge.
   change (CharArray2.ElemArray.full (CharArray2.row_addr p m i)
-    m (Znth i rows __default_app1_Z)) with
+    m (Znth i rows inhabitant)) with
     (CharArray.full (p + i * m * sizeof (CHAR)) m
-      (Znth i rows __default_app1_Z)) in Hmerge.
+      (Znth i rows inhabitant)) in Hmerge.
   replace (p + i * (m * sizeof (CHAR)))
     with (p + i * m * sizeof (CHAR)) by lia.
   sep_apply Hmerge; try lia.

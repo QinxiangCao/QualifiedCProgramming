@@ -1171,11 +1171,17 @@ Proof.
     (* 目标现在是: ((x1'' mod 65536 * 65536) mod 4294967296 + Z.land (...) 65535) mod 4294967296 = RHS *)
     
     assert (Hx1''_bound: 0 <= x1'' < 2^32).
-    { split. apply Z.mod_pos_bound. lia. apply Z.mod_pos_bound. lia. }
+    { split.
+      - apply Z.mod_pos_bound. lia.
+      - apply Z.mod_pos_bound. lia. }
     
     (* 先证明 ul * vl 的界限 *)
     assert (Hul_vl_bound: 0 <= ul * vl < 2^32).
-    { split. nia. assert (ul < 2^16) by lia. assert (vl < 2^16) by lia. nia. }
+    { split.
+      - nia.
+      - assert (ul < 2^16) by lia.
+        assert (vl < 2^16) by lia.
+        nia. }
     
     (* 简化 Z.land 部分：先处理这个，然后再统一常数 *)
     (* 证明：Z.land (Z.land u 65535 * Z.land v 65535) 65535 = (Z.land u 65535 * Z.land v 65535) mod 2^16 *)
@@ -1308,10 +1314,11 @@ Proof.
       assert (Hx1'_bound: 0 <= x1' < 2^32).
       { unfold x1'. apply Z.mod_pos_bound. lia. }
       assert (Hx2_bound: 0 <= uh * vl < 2^32).
-      { split. nia.
-        assert (uh < 2^16) by lia.
-        assert (vl < 2^16) by lia.
-        nia. }
+      { split.
+        - nia.
+        - assert (uh < 2^16) by lia.
+          assert (vl < 2^16) by lia.
+          nia. }
       (* x1'' = (x1' + uh * vl) mod 2^32 *)
       (* 如果 x1' + uh * vl >= 2^32，则 (x1' + uh * vl) mod 2^32 < uh * vl *)
       (* 但 Hnocarry 说 x1'' >= uh * vl，矛盾 *)
@@ -1416,10 +1423,11 @@ Proof.
       assert (Hx1'_bound: 0 <= x1' < 2^32).
       { unfold x1'. apply Z.mod_pos_bound. lia. }
       assert (Hx2_bound: 0 <= uh * vl < 2^32).
-      { split. nia.
-        assert (uh < 2^16) by lia.
-        assert (vl < 2^16) by lia.
-        nia. }
+      { split.
+        - nia.
+        - assert (uh < 2^16) by lia.
+          assert (vl < 2^16) by lia.
+          nia. }
       (* Se x1' + uh * vl >= 2^32, então (x1' + uh * vl) mod 2^32 < uh * vl *)
       (* Mas Hnocarry diz x1'' >= uh * vl, contradição *)
       destruct (Z_lt_dec (x1' + uh * vl) (2^32)).

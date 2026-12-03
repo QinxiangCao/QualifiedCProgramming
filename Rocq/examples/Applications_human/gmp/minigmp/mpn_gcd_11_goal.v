@@ -10,10 +10,10 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function gmp_ctz -----*)
 
 Definition gmp_ctz_safety_wit_1 :=
-forall (x_pre: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= ((Z.land x_pre (-x_pre)) * (Z.pow (2) (retval)) ))) (PreH4 : (((Z.land x_pre (-x_pre)) * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < x_pre)) (PreH6 : (x_pre <= UINT_MAX)),
+forall (x: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= ((Z.land x (-x)) * (Z.pow (2) (retval)) ))) (PreH4 : (((Z.land x (-x)) * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < x)) (PreH6 : (x <= UINT_MAX)),
   ((( &( "__ctz_c" ) )) # UInt  |-> retval)
-  **  ((( &( "__ctz_x" ) )) # UInt  |-> x_pre)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "__ctz_x" ) )) # UInt  |-> x)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (31 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 31) ”
@@ -21,76 +21,76 @@ forall (x_pre: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (P
 
 Definition gmp_ctz_return_wit_1 :=
 (
-forall (x_pre: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= ((Z.land x_pre (-x_pre)) * (Z.pow (2) (retval)) ))) (PreH4 : (((Z.land x_pre (-x_pre)) * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < x_pre)) (PreH6 : (x_pre <= UINT_MAX)),
+forall (x: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= ((Z.land x (-x)) * (Z.pow (2) (retval)) ))) (PreH4 : (((Z.land x (-x)) * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < x)) (PreH6 : (x <= UINT_MAX)),
   TT && emp 
 |--
-  EX (odd: Z),
+  EX (odd: Z) ,
   “ (0 <= (31 - retval )) ”
   &&  “ ((31 - retval ) < 32) ”
   &&  “ (odd > 0) ”
   &&  “ ((odd % ( 2 ) ) = 1) ”
-  &&  “ (x_pre = (odd * (Z.pow (2) ((31 - retval ))) )) ”
+  &&  “ (x = (odd * (Z.pow (2) ((31 - retval ))) )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= ((Z.land x_pre (-x_pre)) * (Z.pow (2) (retval)) ))) (PreH4 : (((Z.land x_pre (-x_pre)) * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < x_pre)) (PreH6 : (x_pre <= UINT_MAX)),
+forall (x: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= ((Z.land x (-x)) * (Z.pow (2) (retval)) ))) (PreH4 : (((Z.land x (-x)) * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < x)) (PreH6 : (x <= UINT_MAX)),
   TT && emp 
 |--
-  EX (odd: Z),
+  EX (odd: Z) ,
   “ (0 <= (31 - retval )) ”
   &&  “ ((31 - retval ) < 32) ”
   &&  “ (odd > 0) ”
   &&  “ ((odd % ( 2 ) ) = 1) ”
-  &&  “ (x_pre = (odd * (Z.pow (2) ((31 - retval ))) )) ”
+  &&  “ (x = (odd * (Z.pow (2) ((31 - retval ))) )) ”
   &&  emp
 ).
 
 Definition gmp_ctz_partial_solve_wit_1_pure :=
 (
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   ((( &( "__ctz_c" ) )) # UInt  |->_)
-  **  ((( &( "__ctz_x" ) )) # UInt  |-> x_pre)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "__ctz_x" ) )) # UInt  |-> x)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
-  “ ((Z.land x_pre (-x_pre)) <= UINT_MAX) ”
-  &&  “ (0 < (Z.land x_pre (-x_pre))) ”
+  “ ((Z.land x (-x)) <= UINT_MAX) ”
+  &&  “ (0 < (Z.land x (-x))) ”
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (0 < x_pre)) (PreH3 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (0 < x)) (PreH3 : (x <= UINT_MAX)),
   ((( &( "__ctz_c" ) )) # UInt  |->_)
-  **  ((( &( "__ctz_x" ) )) # UInt  |-> x_pre)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "__ctz_x" ) )) # UInt  |-> x)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
-  “ (0 < (Z.land x_pre (-x_pre))) ”
-  &&  “ ((Z.land x_pre (-x_pre)) <= UINT_MAX) ”
+  “ (0 < (Z.land x (-x))) ”
+  &&  “ ((Z.land x (-x)) <= UINT_MAX) ”
 ).
 
 Definition gmp_ctz_partial_solve_wit_1_pure_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (0 < x_pre)) (PreH3 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (0 < x)) (PreH3 : (x <= UINT_MAX)),
   ((( &( "__ctz_c" ) )) # UInt  |->_)
-  **  ((( &( "__ctz_x" ) )) # UInt  |-> x_pre)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "__ctz_x" ) )) # UInt  |-> x)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
-  “ (0 < (Z.land x_pre (-x_pre))) ”
+  “ (0 < (Z.land x (-x))) ”
 .
 
 Definition gmp_ctz_partial_solve_wit_1_pure_split_goal_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (0 < x_pre)) (PreH3 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (0 < x)) (PreH3 : (x <= UINT_MAX)),
   ((( &( "__ctz_c" ) )) # UInt  |->_)
-  **  ((( &( "__ctz_x" ) )) # UInt  |-> x_pre)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "__ctz_x" ) )) # UInt  |-> x)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
-  “ ((Z.land x_pre (-x_pre)) <= UINT_MAX) ”
+  “ ((Z.land x (-x)) <= UINT_MAX) ”
 .
 
 Definition gmp_ctz_partial_solve_wit_1_aux :=
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   TT && emp 
 |--
-  “ ((Z.land x_pre (-x_pre)) <= UINT_MAX) ”
-  &&  “ (0 < (Z.land x_pre (-x_pre))) ”
-  &&  “ (0 < x_pre) ”
-  &&  “ (x_pre <= UINT_MAX) ”
+  “ (0 < (Z.land x (-x))) ”
+  &&  “ ((Z.land x (-x)) <= UINT_MAX) ”
+  &&  “ (0 < x) ”
+  &&  “ (x <= UINT_MAX) ”
   &&  emp
 .
 
@@ -99,230 +99,230 @@ Definition gmp_ctz_partial_solve_wit_1 := gmp_ctz_partial_solve_wit_1_pure -> gm
 (*----- Function mpn_gcd_11 -----*)
 
 Definition mpn_gcd_11_safety_wit_1 :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (0 <= u_pre)) (PreH2 : (u_pre <= UINT_MAX)) (PreH3 : (0 <= v_pre)) (PreH4 : (v_pre <= UINT_MAX)) (PreH5 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (0 <= u)) (PreH2 : (u <= UINT_MAX)) (PreH3 : (0 <= v)) (PreH4 : (v <= UINT_MAX)) (PreH5 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_gcd_11_safety_wit_2 :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (u_pre <> 0)) (PreH2 : (0 <= u_pre)) (PreH3 : (u_pre <= UINT_MAX)) (PreH4 : (0 <= v_pre)) (PreH5 : (v_pre <= UINT_MAX)) (PreH6 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (u <> 0)) (PreH2 : (0 <= u)) (PreH3 : (u <= UINT_MAX)) (PreH4 : (0 <= v)) (PreH5 : (v <= UINT_MAX)) (PreH6 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_gcd_11_safety_wit_3 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v_pre <> 0)) (PreH7 : (u_pre <> 0)) (PreH8 : (0 <= u_pre)) (PreH9 : (u_pre <= UINT_MAX)) (PreH10 : (0 <= v_pre)) (PreH11 : (v_pre <= UINT_MAX)) (PreH12 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v <> 0)) (PreH7 : (u <> 0)) (PreH8 : (0 <= u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 <= v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |-> retval)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
   “ (retval <= 31) ”
   &&  “ (0 <= retval) ”
 .
 
 Definition mpn_gcd_11_safety_wit_4 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v_pre <> 0)) (PreH7 : (u_pre <> 0)) (PreH8 : (0 <= u_pre)) (PreH9 : (u_pre <= UINT_MAX)) (PreH10 : (0 <= v_pre)) (PreH11 : (v_pre <= UINT_MAX)) (PreH12 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v <> 0)) (PreH7 : (u <> 0)) (PreH8 : (0 <= u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 <= v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |-> retval)
-  **  ((( &( "u" ) )) # UInt  |-> (Z.shiftr u_pre retval))
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> (Z.shiftr u retval))
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
   “ (retval <= 31) ”
   &&  “ (0 <= retval) ”
 .
 
 Definition mpn_gcd_11_safety_wit_5 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v_pre <> 0)) (PreH7 : (u_pre <> 0)) (PreH8 : (0 <= u_pre)) (PreH9 : (u_pre <= UINT_MAX)) (PreH10 : (0 <= v_pre)) (PreH11 : (v_pre <= UINT_MAX)) (PreH12 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v <> 0)) (PreH7 : (u <> 0)) (PreH8 : (0 <= u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 <= v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |-> retval)
-  **  ((( &( "u" ) )) # UInt  |-> (Z.shiftr u_pre retval))
-  **  ((( &( "v" ) )) # UInt  |-> (Z.shiftr v_pre retval))
+  **  ((( &( "u" ) )) # UInt  |-> (Z.shiftr u retval))
+  **  ((( &( "v" ) )) # UInt  |-> (Z.shiftr v retval))
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_6 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v_pre <> 0)) (PreH7 : (u_pre <> 0)) (PreH8 : (0 <= u_pre)) (PreH9 : (u_pre <= UINT_MAX)) (PreH10 : (0 <= v_pre)) (PreH11 : (v_pre <= UINT_MAX)) (PreH12 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH6 : (v <> 0)) (PreH7 : (u <> 0)) (PreH8 : (0 <= u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 <= v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |-> retval)
-  **  ((( &( "u" ) )) # UInt  |-> (Z.shiftr u_pre retval))
-  **  ((( &( "v" ) )) # UInt  |-> (Z.shiftr v_pre retval))
+  **  ((( &( "u" ) )) # UInt  |-> (Z.shiftr u retval))
+  **  ((( &( "v" ) )) # UInt  |-> (Z.shiftr v retval))
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_gcd_11_safety_wit_7 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : (0 < u)) (PreH8 : (u <= UINT_MAX)) (PreH9 : (0 < v)) (PreH10 : (v <= UINT_MAX)) (PreH11 : ((Z.land u 1) <> 0)) (PreH12 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : (0 < u_2)) (PreH8 : (u_2 <= UINT_MAX)) (PreH9 : (0 < v_2)) (PreH10 : (v_2 <= UINT_MAX)) (PreH11 : ((Z.land u_2 1) <> 0)) (PreH12 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_8 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : (0 < u)) (PreH8 : (u <= UINT_MAX)) (PreH9 : (0 < v)) (PreH10 : (v <= UINT_MAX)) (PreH11 : ((Z.land u 1) <> 0)) (PreH12 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : (0 < u_2)) (PreH8 : (u_2 <= UINT_MAX)) (PreH9 : (0 < v_2)) (PreH10 : (v_2 <= UINT_MAX)) (PreH11 : ((Z.land u_2 1) <> 0)) (PreH12 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_gcd_11_safety_wit_9 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_10 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_11 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> (u - v ))
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> (u_2 - v_2 ))
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_12 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> (u - v ))
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> (u_2 - v_2 ))
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_13 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_14 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_15 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : (0 < u)) (PreH8 : (u <= UINT_MAX)) (PreH9 : (0 < v)) (PreH10 : (v <= UINT_MAX)) (PreH11 : ((Z.land v 1) <> 0)) (PreH12 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : (0 < u_2)) (PreH8 : (u_2 <= UINT_MAX)) (PreH9 : (0 < v_2)) (PreH10 : (v_2 <= UINT_MAX)) (PreH11 : ((Z.land v_2 1) <> 0)) (PreH12 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_16 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : (0 < u)) (PreH8 : (u <= UINT_MAX)) (PreH9 : (0 < v)) (PreH10 : (v <= UINT_MAX)) (PreH11 : ((Z.land v 1) <> 0)) (PreH12 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : (0 < u_2)) (PreH8 : (u_2 <= UINT_MAX)) (PreH9 : (0 < v_2)) (PreH10 : (v_2 <= UINT_MAX)) (PreH11 : ((Z.land v_2 1) <> 0)) (PreH12 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_gcd_11_safety_wit_17 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> (v - u ))
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> (v_2 - u_2 ))
 |--
   “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_18 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> (v - u ))
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> (v_2 - u_2 ))
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_19 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_20 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_21 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : (0 < u)) (PreH8 : (u <= UINT_MAX)) (PreH9 : (0 < v)) (PreH10 : (v <= UINT_MAX)) (PreH11 : ((Z.land u 1) <> 0)) (PreH12 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : (0 < u_2)) (PreH8 : (u_2 <= UINT_MAX)) (PreH9 : (0 < v_2)) (PreH10 : (v_2 <= UINT_MAX)) (PreH11 : ((Z.land u_2 1) <> 0)) (PreH12 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_gcd_11_safety_wit_22 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : (0 < u)) (PreH8 : (u <= UINT_MAX)) (PreH9 : (0 < v)) (PreH10 : (v <= UINT_MAX)) (PreH11 : ((Z.land u 1) <> 0)) (PreH12 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (0 <= shift)) (PreH2 : (shift < 32)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : (0 < u_2)) (PreH8 : (u_2 <= UINT_MAX)) (PreH9 : (0 < v_2)) (PreH10 : (v_2 <= UINT_MAX)) (PreH11 : ((Z.land u_2 1) <> 0)) (PreH12 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpn_gcd_11_safety_wit_23 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u = v)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Z.land v 1) <> 0)) (PreH14 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 = v_2)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Z.land v_2 1) <> 0)) (PreH14 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((( &( "u" ) )) # UInt  |-> u)
-  **  ((( &( "v" ) )) # UInt  |-> v)
+  **  ((( &( "u" ) )) # UInt  |-> u_2)
+  **  ((( &( "v" ) )) # UInt  |-> v_2)
 |--
   “ (shift <= 31) ”
   &&  “ (0 <= shift) ”
@@ -330,516 +330,516 @@ forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u = v)) (PreH2 :
 
 Definition mpn_gcd_11_entail_wit_1_1 :=
 (
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
   TT && emp 
 |--
   “ (0 <= retval) ”
   &&  “ (retval < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v_pre retval)) ”
-  &&  “ ((Z.shiftr v_pre retval) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr u_pre retval)) ”
-  &&  “ ((Z.shiftr u_pre retval) <= UINT_MAX) ”
-  &&  “ ((Z.land (Z.shiftr v_pre retval) 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr v_pre retval)) ((Z.shiftr u_pre retval))) )) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u <= UINT_MAX) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v retval)) ”
+  &&  “ ((Z.shiftr v retval) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr u retval)) ”
+  &&  “ ((Z.shiftr u retval) <= UINT_MAX) ”
+  &&  “ ((Z.land (Z.shiftr v retval) 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr v retval)) ((Z.shiftr u retval))) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr v_pre retval)) ((Z.shiftr u_pre retval))) )) ”
-  &&  “ ((Z.land (Z.shiftr v_pre retval) 1) <> 0) ”
-  &&  “ ((Z.shiftr u_pre retval) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr u_pre retval)) ”
-  &&  “ ((Z.shiftr v_pre retval) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v_pre retval)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr v retval)) ((Z.shiftr u retval))) )) ”
+  &&  “ ((Z.land (Z.shiftr v retval) 1) <> 0) ”
+  &&  “ ((Z.shiftr u retval) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr u retval)) ”
+  &&  “ ((Z.shiftr v retval) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v retval)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_1_1_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr v_pre retval)) ((Z.shiftr u_pre retval))) ))
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr v retval)) ((Z.shiftr u retval))) ))
 .
 
 Definition mpn_gcd_11_entail_wit_1_1_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Z.land (Z.shiftr v_pre retval) 1) <> 0)
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Z.land (Z.shiftr v retval) 1) <> 0)
 .
 
 Definition mpn_gcd_11_entail_wit_1_1_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Z.shiftr u_pre retval) <= UINT_MAX)
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Z.shiftr u retval) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_1_1_split_goal_4 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  (0 < (Z.shiftr u_pre retval))
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  (0 < (Z.shiftr u retval))
 .
 
 Definition mpn_gcd_11_entail_wit_1_1_split_goal_5 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Z.shiftr v_pre retval) <= UINT_MAX)
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Z.shiftr v retval) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_1_1_split_goal_6 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  (0 < (Z.shiftr v_pre retval))
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  (0 < (Z.shiftr v retval))
 .
 
 Definition mpn_gcd_11_entail_wit_1_2 :=
 (
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
   TT && emp 
 |--
   “ (0 <= retval) ”
   &&  “ (retval < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr u_pre retval)) ”
-  &&  “ ((Z.shiftr u_pre retval) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v_pre retval)) ”
-  &&  “ ((Z.shiftr v_pre retval) <= UINT_MAX) ”
-  &&  “ ((Z.land (Z.shiftr u_pre retval) 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr u_pre retval)) ((Z.shiftr v_pre retval))) )) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u <= UINT_MAX) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr u retval)) ”
+  &&  “ ((Z.shiftr u retval) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v retval)) ”
+  &&  “ ((Z.shiftr v retval) <= UINT_MAX) ”
+  &&  “ ((Z.land (Z.shiftr u retval) 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr u retval)) ((Z.shiftr v retval))) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr u_pre retval)) ((Z.shiftr v_pre retval))) )) ”
-  &&  “ ((Z.shiftr v_pre retval) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v_pre retval)) ”
-  &&  “ ((Z.shiftr u_pre retval) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr u_pre retval)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr u retval)) ((Z.shiftr v retval))) )) ”
+  &&  “ ((Z.shiftr v retval) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v retval)) ”
+  &&  “ ((Z.shiftr u retval) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr u retval)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_1_2_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr u_pre retval)) ((Z.shiftr v_pre retval))) ))
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (retval)) * (Zgcd ((Z.shiftr u retval)) ((Z.shiftr v retval))) ))
 .
 
 Definition mpn_gcd_11_entail_wit_1_2_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Z.shiftr v_pre retval) <= UINT_MAX)
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Z.shiftr v retval) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_1_2_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  (0 < (Z.shiftr v_pre retval))
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  (0 < (Z.shiftr v retval))
 .
 
 Definition mpn_gcd_11_entail_wit_1_2_split_goal_4 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  ((Z.shiftr u_pre retval) <= UINT_MAX)
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  ((Z.shiftr u retval) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_1_2_split_goal_5 :=
-forall (u_pre: Z) (v_pre: Z) (odd: Z) (retval: Z) (PreH1 : ((Z.land (Z.shiftr u_pre retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u_pre v_pre) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v_pre <> 0)) (PreH8 : (u_pre <> 0)) (PreH9 : (0 <= u_pre)) (PreH10 : (u_pre <= UINT_MAX)) (PreH11 : (0 <= v_pre)) (PreH12 : (v_pre <= UINT_MAX)) (PreH13 : ((u_pre + v_pre ) > 0)),
-  (0 < (Z.shiftr u_pre retval))
+forall (u: Z) (v: Z) (retval: Z) (odd: Z)  (PreH1 : ((Z.land (Z.shiftr u retval) 1) <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval < 32)) (PreH4 : (odd > 0)) (PreH5 : ((odd % ( 2 ) ) = 1)) (PreH6 : ((Z.lor u v) = (odd * (Z.pow (2) (retval)) ))) (PreH7 : (v <> 0)) (PreH8 : (u <> 0)) (PreH9 : (0 <= u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 <= v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((u + v ) > 0)),
+  (0 < (Z.shiftr u retval))
 .
 
 Definition mpn_gcd_11_entail_wit_2 :=
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < u) ”
+  &&  “ (0 <= u) ”
   &&  “ (u <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v 1)) ”
-  &&  “ ((Z.shiftr v 1) <= UINT_MAX) ”
-  &&  “ ((Z.land u 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr v 1))) )) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= UINT_MAX) ”
+  &&  “ (0 < u_2) ”
+  &&  “ (u_2 <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v_2 1)) ”
+  &&  “ ((Z.shiftr v_2 1) <= UINT_MAX) ”
+  &&  “ ((Z.land u_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr v_2 1))) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr v 1))) )) ”
-  &&  “ ((Z.shiftr v 1) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v 1)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr v_2 1))) )) ”
+  &&  “ ((Z.shiftr v_2 1) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v_2 1)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_2_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr v 1))) ))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr v_2 1))) ))
 .
 
 Definition mpn_gcd_11_entail_wit_2_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Z.shiftr v 1) <= UINT_MAX)
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Z.shiftr v_2 1) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_2_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  (0 < (Z.shiftr v 1))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  (0 < (Z.shiftr v_2 1))
 .
 
 Definition mpn_gcd_11_entail_wit_3 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) <> 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) <> 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < u) ”
+  &&  “ (0 <= u) ”
   &&  “ (u <= UINT_MAX) ”
-  &&  “ (0 < v) ”
+  &&  “ (0 <= v) ”
   &&  “ (v <= UINT_MAX) ”
-  &&  “ ((Z.land u 1) <> 0) ”
-  &&  “ ((Z.land v 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) )) ”
+  &&  “ (0 < u_2) ”
+  &&  “ (u_2 <= UINT_MAX) ”
+  &&  “ (0 < v_2) ”
+  &&  “ (v_2 <= UINT_MAX) ”
+  &&  “ ((Z.land u_2 1) <> 0) ”
+  &&  “ ((Z.land v_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) )) ”
   &&  emp
 .
 
 Definition mpn_gcd_11_entail_wit_4 :=
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr u 1)) ”
-  &&  “ ((Z.shiftr u 1) <= UINT_MAX) ”
-  &&  “ (0 < v) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u <= UINT_MAX) ”
+  &&  “ (0 <= v) ”
   &&  “ (v <= UINT_MAX) ”
-  &&  “ ((Z.land v 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr u 1)) (v)) )) ”
+  &&  “ (0 < (Z.shiftr u_2 1)) ”
+  &&  “ ((Z.shiftr u_2 1) <= UINT_MAX) ”
+  &&  “ (0 < v_2) ”
+  &&  “ (v_2 <= UINT_MAX) ”
+  &&  “ ((Z.land v_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr u_2 1)) (v_2)) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr u 1)) (v)) )) ”
-  &&  “ ((Z.shiftr u 1) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr u 1)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr u_2 1)) (v_2)) )) ”
+  &&  “ ((Z.shiftr u_2 1) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr u_2 1)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_4_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr u 1)) (v)) ))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr u_2 1)) (v_2)) ))
 .
 
 Definition mpn_gcd_11_entail_wit_4_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Z.shiftr u 1) <= UINT_MAX)
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Z.shiftr u_2 1) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_4_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  (0 < (Z.shiftr u 1))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  (0 < (Z.shiftr u_2 1))
 .
 
 Definition mpn_gcd_11_entail_wit_5 :=
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr (u - v ) 1)) ”
-  &&  “ ((Z.shiftr (u - v ) 1) <= UINT_MAX) ”
-  &&  “ (0 < v) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u <= UINT_MAX) ”
+  &&  “ (0 <= v) ”
   &&  “ (v <= UINT_MAX) ”
-  &&  “ ((Z.land v 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr (u - v ) 1)) (v)) )) ”
+  &&  “ (0 < (Z.shiftr (u_2 - v_2 ) 1)) ”
+  &&  “ ((Z.shiftr (u_2 - v_2 ) 1) <= UINT_MAX) ”
+  &&  “ (0 < v_2) ”
+  &&  “ (v_2 <= UINT_MAX) ”
+  &&  “ ((Z.land v_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr (u_2 - v_2 ) 1)) (v_2)) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr (u - v ) 1)) (v)) )) ”
-  &&  “ ((Z.shiftr (u - v ) 1) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr (u - v ) 1)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr (u_2 - v_2 ) 1)) (v_2)) )) ”
+  &&  “ ((Z.shiftr (u_2 - v_2 ) 1) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr (u_2 - v_2 ) 1)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_5_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr (u - v ) 1)) (v)) ))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd ((Z.shiftr (u_2 - v_2 ) 1)) (v_2)) ))
 .
 
 Definition mpn_gcd_11_entail_wit_5_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Z.shiftr (u - v ) 1) <= UINT_MAX)
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Z.shiftr (u_2 - v_2 ) 1) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_5_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u > v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  (0 < (Z.shiftr (u - v ) 1))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 > v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  (0 < (Z.shiftr (u_2 - v_2 ) 1))
 .
 
 Definition mpn_gcd_11_entail_wit_6 :=
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < u) ”
+  &&  “ (0 <= u) ”
   &&  “ (u <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v 1)) ”
-  &&  “ ((Z.shiftr v 1) <= UINT_MAX) ”
-  &&  “ ((Z.land u 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr v 1))) )) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= UINT_MAX) ”
+  &&  “ (0 < u_2) ”
+  &&  “ (u_2 <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v_2 1)) ”
+  &&  “ ((Z.shiftr v_2 1) <= UINT_MAX) ”
+  &&  “ ((Z.land u_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr v_2 1))) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr v 1))) )) ”
-  &&  “ ((Z.shiftr v 1) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr v 1)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr v_2 1))) )) ”
+  &&  “ ((Z.shiftr v_2 1) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr v_2 1)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_6_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr v 1))) ))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr v_2 1))) ))
 .
 
 Definition mpn_gcd_11_entail_wit_6_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Z.shiftr v 1) <= UINT_MAX)
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Z.shiftr v_2 1) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_6_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  (0 < (Z.shiftr v 1))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) = 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  (0 < (Z.shiftr v_2 1))
 .
 
 Definition mpn_gcd_11_entail_wit_7 :=
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < u) ”
+  &&  “ (0 <= u) ”
   &&  “ (u <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr (v - u ) 1)) ”
-  &&  “ ((Z.shiftr (v - u ) 1) <= UINT_MAX) ”
-  &&  “ ((Z.land u 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr (v - u ) 1))) )) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= UINT_MAX) ”
+  &&  “ (0 < u_2) ”
+  &&  “ (u_2 <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr (v_2 - u_2 ) 1)) ”
+  &&  “ ((Z.shiftr (v_2 - u_2 ) 1) <= UINT_MAX) ”
+  &&  “ ((Z.land u_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr (v_2 - u_2 ) 1))) )) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr (v - u ) 1))) )) ”
-  &&  “ ((Z.shiftr (v - u ) 1) <= UINT_MAX) ”
-  &&  “ (0 < (Z.shiftr (v - u ) 1)) ”
+  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr (v_2 - u_2 ) 1))) )) ”
+  &&  “ ((Z.shiftr (v_2 - u_2 ) 1) <= UINT_MAX) ”
+  &&  “ (0 < (Z.shiftr (v_2 - u_2 ) 1)) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_entail_wit_7_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) ((Z.shiftr (v - u ) 1))) ))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) ((Z.shiftr (v_2 - u_2 ) 1))) ))
 .
 
 Definition mpn_gcd_11_entail_wit_7_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((Z.shiftr (v - u ) 1) <= UINT_MAX)
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((Z.shiftr (v_2 - u_2 ) 1) <= UINT_MAX)
 .
 
 Definition mpn_gcd_11_entail_wit_7_split_goal_3 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u <= v)) (PreH2 : (u <> v)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : (0 < u)) (PreH10 : (u <= UINT_MAX)) (PreH11 : (0 < v)) (PreH12 : (v <= UINT_MAX)) (PreH13 : ((Z.land u 1) <> 0)) (PreH14 : ((Z.land v 1) <> 0)) (PreH15 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  (0 < (Z.shiftr (v - u ) 1))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 <= v_2)) (PreH2 : (u_2 <> v_2)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : (0 < u_2)) (PreH10 : (u_2 <= UINT_MAX)) (PreH11 : (0 < v_2)) (PreH12 : (v_2 <= UINT_MAX)) (PreH13 : ((Z.land u_2 1) <> 0)) (PreH14 : ((Z.land v_2 1) <> 0)) (PreH15 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  (0 < (Z.shiftr (v_2 - u_2 ) 1))
 .
 
 Definition mpn_gcd_11_entail_wit_8_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land u 1) <> 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land v 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land u_2 1) <> 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land v_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < u) ”
+  &&  “ (0 <= u) ”
   &&  “ (u <= UINT_MAX) ”
-  &&  “ (0 < v) ”
+  &&  “ (0 <= v) ”
   &&  “ (v <= UINT_MAX) ”
-  &&  “ ((Z.land u 1) <> 0) ”
-  &&  “ ((Z.land v 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) )) ”
+  &&  “ (0 < u_2) ”
+  &&  “ (u_2 <= UINT_MAX) ”
+  &&  “ (0 < v_2) ”
+  &&  “ (v_2 <= UINT_MAX) ”
+  &&  “ ((Z.land u_2 1) <> 0) ”
+  &&  “ ((Z.land v_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) )) ”
   &&  emp
 .
 
 Definition mpn_gcd_11_entail_wit_8_2 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : ((Z.land v 1) <> 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : ((Z.land v_2 1) <> 0)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
   “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ (0 < u) ”
+  &&  “ (0 <= u) ”
   &&  “ (u <= UINT_MAX) ”
-  &&  “ (0 < v) ”
+  &&  “ (0 <= v) ”
   &&  “ (v <= UINT_MAX) ”
-  &&  “ ((Z.land u 1) <> 0) ”
-  &&  “ ((Z.land v 1) <> 0) ”
-  &&  “ ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) )) ”
+  &&  “ (0 < u_2) ”
+  &&  “ (u_2 <= UINT_MAX) ”
+  &&  “ (0 < v_2) ”
+  &&  “ (v_2 <= UINT_MAX) ”
+  &&  “ ((Z.land u_2 1) <> 0) ”
+  &&  “ ((Z.land v_2 1) <> 0) ”
+  &&  “ ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) )) ”
   &&  emp
 .
 
 Definition mpn_gcd_11_return_wit_1 :=
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u = v)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Z.land v 1) <> 0)) (PreH14 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 = v_2)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Z.land v_2 1) <> 0)) (PreH14 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((unsigned_last_nbits ((Z.shiftl u shift)) (32)) = (Zgcd (u_pre) (v_pre))) ”
+  “ ((unsigned_last_nbits ((Z.shiftl u_2 shift)) (32)) = (Zgcd (u) (v))) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u = v)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Z.land v 1) <> 0)) (PreH14 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 = v_2)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Z.land v_2 1) <> 0)) (PreH14 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
   TT && emp 
 |--
-  “ ((unsigned_last_nbits ((Z.shiftl v shift)) (32)) = (Zgcd (u_pre) (v_pre))) ”
+  “ ((unsigned_last_nbits ((Z.shiftl u_2 shift)) (32)) = (Zgcd (u) (v))) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_return_wit_1_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (v: Z) (u: Z) (shift: Z) (PreH1 : (u = v)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u_pre)) (PreH5 : (u_pre <= UINT_MAX)) (PreH6 : (0 <= v_pre)) (PreH7 : (v_pre <= UINT_MAX)) (PreH8 : (0 < u)) (PreH9 : (u <= UINT_MAX)) (PreH10 : (0 < v)) (PreH11 : (v <= UINT_MAX)) (PreH12 : ((Z.land u 1) <> 0)) (PreH13 : ((Z.land v 1) <> 0)) (PreH14 : ((Zgcd (u_pre) (v_pre)) = ((Z.pow (2) (shift)) * (Zgcd (u) (v)) ))),
-  ((unsigned_last_nbits ((Z.shiftl v shift)) (32)) = (Zgcd (u_pre) (v_pre)))
+forall (u: Z) (v: Z) (shift: Z) (u_2: Z) (v_2: Z)  (PreH1 : (u_2 = v_2)) (PreH2 : (0 <= shift)) (PreH3 : (shift < 32)) (PreH4 : (0 <= u)) (PreH5 : (u <= UINT_MAX)) (PreH6 : (0 <= v)) (PreH7 : (v <= UINT_MAX)) (PreH8 : (0 < u_2)) (PreH9 : (u_2 <= UINT_MAX)) (PreH10 : (0 < v_2)) (PreH11 : (v_2 <= UINT_MAX)) (PreH12 : ((Z.land u_2 1) <> 0)) (PreH13 : ((Z.land v_2 1) <> 0)) (PreH14 : ((Zgcd (u) (v)) = ((Z.pow (2) (shift)) * (Zgcd (u_2) (v_2)) ))),
+  ((unsigned_last_nbits ((Z.shiftl u_2 shift)) (32)) = (Zgcd (u) (v)))
 .
 
 Definition mpn_gcd_11_return_wit_2 :=
 (
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre = 0)) (PreH2 : (u_pre <> 0)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v = 0)) (PreH2 : (u <> 0)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ (u_pre = (Zgcd (u_pre) (v_pre))) ”
+  “ (u = (Zgcd (u) (v))) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre = 0)) (PreH2 : (u_pre <> 0)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v = 0)) (PreH2 : (u <> 0)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ (u_pre = (Zgcd (u_pre) (0))) ”
+  “ (u = (Zgcd (u) (0))) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_return_wit_2_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre = 0)) (PreH2 : (u_pre <> 0)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : ((u_pre + v_pre ) > 0)),
-  (u_pre = (Zgcd (u_pre) (0)))
+forall (u: Z) (v: Z)  (PreH1 : (v = 0)) (PreH2 : (u <> 0)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : ((u + v ) > 0)),
+  (u = (Zgcd (u) (0)))
 .
 
 Definition mpn_gcd_11_return_wit_3 :=
 (
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (u_pre = 0)) (PreH2 : (0 <= u_pre)) (PreH3 : (u_pre <= UINT_MAX)) (PreH4 : (0 <= v_pre)) (PreH5 : (v_pre <= UINT_MAX)) (PreH6 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (u = 0)) (PreH2 : (0 <= u)) (PreH3 : (u <= UINT_MAX)) (PreH4 : (0 <= v)) (PreH5 : (v <= UINT_MAX)) (PreH6 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ (v_pre = (Zgcd (u_pre) (v_pre))) ”
+  “ (v = (Zgcd (u) (v))) ”
   &&  emp
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (u_pre = 0)) (PreH2 : (0 <= u_pre)) (PreH3 : (u_pre <= UINT_MAX)) (PreH4 : (0 <= v_pre)) (PreH5 : (v_pre <= UINT_MAX)) (PreH6 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (u = 0)) (PreH2 : (0 <= u)) (PreH3 : (u <= UINT_MAX)) (PreH4 : (0 <= v)) (PreH5 : (v <= UINT_MAX)) (PreH6 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ (v_pre = (Zgcd (0) (v_pre))) ”
+  “ (v = (Zgcd (0) (v))) ”
   &&  emp
 ).
 
 Definition mpn_gcd_11_return_wit_3_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (u_pre = 0)) (PreH2 : (0 <= u_pre)) (PreH3 : (u_pre <= UINT_MAX)) (PreH4 : (0 <= v_pre)) (PreH5 : (v_pre <= UINT_MAX)) (PreH6 : ((u_pre + v_pre ) > 0)),
-  (v_pre = (Zgcd (0) (v_pre)))
+forall (u: Z) (v: Z)  (PreH1 : (u = 0)) (PreH2 : (0 <= u)) (PreH3 : (u <= UINT_MAX)) (PreH4 : (0 <= v)) (PreH5 : (v <= UINT_MAX)) (PreH6 : ((u + v ) > 0)),
+  (v = (Zgcd (0) (v)))
 .
 
 Definition mpn_gcd_11_partial_solve_wit_1_pure :=
 (
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre <> 0)) (PreH2 : (u_pre <> 0)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v <> 0)) (PreH2 : (u <> 0)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
-  “ ((Z.lor u_pre v_pre) <= UINT_MAX) ”
-  &&  “ (0 < (Z.lor u_pre v_pre)) ”
+  “ ((Z.lor u v) <= UINT_MAX) ”
+  &&  “ (0 < (Z.lor u v)) ”
 ) \/
 (
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre >= 0)) (PreH2 : (u_pre >= 0)) (PreH3 : (v_pre <> 0)) (PreH4 : (u_pre <> 0)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v >= 0)) (PreH2 : (u >= 0)) (PreH3 : (v <> 0)) (PreH4 : (u <> 0)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
-  “ (0 < (Z.lor u_pre v_pre)) ”
-  &&  “ ((Z.lor u_pre v_pre) <= UINT_MAX) ”
+  “ (0 < (Z.lor u v)) ”
+  &&  “ ((Z.lor u v) <= UINT_MAX) ”
 ).
 
 Definition mpn_gcd_11_partial_solve_wit_1_pure_split_goal_1 :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre >= 0)) (PreH2 : (u_pre >= 0)) (PreH3 : (v_pre <> 0)) (PreH4 : (u_pre <> 0)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v >= 0)) (PreH2 : (u >= 0)) (PreH3 : (v <> 0)) (PreH4 : (u <> 0)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
-  “ (0 < (Z.lor u_pre v_pre)) ”
+  “ (0 < (Z.lor u v)) ”
 .
 
 Definition mpn_gcd_11_partial_solve_wit_1_pure_split_goal_2 :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre >= 0)) (PreH2 : (u_pre >= 0)) (PreH3 : (v_pre <> 0)) (PreH4 : (u_pre <> 0)) (PreH5 : (0 <= u_pre)) (PreH6 : (u_pre <= UINT_MAX)) (PreH7 : (0 <= v_pre)) (PreH8 : (v_pre <= UINT_MAX)) (PreH9 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v >= 0)) (PreH2 : (u >= 0)) (PreH3 : (v <> 0)) (PreH4 : (u <> 0)) (PreH5 : (0 <= u)) (PreH6 : (u <= UINT_MAX)) (PreH7 : (0 <= v)) (PreH8 : (v <= UINT_MAX)) (PreH9 : ((u + v ) > 0)),
   ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "u" ) )) # UInt  |-> u_pre)
-  **  ((( &( "v" ) )) # UInt  |-> v_pre)
+  **  ((( &( "u" ) )) # UInt  |-> u)
+  **  ((( &( "v" ) )) # UInt  |-> v)
 |--
-  “ ((Z.lor u_pre v_pre) <= UINT_MAX) ”
+  “ ((Z.lor u v) <= UINT_MAX) ”
 .
 
 Definition mpn_gcd_11_partial_solve_wit_1_aux :=
-forall (u_pre: Z) (v_pre: Z) (PreH1 : (v_pre <> 0)) (PreH2 : (u_pre <> 0)) (PreH3 : (0 <= u_pre)) (PreH4 : (u_pre <= UINT_MAX)) (PreH5 : (0 <= v_pre)) (PreH6 : (v_pre <= UINT_MAX)) (PreH7 : ((u_pre + v_pre ) > 0)),
+forall (u: Z) (v: Z)  (PreH1 : (v <> 0)) (PreH2 : (u <> 0)) (PreH3 : (0 <= u)) (PreH4 : (u <= UINT_MAX)) (PreH5 : (0 <= v)) (PreH6 : (v <= UINT_MAX)) (PreH7 : ((u + v ) > 0)),
   TT && emp 
 |--
-  “ ((Z.lor u_pre v_pre) <= UINT_MAX) ”
-  &&  “ (0 < (Z.lor u_pre v_pre)) ”
-  &&  “ (v_pre <> 0) ”
-  &&  “ (u_pre <> 0) ”
-  &&  “ (0 <= u_pre) ”
-  &&  “ (u_pre <= UINT_MAX) ”
-  &&  “ (0 <= v_pre) ”
-  &&  “ (v_pre <= UINT_MAX) ”
-  &&  “ ((u_pre + v_pre ) > 0) ”
+  “ (0 < (Z.lor u v)) ”
+  &&  “ ((Z.lor u v) <= UINT_MAX) ”
+  &&  “ (v <> 0) ”
+  &&  “ (u <> 0) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u <= UINT_MAX) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= UINT_MAX) ”
+  &&  “ ((u + v ) > 0) ”
   &&  emp
 .
 

@@ -162,7 +162,11 @@ example (x n : Int) (row : List ES.A) :
     (ElemArray ES).full x n row = ArrayLib.full ES x n row := rfl
 
 example {B : Type} (i : Int) (l : List B) :
-    remove_Znth i l = firstn i.toNat l ++ skipn i.toNat.succ l := rfl
+    remove_Znth i l = ListLib.remove_Znth i l := rfl
+
+example {B : Type} (i : Int) (l : List B) :
+    remove_Znth i l = firstn i.toNat l ++ skipn i.toNat.succ l :=
+  ListLib.remove_Znth_decomp i l
 
 example (pr : Int × List ES.A) :
     row_block ES pr = ArrayLib.full ES pr.1 (Zlength pr.2) pr.2 := rfl

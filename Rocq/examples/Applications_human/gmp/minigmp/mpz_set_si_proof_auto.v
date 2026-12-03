@@ -40,16 +40,10 @@ Proof. Admitted.
 Lemma proof_of_mpz_set_si_return_wit_1 : mpz_set_si_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpz_set_si_partial_solve_wit_1_pure : mpz_set_si_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_set_si_partial_solve_wit_1 : mpz_set_si_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_mpz_set_si_partial_solve_wit_2 : mpz_set_si_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_mpz_set_si_partial_solve_wit_3_pure : mpz_set_si_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_set_si_partial_solve_wit_3 : mpz_set_si_partial_solve_wit_3.

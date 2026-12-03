@@ -172,4 +172,84 @@ theorem tl_error_app_skipn_connected {A : Type u} (l1 l2 : List A)
           | some z =>
               simp [hlast]
 
+
+-- Incremental source synchronization: listlib fb72bcd.
+def remove_nth {A : Type u} (n : Nat) (l : List A) : List A :=
+  match l, n with
+  | [], _ => []
+  | _ :: xs, 0 => xs
+  | x :: xs, n + 1 => x :: remove_nth n xs
+termination_by structural l
+
+def remove_Znth {A : Type u} (n : Int) (l : List A) : List A :=
+  remove_nth n.toNat l
+
+theorem nth_map {A : Type u} {B : Type v} (f : A → B) (n : Nat)
+    (l : List A) (d : A) (d' : B) (h : n < l.length) :
+    nth n (l.map f) d' = f (nth n l d) := by
+  induction l generalizing n with
+  | nil => simp at h
+  | cons x xs ih =>
+    cases n with
+    | zero => rfl
+    | succ n => exact ih n (by simpa using h)
+
+theorem map_replace_nth {A : Type u} {B : Type v} (f : A → B) (n : Nat)
+    (l : List A) (a : A) :
+    (replace_nth n l a).map f = replace_nth n (l.map f) (f a) := by
+  induction l generalizing n with
+  | nil => cases n <;> rfl
+  | cons x xs ih =>
+    cases n with
+    | zero => rfl
+    | succ n => exact congrArg (List.cons (f x)) (ih n)
+
+theorem map_replace_Znth {A : Type u} {B : Type v} (f : A → B) (n : Int)
+    (l : List A) (a : A) :
+    (replace_Znth n a l).map f = replace_Znth n (f a) (l.map f) :=
+  map_replace_nth f n.toNat l a
+
+theorem map_remove_nth {A : Type u} {B : Type v} (f : A → B) (n : Nat)
+    (l : List A) : (remove_nth n l).map f = remove_nth n (l.map f) := by
+  induction l generalizing n with
+  | nil => cases n <;> rfl
+  | cons x xs ih =>
+    cases n with
+    | zero => rfl
+    | succ n => exact congrArg (List.cons (f x)) (ih n)
+
+theorem map_remove_Znth {A : Type u} {B : Type v} (f : A → B) (n : Int)
+    (l : List A) : (remove_Znth n l).map f = remove_Znth n (l.map f) :=
+  map_remove_nth f n.toNat l
+
+theorem replace_nth_decomp {A : Type u} (n : Nat) (l : List A) (a : A)
+    (h : n < l.length) :
+    replace_nth n l a = firstn n l ++ a :: skipn (n + 1) l := by
+  induction l generalizing n with
+  | nil => simp at h
+  | cons x xs ih =>
+    cases n with
+    | zero => rfl
+    | succ n => exact congrArg (List.cons x) (ih n (by simpa using h))
+
+theorem replace_Znth_decomp {A : Type u} (n : Int) (l : List A) (a : A)
+    (h : 0 ≤ n ∧ n < Zlength l) :
+    replace_Znth n a l = firstn n.toNat l ++ a :: skipn (n.toNat + 1) l := by
+  apply replace_nth_decomp n.toNat l a
+  unfold Zlength AUXLib.Zlength at h
+  exact Int.ofNat_lt.mp (by simpa only [Int.toNat_of_nonneg h.1] using h.2)
+
+theorem remove_nth_decomp {A : Type u} (n : Nat) (l : List A) :
+    remove_nth n l = firstn n l ++ skipn (n + 1) l := by
+  induction l generalizing n with
+  | nil => simp [remove_nth, firstn, skipn]
+  | cons x xs ih =>
+    cases n with
+    | zero => rfl
+    | succ n => exact congrArg (List.cons x) (ih n)
+
+theorem remove_Znth_decomp {A : Type u} (n : Int) (l : List A) :
+    remove_Znth n l = firstn n.toNat l ++ skipn (n.toNat + 1) l :=
+  remove_nth_decomp n.toNat l
+
 end ListLib

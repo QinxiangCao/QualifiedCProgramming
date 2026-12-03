@@ -40,13 +40,7 @@ Proof. Admitted.
 Lemma proof_of_range_sum_safety_wit_7 : range_sum_safety_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_range_sum_partial_solve_wit_1_pure : range_sum_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_range_sum_partial_solve_wit_1 : range_sum_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_range_sum_partial_solve_wit_2_pure : range_sum_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_range_sum_partial_solve_wit_2 : range_sum_partial_solve_wit_2.
@@ -91,13 +85,7 @@ Proof. Admitted.
 Lemma proof_of_answer_query_safety_wit_15 : answer_query_safety_wit_15.
 Proof. Admitted.
 
-Lemma proof_of_answer_query_partial_solve_wit_1_pure : answer_query_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_answer_query_partial_solve_wit_1 : answer_query_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_answer_query_partial_solve_wit_2_pure : answer_query_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_answer_query_partial_solve_wit_2 : answer_query_partial_solve_wit_2.

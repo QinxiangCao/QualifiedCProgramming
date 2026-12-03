@@ -56,9 +56,6 @@ Proof. Admitted.
 Lemma proof_of_mod_norm_gmp_partial_solve_wit_1 : mod_norm_gmp_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mod_norm_gmp_partial_solve_wit_2_pure : mod_norm_gmp_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_norm_gmp_partial_solve_wit_2 : mod_norm_gmp_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -68,13 +65,7 @@ Proof. Admitted.
 Lemma proof_of_mod_norm_gmp_partial_solve_wit_4 : mod_norm_gmp_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_mod_norm_gmp_partial_solve_wit_5_pure : mod_norm_gmp_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_norm_gmp_partial_solve_wit_5 : mod_norm_gmp_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_mod_norm_gmp_partial_solve_wit_6_pure : mod_norm_gmp_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_mod_norm_gmp_partial_solve_wit_6 : mod_norm_gmp_partial_solve_wit_6.

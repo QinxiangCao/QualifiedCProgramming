@@ -3,6 +3,14 @@ From SimpleC.Verification.BuiltIn Require Import ptr_array_strategy_goal.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Lemma ptr_array_strategy104_correctness : ptr_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply (PtrArray.full_to_undef_full p n l).
+  cancel.
+Qed.
+
+
 Lemma ptr_array_strategy101_correctness : ptr_array_strategy101.
 Proof.
   pre_process_default.

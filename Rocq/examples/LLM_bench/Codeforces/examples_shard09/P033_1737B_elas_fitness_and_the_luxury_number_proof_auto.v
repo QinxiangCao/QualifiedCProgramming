@@ -61,9 +61,6 @@ Proof. Admitted.
 Lemma proof_of_count_upto_safety_wit_14 : count_upto_safety_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_count_upto_partial_solve_wit_1_pure : count_upto_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_count_upto_partial_solve_wit_1 : count_upto_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -76,13 +73,7 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_3 : solver_safety_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.

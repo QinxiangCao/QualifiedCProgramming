@@ -17,14 +17,14 @@ Lemma proof_of_gcd_int_entail_wit_2_split_goal_2 : gcd_int_entail_wit_2_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound a b ltac:(lia)). lia.
+  pose proof (Z.mod_pos_bound a_2 b_2 ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_gcd_int_entail_wit_2_split_goal_3 : gcd_int_entail_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound a b ltac:(lia)). lia.
+  pose proof (Z.mod_pos_bound a_2 b_2 ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_gcd_int_entail_wit_2 : gcd_int_entail_wit_2.
@@ -38,7 +38,7 @@ Qed.
 Lemma proof_of_gcd_int_return_wit_1_split_goal_1 : gcd_int_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst b. rewrite RCgcd_finish in * by lia. assumption.
+  subst b_2. rewrite RCgcd_finish in * by lia. assumption.
 Qed.
 
 Lemma proof_of_gcd_int_return_wit_1 : gcd_int_return_wit_1.
@@ -51,10 +51,10 @@ Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.quot_pos n_pre p ltac:(lia) ltac:(lia)) as Hquot0.
-  pose proof (Z.quot_le_upper_bound n_pre p n_pre ltac:(lia) ltac:(nia)) as Hquot1.
-  pose proof (Z.quot_pos (n_pre ÷ p) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
-  pose proof (Z.quot_le_upper_bound (n_pre ÷ p) (p+q) n_pre ltac:(lia) ltac:(nia)) as Hinc1.
+  pose proof (Z.quot_pos n p ltac:(lia) ltac:(lia)) as Hquot0.
+  pose proof (Z.quot_le_upper_bound n p n ltac:(lia) ltac:(nia)) as Hquot1.
+  pose proof (Z.quot_pos (n ÷ p) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
+  pose proof (Z.quot_le_upper_bound (n ÷ p) (p+q) n ltac:(lia) ltac:(nia)) as Hinc1.
   int_auto.
 Qed.
 
@@ -62,10 +62,10 @@ Lemma proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.quot_pos n_pre p ltac:(lia) ltac:(lia)) as Hquot0.
-  pose proof (Z.quot_le_upper_bound n_pre p n_pre ltac:(lia) ltac:(nia)) as Hquot1.
-  pose proof (Z.quot_pos (n_pre ÷ p) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
-  pose proof (Z.quot_le_upper_bound (n_pre ÷ p) (p+q) n_pre ltac:(lia) ltac:(nia)) as Hinc1.
+  pose proof (Z.quot_pos n p ltac:(lia) ltac:(lia)) as Hquot0.
+  pose proof (Z.quot_le_upper_bound n p n ltac:(lia) ltac:(nia)) as Hquot1.
+  pose proof (Z.quot_pos (n ÷ p) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
+  pose proof (Z.quot_le_upper_bound (n ÷ p) (p+q) n ltac:(lia) ltac:(nia)) as Hinc1.
   int_auto.
 Qed.
 
@@ -80,10 +80,10 @@ Lemma proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.quot_pos m_pre q ltac:(lia) ltac:(lia)) as Hquot0.
-  pose proof (Z.quot_le_upper_bound m_pre q m_pre ltac:(lia) ltac:(nia)) as Hquot1.
-  pose proof (Z.quot_pos (m_pre ÷ q) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
-  pose proof (Z.quot_le_upper_bound (m_pre ÷ q) (p+q) m_pre ltac:(lia) ltac:(nia)) as Hinc1.
+  pose proof (Z.quot_pos m q ltac:(lia) ltac:(lia)) as Hquot0.
+  pose proof (Z.quot_le_upper_bound m q m ltac:(lia) ltac:(nia)) as Hquot1.
+  pose proof (Z.quot_pos (m ÷ q) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
+  pose proof (Z.quot_le_upper_bound (m ÷ q) (p+q) m ltac:(lia) ltac:(nia)) as Hinc1.
   int_auto.
 Qed.
 
@@ -91,10 +91,10 @@ Lemma proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.quot_pos m_pre q ltac:(lia) ltac:(lia)) as Hquot0.
-  pose proof (Z.quot_le_upper_bound m_pre q m_pre ltac:(lia) ltac:(nia)) as Hquot1.
-  pose proof (Z.quot_pos (m_pre ÷ q) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
-  pose proof (Z.quot_le_upper_bound (m_pre ÷ q) (p+q) m_pre ltac:(lia) ltac:(nia)) as Hinc1.
+  pose proof (Z.quot_pos m q ltac:(lia) ltac:(lia)) as Hquot0.
+  pose proof (Z.quot_le_upper_bound m q m ltac:(lia) ltac:(nia)) as Hquot1.
+  pose proof (Z.quot_pos (m ÷ q) (p+q) ltac:(lia) ltac:(lia)) as Hinc0.
+  pose proof (Z.quot_le_upper_bound (m ÷ q) (p+q) m ltac:(lia) ltac:(nia)) as Hinc1.
   int_auto.
 Qed.
 
@@ -133,25 +133,25 @@ Lemma proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hg : Z.gcd p q = 1) by (unfold RCgcd in *; lia).
-  rewrite (Z.quot_div_nonneg n_pre p) in * by lia.
-  rewrite (Z.quot_div_nonneg m_pre q) in * by lia.
-  assert (Hdiv : 0 <= n_pre/p) by (apply Z.div_pos; lia).
+  rewrite (Z.quot_div_nonneg n p) in * by lia.
+  rewrite (Z.quot_div_nonneg m q) in * by lia.
+  assert (Hdiv : 0 <= n/p) by (apply Z.div_pos; lia).
   rewrite Z.quot_div_nonneg by lia.
-  pose proof (RC_progress_step__fiber_step n_pre m_pre p q ans ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) Hg PreH16) as Hstep.
+  pose proof (RC_progress_step__fiber_step n m p q ans ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) Hg PreH16) as Hstep.
   rewrite Z.min_l in Hstep by lia. exact Hstep.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_2 : solver_entail_wit_4_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (RC_quot_bounds__fiber_step n_pre p (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
+  pose proof (RC_quot_bounds__fiber_step n p (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_3 : solver_entail_wit_4_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (RC_quot_bounds__fiber_step n_pre p (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
+  pose proof (RC_quot_bounds__fiber_step n p (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -167,25 +167,25 @@ Lemma proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hg : Z.gcd p q = 1) by (unfold RCgcd in *; lia).
-  rewrite (Z.quot_div_nonneg n_pre p) in * by lia.
-  rewrite (Z.quot_div_nonneg m_pre q) in * by lia.
-  assert (Hdiv : 0 <= m_pre/q) by (apply Z.div_pos; lia).
+  rewrite (Z.quot_div_nonneg n p) in * by lia.
+  rewrite (Z.quot_div_nonneg m q) in * by lia.
+  assert (Hdiv : 0 <= m/q) by (apply Z.div_pos; lia).
   rewrite Z.quot_div_nonneg by lia.
-  pose proof (RC_progress_step__fiber_step n_pre m_pre p q ans ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) Hg PreH16) as Hstep.
+  pose proof (RC_progress_step__fiber_step n m p q ans ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) Hg PreH16) as Hstep.
   rewrite Z.min_r in Hstep by lia. exact Hstep.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_2 : solver_entail_wit_4_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (RC_quot_bounds__fiber_step m_pre q (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
+  pose proof (RC_quot_bounds__fiber_step m q (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_3 : solver_entail_wit_4_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (RC_quot_bounds__fiber_step m_pre q (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
+  pose proof (RC_quot_bounds__fiber_step m q (p+q) ltac:(lia) ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 

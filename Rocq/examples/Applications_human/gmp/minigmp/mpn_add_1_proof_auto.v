@@ -46,19 +46,10 @@ Proof. Admitted.
 Lemma proof_of_mpn_add_1_partial_solve_wit_2_non_alias : mpn_add_1_partial_solve_wit_2_non_alias.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_partial_solve_wit_3_rp_eq_ap_pure : mpn_add_1_partial_solve_wit_3_rp_eq_ap_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_1_partial_solve_wit_3_rp_eq_ap : mpn_add_1_partial_solve_wit_3_rp_eq_ap.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_partial_solve_wit_4_rp_eq_ap_pure : mpn_add_1_partial_solve_wit_4_rp_eq_ap_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_1_partial_solve_wit_4_rp_eq_ap : mpn_add_1_partial_solve_wit_4_rp_eq_ap.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_1_partial_solve_wit_5_rp_eq_ap_pure : mpn_add_1_partial_solve_wit_5_rp_eq_ap_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_partial_solve_wit_5_rp_eq_ap : mpn_add_1_partial_solve_wit_5_rp_eq_ap.
@@ -68,9 +59,6 @@ Lemma proof_of_mpn_add_1_partial_solve_wit_6_rp_eq_ap : mpn_add_1_partial_solve_
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_partial_solve_wit_7_non_alias : mpn_add_1_partial_solve_wit_7_non_alias.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_1_partial_solve_wit_8_rp_eq_ap_pure : mpn_add_1_partial_solve_wit_8_rp_eq_ap_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_partial_solve_wit_8_rp_eq_ap : mpn_add_1_partial_solve_wit_8_rp_eq_ap.
@@ -100,9 +88,6 @@ Proof. Admitted.
 Lemma proof_of_mpn_add_1_partial_solve_wit_16_non_alias : mpn_add_1_partial_solve_wit_16_non_alias.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_partial_solve_wit_17_rp_eq_ap_pure : mpn_add_1_partial_solve_wit_17_rp_eq_ap_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_1_partial_solve_wit_17_rp_eq_ap : mpn_add_1_partial_solve_wit_17_rp_eq_ap.
 Proof. Admitted.
 
@@ -110,9 +95,6 @@ Lemma proof_of_mpn_add_1_partial_solve_wit_18_rp_eq_ap : mpn_add_1_partial_solve
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_partial_solve_wit_19_non_alias : mpn_add_1_partial_solve_wit_19_non_alias.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_1_partial_solve_wit_20_rp_eq_ap_pure : mpn_add_1_partial_solve_wit_20_rp_eq_ap_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_partial_solve_wit_20_rp_eq_ap : mpn_add_1_partial_solve_wit_20_rp_eq_ap.

@@ -15,9 +15,6 @@ theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_go
   intro piles n h1 h2 h3 h4 i hi
   omega
 
-theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2 := by
-  intro piles n h1 h2 h3 h4
-  exact h3
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
@@ -27,7 +24,6 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     · exact proof_of_solver_entail_wit_1_split_goal_1 piles n h1 h2 h3 h4
-    · exact proof_of_solver_entail_wit_1_split_goal_2 piles n h1 h2 h3 h4
 
 theorem proof_of_solver_entail_wit_3_1_split_goal_1 : solver_entail_wit_3_1_split_goal_1 := by
   intro piles n c h1 h2 h3 h4 h5 h6 h7 h8
@@ -54,6 +50,17 @@ theorem proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2 := by
   · cancel
   · dump_pre_spatial
     exact proof_of_solver_entail_wit_3_2_split_goal_1 piles n c h1 h2 h3 h4 h5 h6 h7 h8 h9
+
+theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
+  right
+  intro piles n c H1 H2 H3 H4 H5 H6 H7 H8 H9
+  split_pure_spatial
+  · cancel
+  · dump_pre_spatial
+    intro k hk
+    by_cases he : k = c
+    · subst k; exact H1
+    · exact H9 k ⟨hk.1,by omega⟩
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

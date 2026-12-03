@@ -171,37 +171,25 @@ Proof. Admitted.
 Lemma proof_of_kosaraju_entail_wit_14 : kosaraju_entail_wit_14.
 Proof. Admitted.
 
+Lemma proof_of_kosaraju_return_wit_1 : kosaraju_return_wit_1.
+Proof. Admitted.
+
 Lemma proof_of_kosaraju_partial_solve_wit_1 : kosaraju_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_partial_solve_wit_2 : kosaraju_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_kosaraju_partial_solve_wit_3_pure : kosaraju_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_kosaraju_partial_solve_wit_3 : kosaraju_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_kosaraju_partial_solve_wit_4_pure : kosaraju_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_partial_solve_wit_4 : kosaraju_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_kosaraju_partial_solve_wit_5_pure : kosaraju_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_kosaraju_partial_solve_wit_5 : kosaraju_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_kosaraju_partial_solve_wit_6_pure : kosaraju_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_kosaraju_partial_solve_wit_6 : kosaraju_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_kosaraju_partial_solve_wit_7_pure : kosaraju_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_partial_solve_wit_7 : kosaraju_partial_solve_wit_7.
@@ -235,9 +223,6 @@ Lemma proof_of_kosaraju_partial_solve_wit_16 : kosaraju_partial_solve_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_partial_solve_wit_17 : kosaraju_partial_solve_wit_17.
-Proof. Admitted.
-
-Lemma proof_of_kosaraju_partial_solve_wit_18_pure : kosaraju_partial_solve_wit_18_pure.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_partial_solve_wit_18 : kosaraju_partial_solve_wit_18.

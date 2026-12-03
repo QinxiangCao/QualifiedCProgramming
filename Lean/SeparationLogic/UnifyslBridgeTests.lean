@@ -1,4 +1,7 @@
 import SimpleC.SL.UnifyslBridge
+import Unifysl.PropositionalLogic.ProofTheory.TheoryOfPropositionalConnectives
+import Unifysl.PropositionalLogic.ProofTheory.ProofTheoryPatterns
+import Unifysl.SeparationLogic.ProofTheory.IterSepcon
 
 namespace UnifyslBridgeTests
 
@@ -199,3 +202,101 @@ example (ctx : Facade.Context.{0, 0})
   exact h
 
 end UnifyslBridgeTests
+
+namespace UnifyslSourceUpdateTests
+
+open Unifysl
+open PropositionalLanguageNotation SeparationLogicNotation
+
+universe u
+
+-- These contracts deliberately supply only the source's required interfaces.
+section Distribution
+variable {L : Language.{u}} [MinimumLanguage L] [AndLanguage L] [OrLanguage L] [IffLanguage L]
+variable [G : Provable L] [MinimumAxiomatization L G] [AndAxiomatization L G]
+variable [OrAxiomatization L G] [IffAxiomatization L G]
+variable [D : Derivable1 L] [E : LogicEquiv L]
+variable [Derivable1FromProvable L G D] [EquivDerivable1 L D E]
+
+example (x y z : @Language.expr L) : logic_equiv ((x || y) && z) ((x && z) || (y && z)) :=
+  logic_equiv_andp_orp_distr_l x y z
+example (x y z : @Language.expr L) : logic_equiv (x && (y || z)) ((x && y) || (x && z)) :=
+  logic_equiv_andp_orp_distr_r x y z
+end Distribution
+
+section IffDefinition
+variable {L : Language.{u}} [MinimumLanguage L] [AndLanguage L] [IffLanguage L]
+variable [D : Derivable1 L] [BasicDeduction L D] [AndDeduction L D]
+variable [ImpAndAdjointDeduction L D] [IffDefinition_And_Imp L]
+
+example : IffDeduction L D := IffDefinitionAndImp2IffDeduction
+example (x y z : @Language.expr L) (hy : x |-- y) (hz : x |-- z) : x |-- (y && z) :=
+  AndDeduction.derivable1s_andp_intros x y z hy hz
+end IffDefinition
+
+section IterSepcon
+variable {L : Language.{u}} [SepconLanguage L] [EmpLanguage L] [IterSepconLanguage L]
+variable [D : Derivable1 L] [E : LogicEquiv L] [BasicDeduction L D]
+variable [EquivDerivable1 L D E] [IterSepconDeduction_left L D]
+
+example : logic_equiv (iter_sepcon (L := L) []) emp := logic_equiv_iter_sepcon_nil
+example [SepconDeduction L D] [EmpDeduction L D] (x : @Language.expr L) :
+    logic_equiv (iter_sepcon [x]) x := logic_equiv_iter_sepcon_single x
+end IterSepcon
+
+section Corable
+variable {L : Language.{u}} [MinimumLanguage L] [AndLanguage L] [IffLanguage L] [SepconLanguage L]
+variable [G : Provable L] [MinimumAxiomatization L G] [IffAxiomatization L G]
+variable [C : Corable L] [Corable_withAxiomatization L G C]
+variable [D : Derivable1 L] [E : LogicEquiv L]
+variable [Derivable1FromProvable L G D] [EquivDerivable1 L D E]
+
+example (P Q R : @Language.expr L) (h : corable P) :
+    logic_equiv ((P && Q) * R) (P && (Q * R)) := logic_equiv_corable_andp_sepcon1 P Q R h
+end Corable
+
+section Model
+open Unifysl.GeneralLogic.ShallowEmbedded.ModelLanguage (Model_L Derivable1Definition_Model)
+open Unifysl.MinimumLogic.ShallowEmbedded.ModelLanguageMinimumLogic (ImppDefinition_Model)
+open Unifysl.PropositionalLogic.ShallowEmbedded.ModelLanguagePropositionalLogic
+  (Model2IffDeduction IffpDefinition_Model Model2Falsep FalsepDefinition_Model Model2Falsep_Normal)
+open Unifysl.SeparationLogic.ShallowEmbedded.ModelLanguageSeparationLogic
+  (Join2Corable CorableDefinition_Join Join2Corable_Normal CorableDefinition_Join2CoqPropCorable)
+open Unifysl.MetaLogicInj.ShallowEmbedded.ModelLanguageMetaLogic (CoqPropDefinition_Model)
+
+example (M : Model.{u}) [m : MinimumLanguage (Model_L M)] [ImppDefinition_Model m]
+    [i : IffLanguage (Model_L M)] [IffpDefinition_Model i]
+    [D : Derivable1 (Model_L M)] [Derivable1Definition_Model D] :
+    IffDeduction (Model_L M) D := Model2IffDeduction M
+
+example (M : Model.{u}) : FalsepDefinition_Model (Model2Falsep M) := Model2Falsep_Normal M
+example (M : Model.{u}) [Join (@Model.model M)] :
+    CorableDefinition_Join (Join2Corable M) := Join2Corable_Normal M
+
+example (M : Model.{u}) [Join (@Model.model M)]
+    [p : CoqPropLanguage (Model_L M)] [CoqPropDefinition_Model p]
+    [C : Corable (Model_L M)] [CorableDefinition_Join C] :
+    CoqPropCorable (Model_L M) C := CorableDefinition_Join2CoqPropCorable M
+end Model
+
+section Interface
+open Unifysl.LogicGenerator.demo932
+variable {N : LanguageSig.{u}} {DN : DerivedNamesSig N} {R : PrimitiveRuleSig N DN}
+
+example (T : LogicTheoremSig.{u, 0} N DN R) (P Q S : N.expr)
+    (h : DerivedNamesSig.corable DN S) :
+    DerivedNamesSig.provable DN (DerivedNamesSig.iffp DN
+      (DerivedNamesSig.sepcon DN P (DerivedNamesSig.andp DN Q S))
+      (DerivedNamesSig.andp DN S (DerivedNamesSig.sepcon DN P Q))) := T.corable_sepcon_andp2 P Q S h
+
+example (T : LogicTheoremSig.{u, 0} N DN R) (x : N.expr) (xs : List N.expr) :
+    DerivedNamesSig.logic_equiv DN (DerivedNamesSig.iter_sepcon DN (x :: xs))
+      (DerivedNamesSig.sepcon DN x (DerivedNamesSig.iter_sepcon DN xs)) :=
+  T.logic_equiv_iter_sepcon_cons x xs
+end Interface
+
+#print axioms logic_equiv_iter_sepcon_cons
+#print axioms logic_equiv_corable_andp_sepcon1
+#print axioms Unifysl.SeparationLogic.ShallowEmbedded.ModelLanguageSeparationLogic.Join2Corable_CorableAxiomatization
+
+end UnifyslSourceUpdateTests

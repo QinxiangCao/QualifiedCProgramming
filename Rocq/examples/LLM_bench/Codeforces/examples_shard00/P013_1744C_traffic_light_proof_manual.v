@@ -54,7 +54,7 @@ Lemma proof_of_solver_entail_wit_3_red_split_goal_1 : solver_entail_wit_3_red_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound i n ltac:(lia)) as Hmod.
+  pose proof (Z.mod_pos_bound i n_2 ltac:(lia)) as Hmod.
   exact (proj2 Hmod).
 Qed.
 
@@ -62,7 +62,7 @@ Lemma proof_of_solver_entail_wit_3_red_split_goal_2 : solver_entail_wit_3_red_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound i n ltac:(lia)) as Hmod.
+  pose proof (Z.mod_pos_bound i n_2 ltac:(lia)) as Hmod.
   exact (proj1 Hmod).
 Qed.
 
@@ -77,7 +77,7 @@ Lemma proof_of_solver_entail_wit_4_yellow_split_goal_1 : solver_entail_wit_4_yel
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound i n ltac:(lia)) as Hmod.
+  pose proof (Z.mod_pos_bound i n_2 ltac:(lia)) as Hmod.
   exact (proj2 Hmod).
 Qed.
 
@@ -85,7 +85,7 @@ Lemma proof_of_solver_entail_wit_4_yellow_split_goal_2 : solver_entail_wit_4_yel
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound i n ltac:(lia)) as Hmod.
+  pose proof (Z.mod_pos_bound i n_2 ltac:(lia)) as Hmod.
   exact (proj1 Hmod).
 Qed.
 
@@ -104,7 +104,7 @@ Proof.
     unfold DoubledTrafficChar.
     rewrite Z.mod_small by lia.
     rewrite <- (app_Znth1 0 lights (0 :: nil) i) by lia.
-    assert (Hi_rem : Z.rem i n = i) by (apply Z.rem_small; lia).
+    assert (Hi_rem : Z.rem i n_2 = i) by (apply Z.rem_small; lia).
     rewrite Hi_rem in PreH2.
     rewrite PreH15 in PreH2.
     exact PreH2.
@@ -127,7 +127,7 @@ Proof.
     unfold DoubledTrafficChar.
     rewrite Z.mod_small by lia.
     rewrite <- (app_Znth1 0 lights (0 :: nil) i) by lia.
-    assert (Hi_rem : Z.rem i n = i) by (apply Z.rem_small; lia).
+    assert (Hi_rem : Z.rem i n_2 = i) by (apply Z.rem_small; lia).
     rewrite Hi_rem in PreH2.
     rewrite PreH15 in PreH2.
     exact PreH2.
@@ -152,7 +152,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_2_red_split_goal_1 : solver_entail_wit_5_2_red_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c. subst n.
+  subst c_2. subst n_2.
   rewrite app_Znth1 in PreH1 by lia.
   rewrite app_Znth1 in PreH3 by lia.
   rewrite Z.rem_small in PreH1 by lia.
@@ -174,8 +174,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_3_red_split_goal_1 : solver_entail_wit_5_3_red_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c.
-  subst n.
+  subst c_2.
+  subst n_2.
   rewrite app_Znth1 in PreH1 by lia.
   rewrite app_Znth1 in PreH3 by lia.
   rewrite Z.rem_mod_nonneg in PreH1, PreH3 by lia.
@@ -197,8 +197,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_4_red_split_goal_1 : solver_entail_wit_5_4_red_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c.
-  subst n.
+  subst c_2.
+  subst n_2.
   rewrite app_Znth1 in PreH2 by lia.
   rewrite Z.rem_mod_nonneg in PreH2 by lia.
   eapply traffic_scan_step_green_outside_original__green_transition.
@@ -217,7 +217,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_5_red_split_goal_1 : solver_entail_wit_5_5_red_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c. subst n.
+  subst c_2. subst n_2.
   rewrite app_Znth1 in PreH2 by lia.
   apply traffic_scan_step_nongreen_outside_original__stable_transition.
   - lia.
@@ -235,7 +235,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_6_red_split_goal_1 : solver_entail_wit_5_6_red_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c. subst n.
+  subst c_2. subst n_2.
   rewrite app_Znth1 in PreH4 by lia.
   rewrite Z.rem_small in PreH4 by lia.
   rewrite PreH15 in PreH24.
@@ -261,7 +261,7 @@ Proof.
     unfold DoubledTrafficChar.
     rewrite Z.mod_small by lia.
     rewrite <- (app_Znth1 0 lights (0 :: nil) i) by lia.
-    assert (Hi_rem : Z.rem i n = i) by (apply Z.rem_small; lia).
+    assert (Hi_rem : Z.rem i n_2 = i) by (apply Z.rem_small; lia).
     rewrite Hi_rem in PreH2.
     rewrite PreH15 in PreH2.
     exact PreH2.
@@ -284,7 +284,7 @@ Proof.
     unfold DoubledTrafficChar.
     rewrite Z.mod_small by lia.
     rewrite <- (app_Znth1 0 lights (0 :: nil) i) by lia.
-    assert (Hi_rem : Z.rem i n = i) by (apply Z.rem_small; lia).
+    assert (Hi_rem : Z.rem i n_2 = i) by (apply Z.rem_small; lia).
     rewrite Hi_rem in PreH2.
     rewrite PreH15 in PreH2.
     exact PreH2.
@@ -309,7 +309,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_2_yellow_split_goal_1 : solver_entail_wit_6_2_yellow_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c. subst n.
+  subst c_2. subst n_2.
   rewrite app_Znth1 in PreH1 by lia.
   rewrite app_Znth1 in PreH3 by lia.
   rewrite Z.rem_small in PreH1 by lia.
@@ -331,8 +331,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_3_yellow_split_goal_1 : solver_entail_wit_6_3_yellow_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c.
-  subst n.
+  subst c_2.
+  subst n_2.
   rewrite app_Znth1 in PreH1 by lia.
   rewrite app_Znth1 in PreH3 by lia.
   rewrite Z.rem_mod_nonneg in PreH1, PreH3 by lia.
@@ -354,8 +354,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_4_yellow_split_goal_1 : solver_entail_wit_6_4_yellow_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c.
-  subst n.
+  subst c_2.
+  subst n_2.
   rewrite app_Znth1 in PreH2 by lia.
   rewrite Z.rem_mod_nonneg in PreH2 by lia.
   eapply traffic_scan_step_green_outside_original__green_transition.
@@ -374,7 +374,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_5_yellow_split_goal_1 : solver_entail_wit_6_5_yellow_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c. subst n.
+  subst c_2. subst n_2.
   rewrite app_Znth1 in PreH2 by lia.
   apply traffic_scan_step_nongreen_outside_original__stable_transition.
   - lia.
@@ -392,7 +392,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_6_yellow_split_goal_1 : solver_entail_wit_6_6_yellow_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c. subst n.
+  subst c_2. subst n_2.
   rewrite app_Znth1 in PreH4 by lia.
   rewrite Z.rem_small in PreH4 by lia.
   rewrite PreH15 in PreH24.
@@ -413,7 +413,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1_red_split_goal_1 : solver_return_wit_1_red_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c.
+  subst c_2.
   eapply traffic_scan_exit_implies_spec__final_results
     with (i := i) (next := next_green).
   - lia.
@@ -430,7 +430,7 @@ Qed.
 Lemma proof_of_solver_return_wit_2_yellow_split_goal_1 : solver_return_wit_2_yellow_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c.
+  subst c_2.
   eapply traffic_scan_exit_implies_spec__final_results
     with (i := i) (next := next_green).
   - lia.
@@ -447,7 +447,7 @@ Qed.
 Lemma proof_of_solver_return_wit_3_green_split_goal_1 : solver_return_wit_3_green_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst c_pre.
+  subst c.
   apply green_current_spec_zero__final_results.
   assumption.
 Qed.

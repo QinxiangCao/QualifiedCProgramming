@@ -77,7 +77,7 @@ Qed.
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists x1_pre y2_pre x2_pre y1_pre.
+  Exists x1 y2 x2 y1.
   split_pure_spatial.
   - rewrite IntArray.undef_seg_empty.
     rewrite IntArray.full_unfold.
@@ -96,7 +96,7 @@ Qed.
 Lemma proof_of_solver_return_wit_3 : solver_return_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists x1_pre (y1_pre + retval) x2_pre (y2_pre + retval).
+  Exists x1 (y1 + retval) x2 (y2 + retval).
   split_pure_spatial.
   - rewrite IntArray.undef_seg_empty.
     rewrite IntArray.full_unfold.
@@ -115,7 +115,7 @@ Qed.
 Lemma proof_of_solver_return_wit_4 : solver_return_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (x1_pre + retval) y1_pre (x2_pre + retval) y2_pre.
+  Exists (x1 + retval) y1 (x2 + retval) y2.
   split_pure_spatial.
   - rewrite IntArray.undef_seg_empty.
     rewrite IntArray.full_unfold.

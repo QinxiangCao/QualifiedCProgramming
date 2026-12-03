@@ -9,7 +9,7 @@ Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold SuffixDominantState.
-  replace ((n_pre - 1) + 1) with (Zlength values) by lia.
+  replace ((n - 1) + 1) with (Zlength values) by lia.
   refine (ex_intro _ (@nil Z) _).
   split.
   - exact (dominant_purchase_empty__initialization values).
@@ -20,17 +20,12 @@ Proof.
       * intro H. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH3 k H).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.

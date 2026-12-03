@@ -18,7 +18,10 @@ Require Export SimpleC.EE.Applications_human.minisat.solver_qcp_state_search_pro
 Lemma proof_of_solver_search_which_implies_wit_39_split_goal_spatial : solver_search_which_implies_wit_39_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( model_copy_finish n F A_arr A_inst Mselected model_words Mdone ) as H_model_copy_finish.
+  match goal with
+  | H : model_copy_finish _ _ _ _ _ _ _ |- _ =>
+      pose proof H as H_model_copy_finish
+  end.
   unfold model_copy_finish in H_model_copy_finish.
   destruct H_model_copy_finish as (_ & Hinv & Hqtail & _ & _ & _).
   assert (Hshape : solver_shape Mdone).
@@ -56,8 +59,10 @@ Qed.
 
 Lemma proof_of_solver_search_which_implies_wit_39 : solver_search_which_implies_wit_39.
 Proof.
-aggressive_pre_process.
-Goal_apply (proof_of_solver_search_which_implies_wit_39_split_goal_spatial A_inst A_arr F n search_wl Mselected Mdone model_words s levels PreH1 PreH2 PreH3).
+  aggressive_pre_process.
+  Goal_apply (@proof_of_solver_search_which_implies_wit_39_split_goal_spatial
+    search_wl n F A_arr A_inst M0 Mcur propagation_result Mstable Mclean Mdb
+    Mselected Mdone model_words_done s levels PreH1 PreH2 PreH3).
 Qed.
 
 
@@ -75,22 +80,30 @@ Abort.
 Lemma proof_of_solver_simplify_return_wit_2 : solver_simplify_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  entailer!.
-  msat_simplify_propagation_frame M_solver_simplify_spec Mprop s_pre
-    assigns_prop levels_ptr_solver_simplify_spec smp_wl_solver_simplify_spec.
+  LLM_pre_process ltac:(lia || int_auto).
+  bind_fact (ms_model M0 = nil -> ms_model Mprop = nil) as Hempty.
+  bind_fact (msat_fp32_positive_finite (ms_cla_decay M0) ->
+    msat_fp32_positive_finite (ms_cla_decay Mprop)) as Hpositive.
+  unfold solver_simplify_post_at, solver_simplify_post_sat_at,
+    solver_simplify_post_unsat_at.
+  sep_apply_l_atomic
+    (solver_rep_assigns_levels_at_levels_at s Mprop assigns_prop levels_ptr smp_wl).
+  Left. Exists Mprop.
+  split_pure_spatial; [cancel|].
+  split_pures; dump_pre_spatial; solve [tauto | lia].
 Qed.
 
 
 Lemma proof_of_solver_simplify_which_implies_wit_4 : solver_simplify_which_implies_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( msolver_inv_assuming_strong smp_n_solver_simplify_spec smp_F_solver_simplify_spec smp_A_arr_solver_simplify_spec
-      smp_A_arr_solver_simplify_spec M_solver_simplify_spec ) as H_msolver_inv.
-  bind_fact ( ms_capacity_root_propagation_pending M_solver_simplify_spec = 0 ) as H_ms_capacity_root_propagation_pending.
-  assert (Hprop : solver_propagation_inv smp_n_solver_simplify_spec
-    smp_F_solver_simplify_spec smp_A_arr_solver_simplify_spec
-    (PropagationAssuming smp_A_arr_solver_simplify_spec)
-    M_solver_simplify_spec).
+  bind_fact ( msolver_inv_assuming_strong smp_n smp_F smp_A_arr
+      smp_A_arr M0 ) as H_msolver_inv.
+  bind_fact ( ms_capacity_root_propagation_pending M0 = 0 ) as H_ms_capacity_root_propagation_pending.
+  assert (Hprop : solver_propagation_inv smp_n
+    smp_F smp_A_arr
+    (PropagationAssuming smp_A_arr)
+    M0).
   { unfold solver_propagation_inv. simpl.
     split.
     - exact H_ms_capacity_root_propagation_pending.
@@ -112,12 +125,12 @@ Abort.
 Lemma proof_of_solver_solve_entail_wit_8_2 : solver_solve_entail_wit_8_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rename n_solver_solve_spec into n.
-  rename F_solver_solve_spec into F.
-  rename A_arr_solver_solve_spec into A_arr.
+  rename n into n.
+  rename F into F.
+  rename A_arr into A_arr.
   bind_fact (assumption_root_install n F A_arr Mcur Mroot A_inst)
     as H_assumption_root_install.
-  bind_fact (endvar_pre = begin_pre + Zlength raw * sizeof (INT))
+  bind_fact (endvar = begin + Zlength raw * sizeof (INT))
     as H_endvar_pre.
   bind_fact (A_arr = assumption_prefix raw (Zlength raw)) as H_A_arr.
   bind_fact (Forall (lit_wf_c n) raw) as H_Forall.
@@ -131,14 +144,14 @@ Proof.
   destruct H_assumption_root_install as
     [HAinst [HMroot [Hinv [Hatroot [Hpending Hshadow]]]]].
   assert (Hrestart_frame :
-      ms_cap Mroot = ms_cap M_solver_solve_spec /\
-      (solver_query_reuse_guard M_solver_solve_spec ->
+      ms_cap Mroot = ms_cap M0 /\
+      (solver_query_reuse_guard M0 ->
        minisat_base_watch_completed Mroot)).
   { split; assumption. }
   assert (Harray_facts :
-      endvar_pre = begin_pre + Zlength raw * sizeof ( INT ) /\
+      endvar = begin + Zlength raw * sizeof ( INT ) /\
       A_arr = lits_denote raw /\ Forall (lit_wf_c n) raw /\
-      (raw = nil -> valid_int_position begin_pre)).
+      (raw = nil -> valid_int_position begin)).
   { split; [exact H_endvar_pre|].
     split; [exact HA|].
     split; [exact H_Forall|].
@@ -150,7 +163,7 @@ Proof.
   Right.
   unfold solver_search_pre.
   rewrite H_endvar_pre.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 
@@ -169,43 +182,41 @@ Qed.
 Lemma proof_of_enqueue_return_wit_3 : enqueue_return_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  msat_enqueue_assign_keep_close (-1) retval_2 l_pre l0 assigns qtail levels0 reasons0 trail rsn trl asg n.
+  msat_enqueue_assign_keep_close (-1) retval_2 l l0 assigns qtail levels0 reasons0 trail rsn trl asg n.
 Qed.
 
 
 Lemma proof_of_enqueue_return_wit_4 : enqueue_return_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  msat_enqueue_assign_keep_close (-1) retval_2 l_pre l0 assigns qtail levels0 reasons0 trail rsn trl asg n.
+  msat_enqueue_assign_keep_close (-1) retval_2 l l0 assigns qtail levels0 reasons0 trail rsn trl asg n.
 Qed.
 
 
 Lemma proof_of_enqueue_return_wit_2 : enqueue_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  msat_enqueue_assign_bump_close 1 retval_2 l_pre retval_3 l0 assigns
-    qtail levels0 reasons0 trail rsn trl asg lvl n lim reason_pre.
+  msat_enqueue_assign_bump_close 1 retval_2 l retval_3 l0 assigns
+    qtail levels0 reasons0 trail rsn trl asg lvl n lim reason.
 Qed.
 
 
 Lemma proof_of_solver_addclause_entail_wit_1 : solver_addclause_entail_wit_1.
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); ac_shape; ac_sign.
-Exists (sublist 1 (Zlength ac_input_addclause_spec) ac_input_addclause_spec)
-       (Znth 0 ac_input_addclause_spec 0 :: nil)
-       (Zlength (Znth 0 ac_input_addclause_spec 0 :: nil)).
-assert (Hlen1 : 1 <= Zlength ac_input_addclause_spec) by ac_arith.
-assert (Hinit := addclause_sort_outer_init ac_n_addclause_spec
-                   ac_input_addclause_spec Hlen1 ltac:(assumption)).
+Exists (Znth 0 ac_input 0 :: nil) (sublist 1 (Zlength ac_input) ac_input) (Zlength (Znth 0 ac_input 0 :: nil)).
+assert (Hlen1 : 1 <= Zlength ac_input) by ac_arith.
+assert (Hinit := addclause_sort_outer_init ac_n
+                   ac_input Hlen1 ltac:(assumption)).
 rewrite Z.sub_0_r.
 (* the read of *begin emits its cell at the BARE address, which
    missing_i_merge_to_seg cannot unify with its own [storeA x 0 _];
    [int_head_merge] bridges the two. *)
-sep_apply (int_head_merge begin_pre (Zlength ac_input_addclause_spec)
-             ac_input_addclause_spec ltac:(lia) ltac:(lia)).
+sep_apply (int_head_merge begin (Zlength ac_input)
+             ac_input ltac:(lia) ltac:(lia)).
 simpl app.
 rewrite hd_sublist_app by exact Hlen1.
-subst endvar_pre.
+subst endvar.
 msat_manual_entailer_with ltac:(ac_close).
 Qed.
 
@@ -226,7 +237,7 @@ Proof.
   subst p.
   assert (Hpre : pre = nil) by (apply Zlength_nil_inv; lia).
   subst pre. subst arr.
-  Exists rest2 (l :: suf) (Zlength (l :: suf)).
+  Exists (l :: suf) rest2 (Zlength (l :: suf)).
   try (rewrite replace_Znth_twice).
   (* must fire BEFORE any [simpl app], which would normalise the `nil ++' away *)
   rewrite (replace_Znth_hole (@nil Z) junk (suf ++ rest2) l).
@@ -247,7 +258,7 @@ Qed.
 Lemma proof_of_solver_addclause_entail_wit_7_1 : solver_addclause_entail_wit_7_1.
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); ac_shape; ac_sign; ac_spatial.
-  msat_addclause_dedup_keep sortedf ac_input_addclause_spec tail_2 kept_2 q_2 k_2 last Mnew endvar_pre.
+  msat_addclause_dedup_keep_current sortedf ac_input tail kept q k last Mnew endvar.
 Qed.
 
 
@@ -296,7 +307,20 @@ Qed.
 Lemma proof_of_solver_search_entail_wit_3_2 : solver_search_entail_wit_3_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_solver_search_entail_wit_3_2_split_goal_1 M0 A_inst A_arr F n conflict_count_value Mcur learnt_words retval propagation_result result_focus result_clause Mconf p focus Cconf retval_2 Manalyze Manalyzed words backjump p_2 retval_3 retval_4 cap retval_5 Mback Mrecord cla_inc1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94).
+  Goal_apply (@proof_of_solver_search_entail_wit_3_2_split_goal_1
+    n F A_arr A_inst M0 Mcur learnt_words propagation_result result_focus
+    result_clause Mconf p focus Cconf Manalyze Manalyzed words backjump Mback
+    Mrecord conflict_count_value retval retval_2 p_2 retval_3 cap retval_4
+    cla_inc1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+    PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
+    PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60
+    PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70
+    PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80
+    PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90
+    PreH91 PreH92 PreH93).
 Qed.
 
 
@@ -358,9 +382,21 @@ msat_manual_entailer_with ltac:(assumption || lia).
 Qed.
 
 
-Lemma proof_of_solver_search_partial_solve_wit_51_pure : solver_search_partial_solve_wit_51_pure.
+Lemma proof_of_solver_search_partial_solve_wit_51_pure_split_goal_1 :
+  solver_search_partial_solve_wit_51_pure_split_goal_1.
 Proof.
-  msat_search_cla_inc_nonneg H_msolver_inv n F A_arr A_inst Mrecord.
+  LLM_pre_process ltac:(lia || int_auto).
+  bind_fact (msolver_inv n F A_arr A_inst Mrecord) as H_msolver_inv.
+  split_pures.
+  dump_pre_spatial.
+  exact (@msi_cla_inc_nonnegative n F A_arr A_inst Mrecord H_msolver_inv).
+Qed.
+
+Lemma proof_of_solver_search_partial_solve_wit_51_pure :
+  solver_search_partial_solve_wit_51_pure.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_search_partial_solve_wit_51_pure_split_goal_1.
 Qed.
 
 
@@ -377,7 +413,10 @@ Qed.
 Lemma proof_of_solver_search_which_implies_wit_40 : solver_search_which_implies_wit_40.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( model_copy_finish n F A_arr A_inst Mselected model_words Mdone ) as H_model_copy_finish.
+  match goal with
+  | H : model_copy_finish _ _ _ _ _ _ _ |- _ =>
+      pose proof H as H_model_copy_finish
+  end.
   unfold model_copy_finish in H_model_copy_finish.
   destruct H_model_copy_finish as (_ & Hinv & Hqtail & Horder & Hpending & Hseed & Hsaved).
   unfold solver_cancel_post.
@@ -486,8 +525,8 @@ Lemma proof_of_solver_setnvars_entail_wit_1 : solver_setnvars_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (proj1 PreH3) as Hsize.
-  change (n_pre <= Z.max (ms_cap sn_M_setnvars_spec) 536870911) in PreH5.
-  destruct (Z_le_gt_dec (ms_cap sn_M_setnvars_spec) 536870911) as [Hcap | Hcap].
+  change (n <= Z.max (ms_cap sn_M) 536870911) in PreH5.
+  destruct (Z_le_gt_dec (ms_cap sn_M) 536870911) as [Hcap | Hcap].
   - rewrite Z.max_r in PreH5 by lia.
     split_pure_spatial.
     + cancel.
@@ -504,23 +543,68 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_simplify_partial_solve_wit_25_pure : solver_simplify_partial_solve_wit_25_pure.
+Lemma proof_of_solver_simplify_partial_solve_wit_25_pure_split_goal_1 :
+  solver_simplify_partial_solve_wit_25_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( db_lookup (solver_selected_db type Mcur) (Znth (i - 0) words 0) co ) as H_db_lookup.
-  bind_fact ( msolver_inv_assuming_strong smp_n_solver_simplify_spec smp_F_solver_simplify_spec smp_A_arr_solver_simplify_spec
-      smp_A_arr_solver_simplify_spec Mcur ) as H_msolver_inv.
-  bind_fact ( solver_simplify_db_compaction_inv type Mcur words i j ) as H_solver_simplify_db_compaction_inv.
+  bind_fact (db_lookup (solver_selected_db type Mcur)
+    (Znth (i - 0) words 0) co) as H_db_lookup.
+  bind_fact (msolver_inv_assuming_strong smp_n smp_F smp_A_arr
+    smp_A_arr Mcur) as H_msolver_inv.
+  bind_fact (solver_simplify_db_compaction_inv type Mcur words i j)
+    as H_solver_simplify_db_compaction_inv.
   unfold db_lookup in H_db_lookup.
   unfold solver_simplify_db_compaction_inv in H_solver_simplify_db_compaction_inv.
   destruct H_solver_simplify_db_compaction_inv as [Htype _].
   assert (Hin : In (Znth (i - 0) words 0, co) (msolver_db Mcur)).
-  { eapply solver_selected_db_in; [exact Htype | exact H_db_lookup]. }
-  pose proof (db_wf_even _ _ _ _ (msa_db_wf (msas_weak H_msolver_inv)) Hin) as Heven.
-  pose proof (db_wf_ptr_pos _ _ _ _ (msa_db_wf (msas_weak H_msolver_inv)) Hin) as Hpos.
+  {
+    eapply solver_selected_db_in.
+    - exact Htype.
+    - exact H_db_lookup.
+  }
+  pose proof (db_wf_ptr_pos _ _ _ _
+    (msa_db_wf (msas_weak H_msolver_inv)) Hin) as Hpos.
+  split_pures.
+  dump_pre_spatial.
+  exact Hpos.
+Qed.
+
+Lemma proof_of_solver_simplify_partial_solve_wit_25_pure_split_goal_2 :
+  solver_simplify_partial_solve_wit_25_pure_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  bind_fact (db_lookup (solver_selected_db type Mcur)
+    (Znth (i - 0) words 0) co) as H_db_lookup.
+  bind_fact (msolver_inv_assuming_strong smp_n smp_F smp_A_arr
+    smp_A_arr Mcur) as H_msolver_inv.
+  bind_fact (solver_simplify_db_compaction_inv type Mcur words i j)
+    as H_solver_simplify_db_compaction_inv.
+  unfold db_lookup in H_db_lookup.
+  unfold solver_simplify_db_compaction_inv in H_solver_simplify_db_compaction_inv.
+  destruct H_solver_simplify_db_compaction_inv as [Htype _].
+  assert (Hin : In (Znth (i - 0) words 0, co) (msolver_db Mcur)).
+  {
+    eapply solver_selected_db_in.
+    - exact Htype.
+    - exact H_db_lookup.
+  }
+  pose proof (db_wf_even _ _ _ _
+    (msa_db_wf (msas_weak H_msolver_inv)) Hin) as Heven.
+  pose proof (db_wf_ptr_pos _ _ _ _
+    (msa_db_wf (msas_weak H_msolver_inv)) Hin) as Hpos.
   apply clause_ptr_mod2 in Heven.
-  split_pures; dump_pre_spatial; try solve [assumption | lia].
-  rewrite Z.rem_mod_nonneg by lia. exact Heven.
+  split_pures.
+  dump_pre_spatial.
+  rewrite Z.rem_mod_nonneg by lia.
+  exact Heven.
+Qed.
+
+Lemma proof_of_solver_simplify_partial_solve_wit_25_pure :
+  solver_simplify_partial_solve_wit_25_pure.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_simplify_partial_solve_wit_25_pure_split_goal_1.
+  - Goal_apply proof_of_solver_simplify_partial_solve_wit_25_pure_split_goal_2.
 Qed.
 
 
@@ -530,7 +614,7 @@ Proof.
   rename Mdrained into Md.
   unfold solver_rep_wl, solver_rep_levels_wl_at, solver_cancel_owned.
   Intros lvl act asg opos rsn trl tgs.
-  Exists lvl asg.
+  Exists asg lvl.
   unfold solver_solve_entry_rest_at, solver_without_assigns_frame_wl_at,
     solver_without_assigns_cells_at, solver_nonlevel_rep_at,
     solver_nonlevel_rep_nostats_at, solver_vecs_rep,
@@ -557,7 +641,7 @@ Qed.
 Lemma proof_of_solver_solve_which_implies_wit_15 : solver_solve_which_implies_wit_15.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rename n_solver_solve_spec into n.
+  rename n into n.
   prop_apply_p (CharArray.seg_Zlength values 0 n (mt_assigns (ms_core Mcur))).
   Intros_p Hassigns_len.
   unfold solver_assigns_focus_frame_wl_at, solver_root_install_frame_at,
@@ -579,12 +663,12 @@ Lemma proof_of_solver_addclause_addclause_spec_entail_solver_addclause_increment
   solver_addclause_addclause_spec_entail_solver_addclause_incremental_spec.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rename begin_pre into begin, s_pre into s,
-    input_solver_addclause_incremental_spec into input,
-    M_solver_addclause_incremental_spec into physical,
-    F_solver_addclause_incremental_spec into F,
-    input_bound_solver_addclause_incremental_spec into input_bound,
-    n_solver_addclause_incremental_spec into n.
+  rename begin into begin, s into s,
+    input into input,
+    M0 into physical,
+    F into F,
+    input_bound into input_bound,
+    n into n.
   unfold solver_incremental_ownership_at. Intros.
   assert (Hupdate : solver_update_ready n F nil physical) by tauto.
   assert (Hwatch : solver_query_watch_ready physical) by tauto.
@@ -630,7 +714,7 @@ Proof.
     destruct Hcases as [[Hret [Fnew [Hupdate_out Hequiv]]] |
       [Hret [Hunsat Hupdate_out]]].
     + Left.
-      Exists Fnew Mout current. msat_entailer_with ltac:(tauto).
+      Exists Mout current Fnew. msat_entailer_with ltac:(tauto).
     + Right.
       Exists Mout current. msat_entailer_with ltac:(tauto). }
     {  Intros.
@@ -647,7 +731,7 @@ Proof.
     destruct Hcases as [[Hret [Fnew [Hupdate_out Hequiv]]] |
       [Hret [Hunsat Hupdate_out]]].
     + Left.
-      Exists Fnew Mout current. msat_entailer_with ltac:(tauto).
+      Exists Mout current Fnew. msat_entailer_with ltac:(tauto).
     + Right.
       Exists Mout current. msat_entailer_with ltac:(tauto). }
   - assert (Hpending : ms_capacity_root_propagation_pending entry = 0)
@@ -661,7 +745,7 @@ Qed.
 Lemma proof_of_solver_addclause_partial_solve_wit_26_pure : solver_addclause_partial_solve_wit_26_pure.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( addclause_dedup_inv (ms_size Mnew) (mt_assigns (ms_core Mnew)) ac_input_addclause_spec kept last ) as Hded.
+  bind_fact ( addclause_dedup_inv (ms_size Mnew) (mt_assigns (ms_core Mnew)) ac_input kept last ) as Hded.
   unfold addclause_dedup_inv in Hded.
   destruct Hded as (_ & _ & _ & _ & Hwf & _ & _ & Hlast & Hge).
   bind_fact ( solver_shape Mnew ) as Hshape.
@@ -752,37 +836,37 @@ Lemma proof_of_solver_setnvars_setnvars_spec_entail_solver_setnvars_incremental_
   solver_setnvars_setnvars_spec_entail_solver_setnvars_incremental_spec.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). unfold solver_incremental_ownership_at. Intros.
-  assert (Hupdate : solver_update_ready nv_solver_setnvars_incremental_spec F_solver_setnvars_incremental_spec nil M_solver_setnvars_incremental_spec) by tauto.
-  assert (Hwatch : solver_query_watch_ready M_solver_setnvars_incremental_spec) by tauto.
-  assert (Hpending : ms_capacity_root_propagation_pending M_solver_setnvars_incremental_spec = 0) by tauto.
-  assert (Hseed : msolver_seed_shadow M_solver_setnvars_incremental_spec) by tauto.
-  assert (Hbound : 2 * ms_cap M_solver_setnvars_incremental_spec <= INT_MAX) by tauto.
+  assert (Hupdate : solver_update_ready nv F nil M0) by tauto.
+  assert (Hwatch : solver_query_watch_ready M0) by tauto.
+  assert (Hpending : ms_capacity_root_propagation_pending M0 = 0) by tauto.
+  assert (Hseed : msolver_seed_shadow M0) by tauto.
+  assert (Hbound : 2 * ms_cap M0 <= INT_MAX) by tauto.
   unfold solver_update_ready, msolver_resume_pending in Hupdate.
   rewrite Hpending in Hupdate. simpl in Hupdate.
   destruct Hupdate as [Hstrong [Hdepth _]].
-  assert (Hsize : ms_size M_solver_setnvars_incremental_spec = nv_solver_setnvars_incremental_spec)
+  assert (Hsize : ms_size M0 = nv)
     by (symmetry; exact (msa_size (msas_weak Hstrong))).
-  assert (Hcompleted : minisat_watch_completed M_solver_setnvars_incremental_spec)
+  assert (Hcompleted : minisat_watch_completed M0)
     by (destruct Hwatch as [Hordinary _]; exact (Hordinary Hpending)).
-  assert (Hsupport : solver_support_inv (ms_size M_solver_setnvars_incremental_spec) F_solver_setnvars_incremental_spec nil nil 0 M_solver_setnvars_incremental_spec).
+  assert (Hsupport : solver_support_inv (ms_size M0) F nil nil 0 M0).
   { rewrite Hsize. apply solver_assuming_zero_support__update_surface;
       [exact Hstrong | exact Hdepth]. }
-  Exists F_solver_setnvars_incremental_spec (@nil literal) (@nil literal) M_solver_setnvars_incremental_spec 0.
+  Exists F (@nil literal) (@nil literal) M0 0.
   split_pure_spatial.
-  - cancel (solver_rep_growable s_pre M_solver_setnvars_incremental_spec).
+  - cancel (solver_rep_growable s M0).
     cancel.
     pre_process_default.
 Intros Mnew;
-  assert (Hgrow : ms_size M_solver_setnvars_incremental_spec <= ms_size Mnew) by tauto;
-  assert (Hsupport_new : solver_support_inv (ms_size Mnew) F_solver_setnvars_incremental_spec nil nil 0 Mnew)
+  assert (Hgrow : ms_size M0 <= ms_size Mnew) by tauto;
+  assert (Hsupport_new : solver_support_inv (ms_size Mnew) F nil nil 0 Mnew)
     by tauto;
   assert (Hcond :
-    (Zlength (mt_lim (ms_core M_solver_setnvars_incremental_spec)) = 0 /\
-     ms_capacity_root_propagation_pending M_solver_setnvars_incremental_spec = 0 /\ msolver_seed_shadow M_solver_setnvars_incremental_spec) ->
+    (Zlength (mt_lim (ms_core M0)) = 0 /\
+     ms_capacity_root_propagation_pending M0 = 0 /\ msolver_seed_shadow M0) ->
     (Zlength (mt_lim (ms_core Mnew)) = 0 /\
      ms_capacity_root_propagation_pending Mnew = 0 /\
      msolver_seed_shadow Mnew)) by tauto;
-  assert (Hwc : minisat_watch_completed M_solver_setnvars_incremental_spec -> minisat_watch_completed Mnew)
+  assert (Hwc : minisat_watch_completed M0 -> minisat_watch_completed Mnew)
     by tauto;
   destruct (Hcond (conj Hdepth (conj Hpending Hseed)))
     as [Hdepth_new [Hpending_new Hseed_new]];
@@ -790,12 +874,12 @@ Intros Mnew;
   sep_apply solver_rep_growable_shape__public; Intros;
   assert (Hshape_new : solver_shape Mnew) by tauto;
   destruct (solver_support_zero_assuming__update_surface
-    (ms_size Mnew) F_solver_setnvars_incremental_spec nil nil Mnew Hsupport_new Hshape_new Hdepth_new)
+    (ms_size Mnew) F nil nil Mnew Hsupport_new Hshape_new Hdepth_new)
     as [Hstrong_new _];
-  assert (Hbase_new : solver_base_state (ms_size Mnew) F_solver_setnvars_incremental_spec Mnew)
+  assert (Hbase_new : solver_base_state (ms_size Mnew) F Mnew)
     by (split; [exact Hstrong_new | split; assumption]);
   pose proof (solver_base_update_ready__incremental_public
-    (ms_size Mnew) F_solver_setnvars_incremental_spec Mnew Hbase_new) as Hupdate_new;
+    (ms_size Mnew) F Mnew Hbase_new) as Hupdate_new;
   pose proof (solver_completed_query_watch__incremental_public
     Mnew Hpending_new Hwc) as Hwatch_new;
   rewrite <- Hsize;
@@ -810,22 +894,22 @@ Lemma proof_of_solver_simplify_solver_simplify_spec_entail_solver_simplify_incre
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
 unfold solver_incremental_ownership_at. Intros.
-assert (Hupdate : solver_update_ready n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec nil M_solver_simplify_incremental_spec) by tauto.
-assert (Hpending : ms_capacity_root_propagation_pending M_solver_simplify_incremental_spec = 0) by tauto.
-assert (Hwatch : solver_query_watch_ready M_solver_simplify_incremental_spec) by tauto.
-assert (Hseed : msolver_seed_shadow M_solver_simplify_incremental_spec) by tauto.
-assert (Hbound : 2 * ms_cap M_solver_simplify_incremental_spec <= INT_MAX) by tauto.
-assert (Hbase : solver_base_state n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec M_solver_simplify_incremental_spec).
+assert (Hupdate : solver_update_ready n F nil M0) by tauto.
+assert (Hpending : ms_capacity_root_propagation_pending M0 = 0) by tauto.
+assert (Hwatch : solver_query_watch_ready M0) by tauto.
+assert (Hseed : msolver_seed_shadow M0) by tauto.
+assert (Hbound : 2 * ms_cap M0 <= INT_MAX) by tauto.
+assert (Hbase : solver_base_state n F M0).
 { unfold solver_update_ready in Hupdate.
-  rewrite (msolver_resume_pending_ordinary__api_reentry M_solver_simplify_incremental_spec Hpending) in Hupdate.
+  rewrite (msolver_resume_pending_ordinary__api_reentry M0 Hpending) in Hupdate.
   exact Hupdate. }
-assert (Hcomplete : minisat_watch_completed M_solver_simplify_incremental_spec) by (apply (proj1 Hwatch); exact Hpending).
-assert (Hsize : ms_size M_solver_simplify_incremental_spec = n_solver_simplify_incremental_spec) by (symmetry; exact (msa_size (msas_weak (proj1 Hbase)))).
+assert (Hcomplete : minisat_watch_completed M0) by (apply (proj1 Hwatch); exact Hpending).
+assert (Hsize : ms_size M0 = n) by (symmetry; exact (msa_size (msas_weak (proj1 Hbase)))).
 sep_apply solver_rep_growable_to_wl. Intros wl lvl.
-Exists n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec (@nil literal) M_solver_simplify_incremental_spec lvl wl.
+Exists n F (@nil literal) M0 lvl wl.
 unfold solver_simplify_pre_at.
 split_pure_spatial.
-- cancel (solver_rep_levels_wl_at s_pre M_solver_simplify_incremental_spec wl lvl).
+- cancel (solver_rep_levels_wl_at s M0 wl lvl).
   cancel (( &( "l_Undef" )) # Char |-> 0).
   cancel (( &( "l_True" )) # Char |-> 1).
   cancel (( &( "l_False" )) # Char |-> (-1)).
@@ -834,17 +918,17 @@ split_pure_spatial.
   pre_process_default.
   rewrite Hsize. Split.
   + Intros. subst retval.
-    sep_apply (solver_simplify_result_same_ret__incremental_public s_pre n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec M_solver_simplify_incremental_spec lvl wl 0 Hcomplete Hbound).
+    sep_apply (solver_simplify_result_same_ret__incremental_public s n F M0 lvl wl 0 Hcomplete Hbound).
     Intros Mout.
-    match goal with Hfacts : solver_update_ready n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec nil Mout /\ _ |- _ =>
+    match goal with Hfacts : solver_update_ready n F nil Mout /\ _ |- _ =>
       destruct Hfacts as [Hupdate_out Hcases]
     end.
     destruct Hcases as [[Hret _] | [Hret Hrest]]; try discriminate.
     Left. Exists Mout. msat_manual_entailer_with ltac:(tauto).
   + Intros. subst retval.
-    sep_apply (solver_simplify_result_same_ret__incremental_public s_pre n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec M_solver_simplify_incremental_spec lvl wl 1 Hcomplete Hbound).
+    sep_apply (solver_simplify_result_same_ret__incremental_public s n F M0 lvl wl 1 Hcomplete Hbound).
     Intros Mout.
-    match goal with Hfacts : solver_update_ready n_solver_simplify_incremental_spec F_solver_simplify_incremental_spec nil Mout /\ _ |- _ =>
+    match goal with Hfacts : solver_update_ready n F nil Mout /\ _ |- _ =>
       destruct Hfacts as [Hupdate_out Hcases]
     end.
     destruct Hcases as [[Hret Hrest] | [Hret _]]; try discriminate.
@@ -853,28 +937,22 @@ split_pure_spatial.
 Qed.
 
 
-Lemma proof_of_solver_simplify_entail_wit_3_1_split_goal_1 : solver_simplify_entail_wit_3_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  unfold solver_simplify_db_compaction_inv, db_words.
-  pose proof (Zlength_nonneg (map fst (solver_selected_db 1 Mtype))) as Hlen.
-  split; [right; reflexivity |].
-  split; [lia |]. split; [lia |]. split; [lia |].
-  rewrite Zsublist_nil by lia.
-  simpl.
-  unfold sublist.
-  simpl.
-  rewrite Zlength_correct, Nat2Z.id.
-  symmetry.
-  apply List.firstn_all.
-Qed.
+
 
 
 
 Lemma proof_of_solver_simplify_entail_wit_3_1 : solver_simplify_entail_wit_3_1.
 Proof.
-aggressive_pre_process.
-Goal_apply (proof_of_solver_simplify_entail_wit_3_1_split_goal_1 M_solver_simplify_spec smp_A_arr_solver_simplify_spec smp_F_solver_simplify_spec smp_n_solver_simplify_spec type words_type Mtype p retval).
+  unfold solver_simplify_entail_wit_3_1; right.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists Mtype.
+  split_pure_spatial; [cancel | dump_pre_spatial].
+  subst type.
+  unfold solver_simplify_db_compaction_inv, db_words.
+  split; [lia |]. split; [lia |]. split; [lia |].
+  split; [apply Zlength_nonneg |].
+  rewrite Zsublist_nil by lia. simpl.
+  symmetry. apply sublist_self. reflexivity.
 Qed.
 
 
@@ -887,11 +965,11 @@ destruct Hready as (Hweak & Hprop & Hlit & Hprocessed & Hlevel & Hfront & Hheap 
 destruct Hweak as [Hpending Hassuming]. cbn in Hassuming.
 pose proof (msa_size Hassuming) as Hsize.
 pose proof PreH9 as (Hentails & Hfalse & Hwf & Hnodup & Hlevelmax).
-assert (Hunsat : cnf_unsat n_solver_solve_spec (cnf_with_units F_solver_solve_spec A_arr_solver_solve_spec)) by (eapply assuming_conflict_unsat; eauto).
-assert (Hcap : ms_cap propagation_result = ms_cap M_solver_solve_spec) by (unfold propagation_caller_frame in PreH5; intuition congruence).
-assert (Hreuse : solver_query_reuse_guard M_solver_solve_spec -> minisat_watch_conflict_ready n_solver_solve_spec propagation_result) by (intro Hg; exact (PreH6 (PreH14 Hg))).
-Exists result_focus 1 propagation_result. unfold assumptions_array. Exists raw.
-assert (HA : A_arr_solver_solve_spec = lits_denote raw) by (rewrite PreH25; unfold assumption_prefix; rewrite sublist_self by reflexivity; reflexivity).
+assert (Hunsat : cnf_unsat n (cnf_with_units F A_arr)) by (eapply assuming_conflict_unsat; eauto).
+assert (Hcap : ms_cap propagation_result = ms_cap M0) by (unfold propagation_caller_frame in PreH5; intuition congruence).
+assert (Hreuse : solver_query_reuse_guard M0 -> minisat_watch_conflict_ready n propagation_result) by (intro Hg; exact (PreH6 (PreH14 Hg))).
+Exists propagation_result 1 result_focus. unfold assumptions_array. Exists raw.
+assert (HA : A_arr = lits_denote raw) by (rewrite PreH25; unfold assumption_prefix; rewrite sublist_self by reflexivity; reflexivity).
 sep_apply (store_ptr_undef_store_ptr (&( "i"))).
 sep_apply (store_char_undef_store_char (&( "assumption_status"))).
 msat_manual_entailer_with ltac:(lia || tauto).
@@ -907,7 +985,7 @@ Qed.
 Lemma proof_of_solver_solve_which_implies_wit_7 : solver_solve_which_implies_wit_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rename n_solver_solve_spec into n.
+  rename n into n.
   bind_fact (assumption_fresh_ready n raw k Mcur) as Hready.
   pose proof Hready as Hparts.
   unfold assumption_fresh_ready in Hparts.
@@ -931,54 +1009,31 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_solve_which_implies_wit_10_split_goal_1 : solver_solve_which_implies_wit_10_split_goal_1.
-Proof.
-(LLM_pre_process ltac:(lia || int_auto));
-assert (Hcap : ms_cap propagation_result = ms_cap M_solver_solve_spec)
-by (unfold propagation_caller_frame in PreH4; intuition congruence);
-assert (Hreuse : solver_query_reuse M_solver_solve_spec propagation_result)
-by (intro Hentry; exact ((proj1 PreH5) (PreH2 Hentry)));
-pose proof PreH3 as (Hpending & Hprop);
-assert (Hstrong : msolver_inv_assuming_strong n_solver_solve_spec F_solver_solve_spec A_arr_solver_solve_spec (assumption_prefix raw (k+1)) propagation_result)
-by (eapply solver_propagation_drained_assuming_strong; eauto).
-all: unfold assumption_propagation_success; msat_manual_entailer_with ltac:(tauto).
-Qed.
 
 
-Lemma proof_of_solver_solve_which_implies_wit_10_split_goal_2 : solver_solve_which_implies_wit_10_split_goal_2.
-Proof.
-(LLM_pre_process ltac:(lia || int_auto));
-assert (Hcap : ms_cap propagation_result = ms_cap M_solver_solve_spec)
-by (unfold propagation_caller_frame in PreH4; intuition congruence);
-assert (Hreuse : solver_query_reuse M_solver_solve_spec propagation_result)
-by (intro Hentry; exact ((proj1 PreH5) (PreH2 Hentry)));
-pose proof PreH3 as (Hpending & Hprop);
-assert (Hstrong : msolver_inv_assuming_strong n_solver_solve_spec F_solver_solve_spec A_arr_solver_solve_spec (assumption_prefix raw (k+1)) propagation_result)
-by (eapply solver_propagation_drained_assuming_strong; eauto).
-all: unfold assumption_propagation_success; msat_manual_entailer_with ltac:(tauto).
-Qed.
 
 
-Lemma proof_of_solver_solve_which_implies_wit_10_split_goal_3 : solver_solve_which_implies_wit_10_split_goal_3.
-Proof.
-(LLM_pre_process ltac:(lia || int_auto));
-assert (Hcap : ms_cap propagation_result = ms_cap M_solver_solve_spec)
-by (unfold propagation_caller_frame in PreH4; intuition congruence);
-assert (Hreuse : solver_query_reuse M_solver_solve_spec propagation_result)
-by (intro Hentry; exact ((proj1 PreH5) (PreH2 Hentry)));
-pose proof PreH3 as (Hpending & Hprop);
-assert (Hstrong : msolver_inv_assuming_strong n_solver_solve_spec F_solver_solve_spec A_arr_solver_solve_spec (assumption_prefix raw (k+1)) propagation_result)
-by (eapply solver_propagation_drained_assuming_strong; eauto).
-all: unfold assumption_propagation_success; msat_manual_entailer_with ltac:(tauto).
-Qed.
+
+
+
 
 
 Lemma proof_of_solver_solve_which_implies_wit_10 : solver_solve_which_implies_wit_10.
 Proof.
-aggressive_pre_process.
-- Goal_apply (proof_of_solver_solve_which_implies_wit_10_split_goal_1 M_solver_solve_spec A_arr_solver_solve_spec F_solver_solve_spec n_solver_solve_spec raw k Mdecide propagation_result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7).
-- Goal_apply (proof_of_solver_solve_which_implies_wit_10_split_goal_2 M_solver_solve_spec A_arr_solver_solve_spec F_solver_solve_spec n_solver_solve_spec raw k Mdecide propagation_result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7).
-- Goal_apply (proof_of_solver_solve_which_implies_wit_10_split_goal_3 M_solver_solve_spec A_arr_solver_solve_spec F_solver_solve_spec n_solver_solve_spec raw k Mdecide propagation_result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7).
+  unfold solver_solve_which_implies_wit_10; left.
+  intros solve_wl n F A_arr Mentry.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcap : ms_cap propagation_result = ms_cap Mentry)
+    by (unfold propagation_caller_frame in PreH4; intuition congruence).
+  assert (Hreuse : solver_query_reuse Mentry propagation_result)
+    by (intro Hentry; exact ((proj1 PreH5) (PreH2 Hentry))).
+  pose proof PreH3 as (Hpending & Hprop).
+  assert (Hstrong : msolver_inv_assuming_strong n F A_arr
+    (assumption_prefix raw (k+1)) propagation_result)
+    by (eapply solver_propagation_drained_assuming_strong; eauto).
+  Exists propagation_result.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial;
+    unfold assumption_propagation_success; tauto].
 Qed.
 
 

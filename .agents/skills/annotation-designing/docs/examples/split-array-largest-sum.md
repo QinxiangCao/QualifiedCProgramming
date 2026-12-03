@@ -1,12 +1,6 @@
-# `split_array_largest_sum` 二分教学例子
+# 分段最大和的最小值
 
-这个目录放置 `split_array_largest_sum` 的 annotation 正例，用于指导 agent 处理“二分答案 + check 判定函数”的 direct proof。配套 C 例子是：
-
-- `split_array_largest_sum.c`
-- 正式来源：`QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c`
-- formal 定义来源：`Rocq/examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum_lib.v`
-
-遇到相似 case 时，优先学习这里的规格拆分和 invariant 形状，不要把它当作可机械复制的 proof 脚本。
+审查时以[当前 C 接口](../../../../../QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c)和[Rocq 定义](../../../../../Rocq/examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum_lib.v)为准。[教学快照](split_array_largest_sum.c)保留旧接口。
 
 ## 适用模式
 
@@ -25,42 +19,11 @@
 
 ## 为什么选择这些谓词
 
-### `PrefixSplitState` 定义
+### 分段、可行性与进度
 
-`check` 顺序扫描数组，维护：
+`SplitFeasible(l,m,cap)` 表示存在恰好 m 个非空连续段，依序拼回 l，且最大段和不超过 cap。`SplitInfeasible` 是它的否定。用 0/1 的返回值域和两个分支把判定结果连到实际返回值。
 
-- 已处理前缀长度 `i`
-- 当前已经使用的段数 `cnt`
-- 当前段的和 `cur`
-- 所有已形成的段都不超过 `cap`
-
-`PrefixSplitState(l, cap, i, cnt, cur)` 不是一份 Rocq 版 `check` 程序；它是扫描到前缀 `i` 时已经形成的数学状态。C 循环 invariant 把局部变量与这个性质绑定：
-
-```c
-arr == arr@pre && n == n@pre && m == m@pre && cap == cap@pre &&
-0 <= i && i <= n &&
-1 <= cnt && cnt <= i + 1 &&
-0 <= cur && cur <= cap &&
-PrefixSplitState(l, cap, i, cnt, cur)
-```
-
-这样每个 loop step 只需要证明“读入下一个元素后，前缀性质保持”，而不是证明 C 和某个 Rocq 递归解释器同步运行。
-
-### `CanSplit` / `CannotSplit` 定义
-
-`check` 函数的对外规格不应该暴露内部扫描细节。它只需要告诉调用方：
-
-- 返回 `1` 时，`cap` 足够大，可以把列表分成不超过 `m` 段。
-- 返回 `0` 时，`cap` 不足以完成这种划分。
-
-对应 annotation 是：
-
-```c
-(__return == 1 => CanSplit(l, m, cap)) &&
-(__return == 0 => CannotSplit(l, m, cap))
-```
-
-这让主循环可以把 `check(mid)` 的结果转化成二分边界更新依据。`check` 的内部 invariant 证明 `PrefixSplitState`，函数 `Ensure` 再把它封装成 `CanSplit` / `CannotSplit`。
+内部循环使用 `SplitProgress(sublist(0,i,l), cap, cnt, cur)`。在满足上限的前缀分段中，先取最少段数，再取最小末段和；空前缀的计数按接口记为 1。旧 `PrefixSplitState` 按贪心扫描分支递推，`CanSplit` 和 `CannotSplit` 建在其上。复用旧证明时需使用库中带输入条件的桥接引理。
 
 ### `PartitionMaxSegmentSum` / `MinimizedMaxSegmentSum` 定义
 
@@ -93,7 +56,7 @@ MinimizedMaxSegmentSum(l, m, res)
 
 这里的 `res` 是数学答案，不是程序变量。这个 existential 是二分循环的核心桥梁：
 
-- 初始化时，由函数 `Require` 提供某个 `ans` 满足 `MinimizedMaxSegmentSum(l, m, ans)`，并且 `0 <= ans <= 1000000000`。
+- 当前示例在函数 `Require` 中给出最优值 witness。新规格可由 `1 <= m <= n` 建立非空有限划分，再用总和界推出答案范围，以此初始化 invariant；避免要求调用者先解出答案。
 - 循环保持时，`res` 继续代表同一个数学答案；只证明边界更新后仍有 `left <= res <= right`。
 - 循环退出时，`left == right` 与 `left <= res <= right` 推出返回值就是 `res`，从而满足 `MinimizedMaxSegmentSum(l, m, __return)`。
 
@@ -103,8 +66,8 @@ MinimizedMaxSegmentSum(l, m, res)
 
 `check(mid)` 的返回值只说明候选值 `mid` 的可行性，主循环还需要 helper lemma 把它连接到最优答案 `res`：
 
-- `CanSplit(l, m, mid)` 与 `MinimizedMaxSegmentSum(l, m, res)` 推出 `res <= mid`。因此 `ok == 1` 时可令 `right = mid`。
-- `CannotSplit(l, m, mid)` 与 `MinimizedMaxSegmentSum(l, m, res)` 推出 `mid < res`。因此 `ok == 0` 时可令 `left = mid + 1`。
+- `SplitFeasible(l, m, mid)` 与 `MinimizedMaxSegmentSum(l, m, res)` 推出 `res <= mid`。因此 `ok == 1` 时可令 `right = mid`。
+- `SplitInfeasible(l, m, mid)` 与 `MinimizedMaxSegmentSum(l, m, res)` 推出 `mid < res`。因此 `ok == 0` 时可令 `left = mid + 1`。
 
 在当前 `formal_case_lib` 或后续 `group_worker_lib` helper 中，这个连接由类似下面的 lemma 承担：
 
@@ -116,7 +79,7 @@ MinimizedMaxSegmentSum(l, m, res)
 annotation 中不需要把这些证明塞进 C 断言；它只要保留足够的纯事实和空间资源，让 VC 能调用这些 lemma：
 
 - `MinimizedMaxSegmentSum(l, m, res)`
-- `CanSplit(l, m, mid)` 或 `CannotSplit(l, m, mid)`
+- `SplitFeasible(l, m, mid)` 或 `SplitInfeasible(l, m, mid)`
 - `1 <= m <= n`
 - 元素非负性
 - `left <= res <= right`

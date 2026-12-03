@@ -16,33 +16,21 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  assumption.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (unknown_prefix_summary_unknown_step__prefix_scan
-           n_pre known_questions q unknown only); try lia.
+           n known_questions q unknown only); try lia.
   - exact PreH17.
   - unfold KnownFlagsBridge in PreH18.
     destruct PreH18 as [_ Hbridge].
@@ -62,7 +50,7 @@ Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (unknown_prefix_summary_known_step__prefix_scan
-           n_pre known_questions q unknown only); try lia.
+           n known_questions q unknown only); try lia.
   - exact PreH17.
   - unfold KnownFlagsBridge in PreH18.
     destruct PreH18 as [_ Hbridge].
@@ -81,14 +69,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (q = n_pre + 1) by lia.
+  assert (q = n + 1) by lia.
   subst q.
   Exists (@nil Z) (@nil Z).
   unfold ResultPrefix.
   split_pure_spatial.
   - sep_apply_l_atomic
-      (CharArray.undef_full_to_undef_seg res_pre (m_pre + 1)).
-    rewrite (CharArray.full_empty res_pre 0).
+      (CharArray.undef_full_to_undef_seg res (m + 1)).
+    rewrite (CharArray.full_empty res 0).
     cancel.
     split_pure_spatial.
     + cancel.
@@ -106,7 +94,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (app out_2 (cons 1 nil)) (app result_bytes_2 (cons 49 nil)).
+  Exists (app out (cons 1 nil)) (app result_bytes (cons 49 nil)).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -118,7 +106,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (app out_2 (cons 1 nil)) (app result_bytes_2 (cons 49 nil)).
+  Exists (app out (cons 1 nil)) (app result_bytes (cons 49 nil)).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -130,14 +118,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_3 : solver_entail_wit_4_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (app out_2 (cons 0 nil)) (app result_bytes_2 (cons 48 nil)).
+  Exists (app out (cons 0 nil)) (app result_bytes (cons 48 nil)).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
     apply (result_prefix_reject_many_unknown__result_steps
-      n_pre missing known_questions i out_2 result_bytes_2 unknown only).
+      n missing known_questions i out result_bytes unknown only).
     + lia.
     + lia.
     + exact PreH18.
@@ -147,14 +135,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_4 : solver_entail_wit_4_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (app out_2 (cons 0 nil)) (app result_bytes_2 (cons 48 nil)).
+  Exists (app out (cons 0 nil)) (app result_bytes (cons 48 nil)).
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
     apply (result_prefix_reject_other__result_steps
-      n_pre missing known_questions i out_2 result_bytes_2 unknown only).
+      n missing known_questions i out result_bytes unknown only).
     + lia.
     + exact PreH2.
     + exact PreH1.
@@ -165,17 +153,17 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = m_pre) by lia.
+  assert (Hi : i = m) by lia.
   subst i.
   pose proof
     (result_prefix_finish__final_result
-       n_pre missing known_questions m_pre out_2 result_bytes_2
+       n missing known_questions m out result_bytes
        PreH9 PreH17) as [Hspec Hbridge].
-  Exists (result_bytes_2 ++ 0 :: nil) out_2.
+  Exists out (result_bytes ++ 0 :: nil).
   split_pure_spatial.
   - rewrite CharArray.undef_seg_empty.
     cancel.
-    cancel (IntArray.full a_pre m_pre missing).
+    cancel (IntArray.full a m missing).
     cancel emp.
   - split_pures.
     + dump_pre_spatial. exact Hspec.

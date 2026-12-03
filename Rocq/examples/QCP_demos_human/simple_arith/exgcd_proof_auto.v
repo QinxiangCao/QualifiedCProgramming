@@ -51,19 +51,10 @@ Proof. Admitted.
 Lemma proof_of_exgcd_safety_wit_20 : exgcd_safety_wit_20.
 Proof. Admitted.
 
-Lemma proof_of_exgcd_partial_solve_wit_1_pure : exgcd_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_exgcd_partial_solve_wit_1 : exgcd_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_exgcd_partial_solve_wit_2_pure : exgcd_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_exgcd_partial_solve_wit_2 : exgcd_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_exgcd_partial_solve_wit_3_pure : exgcd_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_exgcd_partial_solve_wit_3 : exgcd_partial_solve_wit_3.

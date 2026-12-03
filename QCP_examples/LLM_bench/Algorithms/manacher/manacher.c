@@ -1,3 +1,5 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_lib */
 #include "string.h"
 
 /*@ Extern Coq

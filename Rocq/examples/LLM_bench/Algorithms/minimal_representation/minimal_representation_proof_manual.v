@@ -81,22 +81,22 @@ Local Opaque IntArray.full IntArray.seg IntArray.undef_full IntArray.undef_seg.
 Lemma proof_of_minimal_representation_entail_wit_1_split_goal_spatial : minimal_representation_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&("b")) (2 * n_pre) 2000).
+  sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&("b")) (2 * n) 2000).
   { dump_pre_spatial; lia. }
-  sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&("b")) 0 (2 * n_pre)).
+  sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&("b")) 0 (2 * n)).
   repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r.
-  replace (2 * n_pre - 0) with (2 * n_pre) by lia.
-  cancel (IntArray.undef_seg (&("b")) (2 * n_pre) 2000).
+  replace (2 * n - 0) with (2 * n) by lia.
+  cancel (IntArray.undef_seg (&("b")) (2 * n) 2000).
   change (sublist 0 0 l) with (@nil Z).
-  replace (n_pre + 0) with n_pre by lia.
+  replace (n + 0) with n by lia.
   sep_apply_l_atomic
-    (IntArray.undef_full_split_to_undef_seg (&("b")) n_pre (2 * n_pre)).
+    (IntArray.undef_full_split_to_undef_seg (&("b")) n (2 * n)).
   - dump_pre_spatial.
     lia.
-  - rewrite (IntArray.seg_empty (&("b")) n_pre n_pre).
+  - rewrite (IntArray.seg_empty (&("b")) n n).
     split_pure_spatial.
-    + cancel (IntArray.undef_seg (&("b")) 0 n_pre).
-      cancel (IntArray.undef_seg (&("b")) n_pre (2 * n_pre)).
+    + cancel (IntArray.undef_seg (&("b")) 0 n).
+      cancel (IntArray.undef_seg (&("b")) n (2 * n)).
     + dump_pre_spatial.
       lia.
 Qed.
@@ -123,8 +123,8 @@ Proof.
     rewrite (sublist_single 0 p l) by lia.
     reflexivity.
   }
-  replace (n_pre + (p + 1)) with ((n_pre + p) + 1) by lia.
-  cancel (IntArray.seg (&("b")) n_pre ((n_pre + p) + 1)
+  replace (n + (p + 1)) with ((n + p) + 1) by lia.
+  cancel (IntArray.seg (&("b")) n ((n + p) + 1)
     (sublist 0 p l ++ Znth p l 0 :: nil)).
 Qed.
 
@@ -152,17 +152,17 @@ Qed.
 Lemma proof_of_minimal_representation_entail_wit_3 : minimal_representation_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hp : p = n_pre) by lia. subst p.
-  rewrite (sublist_self l n_pre) by exact (eq_sym PreH4).
-  replace (n_pre + n_pre) with (2 * n_pre) by lia.
+  assert (Hp : p = n) by lia. subst p.
+  rewrite (sublist_self l n) by exact (eq_sym PreH4).
+  replace (n + n) with (2 * n) by lia.
   pose proof (MRCandidateState_initial__candidate_boundaries
     l best ltac:(lia) PreH9) as Hstate.
   Left.
   sep_apply_l_atomic
-    (IntArray.seg_merge_to_full (&("b")) 0 n_pre (2 * n_pre) l l).
+    (IntArray.seg_merge_to_full (&("b")) 0 n (2 * n) l l).
   - dump_pre_spatial; lia.
   - replace ((&("b")) + 0 * sizeof (INT)) with (&("b")) by lia.
-    replace (2 * n_pre - 0) with (2 * n_pre) by lia.
+    replace (2 * n - 0) with (2 * n) by lia.
     repeat rewrite IntArray.undef_seg_empty.
     split_pure_spatial.
     + cancel.
@@ -233,9 +233,9 @@ Proof.
   }
   Right.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-    cancel (IntArray.full (&("b")) (2 * n_pre) (l ++ l)).
-    cancel (IntArray.undef_full out_pre n_pre). try cancel.
+  - cancel (IntArray.full a n l).
+    cancel (IntArray.full (&("b")) (2 * n) (l ++ l)).
+    cancel (IntArray.undef_full out n). try cancel.
   - split_pures;
       dump_pre_spatial;
       try lia;
@@ -261,9 +261,9 @@ Proof.
   }
   Right.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-    cancel (IntArray.full (&("b")) (2 * n_pre) (l ++ l)).
-    cancel (IntArray.undef_full out_pre n_pre). try cancel.
+  - cancel (IntArray.full a n l).
+    cancel (IntArray.full (&("b")) (2 * n) (l ++ l)).
+    cancel (IntArray.undef_full out n). try cancel.
   - split_pures;
       dump_pre_spatial;
       try lia;
@@ -287,9 +287,9 @@ Proof.
   }
   Left.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-    cancel (IntArray.full (&("b")) (2 * n_pre) (l ++ l)).
-    cancel (IntArray.undef_full out_pre n_pre). try cancel.
+  - cancel (IntArray.full a n l).
+    cancel (IntArray.full (&("b")) (2 * n) (l ++ l)).
+    cancel (IntArray.undef_full out n). try cancel.
   - split_pures;
       dump_pre_spatial;
       try lia;
@@ -315,9 +315,9 @@ Proof.
   }
   Left.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-    cancel (IntArray.full (&("b")) (2 * n_pre) (l ++ l)).
-    cancel (IntArray.undef_full out_pre n_pre). try cancel.
+  - cancel (IntArray.full a n l).
+    cancel (IntArray.full (&("b")) (2 * n) (l ++ l)).
+    cancel (IntArray.undef_full out n). try cancel.
   - split_pures;
       dump_pre_spatial;
       try lia;
@@ -438,14 +438,14 @@ Lemma proof_of_minimal_representation_entail_wit_10 : minimal_representation_ent
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   assert (Hstart : MRValidStart l best) by (unfold MRValidStart; lia).
-  assert (Hk : k = n_pre) by lia. subst k.
-  rewrite (IntArray.undef_seg_empty out_pre n_pre).
-  rewrite (sublist_self (MRRotation l best) n_pre) by
+  assert (Hk : k = n) by lia. subst k.
+  rewrite (IntArray.undef_seg_empty out n).
+  rewrite (sublist_self (MRRotation l best) n) by
     (rewrite (MRRotation_Zlength__output_finalization l best Hstart); lia).
-  sep_apply (IntArray.seg_to_full out_pre 0 n_pre (MRRotation l best)).
-  sep_apply (IntArray.full_to_undef_full (&("b")) (2 * n_pre) (l ++ l)).
-  sep_apply (IntArray.undef_full_to_undef_seg (&("b")) (2 * n_pre)).
-  sep_apply (IntArray.undef_seg_merge_to_undef_full (&("b")) 0 (2 * n_pre) 2000); try lia.
+  sep_apply (IntArray.seg_to_full out 0 n (MRRotation l best)).
+  sep_apply (IntArray.full_to_undef_full (&("b")) (2 * n) (l ++ l)).
+  sep_apply (IntArray.undef_full_to_undef_seg (&("b")) (2 * n)).
+  sep_apply (IntArray.undef_seg_merge_to_undef_full (&("b")) 0 (2 * n) 2000); try lia.
   repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r.
-  repeat rewrite Z.sub_0_r. entailer!.
+  repeat rewrite Z.sub_0_r. (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]).
 Qed.

@@ -256,6 +256,23 @@ Definition bool_array_strategy13 :=
       ((BoolArray.full p n l))
       ).
 
+Definition bool_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((BoolArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((BoolArray.undef_full p n))
+    ).
+
 Definition bool_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type bool_array_Strategy_Correct.
   Axiom bool_array_strategy9_correctness : bool_array_strategy9.
   Axiom bool_array_strategy10_correctness : bool_array_strategy10.
   Axiom bool_array_strategy13_correctness : bool_array_strategy13.
+  Axiom bool_array_strategy104_correctness : bool_array_strategy104.
   Axiom bool_array_strategy2_correctness : bool_array_strategy2.
   Axiom bool_array_strategy11_correctness : bool_array_strategy11.
   Axiom bool_array_strategy31_correctness : bool_array_strategy31.

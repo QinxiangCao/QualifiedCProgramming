@@ -7,9 +7,9 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_comp
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_proof_manual
 
 def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_goal.VC_Correct where
-  proof_of_solver_safety_wit_1 := proof_of_solver_safety_wit_1
-  proof_of_solver_safety_wit_2 := proof_of_solver_safety_wit_2
-  proof_of_solver_return_wit_1 := proof_of_solver_return_wit_1
-  proof_of_solver_return_wit_2 := proof_of_solver_return_wit_2
+  proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_proof_auto.proof_of_solver_safety_wit_1
+  proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_proof_auto.proof_of_solver_safety_wit_2
+  proof_of_solver_return_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_proof_manual.proof_of_solver_return_wit_1
+  proof_of_solver_return_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_proof_manual.proof_of_solver_return_wit_2
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_goal_check

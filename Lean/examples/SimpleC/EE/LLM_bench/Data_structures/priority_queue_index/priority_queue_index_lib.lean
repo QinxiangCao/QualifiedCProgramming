@@ -13,7 +13,7 @@ open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.Separa
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 structure multiset (A : Type) where
   Build_multiset ::

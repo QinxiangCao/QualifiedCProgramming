@@ -10,120 +10,104 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_addmul -----*)
 
 Definition mpz_addmul_return_wit_1 :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
-  (store_Z rop_pre (old + (z1 * z2 ) ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) (retval: Z)  (PreH1 : (retval <> 0)),
+  (store_Z rop (old + (z1 * z2 ) ) )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 |--
-  (store_Z rop_pre (old + (z1 * z2 ) ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  (store_Z rop (old + (z1 * z2 ) ) )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 .
 
 Definition mpz_addmul_partial_solve_wit_1 :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z),
-  (store_Z rop_pre old )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) ,
+  (store_Z rop old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 |--
-  (store_Z rop_pre old )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  (store_Z rop old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 .
 
 Definition mpz_addmul_partial_solve_wit_2 :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) (retval: Z)  (PreH1 : (retval <> 0)),
   ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z rop_pre old )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z rop old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 |--
   “ (retval <> 0) ”
   &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z rop_pre old )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z rop old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 .
 
 Definition mpz_addmul_partial_solve_wit_3 :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) (retval: Z)  (PreH1 : (retval <> 0)),
   (store_Z retval 0 )
-  **  (store_Z rop_pre old )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z rop old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 |--
   “ (retval <> 0) ”
   &&  (store_Z retval 0 )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
-  **  (store_Z rop_pre old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
+  **  (store_Z rop old )
 .
 
-Definition mpz_addmul_partial_solve_wit_4_pure :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
+Definition mpz_addmul_partial_solve_wit_4 :=
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) (retval: Z)  (PreH1 : (retval <> 0)),
   (store_Z retval (z1 * z2 ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
-  **  ((( &( "t" ) )) # Ptr  |-> retval)
-  **  ((( &( "rop" ) )) # Ptr  |-> rop_pre)
-  **  ((( &( "op1" ) )) # Ptr  |-> op1_pre)
-  **  ((( &( "op2" ) )) # Ptr  |-> op2_pre)
-  **  (store_Z rop_pre old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
+  **  (store_Z rop old )
 |--
-  “ (rop_pre = rop_pre) ”
-.
-
-Definition mpz_addmul_partial_solve_wit_4_aux :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
-  (store_Z retval (z1 * z2 ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
-  **  (store_Z rop_pre old )
-|--
-  “ (rop_pre = rop_pre) ”
+  “ (rop = rop) ”
   &&  “ (retval <> 0) ”
-  &&  (store_Z rop_pre old )
+  &&  (store_Z rop old )
   **  (store_Z retval (z1 * z2 ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 .
-
-Definition mpz_addmul_partial_solve_wit_4 := mpz_addmul_partial_solve_wit_4_pure -> mpz_addmul_partial_solve_wit_4_aux.
 
 Definition mpz_addmul_partial_solve_wit_5 :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
-  (store_Z rop_pre (old + (z1 * z2 ) ) )
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) (retval: Z)  (PreH1 : (retval <> 0)),
+  (store_Z rop (old + (z1 * z2 ) ) )
   **  (store_Z retval (z1 * z2 ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 |--
   “ (retval <> 0) ”
   &&  (store_Z retval (z1 * z2 ) )
-  **  (store_Z rop_pre (old + (z1 * z2 ) ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z rop (old + (z1 * z2 ) ) )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 .
 
 Definition mpz_addmul_partial_solve_wit_6 :=
-forall (z2: Z) (z1: Z) (old: Z) (rop_pre: Z) (op1_pre: Z) (op2_pre: Z) (retval: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval <> 0)),
+forall (old: Z) (z1: Z) (z2: Z) (rop: Z) (op1: Z) (op2: Z) (retval: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval <> 0)),
   ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z rop_pre (old + (z1 * z2 ) ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z rop (old + (z1 * z2 ) ) )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 |--
   “ (retval <> 0) ”
   &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z rop_pre (old + (z1 * z2 ) ) )
-  **  (store_Z op1_pre z1 )
-  **  (store_Z op2_pre z2 )
+  **  (store_Z rop (old + (z1 * z2 ) ) )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )
 .
 
 Module Type VC_Correct.
@@ -135,7 +119,6 @@ Axiom proof_of_mpz_addmul_return_wit_1 : mpz_addmul_return_wit_1.
 Axiom proof_of_mpz_addmul_partial_solve_wit_1 : mpz_addmul_partial_solve_wit_1.
 Axiom proof_of_mpz_addmul_partial_solve_wit_2 : mpz_addmul_partial_solve_wit_2.
 Axiom proof_of_mpz_addmul_partial_solve_wit_3 : mpz_addmul_partial_solve_wit_3.
-Axiom proof_of_mpz_addmul_partial_solve_wit_4_pure : mpz_addmul_partial_solve_wit_4_pure.
 Axiom proof_of_mpz_addmul_partial_solve_wit_4 : mpz_addmul_partial_solve_wit_4.
 Axiom proof_of_mpz_addmul_partial_solve_wit_5 : mpz_addmul_partial_solve_wit_5.
 Axiom proof_of_mpz_addmul_partial_solve_wit_6 : mpz_addmul_partial_solve_wit_6.

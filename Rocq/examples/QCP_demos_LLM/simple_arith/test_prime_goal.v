@@ -6,41 +6,41 @@ Local Open Scope sac.
 (*----- Function test_prime -----*)
 
 Definition test_prime_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (0 <= x_pre)) (PreH2 : (x_pre <= 1000000000)),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z)  (PreH1 : (0 <= x)) (PreH2 : (x <= 1000000000)),
+  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition test_prime_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
+  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition test_prime_safety_wit_3 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   ((( &( "d" ) )) # Int  |->_)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition test_prime_safety_wit_4 :=
-forall (x_pre: Z) (d: Z) (PreH1 : (d < x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= x_pre)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : (d < x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (d <> 0) ”
 .
 
 Definition test_prime_safety_wit_5 :=
-forall (x_pre: Z) (d: Z) (PreH1 : (d < x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= x_pre)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : (d < x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (0 <= INT_MAX) ”
@@ -48,8 +48,8 @@ forall (x_pre: Z) (d: Z) (PreH1 : (d < x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <=
 .
 
 Definition test_prime_safety_wit_6 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (0 <= INT_MAX) ”
@@ -57,8 +57,8 @@ forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : (d < x_pre)) 
 .
 
 Definition test_prime_safety_wit_7 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ ((d + 1 ) <= INT_MAX) ”
@@ -66,8 +66,8 @@ forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : (d < x_pre))
 .
 
 Definition test_prime_safety_wit_8 :=
-forall (x_pre: Z) (d: Z) (PreH1 : (d >= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= x_pre)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : (d >= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (1 <= INT_MAX) ”
@@ -76,150 +76,150 @@ forall (x_pre: Z) (d: Z) (PreH1 : (d >= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <
 
 Definition test_prime_entail_wit_1 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
   “ (2 <= 2) ”
-  &&  “ (2 <= x_pre) ”
-  &&  “ (2 <= x_pre) ”
-  &&  “ (x_pre <= 1000000000) ”
-  &&  “ ~((HasFactorBetween x_pre 2 2 )) ”
+  &&  “ (2 <= x) ”
+  &&  “ (2 <= x) ”
+  &&  “ (x <= 1000000000) ”
+  &&  “ ~((HasFactorBetween x 2 2 )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
-  “ ~((HasFactorBetween x_pre 2 2 )) ”
+  “ ~((HasFactorBetween x 2 2 )) ”
   &&  emp
 ).
 
 Definition test_prime_entail_wit_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
-  ~((HasFactorBetween x_pre 2 2 ))
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
+  ~((HasFactorBetween x 2 2 ))
 .
 
 Definition test_prime_entail_wit_2 :=
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
   “ (2 <= (d + 1 )) ”
-  &&  “ ((d + 1 ) <= x_pre) ”
-  &&  “ (2 <= x_pre) ”
-  &&  “ (x_pre <= 1000000000) ”
-  &&  “ ~((HasFactorBetween x_pre 2 (d + 1 ) )) ”
+  &&  “ ((d + 1 ) <= x) ”
+  &&  “ (2 <= x) ”
+  &&  “ (x <= 1000000000) ”
+  &&  “ ~((HasFactorBetween x 2 (d + 1 ) )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
-  “ ~((HasFactorBetween x_pre 2 (d + 1 ) )) ”
+  “ ~((HasFactorBetween x 2 (d + 1 ) )) ”
   &&  emp
 ).
 
 Definition test_prime_entail_wit_2_split_goal_1 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ~((HasFactorBetween x_pre 2 (d + 1 ) ))
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ~((HasFactorBetween x 2 (d + 1 ) ))
 .
 
 Definition test_prime_return_wit_1 :=
 (
-forall (x_pre: Z) (d: Z) (PreH1 : (d >= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= x_pre)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : (d >= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
   “ (1 = 1) ”
-  &&  “ (prime x_pre ) ”
+  &&  “ (prime x ) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (d: Z) (PreH1 : (d >= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= x_pre)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : (d >= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
-  “ (prime x_pre ) ”
+  “ (prime x ) ”
   &&  emp
 ).
 
 Definition test_prime_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (d: Z) (PreH1 : (d >= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= x_pre)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  (prime x_pre )
+forall (x: Z) (d: Z)  (PreH1 : (d >= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  (prime x )
 .
 
 Definition test_prime_return_wit_2 :=
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
   “ (0 = 0) ”
-  &&  “ ~((prime x_pre )) ”
+  &&  “ ~((prime x )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
-  “ ~((prime x_pre )) ”
+  “ ~((prime x )) ”
   &&  emp
 ).
 
 Definition test_prime_return_wit_2_split_goal_1 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : (d < x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= x_pre)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ~((prime x_pre ))
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ~((prime x ))
 .
 
 Definition test_prime_return_wit_3 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
   “ (0 = 0) ”
-  &&  “ ~((prime x_pre )) ”
+  &&  “ ~((prime x )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
-  “ ~((prime x_pre )) ”
+  “ ~((prime x )) ”
   &&  emp
 ).
 
 Definition test_prime_return_wit_3_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
-  ~((prime x_pre ))
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
+  ~((prime x ))
 .
 
 (*----- Function test_prime_sqrt -----*)
 
 Definition test_prime_sqrt_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (0 <= x_pre)) (PreH2 : (x_pre <= 1000000000)),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z)  (PreH1 : (0 <= x)) (PreH2 : (x <= 1000000000)),
+  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition test_prime_sqrt_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
+  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition test_prime_sqrt_safety_wit_3 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   ((( &( "d" ) )) # Int  |->_)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition test_prime_sqrt_safety_wit_4 :=
-forall (x_pre: Z) (d: Z) (PreH1 : (2 <= d)) (PreH2 : (d <= 31624)) (PreH3 : (2 <= x_pre)) (PreH4 : (x_pre <= 1000000000)) (PreH5 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : (2 <= d)) (PreH2 : (d <= 31624)) (PreH3 : (2 <= x)) (PreH4 : (x <= 1000000000)) (PreH5 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ ((d * d ) <= INT_MAX) ”
@@ -227,16 +227,16 @@ forall (x_pre: Z) (d: Z) (PreH1 : (2 <= d)) (PreH2 : (d <= 31624)) (PreH3 : (2 <
 .
 
 Definition test_prime_sqrt_safety_wit_5 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) <= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((d * d ) <= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (d <> 0) ”
 .
 
 Definition test_prime_sqrt_safety_wit_6 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) <= x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((d * d ) <= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (0 <= INT_MAX) ”
@@ -244,8 +244,8 @@ forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) <= x_pre)) (PreH2 : (2 <= d)) (PreH3
 .
 
 Definition test_prime_sqrt_safety_wit_7 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (0 <= INT_MAX) ”
@@ -253,8 +253,8 @@ forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : ((d * d ) <= 
 .
 
 Definition test_prime_sqrt_safety_wit_8 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ ((d + 1 ) <= INT_MAX) ”
@@ -262,8 +262,8 @@ forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : ((d * d ) <=
 .
 
 Definition test_prime_sqrt_safety_wit_9 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) > x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  ((( &( "x" ) )) # UInt  |-> x_pre)
+forall (x: Z) (d: Z)  (PreH1 : ((d * d ) > x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  ((( &( "x" ) )) # UInt  |-> x)
   **  ((( &( "d" ) )) # Int  |-> d)
 |--
   “ (1 <= INT_MAX) ”
@@ -272,118 +272,118 @@ forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) > x_pre)) (PreH2 : (2 <= d)) (PreH3 
 
 Definition test_prime_sqrt_entail_wit_1 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
   “ (2 <= 2) ”
   &&  “ (2 <= 31624) ”
-  &&  “ (2 <= x_pre) ”
-  &&  “ (x_pre <= 1000000000) ”
-  &&  “ ~((HasFactorBetween x_pre 2 2 )) ”
+  &&  “ (2 <= x) ”
+  &&  “ (x <= 1000000000) ”
+  &&  “ ~((HasFactorBetween x 2 2 )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
-  “ ~((HasFactorBetween x_pre 2 2 )) ”
+  “ ~((HasFactorBetween x 2 2 )) ”
   &&  emp
 ).
 
 Definition test_prime_sqrt_entail_wit_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
-  ~((HasFactorBetween x_pre 2 2 ))
+forall (x: Z)  (PreH1 : (x >= 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
+  ~((HasFactorBetween x 2 2 ))
 .
 
 Definition test_prime_sqrt_entail_wit_2 :=
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
   “ (2 <= (d + 1 )) ”
   &&  “ ((d + 1 ) <= 31624) ”
-  &&  “ (2 <= x_pre) ”
-  &&  “ (x_pre <= 1000000000) ”
-  &&  “ ~((HasFactorBetween x_pre 2 (d + 1 ) )) ”
+  &&  “ (2 <= x) ”
+  &&  “ (x <= 1000000000) ”
+  &&  “ ~((HasFactorBetween x 2 (d + 1 ) )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
-  “ ~((HasFactorBetween x_pre 2 (d + 1 ) )) ”
+  “ ~((HasFactorBetween x 2 (d + 1 ) )) ”
   &&  emp
 ).
 
 Definition test_prime_sqrt_entail_wit_2_split_goal_1 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ~((HasFactorBetween x_pre 2 (d + 1 ) ))
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ~((HasFactorBetween x 2 (d + 1 ) ))
 .
 
 Definition test_prime_sqrt_return_wit_1 :=
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) > x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((d * d ) > x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
   “ (1 = 1) ”
-  &&  “ (prime x_pre ) ”
+  &&  “ (prime x ) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) > x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((d * d ) > x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
-  “ (prime x_pre ) ”
+  “ (prime x ) ”
   &&  emp
 ).
 
 Definition test_prime_sqrt_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((d * d ) > x_pre)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x_pre)) (PreH5 : (x_pre <= 1000000000)) (PreH6 : ~((HasFactorBetween x_pre 2 d ))),
-  (prime x_pre )
+forall (x: Z) (d: Z)  (PreH1 : ((d * d ) > x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ~((HasFactorBetween x 2 d ))),
+  (prime x )
 .
 
 Definition test_prime_sqrt_return_wit_2 :=
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
   “ (0 = 0) ”
-  &&  “ ~((prime x_pre )) ”
+  &&  “ ~((prime x )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
   TT && emp 
 |--
-  “ ~((prime x_pre )) ”
+  “ ~((prime x )) ”
   &&  emp
 ).
 
 Definition test_prime_sqrt_return_wit_2_split_goal_1 :=
-forall (x_pre: Z) (d: Z) (PreH1 : ((x_pre % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x_pre)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x_pre)) (PreH6 : (x_pre <= 1000000000)) (PreH7 : ~((HasFactorBetween x_pre 2 d ))),
-  ~((prime x_pre ))
+forall (x: Z) (d: Z)  (PreH1 : ((x % ( d ) ) = 0)) (PreH2 : ((d * d ) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ~((HasFactorBetween x 2 d ))),
+  ~((prime x ))
 .
 
 Definition test_prime_sqrt_return_wit_3 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
   “ (0 = 0) ”
-  &&  “ ~((prime x_pre )) ”
+  &&  “ ~((prime x )) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
   TT && emp 
 |--
-  “ ~((prime x_pre )) ”
+  “ ~((prime x )) ”
   &&  emp
 ).
 
 Definition test_prime_sqrt_return_wit_3_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 2)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 1000000000)),
-  ~((prime x_pre ))
+forall (x: Z)  (PreH1 : (x < 2)) (PreH2 : (0 <= x)) (PreH3 : (x <= 1000000000)),
+  ~((prime x ))
 .
 
 Module Type VC_Correct.

@@ -34,42 +34,42 @@ Proof.
         split_pure_spatial.
         * cancel.
         * split_pures. dump_pre_spatial. rewrite Zlength_cons. lia. }
-  assert (Hfull : forall (x n : Z),
-            0 <= n ->
-            IntArray.full_shape x n
-            |-- EX l, “ Zlength l = n ” && IntArray.full x n l).
+  assert (Hfull : forall (x local_n : Z),
+            0 <= local_n ->
+            IntArray.full_shape x local_n
+            |-- EX l, “ Zlength l = local_n ” && IntArray.full x local_n l).
   { clear - Hseg.
-    intros x n Hn.
-    sep_apply_l_atomic (IntArray.full_shape_to_seg_shape x n).
-    sep_apply_l_atomic (Hseg (Z.to_nat n) x 0 n).
+    intros x local_n Hn.
+    sep_apply_l_atomic (IntArray.full_shape_to_seg_shape x local_n).
+    sep_apply_l_atomic (Hseg (Z.to_nat local_n) x 0 local_n).
     - dump_pre_spatial. lia.
     - Intros l.
       Exists l.
-      sep_apply_l_atomic (IntArray.seg_to_full x 0 n l).
+      sep_apply_l_atomic (IntArray.seg_to_full x 0 local_n l).
       replace (x + 0 * sizeof ( INT )) with x by lia.
-      replace (n - 0) with n by lia.
+      replace (local_n - 0) with local_n by lia.
       split_pure_spatial.
       + cancel.
       + split_pures. dump_pre_spatial. lia. }
-  sep_apply_l_atomic (Hfull head_pre (n_pre + 1)).
+  sep_apply_l_atomic (Hfull head (n + 1)).
   - dump_pre_spatial. lia.
   - Intros hs.
-    sep_apply_l_atomic (Hfull nxt_pre (2 * m_pre)).
+    sep_apply_l_atomic (Hfull nxt (2 * m)).
     + dump_pre_spatial. pose proof (Zlength_nonneg comments). lia.
     + Intros ns.
-      sep_apply_l_atomic (Hfull to_pre (2 * m_pre)).
+      sep_apply_l_atomic (Hfull to (2 * m)).
       * dump_pre_spatial. pose proof (Zlength_nonneg comments). lia.
       * Intros ts.
-        sep_apply_l_atomic (Hfull wt_pre (2 * m_pre)).
+        sep_apply_l_atomic (Hfull wt (2 * m)).
         -- dump_pre_spatial. pose proof (Zlength_nonneg comments). lia.
         -- Intros ws.
-           sep_apply_l_atomic (Hfull color_pre (n_pre + 1)).
+           sep_apply_l_atomic (Hfull color (n + 1)).
            ++ dump_pre_spatial. lia.
            ++ Intros cs.
-              sep_apply_l_atomic (Hfull stack__pre (n_pre + 1)).
+              sep_apply_l_atomic (Hfull stack_ (n + 1)).
               ** dump_pre_spatial. lia.
               ** Intros ks.
-                 Exists ks cs ws ts ns hs.
+                 Exists hs ns ts ws cs ks.
                  split_pure_spatial.
                  --- do 9 cancel.
                  --- split_pures; dump_pre_spatial;
@@ -85,21 +85,16 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold HeadsInitialised in *.
-  intros i Hi.
-  destruct (Z.eq_dec i v) as [-> | Hne].
-  - rewrite Znth_replace_Znth_Same by lia.
-    reflexivity.
-  - rewrite Znth_replace_Znth_Diff by lia.
-    apply PreH19.
-    lia.
+  unfold HeadsInitialised in *. intros j Hj.
+  destruct (Z.eq_dec j v) as [Heq | Hneq].
+  - subst j. rewrite Znth_replace_Znth_Same by lia. reflexivity.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH19. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite Zlength_replace_Znth.
-  lia.
+  rewrite Zlength_replace_Znth__forward_star_build_step. assumption.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
@@ -112,13 +107,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ForwardStarRanges.
-  split.
-  - intros u Hu.
-    rewrite PreH19 by lia.
-    lia.
-  - intros e He.
-    lia.
+  unfold ForwardStarRanges. split.
+  - intros u Hu. unfold HeadsInitialised in PreH19. rewrite PreH19 by lia. lia.
+  - intros e He. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
@@ -142,10 +133,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH10 q H) as Hmeta.
-  destruct Hmeta as [[[Hbounds Hsrc] Htgt] Hkind].
-  rewrite Hsrc, Htgt, Hkind.
-  intuition (auto with *).
+  specialize (PreH10 q). intuition congruence.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
@@ -164,8 +152,8 @@ Proof.
   unfold ForwardStar in PreH14.
   destruct PreH14 as [Hhs [Hns [Hts [Hws Hstar]]]].
   pose proof (PreH10 i ltac:(lia)) as Hi.
-  assert (Hsrc : 1 <= Znth i comment_sources 0 <= n_pre) by tauto.
-  assert (Hdst : 1 <= Znth i comment_targets 0 <= n_pre) by tauto.
+  assert (Hsrc : 1 <= Znth i comment_sources 0 <= n) by tauto.
+  assert (Hdst : 1 <= Znth i comment_targets 0 <= n) by tauto.
   assert (Hneq : Znth i comment_sources 0 <> Znth i comment_targets 0) by tauto.
   assert (Hkind : Znth i comment_kinds 0 = 0 \/ Znth i comment_kinds 0 = 1) by tauto.
   split.
@@ -197,9 +185,9 @@ Proof.
           Znth (2 * i)
             (replace_Znth (2 * i + 1)
               (Znth (Znth i comment_targets 0)
-                (replace_Znth (Znth i comment_sources 0) (2 * i) hs_2) 0)
-              (replace_Znth (2 * i) (Znth (Znth i comment_sources 0) hs_2 0) ns_2)) 0 =
-          Znth (Znth i comment_sources 0) hs_2 0).
+                (replace_Znth (Znth i comment_sources 0) (2 * i) hs) 0)
+              (replace_Znth (2 * i) (Znth (Znth i comment_sources 0) hs 0) ns)) 0 =
+          Znth (Znth i comment_sources 0) hs 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hns; lia).
@@ -207,7 +195,7 @@ Proof.
         assert (Htoval :
           Znth (2 * i)
             (replace_Znth (2 * i + 1) (Znth i comment_sources 0)
-              (replace_Znth (2 * i) (Znth i comment_targets 0) ts_2)) 0 =
+              (replace_Znth (2 * i) (Znth i comment_targets 0) ts)) 0 =
           Znth i comment_targets 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
@@ -216,7 +204,7 @@ Proof.
         assert (Hwtval :
           Znth (2 * i)
             (replace_Znth (2 * i + 1) (Znth i comment_kinds 0)
-              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws_2)) 0 =
+              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws)) 0 =
           Znth i comment_kinds 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
@@ -225,15 +213,15 @@ Proof.
         rewrite Hnxtval, Htoval, Hwtval.
         pose proof (Hheads (Znth i comment_sources 0) Hsrc).
         repeat split; try lia; assumption.
-      * assert (0 <= e < 2 * i) by lia.
-        specialize (Hedges e H).
+      * assert (Hedgeold : 0 <= e < 2 * i) by lia.
+        specialize (Hedges e Hedgeold).
         assert (Hnxtval :
           Znth e
             (replace_Znth (2 * i + 1)
               (Znth (Znth i comment_targets 0)
-                (replace_Znth (Znth i comment_sources 0) (2 * i) hs_2) 0)
-              (replace_Znth (2 * i) (Znth (Znth i comment_sources 0) hs_2 0) ns_2)) 0 =
-          Znth e ns_2 0).
+                (replace_Znth (Znth i comment_sources 0) (2 * i) hs) 0)
+              (replace_Znth (2 * i) (Znth (Znth i comment_sources 0) hs 0) ns)) 0 =
+          Znth e ns 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hns; lia).
@@ -241,8 +229,8 @@ Proof.
         assert (Htoval :
           Znth e
             (replace_Znth (2 * i + 1) (Znth i comment_sources 0)
-              (replace_Znth (2 * i) (Znth i comment_targets 0) ts_2)) 0 =
-          Znth e ts_2 0).
+              (replace_Znth (2 * i) (Znth i comment_targets 0) ts)) 0 =
+          Znth e ts 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hts; lia).
@@ -250,8 +238,8 @@ Proof.
         assert (Hwtval :
           Znth e
             (replace_Znth (2 * i + 1) (Znth i comment_kinds 0)
-              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws_2)) 0 =
-          Znth e ws_2 0).
+              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws)) 0 =
+          Znth e ws 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hws; lia).
@@ -267,16 +255,16 @@ Proof.
   unfold ForwardStar in *.
   destruct PreH14 as [Hhs [Hns [Hts [Hws [Hki [Hkcomments [Hobs Hadjs]]]]]]].
   pose proof (PreH10 i ltac:(lia)) as Hi.
-  assert (Hsrc : 1 <= Znth i comment_sources 0 <= n_pre) by tauto.
-  assert (Hdst : 1 <= Znth i comment_targets 0 <= n_pre) by tauto.
+  assert (Hsrc : 1 <= Znth i comment_sources 0 <= n) by tauto.
+  assert (Hdst : 1 <= Znth i comment_targets 0 <= n) by tauto.
   assert (Hneq : Znth i comment_sources 0 <> Znth i comment_targets 0) by tauto.
   assert (Hsrcmeta : Znth i comment_sources 0 =
-      fst (fst (Znth i comments __default__Prod__Prod_Z_Z_Z))) by tauto.
+      fst (fst (Znth i comments inhabitant))) by tauto.
   assert (Hdstmeta : Znth i comment_targets 0 =
-      snd (fst (Znth i comments __default__Prod__Prod_Z_Z_Z))) by tauto.
+      snd (fst (Znth i comments inhabitant))) by tauto.
   assert (Hwtmeta : Znth i comment_kinds 0 =
-      snd (Znth i comments __default__Prod__Prod_Z_Z_Z)) by tauto.
-  assert (Hcat : comment_at comments i = Znth i comments __default__Prod__Prod_Z_Z_Z).
+      snd (Znth i comments inhabitant)) by tauto.
+  assert (Hcat : comment_at comments i = Znth i comments inhabitant).
   { unfold comment_at. apply Znth_indep. lia. }
   assert (Hdiv_even : (2 * i) / 2 = i).
   { rewrite Z.mul_comm, Z.div_mul; lia. }
@@ -313,20 +301,20 @@ Proof.
     rewrite triple_wt__forward_star_build_step.
     symmetry; exact Hwtmeta. }
   set (hs' := replace_Znth (Znth i comment_targets 0) (2 * i + 1)
-      (replace_Znth (Znth i comment_sources 0) (2 * i) hs_2)).
+      (replace_Znth (Znth i comment_sources 0) (2 * i) hs)).
   set (ns' := replace_Znth (2 * i + 1)
       (Znth (Znth i comment_targets 0)
-        (replace_Znth (Znth i comment_sources 0) (2 * i) hs_2) 0)
-      (replace_Znth (2 * i) (Znth (Znth i comment_sources 0) hs_2 0) ns_2)).
+        (replace_Znth (Znth i comment_sources 0) (2 * i) hs) 0)
+      (replace_Znth (2 * i) (Znth (Znth i comment_sources 0) hs 0) ns)).
   set (ts' := replace_Znth (2 * i + 1) (Znth i comment_sources 0)
-      (replace_Znth (2 * i) (Znth i comment_targets 0) ts_2)).
+      (replace_Znth (2 * i) (Znth i comment_targets 0) ts)).
   set (ws' := replace_Znth (2 * i + 1) (Znth i comment_kinds 0)
-      (replace_Znth (2 * i) (Znth i comment_kinds 0) ws_2)).
-  change (Zlength hs' = n_pre + 1 /\
-    Zlength ns' = 2 * m_pre /\ Zlength ts' = 2 * m_pre /\ Zlength ws' = 2 * m_pre /\
-    0 <= i + 1 <= m_pre /\ i + 1 <= Zlength comments /\
+      (replace_Znth (2 * i) (Znth i comment_kinds 0) ws)).
+  change (Zlength hs' = n + 1 /\
+    Zlength ns' = 2 * m /\ Zlength ts' = 2 * m /\ Zlength ws' = 2 * m /\
+    0 <= i + 1 <= m /\ i + 1 <= Zlength comments /\
     (forall e, 0 <= e < 2 * (i + 1) -> Znth e ts' 0 = edge_dst comments e /\ Znth e ws' 0 = edge_wt comments e) /\
-    (forall u, 1 <= u <= n_pre -> exists es, AdjChain ns' (Znth u hs' 0) es /\ NoDup es /\
+    (forall u, 1 <= u <= n -> exists es, AdjChain ns' (Znth u hs' 0) es /\ NoDup es /\
       forall e, In e es <-> 0 <= e < 2 * (i + 1) /\ edge_src comments e = u)).
   repeat apply conj.
   - subst hs'. rewrite !Zlength_replace_Znth__forward_star_build_step. exact Hhs.
@@ -345,7 +333,7 @@ Proof.
         assert (Htoval :
           Znth (2 * i)
             (replace_Znth (2 * i + 1) (Znth i comment_sources 0)
-              (replace_Znth (2 * i) (Znth i comment_targets 0) ts_2)) 0 =
+              (replace_Znth (2 * i) (Znth i comment_targets 0) ts)) 0 =
           Znth i comment_targets 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
@@ -354,21 +342,21 @@ Proof.
         assert (Hwtval :
           Znth (2 * i)
             (replace_Znth (2 * i + 1) (Znth i comment_kinds 0)
-              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws_2)) 0 =
+              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws)) 0 =
           Znth i comment_kinds 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hws; lia).
           rewrite Znth_replace_Znth_Same; lia. }
         rewrite Htoval, Hwtval, Hdst_even, Hwt_even. tauto.
-      * assert (0 <= edge < 2 * i) by lia.
-        specialize (Hobs edge H).
+      * assert (Hedgeold : 0 <= edge < 2 * i) by lia.
+        specialize (Hobs edge Hedgeold).
         subst ts' ws'.
         assert (Htoval :
           Znth edge
             (replace_Znth (2 * i + 1) (Znth i comment_sources 0)
-              (replace_Znth (2 * i) (Znth i comment_targets 0) ts_2)) 0 =
-          Znth edge ts_2 0).
+              (replace_Znth (2 * i) (Znth i comment_targets 0) ts)) 0 =
+          Znth edge ts 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hts; lia).
@@ -376,8 +364,8 @@ Proof.
         assert (Hwtval :
           Znth edge
             (replace_Znth (2 * i + 1) (Znth i comment_kinds 0)
-              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws_2)) 0 =
-          Znth edge ws_2 0).
+              (replace_Znth (2 * i) (Znth i comment_kinds 0) ws)) 0 =
+          Znth edge ws 0).
         { rewrite Znth_replace_Znth_Diff by
               (try rewrite Zlength_replace_Znth__forward_star_build_step;
                try rewrite Hws; lia).
@@ -386,7 +374,7 @@ Proof.
   - intros u Hu.
     specialize (Hadjs u Hu).
     destruct Hadjs as [es [Hchain [Hnodup Hmem]]].
-    assert (Hchain' : AdjChain ns' (Znth u hs_2 0) es).
+    assert (Hchain' : AdjChain ns' (Znth u hs 0) es).
     { eapply AdjChain_ext__forward_star_build_step; [exact Hchain|].
       intros x Hx. apply Hmem in Hx. destruct Hx as [Hx _].
       subst ns'.
@@ -402,12 +390,12 @@ Proof.
     { subst hs'. rewrite Znth_replace_Znth_Same.
       - reflexivity.
       - rewrite Zlength_replace_Znth__forward_star_build_step, Hhs. lia. }
-    assert (Hnexteven : Znth (2 * i) ns' 0 = Znth (Znth i comment_sources 0) hs_2 0).
+    assert (Hnexteven : Znth (2 * i) ns' 0 = Znth (Znth i comment_sources 0) hs 0).
     { subst ns'.
       rewrite Znth_replace_Znth_Diff by
         (try rewrite Zlength_replace_Znth__forward_star_build_step; try rewrite Hns; lia).
       rewrite Znth_replace_Znth_Same; lia. }
-    assert (Hnextodd : Znth (2 * i + 1) ns' 0 = Znth (Znth i comment_targets 0) hs_2 0).
+    assert (Hnextodd : Znth (2 * i + 1) ns' 0 = Znth (Znth i comment_targets 0) hs 0).
     { subst ns'.
       rewrite Znth_replace_Znth_Same by
         (rewrite Zlength_replace_Znth__forward_star_build_step, Hns; lia).
@@ -483,32 +471,26 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ColoursInitialised.
-  intros v Hv.
-  lia.
+  unfold ColoursInitialised. intros; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = m_pre) by lia.
-  subst i.
-  exact PreH15.
+  assert (i = m) by lia. subst i. exact PreH15.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_3 : solver_entail_wit_5_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = m_pre) by lia.
-  subst i.
-  exact PreH14.
+  assert (i = m) by lia. subst i. exact PreH14.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_4 : solver_entail_wit_5_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH10 q H).
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
@@ -516,26 +498,21 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ColoursInitialised in *.
-  intros x Hx.
-  destruct (Z.eq_dec x v) as [-> | Hneq].
-  - rewrite Znth_replace_Znth_Same; lia.
-  - rewrite Znth_replace_Znth_Diff; try lia.
-    apply PreH17.
-    lia.
+  unfold ColoursInitialised in *. intros j Hj.
+  destruct (Z.eq_dec j v) as [Heq | Hneq].
+  - subst j. rewrite Znth_replace_Znth_Same by lia. reflexivity.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH17. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite Zlength_replace_Znth.
-  exact PreH15.
+  rewrite Zlength_replace_Znth__forward_star_build_step. assumption.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
@@ -553,97 +530,69 @@ Qed.
 Lemma proof_of_solver_entail_wit_7_split_goal_2 : solver_entail_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply max_imposters_on_empty__outer_loop_entry.
-  - lia.
-  - exact PreH15.
-  - intros v Hv.
-    apply PreH17; lia.
+  apply max_imposters_on_empty__outer_loop_entry; try lia.
+  - intros local_v Hv. apply PreH17; lia.
   - intros i Hi.
-    assert (HiM : 0 <= i < m_pre) by lia.
-    specialize (PreH10 i HiM).
-    unfold comment_at.
-    assert (Hindep :
-      Znth i comments (0, 0, 0) =
-      Znth i comments __default__Prod__Prod_Z_Z_Z).
-    {
-      apply Znth_indep.
-      lia.
-    }
-    rewrite Hindep.
-    destruct (Znth i comments __default__Prod__Prod_Z_Z_Z)
-      as [[u v] w].
-    simpl in *.
-    destruct PreH10 as [[[[[[Huv Htvn] _] _] Hsu] Htv] _].
-    split.
-    + rewrite <- Hsu; tauto.
-    + rewrite <- Htv; tauto.
+  pose proof (PreH10 i ltac:(lia)) as Hb.
+  assert (Hd : Znth i comments inhabitant = comment_at comments i).
+  { unfold comment_at, Znth. apply nth_indep.
+    replace (length comments) with (Z.to_nat (Zlength comments)) by (rewrite Zlength_correct, Nat2Z.id; reflexivity).
+    apply (proj1 (Z2Nat.inj_lt i (Zlength comments) ltac:(lia) (Zlength_nonneg comments))).
+    lia. }
+  rewrite Hd in Hb.
+  destruct (comment_at comments i) as [[u local_v] w]; simpl in Hb.
+  intuition lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_3 : solver_entail_wit_7_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ColouredClosed.
-  intros i Hi.
-  assert (HiM : 0 <= i < m_pre) by lia.
-  specialize (PreH10 i HiM).
-  unfold comment_at.
-  assert (Hindep :
-    Znth i comments (0, 0, 0) =
-    Znth i comments __default__Prod__Prod_Z_Z_Z).
-  {
-    apply Znth_indep.
-    lia.
-  }
-  rewrite Hindep.
-  destruct (Znth i comments __default__Prod__Prod_Z_Z_Z)
-    as [[u v] w].
-  simpl in *.
-  repeat match goal with H : _ /\ _ |- _ => destruct H end.
-  split; intros Hcol; exfalso; apply Hcol; apply PreH17; lia.
+  unfold ColouredClosed. intros i Hi.
+  pose proof (PreH10 i ltac:(lia)) as Hb.
+  assert (Hd : Znth i comments inhabitant = comment_at comments i).
+  { unfold comment_at, Znth. apply nth_indep.
+    replace (length comments) with (Z.to_nat (Zlength comments)) by (rewrite Zlength_correct, Nat2Z.id; reflexivity).
+    apply (proj1 (Z2Nat.inj_lt i (Zlength comments) ltac:(lia) (Zlength_nonneg comments))).
+    lia. }
+  rewrite Hd in Hb.
+  destruct (comment_at comments i) as [[u comment_vertex] w]; simpl in Hb.
+  assert (Hu : Znth u cs 0 = -1) by (apply PreH17; intuition lia).
+  assert (Hv : Znth comment_vertex cs 0 = -1) by (apply PreH17; intuition lia).
+  rewrite Hu, Hv. tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_4 : solver_entail_wit_7_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ParityRespected.
-  intros i Hi.
-  assert (HiM : 0 <= i < m_pre) by lia.
-  specialize (PreH10 i HiM).
-  unfold comment_at.
-  assert (Hindep :
-    Znth i comments (0, 0, 0) =
-    Znth i comments __default__Prod__Prod_Z_Z_Z).
-  {
-    apply Znth_indep.
-    lia.
-  }
-  rewrite Hindep.
-  destruct (Znth i comments __default__Prod__Prod_Z_Z_Z)
-    as [[u v] w].
-  simpl in *.
-  repeat match goal with H : _ /\ _ |- _ => destruct H end.
-  intros Hu _.
-  rewrite (PreH17 u ltac:(lia)) in Hu.
-  contradiction.
+  unfold ParityRespected. intros i Hi.
+  pose proof (PreH10 i ltac:(lia)) as Hb.
+  assert (Hd : Znth i comments inhabitant = comment_at comments i).
+  { unfold comment_at, Znth. apply nth_indep.
+    replace (length comments) with (Z.to_nat (Zlength comments)) by (rewrite Zlength_correct, Nat2Z.id; reflexivity).
+    apply (proj1 (Z2Nat.inj_lt i (Zlength comments) ltac:(lia) (Zlength_nonneg comments))).
+    lia. }
+  rewrite Hd in Hb.
+  destruct (comment_at comments i) as [[u comment_vertex] w]; simpl in Hb.
+  assert (Hu : Znth u cs 0 = -1) by (apply PreH17; intuition lia).
+  rewrite Hu. tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_5 : solver_entail_wit_7_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ColourValues.
-  split.
-  - exact PreH15.
-  - intros v Hv.
-    left.
-    apply PreH17; lia.
+  unfold ColourValues. split; [exact PreH15 |].
+  intros local_v Hv. left. apply PreH17; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_6 : solver_entail_wit_7_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10.
-  exact H.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
@@ -653,207 +602,138 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (proj1 PreH18) as Hcslen.
-  assert (Hbefore_s : Znth s cs_2 0 = -1).
-  {
-    pose proof ((proj2 PreH18) s ltac:(lia)) as Hvalue.
-    destruct Hvalue as [Hminus | [Hzero | Hone]]; lia.
-  }
-  assert (Hstack_range : forall j, 0 <= j < 1 ->
-    1 <= Znth j (replace_Znth 0 s ks_2) 0 <= n_pre).
-  {
-    intros j Hj.
-    assert (j = 0) by lia; subst j.
-    rewrite Znth_replace_Znth_Same; lia.
-  }
-  assert (Hksafter : Zlength (replace_Znth 0 s ks_2) = n_pre + 1).
-  { rewrite Zlength_replace_Znth; exact PreH23. }
-  assert (Hafter_nonminus :
-    Znth s (replace_Znth s 0 cs_2) 0 <> -1).
-  { rewrite Znth_replace_Znth_Same; lia. }
-  assert (Hfrontier : ComponentFrontierStrong n_pre comments cs_2
-    (replace_Znth s 0 cs_2) nil
-    (sublist 0 1 (replace_Znth 0 s ks_2)) 0 0).
-  {
-    apply singleton_component_frontier_strong__outer_loop_entry;
-      try assumption; lia.
-  }
-  Exists hs_2 ns_2 ts_2 ws_2 (@nil Z)
-    (replace_Znth s 0 cs_2) cs_2 (replace_Znth 0 s ks_2).
+  Exists hs ns ts ws cs (replace_Znth s 0 cs) (replace_Znth 0 s ks) (@nil Z).
+  assert (Hlen : Zlength cs = n + 1) by exact (proj1 PreH18).
+  assert (Hminus : Znth s cs 0 = -1).
+  { destruct PreH18 as [_ Hvalues]. specialize (Hvalues s ltac:(lia)). intuition lia. }
   split_pure_spatial.
-  - cancel (IntArray.full stack__pre (n_pre + 1) (replace_Znth 0 s ks_2)).
-    cancel (IntArray.full color_pre (n_pre + 1) (replace_Znth s 0 cs_2)).
-    cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full head_pre (n_pre + 1) hs_2).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try assumption.
-    all: try lia.
+  { cancel (IntArray.full stack_ (n + 1) (replace_Znth 0 s ks)).
+    cancel (IntArray.full color (n + 1) (replace_Znth s 0 cs)).
+    cancel (IntArray.full comment_u m comment_sources).
+    cancel (IntArray.full comment_v m comment_targets).
+    cancel (IntArray.full comment_diff m comment_kinds).
+    cancel (IntArray.full head (n + 1) hs).
+    cancel (IntArray.full nxt (2 * m) ns).
+    cancel (IntArray.full to (2 * m) ts).
+    cancel (IntArray.full wt (2 * m) ws). }
+  split_pures; dump_pre_spatial; try assumption; try lia.
+  - intros j Hj. assert (j = 0) by lia. subst j.
+    rewrite Znth_replace_Znth_Same by lia. lia.
+  - rewrite Zlength_replace_Znth. exact PreH23.
+  - rewrite Znth_replace_Znth_Same by lia. lia.
+  - apply singleton_component_frontier_strong__outer_loop_entry; assumption || lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hu : 1 <= Znth (top - 1) ks 0 <= n_pre).
+  assert (Hu : 1 <= Znth (top - 1) ks 0 <= n).
   { apply PreH20. lia. }
-  pose proof
-    (component_frontier_pop_to_scan__frontier_pop_to_scan
-      n_pre comments before_2 cs_2 finished_2 ks c0 c1 0 top
-      hs ns_2 ts_2 ws_2 m_pre)
-    as Htransition.
-  specialize (Htransition ltac:(lia) PreH22 ltac:(lia) PreH33 ltac:(lia) PreH1
-    PreH30 PreH6 PreH31).
-  destruct Htransition as [Hscan Hsum].
+  pose proof (component_frontier_pop_to_scan__frontier_pop_to_scan
+    n comments before cs finished ks c0 c1 0 top hs ns ts ws m
+    ltac:(lia) PreH22 ltac:(lia) PreH33 ltac:(auto) PreH1 PreH30 PreH6 PreH31)
+    as [Hscan Hcount].
   simpl in Hscan.
-  pose proof PreH32 as Hranges.
-  destruct Hranges as [Hheads Hedges].
-  specialize (Hheads _ Hu) as Hhead.
+  pose proof PreH32 as [Hheads Hedges].
+  pose proof (Hheads _ Hu) as Hhead.
   assert (Hedge : Znth (Znth (top - 1) ks 0) hs 0 <> -1 ->
-    ((1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ts_2 0 <= n_pre /\
-      (Znth (Znth (Znth (top - 1) ks 0) hs 0) ws_2 0 = 0 \/
-       Znth (Znth (Znth (top - 1) ks 0) hs 0) ws_2 0 = 1)) /\
-     -1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ns_2 0) /\
-    Znth (Znth (Znth (top - 1) ks 0) hs 0) ns_2 0 < 2 * m_pre).
-  {
-    intro Hne.
-    specialize (Hedges (Znth (Znth (top - 1) ks 0) hs 0) ltac:(lia)).
-    tauto.
-  }
-  assert (Hpending : forall j, 0 <= j < top - 1 ->
-    1 <= Znth j ks 0 <= n_pre).
-  { intros j Hj. apply PreH20. lia. }
+    ((((1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ts 0 /\
+      Znth (Znth (Znth (top - 1) ks 0) hs 0) ts 0 <= n) /\
+      (Znth (Znth (Znth (top - 1) ks 0) hs 0) ws 0 = 0 \/
+       Znth (Znth (Znth (top - 1) ks 0) hs 0) ws 0 = 1)) /\
+      -1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ns 0) /\
+      Znth (Znth (Znth (top - 1) ks 0) hs 0) ns 0 < 2 * m)).
+  { intro Hne. specialize (Hedges (Znth (Znth (top - 1) ks 0) hs 0) ltac:(lia)). tauto. }
   Left.
-  Exists hs finished_2 before_2 ks ns_2 ws_2 ts_2 cs_2.
+  Exists hs ns ts ws before cs ks finished.
   split_pure_spatial.
-  - cancel (IntArray.full head_pre (n_pre + 1) hs).
-    cancel (IntArray.full color_pre (n_pre + 1) cs_2).
-    cancel (IntArray.full stack__pre (n_pre + 1) ks).
-    cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try (assumption || lia || eauto).
+  - cancel (IntArray.full head (n + 1) hs).
+    cancel (IntArray.full color (n + 1) cs).
+    cancel (IntArray.full stack_ (n + 1) ks).
+    cancel (IntArray.full comment_u m comment_sources).
+    cancel (IntArray.full comment_v m comment_targets).
+    cancel (IntArray.full comment_diff m comment_kinds).
+    cancel (IntArray.full nxt (2 * m) ns).
+    cancel (IntArray.full to (2 * m) ts).
+    cancel (IntArray.full wt (2 * m) ws).
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros j Hj. apply PreH20. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hu : 1 <= Znth (top - 1) ks 0 <= n_pre).
+  assert (Hu : 1 <= Znth (top - 1) ks 0 <= n).
   { apply PreH20. lia. }
-  assert (Hcolor1 : Znth (Znth (top - 1) ks 0) cs_2 0 = 1).
-  {
-    pose proof PreH30 as Hfront.
-    unfold ComponentFrontierStrong, ComponentFrontier, NewColourSet in Hfront.
-    destruct Hfront as
-      [[Hvalues [Hnew [Hchoices [Hscanned [Hcount0 Hcount1]]]]] Hlocal].
-    destruct Hvalues as [_ Hvalues].
+  assert (Hcolor : Znth (Znth (top - 1) ks 0) cs 0 = 1).
+  { pose proof (proj1 PreH30) as [Hvalues [Hnew Hrest]].
     destruct Hnew as [Hnd [Hall [Hiff Hsame]]].
-    assert (Htop' : 0 < top <= Zlength ks) by lia.
-    pose proof (sublist_pop_permutation__frontier_pop_to_scan ks top Htop') as Hpop.
-    assert (Hin : In (Znth (top - 1) ks 0) (sublist 0 top ks)).
-    {
-      eapply Permutation_in; [apply Permutation_sym; exact Hpop|].
-      left. reflexivity.
-    }
-    assert (Hcoloured : Znth (Znth (top - 1) ks 0) cs_2 0 <> -1).
-    {
-      specialize (Hiff (Znth (top - 1) ks 0) Hu).
-      apply Hiff. apply in_or_app. right. exact Hin.
-    }
-    specialize (Hvalues (Znth (top - 1) ks 0) Hu).
-    destruct Hvalues as [Hm1 | [Hz | Ho]]; congruence.
-  }
-  pose proof
-    (component_frontier_pop_to_scan__frontier_pop_to_scan
-      n_pre comments before_2 cs_2 finished_2 ks c0 c1 1 top
-      hs ns_2 ts_2 ws_2 m_pre)
-    as Htransition.
-  specialize (Htransition ltac:(lia) PreH22 ltac:(lia) PreH33 ltac:(lia) Hcolor1
-    PreH30 PreH6 PreH31).
-  destruct Htransition as [Hscan Hsum].
+    assert (Hin : In (Znth (top - 1) ks 0) (finished ++ sublist 0 top ks)).
+    { apply in_or_app. right.
+      eapply Permutation_in.
+      - apply Permutation_sym. apply sublist_pop_permutation__frontier_pop_to_scan. lia.
+      - left. reflexivity. }
+    pose proof (proj1 (Hiff _ Hu) Hin) as [Hbefore Hcoloured].
+    destruct Hvalues as [Hlen Hvalues].
+    specialize (Hvalues _ Hu). lia. }
+  pose proof (component_frontier_pop_to_scan__frontier_pop_to_scan
+    n comments before cs finished ks c0 c1 1 top hs ns ts ws m
+    ltac:(lia) PreH22 ltac:(lia) PreH33 ltac:(auto) Hcolor PreH30 PreH6 PreH31)
+    as [Hscan Hcount].
   simpl in Hscan.
-  pose proof PreH32 as Hranges.
-  destruct Hranges as [Hheads Hedges].
-  specialize (Hheads _ Hu) as Hhead.
+  pose proof PreH32 as [Hheads Hedges].
+  pose proof (Hheads _ Hu) as Hhead.
   assert (Hedge : Znth (Znth (top - 1) ks 0) hs 0 <> -1 ->
-    ((1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ts_2 0 <= n_pre /\
-      (Znth (Znth (Znth (top - 1) ks 0) hs 0) ws_2 0 = 0 \/
-       Znth (Znth (Znth (top - 1) ks 0) hs 0) ws_2 0 = 1)) /\
-     -1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ns_2 0) /\
-    Znth (Znth (Znth (top - 1) ks 0) hs 0) ns_2 0 < 2 * m_pre).
-  {
-    intro Hne.
-    specialize (Hedges (Znth (Znth (top - 1) ks 0) hs 0) ltac:(lia)).
-    tauto.
-  }
-  assert (Hpending : forall j, 0 <= j < top - 1 ->
-    1 <= Znth j ks 0 <= n_pre).
-  { intros j Hj. apply PreH20. lia. }
+    ((((1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ts 0 /\
+      Znth (Znth (Znth (top - 1) ks 0) hs 0) ts 0 <= n) /\
+      (Znth (Znth (Znth (top - 1) ks 0) hs 0) ws 0 = 0 \/
+       Znth (Znth (Znth (top - 1) ks 0) hs 0) ws 0 = 1)) /\
+      -1 <= Znth (Znth (Znth (top - 1) ks 0) hs 0) ns 0) /\
+      Znth (Znth (Znth (top - 1) ks 0) hs 0) ns 0 < 2 * m)).
+  { intro Hne. specialize (Hedges (Znth (Znth (top - 1) ks 0) hs 0) ltac:(lia)). tauto. }
   Right.
-  Exists hs finished_2 before_2 ks ns_2 ws_2 ts_2 cs_2.
+  Exists hs ns ts ws before cs ks finished.
   split_pure_spatial.
-  - cancel (IntArray.full head_pre (n_pre + 1) hs).
-    cancel (IntArray.full color_pre (n_pre + 1) cs_2).
-    cancel (IntArray.full stack__pre (n_pre + 1) ks).
-    cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try (assumption || lia || eauto).
+  - cancel (IntArray.full head (n + 1) hs).
+    cancel (IntArray.full color (n + 1) cs).
+    cancel (IntArray.full stack_ (n + 1) ks).
+    cancel (IntArray.full comment_u m comment_sources).
+    cancel (IntArray.full comment_v m comment_targets).
+    cancel (IntArray.full comment_diff m comment_kinds).
+    cancel (IntArray.full nxt (2 * m) ns).
+    cancel (IntArray.full to (2 * m) ts).
+    cancel (IntArray.full wt (2 * m) ws).
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros j Hj. apply PreH20. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_1_split_goal_1 : solver_entail_wit_10_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 PreH3) as Hranges.
-  destruct Hranges as [Hranges Hnxthi].
-  destruct Hranges as [Hranges Hnxtlo].
-  destruct Hranges as [Hdstbounds Hwt].
-  destruct Hdstbounds as [Hdstlo Hdsthi].
-  eapply (scan_conflict_spec__scan_conflict n_pre m_pre comments hs_2 ns_2
-    ts ws before cs finished (sublist 0 top ks_2) u e c0 c1);
-    eauto; lia.
+  pose proof (PreH27 PreH3) as Hedges.
+  destruct Hedges as [[[Hdst Hwt] Hnextlo] Hnexthi].
+  eapply (scan_conflict_spec__scan_conflict n m comments hs ns ts ws before cs finished (sublist 0 top ks) u e c0 c1); eauto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_1_split_goal_2 : solver_entail_wit_10_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 PreH3) as Hranges.
-  destruct Hranges as [Hranges Hnxthi].
-  destruct Hranges as [Hranges Hnxtlo].
-  destruct Hranges as [Hdstbounds Hwt].
-  destruct Hdstbounds as [Hdstlo Hdsthi].
-  destruct Hwt as [-> | ->]; cbn; lia.
+  pose proof (PreH27 PreH3) as Hedges.
+  destruct Hedges as [[[Hdst Hwt] Hnextlo] Hnexthi].
+  destruct Hwt as [Hwt | Hwt]; rewrite Hwt; cbn; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_1_split_goal_3 : solver_entail_wit_10_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 PreH3) as Hranges.
-  destruct Hranges as [Hranges Hnxthi].
-  destruct Hranges as [Hranges Hnxtlo].
-  destruct Hranges as [Hdstbounds Hwt].
-  destruct Hdstbounds as [Hdstlo Hdsthi].
-  destruct Hwt as [-> | ->]; cbn; lia.
+  pose proof (PreH27 PreH3) as Hedges.
+  destruct Hedges as [[[Hdst Hwt] Hnextlo] Hnexthi].
+  destruct Hwt as [Hwt | Hwt]; rewrite Hwt; cbn; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_1 : solver_entail_wit_10_1.
@@ -867,36 +747,25 @@ Qed.
 Lemma proof_of_solver_entail_wit_10_2_split_goal_1 : solver_entail_wit_10_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 PreH3) as Hranges.
-  destruct Hranges as [Hranges Hnxthi].
-  destruct Hranges as [Hranges Hnxtlo].
-  destruct Hranges as [Hdstbounds Hwt].
-  destruct Hdstbounds as [Hdstlo Hdsthi].
-  eapply (scan_conflict_spec__scan_conflict n_pre m_pre comments hs_2 ns_2
-    ts ws before cs finished (sublist 0 top ks_2) u e c0 c1);
-    eauto; lia.
+  pose proof (PreH27 PreH3) as Hedges.
+  destruct Hedges as [[[Hdst Hwt] Hnextlo] Hnexthi].
+  eapply (scan_conflict_spec__scan_conflict n m comments hs ns ts ws before cs finished (sublist 0 top ks) u e c0 c1); eauto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_2_split_goal_2 : solver_entail_wit_10_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 PreH3) as Hranges.
-  destruct Hranges as [Hranges Hnxthi].
-  destruct Hranges as [Hranges Hnxtlo].
-  destruct Hranges as [Hdstbounds Hwt].
-  destruct Hdstbounds as [Hdstlo Hdsthi].
-  destruct Hwt as [-> | ->]; cbn; lia.
+  pose proof (PreH27 PreH3) as Hedges.
+  destruct Hedges as [[[Hdst Hwt] Hnextlo] Hnexthi].
+  destruct Hwt as [Hwt | Hwt]; rewrite Hwt; cbn; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_2_split_goal_3 : solver_entail_wit_10_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 PreH3) as Hranges.
-  destruct Hranges as [Hranges Hnxthi].
-  destruct Hranges as [Hranges Hnxtlo].
-  destruct Hranges as [Hdstbounds Hwt].
-  destruct Hdstbounds as [Hdstlo Hdsthi].
-  destruct Hwt as [-> | ->]; cbn; lia.
+  pose proof (PreH27 PreH3) as Hedges.
+  destruct Hedges as [[[Hdst Hwt] Hnextlo] Hnexthi].
+  destruct Hwt as [Hwt | Hwt]; rewrite Hwt; cbn; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_2 : solver_entail_wit_10_2.
@@ -910,345 +779,202 @@ Qed.
 Lemma proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  assert (He : 0 <= e < 2 * m) by lia.
+  assert (Htop : top < n) by (apply PreH27; auto).
+  pose proof (component_scan_advance_new_stack__scan_edge_transitions
+    n m comments hs ns ts ws before cs finished
+    ks u e c0 c1 top PreH7 He ltac:(lia) PreH1 ltac:(lia)
+    PreH39 PreH40 PreH38) as Hscan.
+  pose proof (proj2 PreH40 e He) as [Hnext [Hdst Hwt]].
+  assert (Hnextfacts : Znth e ns 0 <> -1 ->
+    1 <= Znth (Znth e ns 0) ts 0 <= n /\
+    (Znth (Znth e ns 0) ws 0 = 0 \/ Znth (Znth e ns 0) ws 0 = 1) /\
+    -1 <= Znth (Znth e ns 0) ns 0 < 2 * m).
+  { intro Hne. pose proof (proj2 PreH40 (Znth e ns 0) ltac:(lia)). tauto. }
+  assert (Hcap : top + 1 < n).
+  { eapply component_scan_pending_top_lt__scan_edge_transitions;
+      try exact Hscan; try rewrite Zlength_replace_Znth; lia. }
+  assert (Hcslen : Zlength cs = n + 1).
+  { exact (proj1 (proj1 (proj1 PreH38))). }
+  assert (Hfresh : Znth (Znth e ts 0) cs 0 = -1).
+  { pose proof (proj2 (proj1 (proj1 PreH38)) (Znth e ts 0) Hdst). lia. }
+  assert (Hune : u <> Znth e ts 0) by (intro E; rewrite E in PreH18; lia).
+  assert (Hsne : s <> Znth e ts 0) by (intro E; rewrite E in PreH37; contradiction).
+  assert (Huc : Znth u (replace_Znth (Znth e ts 0)
+    (Z.lxor (Znth u cs 0) (Znth e ws 0)) cs) 0 = 0).
+  { rewrite Znth_replace_Znth_Diff by lia. exact PreH18. }
+  assert (Hsc : Znth s (replace_Znth (Znth e ts 0)
+    (Z.lxor (Znth u cs 0) (Znth e ws 0)) cs) 0 <> -1).
+  { rewrite Znth_replace_Znth_Diff by lia. exact PreH37. }
+  assert (Hstack : forall j, 0 <= j < top + 1 ->
+    1 <= Znth j (replace_Znth top (Znth e ts 0) ks) 0 <= n).
+  { intros j Hj. destruct (Z.eq_dec j top) as [->|Hne].
+    - rewrite Znth_replace_Znth_Same by lia. exact Hdst.
+    - rewrite Znth_replace_Znth_Diff by lia. apply PreH28. lia. }
   Left.
-  Exists hs_2 finished_2 before_2
-    (replace_Znth top (Znth e ts_2 0) ks_2)
-    ns_2 ws_2 ts_2
-    (replace_Znth (Znth e ts_2 0)
-      (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2).
-  split_pure_spatial.
-  - cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full head_pre (n_pre + 1) hs_2).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-    cancel (IntArray.full color_pre (n_pre + 1)
-      (replace_Znth (Znth e ts_2 0)
-        (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2)).
-    cancel (IntArray.full stack__pre (n_pre + 1)
-      (replace_Znth top (Znth e ts_2 0) ks_2)).
-  - split_pures.
-  all: try (dump_pre_spatial; assumption).
-  all: try (dump_pre_spatial; lia).
-  + dump_pre_spatial.
-    assert (Hcslen : Zlength cs_2 = n_pre + 1).
-    { unfold ComponentScanStrong, ComponentScan, ColourValues in PreH38.
-      tauto. }
-    specialize (PreH26 PreH2).
-    destruct PreH26 as [[[Hvrange Hwrange] Hnlo] Hnhi].
-    assert (Hune : u <> Znth e ts_2 0).
-    { intro Heq. rewrite <- Heq in PreH1. lia. }
-    rewrite Znth_replace_Znth_Diff by lia. exact PreH18.
-  + dump_pre_spatial.
-    intros Hnext.
-    unfold ForwardStarRanges in PreH40.
-    destruct PreH40 as [_ Hranges].
-    assert (Hnrange : 0 <= Znth e ns_2 0 < 2 * m_pre).
-    { specialize (PreH26 PreH2). lia. }
-    destruct (Hranges (Znth e ns_2 0) Hnrange)
-      as [[Hnslo Hnshi] [Hts Hws]].
-    exact (conj (conj (conj Hts Hws) Hnslo) Hnshi).
-  + dump_pre_spatial.
-    intros Hnext.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    assert (Hpost : ComponentScanStrong n_pre comments ns_2 before_2
-      (replace_Znth (Znth e ts_2 0)
-        (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2)
-      finished_2
-      (sublist 0 (top + 1) (replace_Znth top (Znth e ts_2 0) ks_2))
-      u (Znth e ns_2 0) c0 c1).
-    { eapply component_scan_advance_new_stack__scan_edge_transitions;
-        try eassumption; lia. }
-    eapply component_scan_pending_top_lt__scan_edge_transitions
-      with (ks := replace_Znth top (Znth e ts_2 0) ks_2).
-    * lia.
-    * lia.
-    * lia.
-    * rewrite Zlength_replace_Znth; exact PreH30.
-    * exact Hpost.
-  + dump_pre_spatial.
-    intros j Hj.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    specialize (PreH26 PreH2).
-    destruct PreH26 as [[[Hvrange Hwrange] Hnlo] Hnhi].
-    destruct (Z.eq_dec j top) as [->|Hne].
-    * rewrite Znth_replace_Znth_Same by lia.
-      exact Hvrange.
-    * rewrite Znth_replace_Znth_Diff by lia.
-      apply PreH28. lia.
-  + dump_pre_spatial.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    rewrite Zlength_replace_Znth; lia.
-  + dump_pre_spatial.
-    assert (Hcslen : Zlength cs_2 = n_pre + 1).
-    { unfold ComponentScanStrong, ComponentScan, ColourValues in PreH38.
-      tauto. }
-    specialize (PreH26 PreH2).
-    destruct PreH26 as [[[Hvrange Hwrange] Hnlo] Hnhi].
-    destruct (Z.eq_dec s (Znth e ts_2 0)) as [Heq|Hne].
-    * subst s. rewrite Znth_replace_Znth_Same by lia.
-      destruct Hwrange as [Hw|Hw]; rewrite PreH18, Hw; vm_compute; lia.
-    * rewrite Znth_replace_Znth_Diff by lia. exact PreH37.
-  + dump_pre_spatial.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    eapply component_scan_advance_new_stack__scan_edge_transitions;
-      try eassumption; lia.
+  Exists hs ns ts ws before
+    (replace_Znth (Znth e ts 0) (Z.lxor (Znth u cs 0) (Znth e ws 0)) cs)
+    (replace_Znth top (Znth e ts 0) ks) finished.
+  split_pure_spatial; [repeat progress cancel |].
+  split_pures; dump_pre_spatial; try assumption; try lia;
+    try (rewrite Zlength_replace_Znth; assumption);
+    try (intros; specialize (Hnextfacts H0); tauto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  assert (He : 0 <= e < 2 * m) by lia.
+  assert (Htop : top < n) by (apply PreH27; auto).
+  pose proof (component_scan_advance_new_stack__scan_edge_transitions
+    n m comments hs ns ts ws before cs finished
+    ks u e c0 c1 top PreH7 He ltac:(lia) PreH1 ltac:(lia)
+    PreH39 PreH40 PreH38) as Hscan.
+  pose proof (proj2 PreH40 e He) as [Hnext [Hdst Hwt]].
+  assert (Hnextfacts : Znth e ns 0 <> -1 ->
+    1 <= Znth (Znth e ns 0) ts 0 <= n /\
+    (Znth (Znth e ns 0) ws 0 = 0 \/ Znth (Znth e ns 0) ws 0 = 1) /\
+    -1 <= Znth (Znth e ns 0) ns 0 < 2 * m).
+  { intro Hne. pose proof (proj2 PreH40 (Znth e ns 0) ltac:(lia)). tauto. }
+  assert (Hcap : top + 1 < n).
+  { eapply component_scan_pending_top_lt__scan_edge_transitions;
+      try exact Hscan; try rewrite Zlength_replace_Znth; lia. }
+  assert (Hcslen : Zlength cs = n + 1).
+  { exact (proj1 (proj1 (proj1 PreH38))). }
+  assert (Hfresh : Znth (Znth e ts 0) cs 0 = -1).
+  { pose proof (proj2 (proj1 (proj1 PreH38)) (Znth e ts 0) Hdst). lia. }
+  assert (Hune : u <> Znth e ts 0) by (intro E; rewrite E in PreH18; lia).
+  assert (Hsne : s <> Znth e ts 0) by (intro E; rewrite E in PreH37; contradiction).
+  assert (Huc : Znth u (replace_Znth (Znth e ts 0)
+    (Z.lxor (Znth u cs 0) (Znth e ws 0)) cs) 0 = 1).
+  { rewrite Znth_replace_Znth_Diff by lia. exact PreH18. }
+  assert (Hsc : Znth s (replace_Znth (Znth e ts 0)
+    (Z.lxor (Znth u cs 0) (Znth e ws 0)) cs) 0 <> -1).
+  { rewrite Znth_replace_Znth_Diff by lia. exact PreH37. }
+  assert (Hstack : forall j, 0 <= j < top + 1 ->
+    1 <= Znth j (replace_Znth top (Znth e ts 0) ks) 0 <= n).
+  { intros j Hj. destruct (Z.eq_dec j top) as [->|Hne].
+    - rewrite Znth_replace_Znth_Same by lia. exact Hdst.
+    - rewrite Znth_replace_Znth_Diff by lia. apply PreH28. lia. }
   Right.
-  Exists hs_2 finished_2 before_2
-    (replace_Znth top (Znth e ts_2 0) ks_2)
-    ns_2 ws_2 ts_2
-    (replace_Znth (Znth e ts_2 0)
-      (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2).
-  split_pure_spatial.
-  - cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full head_pre (n_pre + 1) hs_2).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-    cancel (IntArray.full color_pre (n_pre + 1)
-      (replace_Znth (Znth e ts_2 0)
-        (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2)).
-    cancel (IntArray.full stack__pre (n_pre + 1)
-      (replace_Znth top (Znth e ts_2 0) ks_2)).
-  - split_pures.
-  all: try (dump_pre_spatial; assumption).
-  all: try (dump_pre_spatial; lia).
-  + dump_pre_spatial.
-    assert (Hcslen : Zlength cs_2 = n_pre + 1).
-    { unfold ComponentScanStrong, ComponentScan, ColourValues in PreH38.
-      tauto. }
-    specialize (PreH26 PreH2).
-    destruct PreH26 as [[[Hvrange Hwrange] Hnlo] Hnhi].
-    assert (Hune : u <> Znth e ts_2 0).
-    { intro Heq. rewrite <- Heq in PreH1. lia. }
-    rewrite Znth_replace_Znth_Diff by lia. exact PreH18.
-  + dump_pre_spatial.
-    intros Hnext.
-    unfold ForwardStarRanges in PreH40.
-    destruct PreH40 as [_ Hranges].
-    assert (Hnrange : 0 <= Znth e ns_2 0 < 2 * m_pre).
-    { specialize (PreH26 PreH2). lia. }
-    destruct (Hranges (Znth e ns_2 0) Hnrange)
-      as [[Hnslo Hnshi] [Hts Hws]].
-    exact (conj (conj (conj Hts Hws) Hnslo) Hnshi).
-  + dump_pre_spatial.
-    intros Hnext.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    assert (Hpost : ComponentScanStrong n_pre comments ns_2 before_2
-      (replace_Znth (Znth e ts_2 0)
-        (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2)
-      finished_2
-      (sublist 0 (top + 1) (replace_Znth top (Znth e ts_2 0) ks_2))
-      u (Znth e ns_2 0) c0 c1).
-    { eapply component_scan_advance_new_stack__scan_edge_transitions;
-        try eassumption; lia. }
-    eapply component_scan_pending_top_lt__scan_edge_transitions
-      with (ks := replace_Znth top (Znth e ts_2 0) ks_2).
-    * lia.
-    * lia.
-    * lia.
-    * rewrite Zlength_replace_Znth; exact PreH30.
-    * exact Hpost.
-  + dump_pre_spatial.
-    intros j Hj.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    specialize (PreH26 PreH2).
-    destruct PreH26 as [[[Hvrange Hwrange] Hnlo] Hnhi].
-    destruct (Z.eq_dec j top) as [->|Hne].
-    * rewrite Znth_replace_Znth_Same by lia.
-      exact Hvrange.
-    * rewrite Znth_replace_Znth_Diff by lia.
-      apply PreH28. lia.
-  + dump_pre_spatial.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    rewrite Zlength_replace_Znth; lia.
-  + dump_pre_spatial.
-    assert (Hcslen : Zlength cs_2 = n_pre + 1).
-    { unfold ComponentScanStrong, ComponentScan, ColourValues in PreH38.
-      tauto. }
-    specialize (PreH26 PreH2).
-    destruct PreH26 as [[[Hvrange Hwrange] Hnlo] Hnhi].
-    destruct (Z.eq_dec s (Znth e ts_2 0)) as [Heq|Hne].
-    * subst s. rewrite Znth_replace_Znth_Same by lia.
-      destruct Hwrange as [Hw|Hw]; rewrite PreH18, Hw; vm_compute; lia.
-    * rewrite Znth_replace_Znth_Diff by lia. exact PreH37.
-  + dump_pre_spatial.
-    pose proof (PreH27 (conj PreH2 PreH1)) as Htoplt.
-    eapply component_scan_advance_new_stack__scan_edge_transitions;
-      try eassumption; lia.
+  Exists hs ns ts ws before
+    (replace_Znth (Znth e ts 0) (Z.lxor (Znth u cs 0) (Znth e ws 0)) cs)
+    (replace_Znth top (Znth e ts 0) ks) finished.
+  split_pure_spatial; [repeat progress cancel |].
+  split_pures; dump_pre_spatial; try assumption; try lia;
+    try (rewrite Zlength_replace_Znth; assumption);
+    try (intros; specialize (Hnextfacts H0); tauto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_3 : solver_entail_wit_11_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  assert (He : 0 <= e < 2 * m) by lia.
+  pose proof PreH40 as Hfs.
+  unfold ForwardStar in Hfs.
+  destruct Hfs as [_ [_ [_ [_ [_ [_ [Hedges _]]]]]]].
+  destruct (Hedges e He) as [Hdst Hwt].
+  pose proof (component_scan_advance_existing__scan_edge_transitions
+    n comments ns before cs finished (sublist 0 top ks)
+    u e c0 c1 ts ws PreH3 ltac:(lia) Hdst Hwt ltac:(lia)
+    PreH1 PreH39) as Hscan.
+  pose proof (proj2 PreH41 e He) as [Hnext _].
+  assert (Hnextfacts : Znth e ns 0 <> -1 ->
+    1 <= Znth (Znth e ns 0) ts 0 <= n /\
+    (Znth (Znth e ns 0) ws 0 = 0 \/ Znth (Znth e ns 0) ws 0 = 1) /\
+    -1 <= Znth (Znth e ns 0) ns 0 < 2 * m).
+  { intro Hne. pose proof (proj2 PreH41 (Znth e ns 0) ltac:(lia)). tauto. }
+  assert (Hcap : top < n).
+  { eapply component_scan_pending_top_lt__scan_edge_transitions;
+      try exact Hscan; try exact PreH31; lia. }
   Left.
-  Exists hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 cs_2.
-  split_pure_spatial.
-  - cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full head_pre (n_pre + 1) hs_2).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-    cancel (IntArray.full color_pre (n_pre + 1) cs_2).
-    cancel (IntArray.full stack__pre (n_pre + 1) ks_2).
-  - split_pures.
-  all: try (dump_pre_spatial; assumption).
-  all: try (dump_pre_spatial; lia).
-  + dump_pre_spatial.
-    intros Hnext.
-    unfold ForwardStarRanges in PreH41.
-    destruct PreH41 as [_ Hranges].
-    assert (Hnrange : 0 <= Znth e ns_2 0 < 2 * m_pre).
-    { specialize (PreH27 PreH3). lia. }
-    destruct (Hranges (Znth e ns_2 0) Hnrange)
-      as [[Hnslo Hnshi] [Hts Hws]].
-    exact (conj (conj (conj Hts Hws) Hnslo) Hnshi).
-  + dump_pre_spatial.
-    intros _.
-    eapply component_scan_pending_top_lt__scan_edge_transitions;
-      try eassumption; lia.
-  + dump_pre_spatial.
-    pose proof PreH40 as Hfs.
-    unfold ForwardStar in Hfs.
-    destruct Hfs as [_ [_ [_ [_ [_ [_ [Hedges _]]]]]]].
-    specialize (Hedges e).
-    assert (0 <= e < 2 * m_pre) by lia.
-    specialize (Hedges H).
-    destruct Hedges as [Hdst Hwt].
-    eapply component_scan_advance_existing__scan_edge_transitions;
-      try eassumption; lia.
+  Exists hs ns ts ws before cs ks finished.
+  split_pure_spatial; [repeat progress cancel |].
+  split_pures; dump_pre_spatial; try assumption; try lia;
+    try (intros; specialize (Hnextfacts H0); tauto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_4 : solver_entail_wit_11_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  assert (He : 0 <= e < 2 * m) by lia.
+  pose proof PreH40 as Hfs.
+  unfold ForwardStar in Hfs.
+  destruct Hfs as [_ [_ [_ [_ [_ [_ [Hedges _]]]]]]].
+  destruct (Hedges e He) as [Hdst Hwt].
+  pose proof (component_scan_advance_existing__scan_edge_transitions
+    n comments ns before cs finished (sublist 0 top ks)
+    u e c0 c1 ts ws PreH3 ltac:(lia) Hdst Hwt ltac:(lia)
+    PreH1 PreH39) as Hscan.
+  pose proof (proj2 PreH41 e He) as [Hnext _].
+  assert (Hnextfacts : Znth e ns 0 <> -1 ->
+    1 <= Znth (Znth e ns 0) ts 0 <= n /\
+    (Znth (Znth e ns 0) ws 0 = 0 \/ Znth (Znth e ns 0) ws 0 = 1) /\
+    -1 <= Znth (Znth e ns 0) ns 0 < 2 * m).
+  { intro Hne. pose proof (proj2 PreH41 (Znth e ns 0) ltac:(lia)). tauto. }
+  assert (Hcap : top < n).
+  { eapply component_scan_pending_top_lt__scan_edge_transitions;
+      try exact Hscan; try exact PreH31; lia. }
   Right.
-  Exists hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 cs_2.
-  split_pure_spatial.
-  - cancel (IntArray.full comment_u_pre m_pre comment_sources).
-    cancel (IntArray.full comment_v_pre m_pre comment_targets).
-    cancel (IntArray.full comment_diff_pre m_pre comment_kinds).
-    cancel (IntArray.full head_pre (n_pre + 1) hs_2).
-    cancel (IntArray.full nxt_pre (2 * m_pre) ns_2).
-    cancel (IntArray.full to_pre (2 * m_pre) ts_2).
-    cancel (IntArray.full wt_pre (2 * m_pre) ws_2).
-    cancel (IntArray.full color_pre (n_pre + 1) cs_2).
-    cancel (IntArray.full stack__pre (n_pre + 1) ks_2).
-  - split_pures.
-  all: try (dump_pre_spatial; assumption).
-  all: try (dump_pre_spatial; lia).
-  + dump_pre_spatial.
-    intros Hnext.
-    unfold ForwardStarRanges in PreH41.
-    destruct PreH41 as [_ Hranges].
-    assert (Hnrange : 0 <= Znth e ns_2 0 < 2 * m_pre).
-    { specialize (PreH27 PreH3). lia. }
-    destruct (Hranges (Znth e ns_2 0) Hnrange)
-      as [[Hnslo Hnshi] [Hts Hws]].
-    exact (conj (conj (conj Hts Hws) Hnslo) Hnshi).
-  + dump_pre_spatial.
-    intros _.
-    eapply component_scan_pending_top_lt__scan_edge_transitions;
-      try eassumption; lia.
-  + dump_pre_spatial.
-    pose proof PreH40 as Hfs.
-    unfold ForwardStar in Hfs.
-    destruct Hfs as [_ [_ [_ [_ [_ [_ [Hedges _]]]]]]].
-    specialize (Hedges e).
-    assert (0 <= e < 2 * m_pre) by lia.
-    specialize (Hedges H).
-    destruct Hedges as [Hdst Hwt].
-    eapply component_scan_advance_existing__scan_edge_transitions;
-      try eassumption; lia.
+  Exists hs ns ts ws before cs ks finished.
+  split_pure_spatial; [repeat progress cancel |].
+  split_pures; dump_pre_spatial; try assumption; try lia;
+    try (intros; specialize (Hnextfacts H0); tauto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_12_1 : solver_entail_wit_12_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst e.
-  Exists hs_2 ns_2 ts_2 ws_2 (finished_2 ++ u :: nil) cs_2 before_2 ks_2.
-  split_pure_spatial.
-  - repeat progress cancel.
-  - split_pures.
-    all: dump_pre_spatial; try lia; try assumption.
-    exact (component_scan_done__scan_and_component_closure
-      n_pre comments ns_2 before_2 cs_2 finished_2
-      (sublist 0 top ks_2) u c0 c1 PreH37).
+  pose proof (component_scan_done__scan_and_component_closure
+    n comments ns before cs finished (sublist 0 top ks)
+    u c0 c1 PreH37) as Hfrontier.
+  Exists hs ns ts ws before cs ks (finished ++ u :: nil).
+  split_pure_spatial; [repeat progress cancel | split_pures; dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_solver_entail_wit_12_2 : solver_entail_wit_12_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst e.
-  Exists hs_2 ns_2 ts_2 ws_2 (finished_2 ++ u :: nil) cs_2 before_2 ks_2.
-  split_pure_spatial.
-  - repeat progress cancel.
-  - split_pures.
-    all: dump_pre_spatial; try lia; try assumption.
-    exact (component_scan_done__scan_and_component_closure
-      n_pre comments ns_2 before_2 cs_2 finished_2
-      (sublist 0 top ks_2) u c0 c1 PreH37).
+  pose proof (component_scan_done__scan_and_component_closure
+    n comments ns before cs finished (sublist 0 top ks)
+    u c0 c1 PreH37) as Hfrontier.
+  Exists hs ns ts ws before cs ks (finished ++ u :: nil).
+  split_pure_spatial; [repeat progress cancel | split_pures; dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst top.
-  Exists hs_2 ns_2 ts_2 ws_2 finished cs_2 ks_2 before_2.
-  split_pure_spatial.
-  - repeat progress cancel.
-  - split_pures.
-    all: dump_pre_spatial; try lia; try assumption.
-    rewrite Zsublist_nil in PreH29.
-    exact (component_frontier_complete__scan_and_component_closure
-      n_pre m_pre comments hs_2 ns_2 ts_2 ws_2 before_2 cs_2 finished
-      c0 c1 PreH5 PreH30 PreH31 PreH23 PreH24 PreH29).
-  all: lia.
+  rewrite Zsublist_nil in PreH29 by lia.
+  pose proof (component_frontier_complete__scan_and_component_closure
+    n m comments hs ns ts ws before cs finished
+    c0 c1 PreH5 PreH30 PreH31 PreH23 PreH24 PreH29) as Hcomplete.
+  Exists hs ns ts ws before cs ks finished.
+  split_pure_spatial; [repeat progress cancel | split_pures; dump_pre_spatial; first [assumption | lia]].
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_1 : solver_entail_wit_14_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete,
-    ComponentFrontier, NewColourSet in PreH28.
-  destruct PreH28 as [Hcomplete _].
-  destruct Hcomplete as [Hfront _].
-  destruct Hfront as [_ [Hnew _]].
-  destruct Hnew as [_ [_ [Hmembership Hpreserve]]].
-  rewrite app_nil_r in Hmembership, Hpreserve.
-  match goal with
-  | Hrange : 1 <= v /\ v < s + 1 |- _ => destruct Hrange as [Hvlow Hvhigh]
-  end.
-  assert (v < s \/ v = s) as [Hvlt | ->] by lia.
-  - specialize (PreH25 v ltac:(lia)).
-    assert (~ In v vertices) as Hnotin.
-    {
-      intro Hin.
-      specialize (proj1 (Hmembership v ltac:(lia)) Hin) as [Hbefore _].
-      contradiction.
-    }
-    rewrite (Hpreserve v ltac:(lia) Hnotin).
-    exact PreH25.
+  destruct PreH28 as [[[Hvalues [Hnew Hrest]] Hcomplete] Hlocal].
+  unfold NewColourSet in Hnew.
+  destruct Hnew as [Hnd [Hbounds [Hnewiff Hsame]]].
+  destruct (Z.eq_dec v s) as [-> | Hneq].
   - exact PreH27.
+  - assert (Hv_old : Znth v before 0 <> -1) by (apply PreH25; lia).
+    assert (Hout : ~ In v (vertices ++ nil)).
+    { intro Hin. apply (proj1 (Hnewiff v ltac:(lia))) in Hin. tauto. }
+    rewrite (Hsame v ltac:(lia) Hout).
+    exact Hv_old.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_2 : solver_entail_wit_14_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  destruct PreH28 as [Hcomplete _].
-  destruct Hcomplete as [_ [_ [_ Hlift]]].
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
   specialize (Hlift total PreH24).
   rewrite Z.max_l in Hlift by lia.
   exact Hlift.
@@ -1257,42 +983,45 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_1_split_goal_3 : solver_entail_wit_14_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  tauto.
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
+  exact Hclosed.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_4 : solver_entail_wit_14_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  tauto.
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
+  exact Hpar.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_5 : solver_entail_wit_14_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete, ComponentFrontier in PreH28.
-  tauto.
+  destruct PreH28 as [[[Hvalues Hfront] Hcomplete] Hlocal].
+  exact Hvalues.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_6 : solver_entail_wit_14_1_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  destruct PreH28 as [Hcomplete _].
-  destruct Hcomplete as [_ [_ [_ Hlift]]].
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
   specialize (Hlift total PreH24).
   rewrite Z.max_l in Hlift by lia.
   eapply MaxImpostersOn_upper_bound__outer_loop_component_commit.
   exact Hlift.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_1_split_goal_7 : solver_entail_wit_14_1_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10.
-  exact H.
-Qed.
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1.
 Proof.
@@ -1303,41 +1032,27 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_1 : solver_entail_wit_14_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete,
-    ComponentFrontier, NewColourSet in PreH28.
-  destruct PreH28 as [Hcomplete _].
-  destruct Hcomplete as [Hfront _].
-  destruct Hfront as [_ [Hnew _]].
-  destruct Hnew as [_ [_ [Hmembership Hpreserve]]].
-  rewrite app_nil_r in Hmembership, Hpreserve.
-  match goal with
-  | Hrange : 1 <= v /\ v < s + 1 |- _ => destruct Hrange as [Hvlow Hvhigh]
-  end.
-  assert (v < s \/ v = s) as [Hvlt | ->] by lia.
-  - specialize (PreH25 v ltac:(lia)).
-    assert (~ In v vertices) as Hnotin.
-    {
-      intro Hin.
-      specialize (proj1 (Hmembership v ltac:(lia)) Hin) as [Hbefore _].
-      contradiction.
-    }
-    rewrite (Hpreserve v ltac:(lia) Hnotin).
-    exact PreH25.
+  destruct PreH28 as [[[Hvalues [Hnew Hrest]] Hcomplete] Hlocal].
+  unfold NewColourSet in Hnew.
+  destruct Hnew as [Hnd [Hbounds [Hnewiff Hsame]]].
+  destruct (Z.eq_dec v s) as [-> | Hneq].
   - exact PreH27.
+  - assert (Hv_old : Znth v before 0 <> -1) by (apply PreH25; lia).
+    assert (Hout : ~ In v (vertices ++ nil)).
+    { intro Hin. apply (proj1 (Hnewiff v ltac:(lia))) in Hin. tauto. }
+    rewrite (Hsame v ltac:(lia) Hout).
+    exact Hv_old.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_2 : solver_entail_wit_14_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  destruct PreH28 as [Hcomplete _].
-  destruct Hcomplete as [_ [_ [_ Hlift]]].
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
   specialize (Hlift total PreH24).
   rewrite Z.max_r in Hlift by lia.
   exact Hlift.
@@ -1346,42 +1061,45 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_2_split_goal_3 : solver_entail_wit_14_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  tauto.
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
+  exact Hclosed.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_4 : solver_entail_wit_14_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  tauto.
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
+  exact Hpar.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_5 : solver_entail_wit_14_2_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete, ComponentFrontier in PreH28.
-  tauto.
+  destruct PreH28 as [[[Hvalues Hfront] Hcomplete] Hlocal].
+  exact Hvalues.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_6 : solver_entail_wit_14_2_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold ComponentCompleteStrong, ComponentComplete in PreH28.
-  destruct PreH28 as [Hcomplete _].
-  destruct Hcomplete as [_ [_ [_ Hlift]]].
+  destruct PreH28 as [[Hfront [Hpar [Hclosed Hlift]]] Hlocal].
   specialize (Hlift total PreH24).
   rewrite Z.max_r in Hlift by lia.
   eapply MaxImpostersOn_upper_bound__outer_loop_component_commit.
   exact Hlift.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_2_split_goal_7 : solver_entail_wit_14_2_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10.
-  exact H.
-Qed.
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2.
 Proof.
@@ -1392,27 +1110,20 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_15_split_goal_1 : solver_entail_wit_15_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (max_imposters_on_total_implies_spec__final_specification
-    n_pre comments cs_2 total); try assumption.
+  eapply max_imposters_on_total_implies_spec__final_specification with (cs := cs).
+  - exact PreH13.
   - intros v Hv. apply PreH21. lia.
-  - intros i Hi.
-    specialize (PreH10 i).
-    assert (0 <= i < m_pre) as Him by lia.
-    specialize (PreH10 Him).
+  - intros q Hq. specialize (PreH10 q ltac:(lia)).
+    rewrite (Znth_indep comments q inhabitant (0, 0, 0) Hq) in PreH10.
     unfold comment_at.
-    destruct (Znth i comments __default__Prod__Prod_Z_Z_Z) as [[u v] w] eqn:Hat.
-    simpl in PreH10.
-    destruct PreH10 as [[[[[[[[Hsu HsuN] Htv] HtvN] Hne] Hw] Hsrc] Hdst] Hkind].
-    rewrite <- (Znth_indep comments i __default__Prod__Prod_Z_Z_Z (0, 0, 0) Hi).
-    rewrite Hat. simpl.
-    rewrite <- Hsrc, <- Hdst, <- Hkind.
-    tauto.
+    destruct (Znth q comments (0, 0, 0)) as [[a b] c].
+    simpl in PreH10. intuition lia.
+  - exact PreH20.
 Qed.
 
 Lemma proof_of_solver_entail_wit_15 : solver_entail_wit_15.
@@ -1424,59 +1135,54 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape comment_u_pre m_pre comment_sources).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape comment_v_pre m_pre comment_targets).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape comment_diff_pre m_pre comment_kinds).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape head_pre (n_pre + 1) hs).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape nxt_pre (2 * m_pre) ns).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape to_pre (2 * m_pre) ts).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape wt_pre (2 * m_pre) ws).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape color_pre (n_pre + 1) cs).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape stack__pre (n_pre + 1) ks).
+  sep_apply_l_atomic (IntArray.full_to_full_shape comment_u m comment_sources).
+  sep_apply_l_atomic (IntArray.full_to_full_shape comment_v m comment_targets).
+  sep_apply_l_atomic (IntArray.full_to_full_shape comment_diff m comment_kinds).
+  sep_apply_l_atomic (IntArray.full_to_full_shape head (n + 1) hs).
+  sep_apply_l_atomic (IntArray.full_to_full_shape nxt (2 * m) ns).
+  sep_apply_l_atomic (IntArray.full_to_full_shape to (2 * m) ts).
+  sep_apply_l_atomic (IntArray.full_to_full_shape wt (2 * m) ws).
+  sep_apply_l_atomic (IntArray.full_to_full_shape color (n + 1) cs).
+  sep_apply_l_atomic (IntArray.full_to_full_shape stack_ (n + 1) ks).
   cancel.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_return_wit_1_split_goal_spatial.
+  Goal_apply proof_of_solver_return_wit_1_split_goal_spatial.
 Qed.
 
 Lemma proof_of_solver_return_wit_2_split_goal_spatial : solver_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape comment_u_pre m_pre comment_sources).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape comment_v_pre m_pre comment_targets).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape comment_diff_pre m_pre comment_kinds).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape head_pre (n_pre + 1) hs).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape nxt_pre (2 * m_pre) ns).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape to_pre (2 * m_pre) ts).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape wt_pre (2 * m_pre) ws).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape color_pre (n_pre + 1) cs).
-  sep_apply_l_atomic
-    (IntArray.full_to_full_shape stack__pre (n_pre + 1) ks).
+  sep_apply_l_atomic (IntArray.full_to_full_shape comment_u m comment_sources).
+  sep_apply_l_atomic (IntArray.full_to_full_shape comment_v m comment_targets).
+  sep_apply_l_atomic (IntArray.full_to_full_shape comment_diff m comment_kinds).
+  sep_apply_l_atomic (IntArray.full_to_full_shape head (n + 1) hs).
+  sep_apply_l_atomic (IntArray.full_to_full_shape nxt (2 * m) ns).
+  sep_apply_l_atomic (IntArray.full_to_full_shape to (2 * m) ts).
+  sep_apply_l_atomic (IntArray.full_to_full_shape wt (2 * m) ws).
+  sep_apply_l_atomic (IntArray.full_to_full_shape color (n + 1) cs).
+  sep_apply_l_atomic (IntArray.full_to_full_shape stack_ (n + 1) ks).
   cancel.
 Qed.
 
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_return_wit_2_split_goal_spatial.
+  Goal_apply proof_of_solver_return_wit_2_split_goal_spatial.
+Qed.
+
+
+Lemma proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists hs ns ts ws cs ks.
+  split_pure_spatial.
+  - repeat cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros v Hv. destruct (Z.eq_dec v s) as [->|Hneq].
+    + lia.
+    + apply PreH22. lia.
 Qed.

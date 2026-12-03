@@ -3,6 +3,14 @@ From SimpleC.Verification.BuiltIn Require Import uchar_array_strategy_goal.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Lemma uchar_array_strategy104_correctness : uchar_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply (UCharArray.full_to_undef_full p n l).
+  cancel.
+Qed.
+
+
 Lemma uchar_array_strategy101_correctness : uchar_array_strategy101.
 Proof.
   pre_process_default.

@@ -61,9 +61,6 @@ Proof. Admitted.
 Lemma proof_of_hashtbl_add_partial_solve_wit_3 : hashtbl_add_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_hashtbl_add_partial_solve_wit_4_pure : hashtbl_add_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_hashtbl_add_partial_solve_wit_4 : hashtbl_add_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -205,9 +202,6 @@ Proof. Admitted.
 Lemma proof_of_hashtbl_findref_partial_solve_wit_4 : hashtbl_findref_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_hashtbl_findref_partial_solve_wit_5_pure : hashtbl_findref_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_hashtbl_findref_partial_solve_wit_5 : hashtbl_findref_partial_solve_wit_5.
 Proof. Admitted.
 
@@ -307,19 +301,10 @@ Proof. Admitted.
 Lemma proof_of_hashtbl_remove_partial_solve_wit_5 : hashtbl_remove_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_hashtbl_remove_partial_solve_wit_6_pure : hashtbl_remove_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_hashtbl_remove_partial_solve_wit_6 : hashtbl_remove_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_hashtbl_remove_partial_solve_wit_7_pure : hashtbl_remove_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_hashtbl_remove_partial_solve_wit_7 : hashtbl_remove_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_hashtbl_remove_partial_solve_wit_8_pure : hashtbl_remove_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_hashtbl_remove_partial_solve_wit_8 : hashtbl_remove_partial_solve_wit_8.
@@ -346,13 +331,7 @@ Proof. Admitted.
 Lemma proof_of_hashtbl_free_blist_safety_wit_1 : hashtbl_free_blist_safety_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_hashtbl_free_blist_partial_solve_wit_1_pure : hashtbl_free_blist_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_hashtbl_free_blist_partial_solve_wit_1 : hashtbl_free_blist_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_hashtbl_free_blist_partial_solve_wit_2_pure : hashtbl_free_blist_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_hashtbl_free_blist_partial_solve_wit_2 : hashtbl_free_blist_partial_solve_wit_2.
@@ -403,9 +382,6 @@ Proof. Admitted.
 Lemma proof_of_hashtbl_clear_partial_solve_wit_1 : hashtbl_clear_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_hashtbl_clear_partial_solve_wit_2_pure : hashtbl_clear_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_hashtbl_clear_partial_solve_wit_2 : hashtbl_clear_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -416,9 +392,6 @@ Lemma proof_of_hashtbl_clear_partial_solve_wit_4 : hashtbl_clear_partial_solve_w
 Proof. Admitted.
 
 Lemma proof_of_free_hashtbl_return_wit_1 : free_hashtbl_return_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_free_hashtbl_partial_solve_wit_1_pure : free_hashtbl_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_free_hashtbl_partial_solve_wit_1 : free_hashtbl_partial_solve_wit_1.

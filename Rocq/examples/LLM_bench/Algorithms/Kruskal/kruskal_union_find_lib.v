@@ -7,6 +7,7 @@ Require Import SetsClass.SetsClass.
 From SimpleC.SL Require Import Mem SeparationLogic.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.reachable_basic.
+Require Import GraphLib.reachable.reachable_restricted.
 Require Import GraphLib.reachable.path.
 Require Import GraphLib.reachable.epath.
 Require Import GraphLib.reachable.Zweight.
@@ -45,12 +46,6 @@ Definition edge_src (g : G) (e : E) : V :=
 
 Definition edge_dst (g : G) (e : E) : V :=
   graph_to g e.
-
-Definition graph_edge_count (g : G) : Z :=
-  Zlength (graph_edges g).
-
-Definition graph_vertex_count (g : G) : Z :=
-  Zlength (graph_vertices g).
 
 Definition edge_endpoints_valid (g : G) (e : E) : Prop :=
   In (edge_src g e) (graph_vertices g) /\
@@ -126,6 +121,10 @@ Proof.
   intros g _ e He; exact He.
 Qed.
 
+(* Count each ID once, even when its storage list contains duplicates. *)
+Definition valid_vertices (g : G) : list V :=
+  nodup Z.eq_dec (graph_vertices g).
+
 Definition valid_edges (g : G) : list E :=
   nodup Z.eq_dec (graph_edges g).
 
@@ -140,6 +139,12 @@ Proof.
     rewrite nodup_In.
     tauto.
 Qed.
+
+Definition graph_edge_count (g : G) : Z :=
+  Zlength (valid_edges g).
+
+Definition graph_vertex_count (g : G) : Z :=
+  Zlength (valid_vertices g).
 
 #[export] Instance edge_weight_instance : EdgeWeight G E := {|
   weight := fun g e => Some (graph_weight g e);
@@ -498,9 +503,9 @@ Lemma array_graph_edge_count :
     graph_edge_count g = m.
 Proof.
   intros n m from to wt g Hgraph.
-  unfold graph_edge_count.
+  change (Zlength (nodup Z.eq_dec (graph_edges g)) = m).
   destruct Hgraph as [_ [Hedges [_ [Hm _]]]].
-  rewrite Hedges.
+  rewrite Hedges, nodup_fixed_point by apply NoDup_Zrange.
   rewrite Zlength_Zrange by lia.
   lia.
 Qed.
@@ -511,9 +516,9 @@ Lemma array_graph_vertex_count :
     graph_vertex_count g = n.
 Proof.
   intros n m from to wt g Hgraph.
-  unfold graph_vertex_count.
+  change (Zlength (nodup Z.eq_dec (graph_vertices g)) = n).
   destruct Hgraph as [Hvertices [_ [Hn _]]].
-  rewrite Hvertices.
+  rewrite Hvertices, nodup_fixed_point by apply NoDup_Zrange.
   rewrite Zlength_Zrange by lia.
   lia.
 Qed.
@@ -609,6 +614,19 @@ Definition add_edge_graph (g : G) (u v : V) (e : E) : G :=
     (graph_weight g)
     (u :: v :: graph_vertices g)
     (e :: graph_edges g).
+
+Lemma edge_num_add_fresh :
+  forall g u v e,
+    ~ evalid g e ->
+    graph_edge_count (add_edge_graph g u v e) = graph_edge_count g + 1.
+Proof.
+  intros g u v e Hfresh.
+  change (Zlength (nodup Z.eq_dec (e :: graph_edges g)) =
+    Zlength (nodup Z.eq_dec (graph_edges g)) + 1).
+  simpl. destruct (in_dec Z.eq_dec e (graph_edges g)) as [Hin|Hnotin].
+  - contradiction.
+  - rewrite Zlength_cons. lia.
+Qed.
 
 Definition remove_edge_graph (g : G) (e : E) : G :=
   mkG
@@ -1030,23 +1048,166 @@ Definition forest_has_no_cycle (h : G) : Prop :=
 Definition forest_has_mst_extension (g h : G) : Prop :=
   exists y, is_mst g y /\ subgraph2 h y.
 
-(** This is the cardinality/component law needed by the abstract while guard.
-    It is stated for the multigraph model directly, without a [SimpleGraph]
-    instance, so parallel input edges do not weaken the loop specification. *)
-Definition kruskal_forest_progress_property (g : G) : Prop :=
-  forall h,
+Record KruskalEnv (g : G) : Prop := mkKruskalEnv {
+  kruskal_graph_valid : gvalid g;
+  kruskal_connected : connected g;
+}.
+
+Lemma vertex_num_positive :
+  forall g x, vvalid g x -> 0 < graph_vertex_count g.
+Proof.
+  intros g x Hx.
+  assert (Hin : In x (valid_vertices g)).
+  { apply nodup_In. exact Hx. }
+  unfold graph_vertex_count.
+  destruct (valid_vertices g) as [|a l].
+  - contradiction.
+  - rewrite Zlength_cons. pose proof (Zlength_nonneg l). lia.
+Qed.
+
+Lemma mst_extension_missing_edge_selectable :
+  forall g h y e,
+    gvalid g -> gvalid h -> is_mst g y -> subgraph2 h y ->
+    evalid y e -> ~ evalid h e -> graph_selectable_edge g h e.
+Proof.
+  intros g h y e Hg Hh Hmst Hsub He Hmissing.
+  pose proof (is_mst_legal g y Hmst) as [Hy [Htree Hsubg]].
+  destruct (no_empty_edge y e Hy He) as [a [b Hab]].
+  split.
+  - eapply step_evalid. apply Hsubg. exact Hab.
+  - intros u v Huv Hreach.
+    assert (Hstep_y : step_aux y e u v).
+    {
+      assert (Hstep_g : step_aux g e a b) by (apply Hsubg; exact Hab).
+      destruct (step_aux_unique_undirected g e u v a b Hg Huv Hstep_g)
+        as [[-> ->]|[-> ->]]; [exact Hab|apply step_sym; exact Hab].
+    }
+    destruct (reachable_valid_epath h u v Hreach) as [p Hp].
+    assert (Hwithout : reachable_without h e u v).
+    { eapply valid_epath_reachable_without; [exact Hp|].
+      intros Hin. apply Hmissing. eapply in_epath_evalid; eauto. }
+    eapply (tree_edge_is_bridge y (g_valid := Hy) (g_tree := Htree)
+      u v e Hstep_y).
+    eapply (sub_reachable_without h y (g_valid1 := Hh)).
+    + intros x z c Hstep. apply Hsub; exact Hstep.
+    + exact Hwithout.
+Qed.
+
+Lemma subgraph_edge_cover_connected :
+  forall h y,
+    gvalid h -> gvalid y -> subgraph2 h y -> connected y ->
+    (forall e, evalid y e -> evalid h e) -> connected h.
+Proof.
+  intros h y Hh Hy Hsub Hconnected Hcover u v Hu Hv.
+  eapply (sub_reachable y h (g_valid1 := Hy)).
+  - intros x z e Hstep_y.
+    destruct (no_empty_edge h e Hh (Hcover e (step_evalid y e x z Hstep_y)))
+      as [a [b Hstep_h]].
+    assert (Hstep_y' : step_aux y e a b) by (apply Hsub; exact Hstep_h).
+    destruct (step_aux_unique_undirected y e x z a b Hy Hstep_y Hstep_y')
+      as [[-> ->]|[-> ->]]; [exact Hstep_h|apply step_sym; exact Hstep_h].
+  - apply Hconnected; apply Hsub; assumption.
+Qed.
+
+(* GraphLib's tree_size_formula0 requires SimpleGraph and different enumerators;
+   this ambient graph model permits distinct parallel edge IDs. *)
+Lemma tree_distinct_size :
+  forall y,
+    gvalid y -> tree y ->
+    0 < graph_vertex_count y -> graph_vertex_count y - 1 = graph_edge_count y.
+Proof.
+  intros y Hy Htree Hpositive.
+  assert (Hnodup : NoDup (valid_vertices y)) by apply NoDup_nodup.
+  assert (Hvertices : forall x, In x (valid_vertices y) <-> vvalid y x).
+  { intros x. apply nodup_In. }
+  unfold graph_vertex_count, graph_edge_count in *.
+  destruct (valid_vertices y) as [|r vs].
+  - rewrite Zlength_nil in Hpositive. lia.
+  - assert (Hr : vvalid y r) by (apply Hvertices; left; reflexivity).
+    assert (Hvs : forall x, In x vs -> vvalid y x).
+    { intros x Hx. apply Hvertices; right; exact Hx. }
+    destruct (parent_edges_for_vertices y (g_valid := Hy) (g_tree := Htree)
+      r vs Hr Hnodup Hvs) as [es [Hparents [Hes Hlength]]].
+    assert (Hpermutation : Permutation es (valid_edges y)).
+    {
+      apply NoDup_Permutation; [exact Hes|apply NoDup_nodup|].
+      intros e. unfold valid_edges. rewrite nodup_In. split.
+      - intros He.
+        destruct (parent_edge_rel_of_edge_in_list y r vs es e Hparents He)
+          as [x [_ [p [w [_ Hstep]]]]].
+        exact (step_evalid y e w x Hstep).
+      - intros He.
+        destruct (edge_has_parent_vertex y (g_valid := Hy) (g_tree := Htree)
+          r e Hr He) as [x [Hneq [Hx Hparent]]].
+        apply Hvertices in Hx as [Heq|Hin]; [subst; contradiction|].
+        eapply parent_edge_rel_of_vertex_in_list; eauto.
+    }
+    rewrite Zlength_cons, <- Hlength, !Zlength_correct.
+    rewrite (Permutation_length Hpermutation). lia.
+Qed.
+
+(** Repeated storage IDs do not affect progress; distinct parallel IDs remain distinct. *)
+Lemma kruskal_forest_progress :
+  forall g h,
+    gvalid g ->
     gvalid h ->
-    forest_has_no_cycle h ->
     forest_has_mst_extension g h ->
     subgraph_vertex_eq h g ->
     ((exists e, graph_selectable_edge g h e) <->
      graph_edge_count h < graph_vertex_count g - 1).
-
-Record KruskalEnv (g : G) : Prop := mkKruskalEnv {
-  kruskal_graph_valid : gvalid g;
-  kruskal_connected : connected g;
-  kruskal_forest_progress : kruskal_forest_progress_property g;
-}.
+Proof.
+  intros g h Hg Hh [y [Hmst Hsub]] Hvertices.
+  pose proof (is_mst_legal g y Hmst) as [Hy [Htree Hsubg]].
+  (* Stopping means that every edge of the MST extension is already present. *)
+  assert (Hstop : (~ exists e, graph_selectable_edge g h e) <->
+      graph_edge_count y <= graph_edge_count h).
+  {
+    split.
+    - intros Hnone. unfold graph_edge_count. rewrite !Zlength_correct.
+      apply Nat2Z.inj_le, NoDup_incl_length; [apply NoDup_nodup|].
+      intros e He. apply nodup_In in He. apply nodup_In.
+      apply NNPP. intros Hmissing. apply Hnone. exists e.
+      eapply mst_extension_missing_edge_selectable; eauto.
+    - intros Hle.
+      assert (Hcover : incl (valid_edges y) (valid_edges h)).
+      {
+        apply NoDup_length_incl; [apply NoDup_nodup| |].
+        - unfold graph_edge_count in Hle. rewrite !Zlength_correct in Hle. lia.
+        - intros e He. apply nodup_In in He. apply nodup_In.
+          change (evalid y e).
+          eapply (sub_evalid h y (g_valid1 := Hh)
+            (subgraph2_step_aux h y Hsub)); exact He.
+      }
+      intros [e [He Hnotreach]].
+      destruct (no_empty_edge g e Hg He) as [u [v Hstep]].
+      apply (Hnotreach u v Hstep).
+      eapply subgraph_edge_cover_connected; eauto.
+      + apply tree_connected; exact Htree.
+      + intros a Ha. apply (proj1 (nodup_In Z.eq_dec (graph_edges h) a)).
+        apply Hcover, nodup_In; exact Ha.
+      + apply Hvertices. eapply step_vvalid1; eauto.
+      + apply Hvertices. eapply step_vvalid2; eauto.
+  }
+  destruct (Z_lt_ge_dec 0 (graph_vertex_count g)) as [Hpositive|Hempty].
+  - assert (Hvertex_count : graph_vertex_count y = graph_vertex_count g).
+    {
+      unfold graph_vertex_count. rewrite !Zlength_correct.
+      apply f_equal, Permutation_length, NoDup_Permutation.
+      - apply NoDup_nodup.
+      - apply NoDup_nodup.
+      - intros x. unfold valid_vertices. rewrite !nodup_In. apply Hsubg.
+    }
+    pose proof (tree_distinct_size y Hy Htree) as Hsize.
+    rewrite Hvertex_count in Hsize.
+    rewrite (Hsize Hpositive), Z.lt_nge.
+    destruct (classic (exists e, graph_selectable_edge g h e)); tauto.
+  - split.
+    + intros [e [He _]].
+      destruct (no_empty_edge g e Hg He) as [u [v Hstep]].
+      pose proof (vertex_num_positive g u (step_vvalid1 g e u v Hstep)). lia.
+    + intros Hlt. pose proof (Zlength_nonneg (valid_edges h)).
+      unfold graph_edge_count in Hlt. lia.
+Qed.
 
 #[export] Instance initialForest_instance : Kruskal.initialForest G V E.
 Proof.
@@ -1089,7 +1250,7 @@ Lemma Kruskal_correct_concrete :
       (fun _ s => return_is_mst g s.(Kruskal.graph_in_state)).
 Proof.
   intros g Henv.
-  destruct Henv as [Hg Hconnected Hprogress].
+  destruct Henv as [Hg Hconnected].
   unfold initStPred, KruskalProg, initSt, return_is_mst.
   eapply (@Kruskal.Kruskal_correct
     G V E graph_instance gvalid_instance
@@ -1309,12 +1470,12 @@ Definition output_prefix_matches_state
 
 Definition kruskal_result_graph_matches_array
     (ru rv rw : list Z) (g rg : G) : Prop :=
-  0 <= Zlength (graph_vertices g) /\
-  Zlength ru = Zlength (graph_vertices g) - 1 /\
-  Zlength rv = Zlength (graph_vertices g) - 1 /\
-  Zlength rw = Zlength (graph_vertices g) - 1 /\
+  0 <= graph_vertex_count g /\
+  Zlength ru = graph_vertex_count g - 1 /\
+  Zlength rv = graph_vertex_count g - 1 /\
+  Zlength rw = graph_vertex_count g - 1 /\
   (forall i,
-    In i (Zrange 0 (Zlength (graph_vertices g) - 1)) ->
+    In i (Zrange 0 (graph_vertex_count g - 1)) ->
     exists e,
       evalid rg e /\
       step_aux rg e (Znth i ru 0) (Znth i rv 0) /\
@@ -1322,7 +1483,7 @@ Definition kruskal_result_graph_matches_array
   (forall e,
     evalid rg e ->
     exists i,
-      In i (Zrange 0 (Zlength (graph_vertices g) - 1)) /\
+      In i (Zrange 0 (graph_vertex_count g - 1)) /\
       step_aux rg e (Znth i ru 0) (Znth i rv 0) /\
       weight g e = Some (Znth i rw 0)).
 
@@ -1363,8 +1524,7 @@ Lemma kruskal_scan_phase_from_greedy :
     kruskal_scan_phase g s chosen.
 Proof.
   intros g s chosen Henv Hgreedy Hchosen Hbounds.
-  destruct Henv as [_ _ Hprogress].
-  destruct Hgreedy as [Hacyclic [Hextension [Hvalid Hvertices]]].
+  destruct Hgreedy as [_ [Hextension [Hvalid Hvertices]]].
   split; [exact Hbounds|].
   rewrite Hchosen.
   change
@@ -1372,7 +1532,8 @@ Proof.
        graph_selectable_edge g s.(Kruskal.graph_in_state) e) <->
      graph_edge_count s.(Kruskal.graph_in_state) <
        graph_vertex_count g - 1).
-  apply Hprogress; assumption.
+  eapply kruskal_forest_progress; try eassumption.
+  exact (kruskal_graph_valid g Henv).
 Qed.
 
 Lemma kruskal_scan_phase_complete :
@@ -2510,7 +2671,7 @@ Proof.
   unfold initStPred in Hinit; subst s.
   assert (Hgreedy : kruskal_greedy_invariant g (initSt g)).
   {
-    destruct Henv as [Hg Hconnected Hprogress].
+    destruct Henv as [Hg Hconnected].
     unfold kruskal_greedy_invariant.
     split.
     - unfold forest_has_no_cycle, initSt; simpl.
@@ -3064,8 +3225,7 @@ Proof.
   }
   assert (Hcount_next : graph_edge_count
       (add_edge_graph s.(Kruskal.graph_in_state) u v e) = chosen + 1).
-  { unfold graph_edge_count in Hcount |- *. unfold add_edge_graph. simpl.
-    rewrite Zlength_cons, <- Hcount. lia. }
+  { rewrite edge_num_add_fresh by exact Hnew. rewrite <- Hcount. reflexivity. }
   assert (Hgreedy_next : kruskal_greedy_invariant g
       {| Kruskal.graph_in_state :=
            add_edge_graph s.(Kruskal.graph_in_state) u v e |}).
@@ -3301,7 +3461,6 @@ Proof.
   intros n m orig_u orig_v orig_w g chosen out_u out_v out_w s
     Hgraph Hchosen Houtput.
   pose proof (array_graph_vertex_count _ _ _ _ _ _ Hgraph) as Hvertices.
-  unfold graph_vertex_count in Hvertices.
   unfold output_prefix_matches_state in Houtput.
   destruct Houtput as
     [Hnonneg [Hlen_u [Hlen_v [Hlen_w [Hslots Hedges]]]]].

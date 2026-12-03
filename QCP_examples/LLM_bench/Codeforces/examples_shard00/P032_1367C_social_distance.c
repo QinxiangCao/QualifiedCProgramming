@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_lib.Spec */
 /* Codeforces 1367/C - Social Distance */
 // #include <stdio.h>
 // #include <stdlib.h>

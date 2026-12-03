@@ -5,60 +5,60 @@ Local Open Scope sac.
 (*----- Function abs -----*)
 
 Definition abs_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (INT_MIN < x_pre)) (PreH2 : (x_pre <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (INT_MIN < x)) (PreH2 : (x <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition abs_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ (x_pre <> (INT_MIN)) ”
+  “ (x <> (INT_MIN)) ”
 .
 
 Definition abs_return_wit_1 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
   TT && emp 
 |--
-  “ (x_pre = (Zabs (x_pre))) ”
+  “ (x = (Zabs (x))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
   TT && emp 
 |--
-  “ (x_pre = (Zabs (x_pre))) ”
+  “ (x = (Zabs (x))) ”
   &&  emp
 ).
 
 Definition abs_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
-  (x_pre = (Zabs (x_pre)))
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
+  (x = (Zabs (x)))
 .
 
 Definition abs_return_wit_2 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
   TT && emp 
 |--
-  “ ((-x_pre) = (Zabs (x_pre))) ”
+  “ ((-x) = (Zabs (x))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
   TT && emp 
 |--
-  “ ((-x_pre) = (Zabs (x_pre))) ”
+  “ ((-x) = (Zabs (x))) ”
   &&  emp
 ).
 
 Definition abs_return_wit_2_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (INT_MIN < x_pre)) (PreH3 : (x_pre <= INT_MAX)),
-  ((-x_pre) = (Zabs (x_pre)))
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : (INT_MIN < x)) (PreH3 : (x <= INT_MAX)),
+  ((-x) = (Zabs (x)))
 .
 
 Module Type VC_Correct.

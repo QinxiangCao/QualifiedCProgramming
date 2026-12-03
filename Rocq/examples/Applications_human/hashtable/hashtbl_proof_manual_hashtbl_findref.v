@@ -10,31 +10,33 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (Z.rem_bound_pos retval 211 PreH1 ltac:(lia)) as Hmod.
-  prop_apply_p (PtrArray.full_Zlength h_bucks 211 lh_2).
+  prop_apply_p (PtrArray.full_Zlength h_bucks 211 lh).
   Intros_p Hlen.
   sep_apply_l_atomic
     (PtrArray.full_split_to_missing_i
-      h_bucks (retval % 211) 211 lh_2 0 ltac:(lia)).
+      h_bucks (retval % 211) 211 lh 0 ltac:(lia)).
   pose proof
-    (PreH6 (retval % 211) (Znth (retval % 211) lh_2 0))
+    (PreH6 (retval % 211) (Znth (retval % 211) lh 0))
     as Hrepr.
-  assert (Hbound : 0 <= retval % 211 < Zlength lh_2) by lia.
+  assert (Hbound : 0 <= retval % 211 < Zlength lh) by lia.
   destruct (proj2 Hrepr (conj Hbound eq_refl)) as [bucket Hb].
   assert
     (Hcell : h_bucks + (retval % 211) * sizeof(PTR) <> NULL).
   { apply PreH8.
     unfold NBUCK.
     exact Hmod. }
-  sep_apply_l_atomic
-    (store_map_split store_sll (retval % 211)
-      (Znth (retval % 211) lh_2 0, bucket) b0_2 Hb).
+  pose proof (store_map_split store_sll (retval % 211)
+      (Znth (retval % 211) lh 0, bucket) b0 Hb) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   simpl store_sll.
-  Exists top_2 (Znth (retval % 211) lh_2 0)
-    (@nil Z) bucket bucket h_bucks lh_2 b0_2 l_2 m_node_2.
+  Exists m_node l bucket (@nil Z) bucket lh top b0 h_bucks (Znth (retval % 211) lh 0).
   simpl app.
   simpl sllbseg.
   split_pure_spatial.
-  - normalize; repeat cancel.
+  - normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -49,18 +51,19 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply_l_atomic
     (ptr_string_name__findref_traversal
-      i_v_2 i_v_key k_list_current).
-  sep_apply_l_atomic
-    (store_map_merge store_name k_list_current i_v_2 m_node_2 PreH5).
+      i_v i_v_key k_list_current).
+  pose proof (store_map_merge store_name k_list_current i_v m_node PreH5) as Hmerge.
+  cbv delta [addr] in Hmerge.
+  sep_apply_l_atomic Hmerge.
   prop_apply_p
-    (store_name_map_injective_all__findref_traversal m_node_2).
+    (store_name_map_injective_all__findref_traversal m_node).
   Intros_p Hinjective.
   sep_apply_l_atomic
     (sllbseg_snoc__findref_traversal
-      (h_bucks_2 + ind * sizeof(PTR)) i i_v_2 l_prev_2
+      (h_bucks + ind * sizeof(PTR)) i i_v l_prev
       PreH3 PreH7).
   assert
-    (Hnot : not_key k (l_prev_2 ++ i_v_2 :: nil) m_node_2).
+    (Hnot : not_key k (l_prev ++ i_v :: nil) m_node).
   { unfold not_key in *.
     intros p k1 Hin Hlookup.
     apply in_app_iff in Hin.
@@ -76,16 +79,13 @@ Proof.
       congruence. }
   assert
     (Hl0 :
-      l0_2 = (l_prev_2 ++ i_v_2 :: nil) ++ l_resres).
+      l0 = (l_prev ++ i_v :: nil) ++ l_resres).
   { rewrite PreH18, PreH6.
     rewrite <- app_assoc.
     reflexivity. }
-  Exists top_2 i_v_next (l_prev_2 ++ i_v_2 :: nil) l_resres l0_2
-    h_bucks_2 lh_2 b0_2 l_2 m_node_2.
+  Exists m_node l l0 (l_prev ++ i_v :: nil) l_resres lh top b0 h_bucks i_v_next.
   split_pure_spatial.
-  - normalize; repeat cancel.
-    unfold derivable1.
-    auto.
+  - normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: assumption.
@@ -146,10 +146,13 @@ Proof.
   sep_apply_l_atomic Hmissing.
   change (sll bucket_head l_prev) with
     (store_sll ind (bucket_head, l_prev)).
-  sep_apply_l_atomic
-    (store_map_merge store_sll ind (bucket_head, l_prev) b1
+  pose proof (store_map_merge store_sll ind (bucket_head, l_prev) b1
       ltac:(unfold b1; destruct (Z.eq_dec ind ind);
-            [reflexivity | contradiction])).
+            [reflexivity | contradiction])) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   Left.
   split_pure_spatial.
   - unfold store_hash_skeleton.
@@ -159,7 +162,7 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH3.
@@ -255,14 +258,20 @@ Proof.
     destruct (Z.eq_dec j ind); congruence. }
   sep_apply_l_atomic Hmissing_b.
   change (sll i_v new_l) with (store_sll ind (i_v, new_l)).
-  sep_apply_l_atomic
-    (store_map_merge store_sll ind (i_v, new_l) b1
+  pose proof (store_map_merge store_sll ind (i_v, new_l) b1
       ltac:(unfold b1; destruct (Z.eq_dec ind ind);
-            [reflexivity | contradiction])).
+            [reflexivity | contradiction])) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   sep_apply_l_atomic
     (ptr_string_name__findref_traversal i_v i_v_key k).
-  sep_apply_l_atomic
-    (store_map_merge store_name k i_v m_node Hnode_value).
+  pose proof (store_map_merge store_name k i_v m_node Hnode_value) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   Right.
   Exists i_v.
   split_pure_spatial.
@@ -273,7 +282,7 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH15.
@@ -336,14 +345,20 @@ Proof.
     destruct (Z.eq_dec j ind); congruence. }
   sep_apply_l_atomic Hmissing_b.
   change (sll i_v new_l) with (store_sll ind (i_v, new_l)).
-  sep_apply_l_atomic
-    (store_map_merge store_sll ind (i_v, new_l) b1
+  pose proof (store_map_merge store_sll ind (i_v, new_l) b1
       ltac:(unfold b1; destruct (Z.eq_dec ind ind);
-            [reflexivity | contradiction])).
+            [reflexivity | contradiction])) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   sep_apply_l_atomic
     (ptr_string_name__findref_traversal i_v i_v_key k).
-  sep_apply_l_atomic
-    (store_map_merge store_name k i_v m_node Hnode_value).
+  pose proof (store_map_merge store_name k i_v m_node Hnode_value) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   Right.
   Exists i_v.
   split_pure_spatial.
@@ -354,7 +369,7 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH16.
@@ -397,13 +412,8 @@ Proof.
         simpl.
         auto. }
     Exists k_list_current.
-    split_pures.
-    + dump_pre_spatial.
-      exact PreH1.
-    + dump_pre_spatial.
-      exact PreH13.
-    + dump_pre_spatial.
-      exact Hlookup.
+    split_pures; dump_pre_spatial.
+    all: first [exact Hlookup | exact PreH13 | exact PreH1].
 Qed.
 
 Lemma proof_of_hashtbl_findref_which_implies_wit_1 : hashtbl_findref_which_implies_wit_1.
@@ -413,11 +423,11 @@ Proof.
   unfold NBUCK.
   unfold NULL.
   Intros m_node l lh top h_bucks b0.
-  Exists top h_bucks lh b0 l m_node.
+  Exists m_node l lh h_bucks top b0.
   split_pure_spatial.
-  - cancel.
+  - sepcon_right_assoc; cancel.
     normalize.
-    repeat cancel.
+    sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: assumption.
@@ -436,15 +446,16 @@ Proof.
     rename H0 into Heq.
     rename H1 into Hnext_nonnull.
     subst p.
-    sep_apply_l_atomic
-      (store_map_split store_name k_list_current_2 i_v m_node PreH3).
+    pose proof (store_map_split store_name k_list_current i_v m_node PreH3) as Hmap_normalized.
+    cbv delta [addr] in Hmap_normalized.
+    cbv delta [addr].
+    sep_apply_l_atomic Hmap_normalized.
+    clear Hmap_normalized.
     unfold store_name.
     Intros i_v_key.
-    Exists i_v_key i_v_next l_resres k_list_current_2.
+    Exists k_list_current l_resres i_v_next i_v_key.
     split_pure_spatial.
-    + cancel.
-      normalize.
-      repeat cancel.
+    + sepcon_right_assoc; cancel.
     + split_pures.
       * dump_pre_spatial.
         exact PreH1.
@@ -470,7 +481,7 @@ Proof.
     subst i_v.
     split_pure_spatial.
     + normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         reflexivity.
@@ -487,7 +498,7 @@ Proof.
     Exists head l_prevres.
     split_pure_spatial.
     + normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH1.

@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open coin_change_goal coin_change_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
@@ -114,7 +114,7 @@ theorem proof_of_coinChange_entail_wit_4 : coinChange_entail_wit_4 := by
 theorem proof_of_coinChange_entail_wit_5_1 : coinChange_entail_wit_5_1 := by
   unfold coinChange_entail_wit_5_1
   left
-  intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 j coin i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
+  intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 i coin j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have current_coin_positive : 1 ≤ Znth i coins_l 0 := by
@@ -133,7 +133,7 @@ theorem proof_of_coinChange_entail_wit_5_1 : coinChange_entail_wit_5_1 := by
 theorem proof_of_coinChange_entail_wit_5_2 : coinChange_entail_wit_5_2 := by
   unfold coinChange_entail_wit_5_2
   left
-  intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 j coin i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
+  intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 i coin j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have current_coin_positive : 1 ≤ Znth i coins_l 0 := by
@@ -166,7 +166,7 @@ theorem proof_of_coinChange_entail_wit_5_2 : coinChange_entail_wit_5_2 := by
 theorem proof_of_coinChange_entail_wit_6_1 : coinChange_entail_wit_6_1 := by
   unfold coinChange_entail_wit_6_1
   left
-  intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 j coin i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 i coin j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have current_coin_positive : 1 ≤ Znth i coins_l 0 := by

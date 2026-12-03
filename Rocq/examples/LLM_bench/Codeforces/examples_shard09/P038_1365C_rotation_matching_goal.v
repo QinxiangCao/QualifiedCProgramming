@@ -6,29 +6,29 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : ((Zlength (pa_spec)) = (n_pre + 1 ))) (PreH10 : ((Zlength (pb_spec)) = (n_pre + 1 ))) (PreH11 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec 0) = i_3)))),
-  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (UCharArray.undef_full cnt (sizeof(INT) * n ) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )),
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )),
   ((( &( "v" ) )) # Int  |->_)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre (repeat_Z (0) (n_pre)) )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n ((@repeat_Z Z) (0) (n)) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -36,249 +36,249 @@ forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre
 
 Definition solver_safety_wit_3 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
   **  ((( &( "shift" ) )) # Int  |->_)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  (IntArray.full cnt n counts )
 |--
   “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((Znth v pa_spec 0) - (Znth v pb_spec 0) )) ”
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
   **  ((( &( "shift" ) )) # Int  |->_)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  (IntArray.full cnt n counts )
 |--
   “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((Znth v pa_spec 0) - (Znth v pb_spec 0) )) ”
 ).
 
 Definition solver_safety_wit_3_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
   **  ((( &( "shift" ) )) # Int  |->_)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  (IntArray.full cnt n counts )
 |--
   “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_3_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
   **  ((( &( "shift" ) )) # Int  |->_)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  (IntArray.full cnt n counts )
 |--
   “ ((INT_MIN) <= ((Znth v pa_spec 0) - (Znth v pb_spec 0) )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
   **  ((( &( "shift" ) )) # Int  |-> ((Znth v pa_spec 0) - (Znth v pb_spec 0) ))
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  (IntArray.full cnt n counts )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
   **  ((( &( "shift" ) )) # Int  |-> ((Znth v pa_spec 0) - (Znth v pb_spec 0) ))
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  (IntArray.full cnt n counts )
 |--
-  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre )) ”
+  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n )) ”
 .
 
 Definition solver_safety_wit_6 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
   **  ((( &( "shift" ) )) # Int  |-> shift)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ (((Znth shift counts 0) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((Znth shift counts 0) + 1 )) ”
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
   **  ((( &( "shift" ) )) # Int  |-> shift)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ (((Znth shift counts 0) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((Znth shift counts 0) + 1 )) ”
 ).
 
 Definition solver_safety_wit_6_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
   **  ((( &( "shift" ) )) # Int  |-> shift)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ (((Znth shift counts 0) + 1 ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_6_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
   **  ((( &( "shift" ) )) # Int  |-> shift)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ ((INT_MIN) <= ((Znth shift counts 0) + 1 )) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
   **  ((( &( "shift" ) )) # Int  |-> shift)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre (replace_Znth (shift) (((Znth shift counts 0) + 1 )) (counts)) )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n ((@replace_Znth Z) (shift) (((Znth shift counts 0) + 1 )) (counts)) )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ ((v + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v > n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   ((( &( "best" ) )) # Int  |->_)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v > n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   ((( &( "s" ) )) # Int  |->_)
   **  ((( &( "best" ) )) # Int  |-> 0)
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (s: Z) (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "s" ) )) # Int  |-> s)
   **  ((( &( "best" ) )) # Int  |-> (Znth s counts 0))
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ ((s + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (s + 1 )) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (s: Z) (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
   **  ((( &( "s" ) )) # Int  |-> s)
   **  ((( &( "best" ) )) # Int  |-> best)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ ((s + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (s + 1 )) ”
@@ -286,658 +286,602 @@ forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre
 
 Definition solver_entail_wit_1 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
-  **  (IntArray.undef_full cnt_pre n_pre )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH9 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH10 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.undef_full cnt n )
 |--
-  EX (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
-  &&  “ (aligned_4 cnt_pre ) ”
-  &&  “ ((Zlength (pa_spec)) = (n_pre + 1 )) ”
-  &&  “ ((Zlength (pb_spec)) = (n_pre + 1 )) ”
-  &&  “ forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec 0) = i_3))) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n))) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
+  &&  “ (aligned_4 cnt ) ”
+  &&  “ (((@Zlength Z) (pa_spec_2)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pb_spec_2)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec_2 0) = i) /\ ((Znth (Znth i b 0) pb_spec_2 0) = i))) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (UCharArray.undef_full cnt (sizeof(INT) * n ) )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.undef_full cnt_pre n_pre )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH9 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH10 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (IntArray.undef_full cnt n )
 |--
-  “ forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec_2 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec_2 0) = i_3))) ”
-  &&  “ (aligned_4 cnt_pre ) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
-  &&  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
+  “ (aligned_4 cnt ) ”
+  &&  (UCharArray.undef_full cnt (sizeof(INT) * n ) )
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.undef_full cnt_pre n_pre )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH9 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH10 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (IntArray.undef_full cnt n )
 |--
-  “ forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec_2 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec_2 0) = i_3))) ”
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.undef_full cnt_pre n_pre )
-|--
-  “ (aligned_4 cnt_pre ) ”
-.
-
-Definition solver_entail_wit_1_split_goal_3 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.undef_full cnt_pre n_pre )
-|--
-  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-.
-
-Definition solver_entail_wit_1_split_goal_4 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.undef_full cnt_pre n_pre )
-|--
-  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
+  “ (aligned_4 cnt ) ”
 .
 
 Definition solver_entail_wit_1_split_goal_spatial :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (n_pre: Z) (cnt_pre: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 a 0)) /\ ((Znth i_4 a 0) <= n_pre)))) (PreH5 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> ((1 <= (Znth i_5 b 0)) /\ ((Znth i_5 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH9 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH10 : forall (i_6: Z), (((0 <= i_6) /\ (i_6 < n_pre)) -> (((Znth (Znth i_6 a 0) pa_spec_2 0) = i_6) /\ ((Znth (Znth i_6 b 0) pb_spec_2 0) = i_6)))),
-  (IntArray.undef_full cnt_pre n_pre )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH9 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH10 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (IntArray.undef_full cnt n )
 |--
-  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
+  (UCharArray.undef_full cnt (sizeof(INT) * n ) )
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (UCharArray.full cnt (sizeof(INT) * n ) ((@repeat_Z Z) (0) ((sizeof(INT) * n ))) )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
-  EX (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
-  &&  “ (aligned_4 cnt_pre ) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre (repeat_Z (0) (n_pre)) )
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n))) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
+  &&  “ (aligned_4 cnt ) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n ((@repeat_Z Z) (0) (n)) )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (UCharArray.full cnt (sizeof(INT) * n ) ((@repeat_Z Z) (0) ((sizeof(INT) * n ))) )
 |--
-  “ (PositionTable b pb_spec_2 n_pre ) ”
-  &&  “ (PositionTable a pa_spec_2 n_pre ) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
-  &&  (IntArray.full cnt_pre n_pre (repeat_Z (0) (n_pre)) )
+  “ (PositionTable b pb_spec n ) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  (IntArray.full cnt n ((@repeat_Z Z) (0) (n)) )
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (UCharArray.full cnt (sizeof(INT) * n ) ((@repeat_Z Z) (0) ((sizeof(INT) * n ))) )
 |--
-  “ (PositionTable b pb_spec_2 n_pre ) ”
+  “ (PositionTable b pb_spec n ) ”
 .
 
 Definition solver_entail_wit_2_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (UCharArray.full cnt (sizeof(INT) * n ) ((@repeat_Z Z) (0) ((sizeof(INT) * n ))) )
 |--
-  “ (PositionTable a pa_spec_2 n_pre ) ”
-.
-
-Definition solver_entail_wit_2_split_goal_3 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
-|--
-  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-.
-
-Definition solver_entail_wit_2_split_goal_4 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
-|--
-  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
+  “ (PositionTable a pa_spec n ) ”
 .
 
 Definition solver_entail_wit_2_split_goal_spatial :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (retval: Z) (PreH1 : (retval = cnt_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 a 0)) /\ ((Znth i_3 a 0) <= n_pre)))) (PreH6 : forall (i_4: Z), (((0 <= i_4) /\ (i_4 < n_pre)) -> ((1 <= (Znth i_4 b 0)) /\ ((Znth i_4 b 0) <= n_pre)))) (PreH7 : (n_pre = (Zlength (a)))) (PreH8 : ((Zlength (b)) = n_pre)) (PreH9 : (aligned_4 cnt_pre )) (PreH10 : ((Zlength (pa_spec_2)) = (n_pre + 1 ))) (PreH11 : ((Zlength (pb_spec_2)) = (n_pre + 1 ))) (PreH12 : forall (i_5: Z), (((0 <= i_5) /\ (i_5 < n_pre)) -> (((Znth (Znth i_5 a 0) pa_spec_2 0) = i_5) /\ ((Znth (Znth i_5 b 0) pb_spec_2 0) = i_5)))),
-  (UCharArray.full cnt_pre (sizeof(INT) * n_pre ) (repeat_Z (0) ((sizeof(INT) * n_pre ))) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (UCharArray.full cnt (sizeof(INT) * n ) ((@repeat_Z Z) (0) ((sizeof(INT) * n ))) )
 |--
-  (IntArray.full cnt_pre n_pre (repeat_Z (0) (n_pre)) )
+  (IntArray.full cnt n ((@repeat_Z Z) (0) (n)) )
 .
 
 Definition solver_entail_wit_3 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
-  **  (IntArray.full cnt_pre n_pre (repeat_Z (0) (n_pre)) )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n ((@repeat_Z Z) (0) (n)) )
 |--
-  EX (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= (n_pre + 1 )) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre 1 counts ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ (1 <= (n + 1 )) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n 1 counts ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )),
   TT && emp 
 |--
-  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre 1 (repeat_Z (0) (n_pre)) ) ”
+  “ (RotationTallyPrefix pa_spec pb_spec n 1 ((@repeat_Z Z) (0) (n)) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )),
-  (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre 1 (repeat_Z (0) (n_pre)) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )),
+  (RotationTallyPrefix pa_spec pb_spec n 1 ((@repeat_Z Z) (0) (n)) )
 .
 
 Definition solver_entail_wit_4_1 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full cnt_pre n_pre counts_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  EX (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= v) ”
-  &&  “ (v <= n_pre) ”
-  &&  “ (0 <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre )) ”
-  &&  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) < n_pre) ”
-  &&  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n_pre ) % ( n_pre ) )) ”
-  &&  “ (PositionTable a pa_spec_2 n_pre ) ”
-  &&  “ (PositionTable b pb_spec_2 n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ (v <= n) ”
+  &&  “ (0 <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n )) ”
+  &&  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) < n) ”
+  &&  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n ) % ( n ) )) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n v counts_2 ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts_2 )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   TT && emp 
 |--
-  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) )) ”
-  &&  “ (0 <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre )) ”
+  “ ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) )) ”
+  &&  “ (0 <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_1_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
-  ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))
 .
 
 Definition solver_entail_wit_4_1_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
-  (0 <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ))
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (0 <= (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ))
 .
 
 Definition solver_entail_wit_4_2 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
-  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full cnt_pre n_pre counts_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  EX (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= v) ”
-  &&  “ (v <= n_pre) ”
+  &&  “ (v <= n) ”
   &&  “ (0 <= ((Znth v pa_spec 0) - (Znth v pb_spec 0) )) ”
-  &&  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < n_pre) ”
-  &&  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n_pre ) % ( n_pre ) )) ”
-  &&  “ (PositionTable a pa_spec_2 n_pre ) ”
-  &&  “ (PositionTable b pb_spec_2 n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < n) ”
+  &&  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n ) % ( n ) )) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n v counts_2 ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts_2 )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   TT && emp 
 |--
-  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) )) ”
-  &&  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < n_pre) ”
+  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) )) ”
+  &&  “ (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < n) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_2_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
-  (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))
 .
 
 Definition solver_entail_wit_4_2_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n_pre + 1 ))) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts_2 )),
-  (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < n_pre)
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) >= 0)) (PreH2 : (v <= n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (1 <= v)) (PreH9 : (v <= (n + 1 ))) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (((Znth v pa_spec 0) - (Znth v pb_spec 0) ) < n)
 .
 
 Definition solver_entail_wit_5 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (counts_2: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec_2 n_pre )) (PreH12 : (PositionTable b pb_spec_2 n_pre )) (PreH13 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
-  (IntArray.full cnt_pre n_pre (replace_Znth (shift) (((Znth shift counts_2 0) + 1 )) (counts_2)) )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n ((@replace_Znth Z) (shift) (((Znth shift counts 0) + 1 )) (counts)) )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
-  EX (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= (v + 1 )) ”
-  &&  “ ((v + 1 ) <= (n_pre + 1 )) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre (v + 1 ) counts ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ ((v + 1 ) <= (n + 1 )) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n (v + 1 ) counts_2 ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts_2 )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (counts_2: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec_2 n_pre )) (PreH12 : (PositionTable b pb_spec_2 n_pre )) (PreH13 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   TT && emp 
 |--
-  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (v + 1 ) (replace_Znth (shift) (((Znth shift counts_2 0) + 1 )) (counts_2)) ) ”
+  “ (RotationTallyPrefix pa_spec pb_spec n (v + 1 ) ((@replace_Znth Z) (shift) (((Znth shift counts 0) + 1 )) (counts)) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_5_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (pa_spec_2: (@list Z)) (pb_spec_2: (@list Z)) (counts_2: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec_2 0) - (Znth v pb_spec_2 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec_2 n_pre )) (PreH12 : (PositionTable b pb_spec_2 n_pre )) (PreH13 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
-  (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (v + 1 ) (replace_Znth (shift) (((Znth shift counts_2 0) + 1 )) (counts_2)) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (RotationTallyPrefix pa_spec pb_spec n (v + 1 ) ((@replace_Znth Z) (shift) (((Znth shift counts 0) + 1 )) (counts)) )
 .
 
 Definition solver_entail_wit_6 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (v: Z) (PreH1 : (v > n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
-  **  (IntArray.full cnt_pre n_pre counts_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  EX (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts ) ”
-  &&  “ (CountPrefixMaximum counts 0 0 ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ (0 <= n) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n (n + 1 ) counts_2 ) ”
+  &&  “ (CountPrefixMaximum counts_2 0 0 ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts_2 )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (v: Z) (PreH1 : (v > n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   TT && emp 
 |--
-  “ (CountPrefixMaximum counts_2 0 0 ) ”
-  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 ) ”
+  “ (CountPrefixMaximum counts 0 0 ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (v: Z) (PreH1 : (v > n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
-  (CountPrefixMaximum counts_2 0 0 )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (CountPrefixMaximum counts 0 0 )
 .
 
 Definition solver_entail_wit_6_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (v: Z) (PreH1 : (v > n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre v counts_2 )),
-  (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )
 .
 
 Definition solver_entail_wit_7_1 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : ((Znth s counts_2 0) > best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec_2 n_pre )) (PreH11 : (PositionTable b pb_spec_2 n_pre )) (PreH12 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )) (PreH13 : (CountPrefixMaximum counts_2 s best )),
-  (IntArray.full cnt_pre n_pre counts_2 )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
-  EX (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (0 <= (s + 1 )) ”
-  &&  “ ((s + 1 ) <= n_pre) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts ) ”
-  &&  “ (CountPrefixMaximum counts (s + 1 ) (Znth s counts_2 0) ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ ((s + 1 ) <= n) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n (n + 1 ) counts_2 ) ”
+  &&  “ (CountPrefixMaximum counts_2 (s + 1 ) (Znth s counts 0) ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts_2 )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (best: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : ((Znth s counts_2 0) > best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec_2 n_pre )) (PreH11 : (PositionTable b pb_spec_2 n_pre )) (PreH12 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )) (PreH13 : (CountPrefixMaximum counts_2 s best )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
   TT && emp 
 |--
-  “ (CountPrefixMaximum counts_2 (s + 1 ) (Znth s counts_2 0) ) ”
+  “ (CountPrefixMaximum counts (s + 1 ) (Znth s counts 0) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_1_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (best: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : ((Znth s counts_2 0) > best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec_2 n_pre )) (PreH11 : (PositionTable b pb_spec_2 n_pre )) (PreH12 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )) (PreH13 : (CountPrefixMaximum counts_2 s best )),
-  (CountPrefixMaximum counts_2 (s + 1 ) (Znth s counts_2 0) )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (CountPrefixMaximum counts (s + 1 ) (Znth s counts 0) )
 .
 
 Definition solver_entail_wit_7_2 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : ((Znth s counts_2 0) <= best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec_2 n_pre )) (PreH11 : (PositionTable b pb_spec_2 n_pre )) (PreH12 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )) (PreH13 : (CountPrefixMaximum counts_2 s best )),
-  (IntArray.full cnt_pre n_pre counts_2 )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
-  EX (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z))  (counts_2: (@list Z)) ,
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (0 <= (s + 1 )) ”
-  &&  “ ((s + 1 ) <= n_pre) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts ) ”
-  &&  “ (CountPrefixMaximum counts (s + 1 ) best ) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ ((s + 1 ) <= n) ”
+  &&  “ (PositionTable a pa_spec_2 n ) ”
+  &&  “ (PositionTable b pb_spec_2 n ) ”
+  &&  “ (RotationTallyPrefix pa_spec_2 pb_spec_2 n (n + 1 ) counts_2 ) ”
+  &&  “ (CountPrefixMaximum counts_2 (s + 1 ) best ) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full cnt n counts_2 )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (best: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : ((Znth s counts_2 0) <= best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec_2 n_pre )) (PreH11 : (PositionTable b pb_spec_2 n_pre )) (PreH12 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )) (PreH13 : (CountPrefixMaximum counts_2 s best )),
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
   TT && emp 
 |--
-  “ (CountPrefixMaximum counts_2 (s + 1 ) best ) ”
+  “ (CountPrefixMaximum counts (s + 1 ) best ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_2_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (best: Z) (counts_2: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : ((Znth s counts_2 0) <= best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec_2 n_pre )) (PreH11 : (PositionTable b pb_spec_2 n_pre )) (PreH12 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts_2 )) (PreH13 : (CountPrefixMaximum counts_2 s best )),
-  (CountPrefixMaximum counts_2 (s + 1 ) best )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (CountPrefixMaximum counts (s + 1 ) best )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec_2 )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec_2 )
-  **  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  EX (pb_spec: (@list Z)) (pa_spec: (@list Z)),
+  EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z)) ,
   “ (Spec a b best ) ”
-  &&  “ ((Zlength (pa_spec)) = (n_pre + 1 )) ”
-  &&  “ ((Zlength (pb_spec)) = (n_pre + 1 )) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i))) ”
-  &&  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full_shape cnt_pre n_pre )
+  &&  “ (((@Zlength Z) (pa_spec_2)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pb_spec_2)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec_2 0) = i) /\ ((Znth (Znth i b 0) pb_spec_2 0) = i))) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full_shape cnt n )
 ) \/
 (
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
 |--
-  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth (Znth i a 0) pa_spec_2 0) = i) /\ ((Znth (Znth i b 0) pb_spec_2 0) = i))) ”
-  &&  “ ((Zlength (pb_spec_2)) = (n_pre + 1 )) ”
-  &&  “ ((Zlength (pa_spec_2)) = (n_pre + 1 )) ”
+  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i))) ”
+  &&  “ (((@Zlength Z) (pb_spec)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pa_spec)) = (n + 1 )) ”
   &&  “ (Spec a b best ) ”
-  &&  (IntArray.full_shape cnt_pre n_pre )
+  &&  (IntArray.full_shape cnt n )
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
 |--
-  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth (Znth i a 0) pa_spec_2 0) = i) /\ ((Znth (Znth i b 0) pb_spec_2 0) = i))) ”
+  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i))) ”
 .
 
 Definition solver_return_wit_1_split_goal_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
 |--
-  “ ((Zlength (pb_spec_2)) = (n_pre + 1 )) ”
+  “ (((@Zlength Z) (pb_spec)) = (n + 1 )) ”
 .
 
 Definition solver_return_wit_1_split_goal_3 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
 |--
-  “ ((Zlength (pa_spec_2)) = (n_pre + 1 )) ”
+  “ (((@Zlength Z) (pa_spec)) = (n + 1 )) ”
 .
 
 Definition solver_return_wit_1_split_goal_4 :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
 |--
   “ (Spec a b best ) ”
 .
 
 Definition solver_return_wit_1_split_goal_spatial :=
-forall (b: (@list Z)) (a: (@list Z)) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec_2: (@list Z)) (pa_spec_2: (@list Z)) (s: Z) (PreH1 : (s >= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec_2 n_pre )) (PreH10 : (PositionTable b pb_spec_2 n_pre )) (PreH11 : (RotationTallyPrefix pa_spec_2 pb_spec_2 n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s >= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
 |--
-  (IntArray.full_shape cnt_pre n_pre )
+  (IntArray.full_shape cnt n )
 .
 
-Definition solver_partial_solve_wit_1_pure :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : ((Zlength (pa_spec)) = (n_pre + 1 ))) (PreH10 : ((Zlength (pb_spec)) = (n_pre + 1 ))) (PreH11 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec 0) = i_3)))),
-  ((( &( "pa" ) )) # Ptr  |-> pa_pre)
-  **  ((( &( "pb" ) )) # Ptr  |-> pb_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "cnt" ) )) # Ptr  |-> cnt_pre)
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
+Definition solver_partial_solve_wit_1 :=
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z))  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n)))) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (aligned_4 cnt )) (PreH9 : (((@Zlength Z) (pa_spec)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (pb_spec)) = (n + 1 ))) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i)))),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (UCharArray.undef_full cnt (sizeof(INT) * n ) )
 |--
-  “ (0 <= (sizeof(INT) * n_pre )) ”
-  &&  “ (0 = 0) ”
-.
-
-Definition solver_partial_solve_wit_1_aux :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre)))) (PreH5 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre)))) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (aligned_4 cnt_pre )) (PreH9 : ((Zlength (pa_spec)) = (n_pre + 1 ))) (PreH10 : ((Zlength (pb_spec)) = (n_pre + 1 ))) (PreH11 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec 0) = i_3)))),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
-|--
-  “ (0 <= (sizeof(INT) * n_pre )) ”
+  “ (0 <= (sizeof(INT) * n )) ”
   &&  “ (0 = 0) ”
   &&  “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n_pre))) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((1 <= (Znth i_2 b 0)) /\ ((Znth i_2 b 0) <= n_pre))) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
-  &&  “ (aligned_4 cnt_pre ) ”
-  &&  “ ((Zlength (pa_spec)) = (n_pre + 1 )) ”
-  &&  “ ((Zlength (pb_spec)) = (n_pre + 1 )) ”
-  &&  “ forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> (((Znth (Znth i_3 a 0) pa_spec 0) = i_3) /\ ((Znth (Znth i_3 b 0) pb_spec 0) = i_3))) ”
-  &&  (UCharArray.undef_full cnt_pre (sizeof(INT) * n_pre ) )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n))) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
+  &&  “ (aligned_4 cnt ) ”
+  &&  “ (((@Zlength Z) (pa_spec)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pb_spec)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i))) ”
+  &&  (UCharArray.undef_full cnt (sizeof(INT) * n ) )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 .
-
-Definition solver_partial_solve_wit_1 := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux.
 
 Definition solver_partial_solve_wit_2 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  “ (v <= n_pre) ”
+  “ (v <= n) ”
   &&  “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= v) ”
-  &&  “ (v <= (n_pre + 1 )) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre v counts ) ”
-  &&  (((pa_pre + (v * sizeof(INT)))) # Int  |-> (Znth v pa_spec 0))
-  **  (IntArray.missing_i pa_pre v 0 (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ (v <= (n + 1 )) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  “ (PositionTable b pb_spec n ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n v counts ) ”
+  &&  (((pa + (v * sizeof(INT)))) # Int  |-> (Znth v pa_spec 0))
+  **  (IntArray.missing_i pa v 0 (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (v: Z) (PreH1 : (v <= n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n_pre + 1 ))) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v <= n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  “ (v <= n_pre) ”
+  “ (v <= n) ”
   &&  “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= v) ”
-  &&  “ (v <= (n_pre + 1 )) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre v counts ) ”
-  &&  (((pb_pre + (v * sizeof(INT)))) # Int  |-> (Znth v pb_spec 0))
-  **  (IntArray.missing_i pb_pre v 0 (n_pre + 1 ) pb_spec )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+  &&  “ (v <= (n + 1 )) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  “ (PositionTable b pb_spec n ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n v counts ) ”
+  &&  (((pb + (v * sizeof(INT)))) # Int  |-> (Znth v pb_spec 0))
+  **  (IntArray.missing_i pb v 0 (n + 1 ) pb_spec )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full cnt n counts )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= v) ”
-  &&  “ (v <= n_pre) ”
+  &&  “ (v <= n) ”
   &&  “ (0 <= shift) ”
-  &&  “ (shift < n_pre) ”
-  &&  “ (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) )) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre v counts ) ”
-  &&  (((cnt_pre + (shift * sizeof(INT)))) # Int  |-> (Znth shift counts 0))
-  **  (IntArray.missing_i cnt_pre shift 0 n_pre counts )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  &&  “ (shift < n) ”
+  &&  “ (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) )) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  “ (PositionTable b pb_spec n ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n v counts ) ”
+  &&  (((cnt + (shift * sizeof(INT)))) # Int  |-> (Znth shift counts 0))
+  **  (IntArray.missing_i cnt shift 0 n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 .
 
 Definition solver_partial_solve_wit_5 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z) (PreH1 : (Pre a b )) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 200000)) (PreH4 : (n_pre = (Zlength (a)))) (PreH5 : ((Zlength (b)) = n_pre)) (PreH6 : (1 <= v)) (PreH7 : (v <= n_pre)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n_pre)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) ))) (PreH11 : (PositionTable a pa_spec n_pre )) (PreH12 : (PositionTable b pb_spec n_pre )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n_pre v counts )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (1 <= v) ”
-  &&  “ (v <= n_pre) ”
+  &&  “ (v <= n) ”
   &&  “ (0 <= shift) ”
-  &&  “ (shift < n_pre) ”
-  &&  “ (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n_pre ) % ( n_pre ) )) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre v counts ) ”
-  &&  (((cnt_pre + (shift * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i cnt_pre shift 0 n_pre counts )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  &&  “ (shift < n) ”
+  &&  “ (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) )) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  “ (PositionTable b pb_spec n ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n v counts ) ”
+  &&  (((cnt + (shift * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i cnt shift 0 n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 .
 
 Definition solver_partial_solve_wit_6 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (s: Z) (PreH1 : (s < n_pre)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : (n_pre = (Zlength (a)))) (PreH6 : ((Zlength (b)) = n_pre)) (PreH7 : (0 <= s)) (PreH8 : (s <= n_pre)) (PreH9 : (PositionTable a pa_spec n_pre )) (PreH10 : (PositionTable b pb_spec n_pre )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
-  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
-  **  (IntArray.full cnt_pre n_pre counts )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : (s < n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (0 <= s)) (PreH8 : (s <= n)) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH12 : (CountPrefixMaximum counts s best )),
+  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.full cnt n counts )
 |--
-  “ (s < n_pre) ”
+  “ (s < n) ”
   &&  “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (0 <= s) ”
-  &&  “ (s <= n_pre) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts ) ”
+  &&  “ (s <= n) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  “ (PositionTable b pb_spec n ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts ) ”
   &&  “ (CountPrefixMaximum counts s best ) ”
-  &&  (((cnt_pre + (s * sizeof(INT)))) # Int  |-> (Znth s counts 0))
-  **  (IntArray.missing_i cnt_pre s 0 n_pre counts )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  &&  (((cnt + (s * sizeof(INT)))) # Int  |-> (Znth s counts 0))
+  **  (IntArray.missing_i cnt s 0 n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 .
 
 Definition solver_partial_solve_wit_7 :=
-forall (b: (@list Z)) (a: (@list Z)) (pa_pre: Z) (pb_pre: Z) (n_pre: Z) (cnt_pre: Z) (best: Z) (counts: (@list Z)) (pb_spec: (@list Z)) (pa_spec: (@list Z)) (s: Z) (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n_pre)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : (n_pre = (Zlength (a)))) (PreH7 : ((Zlength (b)) = n_pre)) (PreH8 : (0 <= s)) (PreH9 : (s <= n_pre)) (PreH10 : (PositionTable a pa_spec n_pre )) (PreH11 : (PositionTable b pb_spec n_pre )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
-  (IntArray.full cnt_pre n_pre counts )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 |--
   “ ((Znth s counts 0) > best) ”
-  &&  “ (s < n_pre) ”
+  &&  “ (s < n) ”
   &&  “ (Pre a b ) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ (n_pre = (Zlength (a))) ”
-  &&  “ ((Zlength (b)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
   &&  “ (0 <= s) ”
-  &&  “ (s <= n_pre) ”
-  &&  “ (PositionTable a pa_spec n_pre ) ”
-  &&  “ (PositionTable b pb_spec n_pre ) ”
-  &&  “ (RotationTallyPrefix pa_spec pb_spec n_pre (n_pre + 1 ) counts ) ”
+  &&  “ (s <= n) ”
+  &&  “ (PositionTable a pa_spec n ) ”
+  &&  “ (PositionTable b pb_spec n ) ”
+  &&  “ (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts ) ”
   &&  “ (CountPrefixMaximum counts s best ) ”
-  &&  (((cnt_pre + (s * sizeof(INT)))) # Int  |-> (Znth s counts 0))
-  **  (IntArray.missing_i cnt_pre s 0 n_pre counts )
-  **  (IntArray.full pa_pre (n_pre + 1 ) pa_spec )
-  **  (IntArray.full pb_pre (n_pre + 1 ) pb_spec )
+  &&  (((cnt + (s * sizeof(INT)))) # Int  |-> (Znth s counts 0))
+  **  (IntArray.missing_i cnt s 0 n counts )
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
 .
 
 Module Type VC_Correct.
@@ -965,7 +909,6 @@ Axiom proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Axiom proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1.
 Axiom proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
-Axiom proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Axiom proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.

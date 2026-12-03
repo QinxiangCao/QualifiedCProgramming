@@ -30,7 +30,7 @@ Lemma proof_of_gmp_clz_entail_wit_2 : gmp_clz_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  pose proof (gmp_clz_shift8_step x_pre x c LOCAL_SHIFT_BITS
+  pose proof (gmp_clz_shift8_step x x_2 c LOCAL_SHIFT_BITS
                 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8)
     as (H_eq & H_mod & H_nonneg & H_bound & H_pos & H_lt).
   split_pure_spatial.
@@ -49,7 +49,7 @@ Lemma proof_of_gmp_clz_entail_wit_5 : gmp_clz_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  pose proof (gmp_clz_shift1_step x_pre x c LOCAL_SHIFT_BITS
+  pose proof (gmp_clz_shift1_step x x_2 c LOCAL_SHIFT_BITS
                 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
     as (H_eq & H_nonneg & H_bound & H_pos & H_lt).
   split_pure_spatial.
@@ -67,7 +67,7 @@ Lemma proof_of_gmp_clz_return_wit_1 : gmp_clz_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  pose proof (gmp_clz_highbit_nonzero_ge31 x ltac:(split; lia) PreH1) as Hge_x.
+  pose proof (gmp_clz_highbit_nonzero_ge31 x_2 ltac:(split; lia) PreH1) as Hge_x.
   split_pure_spatial.
   - repeat cancel.
   - split_pures.

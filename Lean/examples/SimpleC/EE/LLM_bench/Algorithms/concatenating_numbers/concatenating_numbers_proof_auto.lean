@@ -154,6 +154,9 @@ theorem proof_of_quicksort_numbers_safety_wit_51 : SimpleC.EE.LLM_bench.Algorith
 theorem proof_of_quicksort_numbers_safety_wit_52 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_52 := by
   sorry
 
+theorem proof_of_quicksort_numbers_entail_wit_10 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_entail_wit_10 := by
+  sorry
+
 theorem proof_of_quicksort_numbers_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_1 := by
   sorry
 
@@ -217,16 +220,10 @@ theorem proof_of_quicksort_numbers_partial_solve_wit_20 : SimpleC.EE.LLM_bench.A
 theorem proof_of_quicksort_numbers_partial_solve_wit_21 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_21 := by
   sorry
 
-theorem proof_of_quicksort_numbers_partial_solve_wit_22_pure : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_22_pure := by
-  sorry
-
 theorem proof_of_quicksort_numbers_partial_solve_wit_22 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_22 := by
   sorry
 
 theorem proof_of_quicksort_numbers_partial_solve_wit_23 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_23 := by
-  sorry
-
-theorem proof_of_quicksort_numbers_partial_solve_wit_24_pure : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_24_pure := by
   sorry
 
 theorem proof_of_quicksort_numbers_partial_solve_wit_24 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_partial_solve_wit_24 := by
@@ -269,9 +266,6 @@ theorem proof_of_concatenating_numbers_safety_wit_12 : SimpleC.EE.LLM_bench.Algo
   sorry
 
 theorem proof_of_concatenating_numbers_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_safety_wit_13 := by
-  sorry
-
-theorem proof_of_concatenating_numbers_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_partial_solve_wit_1_pure := by
   sorry
 
 theorem proof_of_concatenating_numbers_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_partial_solve_wit_1 := by

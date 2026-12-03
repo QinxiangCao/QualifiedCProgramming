@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_lib.Spec */
 /* Codeforces 1965/C - Folding Strip */
 // #include <stdio.h>
 // #include <stdlib.h>

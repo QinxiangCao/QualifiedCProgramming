@@ -12,6 +12,8 @@ Require Export SimpleC.EE.Applications_human.minisat.solver_qcp_proof_common.
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_solver_propagate_goal.
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_proof_automation.
 
+Set Default Goal Selector "!".
+
 Lemma proof_of_solver_propagate_partial_solve_wit_298_scan_move_pure : solver_propagate_partial_solve_wit_298_scan_move_pure.
 Proof.
   msat_close_clause_hdr_word_nonneg.
@@ -46,8 +48,8 @@ Qed.
 
 Lemma proof_of_solver_propagate_which_implies_wit_52 : solver_propagate_which_implies_wit_52.
 Proof.
-LLM_pre_process ltac:(lia || int_auto).
-bind_fact ( Znth ii candidate_post_memory 0 = scan_current ) as H_Znth.
+  LLM_pre_process ltac:(lia || int_auto).
+  bind_fact (Znth ii candidate_post_memory 0 = scan_current) as H_Znth.
   bind_fact ( Zlength candidate_post_memory = Zlength source_words ) as H_Zlength.
   unfold propagation_ptr_segment.
   prop_apply_p (PtrArray.seg_valid begin 0 jj
@@ -136,7 +138,7 @@ Qed.
 Lemma proof_of_solver_propagate_entail_wit_2_1 : solver_propagate_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  msat_propagate_scan_begin trl rsn retval_4.
+  msat_propagate_scan_begin trl rsn retval_3.
 Qed.
 
 
@@ -277,7 +279,7 @@ Proof.
   rewrite Zlength_replace_Znth.
   unfold clause_lits_pointer.
   split_pure_spatial.
-  - cancel (solver_propagate_frame s_pre Mscan).
+  - cancel (solver_propagate_frame s Mscan).
     cancel.
   - split_pures; dump_pre_spatial;
       solve [auto | lia | rewrite Htag0, Zlength_replace_Znth; lia].
@@ -336,7 +338,7 @@ Qed.
 Lemma proof_of_solver_propagate_partial_solve_wit_251_scan_same_pure : solver_propagate_partial_solve_wit_251_scan_same_pure.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (retval_3 - 0) with retval_3 in * by lia.
+  replace (retval_5 - 0) with retval_5 in * by lia.
   split_pures; dump_pre_spatial; try lia.
   all: try assumption.
   all: first [ (rewrite <- PreH2, <- PreH4; lia) | (rewrite <- PreH73; lia) ].
@@ -351,7 +353,6 @@ Proof.
   split_pures; dump_pre_spatial.
   all: try lia.
   all: try assumption.
-  rewrite <- PreH2, <- PreH4, PreH3; lia.
 Qed.
 
 
@@ -573,19 +574,16 @@ Proof.
     pose proof (Zlength_nonneg moved).
     pose proof (Zlength_nonneg raw_suffix). lia. }
   Left.
-  Exists s_trail s_reasons (Znth 2 (ms_stats Mroute) 0)
-    (ms_simpdb_props Mroute)
-    scan_wm
-    retained_route source_words moved garbage_route copy_memory
-    (Zlength source_words) (Zlength retained_route)
-    retained_route (@nil Z) Mentry.
-  Exists Mroute levels_entry.
+  Exists Mroute copy_memory retained_route scan_wm retained_route moved
+    (@nil Z) garbage_route (Zlength source_words) (Zlength retained_route)
+    (Znth 2 (ms_stats Mroute) 0) (ms_simpdb_props Mroute)
+    s_reasons levels_entry s_trail Mentry source_words.
   split_pure_spatial.
   - unfold solver_propagation_scan_arrays_noqh_at.
     cancel (Vecp.rep_ptr (Vecp.slot wlists_entry p) begin copy_memory).
     cancel (clause_db_rep (ms_prob Mroute)).
     cancel (clause_db_rep (ms_learnt Mroute)).
-    cancel (&( s_pre # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core Mroute)).
+    cancel (&( s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core Mroute)).
     cancel.
   - split_pures; dump_pre_spatial;
       solve [assumption | reflexivity | tauto | (rewrite app_nil_r; reflexivity) | lia].
@@ -617,18 +615,18 @@ Proof.
       H_propagation_watch_scan_physical.
   bind_fact ( rest = scan_current :: raw_suffix ) as H_rest.
   bind_fact ( endvar = begin + Zlength source_words * sizeof ( PTR ) ) as H_endvar.
-  bind_fact ( i = begin + copy_src_2 * sizeof ( PTR ) ) as H_i_2.
-  bind_fact ( binary_watch_copy_progress watch_memory raw_prefix scan_current raw_suffix ii jj copy_src_2 copy_dst_2
-      copy_memory_2 ) as H_binary_watch_copy_progress.
-  Exists (replace_Znth copy_dst_2 (Znth copy_src_2 copy_memory_2 0)
-    copy_memory_2) (copy_dst_2 + 1) (copy_src_2 + 1).
-  assert (Hbound : 0 <= copy_src_2 < Zlength source_words).
+  bind_fact ( i = begin + copy_src * sizeof ( PTR ) ) as H_i_2.
+  bind_fact ( binary_watch_copy_progress watch_memory raw_prefix scan_current raw_suffix ii jj copy_src copy_dst
+      copy_memory ) as H_binary_watch_copy_progress.
+  Exists (replace_Znth copy_dst (Znth copy_src copy_memory 0)
+    copy_memory) (copy_src + 1) (copy_dst + 1).
+  assert (Hbound : 0 <= copy_src < Zlength source_words).
   { change (sizeof (PTR)) with ptr_size_Z in H_endvar, H_i_2. unfold_arch. cbn in H_endvar, H_i_2. nia. }
   split_pure_spatial.
   - sep_apply PtrArray.full_to_seg.
-    sep_apply (PtrArray.seg_merge_to_seg begin 0 (copy_dst_2 + 1)
-      (copy_src_2 + 1)) ; try lia.
-    sep_apply (PtrArray.seg_merge_to_full begin 0 (copy_src_2 + 1)
+    sep_apply (PtrArray.seg_merge_to_seg begin 0 (copy_dst + 1)
+      (copy_src + 1)) ; try lia.
+    sep_apply (PtrArray.seg_merge_to_full begin 0 (copy_src + 1)
       (Zlength source_words)) ; try lia.
     unfold binary_watch_copy_progress in H_binary_watch_copy_progress.
     destruct H_binary_watch_copy_progress as [copied [rest0
@@ -636,51 +634,51 @@ Proof.
     unfold propagation_watch_scan_physical in H_propagation_watch_scan_physical.
     destruct H_propagation_watch_scan_physical as [_ [_ [_ [_ Hphysical_len]]]].
     assert (Hcopy_length :
-      Zlength copy_memory_2 = Zlength source_words) by lia.
+      Zlength copy_memory = Zlength source_words) by lia.
     assert (Hdst_length :
-      copy_dst_2 + 1 <= Zlength copy_memory_2) by
+      copy_dst + 1 <= Zlength copy_memory) by
       (rewrite Hcopy_length; lia).
     assert (Hsrc_length :
-      copy_src_2 + 1 <= Zlength copy_memory_2) by
+      copy_src + 1 <= Zlength copy_memory) by
       (rewrite Hcopy_length; lia).
-    pose proof (eq_sym (sublist_snoc 0 copy_memory_2 0 copy_dst_2
+    pose proof (eq_sym (sublist_snoc 0 copy_memory 0 copy_dst
       ltac:(lia) ltac:(lia))) as Hprefix.
-    pose proof (eq_sym (sublist_snoc 0 copy_memory_2 (copy_dst_2 + 1) copy_src_2
+    pose proof (eq_sym (sublist_snoc 0 copy_memory (copy_dst + 1) copy_src
       ltac:(lia) ltac:(lia))) as Hmid.
     assert (Hvalue :
-      Znth (copy_src_2 - (copy_dst_2 + 1))
-        (sublist (copy_dst_2 + 1) copy_src_2 copy_memory_2 +::
-          Znth copy_src_2 copy_memory_2 0) 0 =
-      Znth copy_src_2 copy_memory_2 0).
+      Znth (copy_src - (copy_dst + 1))
+        (sublist (copy_dst + 1) copy_src copy_memory +::
+          Znth copy_src copy_memory 0) 0 =
+      Znth copy_src copy_memory 0).
     { rewrite Hmid.
       rewrite Znth_sublist by lia.
-      replace (copy_src_2 - (copy_dst_2 + 1) +
-        (copy_dst_2 + 1)) with copy_src_2 by lia.
+      replace (copy_src - (copy_dst + 1) +
+        (copy_dst + 1)) with copy_src by lia.
       reflexivity. }
-    pose proof (replace_Znth_prefix_split copy_memory_2 copy_dst_2
-      copy_src_2 (Zlength source_words) ltac:(lia) ltac:(lia) ltac:(lia)
+    pose proof (replace_Znth_prefix_split copy_memory copy_dst
+      copy_src (Zlength source_words) ltac:(lia) ltac:(lia) ltac:(lia)
       (eq_sym Hcopy_length)) as Hreplace.
     rewrite Hvalue, Hprefix, Hmid.
     rewrite <- Hreplace.
     replace (begin + 0 * sizeof (PTR)) with begin by ring.
     replace (Zlength source_words - 0) with (Zlength source_words) by lia.
     sep_apply (PtrArray.full_to_seg begin (Zlength source_words)
-      (replace_Znth copy_dst_2 (Znth copy_src_2 copy_memory_2 0) copy_memory_2)).
+      (replace_Znth copy_dst (Znth copy_src copy_memory 0) copy_memory)).
     sep_apply (Vecp.rep_ptr_intro ws begin
-      (replace_Znth copy_dst_2 (Znth copy_src_2 copy_memory_2 0) copy_memory_2) cap);
+      (replace_Znth copy_dst (Znth copy_src copy_memory 0) copy_memory) cap);
       [ | rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve] .. ].
     cancel.
     all: lia.
   - split_pures; dump_pre_spatial; try solve [auto | lia].
     + rewrite Zlength_replace_Znth. lia.
-    + assert (Hcursor_words : copy_src_2 < Zlength watch_memory).
+    + assert (Hcursor_words : copy_src < Zlength watch_memory).
       { assert (Hwatch_len : Zlength watch_memory = Zlength source_words).
         { unfold propagation_watch_scan_physical in H_propagation_watch_scan_physical.
           tauto. }
         lia. }
       pose proof (ms_binary_watch_copy_step__common
         watch_memory raw_prefix scan_current raw_suffix
-        ii jj copy_src_2 copy_dst_2 copy_memory_2
+        ii jj copy_src copy_dst copy_memory
         H_binary_watch_copy_progress Hcursor_words) as Hprogress_next.
       exact Hprogress_next.
 Qed.
@@ -733,12 +731,12 @@ Proof.
     Zlength retained_route <= Zlength source_words).
   { pose proof (Zlength_nonneg moved). lia. }
   Left.
-  Exists trl_route rsn_route
+  Exists Mroute copy_memory (retained ++ rest)%list scan_wm
+    retained_route moved (@nil Z) garbage_route
+    (Zlength source_words) (Zlength retained_route)
     (Znth 2 (solver_qcp_model.ms_stats Mroute) 0)
     (solver_qcp_model.ms_simpdb_props Mroute)
-    scan_wm (retained ++ rest)%list source_words moved garbage_route
-    copy_memory (Zlength source_words) (Zlength retained_route)
-    retained_route (@nil Z) Mentry Mroute levels_entry.
+    rsn_route levels_entry trl_route Mentry source_words.
   split_pure_spatial.
   - unfold solver_qcp_model.solver_propagation_scan_core_at.
     rewrite HMroute.
@@ -751,7 +749,7 @@ Proof.
     subst_all_strings.
     exact
       (stats_propagate_scan_refold__propagate
-        s_pre (Znth 2 (solver_qcp_model.ms_stats Mscan) 0)
+        s (Znth 2 (solver_qcp_model.ms_stats Mscan) 0)
         (solver_qcp_model.ms_stats Mscan)).
   - split_pures; dump_pre_spatial;
       try exact Hsem; try assumption; try reflexivity; try tauto;
@@ -793,8 +791,7 @@ Lemma proof_of_solver_propagate_entail_wit_25_2_unit_success : solver_propagate_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Right.
-  Exists trl_next rsn_next simp_count_next prop_count_next next_wm logical_next source_words_next moved_next garbage_next memory_next ii_next jj_next retained_next rest_next Mentry_next.
-  Exists Mnext.
+  Exists Mnext memory_next logical_next next_wm retained_next moved_next rest_next garbage_next ii_next jj_next prop_count_next simp_count_next rsn_next trl_next Mentry_next source_words_next.
   subst lvl_next.
   split_pure_spatial.
   - unfold solver_propagation_scan_core_at, stats_propagate_scan.
@@ -812,15 +809,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   bind_fact ( lvl_next = levels_entry ) as H_lvl_next.
   Left.
-  Exists trl_next rsn_next prop_count_next simp_count_next next_wm logical_next source_words_next moved_next garbage_next memory_next ii_next jj_next retained_next rest_next Mentry_next.
-  Exists Mnext.
+  Exists Mnext memory_next logical_next next_wm retained_next moved_next rest_next garbage_next ii_next jj_next prop_count_next simp_count_next rsn_next trl_next Mentry_next source_words_next.
   msat_propagate_binary_keep_close H_lvl_next.
 Qed.
 
-
-
-Lemma proof_of_solver_propagate_partial_solve_wit_87_binary_keep_pure : solver_propagate_partial_solve_wit_87_binary_keep_pure.
-Abort.
 
 
 Lemma proof_of_solver_propagate_partial_solve_wit_266_scan_same_pure : solver_propagate_partial_solve_wit_266_scan_same_pure.
@@ -829,7 +821,7 @@ Proof.  LLM_pre_process ltac:(lia || int_auto).
   bind_fact ( Mscan = msolver_propagation_scan_begin Mentry simp_count prop_count ) as H_scan.
   repeat lazymatch goal with |- _ |-- _ && _ => apply _derivable1_andp_intros end.
   all: dump_pre_spatial.
-  all: subst retval_3 retval_2.
+  all: subst retval_5 retval_4.
   all: rewrite <- ?H_scan.
   all: first [assumption | reflexivity | lia].
 Qed.
@@ -890,7 +882,7 @@ Lemma proof_of_solver_propagate_which_implies_wit_42 : solver_propagate_which_im
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Znth_replace_Znth_Same in PreH4 by lia.
-  Exists destination_words_now_2.
+  Exists destination_words_now.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
 

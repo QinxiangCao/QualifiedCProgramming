@@ -8,22 +8,22 @@ Local Open Scope sac.
 Lemma proof_of_mpn_copyi_entail_wit_1_off_zero_split_goal_spatial : mpn_copyi_entail_wit_1_off_zero_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst off_shifted.
+  subst off.
   sep_apply UIntArray.full_to_seg.
-  replace (n_pre + 0) with n_pre by lia.
-  sep_apply (UIntArray.seg_split_to_seg d_pre 0 0 n_pre l_shifted); try lia.
+  replace (n + 0) with n by lia.
+  sep_apply (UIntArray.seg_split_to_seg d 0 0 n l); try lia.
   try rewrite Zsublist_nil by lia.
   try rewrite sublist_self by lia.
   try rewrite UIntArray.seg_empty.
-  replace (sublist 0 (0 - 0) l_shifted) with (@nil Z)
-    by (rewrite (Zsublist_nil l_shifted 0 (0 - 0)); [reflexivity | lia]).
+  replace (sublist 0 (0 - 0) l) with (@nil Z)
+    by (rewrite (Zsublist_nil l 0 (0 - 0)); [reflexivity | lia]).
   try rewrite UIntArray.seg_empty.
-  replace (sublist (0 - 0) (n_pre - 0) l_shifted) with (sublist 0 n_pre l_shifted) by (f_equal; lia).
-  replace (sublist 0 n_pre l_shifted) with l_shifted.
+  replace (sublist (0 - 0) (n - 0) l) with (sublist 0 n l) by (f_equal; lia).
+  replace (sublist 0 n l) with l.
   - normalize.
     Intros.
     repeat cancel.
-  - replace n_pre with (n_pre + 0) by lia.
+  - replace n with (n + 0) by lia.
     rewrite <- PreH5.
     rewrite sublist_self; reflexivity.
 Qed.
@@ -38,11 +38,11 @@ Lemma proof_of_mpn_copyi_entail_wit_2_off_pos_split_goal_spatial : mpn_copyi_ent
 Proof.
   LLM_pre_process ltac:(int_auto).
   sep_apply UIntArray.full_to_seg.
-  sep_apply (UIntArray.seg_split_to_seg d_pre 0 0 (n_pre + off_shifted) l_shifted); try lia.
+  sep_apply (UIntArray.seg_split_to_seg d 0 0 (n + off) l); try lia.
   try rewrite Zsublist_nil by lia.
   try rewrite UIntArray.seg_empty.
-  replace (sublist (0 - 0) (n_pre + off_shifted - 0) l_shifted)
-    with (sublist 0 (n_pre + off_shifted) l_shifted) by (f_equal; lia).
+  replace (sublist (0 - 0) (n + off - 0) l)
+    with (sublist 0 (n + off) l) by (f_equal; lia).
   normalize.
   Intros.
   repeat cancel.
@@ -68,7 +68,7 @@ Qed.
 Lemma proof_of_mpn_copyi_entail_wit_4_off_pos_split_goal_1 : mpn_copyi_entail_wit_4_off_pos_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace (off_shifted + 0) with off_shifted by lia.
+  replace (off + 0) with off by lia.
   rewrite Zsublist_nil by lia.
   reflexivity.
 Qed.
@@ -113,13 +113,13 @@ Qed.
 Lemma proof_of_mpn_copyi_entail_wit_7_off_pos_split_goal_1 : mpn_copyi_entail_wit_7_off_pos_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace (off_shifted + (i + 1)) with (off_shifted + i + 1) by lia.
-  rewrite (sublist_split off_shifted (off_shifted + i + 1)
-    (off_shifted + i) l_shifted) by lia.
+  replace (off + (i + 1)) with (off + i + 1) by lia.
+  rewrite (sublist_split off (off + i + 1)
+    (off + i) l) by lia.
   f_equal.
   replace (i - i) with 0 by lia.
-  rewrite (sublist_single 0 (off_shifted + i) l_shifted) by lia.
-  rewrite (sublist_single 0 i l_shifted) by lia.
+  rewrite (sublist_single 0 (off + i) l) by lia.
+  rewrite (sublist_single 0 i l) by lia.
   unfold replace_Znth.
   simpl.
   rewrite Znth0_cons.
@@ -130,22 +130,22 @@ Qed.
 Lemma proof_of_mpn_copyi_entail_wit_7_off_pos_split_goal_spatial : mpn_copyi_entail_wit_7_off_pos_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst s_pre.
-  rewrite <- (UIntArray.seg_shift d_pre off_shifted i (i + 1)
-    (sublist (off_shifted + i) (off_shifted + i + 1) l_shifted)).
-  replace (off_shifted + (i + 1)) with (off_shifted + i + 1) by lia.
-  sep_apply (UIntArray.seg_merge_to_seg d_pre (off_shifted + i) (off_shifted + i + 1)
-    (n_pre + off_shifted)
-    (sublist (off_shifted + i) (off_shifted + i + 1) l_shifted)
-    (sublist (off_shifted + i + 1) (n_pre + off_shifted) l_shifted)); try lia.
-  rewrite <- (sublist_split (off_shifted + i) (n_pre + off_shifted)
-    (off_shifted + i + 1) l_shifted) by lia.
-  sep_apply (UIntArray.seg_merge_to_seg d_pre (i + 1) (off_shifted + i)
-    (n_pre + off_shifted)
-    (sublist (i + 1) (off_shifted + i) l_shifted)
-    (sublist (off_shifted + i) (n_pre + off_shifted) l_shifted)); try lia.
-  rewrite <- (sublist_split (i + 1) (n_pre + off_shifted)
-    (off_shifted + i) l_shifted) by lia.
+  subst s.
+  rewrite <- (UIntArray.seg_shift d off i (i + 1)
+    (sublist (off + i) (off + i + 1) l)).
+  replace (off + (i + 1)) with (off + i + 1) by lia.
+  sep_apply (UIntArray.seg_merge_to_seg d (off + i) (off + i + 1)
+    (n + off)
+    (sublist (off + i) (off + i + 1) l)
+    (sublist (off + i + 1) (n + off) l)); try lia.
+  rewrite <- (sublist_split (off + i) (n + off)
+    (off + i + 1) l) by lia.
+  sep_apply (UIntArray.seg_merge_to_seg d (i + 1) (off + i)
+    (n + off)
+    (sublist (i + 1) (off + i) l)
+    (sublist (off + i) (n + off) l)); try lia.
+  rewrite <- (sublist_split (i + 1) (n + off)
+    (off + i) l) by lia.
   cancel.
 Qed.
 
@@ -173,10 +173,10 @@ Qed.
 Lemma proof_of_mpn_copyi_return_wit_1_off_zero_split_goal_1 : mpn_copyi_return_wit_1_off_zero_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (i = n_pre) by lia.
-  subst i; subst off_shifted.
-  replace (0 + n_pre) with n_pre by lia.
-  rewrite (Zsublist_nil l_shifted n_pre n_pre) by lia.
+  assert (i = n) by lia.
+  subst i; subst off.
+  replace (0 + n) with n by lia.
+  rewrite (Zsublist_nil l n n) by lia.
   rewrite app_nil_r.
   reflexivity.
 Qed.
@@ -184,12 +184,12 @@ Qed.
 Lemma proof_of_mpn_copyi_return_wit_1_off_zero_split_goal_spatial : mpn_copyi_return_wit_1_off_zero_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
-  subst off_shifted.
-  replace (0 + n_pre) with n_pre by lia.
-  replace (n_pre + 0) with n_pre by lia.
-  rewrite (Zsublist_nil l_shifted n_pre n_pre) by lia.
+  subst off.
+  replace (0 + n) with n by lia.
+  replace (n + 0) with n by lia.
+  rewrite (Zsublist_nil l n n) by lia.
   rewrite UIntArray.seg_empty.
   split_pure_spatial.
   - cancel.
@@ -207,7 +207,7 @@ Qed.
 Lemma proof_of_mpn_copyi_return_wit_2_off_pos_split_goal_spatial : mpn_copyi_return_wit_2_off_pos_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   cancel.
 Qed.
@@ -223,10 +223,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z, mpd_store_list.
   Exists l l.
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite sublist_self; try lia.
-  subst n_pre.
+  subst n.
   split_pure_spatial.
   - cancel.
   - repeat split_pures; dump_pre_spatial;
@@ -254,7 +254,7 @@ Qed.
 Lemma proof_of_mpn_copyi_which_implies_wit_2_split_goal_1 : mpn_copyi_which_implies_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  rewrite (sublist_split i n_pre (i + 1)); try lia.
+  rewrite (sublist_split i n (i + 1)); try lia.
   reflexivity.
 Qed.
 
@@ -268,41 +268,41 @@ Qed.
 Lemma proof_of_mpn_copyi_which_implies_wit_2 : mpn_copyi_which_implies_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_copyi_which_implies_wit_2_split_goal_1.
-  Goal_apply proof_of_mpn_copyi_which_implies_wit_2_split_goal_2.
+  - Goal_apply proof_of_mpn_copyi_which_implies_wit_2_split_goal_1.
+  - Goal_apply proof_of_mpn_copyi_which_implies_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_mpn_copyi_which_implies_wit_3_split_goal_spatial : mpn_copyi_which_implies_wit_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst s_pre.
-  sep_apply (UIntArray.seg_split_to_seg d_pre i (i + 1) (n_pre + off_shifted)
-    (sublist i (n_pre + off_shifted) l_shifted)); try lia.
+  subst s.
+  sep_apply (UIntArray.seg_split_to_seg d i (i + 1) (n + off)
+    (sublist i (n + off) l)); try lia.
   rewrite Zsublist_Zsublist by lia.
   replace (0 + i) with i by lia.
   replace (i + 1 - i + i) with (i + 1) by lia.
-  sep_apply (UIntArray.seg_split_to_seg d_pre (i + 1) (off_shifted + i)
-    (n_pre + off_shifted)
-    (sublist (i + 1 - i) (n_pre + off_shifted - i)
-      (sublist i (n_pre + off_shifted) l_shifted))); try lia.
+  sep_apply (UIntArray.seg_split_to_seg d (i + 1) (off + i)
+    (n + off)
+    (sublist (i + 1 - i) (n + off - i)
+      (sublist i (n + off) l))); try lia.
   repeat rewrite Zsublist_Zsublist by lia.
   replace (0 + (i + 1 - i) + i) with (i + 1) by lia.
-  replace (off_shifted + i - (i + 1) + (i + 1 - i) + i)
-    with (off_shifted + i) by lia.
-  replace (n_pre + off_shifted - (i + 1) + (i + 1 - i) + i)
-    with (n_pre + off_shifted) by lia.
-  sep_apply (UIntArray.seg_split_to_seg d_pre (off_shifted + i)
-    (off_shifted + i + 1) (n_pre + off_shifted)
-    (sublist (off_shifted + i) (n_pre + off_shifted) l_shifted)); try lia.
+  replace (off + i - (i + 1) + (i + 1 - i) + i)
+    with (off + i) by lia.
+  replace (n + off - (i + 1) + (i + 1 - i) + i)
+    with (n + off) by lia.
+  sep_apply (UIntArray.seg_split_to_seg d (off + i)
+    (off + i + 1) (n + off)
+    (sublist (off + i) (n + off) l)); try lia.
   repeat rewrite Zsublist_Zsublist by lia.
-  replace (0 + (off_shifted + i)) with (off_shifted + i) by lia.
-  replace (off_shifted + i + 1 - (off_shifted + i) + (off_shifted + i))
-    with (off_shifted + i + 1) by lia.
-  replace (n_pre + off_shifted - (off_shifted + i) + (off_shifted + i))
-    with (n_pre + off_shifted) by lia.
-  replace (off_shifted + i + 1) with (off_shifted + (i + 1)) by lia.
-  rewrite (UIntArray.seg_shift d_pre off_shifted i (i + 1)
-    (sublist (off_shifted + i) (off_shifted + (i + 1)) l_shifted)).
+  replace (0 + (off + i)) with (off + i) by lia.
+  replace (off + i + 1 - (off + i) + (off + i))
+    with (off + i + 1) by lia.
+  replace (n + off - (off + i) + (off + i))
+    with (n + off) by lia.
+  replace (off + i + 1) with (off + (i + 1)) by lia.
+  rewrite (UIntArray.seg_shift d off i (i + 1)
+    (sublist (off + i) (off + (i + 1)) l)).
   cancel.
 Qed.
 
@@ -311,4 +311,3 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_mpn_copyi_which_implies_wit_3_split_goal_spatial.
 Qed.
-

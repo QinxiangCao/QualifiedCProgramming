@@ -358,13 +358,7 @@ theorem proof_of_interval_digits_sum_safety_wit_15 : SimpleC.EE.LLM_bench.Algori
 theorem proof_of_interval_digits_sum_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal.interval_digits_sum_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_interval_digits_sum_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal.interval_digits_sum_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_interval_digits_sum_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal.interval_digits_sum_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_interval_digits_sum_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal.interval_digits_sum_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_interval_digits_sum_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal.interval_digits_sum_partial_solve_wit_3 := by

@@ -6,31 +6,31 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
   ((( &( "m" ) )) # Int  |->_)
   **  (Int64Array.undef_full ( &( "ex" ) ) 40 )
   **  (Int64Array.undef_full ( &( "pr" ) ) 40 )
-  **  ((( &( "n" ) )) # Int64  |-> n_pre)
+  **  ((( &( "n" ) )) # Int64  |-> n)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
   ((( &( "d" ) )) # Int64  |->_)
   **  ((( &( "m" ) )) # Int  |-> 0)
   **  (Int64Array.undef_full ( &( "ex" ) ) 40 )
   **  (Int64Array.undef_full ( &( "pr" ) ) 40 )
-  **  ((( &( "n" ) )) # Int64  |-> n_pre)
+  **  ((( &( "n" ) )) # Int64  |-> n)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (2 <= d)) (PreH6 : (d <= n_pre)) (PreH7 : ((d * d ) <= 1000000000000000000)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (FactorScan n_pre n d ps es )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (2 <= d)) (PreH6 : (d <= n)) (PreH7 : ((d * d ) <= 1000000000000000000)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (FactorScan n n_2 d ps es )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -43,8 +43,8 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_4 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((d * d ) <= n)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : ((Zlength (ps)) = m)) (PreH12 : ((Zlength (es)) = m)) (PreH13 : (FactorScan n_pre n d ps es )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((d * d ) <= n_2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : (((@Zlength Z) (ps)) = m)) (PreH12 : (((@Zlength Z) (es)) = m)) (PreH13 : (FactorScan n n_2 d ps es )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -52,13 +52,13 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((n <> (INT64_MIN)) \/ (d <> (-1))) ”
+  “ ((n_2 <> (INT64_MIN)) \/ (d <> (-1))) ”
   &&  “ (d <> 0) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((d * d ) <= n)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : ((Zlength (ps)) = m)) (PreH12 : ((Zlength (es)) = m)) (PreH13 : (FactorScan n_pre n d ps es )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((d * d ) <= n_2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : (((@Zlength Z) (ps)) = m)) (PreH12 : (((@Zlength Z) (es)) = m)) (PreH13 : (FactorScan n n_2 d ps es )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -71,10 +71,10 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_6 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
-  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
@@ -85,27 +85,27 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_7 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (2 <= d)) (PreH6 : (d <= n_pre)) (PreH7 : (0 <= m)) (PreH8 : (m <= 29)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (ExtractionScale n d e )) (PreH12 : (FactorExtract n_pre n d ps es e )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (2 <= d)) (PreH6 : (d <= n)) (PreH7 : (0 <= m)) (PreH8 : (m <= 29)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (ExtractionScale n_2 d e )) (PreH12 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ ((n <> (INT64_MIN)) \/ (d <> (-1))) ”
+  “ ((n_2 <> (INT64_MIN)) \/ (d <> (-1))) ”
   &&  “ (d <> 0) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (2 <= d)) (PreH6 : (d <= n_pre)) (PreH7 : (0 <= m)) (PreH8 : (m <= 29)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (ExtractionScale n d e )) (PreH12 : (FactorExtract n_pre n d ps es e )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (2 <= d)) (PreH6 : (d <= n)) (PreH7 : (0 <= m)) (PreH8 : (m <= 29)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (ExtractionScale n_2 d e )) (PreH12 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
   “ (0 <= INT_MAX) ”
@@ -113,81 +113,81 @@ forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (P
 .
 
 Definition solver_safety_wit_9 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ ((n <> (INT64_MIN)) \/ (d <> (-1))) ”
+  “ ((n_2 <> (INT64_MIN)) \/ (d <> (-1))) ”
   &&  “ (d <> 0) ”
 .
 
 Definition solver_safety_wit_10 :=
 (
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int64  |-> (n ÷ d ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int64  |-> (n_2 ÷ d ))
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ (((Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0) + 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0) + 1 )) ”
+  “ (((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 )) ”
 ) \/
 (
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int64  |-> (n ÷ d ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int64  |-> (n_2 ÷ d ))
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ (((Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0) + 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0) + 1 )) ”
+  “ (((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 )) ”
 ).
 
 Definition solver_safety_wit_10_split_goal_1 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int64  |-> (n ÷ d ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int64  |-> (n_2 ÷ d ))
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ (((Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0) + 1 ) <= INT64_MAX) ”
+  “ (((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_10_split_goal_2 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int64  |-> (n ÷ d ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int64  |-> (n_2 ÷ d ))
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ ((INT64_MIN) <= ((Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0) + 1 )) ”
+  “ ((INT64_MIN) <= ((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 )) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
   “ ((m + 1 ) <= INT_MAX) ”
@@ -195,13 +195,13 @@ forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (P
 .
 
 Definition solver_safety_wit_12 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> (m + 1 ))
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
   “ ((d + 1 ) <= INT64_MAX) ”
@@ -209,8 +209,8 @@ forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (P
 .
 
 Definition solver_safety_wit_13 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -223,8 +223,8 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_14 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((d * d ) > n)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : ((Zlength (ps)) = m)) (PreH12 : ((Zlength (es)) = m)) (PreH13 : (FactorScan n_pre n d ps es )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((d * d ) > n_2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : (((@Zlength Z) (ps)) = m)) (PreH12 : (((@Zlength Z) (es)) = m)) (PreH13 : (FactorScan n n_2 d ps es )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
@@ -236,10 +236,10 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_15 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
-  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (n) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
@@ -249,12 +249,12 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_16 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (1) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (1) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (n) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
 |--
   “ ((m + 1 ) <= INT_MAX) ”
@@ -262,9 +262,9 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_safety_wit_17 :=
-forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : ((Zlength (ps)) = m)) (PreH8 : ((Zlength (es)) = m)) (PreH9 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
   ((( &( "maxe" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
@@ -276,10 +276,10 @@ forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n
 .
 
 Definition solver_safety_wit_18 :=
-forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : ((Zlength (ps)) = m)) (PreH8 : ((Zlength (es)) = m)) (PreH9 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "maxe" ) )) # Int64  |-> 0)
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
@@ -291,9 +291,9 @@ forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n
 .
 
 Definition solver_safety_wit_19 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -306,9 +306,9 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 .
 
 Definition solver_safety_wit_20 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "maxe" ) )) # Int64  |-> (Znth (i - 0 ) es 0))
@@ -321,9 +321,9 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 .
 
 Definition solver_safety_wit_21 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
@@ -336,10 +336,10 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 .
 
 Definition solver_safety_wit_22 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   ((( &( "k" ) )) # Int64  |->_)
   **  ((( &( "total" ) )) # Int64  |-> 0)
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -352,9 +352,9 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 .
 
 Definition solver_safety_wit_23 :=
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (k <= maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH16 : (LayerSumPrefix n_pre ps es maxe k total )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
   ((( &( "prod" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
@@ -369,10 +369,10 @@ forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m
 .
 
 Definition solver_safety_wit_24 :=
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (k <= maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH16 : (LayerSumPrefix n_pre ps es maxe k total )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "prod" ) )) # Int64  |-> 1)
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
@@ -388,151 +388,151 @@ forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m
 
 Definition solver_safety_wit_25 :=
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((prod * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (prod * (Znth (i - 0 ) ps 0) )) ”
+  “ ((prod_2 * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (prod_2 * (Znth (i - 0 ) ps 0) )) ”
 ) \/
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((prod * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (prod * (Znth (i - 0 ) ps 0) )) ”
+  “ ((prod_2 * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (prod_2 * (Znth (i - 0 ) ps 0) )) ”
 ).
 
 Definition solver_safety_wit_25_split_goal_1 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((prod * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
+  “ ((prod_2 * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_25_split_goal_2 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((INT64_MIN) <= (prod * (Znth (i - 0 ) ps 0) )) ”
+  “ ((INT64_MIN) <= (prod_2 * (Znth (i - 0 ) ps 0) )) ”
 .
 
 Definition solver_safety_wit_26 :=
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH18 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps es k i prod )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((total + prod ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (total + prod )) ”
+  “ ((total + prod_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (total + prod_2 )) ”
 ) \/
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH18 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps es k i prod )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((total + prod ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (total + prod )) ”
+  “ ((total + prod_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (total + prod_2 )) ”
 ).
 
 Definition solver_safety_wit_26_split_goal_1 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH18 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps es k i prod )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((total + prod ) <= INT64_MAX) ”
+  “ ((total + prod_2 ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_26_split_goal_2 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH18 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps es k i prod )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((INT64_MIN) <= (total + prod )) ”
+  “ ((INT64_MIN) <= (total + prod_2 )) ”
 .
 
 Definition solver_safety_wit_27 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> (prod * (Znth (i - 0 ) ps 0) ))
+  **  ((( &( "prod" ) )) # Int64  |-> (prod_2 * (Znth (i - 0 ) ps 0) ))
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
@@ -541,15 +541,15 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
 .
 
 Definition solver_safety_wit_28 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
-  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "prod" ) )) # Int64  |-> prod)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
@@ -559,12 +559,12 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
 .
 
 Definition solver_safety_wit_29 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH18 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps es k i prod )),
-  ((( &( "n" ) )) # Int64  |-> n)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "maxe" ) )) # Int64  |-> maxe)
   **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "total" ) )) # Int64  |-> (total + prod ))
+  **  ((( &( "total" ) )) # Int64  |-> (total + prod_2 ))
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
@@ -576,497 +576,502 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
 
 Definition solver_entail_wit_1 :=
 (
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
   (Int64Array.undef_full ( &( "ex" ) ) 40 )
   **  (Int64Array.undef_full ( &( "pr" ) ) 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= n_pre) ”
+  EX (ps: (@list Z))  (es: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= n) ”
   &&  “ (2 <= 2) ”
-  &&  “ (2 <= n_pre) ”
+  &&  “ (2 <= n) ”
   &&  “ ((2 * 2 ) <= 1000000000000000000) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 29) ”
-  &&  “ ((Zlength (ps)) = 0) ”
-  &&  “ ((Zlength (es)) = 0) ”
-  &&  “ (FactorScan n_pre n_pre 2 ps es ) ”
+  &&  “ (((@Zlength Z) (ps)) = 0) ”
+  &&  “ (((@Zlength Z) (es)) = 0) ”
+  &&  “ (FactorScan n n 2 ps es ) ”
   &&  (Int64Array.seg ( &( "pr" ) ) 0 0 ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) 0 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 0 es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) 0 40 )
 ) \/
 (
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
   TT && emp 
 |--
-  “ (FactorScan n_pre n_pre 2 (@nil Z) (@nil Z) ) ”
-  &&  “ ((Zlength ((@nil Z))) = 0) ”
-  &&  “ ((Zlength ((@nil Z))) = 0) ”
+  “ (FactorScan n n 2 (@nil Z) (@nil Z) ) ”
+  &&  “ (((@Zlength Z) ((@nil Z))) = 0) ”
+  &&  “ (((@Zlength Z) ((@nil Z))) = 0) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
-  (FactorScan n_pre n_pre 2 (@nil Z) (@nil Z) )
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
+  (FactorScan n n 2 (@nil Z) (@nil Z) )
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
-  ((Zlength ((@nil Z))) = 0)
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
+  (((@Zlength Z) ((@nil Z))) = 0)
 .
 
 Definition solver_entail_wit_1_split_goal_3 :=
-forall (n_pre: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)),
-  ((Zlength ((@nil Z))) = 0)
+forall (n: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)),
+  (((@Zlength Z) ((@nil Z))) = 0)
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es_2) ((cons (0) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (0) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps_2) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
 |--
-  EX (e: Z) (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z))  (e: Z) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (ExtractionScale n d e ) ”
-  &&  “ (FactorExtract n_pre n d ps es e ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
+  &&  “ (ExtractionScale n_2 d e ) ”
+  &&  “ (FactorExtract n n_2 d ps_2 es_2 e ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps_2) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es_2) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 ) \/
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   TT && emp 
 |--
-  EX (e: Z) (es: (@list Z)) (ps: (@list Z)),
-  “ ((app (ps_2) ((cons (d) ((@nil Z))))) = (app (ps) ((cons (d) ((@nil Z)))))) ”
-  &&  “ ((app (es_2) ((cons (0) ((@nil Z))))) = (app (es) ((cons (e) ((@nil Z)))))) ”
-  &&  “ ((Zlength (ps)) = (Zlength (ps_2))) ”
-  &&  “ ((Zlength (es)) = (Zlength (ps_2))) ”
-  &&  “ (ExtractionScale n d e ) ”
-  &&  “ (FactorExtract n_pre n d ps es e ) ”
+  “ (FactorExtract n n_2 d ps es 0 ) ”
+  &&  “ (ExtractionScale n_2 d 0 ) ”
   &&  emp
 ).
 
+Definition solver_entail_wit_2_split_goal_1 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (FactorExtract n n_2 d ps es 0 )
+.
+
+Definition solver_entail_wit_2_split_goal_2 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (ExtractionScale n_2 d 0 )
+.
+
 Definition solver_entail_wit_3 :=
 (
-forall (n_pre: Z) (e_2: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e_2 )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e_2 )),
-  (Int64Array.full ( &( "ex" ) ) (m + 1 ) (replace_Znth (m) (((Znth (m - 0 ) (app (es_2) ((cons (e_2) ((@nil Z))))) 0) + 1 )) ((app (es_2) ((cons (e_2) ((@nil Z))))))) )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps_2) ((cons (d) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.full ( &( "ex" ) ) (m + 1 ) ((@replace_Znth Z) (m) (((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 )) (((@app Z) (es) (((@cons Z) (e) ((@nil Z))))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  EX (e: Z) (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= (n ÷ d )) ”
-  &&  “ ((n ÷ d ) <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z))  (e_2: Z) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= (n_2 ÷ d )) ”
+  &&  “ ((n_2 ÷ d ) <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (ExtractionScale (n ÷ d ) d e ) ”
-  &&  “ (FactorExtract n_pre (n ÷ d ) d ps es e ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
+  &&  “ (ExtractionScale (n_2 ÷ d ) d e_2 ) ”
+  &&  “ (FactorExtract n (n_2 ÷ d ) d ps_2 es_2 e_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps_2) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es_2) (((@cons Z) (e_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 ) \/
 (
-forall (n_pre: Z) (e_2: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e_2 )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e_2 )),
-  (Int64Array.full ( &( "ex" ) ) (m + 1 ) (replace_Znth (m) (((Znth (m - 0 ) (app (es_2) ((cons (e_2) ((@nil Z))))) 0) + 1 )) ((app (es_2) ((cons (e_2) ((@nil Z))))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.full ( &( "ex" ) ) (m + 1 ) ((@replace_Znth Z) (m) (((Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0) + 1 )) (((@app Z) (es) (((@cons Z) (e) ((@nil Z))))))) )
 |--
-  EX (e: Z) (es: (@list Z)) (ps: (@list Z)),
-  “ ((app (ps_2) ((cons (d) ((@nil Z))))) = (app (ps) ((cons (d) ((@nil Z)))))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= (n ÷ d )) ”
-  &&  “ ((n ÷ d ) <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z))  (e_2: Z) ,
+  “ (((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) = ((@app Z) (ps_2) (((@cons Z) (d) ((@nil Z)))))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= (n_2 ÷ d )) ”
+  &&  “ ((n_2 ÷ d ) <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (ExtractionScale (n ÷ d ) d e ) ”
-  &&  “ (FactorExtract n_pre (n ÷ d ) d ps es e ) ”
-  &&  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
+  &&  “ (ExtractionScale (n_2 ÷ d ) d e_2 ) ”
+  &&  “ (FactorExtract n (n_2 ÷ d ) d ps_2 es_2 e_2 ) ”
+  &&  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es_2) (((@cons Z) (e_2) ((@nil Z))))) )
 ).
 
 Definition solver_entail_wit_4_1 :=
 (
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
-  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps_2) ((cons (d) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es_2) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= (d + 1 )) ”
-  &&  “ ((d + 1 ) <= n_pre) ”
+  &&  “ ((d + 1 ) <= n) ”
   &&  “ (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000) ”
   &&  “ (0 <= (m + 1 )) ”
   &&  “ ((m + 1 ) <= 29) ”
-  &&  “ ((Zlength (ps)) = (m + 1 )) ”
-  &&  “ ((Zlength (es)) = (m + 1 )) ”
-  &&  “ (FactorScan n_pre n (d + 1 ) ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ps )
+  &&  “ (((@Zlength Z) (ps_2)) = (m + 1 )) ”
+  &&  “ (((@Zlength Z) (es_2)) = (m + 1 )) ”
+  &&  “ (FactorScan n n_2 (d + 1 ) ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 ) \/
 (
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
   TT && emp 
 |--
-  “ (FactorScan n_pre n (d + 1 ) (app (ps_2) ((cons (d) ((@nil Z))))) (app (es_2) ((cons (e) ((@nil Z))))) ) ”
-  &&  “ ((Zlength ((app (es_2) ((cons (e) ((@nil Z))))))) = (m + 1 )) ”
-  &&  “ ((Zlength ((app (ps_2) ((cons (d) ((@nil Z))))))) = (m + 1 )) ”
+  “ (FactorScan n n_2 (d + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (es) (((@cons Z) (e) ((@nil Z))))))) = (m + 1 )) ”
+  &&  “ (((@Zlength Z) (((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))))) = (m + 1 )) ”
   &&  “ ((m + 1 ) <= 29) ”
   &&  “ (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000) ”
-  &&  “ ((d + 1 ) <= n_pre) ”
+  &&  “ ((d + 1 ) <= n) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_1_split_goal_1 :=
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
-  (FactorScan n_pre n (d + 1 ) (app (ps_2) ((cons (d) ((@nil Z))))) (app (es_2) ((cons (e) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (FactorScan n n_2 (d + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
 .
 
 Definition solver_entail_wit_4_1_split_goal_2 :=
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
-  ((Zlength ((app (es_2) ((cons (e) ((@nil Z))))))) = (m + 1 ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (((@Zlength Z) (((@app Z) (es) (((@cons Z) (e) ((@nil Z))))))) = (m + 1 ))
 .
 
 Definition solver_entail_wit_4_1_split_goal_3 :=
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
-  ((Zlength ((app (ps_2) ((cons (d) ((@nil Z))))))) = (m + 1 ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (((@Zlength Z) (((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))))) = (m + 1 ))
 .
 
 Definition solver_entail_wit_4_1_split_goal_4 :=
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
   ((m + 1 ) <= 29)
 .
 
 Definition solver_entail_wit_4_1_split_goal_5 :=
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
   (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000)
 .
 
 Definition solver_entail_wit_4_1_split_goal_6 :=
-forall (n_pre: Z) (e: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps_2)) = m)) (PreH11 : ((Zlength (es_2)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps_2 es_2 e )),
-  ((d + 1 ) <= n_pre)
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  ((d + 1 ) <= n)
 .
 
 Definition solver_entail_wit_4_2 :=
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
-  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
-  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
-|--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
-  &&  “ (2 <= (d + 1 )) ”
-  &&  “ ((d + 1 ) <= n_pre) ”
-  &&  “ (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000) ”
-  &&  “ (0 <= m) ”
-  &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (FactorScan n_pre n (d + 1 ) ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
+  &&  “ (2 <= (d + 1 )) ”
+  &&  “ ((d + 1 ) <= n) ”
+  &&  “ (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000) ”
+  &&  “ (0 <= m) ”
+  &&  “ (m <= 29) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
+  &&  “ (FactorScan n n_2 (d + 1 ) ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   TT && emp 
 |--
-  “ (FactorScan n_pre n (d + 1 ) ps_2 es_2 ) ”
+  “ (FactorScan n n_2 (d + 1 ) ps es ) ”
   &&  “ (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_2_split_goal_1 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (FactorScan n_pre n (d + 1 ) ps_2 es_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (FactorScan n n_2 (d + 1 ) ps es )
 .
 
 Definition solver_entail_wit_4_2_split_goal_2 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   (((d + 1 ) * (d + 1 ) ) <= 1000000000000000000)
 .
 
 Definition solver_entail_wit_5_1 :=
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es_2) ((cons (1) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (1) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps_2) ((cons (n) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= (m + 1 )) ”
   &&  “ ((m + 1 ) <= 30) ”
-  &&  “ ((Zlength (ps)) = (m + 1 )) ”
-  &&  “ ((Zlength (es)) = (m + 1 )) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ps )
+  &&  “ (((@Zlength Z) (ps_2)) = (m + 1 )) ”
+  &&  “ (((@Zlength Z) (es_2)) = (m + 1 )) ”
+  &&  “ (PrimeFactorization n ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 ) \/
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   TT && emp 
 |--
-  “ (PrimeFactorization n_pre (app (ps_2) ((cons (n) ((@nil Z))))) (app (es_2) ((cons (1) ((@nil Z))))) ) ”
-  &&  “ ((Zlength ((app (es_2) ((cons (1) ((@nil Z))))))) = (m + 1 )) ”
-  &&  “ ((Zlength ((app (ps_2) ((cons (n) ((@nil Z))))))) = (m + 1 )) ”
+  “ (PrimeFactorization n ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) ((@app Z) (es) (((@cons Z) (1) ((@nil Z))))) ) ”
+  &&  “ (((@Zlength Z) (((@app Z) (es) (((@cons Z) (1) ((@nil Z))))))) = (m + 1 )) ”
+  &&  “ (((@Zlength Z) (((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))))) = (m + 1 )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_5_1_split_goal_1 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (PrimeFactorization n_pre (app (ps_2) ((cons (n) ((@nil Z))))) (app (es_2) ((cons (1) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (PrimeFactorization n ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) ((@app Z) (es) (((@cons Z) (1) ((@nil Z))))) )
 .
 
 Definition solver_entail_wit_5_1_split_goal_2 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  ((Zlength ((app (es_2) ((cons (1) ((@nil Z))))))) = (m + 1 ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (((@Zlength Z) (((@app Z) (es) (((@cons Z) (1) ((@nil Z))))))) = (m + 1 ))
 .
 
 Definition solver_entail_wit_5_1_split_goal_3 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  ((Zlength ((app (ps_2) ((cons (n) ((@nil Z))))))) = (m + 1 ))
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (((@Zlength Z) (((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))))) = (m + 1 ))
 .
 
 Definition solver_entail_wit_5_2 :=
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n <= 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
-  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
-  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
-|--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 <= 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 30) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
+  &&  “ (PrimeFactorization n ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n <= 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 <= 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   TT && emp 
 |--
-  “ (PrimeFactorization n_pre ps_2 es_2 ) ”
+  “ (PrimeFactorization n ps es ) ”
   &&  “ (1 <= m) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_5_2_split_goal_1 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n <= 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
-  (PrimeFactorization n_pre ps_2 es_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 <= 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (PrimeFactorization n ps es )
 .
 
 Definition solver_entail_wit_5_2_split_goal_2 :=
-forall (n_pre: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n <= 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps_2)) = m)) (PreH13 : ((Zlength (es_2)) = m)) (PreH14 : (FactorScan n_pre n d ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 <= 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   (1 <= m)
 .
 
 Definition solver_entail_wit_6 :=
 (
-forall (n_pre: Z) (ps_2: (@list Z)) (es_2: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : ((Zlength (ps_2)) = m)) (PreH8 : ((Zlength (es_2)) = m)) (PreH9 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
-  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
-  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
-|--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (0 <= 0) ”
-  &&  “ (0 <= m) ”
-  &&  “ (PrefixMaximum es 0 0 ) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 30) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
+  &&  “ (0 <= 0) ”
+  &&  “ (0 <= m) ”
+  &&  “ (PrefixMaximum es_2 0 0 ) ”
+  &&  “ (PrimeFactorization n ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (ps_2: (@list Z)) (es_2: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : ((Zlength (ps_2)) = m)) (PreH8 : ((Zlength (es_2)) = m)) (PreH9 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
   TT && emp 
 |--
-  “ (PrefixMaximum es_2 0 0 ) ”
+  “ (PrefixMaximum es 0 0 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_6_split_goal_1 :=
-forall (n_pre: Z) (ps_2: (@list Z)) (es_2: (@list Z)) (n: Z) (m: Z) (PreH1 : (2 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= n_pre)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : ((Zlength (ps_2)) = m)) (PreH8 : ((Zlength (es_2)) = m)) (PreH9 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (PrefixMaximum es_2 0 0 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
+  (PrefixMaximum es 0 0 )
 .
 
 Definition solver_entail_wit_7_1 :=
 (
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es_2 i maxe )) (PreH14 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= m) ”
-  &&  “ (PrefixMaximum es (i + 1 ) (Znth (i - 0 ) es_2 0) ) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (PrefixMaximum es_2 (i + 1 ) (Znth (i - 0 ) es 0) ) ”
+  &&  “ (PrimeFactorization n ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es_2 i maxe )) (PreH14 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   TT && emp 
 |--
-  “ (PrefixMaximum es_2 (i + 1 ) (Znth (i - 0 ) es_2 0) ) ”
+  “ (PrefixMaximum es (i + 1 ) (Znth (i - 0 ) es 0) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_1_split_goal_1 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es_2 i maxe )) (PreH14 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (PrefixMaximum es_2 (i + 1 ) (Znth (i - 0 ) es_2 0) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
+  (PrefixMaximum es (i + 1 ) (Znth (i - 0 ) es 0) )
 .
 
 Definition solver_entail_wit_7_2 :=
 (
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es_2 i maxe )) (PreH14 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= m) ”
-  &&  “ (PrefixMaximum es (i + 1 ) maxe ) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (PrefixMaximum es_2 (i + 1 ) maxe ) ”
+  &&  “ (PrimeFactorization n ps_2 es_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es_2 i maxe )) (PreH14 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   TT && emp 
 |--
-  “ (PrefixMaximum es_2 (i + 1 ) maxe ) ”
+  “ (PrefixMaximum es (i + 1 ) maxe ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_7_2_split_goal_1 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es_2 i maxe )) (PreH14 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (PrefixMaximum es_2 (i + 1 ) maxe )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
+  (PrefixMaximum es (i + 1 ) maxe )
 .
 
 Definition solver_entail_wit_8 :=
 (
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= 1) ”
   &&  “ (1 <= (maxe + 1 )) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe 1 0 ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe 1 0 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   TT && emp 
 |--
-  “ (LayerSumPrefix n_pre ps_2 es_2 maxe 1 0 ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps_2 es_2 maxe ) ”
-  &&  “ (MaximumExponent es_2 maxe ) ”
+  “ (LayerSumPrefix n ps es maxe 1 0 ) ”
+  &&  “ (LayerOptimalityCertificate n ps es maxe ) ”
+  &&  “ (MaximumExponent es maxe ) ”
   &&  “ (1 <= (maxe + 1 )) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= maxe) ”
@@ -1074,302 +1079,302 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n
 ).
 
 Definition solver_entail_wit_8_split_goal_1 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (LayerSumPrefix n_pre ps_2 es_2 maxe 1 0 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
+  (LayerSumPrefix n ps es maxe 1 0 )
 .
 
 Definition solver_entail_wit_8_split_goal_2 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
+  (LayerOptimalityCertificate n ps es maxe )
 .
 
 Definition solver_entail_wit_8_split_goal_3 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
-  (MaximumExponent es_2 maxe )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
+  (MaximumExponent es maxe )
 .
 
 Definition solver_entail_wit_8_split_goal_4 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   (1 <= (maxe + 1 ))
 .
 
 Definition solver_entail_wit_8_split_goal_5 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   (maxe <= 30)
 .
 
 Definition solver_entail_wit_8_split_goal_6 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es_2 i maxe )) (PreH13 : (PrimeFactorization n_pre ps_2 es_2 )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   (1 <= maxe)
 .
 
 Definition solver_entail_wit_9 :=
 (
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (k <= maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es_2 maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH16 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= maxe) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= m) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe k total ) ”
-  &&  “ (LayerProductPrefix n_pre ps es k 0 1 ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe k total ) ”
+  &&  “ (LayerProductPrefix n ps_2 es_2 k 0 1 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (k <= maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es_2 maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH16 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
   TT && emp 
 |--
-  “ (LayerProductPrefix n_pre ps_2 es_2 k 0 1 ) ”
+  “ (LayerProductPrefix n ps es k 0 1 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_9_split_goal_1 :=
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (k <= maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es_2 maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH16 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )),
-  (LayerProductPrefix n_pre ps_2 es_2 k 0 1 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
+  (LayerProductPrefix n ps es k 0 1 )
 .
 
 Definition solver_entail_wit_10_1 :=
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es_2 maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH19 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= maxe) ”
   &&  “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= m) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe k total ) ”
-  &&  “ (LayerProductPrefix n_pre ps es k (i + 1 ) (prod * (Znth (i - 0 ) ps_2 0) ) ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe k total ) ”
+  &&  “ (LayerProductPrefix n ps_2 es_2 k (i + 1 ) (prod_2 * (Znth (i - 0 ) ps 0) ) ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es_2 maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH19 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   TT && emp 
 |--
-  “ (LayerProductPrefix n_pre ps_2 es_2 k (i + 1 ) (prod * (Znth (i - 0 ) ps_2 0) ) ) ”
+  “ (LayerProductPrefix n ps es k (i + 1 ) (prod_2 * (Znth (i - 0 ) ps 0) ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_10_1_split_goal_1 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es_2 maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH19 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
-  (LayerProductPrefix n_pre ps_2 es_2 k (i + 1 ) (prod * (Znth (i - 0 ) ps_2 0) ) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
+  (LayerProductPrefix n ps es k (i + 1 ) (prod_2 * (Znth (i - 0 ) ps 0) ) )
 .
 
 Definition solver_entail_wit_10_2 :=
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es_2 maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH19 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
-  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
+  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= k) ”
   &&  “ (k <= maxe) ”
   &&  “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= m) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe k total ) ”
-  &&  “ (LayerProductPrefix n_pre ps es k (i + 1 ) prod ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe k total ) ”
+  &&  “ (LayerProductPrefix n ps_2 es_2 k (i + 1 ) prod_2 ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es_2 maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH19 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   TT && emp 
 |--
-  “ (LayerProductPrefix n_pre ps_2 es_2 k (i + 1 ) prod ) ”
+  “ (LayerProductPrefix n ps es k (i + 1 ) prod_2 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_10_2_split_goal_1 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es_2 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps_2)) = m)) (PreH10 : ((Zlength (es_2)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es_2 maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH19 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
-  (LayerProductPrefix n_pre ps_2 es_2 k (i + 1 ) prod )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
+  (LayerProductPrefix n ps es k (i + 1 ) prod_2 )
 .
 
 Definition solver_entail_wit_11 :=
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es_2 maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH18 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= (k + 1 )) ”
   &&  “ ((k + 1 ) <= (maxe + 1 )) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe (k + 1 ) (total + prod ) ) ”
-  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe (k + 1 ) (total + prod_2 ) ) ”
+  &&  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 ) \/
 (
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es_2 maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH18 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
   TT && emp 
 |--
-  “ (LayerSumPrefix n_pre ps_2 es_2 maxe (k + 1 ) (total + prod ) ) ”
+  “ (LayerSumPrefix n ps es maxe (k + 1 ) (total + prod_2 ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_11_split_goal_1 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (i >= m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es_2 maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH18 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps_2 es_2 k i prod )),
-  (LayerSumPrefix n_pre ps_2 es_2 maxe (k + 1 ) (total + prod ) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  (LayerSumPrefix n ps es maxe (k + 1 ) (total + prod_2 ) )
 .
 
 Definition solver_entail_wit_12 :=
 (
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (k > maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es_2 maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH16 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k > maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe (maxe + 1 ) total ) ”
-  &&  “ (FactorizationAnswer n_pre ps es total ) ”
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe (maxe + 1 ) total ) ”
+  &&  “ (FactorizationAnswer n ps_2 es_2 total ) ”
   &&  (Int64Array.undef_full ( &( "pr" ) ) 40 )
   **  (Int64Array.undef_full ( &( "ex" ) ) 40 )
 ) \/
 (
-forall (n_pre: Z) (total: Z) (k: Z) (maxe: Z) (es_2: (@list Z)) (ps_2: (@list Z)) (m: Z) (n: Z) (PreH1 : (k > maxe)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps_2)) = m)) (PreH9 : ((Zlength (es_2)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es_2 maxe )) (PreH15 : (LayerOptimalityCertificate n_pre ps_2 es_2 maxe )) (PreH16 : (LayerSumPrefix n_pre ps_2 es_2 maxe k total )),
-  (Int64Array.seg ( &( "pr" ) ) 0 m ps_2 )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k > maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 m es_2 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  EX (es: (@list Z)) (ps: (@list Z)),
-  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  EX (ps_2: (@list Z))  (es_2: (@list Z)) ,
+  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps_2)) = m) ”
+  &&  “ (((@Zlength Z) (es_2)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
-  &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe (maxe + 1 ) total ) ”
-  &&  “ (FactorizationAnswer n_pre ps es total ) ”
+  &&  “ (MaximumExponent es_2 maxe ) ”
+  &&  “ (LayerOptimalityCertificate n ps_2 es_2 maxe ) ”
+  &&  “ (LayerSumPrefix n ps_2 es_2 maxe (maxe + 1 ) total ) ”
+  &&  “ (FactorizationAnswer n ps_2 es_2 total ) ”
   &&  (Int64Array.undef_full ( &( "pr" ) ) 40 )
   **  (Int64Array.undef_full ( &( "ex" ) ) 40 )
 ).
 
 Definition solver_return_wit_1 :=
 (
-forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (maxe: Z) (total: Z) (PreH1 : (1 <= n)) (PreH2 : (n <= n_pre)) (PreH3 : (1 <= m)) (PreH4 : (m <= 30)) (PreH5 : ((Zlength (ps)) = m)) (PreH6 : ((Zlength (es)) = m)) (PreH7 : (1 <= maxe)) (PreH8 : (maxe <= 30)) (PreH9 : (MaximumExponent es maxe )) (PreH10 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH11 : (LayerSumPrefix n_pre ps es maxe (maxe + 1 ) total )) (PreH12 : (FactorizationAnswer n_pre ps es total )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (total: Z)  (PreH1 : (1 <= n_2)) (PreH2 : (n_2 <= n)) (PreH3 : (1 <= m)) (PreH4 : (m <= 30)) (PreH5 : (((@Zlength Z) (ps)) = m)) (PreH6 : (((@Zlength Z) (es)) = m)) (PreH7 : (1 <= maxe)) (PreH8 : (maxe <= 30)) (PreH9 : (MaximumExponent es maxe )) (PreH10 : (LayerOptimalityCertificate n ps es maxe )) (PreH11 : (LayerSumPrefix n ps es maxe (maxe + 1 ) total )) (PreH12 : (FactorizationAnswer n ps es total )),
   TT && emp 
 |--
-  “ (Spec n_pre total ) ”
+  “ (Spec n total ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (maxe: Z) (total: Z) (PreH1 : (1 <= n)) (PreH2 : (n <= n_pre)) (PreH3 : (1 <= m)) (PreH4 : (m <= 30)) (PreH5 : ((Zlength (ps)) = m)) (PreH6 : ((Zlength (es)) = m)) (PreH7 : (1 <= maxe)) (PreH8 : (maxe <= 30)) (PreH9 : (MaximumExponent es maxe )) (PreH10 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH11 : (LayerSumPrefix n_pre ps es maxe (maxe + 1 ) total )) (PreH12 : (FactorizationAnswer n_pre ps es total )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (total: Z)  (PreH1 : (1 <= n_2)) (PreH2 : (n_2 <= n)) (PreH3 : (1 <= m)) (PreH4 : (m <= 30)) (PreH5 : (((@Zlength Z) (ps)) = m)) (PreH6 : (((@Zlength Z) (es)) = m)) (PreH7 : (1 <= maxe)) (PreH8 : (maxe <= 30)) (PreH9 : (MaximumExponent es maxe )) (PreH10 : (LayerOptimalityCertificate n ps es maxe )) (PreH11 : (LayerSumPrefix n ps es maxe (maxe + 1 ) total )) (PreH12 : (FactorizationAnswer n ps es total )),
   TT && emp 
 |--
-  “ (Spec n_pre total ) ”
+  “ (Spec n total ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (ps: (@list Z)) (es: (@list Z)) (n: Z) (m: Z) (maxe: Z) (total: Z) (PreH1 : (1 <= n)) (PreH2 : (n <= n_pre)) (PreH3 : (1 <= m)) (PreH4 : (m <= 30)) (PreH5 : ((Zlength (ps)) = m)) (PreH6 : ((Zlength (es)) = m)) (PreH7 : (1 <= maxe)) (PreH8 : (maxe <= 30)) (PreH9 : (MaximumExponent es maxe )) (PreH10 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH11 : (LayerSumPrefix n_pre ps es maxe (maxe + 1 ) total )) (PreH12 : (FactorizationAnswer n_pre ps es total )),
-  (Spec n_pre total )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (total: Z)  (PreH1 : (1 <= n_2)) (PreH2 : (n_2 <= n)) (PreH3 : (1 <= m)) (PreH4 : (m <= 30)) (PreH5 : (((@Zlength Z) (ps)) = m)) (PreH6 : (((@Zlength Z) (es)) = m)) (PreH7 : (1 <= maxe)) (PreH8 : (maxe <= 30)) (PreH9 : (MaximumExponent es maxe )) (PreH10 : (LayerOptimalityCertificate n ps es maxe )) (PreH11 : (LayerSumPrefix n ps es maxe (maxe + 1 ) total )) (PreH12 : (FactorizationAnswer n ps es total )),
+  (Spec n total )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((n % ( d ) ) = 0) ”
-  &&  “ ((d * d ) <= n) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  “ ((n_2 % ( d ) ) = 0) ”
+  &&  “ ((d * d ) <= n_2) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ ((d * d ) <= 1000000000000000000) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (FactorScan n_pre n d ps es ) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
+  &&  “ (FactorScan n n_2 d ps es ) ”
   &&  (((( &( "pr" ) ) + (m * sizeof(INT64)))) # Int64  |->_)
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -1378,108 +1383,108 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
-  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ ((n % ( d ) ) = 0) ”
-  &&  “ ((d * d ) <= n) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  “ ((n_2 % ( d ) ) = 0) ”
+  &&  “ ((d * d ) <= n_2) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ ((d * d ) <= 1000000000000000000) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (FactorScan n_pre n d ps es ) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
+  &&  “ (FactorScan n n_2 d ps es ) ”
   &&  (((( &( "ex" ) ) + (m * sizeof(INT64)))) # Int64  |->_)
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ ((n % ( d ) ) = 0) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  “ ((n_2 % ( d ) ) = 0) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (ExtractionScale n d e ) ”
-  &&  “ (FactorExtract n_pre n d ps es e ) ”
-  &&  (((( &( "ex" ) ) + (m * sizeof(INT64)))) # Int64  |-> (Znth (m - 0 ) (app (es) ((cons (e) ((@nil Z))))) 0))
-  **  (Int64Array.missing_i ( &( "ex" ) ) m 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
+  &&  “ (ExtractionScale n_2 d e ) ”
+  &&  “ (FactorExtract n n_2 d ps es e ) ”
+  &&  (((( &( "ex" ) ) + (m * sizeof(INT64)))) # Int64  |-> (Znth (m - 0 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) 0))
+  **  (Int64Array.missing_i ( &( "ex" ) ) m 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (n_pre: Z) (e: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : ((n % ( d ) ) = 0)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (2 <= d)) (PreH7 : (d <= n_pre)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : ((Zlength (ps)) = m)) (PreH11 : ((Zlength (es)) = m)) (PreH12 : (ExtractionScale n d e )) (PreH13 : (FactorExtract n_pre n d ps es e )),
-  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 |--
-  “ ((n % ( d ) ) = 0) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  “ ((n_2 % ( d ) ) = 0) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (ExtractionScale n d e ) ”
-  &&  “ (FactorExtract n_pre n d ps es e ) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
+  &&  “ (ExtractionScale n_2 d e ) ”
+  &&  “ (FactorExtract n n_2 d ps es e ) ”
   &&  (((( &( "ex" ) ) + (m * sizeof(INT64)))) # Int64  |->_)
-  **  (Int64Array.missing_i ( &( "ex" ) ) m 0 (m + 1 ) (app (es) ((cons (e) ((@nil Z))))) )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (d) ((@nil Z))))) )
+  **  (Int64Array.missing_i ( &( "ex" ) ) m 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
 .
 
 Definition solver_partial_solve_wit_5 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ (n > 1) ”
-  &&  “ ((d * d ) > n) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  “ (n_2 > 1) ”
+  &&  “ ((d * d ) > n_2) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ ((d * d ) <= 1000000000000000000) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (FactorScan n_pre n d ps es ) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
+  &&  “ (FactorScan n n_2 d ps es ) ”
   &&  (((( &( "pr" ) ) + (m * sizeof(INT64)))) # Int64  |->_)
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -1488,53 +1493,53 @@ forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : 
 .
 
 Definition solver_partial_solve_wit_6 :=
-forall (n_pre: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (d: Z) (n: Z) (PreH1 : (n > 1)) (PreH2 : ((d * d ) > n)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (2 <= d)) (PreH8 : (d <= n_pre)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : ((Zlength (ps)) = m)) (PreH13 : ((Zlength (es)) = m)) (PreH14 : (FactorScan n_pre n d ps es )),
-  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (n) ((@nil Z))))) )
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
-  “ (n > 1) ”
-  &&  “ ((d * d ) > n) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  “ (n_2 > 1) ”
+  &&  “ ((d * d ) > n_2) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (2 <= d) ”
-  &&  “ (d <= n_pre) ”
+  &&  “ (d <= n) ”
   &&  “ ((d * d ) <= 1000000000000000000) ”
   &&  “ (0 <= m) ”
   &&  “ (m <= 29) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
-  &&  “ (FactorScan n_pre n d ps es ) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
+  &&  “ (FactorScan n n_2 d ps es ) ”
   &&  (((( &( "ex" ) ) + (m * sizeof(INT64)))) # Int64  |->_)
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
-  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) (app (ps) ((cons (n) ((@nil Z))))) )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
 .
 
 Definition solver_partial_solve_wit_7 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i < m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
   “ (i < m) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
   &&  “ (0 <= i) ”
   &&  “ (i <= m) ”
   &&  “ (PrefixMaximum es i maxe ) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
+  &&  “ (PrimeFactorization n ps es ) ”
   &&  (((( &( "ex" ) ) + (i * sizeof(INT64)))) # Int64  |-> (Znth (i - 0 ) es 0))
   **  (Int64Array.missing_i ( &( "ex" ) ) i 0 m es )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -1543,7 +1548,7 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 .
 
 Definition solver_partial_solve_wit_8 :=
-forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n_pre ps es )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
@@ -1551,18 +1556,18 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 |--
   “ ((Znth (i - 0 ) es 0) > maxe) ”
   &&  “ (i < m) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
   &&  “ (0 <= i) ”
   &&  “ (i <= m) ”
   &&  “ (PrefixMaximum es i maxe ) ”
-  &&  “ (PrimeFactorization n_pre ps es ) ”
+  &&  “ (PrimeFactorization n ps es ) ”
   &&  (((( &( "ex" ) ) + (i * sizeof(INT64)))) # Int64  |-> (Znth (i - 0 ) es 0))
   **  (Int64Array.missing_i ( &( "ex" ) ) i 0 m es )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -1571,21 +1576,21 @@ forall (n_pre: Z) (maxe: Z) (i: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z)
 .
 
 Definition solver_partial_solve_wit_9 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : (i < m)) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= n_pre)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : ((Zlength (ps)) = m)) (PreH9 : ((Zlength (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH18 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH19 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
 |--
   “ (i < m) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= k) ”
@@ -1593,9 +1598,9 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
   &&  “ (0 <= i) ”
   &&  “ (i <= m) ”
   &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe k total ) ”
-  &&  “ (LayerProductPrefix n_pre ps es k i prod ) ”
+  &&  “ (LayerOptimalityCertificate n ps es maxe ) ”
+  &&  “ (LayerSumPrefix n ps es maxe k total ) ”
+  &&  “ (LayerProductPrefix n ps es k i prod_2 ) ”
   &&  (((( &( "ex" ) ) + (i * sizeof(INT64)))) # Int64  |-> (Znth (i - 0 ) es 0))
   **  (Int64Array.missing_i ( &( "ex" ) ) i 0 m es )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -1604,7 +1609,7 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
 .
 
 Definition solver_partial_solve_wit_10 :=
-forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (ps: (@list Z)) (m: Z) (n: Z) (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= n_pre)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : ((Zlength (ps)) = m)) (PreH10 : ((Zlength (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n_pre ps es maxe )) (PreH19 : (LayerSumPrefix n_pre ps es maxe k total )) (PreH20 : (LayerProductPrefix n_pre ps es k i prod )),
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
@@ -1612,14 +1617,14 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
 |--
   “ ((Znth (i - 0 ) es 0) >= k) ”
   &&  “ (i < m) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= n_pre) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= n_2) ”
+  &&  “ (n_2 <= n) ”
   &&  “ (1 <= m) ”
   &&  “ (m <= 30) ”
-  &&  “ ((Zlength (ps)) = m) ”
-  &&  “ ((Zlength (es)) = m) ”
+  &&  “ (((@Zlength Z) (ps)) = m) ”
+  &&  “ (((@Zlength Z) (es)) = m) ”
   &&  “ (1 <= maxe) ”
   &&  “ (maxe <= 30) ”
   &&  “ (1 <= k) ”
@@ -1627,9 +1632,9 @@ forall (n_pre: Z) (prod: Z) (total: Z) (i: Z) (k: Z) (maxe: Z) (es: (@list Z)) (
   &&  “ (0 <= i) ”
   &&  “ (i <= m) ”
   &&  “ (MaximumExponent es maxe ) ”
-  &&  “ (LayerOptimalityCertificate n_pre ps es maxe ) ”
-  &&  “ (LayerSumPrefix n_pre ps es maxe k total ) ”
-  &&  “ (LayerProductPrefix n_pre ps es k i prod ) ”
+  &&  “ (LayerOptimalityCertificate n ps es maxe ) ”
+  &&  “ (LayerSumPrefix n ps es maxe k total ) ”
+  &&  “ (LayerProductPrefix n ps es k i prod_2 ) ”
   &&  (((( &( "pr" ) ) + (i * sizeof(INT64)))) # Int64  |-> (Znth (i - 0 ) ps 0))
   **  (Int64Array.missing_i ( &( "pr" ) ) i 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )

@@ -19,25 +19,17 @@ Qed.
 
 Lemma proof_of_subst_var_return_wit_6_split_goal_spatial :
     subst_var_return_wit_6_split_goal_spatial.
-Proof.    
+Proof.
     LLM_pre_process ltac:(int_auto).
     unfold list_Z_cmp in PreH5.
     rewrite PreH16 in PreH5.
     destruct (list_Z_eqb qvar src_str) eqn:Heq; [ | discriminate ].
     unfold term_subst_v.
     rewrite PreH7, Heq.
-    unfold store_term.
-    simpl.
+    unfold store_term; simpl.
     Exists y z.
     split_pure_spatial.
-    - cancel (&( t_pre # "term" ->ₛ "type") # Int |-> 3).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z).
-      cancel (store_string y qvar).
-      cancel (store_term z qterm).
-      cancel (store_string den_pre den_str).
-      cancel (store_string src_pre src_str).
+    - repeat cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -49,25 +41,17 @@ Qed.
 
 Lemma proof_of_subst_var_return_wit_5_split_goal_spatial :
     subst_var_return_wit_5_split_goal_spatial.
-Proof. 
+Proof.
     LLM_pre_process ltac:(int_auto).
-    unfold list_Z_cmp in PreH6.
-    destruct (list_Z_eqb qvar src_str) eqn:Heq; [ rewrite PreH6 in PreH17; contradiction | ].
+    unfold list_Z_cmp in PreH5.
+    destruct (list_Z_eqb qvar src_str) eqn:Heq;
+      [simpl in PreH5; lia | ].
     unfold term_subst_v.
-    rewrite PreH8, Heq.
-    unfold store_term.
-    simpl.
-    rewrite PreH5 in *.
+    rewrite PreH7, Heq.
+    unfold store_term; simpl.
     Exists y z.
     split_pure_spatial.
-    - cancel (&( t_pre # "term" ->ₛ "type") # Int |-> 3).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z).
-      cancel (store_string y qvar).
-      cancel (store_term z (term_subst_v den_str src_str qterm)).
-      cancel (store_string den_pre den_str).
-      cancel (store_string src_pre src_str).
+    - repeat cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -79,23 +63,14 @@ Qed.
 
 Lemma proof_of_subst_var_return_wit_4_split_goal_spatial :
     subst_var_return_wit_4_split_goal_spatial.
-Proof. 
+Proof.
     LLM_pre_process ltac:(int_auto).
     unfold term_subst_v.
     rewrite PreH4.
-    rewrite PreH6.
-    unfold store_term.
-    simpl.
-    rewrite PreH3 in *.
+    unfold store_term; simpl.
     Exists y z.
     split_pure_spatial.
-    - cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
-      cancel (store_term y (term_subst_v den_str src_str lt)).
-      cancel (store_term z (term_subst_v den_str src_str rt)).
-      cancel (&( t_pre # "term" ->ₛ "type") # Int |-> 2).
-      cancel (store_string den_pre den_str).
-      cancel (store_string src_pre src_str).
+    - repeat cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -106,19 +81,13 @@ Proof.
 Qed.
 
 Lemma proof_of_subst_var_return_wit_3_split_goal_spatial :
-  subst_var_return_wit_3_split_goal_spatial.
+    subst_var_return_wit_3_split_goal_spatial.
 Proof.
     LLM_pre_process ltac:(int_auto).
     subst trm.
-    unfold term_subst_v.
-    unfold store_term.
-    simpl.
+    unfold term_subst_v, store_term; simpl.
     split_pure_spatial.
-    - cancel (&( t_pre # "term" ->ₛ "type") # Int |-> 1).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ).
-      cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con).
-      cancel (store_string den_pre den_str).
-      cancel (store_string src_pre src_str).
+    - repeat cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -130,23 +99,17 @@ Qed.
 
 Lemma proof_of_subst_var_return_wit_2_split_goal_spatial :
     subst_var_return_wit_2_split_goal_spatial.
-Proof. 
+Proof.
     LLM_pre_process ltac:(int_auto).
     unfold list_Z_cmp in PreH4.
-    destruct (list_Z_eqb var src_str) eqn:Heq; [ simpl in PreH4; congruence | ].
+    destruct (list_Z_eqb var src_str) eqn:Heq;
+      [simpl in PreH4; lia | ].
     unfold term_subst_v.
     rewrite PreH6, Heq.
-    unfold store_term.
-    simpl.
-    fold term_subst_v.
-    fold store_term.
+    unfold store_term; simpl.
     Exists y.
     split_pure_spatial.
-    - cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y).
-      cancel (store_string y var).
-      cancel (&( t_pre # "term" ->ₛ "type") # Int |-> 0).
-      cancel (store_string den_pre den_str).
-      cancel (store_string src_pre src_str).
+    - repeat cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -161,19 +124,14 @@ Lemma proof_of_subst_var_return_wit_1_split_goal_spatial :
 Proof.
     LLM_pre_process ltac:(int_auto).
     unfold list_Z_cmp in PreH5.
-    destruct (list_Z_eqb var src_str) eqn:Heq; [ | simpl in PreH5; lia ].
+    destruct (list_Z_eqb var src_str) eqn:Heq;
+      [ | simpl in PreH5; lia ].
     unfold term_subst_v.
     rewrite PreH7, Heq.
-    unfold store_term.
-    simpl.
-    fold store_term.
+    unfold store_term; simpl.
     Exists retval_2.
     split_pure_spatial.
-    - cancel (&( t_pre # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> retval_2).
-      cancel (store_string retval_2 den_str).
-      cancel (&( t_pre # "term" ->ₛ "type") # Int |-> 0).
-      cancel (store_string den_pre den_str).
-      cancel (store_string src_pre src_str).
+    - repeat cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -282,7 +240,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     sep_apply store_term'_Const; [ | tauto | tauto].
     Intros y z.
-    Exists y z.
+    Exists z y.
     split_pure_spatial.
     - cancel (&( t # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID y).
       cancel (&( t # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> z).
@@ -295,7 +253,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     sep_apply store_term'_Apply; [ | tauto | tauto].
     Intros lt rt y z.
-    Exists z y lt rt.
+    Exists y z lt rt.
     split_pure_spatial.
     - cancel (&( t # "term" ->ₛ "type") # Int |-> termtypeID trm).
       cancel (&( t # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
@@ -310,7 +268,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     sep_apply store_term'_Quant; [ | tauto | tauto].
     Intros typ v b y z.
-    Exists z y typ v b.
+    Exists y z typ v b.
     split_pure_spatial.
     - cancel (&( t # "term" ->ₛ "type") # Int |-> termtypeID trm).
       cancel (&( t # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID typ).
@@ -325,24 +283,23 @@ Lemma proof_of_subst_term_safety_wit_5 : subst_term_safety_wit_5.
 Proof. 
     LLM_pre_process ltac:(lia).
     unfold termtypeID in *.
-    destruct trm_implementation; lia.
+    destruct trm; lia.
 Qed.
 
 Lemma proof_of_subst_term_return_wit_6_split_goal_spatial :
     subst_term_return_wit_6_split_goal_spatial.
-Proof. 
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold list_Z_cmp in PreH5.
-  destruct (list_Z_eqb qvar src_str_implementation) eqn:Heq.
-  - unfold term_subst_t.
-    rewrite PreH7, Heq.
-    unfold store_term.
-    simpl.
-    Exists y z.
-    split_pure_spatial.
-    + repeat cancel.
-    + unfold NULL; entailer!.
-  - simpl in PreH5; lia.
+  rewrite PreH16 in PreH5.
+  destruct (list_Z_eqb qvar src_str) eqn:Heq; [ | discriminate ].
+  unfold term_subst_t.
+  rewrite PreH7, Heq.
+  unfold store_term; simpl.
+  Exists y z.
+  split_pure_spatial.
+  - repeat cancel.
+  - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
 Lemma proof_of_subst_term_return_wit_6 : subst_term_return_wit_6.
@@ -353,19 +310,18 @@ Qed.
 
 Lemma proof_of_subst_term_return_wit_5_split_goal_spatial :
     subst_term_return_wit_5_split_goal_spatial.
-Proof.  
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold list_Z_cmp in PreH5.
-  destruct (list_Z_eqb qvar src_str_implementation) eqn:Heq.
-  - simpl in PreH5; lia.
-  - unfold term_subst_t.
-    rewrite PreH7, Heq.
-    unfold store_term.
-    simpl.
-    Exists y retval_2.
-    split_pure_spatial.
-    + repeat cancel.
-    + unfold NULL; entailer!.
+  destruct (list_Z_eqb qvar src_str) eqn:Heq;
+    [simpl in PreH5; lia | ].
+  unfold term_subst_t.
+  rewrite PreH7, Heq.
+  unfold store_term; simpl.
+  Exists y retval_2.
+  split_pure_spatial.
+  - repeat cancel.
+  - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
 Lemma proof_of_subst_term_return_wit_5 : subst_term_return_wit_5.
@@ -385,7 +341,7 @@ Proof.
   Exists retval retval_2.
   split_pure_spatial.
   - repeat cancel.
-  - unfold NULL; entailer!.
+  - unfold NULL; LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_subst_term_return_wit_4 : subst_term_return_wit_4.
@@ -404,7 +360,7 @@ Proof.
   simpl.
   split_pure_spatial.
   - repeat cancel.
-  - unfold NULL; entailer!.
+  - unfold NULL; LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_subst_term_return_wit_3 : subst_term_return_wit_3.
@@ -415,21 +371,18 @@ Qed.
 
 Lemma proof_of_subst_term_return_wit_2_split_goal_spatial :
     subst_term_return_wit_2_split_goal_spatial.
-Proof. 
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold list_Z_cmp in PreH4.
-  destruct (list_Z_eqb var src_str_implementation) eqn:Heq.
-  - simpl in PreH4; congruence.
-  - unfold term_subst_t.
-    rewrite PreH6, Heq.
-    unfold store_term.
-    simpl.
-    fold term_subst_t.
-    fold store_term.
-    Exists y.
-    split_pure_spatial.
-    + repeat cancel.
-    + unfold NULL; entailer!.
+  destruct (list_Z_eqb var src_str) eqn:Heq;
+    [simpl in PreH4; lia | ].
+  unfold term_subst_t.
+  rewrite PreH6, Heq.
+  unfold store_term; simpl.
+  Exists y.
+  split_pure_spatial.
+  - repeat cancel.
+  - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
 Lemma proof_of_subst_term_return_wit_2 : subst_term_return_wit_2.
@@ -444,7 +397,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold list_Z_cmp in PreH3.
   rewrite PreH2 in PreH3.
-  destruct (list_Z_eqb var src_str_implementation) eqn:Heq.
+  destruct (list_Z_eqb var src_str) eqn:Heq.
   - unfold term_subst_t.
     rewrite PreH5, Heq.
     unfold store_term.
@@ -570,7 +523,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply store_term'_Const; [|tauto|tauto].
   Intros y z.
-  Exists y z.
+  Exists z y.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption.
@@ -581,7 +534,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply store_term'_Apply; [|tauto|tauto].
   Intros lt rt y z.
-  Exists z y lt rt.
+  Exists y z lt rt.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption.
@@ -592,7 +545,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply store_term'_Quant; [|tauto|tauto].
   Intros typ v b y z.
-  Exists z y typ v b.
+  Exists y z typ v b.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption.

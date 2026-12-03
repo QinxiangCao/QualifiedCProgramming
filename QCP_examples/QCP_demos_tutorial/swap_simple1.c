@@ -1,4 +1,5 @@
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_tutorial.swap_simple1_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_tutorial.swap_simple1_lib */
 
 /*@ Extern Coq (store_int_pair : Z -> Z -> Z -> Assertion) */
 

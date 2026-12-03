@@ -1,13 +1,9 @@
+import AUXLib.Compatibility.Specif
 import Std
 import Init.Data.Order.Lemmas
 import Lean.Elab.Tactic.Omega
 
 namespace AUXLib
-
-/-- Computational two-way proof object corresponding to Coq's `sumbool`. -/
-inductive Sumbool (P Q : Prop) : Type where
-  | left (h : P)
-  | right (h : Q)
 
 /-- A decidable setoid equality, corresponding to the `eq` field of Coq's
 `OrderedTypeFull'`.  It is deliberately separate from Lean's native `Eq`. -/

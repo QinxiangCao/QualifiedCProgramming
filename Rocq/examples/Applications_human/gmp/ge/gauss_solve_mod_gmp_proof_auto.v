@@ -194,9 +194,6 @@ Proof. Admitted.
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_1 : gauss_solve_mod_gmp_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_2_pure : gauss_solve_mod_gmp_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_2 : gauss_solve_mod_gmp_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -221,13 +218,7 @@ Proof. Admitted.
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_9 : gauss_solve_mod_gmp_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_10_pure : gauss_solve_mod_gmp_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_10 : gauss_solve_mod_gmp_partial_solve_wit_10.
-Proof. Admitted.
-
-Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_11_pure : gauss_solve_mod_gmp_partial_solve_wit_11_pure.
 Proof. Admitted.
 
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_11 : gauss_solve_mod_gmp_partial_solve_wit_11.
@@ -237,9 +228,6 @@ Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_12 : gauss_solve_mod_gmp_pa
 Proof. Admitted.
 
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_13 : gauss_solve_mod_gmp_partial_solve_wit_13.
-Proof. Admitted.
-
-Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_14_pure : gauss_solve_mod_gmp_partial_solve_wit_14_pure.
 Proof. Admitted.
 
 Lemma proof_of_gauss_solve_mod_gmp_partial_solve_wit_14 : gauss_solve_mod_gmp_partial_solve_wit_14.

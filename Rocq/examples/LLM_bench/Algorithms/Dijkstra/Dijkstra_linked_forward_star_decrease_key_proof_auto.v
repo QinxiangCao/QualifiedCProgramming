@@ -137,9 +137,6 @@ Proof. Admitted.
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_3 : dijkstra_linked_forward_star_decrease_key_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_4_pure : dijkstra_linked_forward_star_decrease_key_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_4 : dijkstra_linked_forward_star_decrease_key_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -156,9 +153,6 @@ Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_8 : d
 Proof. Admitted.
 
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_9 : dijkstra_linked_forward_star_decrease_key_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_10_pure : dijkstra_linked_forward_star_decrease_key_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_10 : dijkstra_linked_forward_star_decrease_key_partial_solve_wit_10.

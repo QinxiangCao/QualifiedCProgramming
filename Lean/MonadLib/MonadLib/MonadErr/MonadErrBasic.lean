@@ -35,6 +35,8 @@ def bind {Sigma : Type u} {A B : Type} (m : M Sigma A) (f : A -> M Sigma B) : M 
 
 end MonadErr
 
+attribute [monad_unfold] MonadErr.bind MonadErr.ret MonadErr.nrm_err MonadErr.nrm_nrm
+
 instance state_rel_monad (Sigma : Type u) : Monad (MonadErr.M Sigma) where
   bind := MonadErr.bind
   ret := MonadErr.ret

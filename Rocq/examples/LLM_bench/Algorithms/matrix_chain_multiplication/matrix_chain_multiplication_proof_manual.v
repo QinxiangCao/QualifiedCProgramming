@@ -167,7 +167,7 @@ Proof. Abort.
 Lemma proof_of_matrixChainMinCost_entail_wit_1 : matrixChainMinCost_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext4 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext4 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
   assert (Hstep0 : ((Zlength (@nil Z) = 0 /\ Forall (eq 0) (@nil Z)) )).
   {
@@ -178,21 +178,21 @@ Proof.
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
   Exists (@nil Z).
   sep_apply (IntArray.undef_full_split_to_undef_seg (&("cost"))
-    (matrix_count_pre * matrix_count_pre) 64 ltac:(nia)).
+    (matrix_count * matrix_count) 64 ltac:(nia)).
   rewrite IntArray.seg_empty.
   split_pure_spatial.
-  - try (sep_apply (IntArray.undef_full_split_to_undef_seg (&("cost")) (matrix_count_pre * matrix_count_pre) 64 ltac:(nia))); repeat cancel; try reflexivity.
+  - try (sep_apply (IntArray.undef_full_split_to_undef_seg (&("cost")) (matrix_count * matrix_count) 64 ltac:(nia))); repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
 Qed.
 
 Lemma proof_of_matrixChainMinCost_entail_wit_2 : matrixChainMinCost_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext7 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext7 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext8 : ((Zlength cost_l_2 = i /\ Forall (eq 0) cost_l_2) )) by matrix_math.
-  assert (Hstep0 : ((Zlength (app (cost_l_2) ((cons (0) ((@nil Z))))) = (i + 1 ) /\ Forall (eq 0) (app
-    (cost_l_2) ((cons (0) ((@nil Z)))))) )).
+  assert (Hcontext8 : ((Zlength cost_l = i /\ Forall (eq 0) cost_l) )) by matrix_math.
+  assert (Hstep0 : ((Zlength (app (cost_l) ((cons (0) ((@nil Z))))) = (i + 1 ) /\ Forall (eq 0) (app
+    (cost_l) ((cons (0) ((@nil Z)))))) )).
   {
     destruct Hcontext8 as [Hlength Hzero].
     split.
@@ -200,7 +200,7 @@ Proof.
     - apply Forall_app. split; [exact Hzero | repeat constructor].
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists (cost_l_2 ++ 0 :: nil).
+  Exists (cost_l ++ 0 :: nil).
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -209,21 +209,21 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_3 : matrixChainMinCost_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hi : i = matrix_count_pre * matrix_count_pre) by lia.
+  assert (Hi : i = matrix_count * matrix_count) by lia.
   subst i.
-  assert (Hzero : (Zlength cost_l_2 = (matrix_count_pre * matrix_count_pre) /\ Forall (eq 0) cost_l_2)) by matrix_math.
-  assert (Hdone : (1 <= 2 /\ MatrixChainLengthsComplete dimensions_l cost_l_2 matrix_count_pre 2)).
+  assert (Hzero : (Zlength cost_l = (matrix_count * matrix_count) /\ Forall (eq 0) cost_l)) by matrix_math.
+  assert (Hdone : (1 <= 2 /\ MatrixChainLengthsComplete dimensions_l cost_l matrix_count 2)).
   { apply matrix_chain_zero_table_lengths_done__initialization; assumption. }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - rewrite Hi.
     rewrite IntArray.undef_seg_empty.
     sep_apply (IntArray.seg_to_full (&("cost")) 0
-      (matrix_count_pre * matrix_count_pre) cost_l_2).
+      (matrix_count * matrix_count) cost_l).
     replace ((&("cost")) + 0 * sizeof(INT)) with (&("cost")) by lia.
-    replace (matrix_count_pre * matrix_count_pre - 0)
-      with (matrix_count_pre * matrix_count_pre) by lia.
+    replace (matrix_count * matrix_count - 0)
+      with (matrix_count * matrix_count) by lia.
     cancel.
   - split_pures; dump_pre_spatial;
       try solve [eapply Forall_impl with (P := eq 0);
@@ -234,12 +234,12 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_4 : matrixChainMinCost_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext8 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext8 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext9 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext10 : ((1 <= chain_length /\ MatrixChainLengthsComplete dimensions_l cost_l_2
-    matrix_count_pre chain_length) )) by matrix_math.
-  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l_2 matrix_count_pre
+  assert (Hcontext9 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext10 : ((1 <= chain_length /\ MatrixChainLengthsComplete dimensions_l cost_l
+    matrix_count chain_length) )) by matrix_math.
+  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l matrix_count
     chain_length 0) )).
   {
     unfold MatrixChainLeftComplete.
@@ -249,7 +249,7 @@ Proof.
     - intros left right Hleft. lia.
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -258,10 +258,10 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_5 : matrixChainMinCost_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext10 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext10 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext11 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext12 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l_2 matrix_count_pre
+  assert (Hcontext11 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext12 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l matrix_count
     chain_length left) )) by matrix_math.
   assert (Hstep0 : ((Znth (((left + chain_length ) - 1 ) + 1 ) dimensions_l 0) <= 100)).
   {
@@ -305,51 +305,51 @@ Proof.
     specialize (Hbound left ltac:(lia)).
     lia.
   }
-  assert (Hstep6 : ((Znth (((left + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l_2 0) <= 7000000)).
+  assert (Hstep6 : ((Znth (((left + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0) <= 7000000)).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext11.
     specialize (Hcontext11
-      (((left + 1) * matrix_count_pre) + ((left + chain_length) - 1))
+      (((left + 1) * matrix_count) + ((left + chain_length) - 1))
       ltac:(rewrite PreH5; nia)).
     lia.
   }
-  assert (Hstep7 : (0 <= (Znth (((left + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l_2 0))).
+  assert (Hstep7 : (0 <= (Znth (((left + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0))).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext11.
     specialize (Hcontext11
-      (((left + 1) * matrix_count_pre) + ((left + chain_length) - 1))
+      (((left + 1) * matrix_count) + ((left + chain_length) - 1))
       ltac:(rewrite PreH5; nia)).
     lia.
   }
-  assert (Hstep8 : ((Znth ((left * matrix_count_pre ) + left ) cost_l_2 0) <= 7000000)).
+  assert (Hstep8 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext11.
-    specialize (Hcontext11 (left * matrix_count_pre + left)
+    specialize (Hcontext11 (left * matrix_count + left)
       ltac:(rewrite PreH5; nia)).
     lia.
   }
-  assert (Hstep9 : (0 <= (Znth ((left * matrix_count_pre ) + left ) cost_l_2 0))).
+  assert (Hstep9 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext11.
-    specialize (Hcontext11 (left * matrix_count_pre + left)
+    specialize (Hcontext11 (left * matrix_count + left)
       ltac:(rewrite PreH5; nia)).
     lia.
   }
-  assert (Hstep10 : ((((left + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) < (matrix_count_pre
-    * matrix_count_pre ))).
+  assert (Hstep10 : ((((left + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) < (matrix_count
+    * matrix_count ))).
   {
-    pose proof (Z.mul_le_mono_nonneg_r (left + 1) (matrix_count_pre - 1)
-      matrix_count_pre ltac:(lia) ltac:(lia)) as Hrow.
+    pose proof (Z.mul_le_mono_nonneg_r (left + 1) (matrix_count - 1)
+      matrix_count ltac:(lia) ltac:(lia)) as Hrow.
     rewrite Z.mul_sub_distr_r in Hrow. lia.
   }
-  assert (Hstep11 : (((left * matrix_count_pre ) + left ) < (matrix_count_pre * matrix_count_pre ))).
+  assert (Hstep11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))).
   {
-    pose proof (Z.mul_le_mono_nonneg_r left (matrix_count_pre - 1)
-      matrix_count_pre ltac:(lia) ltac:(lia)) as Hrow.
+    pose proof (Z.mul_le_mono_nonneg_r left (matrix_count - 1)
+      matrix_count ltac:(lia) ltac:(lia)) as Hrow.
     rewrite Z.mul_sub_distr_r in Hrow. lia.
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -358,22 +358,22 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_6 : matrixChainMinCost_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext32 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext32 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
   assert (Hcontext33 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
-  assert (Hcontext34 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l matrix_count_pre
+  assert (Hcontext34 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l matrix_count
     chain_length left) )) by matrix_math.
-  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count_pre
-    matrix_count_pre chain_length left (left + 1 ) (((Znth ((left * matrix_count_pre ) + left ) cost_l 0) +
-    (Znth (((left + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left
+  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left (left + 1 ) (((Znth ((left * matrix_count ) + left ) cost_l 0) +
+    (Znth (((left + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left
     dimensions_l 0) * (Znth (left + 1 ) dimensions_l 0) ) * (Znth (((left + chain_length ) - 1 ) + 1 )
     dimensions_l 0) ) )) )).
   {
     eapply matrix_chain_split_progress_initial__candidate_progress.
     exact Hcontext34.
   }
-  assert (Hstep1 : ((((Znth ((left * matrix_count_pre ) + left ) cost_l 0) + (Znth (((left + 1 ) *
-    matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth
+  assert (Hstep1 : ((((Znth ((left * matrix_count ) + left ) cost_l 0) + (Znth (((left + 1 ) *
+    matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth
     (left + 1 ) dimensions_l 0) ) * (Znth (((left + chain_length ) - 1 ) + 1 ) dimensions_l 0) ) ) <=
     7000000)).
   {
@@ -384,29 +384,29 @@ Proof.
     destruct Hlengths as [_ Hdone].
     assert (Hleft_minimum :
       MatrixChainIntervalMinimum dimensions_l left left
-        (Znth (left * matrix_count_pre + left) cost_l 0)).
+        (Znth (left * matrix_count + left) cost_l 0)).
     {
       eapply Hdone with (len := 1); lia.
     }
     assert (Hright_minimum :
       MatrixChainIntervalMinimum dimensions_l (left + 1)
         (left + chain_length - 1)
-        (Znth ((left + 1) * matrix_count_pre +
+        (Znth ((left + 1) * matrix_count +
                (left + chain_length - 1)) cost_l 0)).
     {
       eapply Hdone with (len := chain_length - 1); lia.
     }
     pose proof
       (matrix_chain_interval_minimum_upper_bound__candidate_progress
-         dimensions_l matrix_count_pre left left
-         (Znth (left * matrix_count_pre + left) cost_l 0)
+         dimensions_l matrix_count left left
+         (Znth (left * matrix_count + left) cost_l 0)
          Hcontext32 ltac:(lia) ltac:(lia) ltac:(lia) Hleft_minimum)
       as Hleft_bound.
     pose proof
       (matrix_chain_interval_minimum_upper_bound__candidate_progress
-         dimensions_l matrix_count_pre (left + 1)
+         dimensions_l matrix_count (left + 1)
          (left + chain_length - 1)
-         (Znth ((left + 1) * matrix_count_pre +
+         (Znth ((left + 1) * matrix_count +
                 (left + chain_length - 1)) cost_l 0)
          Hcontext32 ltac:(lia) ltac:(lia) ltac:(lia) Hright_minimum)
       as Hright_bound.
@@ -448,11 +448,11 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_7 : matrixChainMinCost_entail_wit_7.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext17 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext17 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext18 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext19 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left split best) )) by matrix_math.
+  assert (Hcontext18 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext19 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left split best) )) by matrix_math.
   assert (Hstep0 : ((Znth (((left + chain_length ) - 1 ) + 1 ) dimensions_l 0) <= 100)).
   {
     destruct Hcontext17 as [_ Hbound].
@@ -495,52 +495,52 @@ Proof.
     specialize (Hbound left ltac:(lia)).
     lia.
   }
-  assert (Hstep6 : ((Znth (((split + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l_2 0) <=
+  assert (Hstep6 : ((Znth (((split + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0) <=
     7000000)).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext18.
     specialize (Hcontext18
-      (((split + 1) * matrix_count_pre) + ((left + chain_length) - 1))
+      (((split + 1) * matrix_count) + ((left + chain_length) - 1))
       ltac:(rewrite PreH16; nia)).
     lia.
   }
-  assert (Hstep7 : (0 <= (Znth (((split + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l_2 0))).
+  assert (Hstep7 : (0 <= (Znth (((split + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0))).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext18.
     specialize (Hcontext18
-      (((split + 1) * matrix_count_pre) + ((left + chain_length) - 1))
+      (((split + 1) * matrix_count) + ((left + chain_length) - 1))
       ltac:(rewrite PreH16; nia)).
     lia.
   }
-  assert (Hstep8 : ((Znth ((left * matrix_count_pre ) + split ) cost_l_2 0) <= 7000000)).
+  assert (Hstep8 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext18.
-    specialize (Hcontext18 (left * matrix_count_pre + split)
+    specialize (Hcontext18 (left * matrix_count + split)
       ltac:(rewrite PreH16; nia)).
     lia.
   }
-  assert (Hstep9 : (0 <= (Znth ((left * matrix_count_pre ) + split ) cost_l_2 0))).
+  assert (Hstep9 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext18.
-    specialize (Hcontext18 (left * matrix_count_pre + split)
+    specialize (Hcontext18 (left * matrix_count + split)
       ltac:(rewrite PreH16; nia)).
     lia.
   }
-  assert (Hstep10 : ((((split + 1 ) * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) < (matrix_count_pre
-    * matrix_count_pre ))).
+  assert (Hstep10 : ((((split + 1 ) * matrix_count ) + ((left + chain_length ) - 1 ) ) < (matrix_count
+    * matrix_count ))).
   {
-    pose proof (Z.mul_le_mono_nonneg_r (split + 1) (matrix_count_pre - 1)
-      matrix_count_pre ltac:(lia) ltac:(lia)) as Hrow.
+    pose proof (Z.mul_le_mono_nonneg_r (split + 1) (matrix_count - 1)
+      matrix_count ltac:(lia) ltac:(lia)) as Hrow.
     rewrite Z.mul_sub_distr_r in Hrow. lia.
   }
-  assert (Hstep11 : (((left * matrix_count_pre ) + split ) < (matrix_count_pre * matrix_count_pre ))).
+  assert (Hstep11 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))).
   {
-    pose proof (Z.mul_le_mono_nonneg_r left (matrix_count_pre - 1)
-      matrix_count_pre ltac:(lia) ltac:(lia)) as Hrow.
+    pose proof (Z.mul_le_mono_nonneg_r left (matrix_count - 1)
+      matrix_count ltac:(lia) ltac:(lia)) as Hrow.
     rewrite Z.mul_sub_distr_r in Hrow. lia.
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -549,20 +549,20 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_8 : matrixChainMinCost_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext36 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext36 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
   assert (Hcontext37 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
-  assert (Hcontext38 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count_pre
-    matrix_count_pre chain_length left split best) )) by matrix_math.
-  assert (Hstep0 : (MatrixChainSplitCandidate dimensions_l cost_l matrix_count_pre left ((left + chain_length
-    ) - 1 ) split (((Znth ((left * matrix_count_pre ) + split ) cost_l 0) + (Znth (((split + 1 ) *
-    matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth
+  assert (Hcontext38 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left split best) )) by matrix_math.
+  assert (Hstep0 : (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left ((left + chain_length
+    ) - 1 ) split (((Znth ((left * matrix_count ) + split ) cost_l 0) + (Znth (((split + 1 ) *
+    matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth
     (split + 1 ) dimensions_l 0) ) * (Znth (((left + chain_length ) - 1 ) + 1 ) dimensions_l 0) ) ) )).
   {
     unfold MatrixChainSplitCandidate. reflexivity.
   }
-  assert (Hstep1 : ((((Znth ((left * matrix_count_pre ) + split ) cost_l 0) + (Znth (((split + 1 ) *
-    matrix_count_pre ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth
+  assert (Hstep1 : ((((Znth ((left * matrix_count ) + split ) cost_l 0) + (Znth (((split + 1 ) *
+    matrix_count ) + ((left + chain_length ) - 1 ) ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth
     (split + 1 ) dimensions_l 0) ) * (Znth (((left + chain_length ) - 1 ) + 1 ) dimensions_l 0) ) ) <=
     7000000)).
   {
@@ -576,29 +576,29 @@ Proof.
     destruct Hlengths as [_ Hdone].
     assert (Hleft_minimum :
       MatrixChainIntervalMinimum dimensions_l left split
-        (Znth (left * matrix_count_pre + split) cost_l 0)).
+        (Znth (left * matrix_count + split) cost_l 0)).
     {
       eapply Hdone with (len := split - left + 1); lia.
     }
     assert (Hright_minimum :
       MatrixChainIntervalMinimum dimensions_l (split + 1)
         (left + chain_length - 1)
-        (Znth ((split + 1) * matrix_count_pre +
+        (Znth ((split + 1) * matrix_count +
                (left + chain_length - 1)) cost_l 0)).
     {
       eapply Hdone with (len := left + chain_length - split - 1); lia.
     }
     pose proof
       (matrix_chain_interval_minimum_upper_bound__candidate_progress
-         dimensions_l matrix_count_pre left split
-         (Znth (left * matrix_count_pre + split) cost_l 0)
+         dimensions_l matrix_count left split
+         (Znth (left * matrix_count + split) cost_l 0)
          Hcontext36 ltac:(lia) ltac:(lia) ltac:(lia) Hleft_minimum)
       as Hleft_bound.
     pose proof
       (matrix_chain_interval_minimum_upper_bound__candidate_progress
-         dimensions_l matrix_count_pre (split + 1)
+         dimensions_l matrix_count (split + 1)
          (left + chain_length - 1)
-         (Znth ((split + 1) * matrix_count_pre +
+         (Znth ((split + 1) * matrix_count +
                 (left + chain_length - 1)) cost_l 0)
          Hcontext36 ltac:(lia) ltac:(lia) ltac:(lia) Hright_minimum)
       as Hright_bound.
@@ -640,22 +640,22 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_9_1 : matrixChainMinCost_entail_wit_9_1.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext19 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext19 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext20 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext22 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left split best) )) by matrix_math.
-  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left (split + 1 ) candidate) )).
+  assert (Hcontext20 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext22 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left split best) )) by matrix_math.
+  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left (split + 1 ) candidate) )).
   {
     rewrite PreH8 in PreH24.
     apply (matrix_chain_split_progress_better__min_update
-      dimensions_l cost_l_2 matrix_count_pre matrix_count_pre chain_length
+      dimensions_l cost_l matrix_count matrix_count chain_length
       left split best candidate);
       [lia | lia | exact PreH24 | exact Hcontext22].
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -664,22 +664,22 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_9_2 : matrixChainMinCost_entail_wit_9_2.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext19 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext19 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext20 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext22 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left split best) )) by matrix_math.
-  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left (split + 1 ) best) )).
+  assert (Hcontext20 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext22 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left split best) )) by matrix_math.
+  assert (Hstep0 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left (split + 1 ) best) )).
   {
     rewrite PreH8 in PreH24.
     apply (matrix_chain_split_progress_not_better__min_update
-      dimensions_l cost_l_2 matrix_count_pre matrix_count_pre chain_length
+      dimensions_l cost_l matrix_count matrix_count chain_length
       left split best candidate);
       [lia | lia | exact PreH24 | exact Hcontext22].
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -688,15 +688,15 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_10 : matrixChainMinCost_entail_wit_10.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext17 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext17 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext18 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext19 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left split best) )) by matrix_math.
+  assert (Hcontext18 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext19 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left split best) )) by matrix_math.
   assert (Hstep0 : (MatrixChainIntervalMinimum dimensions_l left ((left + chain_length ) - 1 ) best )).
   {
     apply (matrix_chain_split_progress_complete__min_update
-      dimensions_l cost_l_2 matrix_count_pre chain_length left
+      dimensions_l cost_l matrix_count chain_length left
       (left + chain_length - 1) best).
     - exact PreH4.
     - exact PreH6.
@@ -706,19 +706,19 @@ Proof.
     - replace (left + chain_length - 1) with split by lia.
       exact Hcontext19.
   }
-  assert (Hstep1 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left ((left + chain_length ) - 1 ) best) )).
+  assert (Hstep1 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left ((left + chain_length ) - 1 ) best) )).
   {
     replace (left + chain_length - 1) with split by lia.
     exact Hcontext19.
   }
-  assert (Hstep2 : (((left * matrix_count_pre ) + ((left + chain_length ) - 1 ) ) < (matrix_count_pre *
-    matrix_count_pre ))).
+  assert (Hstep2 : (((left * matrix_count ) + ((left + chain_length ) - 1 ) ) < (matrix_count *
+    matrix_count ))).
   {
     nia.
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -727,18 +727,18 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_11 : matrixChainMinCost_entail_wit_11.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext16 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext16 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext17 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext18 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count_pre
-    matrix_count_pre chain_length left right best) )) by matrix_math.
+  assert (Hcontext17 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext18 : ((1 <= chain_length /\ MatrixChainSplitMinimum dimensions_l cost_l matrix_count
+    matrix_count chain_length left right best) )) by matrix_math.
   assert (Hstep0 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l (replace_Znth (((left *
-    matrix_count_pre ) + ((left + chain_length ) - 1 ) )) (best) (cost_l_2)) matrix_count_pre chain_length
+    matrix_count ) + ((left + chain_length ) - 1 ) )) (best) (cost_l)) matrix_count chain_length
     (left + 1 )) )).
   {
     assert (Hcurrent :
-        0 <= left * matrix_count_pre + (left + chain_length - 1) <
-             Zlength cost_l_2).
+        0 <= left * matrix_count + (left + chain_length - 1) <
+             Zlength cost_l).
     { rewrite PreH15. rewrite <- PreH7. lia. }
     unfold MatrixChainSplitMinimum in Hcontext18.
     rewrite <- and_assoc in Hcontext18.
@@ -758,16 +758,16 @@ Proof.
       + exact Hcurrent.
       + rewrite PreH15. nia.
       + intro Heq.
-        assert (Hright0_range : 0 <= right0 < matrix_count_pre) by lia.
+        assert (Hright0_range : 0 <= right0 < matrix_count) by lia.
         assert (Hright_range :
-            0 <= left + chain_length - 1 < matrix_count_pre) by lia.
+            0 <= left + chain_length - 1 < matrix_count) by lia.
         destruct (Z.lt_trichotomy left0 left) as [Hlt | [Heql | Hgt]].
-        * assert (left0 * matrix_count_pre + right0 <
-                  left * matrix_count_pre) by nia.
+        * assert (left0 * matrix_count + right0 <
+                  left * matrix_count) by nia.
           nia.
         * subst left0. nia.
-        * assert (left * matrix_count_pre + (left + chain_length - 1) <
-                  left0 * matrix_count_pre) by nia.
+        * assert (left * matrix_count + (left + chain_length - 1) <
+                  left0 * matrix_count) by nia.
           nia.
     - intros left0 right0 Hleft0 Hright0 Hfits0.
       destruct (Z.eq_dec left0 left) as [Heq | Hneq].
@@ -784,25 +784,25 @@ Proof.
         * exact Hcurrent.
         * rewrite PreH15. nia.
         * intro Hindices.
-          assert (Hright0_range : 0 <= right0 < matrix_count_pre) by lia.
+          assert (Hright0_range : 0 <= right0 < matrix_count) by lia.
           assert (Hright_range :
-              0 <= left + chain_length - 1 < matrix_count_pre) by lia.
-          assert (left0 * matrix_count_pre + right0 <
-                  left * matrix_count_pre) by nia.
+              0 <= left + chain_length - 1 < matrix_count) by lia.
+          assert (left0 * matrix_count + right0 <
+                  left * matrix_count) by nia.
           nia.
   }
-  assert (Hstep1 : ((Forall (fun value : Z => 0 <= value <= 7000000) (replace_Znth (((left * matrix_count_pre
-    ) + ((left + chain_length ) - 1 ) )) (best) (cost_l_2))) )).
+  assert (Hstep1 : ((Forall (fun value : Z => 0 <= value <= 7000000) (replace_Znth (((left * matrix_count
+    ) + ((left + chain_length ) - 1 ) )) (best) (cost_l))) )).
   {
     assert (Hcurrent :
-        0 <= left * matrix_count_pre + (left + chain_length - 1) <
-             Zlength cost_l_2).
+        0 <= left * matrix_count + (left + chain_length - 1) <
+             Zlength cost_l).
     { rewrite PreH15. rewrite <- PreH7. lia. }
     repeat rewrite (Forall_Znth (fun value : Z => 0 <= value <= 7000000) 0) in *.
     intros index Hindex.
     rewrite Zlength_replace_Znth in Hindex.
     destruct (Z.eq_dec index
-        (left * matrix_count_pre + (left + chain_length - 1))) as [Heq | Hneq].
+        (left * matrix_count + (left + chain_length - 1))) as [Heq | Hneq].
     - subst index.
       rewrite Znth_replace_Znth_Same by exact Hcurrent.
       lia.
@@ -812,14 +812,14 @@ Proof.
       + exact Hindex.
       + intro Heq. apply Hneq. symmetry. exact Heq.
   }
-  assert (Hstep2 : ((Zlength ((replace_Znth (((left * matrix_count_pre ) + ((left + chain_length ) - 1 ) ))
-    (best) (cost_l_2)))) = (matrix_count_pre * matrix_count_pre ))).
+  assert (Hstep2 : ((Zlength ((replace_Znth (((left * matrix_count ) + ((left + chain_length ) - 1 ) ))
+    (best) (cost_l)))) = (matrix_count * matrix_count ))).
   {
     rewrite Zlength_replace_Znth.
     exact PreH15.
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists (replace_Znth (left * matrix_count_pre + (left + chain_length - 1)) best cost_l_2).
+  Exists (replace_Znth (left * matrix_count + (left + chain_length - 1)) best cost_l).
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -828,13 +828,13 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_12 : matrixChainMinCost_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext10 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext10 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
-  assert (Hcontext11 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l_2) )) by matrix_math.
-  assert (Hcontext12 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l_2 matrix_count_pre
+  assert (Hcontext11 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
+  assert (Hcontext12 : ((1 <= chain_length /\ MatrixChainLeftComplete dimensions_l cost_l matrix_count
     chain_length left) )) by matrix_math.
-  assert (Hstep0 : ((1 <= (chain_length + 1 ) /\ MatrixChainLengthsComplete dimensions_l cost_l_2
-    matrix_count_pre (chain_length + 1 )) )).
+  assert (Hstep0 : ((1 <= (chain_length + 1 ) /\ MatrixChainLengthsComplete dimensions_l cost_l
+    matrix_count (chain_length + 1 )) )).
   {
     unfold MatrixChainLeftComplete in Hcontext12.
     rewrite <- and_assoc in Hcontext12.
@@ -851,7 +851,7 @@ Proof.
         eapply Hleft; eauto; lia.
   }
   try match goal with H : ?r = (?l + ?len - 1) |- _ => rewrite H in * end.
-  Exists cost_l_2.
+  Exists cost_l.
   split_pure_spatial.
   - repeat cancel; try reflexivity.
   - split_pures; dump_pre_spatial; matrix_math.
@@ -860,30 +860,30 @@ Qed.
 Lemma proof_of_matrixChainMinCost_entail_wit_13 : matrixChainMinCost_entail_wit_13.
 Proof.
   LLM_pre_process ltac:(assumption).
-  assert (Hcontext8 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ Forall (fun value : Z => 1 <= value <=
+  assert (Hcontext8 : ((Zlength dimensions_l = matrix_count + 1 /\ Forall (fun value : Z => 1 <= value <=
     100) dimensions_l) )) by matrix_math.
   assert (Hcontext9 : ((Forall (fun value : Z => 0 <= value <= 7000000) cost_l) )) by matrix_math.
-  assert (Hcontext10 : ((1 <= chain_length /\ MatrixChainLengthsComplete dimensions_l cost_l matrix_count_pre
+  assert (Hcontext10 : ((1 <= chain_length /\ MatrixChainLengthsComplete dimensions_l cost_l matrix_count
     chain_length) )) by matrix_math.
-  assert (Hstep0 : ((Zlength dimensions_l = matrix_count_pre + 1 /\ MatrixChainOptimalCost dimensions_l
-    matrix_count_pre (Znth (matrix_count_pre - 1 ) cost_l 0)) )).
+  assert (Hstep0 : ((Zlength dimensions_l = matrix_count + 1 /\ MatrixChainOptimalCost dimensions_l
+    matrix_count (Znth (matrix_count - 1 ) cost_l 0)) )).
   {
-    assert (Hchain : chain_length = matrix_count_pre + 1) by lia.
+    assert (Hchain : chain_length = matrix_count + 1) by lia.
     unfold MatrixChainOptimalCost.
     split.
     - exact PreH4.
     - unfold MatrixChainLengthsComplete in Hcontext10.
       destruct Hcontext10 as [_ Hdone].
-      eapply Hdone with (len := matrix_count_pre) (left := 0) (right := matrix_count_pre - 1).
+      eapply Hdone with (len := matrix_count) (left := 0) (right := matrix_count - 1).
       + rewrite Hchain. lia.
       + lia.
       + lia.
       + lia.
   }
-  assert (Hstep1 : ((Zlength cost_l = matrix_count_pre * matrix_count_pre /\ MatrixChainTableComplete
-    dimensions_l cost_l matrix_count_pre) )).
+  assert (Hstep1 : ((Zlength cost_l = matrix_count * matrix_count /\ MatrixChainTableComplete
+    dimensions_l cost_l matrix_count) )).
   {
-    assert (Hchain : chain_length = matrix_count_pre + 1) by lia.
+    assert (Hchain : chain_length = matrix_count + 1) by lia.
     unfold MatrixChainTableComplete.
     split.
     - exact PreH5.
@@ -898,33 +898,33 @@ Proof.
       + lia.
       + lia.
   }
-  assert (Hstep2 : ((1 <= (matrix_count_pre + 1 ) /\ MatrixChainLengthsComplete dimensions_l cost_l
-    matrix_count_pre (matrix_count_pre + 1 )) )).
+  assert (Hstep2 : ((1 <= (matrix_count + 1 ) /\ MatrixChainLengthsComplete dimensions_l cost_l
+    matrix_count (matrix_count + 1 )) )).
   {
-    replace (matrix_count_pre + 1) with chain_length by lia.
+    replace (matrix_count + 1) with chain_length by lia.
     exact Hcontext10.
   }
-  assert (Hstep3 : ((Znth (matrix_count_pre - 1 ) cost_l 0) <= 7000000)).
+  assert (Hstep3 : ((Znth (matrix_count - 1 ) cost_l 0) <= 7000000)).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext9.
-    specialize (Hcontext9 (matrix_count_pre - 1)).
+    specialize (Hcontext9 (matrix_count - 1)).
     rewrite PreH5 in Hcontext9.
     destruct Hcontext9 as [_ Hupper]; nia.
   }
-  assert (Hstep4 : (0 <= (Znth (matrix_count_pre - 1 ) cost_l 0))).
+  assert (Hstep4 : (0 <= (Znth (matrix_count - 1 ) cost_l 0))).
   {
     rewrite (Forall_Znth _ 0 _) in Hcontext9.
-    specialize (Hcontext9 (matrix_count_pre - 1)).
+    specialize (Hcontext9 (matrix_count - 1)).
     rewrite PreH5 in Hcontext9.
     destruct Hcontext9 as [Hlower _]; nia.
   }
   split_pure_spatial.
-  - sep_apply (IntArray.full_to_undef_full (&("cost")) (matrix_count_pre * matrix_count_pre) cost_l).
-    sep_apply (IntArray.undef_full_to_undef_seg (&("cost")) (matrix_count_pre * matrix_count_pre)).
+  - sep_apply (IntArray.full_to_undef_full (&("cost")) (matrix_count * matrix_count) cost_l).
+    sep_apply (IntArray.undef_full_to_undef_seg (&("cost")) (matrix_count * matrix_count)).
     sep_apply (IntArray.undef_seg_merge_to_undef_full (&("cost")) 0
-      (matrix_count_pre * matrix_count_pre) 64 ltac:(nia)).
+      (matrix_count * matrix_count) 64 ltac:(nia)).
     repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r. repeat rewrite Z.sub_0_r.
     cancel.
-    apply (store_int_undef_store_int (&("width")) matrix_count_pre).
+    apply (store_int_undef_store_int (&("width")) matrix_count).
   - split_pures; dump_pre_spatial; matrix_math.
 Qed.

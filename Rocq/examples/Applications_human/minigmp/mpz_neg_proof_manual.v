@@ -10,12 +10,11 @@ Local Open Scope sac.
 Lemma proof_of_mpz_neg_safety_wit_1_split_goal_1 : mpz_neg_safety_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (store_int_range (&( v_pre # "__mpz_struct" ->ₛ "_mp_alloc")) cap).
+  prop_apply (store_int_range (&( v # "__mpz_struct" ->ₛ "_mp_alloc")) cap).
   Intros_p Hcap.
   dump_pre_spatial.
   change (-2147483648 <= cap <= 2147483647) in Hcap.
-  destruct (Z.abs_spec size) as [[Hsgn Habs] | [Hsgn Habs]].
-  all: lia.
+  destruct (Z.abs_spec size) as [[Hsgn Habs] | [Hsgn Habs]]; lia.
 
 Qed.
 
@@ -79,12 +78,12 @@ Qed.
 Lemma proof_of_mpz_neg_default_entail_exported : mpz_neg_default_entail_exported.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists n_exported m_exported.
-  cancel (store_Z u_pre n_exported).
-  cancel (store_Z v_pre m_exported).
+  Exists n m.
+  cancel (store_Z u n).
+  cancel (store_Z v m).
   apply_sepcon_adjoint.
   cancel.
-  cancel (store_Z u_pre (-m_exported)).
+  cancel (store_Z u (-m)).
   cancel emp.
 Qed.
 

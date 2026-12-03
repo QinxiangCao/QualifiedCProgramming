@@ -31,7 +31,7 @@ Proof.
   { unfold heap_parent. apply Z.quot_pos; lia. }
   assert (Hparent_lt_child : heap_parent child < child).
   { unfold heap_parent. apply Z.quot_lt_upper_bound; lia. }
-  Exists key_values_2 data_values_2 pos_values_2.
+  Exists key_values data_values pos_values.
   finish_entail;
     unfold heap_parent in *;
     try lia;
@@ -47,7 +47,7 @@ Proof.
   destruct Hpos as [_ [_ [Hvalid _]]].
   pose proof (Hvalid child ltac:(lia)) as Hchild_valid.
   pose proof (Hvalid parent ltac:(lia)) as Hparent_valid.
-  Exists pos_values_2 data_values key_values.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -55,14 +55,14 @@ Lemma proof_of_pqdk_sift_up_entail_wit_4 : pqdk_sift_up_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst tmp_key tmp_data.
-  pose proof (sift_up_swap_state M0 key_values_2 data_values_2 pos_values_2 data_bound_pre n_pre child parent PreH16 PreH3 PreH8 PreH9) as Hswap.
+  pose proof (sift_up_swap_state M0 key_values data_values pos_values data_bound n child parent PreH16 PreH3 PreH8 PreH9) as Hswap.
   unfold heap_swap_values, heap_swap_pos in Hswap.
-  Exists (replace_Znth child (Znth parent key_values_2 0)
-    (replace_Znth parent (Znth child key_values_2 0) key_values_2))
-    (replace_Znth child (Znth parent data_values_2 0)
-    (replace_Znth parent (Znth child data_values_2 0) data_values_2))
-    (replace_Znth (Znth child data_values_2 0) parent
-    (replace_Znth (Znth parent data_values_2 0) child pos_values_2)).
+  Exists (replace_Znth child (Znth parent key_values 0)
+    (replace_Znth parent (Znth child key_values 0) key_values))
+    (replace_Znth child (Znth parent data_values 0)
+    (replace_Znth parent (Znth child data_values 0) data_values))
+    (replace_Znth (Znth child data_values 0) parent
+    (replace_Znth (Znth parent data_values 0) child pos_values)).
   finish_entail.
 Qed.
 
@@ -71,7 +71,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof
     (sift_up_state_heap_representation_at_root
-      M0 key_values data_values pos_values data_bound_pre n_pre child
+      M0 key_values data_values pos_values data_bound n child
       PreH1 PreH6) as Hrep.
   unfold store_heap.
   Exists key_values data_values pos_values.
@@ -83,7 +83,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof
     (sift_up_state_heap_representation_at_break
-      M0 key_values data_values pos_values data_bound_pre n_pre
+      M0 key_values data_values pos_values data_bound n
       child parent PreH4 PreH9 PreH1 PreH10) as Hrep.
   unfold store_heap.
   Exists key_values data_values pos_values.
@@ -93,15 +93,15 @@ Qed.
 Lemma proof_of_pqdk_sift_down_safety_wit_1 : pqdk_sift_down_safety_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  entailer!.
-  all: unfold heap_capacity in *; nia.
+  unfold heap_capacity in *.
+  split_pures; dump_pre_spatial; nia.
 Qed.
 
 Lemma proof_of_pqdk_sift_down_safety_wit_2 : pqdk_sift_down_safety_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  entailer!.
-  all: unfold heap_capacity in *; nia.
+  unfold heap_capacity in *.
+  split_pures; dump_pre_spatial; nia.
 Qed.
 
 Lemma proof_of_pqdk_sift_down_entail_wit_1 : pqdk_sift_down_entail_wit_1.
@@ -117,7 +117,7 @@ Lemma proof_of_pqdk_sift_down_entail_wit_3_1 : pqdk_sift_down_entail_wit_3_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hselected :
-    SelectedChild key_values_2 n_pre current right).
+    SelectedChild key_values n current right).
   {
     subst left right smallest.
     replace (current * 2 + 1 + 1) with (heap_right_child current)
@@ -131,7 +131,7 @@ Proof.
         by lia.
       exact PreH1.
   }
-  Exists data_values_2 pos_values_2 key_values_2.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -139,7 +139,7 @@ Lemma proof_of_pqdk_sift_down_entail_wit_3_2 : pqdk_sift_down_entail_wit_3_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hselected :
-    SelectedChild key_values_2 n_pre current smallest).
+    SelectedChild key_values n current smallest).
   {
     subst left right smallest.
     replace (current * 2 + 1) with (heap_left_child current)
@@ -150,7 +150,7 @@ Proof.
     - unfold heap_left_child. lia.
     - left. unfold heap_right_child. lia.
   }
-  Exists data_values_2 pos_values_2 key_values_2.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -158,7 +158,7 @@ Lemma proof_of_pqdk_sift_down_entail_wit_3_3 : pqdk_sift_down_entail_wit_3_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hselected :
-    SelectedChild key_values_2 n_pre current smallest).
+    SelectedChild key_values n current smallest).
   {
     subst left right smallest.
     replace (current * 2 + 1) with (heap_left_child current)
@@ -173,7 +173,7 @@ Proof.
         by lia.
       lia.
   }
-  Exists data_values_2 pos_values_2 key_values_2.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -191,7 +191,7 @@ Proof.
   destruct Hselected as
     (Hcurrent_nonnegative & _ & Hcurrent_lt_smallest &
      _ & Hsmallest_bound & Hsmallest_parent & _ & _).
-  assert (Hleft_bound : left < n_pre).
+  assert (Hleft_bound : left < n).
   {
     subst left.
     pose proof
@@ -201,7 +201,7 @@ Proof.
     - unfold heap_left_child in Hleft. lia.
     - unfold heap_left_child, heap_right_child in *. lia.
   }
-  Exists pos_values_2 data_values key_values.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -209,25 +209,25 @@ Lemma proof_of_pqdk_sift_down_entail_wit_5 : pqdk_sift_down_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst tmp_key tmp_data.
-  pose proof (sift_down_swap_state M0 key_values_2 data_values_2 pos_values_2 data_bound_pre n_pre current smallest PreH21 PreH20 PreH13) as Hswap.
+  pose proof (sift_down_swap_state M0 key_values data_values pos_values data_bound n current smallest PreH21 PreH20 PreH13) as Hswap.
   unfold heap_swap_values, heap_swap_pos in Hswap.
-  Exists (replace_Znth smallest (Znth current key_values_2 0)
-    (replace_Znth current (Znth smallest key_values_2 0) key_values_2))
-    (replace_Znth smallest (Znth current data_values_2 0)
-    (replace_Znth current (Znth smallest data_values_2 0) data_values_2))
-    (replace_Znth (Znth smallest data_values_2 0) current
-    (replace_Znth (Znth current data_values_2 0) smallest pos_values_2)).
+  Exists (replace_Znth smallest (Znth current key_values 0)
+    (replace_Znth current (Znth smallest key_values 0) key_values))
+    (replace_Znth smallest (Znth current data_values 0)
+    (replace_Znth current (Znth smallest data_values 0) data_values))
+    (replace_Znth (Znth smallest data_values 0) current
+    (replace_Znth (Znth current data_values 0) smallest pos_values)).
   finish_entail.
 Qed.
 
 Lemma proof_of_pqdk_sift_down_return_wit_1 : pqdk_sift_down_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hleaf : heap_left_child current >= n_pre).
+  assert (Hleaf : heap_left_child current >= n).
   { unfold heap_left_child. lia. }
   pose proof
     (sift_down_state_heap_representation_at_leaf
-      M0 key_values data_values pos_values data_bound_pre n_pre current
+      M0 key_values data_values pos_values data_bound n current
       Hleaf PreH6) as Hrep.
   unfold store_heap.
   Exists key_values data_values pos_values.
@@ -239,7 +239,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof
     (sift_down_state_heap_representation_at_break
-      M0 key_values data_values pos_values data_bound_pre n_pre
+      M0 key_values data_values pos_values data_bound n
       current smallest PreH1 PreH10 PreH11) as Hrep.
   unfold store_heap.
   Exists key_values data_values pos_values.
@@ -249,8 +249,8 @@ Qed.
 Lemma proof_of_pqdk_push_safety_wit_1 : pqdk_push_safety_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  entailer!.
-  all: unfold heap_capacity in *; lia.
+  unfold heap_capacity in *.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_pqdk_push_entail_wit_1 : pqdk_push_entail_wit_1.
@@ -268,14 +268,14 @@ Proof.
   pose proof
     (push_write_state_from_heap_representation
       M_before key_values data_values pos_values
-      data_bound_pre n data_x_pre key_x_pre
+      data_bound n data_x key_x
       PreH7 PreH6 ltac:(lia) ltac:(lia)) as Hpush.
   unfold PushWriteState in Hpush.
   destruct Hpush as [_ [Hsift _]].
   unfold store_sift_up.
-  Exists (app key_values (cons key_x_pre nil))
-         (app data_values (cons data_x_pre nil))
-         (replace_Znth data_x_pre n pos_values).
+  Exists (app key_values (cons key_x nil))
+         (app data_values (cons data_x nil))
+         (replace_Znth data_x n pos_values).
   finish_entail.
 Qed.
 
@@ -293,10 +293,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof
     (heap_index_of_from_heap_representation
-      M_before key_values_2 data_values_2 pos_values
-      data_bound_pre n data_x_pre key_x_pre
+      M_before key_values data_values pos_values
+      data_bound n data_x key_x
       PreH7 ltac:(lia) PreH6) as [Hindex_of Hindex_range].
-  Exists key_values_2 data_values_2 pos_values.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -306,12 +306,12 @@ Proof.
   pose proof
     (decrease_key_write_state_from_heap_representation
       M_before key_values data_values pos_values
-      data_bound_pre n data_x_pre key_x_pre idx
+      data_bound n data_x key_x idx
       PreH8 PreH6 PreH7 ltac:(lia)) as Hwrite.
   unfold DecreaseKeyWriteState in Hwrite.
   destruct Hwrite as [_ [_ [_ [Hsift _]]]].
   unfold store_sift_up.
-  Exists (replace_Znth idx key_x_pre key_values)
+  Exists (replace_Znth idx key_x key_values)
          data_values
          pos_values.
   finish_entail.
@@ -332,7 +332,7 @@ Proof.
   pose proof
     (partial_map_absent_from_negative_pos
       M_before key_values data_values pos_values
-      data_bound_pre n data_x_pre
+      data_bound n data_x
       PreH8 ltac:(lia) PreH1) as Habs.
   unfold store_heap.
   Exists key_values data_values pos_values.
@@ -345,7 +345,7 @@ Proof.
   pose proof
     (partial_map_decrease_key_pre_from_nonnegative_pos
       M_before key_values data_values pos_values
-      data_bound_pre n data_x_pre key_x_pre
+      data_bound n data_x key_x
       PreH8 ltac:(lia) ltac:(lia) PreH7) as Hdec.
   unfold store_heap.
   Exists key_values data_values pos_values.
@@ -357,7 +357,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hsize :
     partial_map_update_or_add_size M_before n (n + 1)
-      data_x_pre key_x_pre).
+      data_x key_x).
   {
     unfold partial_map_update_or_add_size.
     left. split; [exact PreH6 | lia].
@@ -373,7 +373,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hsize :
     partial_map_update_or_add_size M_before n n
-      data_x_pre key_x_pre).
+      data_x key_x).
   {
     unfold partial_map_update_or_add_size.
     right. split; [exact PreH6 | lia].
@@ -400,7 +400,7 @@ Proof.
   destruct Hrep as [_ [_ [_ [_ Hpos]]]].
   destruct Hpos as [_ [_ [Hvalid _]]].
   pose proof (Hvalid 0 ltac:(lia)) as Hroot_valid.
-  Exists pos_values_2 data_values key_values.
+  Exists key_values data_values pos_values.
   finish_entail.
 Qed.
 
@@ -410,17 +410,14 @@ Proof.
   subst result_key result_data.
   pose proof
     (pop_marked_state_from_heap_representation
-      M_before key_values_2 data_values_2 pos_values_2
-      data_bound_pre n ltac:(lia) PreH9) as Hmarked.
+      M_before key_values data_values pos_values
+      data_bound n ltac:(lia) PreH9) as Hmarked.
   pose proof PreH9 as Hrep.
   destruct Hrep as [_ [_ [_ [_ Hpos]]]].
   destruct Hpos as [_ [_ [Hvalid _]]].
   pose proof (Hvalid (n - 1) ltac:(lia)) as Hlast_valid.
   unfold absent in *.
-  Exists key_values_2
-         (replace_Znth (Znth 0 data_values_2 0) (-1) pos_values_2)
-         data_values_2
-         (heap_item (Znth 0 key_values_2 0) (Znth 0 data_values_2 0)).
+  Exists (heap_item (Znth 0 key_values 0) (Znth 0 data_values 0)) key_values data_values (replace_Znth (Znth 0 data_values 0) (-1) pos_values).
   finish_entail.
 Qed.
 
@@ -435,25 +432,25 @@ Proof.
   pose proof
     (pop_root_replacement_sift_down_state
       M_before key_values data_values pos_values
-      data_bound_pre n popped_2 PreH1 PreH11) as Hsift.
+      data_bound n popped PreH1 PreH11) as Hsift.
   pose proof Hsift as Hsift_copy.
   destruct Hsift_copy as [Harray [Hindex_range _]].
   destruct Harray as [_ [_ [_ Hpos]]].
   destruct Hpos as [_ [_ [Hvalid_new _]]].
   pose proof (Hvalid_new 0 ltac:(lia)) as Hnew_root_valid.
   sep_apply (full_retire_last_to_undef
-    key_pre n capacity
+    key n capacity
     (replace_Znth 0 (Znth (n - 1) key_values 0) key_values)
     ltac:(lia) ltac:(lia)
     ltac:(rewrite Zlength_replace_Znth; exact Hkey_len)).
   sep_apply (full_retire_last_to_undef
-    data_pre n capacity
+    data n capacity
     (replace_Znth 0 (Znth (n - 1) data_values 0) data_values)
     ltac:(lia) ltac:(lia)
     ltac:(rewrite Zlength_replace_Znth; exact Hdata_len)).
   unfold pop_replaced_values in Hsift, Hnew_root_valid.
   unfold store_sift_down.
-  Exists popped_2
+  Exists popped
     (sublist 0 (n - 1) (replace_Znth 0 (Znth (n - 1) key_values 0) key_values))
     (sublist 0 (n - 1) (replace_Znth 0 (Znth (n - 1) data_values 0) data_values))
     (replace_Znth (Znth (n - 1) data_values 0) 0 pos_values).
@@ -467,21 +464,21 @@ Proof.
   pose proof
     (heap_root_is_partial_map_minimum
       M_before key_values data_values pos_values
-      data_bound_pre 1 ltac:(lia) PreH9) as Hminimum.
+      data_bound 1 ltac:(lia) PreH9) as Hminimum.
   pose proof
     (heap_representation_remove_singleton
       M_before key_values data_values pos_values
-      data_bound_pre PreH9) as Hremoved.
+      data_bound PreH9) as Hremoved.
   pose proof PreH9 as Hrep.
   destruct Hrep as [_ [_ [Hmap _]]].
   destruct Hmap as [Hkey_len [Hdata_len _]].
   sep_apply (singleton_full_to_empty_undef
-    key_pre capacity key_values ltac:(lia) Hkey_len).
+    key capacity key_values ltac:(lia) Hkey_len).
   sep_apply (singleton_full_to_empty_undef
-    data_pre capacity data_values ltac:(lia) Hdata_len).
+    data capacity data_values ltac:(lia) Hdata_len).
   unfold store_heap.
   unfold absent in *.
-  Exists (Znth 0 data_values 0) (heap_item (Znth 0 key_values 0) (Znth 0 data_values 0)) (Znth 0 key_values 0).
+  Exists (heap_item (Znth 0 key_values 0) (Znth 0 data_values 0)) (Znth 0 key_values 0) (Znth 0 data_values 0).
   Exists (@nil Z) (@nil Z)
          (replace_Znth (Znth 0 data_values 0) (-1) pos_values).
   finish_entail.

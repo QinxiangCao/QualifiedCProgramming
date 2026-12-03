@@ -145,9 +145,6 @@ Proof. Admitted.
 Lemma proof_of_mpz_div_q_2exp_partial_solve_wit_12 : mpz_div_q_2exp_partial_solve_wit_12.
 Proof. Admitted.
 
-Lemma proof_of_mpz_div_q_2exp_partial_solve_wit_13_pure : mpz_div_q_2exp_partial_solve_wit_13_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_div_q_2exp_partial_solve_wit_13 : mpz_div_q_2exp_partial_solve_wit_13.
 Proof. Admitted.
 
@@ -155,9 +152,6 @@ Lemma proof_of_mpz_tdiv_q_2exp_safety_wit_1 : mpz_tdiv_q_2exp_safety_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_mpz_tdiv_q_2exp_return_wit_1 : mpz_tdiv_q_2exp_return_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_mpz_tdiv_q_2exp_partial_solve_wit_1_pure : mpz_tdiv_q_2exp_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_tdiv_q_2exp_partial_solve_wit_1 : mpz_tdiv_q_2exp_partial_solve_wit_1.

@@ -80,7 +80,22 @@ elab_rules : command
   NestedCriticalCSL,
   NestedCriticalCSL.canonical,
   NestedCriticalCSL.Critical
-] => 2824302200388039415
+] => 1190254315778471801
+
+-- Pin both constructors without using Sets.union or its inferred dictionaries.
+example : ∀ {C : critical_STS} (h : Int) (l : List Int)
+    (s : C.critical_STS_state) (t : Nat -> Prop),
+    (∀ n, n >= l.length -> ¬t n) ->
+    @nested_critical_transition C (Build_nested_critical_state l s) t
+      (Build_nested_critical_state (h :: l) s) (fun n => t n ∨ l.length = n) :=
+  @NCT_enter_critical
+
+example : ∀ {C : critical_STS} (h : Int) (l : List Int)
+    (s1 s2 : C.critical_STS_state) (t : Nat -> Prop),
+    (∀ n, n >= l.length -> ¬t n) -> C.critical_STS_transition s1 s2 ->
+    @nested_critical_transition C (Build_nested_critical_state (h :: l) s1)
+      (fun n => t n ∨ l.length = n) (Build_nested_critical_state l s2) t :=
+  @NCT_exit_critical
 
 abbrev CounterSTS : critical_STS where
   critical_STS_state := Nat

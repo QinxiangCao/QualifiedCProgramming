@@ -319,67 +319,67 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
   int qs;
 
   /*@ Assert
-      q == q0_nonalias && r == r0_nonalias && n == n0_nonalias &&
-      d == d0_nonalias && mode == mode0_nonalias &&
-      zd_nonalias != 0 && mode == GMP_DIV_TRUNC &&
-      store_Z(n, zn_nonalias) *
-      store_Z(d, zd_nonalias) *
-      optional_store_Z(q, old_q_nonalias) *
-      optional_store_Z(r, old_r_nonalias) *
+      q == q0 && r == r0 && n == n0 &&
+      d == d0 && mode == mode0 &&
+      zd != 0 && mode == GMP_DIV_TRUNC &&
+      store_Z(n, zn) *
+      store_Z(d, zd) *
+      optional_store_Z(q, old_q) *
+      optional_store_Z(r, old_r) *
       has_permission(&qs) *
       has_permission(&dn) *
       has_permission(&nn) *
       has_permission(&ds) *
       has_permission(&ns)
-      $ nonalias
+      $ (nonalias) nonalias
   */
   /*@ Assert
-      q == q0_r_eq_n && r == r0_r_eq_n && n == n0_r_eq_n &&
-      d == d0_r_eq_n && mode == mode0_r_eq_n &&
-      r == n && n != 0 && zd_r_eq_n != 0 && mode == GMP_DIV_TRUNC &&
-      store_Z(n, zn_r_eq_n) *
-      store_Z(d, zd_r_eq_n) *
-      optional_store_Z(q, old_q_r_eq_n) *
+      q == q0 && r == r0 && n == n0 &&
+      d == d0 && mode == mode0 &&
+      r == n && n != 0 && zd != 0 && mode == GMP_DIV_TRUNC &&
+      store_Z(n, zn) *
+      store_Z(d, zd) *
+      optional_store_Z(q, old_q) *
       has_permission(&qs) *
       has_permission(&dn) *
       has_permission(&nn) *
       has_permission(&ds) *
 	      has_permission(&ns)
-	      $ r_eq_n
+	      $ (r_eq_n) r_eq_n
 	  */
       /*@ Assert
-      q == q0_r_eq_n_read0 && r == r0_r_eq_n_read0 && n == n0_r_eq_n_read0 &&
-      d == d0_r_eq_n_read0 && mode == mode0_r_eq_n_read0 &&
-      r == n && n != 0 && zn_r_eq_n_read0 != 0 &&
-      zd_r_eq_n_read0 != 0 && mode == GMP_DIV_TRUNC &&
-      store_Z(n, zn_r_eq_n_read0) *
-      store_Z(d, zd_r_eq_n_read0) *
-      optional_store_Z(q, old_q_r_eq_n_read0) *
+      q == q0 && r == r0 && n == n0 &&
+      d == d0 && mode == mode0 &&
+      r == n && n != 0 && zn != 0 &&
+      zd != 0 && mode == GMP_DIV_TRUNC &&
+      store_Z(n, zn) *
+      store_Z(d, zd) *
+      optional_store_Z(q, old_q) *
       has_permission(&qs) *
       has_permission(&dn) *
       has_permission(&nn) *
       has_permission(&ds) *
 	      has_permission(&ns)
-	      $ r_eq_n_read0
+	      $ (r_eq_n_read0) r_eq_n_read0
 	  */
 
 	  ns = n->_mp_size;
   ds = d->_mp_size;
 
   /*@
-    is_compact_Z(UINT_MOD, Zabs(zn_nonalias), Zabs(ns)) &&
-    is_compact_Z(UINT_MOD, Zabs(zd_nonalias), Zabs(ds))
-    $ nonalias
+    is_compact_Z(UINT_MOD, Zabs(zn), Zabs(ns)) &&
+    is_compact_Z(UINT_MOD, Zabs(zd), Zabs(ds))
+    $ (nonalias) nonalias
   */
   /*@
-    is_compact_Z(UINT_MOD, Zabs(zn_r_eq_n), Zabs(ns)) &&
-    is_compact_Z(UINT_MOD, Zabs(zd_r_eq_n), Zabs(ds))
-    $ r_eq_n
+    is_compact_Z(UINT_MOD, Zabs(zn), Zabs(ns)) &&
+    is_compact_Z(UINT_MOD, Zabs(zd), Zabs(ds))
+    $ (r_eq_n) r_eq_n
   */
       /*@
-    is_compact_Z(UINT_MOD, Zabs(zn_r_eq_n_read0), Zabs(ns)) &&
-    is_compact_Z(UINT_MOD, Zabs(zd_r_eq_n_read0), Zabs(ds))
-    $ r_eq_n_read0
+    is_compact_Z(UINT_MOD, Zabs(zn), Zabs(ns)) &&
+    is_compact_Z(UINT_MOD, Zabs(zd), Zabs(ds))
+    $ (r_eq_n_read0) r_eq_n_read0
   */
 
   if (ns == 0)
@@ -406,15 +406,15 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           /* q = 1, r = n - d */
           if (r)
             mpz_sub(r, n, d)
-              /*@ where (nonalias) n = zn_nonalias, m = zd_nonalias, l = old_r_nonalias $ nonalias
-                  where (r_eq_a) za = zn_r_eq_n, zb = zd_r_eq_n $ r_eq_n
-            where (r_eq_a) za = zn_r_eq_n_read0, zb = zd_r_eq_n_read0 $ r_eq_n_read0 */;
+              /*@ where (nonalias) n = zn, m = zd, l = old_r $ (nonalias) nonalias
+                  where (r_eq_a) za = zn, zb = zd $ (r_eq_n) r_eq_n
+            where (r_eq_a) za = zn, zb = zd $ (r_eq_n_read0) r_eq_n_read0 */;
 
           if (q)
             mpz_set_ui(q, 1)
-              /*@ where old = old_q_nonalias, x0 = 1 $ nonalias
-                  where old = old_q_r_eq_n, x0 = 1 $ r_eq_n
-            where old = old_q_r_eq_n_read0, x0 = 1 $ r_eq_n_read0 */;
+              /*@ where old = old_q, x0 = 1 $ (nonalias) nonalias
+                  where old = old_q, x0 = 1 $ (r_eq_n) r_eq_n
+            where old = old_q, x0 = 1 $ (r_eq_n_read0) r_eq_n_read0 */;
         }
       else if (mode == GMP_DIV_FLOOR && qs < 0)
         {
@@ -422,24 +422,24 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           /* q = -1, r = n + d */
           if (r)
             mpz_add(r, n, d)
-              /*@ where (nonalias) n = zn_nonalias, m = zd_nonalias, l = old_r_nonalias $ nonalias
-                  where (r_eq_a) za = zn_r_eq_n, zb = zd_r_eq_n $ r_eq_n
-            where (r_eq_a) za = zn_r_eq_n_read0, zb = zd_r_eq_n_read0 $ r_eq_n_read0 */;
+              /*@ where (nonalias) n = zn, m = zd, l = old_r $ (nonalias) nonalias
+                  where (r_eq_a) za = zn, zb = zd $ (r_eq_n) r_eq_n
+            where (r_eq_a) za = zn, zb = zd $ (r_eq_n_read0) r_eq_n_read0 */;
 
           if (q)
             mpz_set_si(q, -1)
-              /*@ where old = old_q_nonalias, x0 = -1 $ nonalias
-                  where old = old_q_r_eq_n, x0 = -1 $ r_eq_n
-            where old = old_q_r_eq_n_read0, x0 = -1 $ r_eq_n_read0 */;
+              /*@ where old = old_q, x0 = -1 $ (nonalias) nonalias
+                  where old = old_q, x0 = -1 $ (r_eq_n) r_eq_n
+            where old = old_q, x0 = -1 $ (r_eq_n_read0) r_eq_n_read0 */;
         }
       else
 	        {
           /* q = 0, r = d */
           if (r)
             mpz_set(r, n)
-              /*@ where (neq) old = old_r_nonalias, z = zn_nonalias $ nonalias
-		                  where (eq) z = zn_r_eq_n $ r_eq_n
-            where (eq) z = zn_r_eq_n_read0 $ r_eq_n_read0 */;
+              /*@ where (neq) old = old_r, z = zn $ (nonalias) nonalias
+		                  where (eq) z = zn $ (r_eq_n) r_eq_n
+            where (eq) z = zn $ (r_eq_n_read0) r_eq_n_read0 */;
 
           if (q)
             q->_mp_size = 0;
@@ -458,16 +458,24 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
 
       tr = malloc_mpz_struct();
       mpz_init_set(tr, n)
-        /*@ where z = zn_nonalias $ nonalias
-            where z = zn_r_eq_n $ r_eq_n
-            where z = zn_r_eq_n_read0 $ r_eq_n_read0 */;
+        /*@ where z = zn $ (nonalias) nonalias
+            where z = zn $ (r_eq_n) r_eq_n
+            where z = zn $ (r_eq_n_read0) r_eq_n_read0 */;
       np = tr->_mp_d;
 
       qn = nn - dn + 1;
 
-      /*@ Destruct $ nonalias r_eq_n r_eq_n_read0 with
-          nonalias_q r_eq_n_q r_eq_n_read0_q: q != 0;
-          nonalias_noq r_eq_n_noq r_eq_n_read0_noq: q == 0
+      /*@ Destruct $ (nonalias) nonalias with
+          nonalias_q: q != 0;
+          nonalias_noq: q == 0
+      */
+      /*@ Destruct $ (r_eq_n) r_eq_n with
+          r_eq_n_q: q != 0;
+          r_eq_n_noq: q == 0
+      */
+      /*@ Destruct $ (r_eq_n_read0) r_eq_n_read0 with
+          r_eq_n_read0_q: q != 0;
+          r_eq_n_read0_noq: q == 0
       */
       if (q)
         {
@@ -480,20 +488,20 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
         qp = (void *)0;
 
       /*@ Assert exists l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g,
-          q == q0_nonalias && r == r0_nonalias && n == n0_nonalias &&
-          d == d0_nonalias && mode == mode0_nonalias &&
-          nn_g == nn && dn_g == dn && zd_g == zd_nonalias &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          nn_g == nn && dn_g == dn && zd_g == zd &&
           q != 0 && tq != 0 && qp != 0 &&
           qn == nn_g - dn_g + 1 &&
           nn_g >= dn_g && dn_g > 0 && nn_g <= INT_MAX &&
           Zlength(l_np) == nn_g &&
           list_within_bound(UINT_MOD, l_np) &&
-          list_to_Z(UINT_MOD, l_np) == Zabs(zn_nonalias) &&
-          is_compact_Z(UINT_MOD, Zabs(zn_nonalias), nn_g) &&
+          list_to_Z(UINT_MOD, l_np) == Zabs(zn) &&
+          is_compact_Z(UINT_MOD, Zabs(zn), nn_g) &&
           is_compact_Z(UINT_MOD, Zabs(zd_g), dn_g) &&
-          zn_nonalias != 0 &&
+          zn != 0 &&
           ns == tr_size && ds == d_size && qs == (ds ^ ns) &&
-          same_sign(zn_nonalias, tr_size) &&
+          same_sign(zn, tr_size) &&
           Zabs(tr_size) == nn_g &&
           Zabs(tr_size) <= tr_cap &&
           same_sign(zd_g, d_size) &&
@@ -515,27 +523,27 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           store(&(d->_mp_size), d_size) *
           store(&(d->_mp_alloc), d_cap) *
           store(&(d->_mp_d), unsigned int *, dptr) *
-          store_Z(n, zn_nonalias) *
-          optional_store_Z(q, old_q_nonalias) *
-          optional_store_Z(r, old_r_nonalias) *
+          store_Z(n, zn) *
+          optional_store_Z(q, old_q) *
+          optional_store_Z(r, old_r) *
           has_permission(&rn)
-          $ nonalias_q
+          $ (nonalias) nonalias_q
       */
       /*@ Assert exists l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g,
-          q == q0_nonalias && r == r0_nonalias && n == n0_nonalias &&
-          d == d0_nonalias && mode == mode0_nonalias &&
-          nn_g == nn && dn_g == dn && zd_g == zd_nonalias &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          nn_g == nn && dn_g == dn && zd_g == zd &&
           q == 0 && qp == 0 &&
           qn == nn_g - dn_g + 1 &&
           nn_g >= dn_g && dn_g > 0 && nn_g <= INT_MAX &&
           Zlength(l_np) == nn_g &&
           list_within_bound(UINT_MOD, l_np) &&
-          list_to_Z(UINT_MOD, l_np) == Zabs(zn_nonalias) &&
-          is_compact_Z(UINT_MOD, Zabs(zn_nonalias), nn_g) &&
+          list_to_Z(UINT_MOD, l_np) == Zabs(zn) &&
+          is_compact_Z(UINT_MOD, Zabs(zn), nn_g) &&
           is_compact_Z(UINT_MOD, Zabs(zd_g), dn_g) &&
-          zn_nonalias != 0 &&
+          zn != 0 &&
           ns == tr_size && ds == d_size && qs == (ds ^ ns) &&
-          same_sign(zn_nonalias, tr_size) &&
+          same_sign(zn, tr_size) &&
           Zabs(tr_size) == nn_g &&
           Zabs(tr_size) <= tr_cap &&
           same_sign(zd_g, d_size) &&
@@ -554,29 +562,29 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           store(&(d->_mp_size), d_size) *
           store(&(d->_mp_alloc), d_cap) *
           store(&(d->_mp_d), unsigned int *, dptr) *
-          store_Z(n, zn_nonalias) *
-          optional_store_Z(q, old_q_nonalias) *
-          optional_store_Z(r, old_r_nonalias) *
+          store_Z(n, zn) *
+          optional_store_Z(q, old_q) *
+          optional_store_Z(r, old_r) *
           has_permission(&tq) *
           has_permission(&rn)
-          $ nonalias_noq
+          $ (nonalias) nonalias_noq
       */
       /*@ Assert exists l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g,
-          q == q0_r_eq_n && r == r0_r_eq_n && n == n0_r_eq_n &&
-          d == d0_r_eq_n && mode == mode0_r_eq_n &&
-          nn_g == nn && dn_g == dn && zd_g == zd_r_eq_n &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          nn_g == nn && dn_g == dn && zd_g == zd &&
           r == n && n != 0 &&
           q != 0 && tq != 0 && qp != 0 &&
           qn == nn_g - dn_g + 1 &&
           nn_g >= dn_g && dn_g > 0 && nn_g <= INT_MAX &&
           Zlength(l_np) == nn_g &&
           list_within_bound(UINT_MOD, l_np) &&
-          list_to_Z(UINT_MOD, l_np) == Zabs(zn_r_eq_n) &&
-          is_compact_Z(UINT_MOD, Zabs(zn_r_eq_n), nn_g) &&
+          list_to_Z(UINT_MOD, l_np) == Zabs(zn) &&
+          is_compact_Z(UINT_MOD, Zabs(zn), nn_g) &&
           is_compact_Z(UINT_MOD, Zabs(zd_g), dn_g) &&
-          zn_r_eq_n != 0 &&
+          zn != 0 &&
           ns == tr_size && ds == d_size && qs == (ds ^ ns) &&
-          same_sign(zn_r_eq_n, tr_size) &&
+          same_sign(zn, tr_size) &&
           Zabs(tr_size) == nn_g &&
           Zabs(tr_size) <= tr_cap &&
           same_sign(zd_g, d_size) &&
@@ -598,28 +606,28 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           store(&(d->_mp_size), d_size) *
           store(&(d->_mp_alloc), d_cap) *
           store(&(d->_mp_d), unsigned int *, dptr) *
-          store_Z(n, zn_r_eq_n) *
-          optional_store_Z(q, old_q_r_eq_n) *
+          store_Z(n, zn) *
+          optional_store_Z(q, old_q) *
           has_permission(&rn)
-          $ r_eq_n_q
+          $ (r_eq_n) r_eq_n_q
       */
       /*@ Assert exists l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g,
-          q == q0_r_eq_n_read0 && r == r0_r_eq_n_read0 && n == n0_r_eq_n_read0 &&
-          d == d0_r_eq_n_read0 && mode == mode0_r_eq_n_read0 &&
-          nn_g == nn && dn_g == dn && zd_g == zd_r_eq_n_read0 &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          nn_g == nn && dn_g == dn && zd_g == zd &&
           r == n && n != 0 &&
-          zn_r_eq_n_read0 != 0 &&
+          zn != 0 &&
           q != 0 && tq != 0 && qp != 0 &&
           qn == nn_g - dn_g + 1 &&
           nn_g >= dn_g && dn_g > 0 && nn_g <= INT_MAX &&
           Zlength(l_np) == nn_g &&
           list_within_bound(UINT_MOD, l_np) &&
-          list_to_Z(UINT_MOD, l_np) == Zabs(zn_r_eq_n_read0) &&
-          is_compact_Z(UINT_MOD, Zabs(zn_r_eq_n_read0), nn_g) &&
+          list_to_Z(UINT_MOD, l_np) == Zabs(zn) &&
+          is_compact_Z(UINT_MOD, Zabs(zn), nn_g) &&
           is_compact_Z(UINT_MOD, Zabs(zd_g), dn_g) &&
-          zn_r_eq_n_read0 != 0 &&
+          zn != 0 &&
           ns == tr_size && ds == d_size && qs == (ds ^ ns) &&
-          same_sign(zn_r_eq_n_read0, tr_size) &&
+          same_sign(zn, tr_size) &&
           Zabs(tr_size) == nn_g &&
           Zabs(tr_size) <= tr_cap &&
           same_sign(zd_g, d_size) &&
@@ -641,27 +649,27 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           store(&(d->_mp_size), d_size) *
           store(&(d->_mp_alloc), d_cap) *
           store(&(d->_mp_d), unsigned int *, dptr) *
-          store_Z(n, zn_r_eq_n_read0) *
-          optional_store_Z(q, old_q_r_eq_n_read0) *
+          store_Z(n, zn) *
+          optional_store_Z(q, old_q) *
           has_permission(&rn)
-          $ r_eq_n_read0_q
+          $ (r_eq_n_read0) r_eq_n_read0_q
       */
       /*@ Assert exists l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g,
-          q == q0_r_eq_n && r == r0_r_eq_n && n == n0_r_eq_n &&
-          d == d0_r_eq_n && mode == mode0_r_eq_n &&
-          nn_g == nn && dn_g == dn && zd_g == zd_r_eq_n &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          nn_g == nn && dn_g == dn && zd_g == zd &&
           r == n && n != 0 &&
           q == 0 && qp == 0 &&
           qn == nn_g - dn_g + 1 &&
           nn_g >= dn_g && dn_g > 0 && nn_g <= INT_MAX &&
           Zlength(l_np) == nn_g &&
           list_within_bound(UINT_MOD, l_np) &&
-          list_to_Z(UINT_MOD, l_np) == Zabs(zn_r_eq_n) &&
-          is_compact_Z(UINT_MOD, Zabs(zn_r_eq_n), nn_g) &&
+          list_to_Z(UINT_MOD, l_np) == Zabs(zn) &&
+          is_compact_Z(UINT_MOD, Zabs(zn), nn_g) &&
           is_compact_Z(UINT_MOD, Zabs(zd_g), dn_g) &&
-          zn_r_eq_n != 0 &&
+          zn != 0 &&
           ns == tr_size && ds == d_size && qs == (ds ^ ns) &&
-          same_sign(zn_r_eq_n, tr_size) &&
+          same_sign(zn, tr_size) &&
           Zabs(tr_size) == nn_g &&
           Zabs(tr_size) <= tr_cap &&
           same_sign(zd_g, d_size) &&
@@ -680,29 +688,29 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           store(&(d->_mp_size), d_size) *
           store(&(d->_mp_alloc), d_cap) *
           store(&(d->_mp_d), unsigned int *, dptr) *
-          store_Z(n, zn_r_eq_n) *
-          optional_store_Z(q, old_q_r_eq_n) *
+          store_Z(n, zn) *
+          optional_store_Z(q, old_q) *
           has_permission(&tq) *
           has_permission(&rn)
-          $ r_eq_n_noq
+          $ (r_eq_n) r_eq_n_noq
       */
       /*@ Assert exists l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g,
-          q == q0_r_eq_n_read0 && r == r0_r_eq_n_read0 && n == n0_r_eq_n_read0 &&
-          d == d0_r_eq_n_read0 && mode == mode0_r_eq_n_read0 &&
-          nn_g == nn && dn_g == dn && zd_g == zd_r_eq_n_read0 &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          nn_g == nn && dn_g == dn && zd_g == zd &&
           r == n && n != 0 &&
-          zn_r_eq_n_read0 != 0 &&
+          zn != 0 &&
           q == 0 && qp == 0 &&
           qn == nn_g - dn_g + 1 &&
           nn_g >= dn_g && dn_g > 0 && nn_g <= INT_MAX &&
           Zlength(l_np) == nn_g &&
           list_within_bound(UINT_MOD, l_np) &&
-          list_to_Z(UINT_MOD, l_np) == Zabs(zn_r_eq_n_read0) &&
-          is_compact_Z(UINT_MOD, Zabs(zn_r_eq_n_read0), nn_g) &&
+          list_to_Z(UINT_MOD, l_np) == Zabs(zn) &&
+          is_compact_Z(UINT_MOD, Zabs(zn), nn_g) &&
           is_compact_Z(UINT_MOD, Zabs(zd_g), dn_g) &&
-          zn_r_eq_n_read0 != 0 &&
+          zn != 0 &&
           ns == tr_size && ds == d_size && qs == (ds ^ ns) &&
-          same_sign(zn_r_eq_n_read0, tr_size) &&
+          same_sign(zn, tr_size) &&
           Zabs(tr_size) == nn_g &&
           Zabs(tr_size) <= tr_cap &&
           same_sign(zd_g, d_size) &&
@@ -721,31 +729,38 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           store(&(d->_mp_size), d_size) *
           store(&(d->_mp_alloc), d_cap) *
           store(&(d->_mp_d), unsigned int *, dptr) *
-          store_Z(n, zn_r_eq_n_read0) *
-          optional_store_Z(q, old_q_r_eq_n_read0) *
+          store_Z(n, zn) *
+          optional_store_Z(q, old_q) *
           has_permission(&tq) *
           has_permission(&rn)
-          $ r_eq_n_read0_noq
+          $ (r_eq_n_read0) r_eq_n_read0_noq
       */
       /*@ Given l_np tr_size tr_cap d_size d_cap dptr nn_g dn_g zd_g */
       /*@ Branch name
-          nonalias_q: q != 0 && zd_nonalias != 0;
-          nonalias_noq: q == 0 && zd_nonalias != 0;
-          r_eq_n_q: q != 0 && r == n && zd_r_eq_n != 0;
-          r_eq_n_noq: q == 0 && r == n && zd_r_eq_n != 0;
-          r_eq_n_read0_q: q != 0 && r == n && zd_r_eq_n_read0 != 0;
-          r_eq_n_read0_noq: q == 0 && r == n && zd_r_eq_n_read0 != 0
+          nonalias_q: q != 0 && zd != 0;
+          nonalias_noq: q == 0 && zd != 0
+          $ (nonalias)
+      */
+      /*@ Branch name
+          r_eq_n_q: q != 0 && r == n && zd != 0;
+          r_eq_n_noq: q == 0 && r == n && zd != 0
+          $ (r_eq_n)
+      */
+      /*@ Branch name
+          r_eq_n_read0_q: q != 0 && r == n && zd != 0;
+          r_eq_n_read0_noq: q == 0 && r == n && zd != 0
+          $ (r_eq_n_read0)
       */
       mpn_div_qr(qp, np, nn, d->_mp_d, dn)
         /*@ where qp0 = qp, np0 = np, dp0 = dptr,
                   nn0 = nn_g, dn0 = dn_g, l_np = l_np,
-                  d_orig = Zabs(zd_g) $ nonalias_q nonalias_noq
+                  d_orig = Zabs(zd_g) $ (nonalias) nonalias_q nonalias_noq
             where qp0 = qp, np0 = np, dp0 = dptr,
                   nn0 = nn_g, dn0 = dn_g, l_np = l_np,
-                  d_orig = Zabs(zd_g) $ r_eq_n_q r_eq_n_noq
+                  d_orig = Zabs(zd_g) $ (r_eq_n) r_eq_n_q r_eq_n_noq
             where qp0 = qp, np0 = np, dp0 = dptr,
                   nn0 = nn_g, dn0 = dn_g, l_np = l_np,
-                  d_orig = Zabs(zd_g) $ r_eq_n_read0_q r_eq_n_read0_noq */;
+                  d_orig = Zabs(zd_g) $ (r_eq_n_read0) r_eq_n_read0_q r_eq_n_read0_noq */;
       /*@ Given l_q l_rem l_tail qv rv */
 
       /*@
@@ -757,7 +772,7 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
         store(&(d->_mp_size), d_size) *
         store(&(d->_mp_alloc), d_cap) *
         store(&(d->_mp_d), unsigned int *, dptr)
-        $ nonalias_q nonalias_noq r_eq_n_q r_eq_n_noq r_eq_n_read0_q r_eq_n_read0_noq
+        $ (nonalias r_eq_n r_eq_n_read0) nonalias_q nonalias_noq r_eq_n_q r_eq_n_noq r_eq_n_read0_q r_eq_n_read0_noq
         which implies
         store_Z(d, zd_g)
       */
@@ -774,7 +789,7 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
             store(&qp, unsigned int *, qp) *
             has_permission(&qn) *
             store_Z(tq, qtr)
-          $ nonalias_q
+          $ (nonalias) nonalias_q
       */
       /*@
           exists qtr,
@@ -783,7 +798,7 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
             store(&qp, unsigned int *, qp) *
             has_permission(&qn) *
             store_Z(tq, qtr)
-          $ r_eq_n_q
+          $ (r_eq_n) r_eq_n_q
       */
       /*@
           exists qtr,
@@ -792,76 +807,76 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
             store(&qp, unsigned int *, qp) *
             has_permission(&qn) *
             store_Z(tq, qtr)
-          $ r_eq_n_read0_q
+          $ (r_eq_n_read0) r_eq_n_read0_q
       */
-      /*@ Branch join nonalias_q into nonalias_q_done with emp */
-      /*@ Branch join r_eq_n_q into r_eq_n_q_done with emp */
-      /*@ Branch join r_eq_n_read0_q into r_eq_n_read0_q_done with emp */
+      /*@ Branch join nonalias_q into nonalias_q_done with emp $ (nonalias) */
+      /*@ Branch join r_eq_n_q into r_eq_n_q_done with emp $ (r_eq_n) */
+      /*@ Branch join r_eq_n_read0_q into r_eq_n_read0_q_done with emp $ (r_eq_n_read0) */
 
       rn = mpn_normalized_size(np, dn)
-        /*@ where (plain) $ nonalias_q_done nonalias_noq r_eq_n_q_done r_eq_n_noq
-            where (read0) $ r_eq_n_read0_q_done r_eq_n_read0_noq */;
+        /*@ where (plain) $ (nonalias r_eq_n) nonalias_q_done nonalias_noq r_eq_n_q_done r_eq_n_noq
+            where (read0) $ (r_eq_n_read0) r_eq_n_read0_q_done r_eq_n_read0_noq */;
       tr->_mp_size = ns < 0 ? -rn : rn;
       /*@
           exists rtr,
             same_sign_or_zero(rtr, ns) &&
-            Zabs(rtr) == Zabs(zn_nonalias) % Zabs(zd_nonalias) &&
+            Zabs(rtr) == Zabs(zn) % Zabs(zd) &&
             mpz_div_qr_ret_ok(rn, rtr) &&
             store(&np, unsigned int *, np) *
             store_Z(tr, rtr)
-          $ nonalias_q_done
+          $ (nonalias) nonalias_q_done
       */
       /*@
           exists rtr,
             same_sign_or_zero(rtr, ns) &&
-            Zabs(rtr) == Zabs(zn_nonalias) % Zabs(zd_nonalias) &&
+            Zabs(rtr) == Zabs(zn) % Zabs(zd) &&
             mpz_div_qr_ret_ok(rn, rtr) &&
             store(&np, unsigned int *, np) *
             store_Z(tr, rtr)
-          $ nonalias_noq
+          $ (nonalias) nonalias_noq
       */
       /*@
           exists rtr,
             same_sign_or_zero(rtr, ns) &&
-            Zabs(rtr) == Zabs(zn_r_eq_n) % Zabs(zd_r_eq_n) &&
+            Zabs(rtr) == Zabs(zn) % Zabs(zd) &&
             mpz_div_qr_ret_ok(rn, rtr) &&
             store(&np, unsigned int *, np) *
             store_Z(tr, rtr)
-          $ r_eq_n_q_done
+          $ (r_eq_n) r_eq_n_q_done
       */
       /*@
           exists rtr,
             same_sign_or_zero(rtr, ns) &&
-            Zabs(rtr) == Zabs(zn_r_eq_n_read0) % Zabs(zd_r_eq_n_read0) &&
+            Zabs(rtr) == Zabs(zn) % Zabs(zd) &&
             mpz_div_qr_ret_ok(rn, rtr) &&
             store(&np, unsigned int *, np) *
             store_Z_read0(tr, rtr)
-          $ r_eq_n_read0_q_done
+          $ (r_eq_n_read0) r_eq_n_read0_q_done
       */
       /*@
           exists rtr,
             same_sign_or_zero(rtr, ns) &&
-            Zabs(rtr) == Zabs(zn_r_eq_n) % Zabs(zd_r_eq_n) &&
+            Zabs(rtr) == Zabs(zn) % Zabs(zd) &&
             mpz_div_qr_ret_ok(rn, rtr) &&
             store(&np, unsigned int *, np) *
             store_Z(tr, rtr)
-          $ r_eq_n_noq
+          $ (r_eq_n) r_eq_n_noq
       */
       /*@
           exists rtr,
             same_sign_or_zero(rtr, ns) &&
-            Zabs(rtr) == Zabs(zn_r_eq_n_read0) % Zabs(zd_r_eq_n_read0) &&
+            Zabs(rtr) == Zabs(zn) % Zabs(zd) &&
             mpz_div_qr_ret_ok(rn, rtr) &&
             store(&np, unsigned int *, np) *
             store_Z_read0(tr, rtr)
-          $ r_eq_n_read0_noq
+          $ (r_eq_n_read0) r_eq_n_read0_noq
       */
-      /*@ Branch join nonalias_q_done into nonalias_q_rem with emp */
-      /*@ Branch join nonalias_noq into nonalias_noq_rem with emp */
-      /*@ Branch join r_eq_n_q_done into r_eq_n_q_rem with emp */
-      /*@ Branch join r_eq_n_read0_q_done into r_eq_n_read0_q_rem with emp */
-      /*@ Branch join r_eq_n_noq into r_eq_n_noq_rem with emp */
-      /*@ Branch join r_eq_n_read0_noq into r_eq_n_read0_noq_rem with emp */
+      /*@ Branch join nonalias_q_done into nonalias_q_rem with emp $ (nonalias) */
+      /*@ Branch join nonalias_noq into nonalias_noq_rem with emp $ (nonalias) */
+      /*@ Branch join r_eq_n_q_done into r_eq_n_q_rem with emp $ (r_eq_n) */
+      /*@ Branch join r_eq_n_read0_q_done into r_eq_n_read0_q_rem with emp $ (r_eq_n_read0) */
+      /*@ Branch join r_eq_n_noq into r_eq_n_noq_rem with emp $ (r_eq_n) */
+      /*@ Branch join r_eq_n_read0_noq into r_eq_n_read0_noq_rem with emp $ (r_eq_n_read0) */
       if (mode == GMP_DIV_FLOOR && qs < 0 && rn != 0)
         {
           /*@ Branch clear all */
@@ -873,9 +888,9 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           if (r)
             {
             mpz_add(tr, tr, d)
-              /*@ where (r_eq_a) zb = zd_nonalias $ nonalias_q_rem nonalias_noq_rem
-                  where (r_eq_a) zb = zd_r_eq_n $ r_eq_n_q_rem r_eq_n_noq_rem
-            where (r_eq_a) zb = zd_r_eq_n_read0 $ r_eq_n_read0_q_rem r_eq_n_read0_noq_rem */;
+              /*@ where (r_eq_a) zb = zd $ (nonalias) nonalias_q_rem nonalias_noq_rem
+                  where (r_eq_a) zb = zd $ (r_eq_n) r_eq_n_q_rem r_eq_n_noq_rem
+            where (r_eq_a) zb = zd $ (r_eq_n_read0) r_eq_n_read0_q_rem r_eq_n_read0_noq_rem */;
             }
         }
       else if (mode == GMP_DIV_CEIL && qs >= 0 && rn != 0)
@@ -889,9 +904,9 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           if (r)
             {
             mpz_sub(tr, tr, d)
-              /*@ where (r_eq_a) zb = zd_nonalias $ nonalias_q_rem nonalias_noq_rem
-                  where (r_eq_a) zb = zd_r_eq_n $ r_eq_n_q_rem r_eq_n_noq_rem
-            where (r_eq_a) zb = zd_r_eq_n_read0 $ r_eq_n_read0_q_rem r_eq_n_read0_noq_rem */;
+              /*@ where (r_eq_a) zb = zd $ (nonalias) nonalias_q_rem nonalias_noq_rem
+                  where (r_eq_a) zb = zd $ (r_eq_n) r_eq_n_q_rem r_eq_n_noq_rem
+            where (r_eq_a) zb = zd $ (r_eq_n_read0) r_eq_n_read0_q_rem r_eq_n_read0_noq_rem */;
             }
         }
 
@@ -904,20 +919,20 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
 
       if (r)
         mpz_swap(tr, r)
-          /*@ where (plain) $ nonalias_q_rem nonalias_noq_rem r_eq_n_q_rem r_eq_n_noq_rem
-              where (u_read0) $ r_eq_n_read0_q_rem r_eq_n_read0_noq_rem */;
+          /*@ where (plain) $ (nonalias r_eq_n) nonalias_q_rem nonalias_noq_rem r_eq_n_q_rem r_eq_n_noq_rem
+              where (u_read0) $ (r_eq_n_read0) r_eq_n_read0_q_rem r_eq_n_read0_noq_rem */;
 
       mpz_clear(tr);
       free_mpz_struct(tr);
 
       /*@ Branch join nonalias_q_rem nonalias_noq_rem into nonalias_done with Assert
           exists qout rout,
-          q == q0_nonalias && r == r0_nonalias && n == n0_nonalias &&
-          d == d0_nonalias && mode == mode0_nonalias &&
-          mpz_div_qr_math(mode, zn_nonalias, zd_nonalias, qout, rout) &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
+          mpz_div_qr_math(mode, zn, zd, qout, rout) &&
           mpz_div_qr_ret_ok(rn, rout) &&
-          store_Z(n, zn_nonalias) *
-          store_Z(d, zd_nonalias) *
+          store_Z(n, zn) *
+          store_Z(d, zd) *
           optional_store_Z(q, qout) *
           optional_store_Z(r, rout) *
           has_permission(&np) *
@@ -930,16 +945,17 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           has_permission(&qs) *
           has_permission(&ds) *
           has_permission(&ns)
+          $ (nonalias)
       */
       /*@ Branch join r_eq_n_q_rem r_eq_n_noq_rem into r_eq_n_done with Assert
           exists qout rout,
-          q == q0_r_eq_n && r == r0_r_eq_n && n == n0_r_eq_n &&
-          d == d0_r_eq_n && mode == mode0_r_eq_n &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
           r == n &&
-          mpz_div_qr_math(mode, zn_r_eq_n, zd_r_eq_n, qout, rout) &&
+          mpz_div_qr_math(mode, zn, zd, qout, rout) &&
           mpz_div_qr_ret_ok(rn, rout) &&
           store_Z(n, rout) *
-          store_Z(d, zd_r_eq_n) *
+          store_Z(d, zd) *
           optional_store_Z(q, qout) *
           has_permission(&np) *
           has_permission(&qp) *
@@ -951,17 +967,18 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           has_permission(&qs) *
           has_permission(&ds) *
           has_permission(&ns)
+          $ (r_eq_n)
       */
       /*@ Branch join r_eq_n_read0_q_rem r_eq_n_read0_noq_rem into r_eq_n_read0_done with Assert
           exists qout rout,
-          q == q0_r_eq_n_read0 && r == r0_r_eq_n_read0 && n == n0_r_eq_n_read0 &&
-          d == d0_r_eq_n_read0 && mode == mode0_r_eq_n_read0 &&
+          q == q0 && r == r0 && n == n0 &&
+          d == d0 && mode == mode0 &&
           r == n &&
-          zn_r_eq_n_read0 != 0 &&
-          mpz_div_qr_math(mode, zn_r_eq_n_read0, zd_r_eq_n_read0, qout, rout) &&
+          zn != 0 &&
+          mpz_div_qr_math(mode, zn, zd, qout, rout) &&
           mpz_div_qr_ret_ok(rn, rout) &&
           store_Z_read0(n, rout) *
-          store_Z(d, zd_r_eq_n_read0) *
+          store_Z(d, zd) *
           optional_store_Z(q, qout) *
           has_permission(&np) *
           has_permission(&qp) *
@@ -973,6 +990,7 @@ mpz_div_qr(mpz_ptr q, mpz_ptr r,
           has_permission(&qs) *
           has_permission(&ds) *
           has_permission(&ns)
+          $ (r_eq_n_read0)
       */
       return rn != 0;
     }

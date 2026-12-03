@@ -249,7 +249,7 @@ Proof.
   split_pure_spatial.
   - rewrite (IntArray.full_empty key 0).
     rewrite (IntArray.full_empty data 0).
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - apply derivable1s_coq_prop_r.
     apply heap_representation_empty; assumption.
 Qed.
@@ -8400,7 +8400,7 @@ Proof.
   { eapply heap_representation_size_le_data_bound; eauto. }
   unfold store_heap.
   Exists key_values data_values pos_values.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma store_heap_present_size_positive :
@@ -8417,7 +8417,7 @@ Proof.
   { eapply heap_representation_present_size_positive; eauto. }
   unfold store_heap.
   Exists key_values data_values pos_values.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma scan_one_directed_edge_preserves_selected_edges :

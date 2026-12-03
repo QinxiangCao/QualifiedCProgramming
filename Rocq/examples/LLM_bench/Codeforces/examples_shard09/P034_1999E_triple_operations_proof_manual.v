@@ -197,9 +197,9 @@ Proof.
   - sep_apply_l_atomic (Int64Array.seg_single (&( "pre" )) 0 0).
     sep_apply_l_atomic (IntArray.seg_single (&( "fv" )) 0 0).
     replace (0 + 1) with 1 by lia.
-    cancel (IntArray.full l_pre q_pre ls).
-    cancel (IntArray.full r_pre q_pre rs).
-    cancel (Int64Array.undef_full out_pre q_pre).
+    cancel (IntArray.full l q ls).
+    cancel (IntArray.full r q rs).
+    cancel (Int64Array.undef_full out q).
     cancel.
   - split_pures.
     + dump_pre_spatial. exact PreH1.
@@ -256,29 +256,28 @@ Proof.
   subst i.
   pose proof
     (triple_tables_prefix_full_bridge__table_invariants
-       fvs_2 pres_2 PreH9) as Hbridge.
+       fvs pres PreH9) as Hbridge.
   pose proof
-    (TripleTablesBridge_closed_form fvs_2 pres_2 Hbridge) as Hclosed.
-  Exists (@nil Z).
-  Exists fvs_2 pres_2.
+    (TripleTablesBridge_closed_form fvs pres Hbridge) as Hclosed.
+  Exists fvs pres (@nil Z).
   split_pure_spatial.
   - rewrite (IntArray.seg_shape_empty (&( "fv" )) 200005).
     rewrite (Int64Array.seg_shape_empty (&( "pre" )) 200005).
     sep_apply_l_atomic
-      (IntArray.seg_to_full (&( "fv" )) 0 200005 fvs_2).
+      (IntArray.seg_to_full (&( "fv" )) 0 200005 fvs).
     sep_apply_l_atomic
-      (Int64Array.seg_to_full (&( "pre" )) 0 200005 pres_2).
+      (Int64Array.seg_to_full (&( "pre" )) 0 200005 pres).
     sep_apply_l_atomic
-      (Int64Array.undef_full_to_undef_seg out_pre q_pre).
+      (Int64Array.undef_full_to_undef_seg out q).
     replace (&( "fv" ) + 0 * sizeof(INT)) with (&( "fv" )) by lia.
     replace (&( "pre" ) + 0 * sizeof(INT64)) with (&( "pre" )) by lia.
     replace (200005 - 0) with 200005 by lia.
-    cancel (IntArray.full l_pre q_pre ls).
-    cancel (IntArray.full r_pre q_pre rs).
-    cancel (Int64Array.undef_seg out_pre 0 q_pre).
-    cancel (IntArray.full (&( "fv" )) 200005 fvs_2).
-    cancel (Int64Array.full (&( "pre" )) 200005 pres_2).
-    rewrite (Int64Array.seg_empty out_pre 0 0).
+    cancel (IntArray.full l q ls).
+    cancel (IntArray.full r q rs).
+    cancel (Int64Array.undef_seg out 0 q).
+    cancel (IntArray.full (&( "fv" )) 200005 fvs).
+    cancel (Int64Array.full (&( "pre" )) 200005 pres).
+    rewrite (Int64Array.seg_empty out 0 0).
     split_pure_spatial.
     + cancel.
     + dump_pre_spatial. lia.
@@ -309,22 +308,22 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i_2 = q_pre) by lia.
-  subst i_2.
+  assert (i = q) by lia.
+  subst i.
   unfold TripleOutputsPrefix in PreH12.
   destruct PreH12 as [Houts_len Houts_spec].
-  Exists fvs_2 pres_2 outs_2.
+  Exists outs fvs pres.
   split_pure_spatial.
-  - rewrite (Int64Array.undef_seg_empty out_pre q_pre).
+  - rewrite (Int64Array.undef_seg_empty out q).
     sep_apply_l_atomic
-      (Int64Array.seg_to_full out_pre 0 q_pre outs_2).
-    replace (out_pre + 0 * sizeof(INT64)) with out_pre by lia.
-    replace (q_pre - 0) with q_pre by lia.
-    cancel (IntArray.full l_pre q_pre ls).
-    cancel (IntArray.full r_pre q_pre rs).
-    cancel (Int64Array.full out_pre q_pre outs_2).
-    cancel (IntArray.full ( &( "fv" ) ) 200005 fvs_2).
-    cancel (Int64Array.full ( &( "pre" ) ) 200005 pres_2).
+      (Int64Array.seg_to_full out 0 q outs).
+    replace (out + 0 * sizeof(INT64)) with out by lia.
+    replace (q - 0) with q by lia.
+    cancel (IntArray.full l q ls).
+    cancel (IntArray.full r q rs).
+    cancel (Int64Array.full out q outs).
+    cancel (IntArray.full ( &( "fv" ) ) 200005 fvs).
+    cancel (Int64Array.full ( &( "pre" ) ) 200005 pres).
   - split_pures.
     + dump_pre_spatial. exact Houts_len.
     + dump_pre_spatial. exact Houts_spec.

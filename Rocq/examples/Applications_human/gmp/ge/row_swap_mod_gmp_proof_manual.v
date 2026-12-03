@@ -25,12 +25,12 @@ Local Open Scope sac.
 Lemma proof_of_row_swap_mod_gmp_entail_wit_1 : row_swap_mod_gmp_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists 0 0 l_low_level_spec.
+  Exists l 0 0.
   split_pure_spatial.
   - cancel (store_Z retval_2 0).
     cancel (store_Z retval 0).
-    cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * (n_pre + 1)) l_low_level_spec).
+    cancel (store_Z p zp).
+    cancel (mpz_array aug (n * (n + 1)) l).
   - repeat split_pures; try solve
       [ dump_pre_spatial; int_auto
       | dump_pre_spatial; nia
@@ -48,46 +48,42 @@ Proof.
   destruct (Z_lt_dec (j + 1) cols).
   - assert (Hprefix_next :
       row_swap_prefix
-        (replace_Znth (r2_pre * cols + j) (Znth (r1_pre * cols + j) lcur_2 0)
-          (replace_Znth (r1_pre * cols + j) (Znth (r2_pre * cols + j) lcur_2 0) lcur_2))
-        n_pre cols M_low_level_spec r1_pre r2_pre (j + 1)).
+        (replace_Znth (r2 * cols + j) (Znth (r1 * cols + j) lcur 0)
+          (replace_Znth (r1 * cols + j) (Znth (r2 * cols + j) lcur 0) lcur))
+        n cols M0 r1 r2 (j + 1)).
     { apply row_swap_prefix_update; try assumption; lia. }
-    pose proof (row_major_index_bound n_pre cols r1_pre (j + 1)
+    pose proof (row_major_index_bound n cols r1 (j + 1)
       ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hr1_next_bound.
-    pose proof (row_major_index_bound n_pre cols r2_pre (j + 1)
+    pose proof (row_major_index_bound n cols r2 (j + 1)
       ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hr2_next_bound.
     unfold row_major_index in Hr1_next_bound, Hr2_next_bound.
     Left. Left. Right.
-    Exists (Znth (r2_pre * cols + j) lcur_2 0)
-      (Znth (r1_pre * cols + j) lcur_2 0)
-      (replace_Znth (r2_pre * cols + j) (Znth (r1_pre * cols + j) lcur_2 0)
-        (replace_Znth (r1_pre * cols + j) (Znth (r2_pre * cols + j) lcur_2 0) lcur_2)).
+    Exists (replace_Znth (r2 * cols + j) (Znth (r1 * cols + j) lcur 0)
+        (replace_Znth (r1 * cols + j) (Znth (r2 * cols + j) lcur 0) lcur)) (Znth (r1 * cols + j) lcur 0) (Znth (r2 * cols + j) lcur 0).
     split_pure_spatial.
-    + cancel (store_Z tmp1 (Znth (r1_pre * cols + j) lcur_2 0)).
-      cancel (store_Z tmp2 (Znth (r2_pre * cols + j) lcur_2 0)).
-      cancel (store_Z p_pre zp_low_level_spec).
-      cancel (mpz_array aug_pre (n_pre * cols)
-        (replace_Znth (r2_pre * cols + j) (Znth (r1_pre * cols + j) lcur_2 0)
-          (replace_Znth (r1_pre * cols + j) (Znth (r2_pre * cols + j) lcur_2 0) lcur_2))).
+    + cancel (store_Z tmp1 (Znth (r1 * cols + j) lcur 0)).
+      cancel (store_Z tmp2 (Znth (r2 * cols + j) lcur 0)).
+      cancel (store_Z p zp).
+      cancel (mpz_array aug (n * cols)
+        (replace_Znth (r2 * cols + j) (Znth (r1 * cols + j) lcur 0)
+          (replace_Znth (r1 * cols + j) (Znth (r2 * cols + j) lcur 0) lcur))).
     + split_pures; dump_pre_spatial; try assumption; try lia.
   - assert (Hprefix_next :
       row_swap_prefix
-        (replace_Znth (r2_pre * cols + j) (Znth (r1_pre * cols + j) lcur_2 0)
-          (replace_Znth (r1_pre * cols + j) (Znth (r2_pre * cols + j) lcur_2 0) lcur_2))
-        n_pre cols M_low_level_spec r1_pre r2_pre (j + 1)).
+        (replace_Znth (r2 * cols + j) (Znth (r1 * cols + j) lcur 0)
+          (replace_Znth (r1 * cols + j) (Znth (r2 * cols + j) lcur 0) lcur))
+        n cols M0 r1 r2 (j + 1)).
     { apply row_swap_prefix_update; try assumption; lia. }
     Left. Right.
-    Exists (Znth (r2_pre * cols + j) lcur_2 0)
-      (Znth (r1_pre * cols + j) lcur_2 0)
-      (replace_Znth (r2_pre * cols + j) (Znth (r1_pre * cols + j) lcur_2 0)
-        (replace_Znth (r1_pre * cols + j) (Znth (r2_pre * cols + j) lcur_2 0) lcur_2)).
+    Exists (replace_Znth (r2 * cols + j) (Znth (r1 * cols + j) lcur 0)
+        (replace_Znth (r1 * cols + j) (Znth (r2 * cols + j) lcur 0) lcur)) (Znth (r1 * cols + j) lcur 0) (Znth (r2 * cols + j) lcur 0).
     split_pure_spatial.
-    + cancel (store_Z tmp1 (Znth (r1_pre * cols + j) lcur_2 0)).
-      cancel (store_Z tmp2 (Znth (r2_pre * cols + j) lcur_2 0)).
-      cancel (store_Z p_pre zp_low_level_spec).
-      cancel (mpz_array aug_pre (n_pre * cols)
-        (replace_Znth (r2_pre * cols + j) (Znth (r1_pre * cols + j) lcur_2 0)
-          (replace_Znth (r1_pre * cols + j) (Znth (r2_pre * cols + j) lcur_2 0) lcur_2))).
+    + cancel (store_Z tmp1 (Znth (r1 * cols + j) lcur 0)).
+      cancel (store_Z tmp2 (Znth (r2 * cols + j) lcur 0)).
+      cancel (store_Z p zp).
+      cancel (mpz_array aug (n * cols)
+        (replace_Znth (r2 * cols + j) (Znth (r1 * cols + j) lcur 0)
+          (replace_Znth (r1 * cols + j) (Znth (r2 * cols + j) lcur 0) lcur))).
     + split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
@@ -96,14 +92,14 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hrep_swap :
-    rep_matrix lcur n_pre (n_pre + 1) (matrix_row_swap M_low_level_spec r1_pre r2_pre)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1) (matrix_row_swap M0 r1 r2)).
+  { replace (n + 1) with cols by lia.
     eapply row_swap_prefix_full_rep_matrix; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * cols) lcur).
+  - cancel (store_Z p zp).
+    cancel (mpz_array aug (n * cols) lcur).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
@@ -112,14 +108,14 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hrep_swap :
-    rep_matrix lcur n_pre (n_pre + 1) (matrix_row_swap M_low_level_spec r1_pre r2_pre)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1) (matrix_row_swap M0 r1 r2)).
+  { replace (n + 1) with cols by lia.
     eapply row_swap_prefix_full_rep_matrix; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * cols) lcur).
+  - cancel (store_Z p zp).
+    cancel (mpz_array aug (n * cols) lcur).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
@@ -128,14 +124,14 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hrep_swap :
-    rep_matrix lcur n_pre (n_pre + 1) (matrix_row_swap M_low_level_spec r1_pre r2_pre)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1) (matrix_row_swap M0 r1 r2)).
+  { replace (n + 1) with cols by lia.
     eapply row_swap_prefix_full_rep_matrix; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * cols) lcur).
+  - cancel (store_Z p zp).
+    cancel (mpz_array aug (n * cols) lcur).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
@@ -144,13 +140,13 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hrep_swap :
-    rep_matrix lcur n_pre (n_pre + 1) (matrix_row_swap M_low_level_spec r1_pre r2_pre)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1) (matrix_row_swap M0 r1 r2)).
+  { replace (n + 1) with cols by lia.
     eapply row_swap_prefix_full_rep_matrix; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * cols) lcur).
+  - cancel (store_Z p zp).
+    cancel (mpz_array aug (n * cols) lcur).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.

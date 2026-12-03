@@ -94,19 +94,10 @@ Proof. Admitted.
 Lemma proof_of_powmod_safety_wit_8 : powmod_safety_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_powmod_partial_solve_wit_1_pure : powmod_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_powmod_partial_solve_wit_1 : powmod_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_powmod_partial_solve_wit_2_pure : powmod_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_powmod_partial_solve_wit_2 : powmod_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_powmod_partial_solve_wit_3_pure : powmod_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_powmod_partial_solve_wit_3 : powmod_partial_solve_wit_3.
@@ -212,9 +203,6 @@ Lemma proof_of_walk_safety_wit_12 : walk_safety_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_walk_safety_wit_13 : walk_safety_wit_13.
-Proof. Admitted.
-
-Lemma proof_of_walk_partial_solve_wit_1_pure : walk_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_walk_partial_solve_wit_1 : walk_partial_solve_wit_1.

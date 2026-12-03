@@ -7,50 +7,50 @@ Local Open Scope sac.
 
 Definition swap_int_pair_entail_wit_1 :=
 (
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre x y )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p x y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> x)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
 ) \/
 (
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre x y )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p x y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> x)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
 ).
 
 Definition swap_int_pair_entail_wit_1_split_goal_spatial :=
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre x y )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p x y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> x)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
 .
 
 Definition swap_int_pair_return_wit_1 :=
 (
-forall (y: Z) (x: Z) (p_pre: Z),
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> y)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> x)
+forall (x: Z) (y: Z) (p: Z) ,
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> y)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> x)
 |--
-  (store_int_pair p_pre y x )
+  (store_int_pair p y x )
 ) \/
 (
-forall (y: Z) (x: Z) (p_pre: Z) (PreH1 : (x <= INT_MAX)) (PreH2 : (y <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (y >= INT_MIN)),
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> y)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> x)
+forall (x: Z) (y: Z) (p: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (y <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (y >= INT_MIN)),
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> y)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> x)
 |--
-  (store_int_pair p_pre y x )
+  (store_int_pair p y x )
 ).
 
 Definition swap_int_pair_return_wit_1_split_goal_spatial :=
-forall (y: Z) (x: Z) (p_pre: Z) (PreH1 : (x <= INT_MAX)) (PreH2 : (y <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (y >= INT_MIN)),
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> y)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> x)
+forall (x: Z) (y: Z) (p: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (y <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (y >= INT_MIN)),
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> y)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> x)
 |--
-  (store_int_pair p_pre y x )
+  (store_int_pair p y x )
 .
 
 Module Type VC_Correct.

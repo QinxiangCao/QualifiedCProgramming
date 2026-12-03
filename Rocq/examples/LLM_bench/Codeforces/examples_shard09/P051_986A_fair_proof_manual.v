@@ -21,13 +21,22 @@ Qed.
 Lemma proof_of_bfs_type_entail_wit_2_split_goal_1 : bfs_type_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec w v) as [->|Hneq].
+  - rewrite Znth_replace_Znth_Same by lia. reflexivity.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH16. lia.
+Qed.
+
+Lemma proof_of_bfs_type_entail_wit_2_split_goal_2 : bfs_type_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_replace_Znth. lia.
 Qed.
 
 Lemma proof_of_bfs_type_entail_wit_2 : bfs_type_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_bfs_type_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_bfs_type_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_bfs_type_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_bfs_type_entail_wit_3_split_goal_1 : bfs_type_entail_wit_3_split_goal_1.
@@ -92,8 +101,8 @@ Qed.
 Lemma proof_of_bfs_type_entail_wit_5_split_goal_1 : bfs_type_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite (BfsInit_head_dist__g2_bfs_init n_pre goods c_pre Q_2 dl_2 v PreH20 ltac:(lia)).
-  apply (BfsInit_BfsBounded__g2_bfs_init n_pre goods c_pre Q_2 dl_2 v);
+  rewrite (BfsInit_head_dist__g2_bfs_init n goods c Q dl v PreH20 ltac:(lia)).
+  apply (BfsInit_BfsBounded__g2_bfs_init n goods c Q dl v);
     [exact PreH20 | lia].
 Qed.
 
@@ -106,8 +115,8 @@ Qed.
 Lemma proof_of_bfs_type_entail_wit_5_split_goal_3 : bfs_type_entail_wit_5_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : v = n_pre + 1) by lia. subst v.
-  exact (proj1 (BfsInit_BfsCore n_pre edges goods c_pre Q_2 dl_2 PreH20)).
+  assert (Hv : v = n + 1) by lia. subst v.
+  exact (proj1 (BfsInit_BfsCore n edges goods c Q dl PreH20)).
 Qed.
 
 Lemma proof_of_bfs_type_entail_wit_5 : bfs_type_entail_wit_5.
@@ -185,12 +194,12 @@ Proof.
   - Goal_apply proof_of_bfs_type_entail_wit_6_split_goal_5.
   - Goal_apply proof_of_bfs_type_entail_wit_6_split_goal_6.
   - Goal_apply proof_of_bfs_type_entail_wit_6_split_goal_7.
-Qed. 
+Qed.
 
 Lemma proof_of_bfs_type_entail_wit_7_split_goal_1 : bfs_type_entail_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (BfsScan_entry n_pre m edges hd nx tlst Q_2 dl_2 u PreH9 ltac:(lia)).
+  apply (BfsScan_entry n m edges hd nx tlst Q dl u PreH9 ltac:(lia)).
 Qed.
 
 Lemma proof_of_bfs_type_entail_wit_7_split_goal_2 : bfs_type_entail_wit_7_split_goal_2.
@@ -201,9 +210,9 @@ Proof.
   destruct Hb as (_ & _ & _ & _ & _ & Hhd & _).
   specialize (Hhd u ltac:(lia)).
   destruct Hhd as [Hh | Hh]; [lia |].
-  assert (Hwr : 1 <= Znth (Znth (u - 1) hd 0) tlst 0 <= n_pre)
+  assert (Hwr : 1 <= Znth (Znth (u - 1) hd 0) tlst 0 <= n)
     by (apply PreH11; lia).
-  pose proof (queue_room_core__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
+  pose proof (queue_room_core__g3_bfs_scan_core n edges goods c Q dl
                 (Znth (Znth (u - 1) hd 0) tlst 0) PreH22 Hwr Hneg) as Hres.
   lia.
 Qed.
@@ -245,29 +254,29 @@ Proof.
   - Goal_apply proof_of_bfs_type_entail_wit_7_split_goal_3.
   - Goal_apply proof_of_bfs_type_entail_wit_7_split_goal_4.
   - Goal_apply proof_of_bfs_type_entail_wit_7_split_goal_5.
-Qed. 
+Qed.
 
 Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_1 : bfs_type_entail_wit_8_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (Hlen : n_pre < Zlength dl_2) by lia.
-  assert (Hu : In u Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (Hlen : n < Zlength dl) by lia.
+  assert (Hu : In u Q).
   { rewrite PreH18. apply In_Znth_Q__g3_bfs_scan_core. lia. }
-  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                  = Znth u dl_2 0)
-    by (exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-                 (Znth e tlst 0) u (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
+  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                  = Znth u dl 0)
+    by (exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+                 (Znth e tlst 0) u (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
 
-  apply (BfsScan_step m edges nx tlst Q_2 dl_2
-           (Q_2 ++ Znth e tlst 0 :: nil)
-           (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2)
+  apply (BfsScan_step m edges nx tlst Q dl
+           (Q ++ Znth e tlst 0 :: nil)
+           (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl)
            u e PreH2 PreH31).
   - intros w0 Hw0. apply In_push__g3_bfs_scan_core. left. exact Hw0.
   - intros w0 Hw0.
-    exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-             (Znth e tlst 0) w0 (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hw0).
+    exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+             (Znth e tlst 0) w0 (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hw0).
   - exact Hufix.
   - apply In_push__g3_bfs_scan_core. right. reflexivity.
   - rewrite Hufix. rewrite Znth_replace_Znth_Same by lia. lia.
@@ -277,16 +286,16 @@ Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_2 : bfs_type_entail_wit_8_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (Hlen : n_pre < Zlength dl_2) by lia.
-  assert (Hu : In u Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (Hlen : n < Zlength dl) by lia.
+  assert (Hu : In u Q).
   { rewrite PreH18. apply In_Znth_Q__g3_bfs_scan_core. lia. }
-  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                  = Znth u dl_2 0)
-    by (exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-                 (Znth e tlst 0) u (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
+  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                  = Znth u dl 0)
+    by (exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+                 (Znth e tlst 0) u (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
 
-  exact (BfsBounded_push__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2 u
+  exact (BfsBounded_push__g3_bfs_scan_core n edges goods c Q dl u
            (Znth e tlst 0) Hlen PreH28 PreH30 Hu Hw PreH1).
 Qed.
 
@@ -294,16 +303,16 @@ Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_3 : bfs_type_entail_wit_8_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (Hlen : n_pre < Zlength dl_2) by lia.
-  assert (Hu : In u Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (Hlen : n < Zlength dl) by lia.
+  assert (Hu : In u Q).
   { rewrite PreH18. apply In_Znth_Q__g3_bfs_scan_core. lia. }
-  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                  = Znth u dl_2 0)
-    by (exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-                 (Znth e tlst 0) u (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
+  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                  = Znth u dl 0)
+    by (exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+                 (Znth e tlst 0) u (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
 
-  exact (BfsExpanded_push__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2 u
+  exact (BfsExpanded_push__g3_bfs_scan_core n edges goods c Q dl u
            (Znth e tlst 0) (qh - 1) Hlen PreH28 PreH29 ltac:(lia) Hw PreH1).
 Qed.
 
@@ -311,14 +320,14 @@ Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_4 : bfs_type_entail_wit_8_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (Hlen : n_pre < Zlength dl_2) by lia.
-  assert (Hu : In u Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (Hlen : n < Zlength dl) by lia.
+  assert (Hu : In u Q).
   { rewrite PreH18. apply In_Znth_Q__g3_bfs_scan_core. lia. }
-  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                  = Znth u dl_2 0)
-    by (exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-                 (Znth e tlst 0) u (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
+  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                  = Znth u dl 0)
+    by (exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+                 (Znth e tlst 0) u (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
 
   assert (Hfrom : 0 <= e < 2 * m /\ ArcFrom edges e = u).
   { pose proof PreH31 as Hs.
@@ -332,20 +341,20 @@ Proof.
   assert (Hedge : In (u, Znth e tlst 0) edges \/ In (Znth e tlst 0, u) edges).
   { apply (proj2 (arc_edge_iff edges m (eq_sym PreH10) u (Znth e tlst 0))).
     exists e. split; [lia | split; [tauto | symmetry; exact Hto]]. }
-  assert (HmrU : MReach n_pre edges goods c_pre u (Znth u dl_2 0)).
+  assert (HmrU : MReach n edges goods c u (Znth u dl 0)).
   { pose proof PreH28 as Hc.
     destruct Hc as (_ & _ & _ & _ & Hreal & _).
     specialize (Hreal (qh - 1) ltac:(lia)).
     rewrite <- PreH18 in Hreal. exact Hreal. }
-  assert (Hmr : MReach n_pre edges goods c_pre (Znth e tlst 0) (Znth u dl_2 0 + 1))
-    by (exact (MReach_step__g3_bfs_scan_core n_pre edges goods c_pre u
-                 (Znth e tlst 0) (Znth u dl_2 0) HmrU Hedge ltac:(lia) Hw)).
-  assert (Hroom : Znth u dl_2 0 + 1 <= Zlength Q_2).
+  assert (Hmr : MReach n edges goods c (Znth e tlst 0) (Znth u dl 0 + 1))
+    by (exact (MReach_step__g3_bfs_scan_core n edges goods c u
+                 (Znth e tlst 0) (Znth u dl 0) HmrU Hedge ltac:(lia) Hw)).
+  assert (Hroom : Znth u dl 0 + 1 <= Zlength Q).
   { pose proof PreH28 as Hc.
     destruct Hc as (_ & _ & _ & _ & _ & _ & Hidx & _).
     specialize (Hidx (qh - 1) ltac:(lia)).
     rewrite <- PreH18 in Hidx. lia. }
-  exact (BfsCore_push__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2 u
+  exact (BfsCore_push__g3_bfs_scan_core n edges goods c Q dl u
            (Znth e tlst 0) Hlen PreH28 PreH30 Hu Hw PreH1 Hroom Hmr).
 Qed.
 
@@ -353,19 +362,19 @@ Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_5 : bfs_type_entail_wit_8_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct H as [Hne Hneg].
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
   pose proof (PreH12 e ltac:(lia)) as He1.
-  assert (Hw1 : 1 <= Znth (Znth e nx 0) tlst 0 <= n_pre) by (apply PreH13; lia).
+  assert (Hw1 : 1 <= Znth (Znth e nx 0) tlst 0 <= n) by (apply PreH13; lia).
   assert (Hdlw : Znth (Znth e tlst 0)
-                   (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                 = Znth u dl_2 0 + 1)
+                   (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                 = Znth u dl 0 + 1)
     by (apply Znth_replace_Znth_Same; lia).
   assert (Hne2 : Znth (Znth e nx 0) tlst 0 <> Znth e tlst 0).
   { intros Heq. rewrite Heq, Hdlw in Hneg. lia. }
-  rewrite (Znth_replace_Znth_Diff 0 dl_2 (Znth e tlst 0)
-             (Znth (Znth e nx 0) tlst 0) (Znth u dl_2 0 + 1)) in Hneg
+  rewrite (Znth_replace_Znth_Diff 0 dl (Znth e tlst 0)
+             (Znth (Znth e nx 0) tlst 0) (Znth u dl 0 + 1)) in Hneg
     by lia.
-  pose proof (queue_room_push__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
+  pose proof (queue_room_push__g3_bfs_scan_core n edges goods c Q dl
                 (Znth e tlst 0) (Znth (Znth e nx 0) tlst 0)
                 PreH28 Hw PreH1 Hw1 Hneg Hne2) as Hres.
   lia.
@@ -401,14 +410,14 @@ Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_10 : bfs_type_entail_wit_8_1_s
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (Hlen : n_pre < Zlength dl_2) by lia.
-  assert (Hu : In u Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (Hlen : n < Zlength dl) by lia.
+  assert (Hu : In u Q).
   { rewrite PreH18. apply In_Znth_Q__g3_bfs_scan_core. lia. }
-  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                  = Znth u dl_2 0)
-    by (exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-                 (Znth e tlst 0) u (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
+  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                  = Znth u dl 0)
+    by (exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+                 (Znth e tlst 0) u (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
 
   rewrite Hufix. lia.
 Qed.
@@ -417,14 +426,14 @@ Lemma proof_of_bfs_type_entail_wit_8_1_split_goal_11 : bfs_type_entail_wit_8_1_s
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (Hlen : n_pre < Zlength dl_2) by lia.
-  assert (Hu : In u Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (Hlen : n < Zlength dl) by lia.
+  assert (Hu : In u Q).
   { rewrite PreH18. apply In_Znth_Q__g3_bfs_scan_core. lia. }
-  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl_2 0 + 1) dl_2) 0
-                  = Znth u dl_2 0)
-    by (exact (dl_push_frame__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
-                 (Znth e tlst 0) u (Znth u dl_2 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
+  assert (Hufix : Znth u (replace_Znth (Znth e tlst 0) (Znth u dl 0 + 1) dl) 0
+                  = Znth u dl 0)
+    by (exact (dl_push_frame__g3_bfs_scan_core n edges goods c Q dl
+                 (Znth e tlst 0) u (Znth u dl 0 + 1) Hlen PreH28 Hw PreH1 Hu)).
 
   rewrite Hufix. lia.
 Qed.
@@ -458,17 +467,17 @@ Proof.
   - Goal_apply proof_of_bfs_type_entail_wit_8_1_split_goal_11.
   - Goal_apply proof_of_bfs_type_entail_wit_8_1_split_goal_12.
   - Goal_apply proof_of_bfs_type_entail_wit_8_1_split_goal_13.
-Qed. 
+Qed.
 
 Lemma proof_of_bfs_type_entail_wit_8_2_split_goal_1 : bfs_type_entail_wit_8_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hw : 1 <= Znth e tlst 0 <= n_pre) by (apply PreH26; exact PreH2).
-  assert (HinQ : In (Znth e tlst 0) Q_2).
+  assert (Hw : 1 <= Znth e tlst 0 <= n) by (apply PreH26; exact PreH2).
+  assert (HinQ : In (Znth e tlst 0) Q).
   { pose proof PreH28 as Hc.
     destruct Hc as (_ & _ & Hmem & _).
     apply (proj2 (Hmem (Znth e tlst 0) Hw)). lia. }
-  apply (BfsScan_step m edges nx tlst Q_2 dl_2 Q_2 dl_2 u e PreH2 PreH31).
+  apply (BfsScan_step m edges nx tlst Q dl Q dl u e PreH2 PreH31).
   - intros w0 Hw0. exact Hw0.
   - intros w0 Hw0. reflexivity.
   - reflexivity.
@@ -482,8 +491,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct H as [Hne Hneg].
   pose proof (PreH12 e ltac:(lia)) as He1.
-  assert (Hw1 : 1 <= Znth (Znth e nx 0) tlst 0 <= n_pre) by (apply PreH13; lia).
-  pose proof (queue_room_core__g3_bfs_scan_core n_pre edges goods c_pre Q_2 dl_2
+  assert (Hw1 : 1 <= Znth (Znth e nx 0) tlst 0 <= n) by (apply PreH13; lia).
+  pose proof (queue_room_core__g3_bfs_scan_core n edges goods c Q dl
                 (Znth (Znth e nx 0) tlst 0) PreH28 Hw1 Hneg) as Hres.
   lia.
 Qed.
@@ -516,7 +525,7 @@ Proof.
   - Goal_apply proof_of_bfs_type_entail_wit_8_2_split_goal_3.
   - Goal_apply proof_of_bfs_type_entail_wit_8_2_split_goal_4.
   - Goal_apply proof_of_bfs_type_entail_wit_8_2_split_goal_5.
-Qed. 
+Qed.
 
 Lemma proof_of_bfs_type_entail_wit_9_split_goal_1 : bfs_type_entail_wit_9_split_goal_1.
 Proof.
@@ -534,7 +543,7 @@ Lemma proof_of_bfs_type_entail_wit_9_split_goal_2 : bfs_type_entail_wit_9_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst e.
-  apply (BfsScan_expand n_pre m edges hd nx tlst Q_2 dl_2 qh u).
+  apply (BfsScan_expand n m edges hd nx tlst Q dl qh u).
   - lia.
   - exact PreH10.
   - lia.
@@ -554,7 +563,7 @@ Lemma proof_of_bfs_type_return_wit_1_split_goal_1 : bfs_type_return_wit_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  apply (BfsCore_expanded_result n_pre edges goods c_pre Q dl).
+  apply (BfsCore_expanded_result n edges goods c Q dl).
   - lia.
   - exact PreH18.
   - replace (Zlength Q) with qh by lia.
@@ -565,9 +574,9 @@ Lemma proof_of_bfs_type_return_wit_1_split_goal_spatial : bfs_type_return_wit_1_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply_l_atomic (IntArray.seg_to_undef_seg (&( "queue_" )) 0 qt Q).
-  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "queue_" )) 0 qt n_pre ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "queue_" )) 0 qt n ltac:(lia)).
   rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r.
-  cancel (IntArray.undef_full (&( "queue_" )) n_pre).
+  cancel (IntArray.undef_full (&( "queue_" )) n).
 Qed.
 
 Lemma proof_of_bfs_type_return_wit_1 : bfs_type_return_wit_1.
@@ -581,11 +590,11 @@ Lemma proof_of_solver_safety_wit_29_split_goal_1 : solver_safety_wit_29_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hs : 0 <= ZSum (sublist 0 i l1) <= i * (n_pre - 1)).
+  assert (Hs : 0 <= ZSum (sublist 0 i l1) <= i * (n - 1)).
   { apply ZSum_sublist_bound__g7_fair_sum; try lia.
     intros j Hj. apply PreH35. lia. }
-  assert (He : 0 <= Znth i l1 0 <= n_pre - 1) by (apply PreH35; lia).
-  assert (Hb : i * (n_pre - 1) <= 100 * 100000) by nia.
+  assert (He : 0 <= Znth i l1 0 <= n - 1) by (apply PreH35; lia).
+  assert (Hb : i * (n - 1) <= 100 * 100000) by nia.
   lia.
 Qed.
 
@@ -593,10 +602,10 @@ Lemma proof_of_solver_safety_wit_29_split_goal_2 : solver_safety_wit_29_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hs : 0 <= ZSum (sublist 0 i l1) <= i * (n_pre - 1)).
+  assert (Hs : 0 <= ZSum (sublist 0 i l1) <= i * (n - 1)).
   { apply ZSum_sublist_bound__g7_fair_sum; try lia.
     intros j Hj. apply PreH35. lia. }
-  assert (He : 0 <= Znth i l1 0 <= n_pre - 1) by (apply PreH35; lia).
+  assert (He : 0 <= Znth i l1 0 <= n - 1) by (apply PreH35; lia).
   lia.
 Qed.
 
@@ -610,37 +619,29 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH18; tauto.
+  all: (exfalso; lia).
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (exfalso; lia).
+  LLM_pre_process ltac:(rewrite Zlength_nil; lia).
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(rewrite Zlength_nil; lia).
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  apply PreH11. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH16; tauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_5 : solver_entail_wit_1_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH11; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_6 : solver_entail_wit_1_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH10; tauto.
-Qed.
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -648,12 +649,18 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  destruct (Z_lt_ge_dec j (v-1)).
+  - rewrite app_Znth1 by lia. apply PreH21. lia.
+  - assert (j=v-1) by lia. subst j. rewrite app_Znth2 by lia.
+    rewrite PreH20, Z.sub_diag, Znth0_cons. reflexivity.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
 Qed.
@@ -662,19 +669,20 @@ Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : v = n_pre + 1) by lia. subst v.
-  Exists (@nil Z) (@nil Z) hd0.
+  assert (Hv : v = n + 1) by lia. subst v.
+  Exists hd0 (@nil Z) (@nil Z).
   replace (2 * 0) with 0 by lia.
-  rewrite (IntArray.undef_seg_empty (&( "head_")) (n_pre+1)).
+  rewrite (IntArray.undef_seg_empty (&( "head_")) (n+1)).
   rewrite (IntArray.seg_empty (&( "nxt_")) 0 0).
   rewrite (IntArray.seg_empty (&( "to_")) 0 0).
-  sep_apply (IntArray.undef_full_to_undef_seg (&( "nxt_")) (2*m_pre)).
-  sep_apply (IntArray.undef_full_to_undef_seg (&( "to_")) (2*m_pre)).
+  sep_apply (IntArray.undef_full_to_undef_seg (&( "nxt_")) (2*m)).
+  sep_apply (IntArray.undef_full_to_undef_seg (&( "to_")) (2*m)).
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -707,53 +715,53 @@ Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH20 PreH1) as Hrng.
-  assert (Hidx : Znth i_4 tree_edges __default__Prod_Z_Z = Znth i_4 tree_edges (0, 0))
+  assert (Hidx : Znth i tree_edges inhabitant = Znth i tree_edges (0, 0))
     by (apply Znth_indep; lia).
-  destruct (PreH17 i_4 ltac:(lia)) as [Heu Hev].
+  destruct (PreH17 i ltac:(lia)) as [Heu Hev].
   rewrite Hidx in Heu, Hev.
-  pose proof (PreH12 i_4 ltac:(lia)) as Hbnd.
+  pose proof (PreH12 i ltac:(lia)) as Hbnd.
   rewrite Hidx in Hbnd. destruct Hbnd as [_ Hne].
-  assert (Hdiff : Znth i_4 edge_u 0 - 1 <> Znth i_4 edge_v 0 - 1) by (rewrite Heu, Hev; lia).
-  assert (Hlen1 : Zlength (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) = n_pre)
+  assert (Hdiff : Znth i edge_u 0 - 1 <> Znth i edge_v 0 - 1) by (rewrite Heu, Hev; lia).
+  assert (Hlen1 : Zlength (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) = n)
     by (rewrite Zlength_replace_Znth; lia).
-  assert (Hlen2 : Zlength (replace_Znth (Znth i_4 edge_v 0 - 1) (2 * i_4 + 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2)) = n_pre)
+  assert (Hlen2 : Zlength (replace_Znth (Znth i edge_v 0 - 1) (2 * i + 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd)) = n)
     by (rewrite Zlength_replace_Znth; lia).
-  assert (Hbmid : Znth (Znth i_4 edge_v 0 - 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) 0 = Znth (Znth i_4 edge_v 0 - 1) hd_2 0).
-  { apply (Znth_replace_Znth_Diff 0 hd_2 (Znth i_4 edge_u 0 - 1) (Znth i_4 edge_v 0 - 1) (2 * i_4)); lia. }
-  assert (Hhdu : Znth (Znth i_4 edge_u 0 - 1) (replace_Znth (Znth i_4 edge_v 0 - 1) (2 * i_4 + 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2)) 0 = 2 * i_4).
-  { rewrite (Znth_replace_Znth_Diff 0 (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) (Znth i_4 edge_v 0 - 1) (Znth i_4 edge_u 0 - 1) (2 * i_4 + 1))
+  assert (Hbmid : Znth (Znth i edge_v 0 - 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) 0 = Znth (Znth i edge_v 0 - 1) hd 0).
+  { apply (Znth_replace_Znth_Diff 0 hd (Znth i edge_u 0 - 1) (Znth i edge_v 0 - 1) (2 * i)); lia. }
+  assert (Hhdu : Znth (Znth i edge_u 0 - 1) (replace_Znth (Znth i edge_v 0 - 1) (2 * i + 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd)) 0 = 2 * i).
+  { rewrite (Znth_replace_Znth_Diff 0 (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) (Znth i edge_v 0 - 1) (Znth i edge_u 0 - 1) (2 * i + 1))
        by lia.
      apply Znth_replace_Znth_Same. lia. }
-  assert (Hhdv : Znth (Znth i_4 edge_v 0 - 1) (replace_Znth (Znth i_4 edge_v 0 - 1) (2 * i_4 + 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2)) 0 = 2 * i_4 + 1).
+  assert (Hhdv : Znth (Znth i edge_v 0 - 1) (replace_Znth (Znth i edge_v 0 - 1) (2 * i + 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd)) 0 = 2 * i + 1).
   { apply Znth_replace_Znth_Same. lia. }
-  assert (Hhdo : forall x, 1 <= x <= n_pre -> x <> Znth i_4 edge_u 0 -> x <> Znth i_4 edge_v 0 ->
-            Znth (x - 1) (replace_Znth (Znth i_4 edge_v 0 - 1) (2 * i_4 + 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2)) 0 = Znth (x - 1) hd_2 0).
+  assert (Hhdo : forall x, 1 <= x <= n -> x <> Znth i edge_u 0 -> x <> Znth i edge_v 0 ->
+            Znth (x - 1) (replace_Znth (Znth i edge_v 0 - 1) (2 * i + 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd)) 0 = Znth (x - 1) hd 0).
   { intros x Hx Hxu Hxv.
-     rewrite (Znth_replace_Znth_Diff 0 (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) (Znth i_4 edge_v 0 - 1) (x - 1) (2 * i_4 + 1))
+     rewrite (Znth_replace_Znth_Diff 0 (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) (Znth i edge_v 0 - 1) (x - 1) (2 * i + 1))
        by lia.
-     apply (Znth_replace_Znth_Diff 0 hd_2 (Znth i_4 edge_u 0 - 1) (x - 1) (2 * i_4)); lia. }
-  assert (HAB : AdjBuild n_pre (i_4 + 1) tree_edges (replace_Znth (Znth i_4 edge_v 0 - 1) (2 * i_4 + 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2)) ((nx_2 ++ (Znth (Znth i_4 edge_u 0 - 1) hd_2 0 :: nil)) ++ (Znth (Znth i_4 edge_v 0 - 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) 0 :: nil)) ((tlst_2 ++ (Znth i_4 edge_v 0 :: nil)) ++ (Znth i_4 edge_u 0 :: nil))).
-  { apply AdjBuild_insert__g1_adjacency_build with (hd := hd_2); try lia.
+     apply (Znth_replace_Znth_Diff 0 hd (Znth i edge_u 0 - 1) (x - 1) (2 * i)); lia. }
+  assert (HAB : AdjBuild n (i + 1) tree_edges (replace_Znth (Znth i edge_v 0 - 1) (2 * i + 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd)) ((nx ++ (Znth (Znth i edge_u 0 - 1) hd 0 :: nil)) ++ (Znth (Znth i edge_v 0 - 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) 0 :: nil)) ((tlst ++ (Znth i edge_v 0 :: nil)) ++ (Znth i edge_u 0 :: nil))).
+  { apply AdjBuild_insert__g1_adjacency_build with (hd := hd); try lia.
      - exact PreH24.
      - exact Hhdo. }
-  assert (HNX : NxtRange (i_4 + 1) ((nx_2 ++ (Znth (Znth i_4 edge_u 0 - 1) hd_2 0 :: nil)) ++ (Znth (Znth i_4 edge_v 0 - 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) 0 :: nil))).
+  assert (HNX : NxtRange (i + 1) ((nx ++ (Znth (Znth i edge_u 0 - 1) hd 0 :: nil)) ++ (Znth (Znth i edge_v 0 - 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) 0 :: nil))).
   { unfold NxtRange. intros j Hj.
      pose proof HAB as HB'. unfold AdjBuild in HB'.
      destruct HB' as [_ [_ [_ [_ [Hr _]]]]].
      destruct (Hr j Hj); lia. }
-  assert (HTL : ArcToRange n_pre (i_4 + 1) ((tlst_2 ++ (Znth i_4 edge_v 0 :: nil)) ++ (Znth i_4 edge_u 0 :: nil))).
+  assert (HTL : ArcToRange n (i + 1) ((tlst ++ (Znth i edge_v 0 :: nil)) ++ (Znth i edge_u 0 :: nil))).
   { unfold ArcToRange. intros j Hj.
-     destruct (Z.lt_ge_cases j (2 * i_4)) as [Hlt | Hge].
+     destruct (Z.lt_ge_cases j (2 * i)) as [Hlt | Hge].
      - rewrite app2_Znth_lt__g1_adjacency_build by lia.
        apply PreH26. lia.
-     - destruct (Z.eq_dec j (2 * i_4)) as [He | He].
-       + subst j. replace (2 * i_4) with (Zlength tlst_2) by lia.
+     - destruct (Z.eq_dec j (2 * i)) as [He | He].
+       + subst j. replace (2 * i) with (Zlength tlst) by lia.
          rewrite app2_Znth_fst__g1_adjacency_build. lia.
-       + assert (Hj1 : j = 2 * i_4 + 1) by lia. subst j.
-         replace (2 * i_4 + 1) with (Zlength tlst_2 + 1) by lia.
+       + assert (Hj1 : j = 2 * i + 1) by lia. subst j.
+         replace (2 * i + 1) with (Zlength tlst + 1) by lia.
          rewrite app2_Znth_snd__g1_adjacency_build. lia. }
-  Exists ((tlst_2 ++ (Znth i_4 edge_v 0 :: nil)) ++ (Znth i_4 edge_u 0 :: nil)) ((nx_2 ++ (Znth (Znth i_4 edge_u 0 - 1) hd_2 0 :: nil)) ++ (Znth (Znth i_4 edge_v 0 - 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2) 0 :: nil)) (replace_Znth (Znth i_4 edge_v 0 - 1) (2 * i_4 + 1) (replace_Znth (Znth i_4 edge_u 0 - 1) (2 * i_4) hd_2)).
-  replace (2 * i_4 + 1 + 1) with (2 * (i_4 + 1)) by lia.
+  Exists (replace_Znth (Znth i edge_v 0 - 1) (2 * i + 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd)) ((nx ++ (Znth (Znth i edge_u 0 - 1) hd 0 :: nil)) ++ (Znth (Znth i edge_v 0 - 1) (replace_Znth (Znth i edge_u 0 - 1) (2 * i) hd) 0 :: nil)) ((tlst ++ (Znth i edge_v 0 :: nil)) ++ (Znth i edge_u 0 :: nil)).
+  replace (2 * i + 1 + 1) with (2 * (i + 1)) by lia.
   split_pure_spatial.
   - repeat progress cancel.
   - split_pures.
@@ -763,8 +771,8 @@ Proof.
     all: try (rewrite !Zlength_replace_Znth; lia).
     all: try (rewrite !Zlength_app_cons; lia).
     intros Hlt.
-    destruct (PreH17 (i_4 + 1) ltac:(lia)) as [Hu1 Hv1].
-    pose proof (PreH12 (i_4 + 1) ltac:(lia)) as Hb1.
+    destruct (PreH17 (i + 1) ltac:(lia)) as [Hu1 Hv1].
+    pose proof (PreH12 (i + 1) ltac:(lia)) as Hb1.
     rewrite Hu1, Hv1. lia.
 Qed.
 
@@ -777,44 +785,34 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH28; tauto.
+  all: (replace m with i by lia; exact PreH26).
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_3 : solver_entail_wit_5_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: (replace m_pre with i_7 by lia; exact PreH26).
+  all: (replace m with i by lia; exact PreH25).
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_4 : solver_entail_wit_5_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: (replace m_pre with i_7 by lia; exact PreH25).
+  all: (replace m with i by lia; exact PreH24).
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_5 : solver_entail_wit_5_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (replace m_pre with i_7 by lia; exact PreH24).
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_6 : solver_entail_wit_5_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH17; tauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_7 : solver_entail_wit_5_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH12; tauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_8 : solver_entail_wit_5_split_goal_8.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH11; tauto.
-Qed.
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
@@ -823,22 +821,18 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_7.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_8.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists rows_2 tlst_2 nx_2 hd_2.
-  rewrite (Znth_indep__g5_dist_rows rows_2 c __default__List_Z nil) by lia.
+  Exists hd nx tlst rows.
+  rewrite (Znth_indep__g5_dist_rows rows c inhabitant nil) by lia.
   assert (Haddr : ( &( "dist_" ) ) + c * (100005 * sizeof(INT)) + 0 * sizeof(INT)
                   = IntArray2.row_addr ( &( "dist_" ) ) 100005 c).
   { unfold IntArray2.row_addr. ring. }
   rewrite Haddr.
-  sep_apply (IntArray2.full_split_to_missing_i ( &( "dist_" ) ) c 105 100005 rows_2).
+  sep_apply (IntArray2.full_split_to_missing_i ( &( "dist_" ) ) c 105 100005 rows).
   2: lia.
   change IntArray2.ElemArray.full with IntArray.full.
   split_pure_spatial.
@@ -853,22 +847,22 @@ Proof.
                   = IntArray2.row_addr ( &( "dist_" ) ) 100005 c).
   { unfold IntArray2.row_addr. ring. }
   rewrite Haddr.
-  Exists (replace_Znth c dist_after rows_2) tlst_2 nx_2 hd_2.
+  Exists hd nx tlst (replace_Znth c dist_after rows).
   change IntArray.full with IntArray2.ElemArray.full.
-  sep_apply (IntArray2.missing_i_merge_to_full ( &( "dist_" ) ) c 105 100005 rows_2 dist_after).
+  sep_apply (IntArray2.missing_i_merge_to_full ( &( "dist_" ) ) c 105 100005 rows dist_after).
   2: lia.
   assert (Hrow : forall cc : Z, 0 <= cc < 105 ->
-            Zlength (Znth cc (replace_Znth c dist_after rows_2) __default__List_Z) = 100005).
+            Zlength (Znth cc (replace_Znth c dist_after rows) inhabitant) = 100005).
   { intros cc Hcc. destruct (Z.eq_dec cc c) as [Heq | Hne].
     - subst cc. rewrite Znth_replace_Znth_Same by lia. exact PreH1.
     - rewrite Znth_replace_Znth_Diff by lia. apply PreH28. lia. }
-  assert (Hbfs : BfsRows n_pre tree_edges goods (replace_Znth c dist_after rows_2) (c + 1)).
+  assert (Hbfs : BfsRows n tree_edges goods (replace_Znth c dist_after rows) (c + 1)).
   { unfold BfsRows. intros c2 v Hc2 Hv. destruct (Z.eq_dec c2 c) as [Heq | Hne].
     - subst c2. rewrite Znth_replace_Znth_Same by lia.
-      apply (BfsRowResult_total k_pre s_pre n_pre tree_edges goods c dist_after v);
+      apply (BfsRowResult_total k s n tree_edges goods c dist_after v);
         [ exact PreH3 | exact PreH14 | lia | lia | exact PreH2 ].
     - rewrite Znth_replace_Znth_Diff by lia. apply PreH29; lia. }
-  assert (Hlen : Zlength (replace_Znth c dist_after rows_2) = 105).
+  assert (Hlen : Zlength (replace_Znth c dist_after rows) = 105).
   { rewrite Zlength_replace_Znth. exact PreH27. }
   split_pure_spatial.
   - cancel.
@@ -884,39 +878,27 @@ Qed.
 Lemma proof_of_solver_entail_wit_8_split_goal_2 : solver_entail_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: replace (k_pre + 1) with c by lia.
+  all: replace (k + 1) with c by lia.
   all: exact PreH28.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_split_goal_3 : solver_entail_wit_8_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: exact PreH27.
-Qed.
-
-Lemma proof_of_solver_entail_wit_8_split_goal_4 : solver_entail_wit_8_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
   all: reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_5 : solver_entail_wit_8_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH17; assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_6 : solver_entail_wit_8_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH12; assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_7 : solver_entail_wit_8_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH11; assumption.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
@@ -924,18 +906,14 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (@nil Z) rows_2 tlst_2 nx_2 hd_2 out_2.
+  Exists hd nx tlst rows out (@nil Z).
   replace (1 - 1) with 0 by lia.
-  sep_apply (IntArray.undef_full_to_undef_seg ( &( "tmp_" ) ) k_pre).
+  sep_apply (IntArray.undef_full_to_undef_seg ( &( "tmp_" ) ) k).
   rewrite (IntArray.seg_empty ( &( "tmp_" ) ) 0 0).
   split_pure_spatial.
   - cancel.
@@ -947,10 +925,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (@nil Z) rows_2 tlst_2 nx_2 hd_2 out_2.
+  Exists hd nx tlst rows out (@nil Z).
   replace (1 - 1) with 0 by lia.
-  sep_apply (IntArray.full_to_undef_full ( &( "tmp_" ) ) k_pre tmpl).
-  sep_apply (IntArray.undef_full_to_undef_seg ( &( "tmp_" ) ) k_pre).
+  sep_apply (IntArray.full_to_undef_full ( &( "tmp_" ) ) k tmpl).
+  sep_apply (IntArray.undef_full_to_undef_seg ( &( "tmp_" ) ) k).
   rewrite (IntArray.seg_empty ( &( "tmp_" ) ) 0 0).
   split_pure_spatial.
   - cancel.
@@ -962,17 +940,16 @@ Qed.
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (tp_2 ++ ((Znth v (Znth c rows_2 __default__List_Z) 0) :: nil))
-         rows_2 tlst_2 nx_2 hd_2 out_2.
-  assert (Hdef : Znth c rows_2 __default__List_Z = Znth c rows_2 nil).
+  Exists hd nx tlst rows out (tp ++ ((Znth v (Znth c rows inhabitant) 0) :: nil)).
+  assert (Hdef : Znth c rows inhabitant = Znth c rows nil).
   { apply Znth_indep__g6_tmp_prefix. lia. }
-  assert (Hrow : (0 <= Znth v (Znth c rows_2 nil) 0 <= n_pre - 1) /\
-                 (BfsDist n_pre tree_edges goods c v (Znth v (Znth c rows_2 nil) 0))).
+  assert (Hrow : (0 <= Znth v (Znth c rows nil) 0 <= n - 1) /\
+                 (BfsDist n tree_edges goods c v (Znth v (Znth c rows nil) 0))).
   { apply PreH28; lia. }
-  assert (Hlen : Zlength (tp_2 ++ ((Znth v (Znth c rows_2 __default__List_Z) 0) :: nil)) = c).
+  assert (Hlen : Zlength (tp ++ ((Znth v (Znth c rows inhabitant) 0) :: nil)) = c).
   { rewrite Zlength_app, Zlength_cons, Zlength_nil. lia. }
-  assert (Htmp : TmpPrefix n_pre tree_edges goods v
-                   (tp_2 ++ ((Znth v (Znth c rows_2 __default__List_Z) 0) :: nil)) c).
+  assert (Htmp : TmpPrefix n tree_edges goods v
+                   (tp ++ ((Znth v (Znth c rows inhabitant) 0) :: nil)) c).
   { unfold TmpPrefix. intros j Hj.
     destruct (Z_lt_dec j (c - 1)) as [Hlt | Hge].
     - rewrite Znth_app_left__g6_tmp_prefix by lia.
@@ -994,14 +971,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_11 : solver_entail_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists tp_2 rows_2 tlst_2 nx_2 hd_2 out_2.
-  assert (Hc : c - 1 = k_pre) by lia.
+  Exists hd nx tlst rows out tp.
+  assert (Hc : c - 1 = k) by lia.
   rewrite Hc in PreH30, PreH31 |- *.
-  rewrite (IntArray.undef_seg_empty ( &( "tmp_" ) ) k_pre).
-  assert (Hfull : IntArray.seg ( &( "tmp_" ) ) 0 k_pre tp_2
-                  |-- IntArray.full (( &( "tmp_" ) ) + 0 * sizeof(INT)) k_pre tp_2).
-  { pose proof (IntArray.seg_to_full ( &( "tmp_" ) ) 0 k_pre tp_2) as Hsf.
-    replace (k_pre - 0) with k_pre in Hsf by lia.
+  rewrite (IntArray.undef_seg_empty ( &( "tmp_" ) ) k).
+  assert (Hfull : IntArray.seg ( &( "tmp_" ) ) 0 k tp
+                  |-- IntArray.full (( &( "tmp_" ) ) + 0 * sizeof(INT)) k tp).
+  { pose proof (IntArray.seg_to_full ( &( "tmp_" ) ) 0 k tp) as Hsf.
+    replace (k - 0) with k in Hsf by lia.
     exact Hsf. }
   sep_apply Hfull.
   split_pure_spatial.
@@ -1014,19 +991,19 @@ Lemma proof_of_solver_entail_wit_12 : solver_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace ((&( "tmp_")) + 0 * sizeof ( INT )) with (&( "tmp_")) by lia.
-  prop_apply_p (IntArray.full_Zlength (&( "tmp_")) k_pre l1_2).
+  prop_apply_p (IntArray.full_Zlength (&( "tmp_")) k l1).
   Intros_p Hl1len.
   assert (Htp := PreH29). unfold TmpPrefix in Htp.
-  assert (Hlen : Zlength tp = k_pre)
-    by (rewrite (perm_Zlength tp l1_2 PreH1); lia).
-  assert (Hbnd : forall j, 0 <= j < k_pre -> 0 <= Znth j l1_2 0 <= n_pre - 1).
+  assert (Hlen : Zlength tp = k)
+    by (rewrite (perm_Zlength tp l1 PreH1); lia).
+  assert (Hbnd : forall j, 0 <= j < k -> 0 <= Znth j l1 0 <= n - 1).
   { intros j Hj.
-    apply (Permutation_bound__g7_fair_sum tp l1_2 0 (n_pre - 1) PreH1).
+    apply (Permutation_bound__g7_fair_sum tp l1 0 (n - 1) PreH1).
     - intros j2 Hj2. apply (proj1 (Htp j2 ltac:(lia))).
     - lia. }
-  Exists tp l1_2 rows_2 tlst_2 nx_2 hd_2 out_2.
+  Exists hd nx tlst rows out l1 tp.
   split_pure_spatial.
-  - cancel (IntArray.full (&( "tmp_")) k_pre l1_2). cancel.
+  - cancel (IntArray.full (&( "tmp_")) k l1). cancel.
   - split_pures; dump_pre_spatial;
       try assumption; try lia; try reflexivity.
 Qed.
@@ -1034,11 +1011,11 @@ Qed.
 Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hstep : sum + Znth i_4 l1_2 0 = ZSum (sublist 0 (i_4 + 1) l1_2)).
+  assert (Hstep : sum + Znth i l1 0 = ZSum (sublist 0 (i + 1) l1)).
   { rewrite ZSum_sublist_succ__g7_fair_sum by lia. lia. }
-  Exists tp0_2 l1_2 rows_2 tlst_2 nx_2 hd_2 out_2.
+  Exists hd nx tlst rows out l1 tp0.
   split_pure_spatial.
-  - cancel (IntArray.full (&( "tmp_")) k_pre l1_2). cancel.
+  - cancel (IntArray.full (&( "tmp_")) k l1). cancel.
   - split_pures; dump_pre_spatial;
       try assumption; try lia; try reflexivity.
 Qed.
@@ -1046,15 +1023,15 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_split_goal_1 : solver_entail_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i_10 = s_pre) by lia. subst i_10.
+  assert (Hi : i = s) by lia. subst i.
   unfold OutPrefix. intros i2 Hi2.
   destruct (Z.eq_dec i2 (v - 1)) as [He | Hne].
   - subst i2. rewrite app_Znth2 by lia.
-    replace (v - 1 - Zlength out_3) with 0 by lia.
+    replace (v - 1 - Zlength out) with 0 by lia.
     replace (Znth 0 (cons sum nil) 0) with sum by reflexivity.
     replace (v - 1 + 1) with v by lia.
     rewrite PreH36.
-    apply (fair_cost_min n_pre s_pre k_pre tree_edges goods v tp0 l1);
+    apply (fair_cost_min n s k tree_edges goods v tp0 l1);
       try assumption; try lia.
     + intros j Hj. apply (proj2 ((fun H => H) PreH33 j Hj)).
   - rewrite app_Znth1 by lia. apply PreH29. lia.
@@ -1063,54 +1040,38 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_split_goal_2 : solver_entail_wit_14_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_entail_wit_14_split_goal_3 : solver_entail_wit_14_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_split_goal_4 : solver_entail_wit_14_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH17; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_14_split_goal_5 : solver_entail_wit_14_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH12; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_14_split_goal_6 : solver_entail_wit_14_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH11; lia.
-Qed.
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14 : solver_entail_wit_14.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_14_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_14_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_14_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_14_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_14_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_14_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : v = n_pre + 1) by lia. subst v.
-  replace (n_pre + 1 - 1) with n_pre in PreH27 by lia.
-  assert (HSpec : Spec k_pre s_pre tree_edges goods out_2).
-  { apply (OutPrefix_Spec n_pre s_pre k_pre tree_edges goods out_2);
+  assert (Hv : v = n + 1) by lia. subst v.
+  replace (n + 1 - 1) with n in PreH27 by lia.
+  assert (HSpec : Spec k s tree_edges goods out).
+  { apply (OutPrefix_Spec n s k tree_edges goods out);
       try lia. exact PreH27. }
-  rewrite (Int64Array.undef_seg_empty cost_pre (n_pre + 1)).
-  Exists tmpl tlst nx hd rows out_2.
+  rewrite (Int64Array.undef_seg_empty cost (n + 1)).
+  Exists out hd nx tlst tmpl rows.
   split_pure_spatial.
-  - cancel (IntArray.seg a_pre 1 (n_pre + 1) goods). cancel.
+  - cancel (IntArray.seg a 1 (n + 1) goods). cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
-Qed. 
+Qed.
+

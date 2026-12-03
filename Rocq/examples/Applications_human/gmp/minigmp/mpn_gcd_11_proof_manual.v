@@ -24,7 +24,7 @@ Local Open Scope sac.
 Lemma proof_of_gmp_ctz_return_wit_1 : gmp_ctz_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  destruct (gmp_ctz_from_lowbit_clz x_pre retval PreH5 PreH1 PreH2 PreH3 PreH4)
+  destruct (gmp_ctz_from_lowbit_clz x retval PreH5 PreH1 PreH2 PreH3 PreH4)
     as [odd [Hret0 [Hret32 [Hoddpos [Hoddmod Hx]]]]].
   Exists odd.
   split_pure_spatial.
@@ -40,7 +40,7 @@ Qed.
 Lemma proof_of_gmp_ctz_partial_solve_wit_1_pure : gmp_ctz_partial_solve_wit_1_pure.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_lowbit_pos_bound x_pre PreH1) as [Hpos Hle].
+  pose proof (gmp_lowbit_pos_bound x PreH1) as [Hpos Hle].
   split_pures; dump_pre_spatial.
   - lia.
   - exact Hpos.
@@ -52,10 +52,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
-  rewrite (Z.gcd_comm (Z.shiftr v_pre retval) (Z.shiftr u_pre retval)).
+  rewrite (Z.gcd_comm (Z.shiftr v retval) (Z.shiftr u retval)).
   exact Hgcd.
 Qed.
 
@@ -65,7 +65,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_shifted_odd_r u_pre v_pre odd retval
+  pose proof (gmp_lor_shifted_odd_r u v odd retval
     PreH2 Hoddmod PreH6 PreH1) as Hv_odd.
   exact Hv_odd.
 Qed.
@@ -76,7 +76,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hu_le.
@@ -88,7 +88,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hu_pos.
@@ -100,7 +100,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hv_le.
@@ -112,7 +112,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hv_pos.
@@ -135,7 +135,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hgcd.
@@ -147,7 +147,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hv_le.
@@ -159,7 +159,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hv_pos.
@@ -171,7 +171,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hu_le.
@@ -183,7 +183,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hoddmod : odd mod 2 = 1)
     by (apply gmp_rem1_to_mod1; [lia | exact PreH5]).
-  pose proof (gmp_lor_ctz_prepare u_pre v_pre odd retval 4294967295
+  pose proof (gmp_lor_ctz_prepare u v odd retval 4294967295
     PreH9 PreH10 PreH11 PreH12 PreH8 PreH7 PreH2 Hoddmod PreH6)
     as [Hu_pos [Hu_le [Hv_pos [Hv_le Hgcd]]]].
   exact Hu_pos.
@@ -203,7 +203,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_2_split_goal_1 :
   mpn_gcd_11_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_gcd_shiftr1_even_r u v PreH8 PreH10 PreH12 PreH1) as Hg.
+  pose proof (gmp_gcd_shiftr1_even_r u_2 v_2 PreH8 PreH10 PreH12 PreH1) as Hg.
   rewrite <- Hg in PreH13.
   exact PreH13.
 Qed.
@@ -212,7 +212,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_2_split_goal_2 :
   mpn_gcd_11_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_shiftr1_even_pos_bound v 4294967295 PreH10 PreH11 PreH1)
+  pose proof (gmp_shiftr1_even_pos_bound v_2 4294967295 PreH10 PreH11 PreH1)
     as [Hv_pos Hv_le].
   exact Hv_le.
 Qed.
@@ -221,7 +221,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_2_split_goal_3 :
   mpn_gcd_11_entail_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_shiftr1_even_pos_bound v 4294967295 PreH10 PreH11 PreH1)
+  pose proof (gmp_shiftr1_even_pos_bound v_2 4294967295 PreH10 PreH11 PreH1)
     as [Hv_pos Hv_le].
   exact Hv_pos.
 Qed.
@@ -238,7 +238,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_4_split_goal_1 :
   mpn_gcd_11_entail_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_gcd_shiftr1_even_l u v PreH8 PreH10 PreH1 PreH12) as Hg.
+  pose proof (gmp_gcd_shiftr1_even_l u_2 v_2 PreH8 PreH10 PreH1 PreH12) as Hg.
   rewrite <- Hg in PreH13.
   exact PreH13.
 Qed.
@@ -247,7 +247,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_4_split_goal_2 :
   mpn_gcd_11_entail_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_shiftr1_even_pos_bound u 4294967295 PreH8 PreH9 PreH1)
+  pose proof (gmp_shiftr1_even_pos_bound u_2 4294967295 PreH8 PreH9 PreH1)
     as [Hu_pos Hu_le].
   exact Hu_le.
 Qed.
@@ -256,7 +256,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_4_split_goal_3 :
   mpn_gcd_11_entail_wit_4_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_shiftr1_even_pos_bound u 4294967295 PreH8 PreH9 PreH1)
+  pose proof (gmp_shiftr1_even_pos_bound u_2 4294967295 PreH8 PreH9 PreH1)
     as [Hu_pos Hu_le].
   exact Hu_pos.
 Qed.
@@ -273,7 +273,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_5_split_goal_1 :
   mpn_gcd_11_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_gcd_sub_odd_shiftr_l u v PreH1 PreH11 PreH13 PreH14) as Hg.
+  pose proof (gmp_gcd_sub_odd_shiftr_l u_2 v_2 PreH1 PreH11 PreH13 PreH14) as Hg.
   rewrite <- Hg in PreH15.
   exact PreH15.
 Qed.
@@ -282,9 +282,9 @@ Lemma proof_of_mpn_gcd_11_entail_wit_5_split_goal_2 :
   mpn_gcd_11_entail_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_odd_sub_even_land u v ltac:(lia) PreH9 PreH11 PreH13 PreH14)
+  pose proof (gmp_odd_sub_even_land u_2 v_2 ltac:(lia) PreH9 PreH11 PreH13 PreH14)
     as Hdiff_even.
-  pose proof (gmp_shiftr1_even_pos_bound (u - v) 4294967295
+  pose proof (gmp_shiftr1_even_pos_bound (u_2 - v_2) 4294967295
     ltac:(lia) ltac:(lia) Hdiff_even) as [Hdiff_pos Hdiff_le].
   exact Hdiff_le.
 Qed.
@@ -293,9 +293,9 @@ Lemma proof_of_mpn_gcd_11_entail_wit_5_split_goal_3 :
   mpn_gcd_11_entail_wit_5_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_odd_sub_even_land u v ltac:(lia) PreH9 PreH11 PreH13 PreH14)
+  pose proof (gmp_odd_sub_even_land u_2 v_2 ltac:(lia) PreH9 PreH11 PreH13 PreH14)
     as Hdiff_even.
-  pose proof (gmp_shiftr1_even_pos_bound (u - v) 4294967295
+  pose proof (gmp_shiftr1_even_pos_bound (u_2 - v_2) 4294967295
     ltac:(lia) ltac:(lia) Hdiff_even) as [Hdiff_pos Hdiff_le].
   exact Hdiff_pos.
 Qed.
@@ -312,7 +312,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_6_split_goal_1 :
   mpn_gcd_11_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_gcd_shiftr1_even_r u v PreH8 PreH10 PreH12 PreH1) as Hg.
+  pose proof (gmp_gcd_shiftr1_even_r u_2 v_2 PreH8 PreH10 PreH12 PreH1) as Hg.
   rewrite <- Hg in PreH13.
   exact PreH13.
 Qed.
@@ -321,7 +321,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_6_split_goal_2 :
   mpn_gcd_11_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_shiftr1_even_pos_bound v 4294967295 PreH10 PreH11 PreH1)
+  pose proof (gmp_shiftr1_even_pos_bound v_2 4294967295 PreH10 PreH11 PreH1)
     as [Hv_pos Hv_le].
   exact Hv_le.
 Qed.
@@ -330,7 +330,7 @@ Lemma proof_of_mpn_gcd_11_entail_wit_6_split_goal_3 :
   mpn_gcd_11_entail_wit_6_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_shiftr1_even_pos_bound v 4294967295 PreH10 PreH11 PreH1)
+  pose proof (gmp_shiftr1_even_pos_bound v_2 4294967295 PreH10 PreH11 PreH1)
     as [Hv_pos Hv_le].
   exact Hv_pos.
 Qed.
@@ -347,8 +347,8 @@ Lemma proof_of_mpn_gcd_11_entail_wit_7_split_goal_1 :
   mpn_gcd_11_entail_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hgt : v > u) by lia.
-  pose proof (gmp_gcd_sub_odd_shiftr_r u v Hgt PreH9 PreH13 PreH14) as Hg.
+  assert (Hgt : v_2 > u_2) by lia.
+  pose proof (gmp_gcd_sub_odd_shiftr_r u_2 v_2 Hgt PreH9 PreH13 PreH14) as Hg.
   rewrite <- Hg in PreH15.
   exact PreH15.
 Qed.
@@ -357,9 +357,9 @@ Lemma proof_of_mpn_gcd_11_entail_wit_7_split_goal_2 :
   mpn_gcd_11_entail_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_odd_sub_even_land v u ltac:(lia) PreH11 PreH9 PreH14 PreH13)
+  pose proof (gmp_odd_sub_even_land v_2 u_2 ltac:(lia) PreH11 PreH9 PreH14 PreH13)
     as Hdiff_even.
-  pose proof (gmp_shiftr1_even_pos_bound (v - u) 4294967295
+  pose proof (gmp_shiftr1_even_pos_bound (v_2 - u_2) 4294967295
     ltac:(lia) ltac:(lia) Hdiff_even) as [Hdiff_pos Hdiff_le].
   exact Hdiff_le.
 Qed.
@@ -368,9 +368,9 @@ Lemma proof_of_mpn_gcd_11_entail_wit_7_split_goal_3 :
   mpn_gcd_11_entail_wit_7_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_odd_sub_even_land v u ltac:(lia) PreH11 PreH9 PreH14 PreH13)
+  pose proof (gmp_odd_sub_even_land v_2 u_2 ltac:(lia) PreH11 PreH9 PreH14 PreH13)
     as Hdiff_even.
-  pose proof (gmp_shiftr1_even_pos_bound (v - u) 4294967295
+  pose proof (gmp_shiftr1_even_pos_bound (v_2 - u_2) 4294967295
     ltac:(lia) ltac:(lia) Hdiff_even) as [Hdiff_pos Hdiff_le].
   exact Hdiff_pos.
 Qed.
@@ -387,10 +387,9 @@ Lemma proof_of_mpn_gcd_11_return_wit_1_split_goal_1 :
   mpn_gcd_11_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_gcd_final_shift_return_32 u_pre v_pre u v shift
+  pose proof (gmp_gcd_final_shift_return_32 u v u_2 v_2 shift
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH14)
     as Hret.
-  rewrite <- PreH1.
   exact Hret.
 Qed.
 
@@ -423,7 +422,7 @@ Qed.
 Lemma proof_of_mpn_gcd_11_partial_solve_wit_1_pure : mpn_gcd_11_partial_solve_wit_1_pure.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (gmp_lor_pos_bound_32 u_pre v_pre
+  pose proof (gmp_lor_pos_bound_32 u v
     PreH3 PreH4 PreH5 PreH6 PreH2 PreH1) as [Hpos Hle].
   split_pures; dump_pre_spatial.
   - exact Hle.

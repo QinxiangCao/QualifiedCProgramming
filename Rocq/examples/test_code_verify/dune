@@ -1,0 +1,12 @@
+(coq.theory
+ (name SimpleC.EE.test_code_verify)
+ (theories
+  AUXLib
+  Logic
+  SetsClass
+  SimpleC.Common
+  SimpleC.EE.Applications_human.gmp.ge
+  SimpleC.EE.Applications_human.gmp.minigmp
+  SimpleC.SL
+  SimpleC.Verification
+  SimpleC.StrategyLib))

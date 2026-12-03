@@ -27,7 +27,7 @@ Proof.
   unfold store_Z_read0, store_Z.
   Intros uptr usize ucap vptr vsize vcap.
   Intros.
-  Exists vptr uptr vcap vsize ucap usize.
+  Exists uptr usize ucap vptr vsize vcap.
   split_pure_spatial.
   - sepcon_right_assoc. cancel.
   - repeat split_pures; dump_pre_spatial; assumption.
@@ -36,7 +36,7 @@ Qed.
 Lemma proof_of_mpz_swap_entail_wit_2_u_read0_split_goal_spatial : mpz_swap_entail_wit_2_u_read0_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  cancel (mpd_store_Z_compact UINT_MOD vptr (Zabs m_u_read0) (Zabs vsize)).
+  cancel (mpd_store_Z_compact UINT_MOD vptr (Zabs m) (Zabs vsize)).
   unfold store_Z_read0.
   Exists uptr usize ucap.
   split_pure_spatial.

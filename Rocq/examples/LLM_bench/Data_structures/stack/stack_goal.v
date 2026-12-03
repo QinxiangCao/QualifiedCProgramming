@@ -7,58 +7,58 @@ Local Open Scope sac.
 
 Definition push_return_wit_1 :=
 (
-forall (before: sll) (stack_pre: Z) (n_pre: Z) (x_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < stack_capacity)),
-  (((stack_pre + (n_pre * sizeof(INT)))) # Int  |-> x_pre)
-  **  (store_stack stack_pre before n_pre )
+forall (before: sll) (stack: Z) (n: Z) (x: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < stack_capacity)),
+  (((stack + (n * sizeof(INT)))) # Int  |-> x)
+  **  (store_stack stack before n )
 |--
-  (store_stack stack_pre (sll_cons (x_pre) (before)) (n_pre + 1 ) )
+  (store_stack stack (sll_cons (x) (before)) (n + 1 ) )
 ) \/
 (
-forall (before: sll) (stack_pre: Z) (n_pre: Z) (x_pre: Z) (PreH1 : (x_pre <= INT_MAX)) (PreH2 : (x_pre >= INT_MIN)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre < stack_capacity)),
-  (((stack_pre + (n_pre * sizeof(INT)))) # Int  |-> x_pre)
-  **  (store_stack stack_pre before n_pre )
+forall (before: sll) (stack: Z) (n: Z) (x: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (x >= INT_MIN)) (PreH3 : (0 <= n)) (PreH4 : (n < stack_capacity)),
+  (((stack + (n * sizeof(INT)))) # Int  |-> x)
+  **  (store_stack stack before n )
 |--
-  (store_stack stack_pre (sll_cons (x_pre) (before)) (n_pre + 1 ) )
+  (store_stack stack (sll_cons (x) (before)) (n + 1 ) )
 ).
 
 Definition push_return_wit_1_split_goal_spatial :=
-forall (before: sll) (stack_pre: Z) (n_pre: Z) (x_pre: Z) (PreH1 : (x_pre <= INT_MAX)) (PreH2 : (x_pre >= INT_MIN)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre < stack_capacity)),
-  (((stack_pre + (n_pre * sizeof(INT)))) # Int  |-> x_pre)
-  **  (store_stack stack_pre before n_pre )
+forall (before: sll) (stack: Z) (n: Z) (x: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (x >= INT_MIN)) (PreH3 : (0 <= n)) (PreH4 : (n < stack_capacity)),
+  (((stack + (n * sizeof(INT)))) # Int  |-> x)
+  **  (store_stack stack before n )
 |--
-  (store_stack stack_pre (sll_cons (x_pre) (before)) (n_pre + 1 ) )
+  (store_stack stack (sll_cons (x) (before)) (n + 1 ) )
 .
 
 Definition push_partial_solve_wit_1 :=
-forall (before: sll) (stack_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre < stack_capacity)),
-  (store_stack stack_pre before n_pre )
-  **  (IntArray.undef_seg stack_pre n_pre (n_pre + 1 ) )
+forall (before: sll) (stack: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < stack_capacity)),
+  (store_stack stack before n )
+  **  (IntArray.undef_seg stack n (n + 1 ) )
 |--
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre < stack_capacity) ”
-  &&  (((stack_pre + (n_pre * sizeof(INT)))) # Int  |->_)
-  **  (store_stack stack_pre before n_pre )
+  “ (0 <= n) ”
+  &&  “ (n < stack_capacity) ”
+  &&  (((stack + (n * sizeof(INT)))) # Int  |->_)
+  **  (store_stack stack before n )
 .
 
 (*----- Function pop -----*)
 
 Definition pop_safety_wit_1 :=
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
   ((( &( "ret" ) )) # Int  |->_)
-  **  ((( &( "stack" ) )) # Ptr  |-> stack_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full stack_pre n_pre concrete )
+  **  ((( &( "stack" ) )) # Ptr  |-> stack)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full stack n concrete )
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition pop_safety_wit_2 :=
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
   ((( &( "ret" ) )) # Int  |->_)
-  **  ((( &( "stack" ) )) # Ptr  |-> stack_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full stack_pre n_pre concrete )
+  **  ((( &( "stack" ) )) # Ptr  |-> stack)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full stack n concrete )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -66,286 +66,268 @@ forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (Pre
 
 Definition pop_entail_wit_1 :=
 (
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)),
-  (store_stack stack_pre (sll_cons (top) (rest)) n_pre )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)),
+  (store_stack stack (sll_cons (top) (rest)) n )
 |--
-  EX (concrete: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
-  &&  “ (stack_representation (sll_cons (top) (rest)) concrete n_pre ) ”
-  &&  (IntArray.full stack_pre n_pre concrete )
+  EX (concrete: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
+  &&  “ (stack_representation (sll_cons (top) (rest)) concrete n ) ”
+  &&  (IntArray.full stack n concrete )
 ) \/
 (
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)),
-  (store_stack stack_pre (sll_cons (top) (rest)) n_pre )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)),
+  (store_stack stack (sll_cons (top) (rest)) n )
 |--
-  EX (concrete: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
-  &&  “ (stack_representation (sll_cons (top) (rest)) concrete n_pre ) ”
-  &&  (IntArray.full stack_pre n_pre concrete )
+  EX (concrete: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
+  &&  “ (stack_representation (sll_cons (top) (rest)) concrete n ) ”
+  &&  (IntArray.full stack n concrete )
 ).
 
 Definition pop_return_wit_1 :=
 (
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
-  (IntArray.full stack_pre n_pre concrete )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
+  (IntArray.full stack n concrete )
 |--
-  “ ((Znth (n_pre - 1 ) concrete 0) = top) ”
-  &&  (store_stack stack_pre rest (n_pre - 1 ) )
-  **  (IntArray.undef_seg stack_pre (n_pre - 1 ) n_pre )
+  “ ((Znth (n - 1 ) concrete 0) = top) ”
+  &&  (store_stack stack rest (n - 1 ) )
+  **  (IntArray.undef_seg stack (n - 1 ) n )
 ) \/
 (
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
-  (IntArray.full stack_pre n_pre concrete )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
+  (IntArray.full stack n concrete )
 |--
-  “ ((Znth (n_pre - 1 ) concrete 0) = top) ”
-  &&  (store_stack stack_pre rest (n_pre - 1 ) )
-  **  (IntArray.undef_seg stack_pre (n_pre - 1 ) n_pre )
+  “ ((Znth (n - 1 ) concrete 0) = top) ”
+  &&  (store_stack stack rest (n - 1 ) )
+  **  (IntArray.undef_seg stack (n - 1 ) n )
 ).
 
 Definition pop_return_wit_1_split_goal_1 :=
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
-  (IntArray.full stack_pre n_pre concrete )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
+  (IntArray.full stack n concrete )
 |--
-  “ ((Znth (n_pre - 1 ) concrete 0) = top) ”
+  “ ((Znth (n - 1 ) concrete 0) = top) ”
 .
 
 Definition pop_return_wit_1_split_goal_spatial :=
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
-  (IntArray.full stack_pre n_pre concrete )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
+  (IntArray.full stack n concrete )
 |--
-  (store_stack stack_pre rest (n_pre - 1 ) )
-  **  (IntArray.undef_seg stack_pre (n_pre - 1 ) n_pre )
+  (store_stack stack rest (n - 1 ) )
+  **  (IntArray.undef_seg stack (n - 1 ) n )
 .
 
 Definition pop_partial_solve_wit_1 :=
-forall (rest: sll) (top: Z) (stack_pre: Z) (n_pre: Z) (concrete: (@list Z)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre )),
-  (IntArray.full stack_pre n_pre concrete )
+forall (top: Z) (rest: sll) (stack: Z) (n: Z) (concrete: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n )),
+  (IntArray.full stack n concrete )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
-  &&  “ (stack_representation (sll_cons (top) (rest)) concrete n_pre ) ”
-  &&  (((stack_pre + ((n_pre - 1 ) * sizeof(INT)))) # Int  |-> (Znth (n_pre - 1 ) concrete 0))
-  **  (IntArray.missing_i stack_pre (n_pre - 1 ) 0 n_pre concrete )
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
+  &&  “ (stack_representation (sll_cons (top) (rest)) concrete n ) ”
+  &&  (((stack + ((n - 1 ) * sizeof(INT)))) # Int  |-> (Znth (n - 1 ) concrete 0))
+  **  (IntArray.missing_i stack (n - 1 ) 0 n concrete )
 .
 
 (*----- Function build -----*)
 
 Definition build_safety_wit_1 :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)),
+forall (input: (@list Z)) (stack: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= stack_capacity)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "stack" ) )) # Ptr  |-> stack_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full stack_pre n_pre input )
+  **  ((( &( "stack" ) )) # Ptr  |-> stack)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full stack n input )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_safety_wit_2 :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)),
-  ((( &( "stack" ) )) # Ptr  |-> stack_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (stack: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)),
+  ((( &( "stack" ) )) # Ptr  |-> stack)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full stack_pre n_pre input )
+  **  (IntArray.full stack n input )
 |--
   “ False ”
 .
 
 Definition build_safety_wit_3 :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (x: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input 0))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  (store_stack stack_pre (sll_cons (x) (prefix)) (i + 1 ) )
-  **  ((( &( "stack" ) )) # Ptr  |-> stack_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z) (x: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input 0))) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack (sll_cons (x) (prefix)) (i + 1 ) )
+  **  ((( &( "stack" ) )) # Ptr  |-> stack)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition build_entail_wit_1 :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)),
-  (IntArray.full stack_pre n_pre input )
+forall (input: (@list Z)) (stack: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= stack_capacity)),
+  (IntArray.full stack n input )
 |--
-  (“ (n_pre = 0) ”
+  (“ (n = 0) ”
   &&  “ (1 = 1) ”
-  &&  (IntArray.full stack_pre n_pre input ))
+  &&  (IntArray.full stack n input ))
   ||
-  (EX (prefix: sll),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
+  (EX (prefix: sll) ,
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
+  &&  “ (1 <= n) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
   &&  “ (BuildStackPrefix prefix input 1 ) ”
-  &&  (store_stack stack_pre prefix 1 )
-  **  (IntArray.seg stack_pre 1 n_pre (sublist (1) (n_pre) (input)) ))
+  &&  (store_stack stack prefix 1 )
+  **  (IntArray.seg stack 1 n ((@sublist Z) (1) (n) (input)) ))
 .
 
 Definition build_entail_wit_2 :=
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix_2: sll) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i )),
-  (IntArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)) )
-  **  (store_stack stack_pre prefix_2 i )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (IntArray.seg stack i n ((@sublist Z) (i) (n) (input)) )
+  **  (store_stack stack prefix i )
 |--
-  EX (prefix: sll),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
+  EX (prefix_2: sll) ,
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
-  &&  “ ((Znth (i - i ) (sublist (i) (n_pre) (input)) 0) = (Znth i input 0)) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ (BuildStackPrefix prefix input i ) ”
-  &&  (store_stack stack_pre prefix i )
-  **  (IntArray.undef_seg stack_pre i (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+  &&  “ (i < n) ”
+  &&  “ ((Znth (i - i ) ((@sublist Z) (i) (n) (input)) 0) = (Znth i input 0)) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (BuildStackPrefix prefix_2 input i ) ”
+  &&  (store_stack stack prefix_2 i )
+  **  (IntArray.undef_seg stack i (i + 1 ) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 ) \/
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix_2: sll) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i )),
-  (IntArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)) )
-  **  (store_stack stack_pre prefix_2 i )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (IntArray.seg stack i n ((@sublist Z) (i) (n) (input)) )
+  **  (store_stack stack prefix i )
 |--
-  EX (prefix: sll),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
+  EX (prefix_2: sll) ,
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
-  &&  “ ((Znth (i - i ) (sublist (i) (n_pre) (input)) 0) = (Znth i input 0)) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ (BuildStackPrefix prefix input i ) ”
-  &&  (store_stack stack_pre prefix i )
-  **  (IntArray.undef_seg stack_pre i (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+  &&  “ (i < n) ”
+  &&  “ ((Znth (i - i ) ((@sublist Z) (i) (n) (input)) 0) = (Znth i input 0)) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (BuildStackPrefix prefix_2 input i ) ”
+  &&  (store_stack stack prefix_2 i )
+  **  (IntArray.undef_seg stack i (i + 1 ) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 ).
 
 Definition build_entail_wit_3 :=
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix_2: sll) (i: Z) (x: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input 0))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i )),
-  (store_stack stack_pre (sll_cons (x) (prefix_2)) (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z) (x: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input 0))) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack (sll_cons (x) (prefix)) (i + 1 ) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 |--
-  EX (prefix: sll),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
+  EX (prefix_2: sll) ,
+  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ (BuildStackPrefix prefix input (i + 1 ) ) ”
-  &&  (store_stack stack_pre prefix (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (BuildStackPrefix prefix_2 input (i + 1 ) ) ”
+  &&  (store_stack stack prefix_2 (i + 1 ) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (prefix_2: sll) (i: Z) (x: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input 0))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i )),
+forall (input: (@list Z)) (n: Z) (prefix: sll) (i: Z) (x: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input 0))) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
   TT && emp 
 |--
-  “ (BuildStackPrefix (sll_cons (x) (prefix_2)) input (i + 1 ) ) ”
+  EX (prefix_2: sll) ,
+  “ (1 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= ((@Zlength Z) (input))) ”
+  &&  “ (BuildStackPrefix (sll_cons ((Znth i input 0)) (prefix)) input (i + 1 ) ) ”
   &&  emp
 ).
 
-Definition build_entail_wit_3_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (prefix_2: sll) (i: Z) (x: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input 0))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i )),
-  (BuildStackPrefix (sll_cons (x) (prefix_2)) input (i + 1 ) )
-.
-
 Definition build_return_wit_1 :=
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)),
-  (IntArray.full stack_pre n_pre input )
+forall (input: (@list Z)) (stack: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)),
+  (IntArray.full stack n input )
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre )
+  (store_stack stack (sll_from_array (input)) n )
 ) \/
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)),
-  (IntArray.full stack_pre n_pre input )
+forall (input: (@list Z)) (stack: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)),
+  (IntArray.full stack n input )
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre )
+  (store_stack stack (sll_from_array (input)) n )
 ).
 
 Definition build_return_wit_1_split_goal_spatial :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = 0)) (PreH3 : (i = 1)),
-  (IntArray.full stack_pre n_pre input )
+forall (input: (@list Z)) (stack: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = 0)) (PreH3 : (i = 1)),
+  (IntArray.full stack n input )
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre )
+  (store_stack stack (sll_from_array (input)) n )
 .
 
 Definition build_return_wit_2 :=
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  (store_stack stack_pre prefix i )
-  **  (IntArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)) )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack prefix i )
+  **  (IntArray.seg stack i n ((@sublist Z) (i) (n) (input)) )
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre )
+  (store_stack stack (sll_from_array (input)) n )
 ) \/
 (
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  (store_stack stack_pre prefix i )
-  **  (IntArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)) )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack prefix i )
+  **  (IntArray.seg stack i n ((@sublist Z) (i) (n) (input)) )
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre )
+  (store_stack stack (sll_from_array (input)) n )
 ).
 
 Definition build_return_wit_2_split_goal_spatial :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  (store_stack stack_pre prefix i )
-  **  (IntArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)) )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack prefix i )
+  **  (IntArray.seg stack i n ((@sublist Z) (i) (n) (input)) )
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre )
+  (store_stack stack (sll_from_array (input)) n )
 .
 
 Definition build_partial_solve_wit_1 :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  (store_stack stack_pre prefix i )
-  **  (IntArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)) )
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack prefix i )
+  **  (IntArray.seg stack i n ((@sublist Z) (i) (n) (input)) )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
   &&  “ (BuildStackPrefix prefix input i ) ”
-  &&  (((stack_pre + (i * sizeof(INT)))) # Int  |-> (Znth (i - i ) (sublist (i) (n_pre) (input)) 0))
-  **  (IntArray.missing_i stack_pre i i n_pre (sublist (i) (n_pre) (input)) )
-  **  (store_stack stack_pre prefix i )
+  &&  (((stack + (i * sizeof(INT)))) # Int  |-> (Znth (i - i ) ((@sublist Z) (i) (n) (input)) 0))
+  **  (IntArray.missing_i stack i i n ((@sublist Z) (i) (n) (input)) )
+  **  (store_stack stack prefix i )
 .
 
-Definition build_partial_solve_wit_2_pure :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (x: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input 0))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  ((( &( "stack" ) )) # Ptr  |-> stack_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  (store_stack stack_pre prefix i )
-  **  (IntArray.undef_seg stack_pre i (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+Definition build_partial_solve_wit_2 :=
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z) (x: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input 0))) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack prefix i )
+  **  (IntArray.undef_seg stack i (i + 1 ) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 |--
   “ (0 <= i) ”
   &&  “ (i < stack_capacity) ”
-.
-
-Definition build_partial_solve_wit_2_aux :=
-forall (input: (@list Z)) (stack_pre: Z) (n_pre: Z) (prefix: sll) (i: Z) (x: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input 0))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix input i )),
-  (store_stack stack_pre prefix i )
-  **  (IntArray.undef_seg stack_pre i (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
-|--
-  “ (0 <= i) ”
-  &&  “ (i < stack_capacity) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= stack_capacity) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
   &&  “ (1 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (x = (Znth i input 0)) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
   &&  “ (BuildStackPrefix prefix input i ) ”
-  &&  (store_stack stack_pre prefix i )
-  **  (IntArray.undef_seg stack_pre i (i + 1 ) )
-  **  (IntArray.seg stack_pre (i + 1 ) n_pre (sublist ((i + 1 )) (n_pre) (input)) )
+  &&  (store_stack stack prefix i )
+  **  (IntArray.undef_seg stack i (i + 1 ) )
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
 .
-
-Definition build_partial_solve_wit_2 := build_partial_solve_wit_2_pure -> build_partial_solve_wit_2_aux.
 
 Module Type VC_Correct.
 
@@ -366,7 +348,6 @@ Axiom proof_of_build_entail_wit_3 : build_entail_wit_3.
 Axiom proof_of_build_return_wit_1 : build_return_wit_1.
 Axiom proof_of_build_return_wit_2 : build_return_wit_2.
 Axiom proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1.
-Axiom proof_of_build_partial_solve_wit_2_pure : build_partial_solve_wit_2_pure.
 Axiom proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2.
 
 End VC_Correct.

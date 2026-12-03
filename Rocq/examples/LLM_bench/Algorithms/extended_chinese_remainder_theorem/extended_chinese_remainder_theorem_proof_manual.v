@@ -43,7 +43,7 @@ Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_7 : extended_chines
 Proof.
   crt_prepare.
   destruct (extended_crt_index_bounds__machine_bounds
-    residue_values modulus_values n_pre i Hinputs ltac:(lia))
+    residue_values modulus_values n i Hinputs ltac:(lia))
     as [[Hmpos Hmmax] [Hrpos Hrmax]].
   entailer_with ltac:(lia || int_auto).
 Qed.
@@ -52,7 +52,7 @@ Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_9 : extended_chines
 Proof.
   crt_prepare.
   destruct (extended_crt_index_bounds__machine_bounds
-    residue_values modulus_values n_pre i Hinputs ltac:(lia))
+    residue_values modulus_values n i Hinputs ltac:(lia))
     as [[Hmpos Hmmax] [Hrpos Hrmax]].
   entailer_with ltac:(lia || int_auto).
 Qed.
@@ -100,8 +100,8 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_18 : extended_chinese_remainder_theorem_safety_wit_18.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval
-    (Z.quot (Znth i modulus_values 0) retval_2)
+  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval_2
+    (Z.quot (Znth i modulus_values 0) retval)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hbounds.
   split_pures; dump_pre_spatial; lia.
 Qed.
@@ -109,8 +109,8 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_19 : extended_chinese_remainder_theorem_safety_wit_19.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval
-    (Z.quot (Znth i modulus_values 0) retval_2)
+  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval_2
+    (Z.quot (Znth i modulus_values 0) retval)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hbounds.
   split_pures; dump_pre_spatial; lia.
 Qed.
@@ -118,8 +118,8 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_20 : extended_chinese_remainder_theorem_safety_wit_20.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval
-    (Z.quot (Znth i modulus_values 0) retval_2)
+  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval_2
+    (Z.quot (Znth i modulus_values 0) retval)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hbounds.
   split_pures; dump_pre_spatial; lia.
 Qed.
@@ -127,8 +127,8 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_21 : extended_chinese_remainder_theorem_safety_wit_21.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval
-    (Z.quot (Znth i modulus_values 0) retval_2)
+  pose proof (bounded_merge_arithmetic__machine_bounds answer lcm retval_2
+    (Z.quot (Znth i modulus_values 0) retval)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hbounds.
   split_pures; dump_pre_spatial; lia.
 Qed.
@@ -137,9 +137,9 @@ Lemma proof_of_extended_chinese_remainder_theorem_entail_wit_1 : extended_chines
 Proof.
   crt_prepare.
   pose proof (crt_prefix_meaning_one__prefix_boundaries
-    residue_values modulus_values n_pre Hinputs ltac:(lia)) as Hprefix.
+    residue_values modulus_values n Hinputs ltac:(lia)) as Hprefix.
   destruct (extended_crt_index_bounds__machine_bounds
-    residue_values modulus_values n_pre 0 Hinputs ltac:(lia))
+    residue_values modulus_values n 0 Hinputs ltac:(lia))
     as [[Hmpos Hmmax] [Hrpos Hrmax]].
   entailer_with ltac:(lia || int_auto).
 Qed.
@@ -147,10 +147,10 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_entail_wit_2_1 : extended_chinese_remainder_theorem_entail_wit_2_1.
 Proof.
   crt_prepare.
-  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n_pre i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
+  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds lcm (Znth i modulus_values 0) retval ltac:(lia) PreH4 PreH3) as Hquotient.
   pose proof (crt_merge_difference_divisible__merge_transition
-    residue_values modulus_values n_pre i answer lcm
+    residue_values modulus_values n i answer lcm
     ltac:(lia) ltac:(lia) ltac:(eassumption) ltac:(eassumption) ltac:(lia))
     as Hdifference.
   rewrite <- PreH4 in Hdifference.
@@ -177,7 +177,7 @@ Proof.
   { eapply crt_lcm_prefix_step__merge_transition;
       [exact Hinputs | lia | lia | eassumption | exact PreH4 | lia | exact Hmodulus_quot]. }
   match goal with
-  | HS : forall count, 1 <= count <= n_pre -> _ |- _ =>
+  | HS : forall count, 1 <= count <= n -> _ |- _ =>
     pose proof (HS (i + 1) ltac:(lia)) as Hbound;
     rewrite Hstep in Hbound
   end.
@@ -187,10 +187,10 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_entail_wit_2_2 : extended_chinese_remainder_theorem_entail_wit_2_2.
 Proof.
   crt_prepare.
-  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n_pre i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
+  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds lcm (Znth i modulus_values 0) retval ltac:(lia) PreH4 PreH3) as Hquotient.
   pose proof (crt_merge_difference_divisible__merge_transition
-    residue_values modulus_values n_pre i answer lcm
+    residue_values modulus_values n i answer lcm
     ltac:(lia) ltac:(lia) ltac:(eassumption) ltac:(eassumption) ltac:(lia))
     as Hdifference.
   rewrite <- PreH4 in Hdifference.
@@ -206,10 +206,10 @@ Proof.
   unfold ModularMul in Hmul. destruct Hmul as [Hrange [q Hmul]].
   rewrite Hdifference_quot in Hmul.
   assert (Hmerge : CRTReducedMergeEquation answer lcm
-    (Znth i residue_values 0) (Znth i modulus_values 0) (retval_3 + Znth i modulus_values 0 ÷ retval)).
+    (Znth i residue_values 0) (Znth i modulus_values 0) (retval_2 + Znth i modulus_values 0 ÷ retval)).
   { eapply (reduced_merge_equation_from_bezout__merge_transition
       answer lcm (Znth i residue_values 0) (Znth i modulus_values 0)
-      retval x_v_2 y_v (retval_3 + Znth i modulus_values 0 ÷ retval) (q - 1));
+      retval x_v y_v (retval_2 + Znth i modulus_values 0 ÷ retval) (q - 1));
       try eassumption.
     rewrite <- Hmodulus_quot. lia. }
   assert (Hstep : CRTLCMPrefix modulus_values (i + 1) =
@@ -217,7 +217,7 @@ Proof.
   { eapply crt_lcm_prefix_step__merge_transition;
       [exact Hinputs | lia | lia | eassumption | exact PreH4 | lia | exact Hmodulus_quot]. }
   match goal with
-  | HS : forall count, 1 <= count <= n_pre -> _ |- _ =>
+  | HS : forall count, 1 <= count <= n -> _ |- _ =>
     pose proof (HS (i + 1) ltac:(lia)) as Hbound;
     rewrite Hstep in Hbound
   end.
@@ -227,10 +227,10 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_entail_wit_2_3 : extended_chinese_remainder_theorem_entail_wit_2_3.
 Proof.
   crt_prepare.
-  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n_pre i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
+  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds lcm (Znth i modulus_values 0) retval ltac:(lia) PreH4 PreH3) as Hquotient.
   pose proof (crt_merge_difference_divisible__merge_transition
-    residue_values modulus_values n_pre i answer lcm
+    residue_values modulus_values n i answer lcm
     ltac:(lia) ltac:(lia) ltac:(eassumption) ltac:(eassumption) ltac:(lia))
     as Hdifference.
   rewrite <- PreH4 in Hdifference.
@@ -257,7 +257,7 @@ Proof.
   { eapply crt_lcm_prefix_step__merge_transition;
       [exact Hinputs | lia | lia | eassumption | exact PreH4 | lia | exact Hmodulus_quot]. }
   match goal with
-  | HS : forall count, 1 <= count <= n_pre -> _ |- _ =>
+  | HS : forall count, 1 <= count <= n -> _ |- _ =>
     pose proof (HS (i + 1) ltac:(lia)) as Hbound;
     rewrite Hstep in Hbound
   end.
@@ -267,10 +267,10 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_entail_wit_2_4 : extended_chinese_remainder_theorem_entail_wit_2_4.
 Proof.
   crt_prepare.
-  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n_pre i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
+  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds lcm (Znth i modulus_values 0) retval ltac:(lia) PreH4 PreH3) as Hquotient.
   pose proof (crt_merge_difference_divisible__merge_transition
-    residue_values modulus_values n_pre i answer lcm
+    residue_values modulus_values n i answer lcm
     ltac:(lia) ltac:(lia) ltac:(eassumption) ltac:(eassumption) ltac:(lia))
     as Hdifference.
   rewrite <- PreH4 in Hdifference.
@@ -286,10 +286,10 @@ Proof.
   unfold ModularMul in Hmul. destruct Hmul as [Hrange [q Hmul]].
   rewrite Hdifference_quot in Hmul.
   assert (Hmerge : CRTReducedMergeEquation answer lcm
-    (Znth i residue_values 0) (Znth i modulus_values 0) retval_3).
+    (Znth i residue_values 0) (Znth i modulus_values 0) retval_2).
   { eapply (reduced_merge_equation_from_bezout__merge_transition
       answer lcm (Znth i residue_values 0) (Znth i modulus_values 0)
-      retval x_v_2 y_v retval_3 q);
+      retval x_v y_v retval_2 q);
       try eassumption.
     rewrite <- Hmodulus_quot. lia. }
   assert (Hstep : CRTLCMPrefix modulus_values (i + 1) =
@@ -297,7 +297,7 @@ Proof.
   { eapply crt_lcm_prefix_step__merge_transition;
       [exact Hinputs | lia | lia | eassumption | exact PreH4 | lia | exact Hmodulus_quot]. }
   match goal with
-  | HS : forall count, 1 <= count <= n_pre -> _ |- _ =>
+  | HS : forall count, 1 <= count <= n -> _ |- _ =>
     pose proof (HS (i + 1) ltac:(lia)) as Hbound;
     rewrite Hstep in Hbound
   end.
@@ -364,7 +364,7 @@ Lemma proof_of_extended_chinese_remainder_theorem_return_wit_1 : extended_chines
 Proof.
   crt_prepare.
   assert (Hresult : ExtendedCRTSystemResult residue_values modulus_values
-    n_pre answer lcm).
+    n answer lcm).
   { eapply crt_prefix_meaning_to_result__prefix_boundaries with (i := i);
       [lia | lia | lia | eassumption]. }
   Exists lcm. entailer_with ltac:(lia || int_auto).
@@ -374,7 +374,7 @@ Lemma proof_of_extended_chinese_remainder_theorem_partial_solve_wit_4_pure : ext
 Proof.
   crt_prepare.
   destruct (extended_crt_index_bounds__machine_bounds
-    residue_values modulus_values n_pre i Hinputs ltac:(lia))
+    residue_values modulus_values n i Hinputs ltac:(lia))
     as [[Hmpos Hmmax] [Hrpos Hrmax]].
   entailer_with ltac:(lia || int_auto).
 Qed.
@@ -382,7 +382,7 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_12 : extended_chinese_remainder_theorem_safety_wit_12.
 Proof.
   crt_prepare.
-  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n_pre i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
+  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds lcm (Znth i modulus_values 0) retval ltac:(lia) PreH4 PreH3) as Hquotient.
   pose proof (proj1 PreH22) as Hlcm.
   pose proof (PreH14 i ltac:(lia)) as Hstep.
@@ -394,7 +394,7 @@ Qed.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_13 : extended_chinese_remainder_theorem_safety_wit_13.
 Proof.
   crt_prepare.
-  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n_pre i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
+  destruct (extended_crt_index_bounds__machine_bounds residue_values modulus_values n i Hinputs ltac:(lia)) as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds lcm (Znth i modulus_values 0) retval ltac:(lia) PreH4 PreH3) as Hquotient.
   pose proof (proj1 PreH23) as Hlcm.
   pose proof (PreH15 i ltac:(lia)) as Hstep.
@@ -407,7 +407,7 @@ Lemma proof_of_extended_chinese_remainder_theorem_partial_solve_wit_8_pure : ext
 Proof.
   crt_prepare.
   destruct (extended_crt_index_bounds__machine_bounds
-    residue_values modulus_values n_pre i Hinputs ltac:(lia))
+    residue_values modulus_values n i Hinputs ltac:(lia))
     as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds
     lcm (Znth i modulus_values 0) retval ltac:(lia) PreH2 PreH1) as Hquotient.
@@ -416,7 +416,7 @@ Proof.
     as Hdivision.
   match goal with
   | HP : CRTPrefixMeaning _ _ _ _ _,
-    HS : forall k, 1 <= k < n_pre -> _ |- _ =>
+    HS : forall k, 1 <= k < n -> _ |- _ =>
     pose proof (proj1 HP) as Hlcm;
     pose proof (HS i ltac:(lia)) as Hstep;
     rewrite <- Hlcm, <- PreH2 in Hstep
@@ -431,7 +431,7 @@ Lemma proof_of_extended_chinese_remainder_theorem_partial_solve_wit_10_pure : ex
 Proof.
   crt_prepare.
   destruct (extended_crt_index_bounds__machine_bounds
-    residue_values modulus_values n_pre i Hinputs ltac:(lia))
+    residue_values modulus_values n i Hinputs ltac:(lia))
     as [[Hmpos Hmmax] [Hrpos Hrmax]].
   pose proof (positive_gcd_quotient_bounds__machine_bounds
     lcm (Znth i modulus_values 0) retval ltac:(lia) PreH2 PreH1) as Hquotient.
@@ -440,7 +440,7 @@ Proof.
     as Hdivision.
   match goal with
   | HP : CRTPrefixMeaning _ _ _ _ _,
-    HS : forall k, 1 <= k < n_pre -> _ |- _ =>
+    HS : forall k, 1 <= k < n -> _ |- _ =>
     pose proof (proj1 HP) as Hlcm;
     pose proof (HS i ltac:(lia)) as Hstep;
     rewrite <- Hlcm, <- PreH2 in Hstep

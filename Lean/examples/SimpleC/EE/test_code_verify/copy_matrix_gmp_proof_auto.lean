@@ -1,0 +1,44 @@
+import SimpleC.EE.test_code_verify.copy_matrix_gmp_goal
+
+set_option linter.unusedVariables false
+
+namespace SimpleC.EE.test_code_verify.copy_matrix_gmp_proof_auto
+
+theorem proof_of_copy_matrix_gmp_safety_wit_1 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_1 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_2 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_2 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_3 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_3 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_4 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_4 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_5 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_5 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_6 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_6 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_7 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_7 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_8 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_8 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_safety_wit_9 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_9 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_partial_solve_wit_1 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_partial_solve_wit_1 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_partial_solve_wit_2 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_partial_solve_wit_2 := by
+  sorry
+
+theorem proof_of_copy_matrix_gmp_partial_solve_wit_3 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_partial_solve_wit_3 := by
+  sorry
+
+
+end SimpleC.EE.test_code_verify.copy_matrix_gmp_proof_auto

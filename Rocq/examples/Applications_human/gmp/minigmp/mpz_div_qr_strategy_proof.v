@@ -32,15 +32,11 @@ Proof.
     assert (Hprefix_bound : list_within_bound UINT_MOD (sublist 0 used l)).
     { eapply (list_within_bound_sublist UINT_MOD l 0 used); try lia; exact Hbound. }
     sep_apply_l_atomic (UIntArray_full_to_mpd_store_Z_compact p used (sublist 0 used l) v); try assumption.
-    rewrite H1.
-    normalize; try cancel; try dump_pre_spatial; try lia.
-    normalize; try cancel; try dump_pre_spatial; try lia.
-    normalize; try cancel; try dump_pre_spatial; try lia.
-    normalize; try cancel; try dump_pre_spatial; try lia.
-    normalize; try cancel; try dump_pre_spatial; try lia.
-    + exact Hprefix_bound.
-    + dump_pre_spatial.
-      exact H3.
+    + rewrite H1.
+      normalize; try cancel; try dump_pre_spatial; try lia.
+    + normalize; try cancel; try dump_pre_spatial; try lia.
+    + dump_pre_spatial. exact Hprefix_bound.
+    + dump_pre_spatial. exact H3.
     + rewrite H1.
       cancel.
 Qed.

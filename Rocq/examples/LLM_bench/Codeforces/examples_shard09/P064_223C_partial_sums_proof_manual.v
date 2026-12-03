@@ -154,7 +154,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   eapply power_loop_state_finish__power_loop.
   - lia.
-  - subst e. exact PreH11.
+  - subst e_2. exact PreH11.
 Qed.
 
 Lemma proof_of_power_return_wit_1 : power_return_wit_1.
@@ -173,17 +173,17 @@ Proof.
     (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
        1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
   pose proof
-    (Z.rem_bound_pos_pos ((k_pre - 1) + d)
+    (Z.rem_bound_pos_pos ((k - 1) + d)
        1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
   pose proof
     (Z.rem_bound_pos_pos
        ((Znth (d - 1) coefficients 0 % 1000000007) *
-        (((k_pre - 1) + d) % 1000000007))
+        (((k - 1) + d) % 1000000007))
        1000000007 ltac:(nia) ltac:(lia)) as Hproduct_mod.
   pose proof
     (two_mod_factors_fit_int64__overflow_bounds
        ((((Znth (d - 1) coefficients 0 % 1000000007) *
-          (((k_pre - 1) + d) % 1000000007)) % 1000000007))
+          (((k - 1) + d) % 1000000007)) % 1000000007))
        retval Hproduct_mod (conj PreH1 PreH2)) as Hfit.
   dump_pre_spatial.
   lia.
@@ -199,17 +199,17 @@ Proof.
     (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
        1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
   pose proof
-    (Z.rem_bound_pos_pos ((k_pre - 1) + d)
+    (Z.rem_bound_pos_pos ((k - 1) + d)
        1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
   pose proof
     (Z.rem_bound_pos_pos
        ((Znth (d - 1) coefficients 0 % 1000000007) *
-        (((k_pre - 1) + d) % 1000000007))
+        (((k - 1) + d) % 1000000007))
        1000000007 ltac:(nia) ltac:(lia)) as Hproduct_mod.
   pose proof
     (two_mod_factors_fit_int64__overflow_bounds
        ((((Znth (d - 1) coefficients 0 % 1000000007) *
-          (((k_pre - 1) + d) % 1000000007)) % 1000000007))
+          (((k - 1) + d) % 1000000007)) % 1000000007))
        retval Hproduct_mod (conj PreH1 PreH2)) as Hfit.
   dump_pre_spatial.
   lia.
@@ -232,12 +232,12 @@ Proof.
     (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
        1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
   pose proof
-    (Z.rem_bound_pos_pos ((k_pre - 1) + d)
+    (Z.rem_bound_pos_pos ((k - 1) + d)
        1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
   pose proof
     (two_mod_factors_fit_int64__overflow_bounds
        (Znth (d - 1) coefficients 0 % 1000000007)
-       (((k_pre - 1) + d) % 1000000007)
+       (((k - 1) + d) % 1000000007)
        Hcoef_mod Hfactor_mod) as Hfit.
   dump_pre_spatial.
   lia.
@@ -253,12 +253,12 @@ Proof.
     (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
        1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
   pose proof
-    (Z.rem_bound_pos_pos ((k_pre - 1) + d)
+    (Z.rem_bound_pos_pos ((k - 1) + d)
        1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
   pose proof
     (two_mod_factors_fit_int64__overflow_bounds
        (Znth (d - 1) coefficients 0 % 1000000007)
-       (((k_pre - 1) + d) % 1000000007)
+       (((k - 1) + d) % 1000000007)
        Hcoef_mod Hfactor_mod) as Hfit.
   dump_pre_spatial.
   lia.
@@ -375,19 +375,15 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -419,7 +415,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (1 :: nil).
   split_pure_spatial.
-  - sep_apply_l_atomic (Int64Array.seg_single coef_pre 0 1).
+  - sep_apply_l_atomic (Int64Array.seg_single coef 0 1).
     replace (0 + 1) with 1 by lia.
     cancel.
   - split_pures.
@@ -443,24 +439,9 @@ Proof.
       lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH11 q_2 H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH7 q H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
@@ -472,10 +453,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_ge_dec q_2 d) as [Hlt | Hge].
+  destruct (Z_lt_ge_dec q d) as [Hlt | Hge].
   - rewrite app_Znth1 by (rewrite PreH12; lia).
     apply PreH13. lia.
-  - assert (q_2 = d) by lia. subst q_2.
+  - assert (q = d) by lia. subst q.
     rewrite app_Znth2 by (rewrite PreH12; lia).
     rewrite PreH12.
     replace (d - d) with 0 by lia.
@@ -484,15 +465,15 @@ Proof.
     pose proof (PreH13 (d - 1) ltac:(lia)) as Hold.
     pose proof
       (rem_range_nonneg__coefficient_construction
-         (Znth (d - 1) coefficients_2 0) (proj1 Hold)) as Hleft.
-    assert (Hright_arg : 0 <= k_pre - 1 + d) by lia.
+         (Znth (d - 1) coefficients 0) (proj1 Hold)) as Hleft.
+    assert (Hright_arg : 0 <= k - 1 + d) by lia.
     pose proof
       (rem_range_nonneg__coefficient_construction
-         (k_pre - 1 + d) Hright_arg) as Hright.
+         (k - 1 + d) Hright_arg) as Hright.
     pose proof
       (rem_range_nonneg__coefficient_construction
-         (Z.rem (Znth (d - 1) coefficients_2 0) 1000000007 *
-          Z.rem (k_pre - 1 + d) 1000000007)
+         (Z.rem (Znth (d - 1) coefficients 0) 1000000007 *
+          Z.rem (k - 1 + d) 1000000007)
          ltac:(clear - Hleft Hright; nia)) as Hproduct.
     apply rem_range_nonneg__coefficient_construction.
     clear - Hproduct PreH1.
@@ -506,11 +487,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_4 : solver_entail_wit_5_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH9 q H).
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
@@ -518,24 +499,23 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hd : d = n_pre) by lia.
+  assert (Hd : d = n) by lia.
   subst d.
   rewrite Hd in *.
-  Exists (@nil Z) coefficients_2.
+  Exists coefficients (@nil Z).
   rewrite Int64Array.undef_seg_empty.
   rewrite Int64Array.seg_empty.
   sep_apply
-    (Int64Array.seg_to_full coef_pre 0 n_pre coefficients_2).
+    (Int64Array.seg_to_full coef 0 n coefficients).
   sep_apply
-    (Int64Array.undef_full_to_undef_seg out_pre n_pre).
-  replace (coef_pre + 0 * sizeof(INT64)) with coef_pre by lia.
-  replace (n_pre - 0) with n_pre by lia.
+    (Int64Array.undef_full_to_undef_seg out n).
+  replace (coef + 0 * sizeof(INT64)) with coef by lia.
+  replace (n - 0) with n by lia.
   split_pure_spatial.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia.
@@ -551,26 +531,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_2 : solver_entail_wit_7_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_3 : solver_entail_wit_7_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  assumption.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal_1.
@@ -589,7 +557,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (Z.rem_bound_abs
-       (s + Znth (i - j) coefficients_2 0 *
+       (s + Znth (i - j) coefficients 0 *
               (Znth j values 0 % 1000000007))
        1000000007 ltac:(lia)) as Hrem.
   lia.
@@ -626,45 +594,35 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_split_goal_3 : solver_entail_wit_9_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_9_split_goal_4 : solver_entail_wit_9_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  assumption.
-Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_9_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_9_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists written.
-  sep_apply_l_atomic (Int64Array.seg_to_full out_pre 0 i written).
+  sep_apply_l_atomic (Int64Array.seg_to_full out 0 i written).
   split_pure_spatial.
-  - replace i with n_pre by lia.
-    replace (out_pre + 0 * sizeof (INT64)) with out_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
+  - replace i with n by lia.
+    replace (out + 0 * sizeof (INT64)) with out by lia.
+    replace (n - 0) with n by lia.
     rewrite Int64Array.undef_seg_empty.
     cancel.
-    cancel (Int64Array.undef_full coef_pre n_pre).
+    cancel (Int64Array.undef_full coef n).
     cancel emp.
   - split_pures.
     + dump_pre_spatial.
-      replace k_pre with 0 by lia.
+      replace k with 0 by lia.
       apply identity_prefix_spec_zero__zero_final_result; lia || assumption.
     + dump_pre_spatial. lia.
 Qed.
@@ -672,8 +630,8 @@ Qed.
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia. subst i.
-  assert (Hspec : Spec k_pre values written).
+  assert (Hi : i = n) by lia. subst i.
+  assert (Hspec : Spec k values written).
   {
     unfold Spec.
     eapply coefficient_convolution_iterate_prefix__positive_final_result.
@@ -688,11 +646,11 @@ Proof.
   split_pure_spatial.
   - rewrite Hi.
     rewrite Int64Array.undef_seg_empty.
-    sep_apply_l_atomic (Int64Array.seg_to_full out_pre 0 n_pre written).
-    replace (out_pre + 0 * sizeof(INT64)) with out_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
+    sep_apply_l_atomic (Int64Array.seg_to_full out 0 n written).
+    replace (out + 0 * sizeof(INT64)) with out by lia.
+    replace (n - 0) with n by lia.
     sep_apply_l_atomic
-      (Int64Array.full_to_full_shape coef_pre n_pre coefficients).
+      (Int64Array.full_to_full_shape coef n coefficients).
     cancel.
   - split_pures.
     + dump_pre_spatial. exact Hspec.

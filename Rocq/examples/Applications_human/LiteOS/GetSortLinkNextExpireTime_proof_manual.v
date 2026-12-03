@@ -170,10 +170,10 @@ Proof.
     destruct l.
     +
     unfold MaxTime.
-    pose proof (unsigned_last_nbits_eq (ULLONG_MAX - tickPrecision_pre) 64).
-    assert (0 <= ULLONG_MAX - tickPrecision_pre).
+    pose proof (unsigned_last_nbits_eq (ULLONG_MAX - tickPrecision) 64).
+    assert (0 <= ULLONG_MAX - tickPrecision).
     lia. 
-    assert ( ULLONG_MAX - tickPrecision_pre < 2 ^ 64).
+    assert ( ULLONG_MAX - tickPrecision < 2 ^ 64).
     lia.
     dump_pre_spatial.
     reflexivity.
@@ -242,20 +242,20 @@ Proof.
     - unfold getNodeExpireTime.
       pose proof (map_sortedLinkNodeMapping d a l1 l PreH7) as HmapDataEq.
       assert (Hunsigned:
-        unsigned_last_nbits (startTime_pre + tickPrecision_pre) 64 =
-        startTime_pre + tickPrecision_pre).
+        unsigned_last_nbits (startTime + tickPrecision) 64 =
+        startTime + tickPrecision).
       {
         pose proof (unsigned_last_nbits_eq
-          (startTime_pre + tickPrecision_pre) 64).
-        assert (0 <= startTime_pre + tickPrecision_pre) by lia.
-        assert (startTime_pre + tickPrecision_pre < 2 ^ 64) by lia.
+          (startTime + tickPrecision) 64).
+        assert (0 <= startTime + tickPrecision) by lia.
+        assert (startTime + tickPrecision < 2 ^ 64) by lia.
         lia.
       }
       rewrite Hunsigned in PreH3.
       rewrite Hunsigned.
       rewrite HmapDataEq.
       destruct (responseTime a.(dll_data) <=?
-        startTime_pre + tickPrecision_pre)%Z eqn: En.
+        startTime + tickPrecision)%Z eqn: En.
       + dump_pre_spatial.
         reflexivity.
       + apply Z.leb_gt in En; lia.
@@ -311,19 +311,19 @@ Proof.
     - unfold getNodeExpireTime.
       pose proof (map_sortedLinkNodeMapping d a l1 l PreH7) as HmapDataEq.
       assert (Hunsigned:
-        unsigned_last_nbits (startTime_pre + tickPrecision_pre) 64 =
-        startTime_pre + tickPrecision_pre).
+        unsigned_last_nbits (startTime + tickPrecision) 64 =
+        startTime + tickPrecision).
       {
         pose proof (unsigned_last_nbits_eq
-          (startTime_pre + tickPrecision_pre) 64).
-        assert (0 <= startTime_pre + tickPrecision_pre) by lia.
-        assert (startTime_pre + tickPrecision_pre < 2 ^ 64) by lia.
+          (startTime + tickPrecision) 64).
+        assert (0 <= startTime + tickPrecision) by lia.
+        assert (startTime + tickPrecision < 2 ^ 64) by lia.
         lia.
       }
       rewrite Hunsigned in PreH3.
       rewrite HmapDataEq.
       destruct (responseTime a.(dll_data) <=?
-        startTime_pre + tickPrecision_pre)%Z eqn: En.
+        startTime + tickPrecision)%Z eqn: En.
       + apply Z.leb_le in En; lia.
       + dump_pre_spatial.
         reflexivity.
@@ -394,7 +394,7 @@ Proof.
     simpl.
     Intros pl.
     subst h.
-    Exists pt pl.
+    Exists pl pt.
     simpl.
     csimpl.
     cancel (&( &( listSorted # "SortLinkList" ->ₛ "sortLinkNode") ->ₛ "pstNext") # Ptr |-> pl).
@@ -418,8 +418,8 @@ Proof.
     unfold storesortedLinkNode.
     csimpl.
     Intros y.
-    apply addr_of_arrow_field_inv in H.
-    rewrite H.
+    apply sortlink_arrow_field_inv_equiv in H.
+    setoid_rewrite H.
     simpl.
     cancel.
 Qed.
@@ -434,7 +434,7 @@ Qed.
 Lemma proof_of_LOS_ListEmpty_highSpec_entail_getfirstSpec : LOS_ListEmpty_highSpec_entail_getfirstSpec.
 Proof. 
     LLM_pre_process ltac:(int_auto).
-    Exists A storeA_getfirstSpec l_getfirstSpec.
+    Exists A storeA l.
     cancel.
     Intros_r retval_2.
     apply derivable1_wand_sepcon_adjoint.
@@ -444,12 +444,12 @@ Proof.
       unfold store_dll.
       Intros h pt.
       unfold dllseg.
-      destruct l_getfirstSpec.
+      destruct l.
       + contradiction.
       + Intros z.
         Right.
-        Exists d l_getfirstSpec.
-        repeat (split_pure_spatial || split_pures).
+        Exists d l.
+        repeat progress (split_pure_spatial || split_pures).
         Exists h pt z.
         split_pure_spatial.
         * repeat cancel.

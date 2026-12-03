@@ -12,7 +12,7 @@ lean_lib MonadLib where
 
 @[default_target]
 lean_lib MonadLibTests where
-  roots := #[`MonadLibTests]
+  roots := #[`MonadLibTests, `MonadNotationSetListOptionTests, `MonadErrPartialTests]
 
 @[default_target]
 lean_lib UnifiedTacticsTests where

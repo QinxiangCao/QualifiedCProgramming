@@ -2733,3 +2733,36 @@ Proof.
   intros values. unfold pointsf_finite, pointf_finite, pointf_get_x, pointf_get_y.
   rewrite !Forall_map, !Forall_forall. firstorder.
 Qed.
+
+
+Lemma convex_lower_pop_positive__lower_store : forall sorted before chain read top,
+  pointf_lower_pop_inv_legacy sorted before chain read top ->
+  0 < read -> 0 < top.
+Proof.
+  intros sorted before chain read top [Hscan [Htrace Htop]] Hread.
+  destruct Hscan as [Hrange [_ [Hscan Hdone]]].
+  assert (Hbefore : 0 < Zlength before).
+  { eapply pointf_scan_from_nonempty_length__andrew_lower; [exact Hscan | reflexivity |].
+    rewrite Zlength_sublist by lia. lia. }
+  pose proof (pointf_pop_trace_positive_length__andrew_lower _ _ _ Htrace Hbefore).
+  lia.
+Qed.
+Lemma hull_point_in_sorted__upper_cross :
+  forall sorted lower before hull i k lower_n j (d : PointF),
+  pointf_upper_pop_inv sorted lower before (sublist 0 k hull) i k lower_n ->
+  0 <= i <= Zlength sorted - 2 ->
+  lower_n = Zlength lower ->
+  lower_n <= Zlength before ->
+  pointf_upper_capacity sorted before (i + 1) lower_n ->
+  lower_n <= k ->
+  0 <= j < k ->
+  k <= Zlength hull ->
+  In (Znth j hull d) sorted.
+Proof.
+  intros sorted lower before hull i k lower_n j d Hpop Hi Hl Hb Hcap Hk Hj Hlen.
+  eapply (pointf_upper_pop_inv_chain_member_sorted__andrew_upper
+    sorted lower before (sublist 0 k hull) i k lower_n); [exact Hi | | ].
+  - apply pointf_upper_pop_legacy_view.
+    repeat first [assumption | split | rewrite Zlength_sublist by lia | lia].
+  - apply Znth_In_sublist0__andrew; lia.
+Qed.

@@ -10,1081 +10,924 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpn_add -----*)
 
 Definition mpn_add_safety_wit_1_non_alias :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH8 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (an_pre - bn_pre )) ”
+  “ ((an - bn ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (an - bn )) ”
 .
 
 Definition mpn_add_safety_wit_2_rp_eq_ap :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH9 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (rp = ap)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (an_pre - bn_pre )) ”
+  “ ((an - bn ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (an - bn )) ”
 .
 
 Definition mpn_add_safety_wit_3_rp_eq_bp :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (rp = bp)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (an_pre - bn_pre )) ”
+  “ ((an - bn ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (an - bn )) ”
 .
 
 Definition mpn_add_entail_wit_1_non_alias :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH2 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH2 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
   **  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
 |--
   “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ (an_pre <= INT_MAX) ”
-  &&  “ (bn_pre <= INT_MAX) ”
-  &&  “ (an_pre >= INT_MIN) ”
-  &&  “ (bn_pre >= INT_MIN) ”
-  &&  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias )) ”
-  &&  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (an <= INT_MAX) ”
+  &&  “ (bn <= INT_MAX) ”
+  &&  “ (an >= INT_MIN) ”
+  &&  “ (bn >= INT_MIN) ”
+  &&  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
 .
 
 Definition mpn_add_entail_wit_2_rp_eq_ap :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH4 : (rp_pre = ap_pre)) (PreH5 : (an_pre >= bn_pre)) (PreH6 : (an_pre >= 0)) (PreH7 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH2 : (rp = ap)) (PreH3 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH4 : (rp = ap)) (PreH5 : (an >= bn)) (PreH6 : (an >= 0)) (PreH7 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
   **  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
 |--
   “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ (an_pre <= INT_MAX) ”
-  &&  “ (bn_pre <= INT_MAX) ”
-  &&  “ (an_pre >= INT_MIN) ”
-  &&  “ (bn_pre >= INT_MIN) ”
-  &&  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (an <= INT_MAX) ”
+  &&  “ (bn <= INT_MAX) ”
+  &&  “ (an >= INT_MIN) ”
+  &&  “ (bn >= INT_MIN) ”
+  &&  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (rp = ap) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
 .
 
 Definition mpn_add_entail_wit_3_rp_eq_bp :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH4 : (rp_pre = bp_pre)) (PreH5 : (an_pre >= bn_pre)) (PreH6 : (an_pre >= 0)) (PreH7 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH2 : (rp = bp)) (PreH3 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH4 : (rp = bp)) (PreH5 : (an >= bn)) (PreH6 : (an >= 0)) (PreH7 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
   **  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  (UIntArray.undef_seg rp bn an )
 |--
   “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ (an_pre <= INT_MAX) ”
-  &&  “ (bn_pre <= INT_MAX) ”
-  &&  “ (an_pre >= INT_MIN) ”
-  &&  “ (bn_pre >= INT_MIN) ”
-  &&  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (an <= INT_MAX) ”
+  &&  “ (bn <= INT_MAX) ”
+  &&  “ (an >= INT_MIN) ”
+  &&  “ (bn >= INT_MIN) ”
+  &&  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (rp = bp) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  (UIntArray.undef_seg rp bn an )
 .
 
 Definition mpn_add_entail_wit_4_rp_eq_bp :=
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre <= INT_MAX)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (bn_pre >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH8 : (rp_pre = bp_pre)) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH10 : (rp_pre = bp_pre)) (PreH11 : (an_pre >= bn_pre)) (PreH12 : (an_pre >= 0)) (PreH13 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn <= INT_MAX)) (PreH5 : (an >= INT_MIN)) (PreH6 : (bn >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (rp = bp)) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH10 : (rp = bp)) (PreH11 : (an >= bn)) (PreH12 : (an >= 0)) (PreH13 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_seg rp bn an )
 |--
-  EX (val_r_low: Z),
-  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  EX (val_r_low: Z) ,
+  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp )) ”
-  &&  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 ) \/
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre <= INT_MAX)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (bn_pre >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH8 : (rp_pre = bp_pre)) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH10 : (rp_pre = bp_pre)) (PreH11 : (an_pre >= bn_pre)) (PreH12 : (an_pre >= 0)) (PreH13 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn <= INT_MAX)) (PreH5 : (an >= INT_MIN)) (PreH6 : (bn >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (rp = bp)) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH10 : (rp = bp)) (PreH11 : (an >= bn)) (PreH12 : (an >= 0)) (PreH13 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_seg rp bn an )
 |--
-  EX (val_r_low: Z),
-  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  EX (val_r_low: Z) ,
+  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp )) ”
-  &&  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 ).
 
 Definition mpn_add_entail_wit_5_rp_eq_ap :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre <= INT_MAX)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (bn_pre >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH8 : (rp_pre = ap_pre)) (PreH9 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH10 : (rp_pre = ap_pre)) (PreH11 : (an_pre >= bn_pre)) (PreH12 : (an_pre >= 0)) (PreH13 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn <= INT_MAX)) (PreH5 : (an >= INT_MIN)) (PreH6 : (bn >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (rp = ap)) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH10 : (rp = ap)) (PreH11 : (an >= bn)) (PreH12 : (an >= 0)) (PreH13 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 |--
-  EX (val_r_low: Z),
-  “ (rp_pre = ap_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  EX (val_r_low: Z) ,
+  “ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap )) ”
-  &&  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 .
 
 Definition mpn_add_entail_wit_6_non_alias :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_out: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre <= INT_MAX)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (bn_pre >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH8 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH9 : (an_pre >= bn_pre)) (PreH10 : (an_pre >= 0)) (PreH11 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out bn_pre )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (retval: Z) (val_r_out: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn <= INT_MAX)) (PreH5 : (an >= INT_MIN)) (PreH6 : (bn >= INT_MIN)) (PreH7 : ((val_r_out + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH9 : (an >= bn)) (PreH10 : (an >= 0)) (PreH11 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out bn )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 |--
-  EX (val_r_low: Z),
-  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  EX (val_r_low: Z) ,
+  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias )) ”
-  &&  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  &&  “ ((val_r_low + (retval * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 .
 
 Definition mpn_add_entail_wit_7_non_alias :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH2 : (an_pre > bn_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH9 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH2 : (an > bn)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 |--
   “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ (bn_pre <= INT_MAX) ”
-  &&  “ (an_pre <= INT_MAX) ”
-  &&  “ (bn_pre >= INT_MIN) ”
-  &&  “ (an_pre >= INT_MIN) ”
-  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy )) ”
-  &&  “ (an_pre > bn_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (bn <= INT_MAX) ”
+  &&  “ (an <= INT_MAX) ”
+  &&  “ (bn >= INT_MIN) ”
+  &&  “ (an >= INT_MIN) ”
+  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy )) ”
+  &&  “ (an > bn) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias )) ”
-  &&  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
+  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 .
 
 Definition mpn_add_entail_wit_8_rp_eq_ap :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH2 : ((rp_pre + (bn_pre * sizeof(UINT))) = (ap_pre + (bn_pre * sizeof(UINT))))) (PreH3 : (an_pre > bn_pre)) (PreH4 : (rp_pre = ap_pre)) (PreH5 : (an_pre >= bn_pre)) (PreH6 : (an_pre >= 0)) (PreH7 : (bn_pre >= 0)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH11 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH2 : ((rp + (bn * sizeof(UINT))) = (ap + (bn * sizeof(UINT))))) (PreH3 : (an > bn)) (PreH4 : (rp = ap)) (PreH5 : (an >= bn)) (PreH6 : (an >= 0)) (PreH7 : (bn >= 0)) (PreH8 : (0 <= cy)) (PreH9 : (cy <= UINT_MAX)) (PreH10 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH11 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 |--
   “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ (bn_pre <= INT_MAX) ”
-  &&  “ (an_pre <= INT_MAX) ”
-  &&  “ (bn_pre >= INT_MIN) ”
-  &&  “ (an_pre >= INT_MIN) ”
-  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy )) ”
-  &&  “ ((rp_pre + (bn_pre * sizeof(UINT))) = (ap_pre + (bn_pre * sizeof(UINT)))) ”
-  &&  “ (an_pre > bn_pre) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (bn <= INT_MAX) ”
+  &&  “ (an <= INT_MAX) ”
+  &&  “ (bn >= INT_MIN) ”
+  &&  “ (an >= INT_MIN) ”
+  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy )) ”
+  &&  “ ((rp + (bn * sizeof(UINT))) = (ap + (bn * sizeof(UINT)))) ”
+  &&  “ (an > bn) ”
+  &&  “ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap )) ”
-  &&  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
+  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 .
 
 Definition mpn_add_entail_wit_9_rp_eq_bp :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH2 : (an_pre > bn_pre)) (PreH3 : (rp_pre = bp_pre)) (PreH4 : (an_pre >= bn_pre)) (PreH5 : (an_pre >= 0)) (PreH6 : (bn_pre >= 0)) (PreH7 : (0 <= cy)) (PreH8 : (cy <= UINT_MAX)) (PreH9 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH10 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH2 : (an > bn)) (PreH3 : (rp = bp)) (PreH4 : (an >= bn)) (PreH5 : (an >= 0)) (PreH6 : (bn >= 0)) (PreH7 : (0 <= cy)) (PreH8 : (cy <= UINT_MAX)) (PreH9 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH10 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 |--
   “ (0 <= retval) ”
   &&  “ (retval <= UINT_MAX) ”
-  &&  “ (bn_pre <= INT_MAX) ”
-  &&  “ (an_pre <= INT_MAX) ”
-  &&  “ (bn_pre >= INT_MIN) ”
-  &&  “ (an_pre >= INT_MIN) ”
-  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy )) ”
-  &&  “ (an_pre > bn_pre) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (bn <= INT_MAX) ”
+  &&  “ (an <= INT_MAX) ”
+  &&  “ (bn >= INT_MIN) ”
+  &&  “ (an >= INT_MIN) ”
+  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy )) ”
+  &&  “ (an > bn) ”
+  &&  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp )) ”
-  &&  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
+  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  ((( &( "cy" ) )) # UInt  |-> retval)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 .
 
 Definition mpn_add_return_wit_1_non_alias :=
 (
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn_pre <= INT_MAX)) (PreH4 : (an_pre <= INT_MAX)) (PreH5 : (bn_pre >= INT_MIN)) (PreH6 : (an_pre >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH8 : (an_pre > bn_pre)) (PreH9 : (an_pre >= bn_pre)) (PreH10 : (an_pre >= 0)) (PreH11 : (bn_pre >= 0)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH15 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn <= INT_MAX)) (PreH4 : (an <= INT_MAX)) (PreH5 : (bn >= INT_MIN)) (PreH6 : (an >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH8 : (an > bn)) (PreH9 : (an >= bn)) (PreH10 : (an >= 0)) (PreH11 : (bn >= 0)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH15 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_non_alias + val_b_non_alias )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ) \/
 (
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn_pre <= INT_MAX)) (PreH4 : (an_pre <= INT_MAX)) (PreH5 : (bn_pre >= INT_MIN)) (PreH6 : (an_pre >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH8 : (an_pre > bn_pre)) (PreH9 : (an_pre >= bn_pre)) (PreH10 : (an_pre >= 0)) (PreH11 : (bn_pre >= 0)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH15 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn <= INT_MAX)) (PreH4 : (an <= INT_MAX)) (PreH5 : (bn >= INT_MIN)) (PreH6 : (an >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH8 : (an > bn)) (PreH9 : (an >= bn)) (PreH10 : (an >= 0)) (PreH11 : (bn >= 0)) (PreH12 : (0 <= cy)) (PreH13 : (cy <= UINT_MAX)) (PreH14 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH15 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_non_alias + val_b_non_alias )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ).
 
 Definition mpn_add_return_wit_2_rp_eq_ap :=
 (
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn_pre <= INT_MAX)) (PreH4 : (an_pre <= INT_MAX)) (PreH5 : (bn_pre >= INT_MIN)) (PreH6 : (an_pre >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH8 : ((rp_pre + (bn_pre * sizeof(UINT))) = (ap_pre + (bn_pre * sizeof(UINT))))) (PreH9 : (an_pre > bn_pre)) (PreH10 : (rp_pre = ap_pre)) (PreH11 : (an_pre >= bn_pre)) (PreH12 : (an_pre >= 0)) (PreH13 : (bn_pre >= 0)) (PreH14 : (0 <= cy)) (PreH15 : (cy <= UINT_MAX)) (PreH16 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH17 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn <= INT_MAX)) (PreH4 : (an <= INT_MAX)) (PreH5 : (bn >= INT_MIN)) (PreH6 : (an >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH8 : ((rp + (bn * sizeof(UINT))) = (ap + (bn * sizeof(UINT))))) (PreH9 : (an > bn)) (PreH10 : (rp = ap)) (PreH11 : (an >= bn)) (PreH12 : (an >= 0)) (PreH13 : (bn >= 0)) (PreH14 : (0 <= cy)) (PreH15 : (cy <= UINT_MAX)) (PreH16 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH17 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_ap + val_b_rp_eq_ap )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_r_out an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = ap) ”
+  &&  (mpd_store_Z UINT_MOD ap val_r_out an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 ) \/
 (
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn_pre <= INT_MAX)) (PreH4 : (an_pre <= INT_MAX)) (PreH5 : (bn_pre >= INT_MIN)) (PreH6 : (an_pre >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH8 : ((rp_pre + (bn_pre * sizeof(UINT))) = (ap_pre + (bn_pre * sizeof(UINT))))) (PreH9 : (an_pre > bn_pre)) (PreH10 : (rp_pre = ap_pre)) (PreH11 : (an_pre >= bn_pre)) (PreH12 : (an_pre >= 0)) (PreH13 : (bn_pre >= 0)) (PreH14 : (0 <= cy)) (PreH15 : (cy <= UINT_MAX)) (PreH16 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH17 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn <= INT_MAX)) (PreH4 : (an <= INT_MAX)) (PreH5 : (bn >= INT_MIN)) (PreH6 : (an >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH8 : ((rp + (bn * sizeof(UINT))) = (ap + (bn * sizeof(UINT))))) (PreH9 : (an > bn)) (PreH10 : (rp = ap)) (PreH11 : (an >= bn)) (PreH12 : (an >= 0)) (PreH13 : (bn >= 0)) (PreH14 : (0 <= cy)) (PreH15 : (cy <= UINT_MAX)) (PreH16 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH17 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_ap + val_b_rp_eq_ap )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_r_out an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = ap) ”
+  &&  (mpd_store_Z UINT_MOD ap val_r_out an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 ).
 
 Definition mpn_add_return_wit_3_rp_eq_bp :=
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn_pre <= INT_MAX)) (PreH4 : (an_pre <= INT_MAX)) (PreH5 : (bn_pre >= INT_MIN)) (PreH6 : (an_pre >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH8 : (an_pre > bn_pre)) (PreH9 : (rp_pre = bp_pre)) (PreH10 : (an_pre >= bn_pre)) (PreH11 : (an_pre >= 0)) (PreH12 : (bn_pre >= 0)) (PreH13 : (0 <= cy)) (PreH14 : (cy <= UINT_MAX)) (PreH15 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH16 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn <= INT_MAX)) (PreH4 : (an <= INT_MAX)) (PreH5 : (bn >= INT_MIN)) (PreH6 : (an >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH8 : (an > bn)) (PreH9 : (rp = bp)) (PreH10 : (an >= bn)) (PreH11 : (an >= 0)) (PreH12 : (bn >= 0)) (PreH13 : (0 <= cy)) (PreH14 : (cy <= UINT_MAX)) (PreH15 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH16 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_bp + val_b_rp_eq_bp )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = bp) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ) \/
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (val': Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn_pre <= INT_MAX)) (PreH4 : (an_pre <= INT_MAX)) (PreH5 : (bn_pre >= INT_MIN)) (PreH6 : (an_pre >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an_pre - bn_pre ))) ) ) = (val_a_high + cy ))) (PreH8 : (an_pre > bn_pre)) (PreH9 : (rp_pre = bp_pre)) (PreH10 : (an_pre >= bn_pre)) (PreH11 : (an_pre >= 0)) (PreH12 : (bn_pre >= 0)) (PreH13 : (0 <= cy)) (PreH14 : (cy <= UINT_MAX)) (PreH15 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH16 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (rp_pre + (bn_pre * sizeof(UINT))) val' (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (retval: Z) (val': Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (bn <= INT_MAX)) (PreH4 : (an <= INT_MAX)) (PreH5 : (bn >= INT_MIN)) (PreH6 : (an >= INT_MIN)) (PreH7 : ((val' + (retval * (Z.pow (UINT_MOD) ((an - bn ))) ) ) = (val_a_high + cy ))) (PreH8 : (an > bn)) (PreH9 : (rp = bp)) (PreH10 : (an >= bn)) (PreH11 : (an >= 0)) (PreH12 : (bn >= 0)) (PreH13 : (0 <= cy)) (PreH14 : (cy <= UINT_MAX)) (PreH15 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH16 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (rp + (bn * sizeof(UINT))) val' (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_bp + val_b_rp_eq_bp )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = bp) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ).
 
 Definition mpn_add_return_wit_4_non_alias :=
 (
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre <= bn_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH8 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an <= bn)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_non_alias + val_b_non_alias )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ) \/
 (
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre <= bn_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH8 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an <= bn)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_non_alias + val_b_non_alias )) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ).
 
 Definition mpn_add_return_wit_5_rp_eq_ap :=
 (
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre <= bn_pre)) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH9 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an <= bn)) (PreH2 : (rp = ap)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_ap + val_b_rp_eq_ap )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_r_out an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = ap) ”
+  &&  (mpd_store_Z UINT_MOD ap val_r_out an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 ) \/
 (
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre <= bn_pre)) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH9 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an <= bn)) (PreH2 : (rp = ap)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_ap + val_b_rp_eq_ap )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_r_out an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = ap) ”
+  &&  (mpd_store_Z UINT_MOD ap val_r_out an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 ).
 
 Definition mpn_add_return_wit_6_rp_eq_bp :=
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre <= bn_pre)) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an <= bn)) (PreH2 : (rp = bp)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_bp + val_b_rp_eq_bp )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = bp) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ) \/
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre <= bn_pre)) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an <= bn)) (PreH2 : (rp = bp)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  EX (val_r_out: Z),
-  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an_pre)) ) ) = (val_a_rp_eq_bp + val_b_rp_eq_bp )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_out an_pre )
+  EX (val_r_out: Z) ,
+  “ ((val_r_out + (cy * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = bp) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )
 ).
 
-Definition mpn_add_partial_solve_wit_1_rp_eq_ap_pure :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (PreH1 : (rp_pre = ap_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_ap an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+Definition mpn_add_partial_solve_wit_1_rp_eq_ap :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z)  (PreH1 : (rp = ap)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
+  “ (an >= bn) ”
+  &&  “ (bn >= 0) ”
+  &&  “ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 .
 
-Definition mpn_add_partial_solve_wit_1_rp_eq_ap_aux :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (PreH1 : (rp_pre = ap_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_ap an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+Definition mpn_add_partial_solve_wit_2_rp_eq_bp :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z)  (PreH1 : (rp = bp)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_seg rp bn an )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_ap an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  “ (an >= bn) ”
+  &&  “ (bn >= 0) ”
+  &&  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_seg rp bn an )
 .
 
-Definition mpn_add_partial_solve_wit_1_rp_eq_ap := mpn_add_partial_solve_wit_1_rp_eq_ap_pure -> mpn_add_partial_solve_wit_1_rp_eq_ap_aux.
-
-Definition mpn_add_partial_solve_wit_2_rp_eq_bp_pure :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (PreH1 : (rp_pre = bp_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_bp bn_pre )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+Definition mpn_add_partial_solve_wit_3_non_alias :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (an >= 0)) (PreH3 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
+  “ (an >= bn) ”
+  &&  “ (bn >= 0) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )
 .
 
-Definition mpn_add_partial_solve_wit_2_rp_eq_bp_aux :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (PreH1 : (rp_pre = bp_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_bp bn_pre )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+Definition mpn_add_partial_solve_wit_4_non_alias :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z)  (PreH1 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_rp_eq_bp an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_bp bn_pre )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
+  “ (an >= bn) ”
+  &&  “ (bn >= 0) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (UIntArray.undef_full rp an )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 .
 
-Definition mpn_add_partial_solve_wit_2_rp_eq_bp := mpn_add_partial_solve_wit_2_rp_eq_bp_pure -> mpn_add_partial_solve_wit_2_rp_eq_bp_aux.
-
-Definition mpn_add_partial_solve_wit_3_non_alias_pure :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (PreH1 : (an_pre >= bn_pre)) (PreH2 : (an_pre >= 0)) (PreH3 : (bn_pre >= 0)),
-  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (UIntArray.undef_full rp_pre an_pre )
+Definition mpn_add_partial_solve_wit_5_non_alias :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z)  (PreH1 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)),
+  (UIntArray.undef_full rp bn )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
+  “ (bn >= 0) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp bn )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 .
 
-Definition mpn_add_partial_solve_wit_3_non_alias_aux :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (PreH1 : (an_pre >= bn_pre)) (PreH2 : (an_pre >= 0)) (PreH3 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (UIntArray.undef_full rp_pre an_pre )
+Definition mpn_add_partial_solve_wit_6_rp_eq_ap :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z)  (PreH1 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH2 : (rp = ap)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_non_alias an_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (UIntArray.undef_full rp_pre an_pre )
+  “ (rp = ap) ”
+  &&  “ (bn >= 0) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 .
 
-Definition mpn_add_partial_solve_wit_3_non_alias := mpn_add_partial_solve_wit_3_non_alias_pure -> mpn_add_partial_solve_wit_3_non_alias_aux.
-
-Definition mpn_add_partial_solve_wit_4_non_alias_pure :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (UIntArray.undef_full rp_pre an_pre )
+Definition mpn_add_partial_solve_wit_7_rp_eq_bp :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z)  (PreH1 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))) (PreH2 : (rp = bp)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_seg rp bn an )
 |--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
+  “ (rp = bp) ”
+  &&  “ (bn >= 0) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_seg rp bn an )
 .
-
-Definition mpn_add_partial_solve_wit_4_non_alias_aux :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (UIntArray.undef_full rp_pre an_pre )
-|--
-  “ (an_pre >= bn_pre) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (UIntArray.undef_full rp_pre an_pre )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-.
-
-Definition mpn_add_partial_solve_wit_4_non_alias := mpn_add_partial_solve_wit_4_non_alias_pure -> mpn_add_partial_solve_wit_4_non_alias_aux.
-
-Definition mpn_add_partial_solve_wit_5_non_alias_pure :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  (UIntArray.undef_full rp_pre bn_pre )
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-|--
-  “ (bn_pre >= 0) ”
-.
-
-Definition mpn_add_partial_solve_wit_5_non_alias_aux :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)),
-  (UIntArray.undef_full rp_pre bn_pre )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-|--
-  “ (bn_pre >= 0) ”
-  &&  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (UIntArray.undef_full rp_pre bn_pre )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-.
-
-Definition mpn_add_partial_solve_wit_5_non_alias := mpn_add_partial_solve_wit_5_non_alias_pure -> mpn_add_partial_solve_wit_5_non_alias_aux.
-
-Definition mpn_add_partial_solve_wit_6_rp_eq_ap_pure :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)),
-  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-|--
-  “ (rp_pre = ap_pre) ”
-  &&  “ (bn_pre >= 0) ”
-.
-
-Definition mpn_add_partial_solve_wit_6_rp_eq_ap_aux :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-|--
-  “ (rp_pre = ap_pre) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-.
-
-Definition mpn_add_partial_solve_wit_6_rp_eq_ap := mpn_add_partial_solve_wit_6_rp_eq_ap_pure -> mpn_add_partial_solve_wit_6_rp_eq_ap_aux.
-
-Definition mpn_add_partial_solve_wit_7_rp_eq_bp_pure :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)),
-  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  ((( &( "cy" ) )) # UInt  |->_)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_bp bn_pre )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
-|--
-  “ (rp_pre = bp_pre) ”
-  &&  “ (bn_pre >= 0) ”
-.
-
-Definition mpn_add_partial_solve_wit_7_rp_eq_bp_aux :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (PreH1 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_bp bn_pre )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
-|--
-  “ (rp_pre = bp_pre) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_bp bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_seg rp_pre bn_pre an_pre )
-.
-
-Definition mpn_add_partial_solve_wit_7_rp_eq_bp := mpn_add_partial_solve_wit_7_rp_eq_bp_pure -> mpn_add_partial_solve_wit_7_rp_eq_bp_aux.
 
 Definition mpn_add_partial_solve_wit_8_non_alias_pure :=
 (
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH8 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) > 0) ”
-  &&  “ (cy = cy) ”
-  &&  “ (0 <= cy) ”
-  &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
 ) \/
 (
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (cy >= 0)) (PreH2 : (bn_pre <= INT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre >= INT_MIN)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (an_pre > bn_pre)) (PreH7 : (an_pre >= bn_pre)) (PreH8 : (an_pre >= 0)) (PreH9 : (bn_pre >= 0)) (PreH10 : (0 <= cy)) (PreH11 : (cy <= UINT_MAX)) (PreH12 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH13 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (cy >= 0)) (PreH2 : (bn <= INT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn >= INT_MIN)) (PreH5 : (an >= INT_MIN)) (PreH6 : (an > bn)) (PreH7 : (an >= bn)) (PreH8 : (an >= 0)) (PreH9 : (bn >= 0)) (PreH10 : (0 <= cy)) (PreH11 : (cy <= UINT_MAX)) (PreH12 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH13 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
 ).
 
 Definition mpn_add_partial_solve_wit_8_non_alias_pure_split_goal_1 :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (cy >= 0)) (PreH2 : (bn_pre <= INT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre >= INT_MIN)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (an_pre > bn_pre)) (PreH7 : (an_pre >= bn_pre)) (PreH8 : (an_pre >= 0)) (PreH9 : (bn_pre >= 0)) (PreH10 : (0 <= cy)) (PreH11 : (cy <= UINT_MAX)) (PreH12 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH13 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (cy >= 0)) (PreH2 : (bn <= INT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn >= INT_MIN)) (PreH5 : (an >= INT_MIN)) (PreH6 : (an > bn)) (PreH7 : (an >= bn)) (PreH8 : (an >= 0)) (PreH9 : (bn >= 0)) (PreH10 : (0 <= cy)) (PreH11 : (cy <= UINT_MAX)) (PreH12 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH13 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
 .
 
 Definition mpn_add_partial_solve_wit_8_non_alias_aux :=
-forall (val_b_non_alias: Z) (val_a_non_alias: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (an_pre >= bn_pre)) (PreH3 : (an_pre >= 0)) (PreH4 : (bn_pre >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias ))) (PreH8 : (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (an >= bn)) (PreH3 : (an >= 0)) (PreH4 : (bn >= 0)) (PreH5 : (0 <= cy)) (PreH6 : (cy <= UINT_MAX)) (PreH7 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH8 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) > 0) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
+  &&  “ ((an - bn ) > 0) ”
   &&  “ (cy = cy) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
-  &&  “ (an_pre > bn_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (an > bn) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_non_alias )) ”
-  &&  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_non_alias bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 .
 
 Definition mpn_add_partial_solve_wit_8_non_alias := mpn_add_partial_solve_wit_8_non_alias_pure -> mpn_add_partial_solve_wit_8_non_alias_aux.
 
-Definition mpn_add_partial_solve_wit_9_rp_eq_ap_pure :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH9 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
-  **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
+Definition mpn_add_partial_solve_wit_9_rp_eq_ap :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (rp = ap)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 |--
-  “ ((rp_pre + (bn_pre * sizeof(UINT))) = (ap_pre + (bn_pre * sizeof(UINT)))) ”
-  &&  “ ((an_pre - bn_pre ) > 0) ”
+  “ ((rp + (bn * sizeof(UINT))) = (ap + (bn * sizeof(UINT)))) ”
+  &&  “ ((an - bn ) > 0) ”
   &&  “ (cy = cy) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-.
-
-Definition mpn_add_partial_solve_wit_9_rp_eq_ap_aux :=
-forall (val_b_rp_eq_ap: Z) (val_a_rp_eq_ap: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (rp_pre = ap_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap ))) (PreH9 : (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-|--
-  “ ((rp_pre + (bn_pre * sizeof(UINT))) = (ap_pre + (bn_pre * sizeof(UINT)))) ”
-  &&  “ ((an_pre - bn_pre ) > 0) ”
-  &&  “ (cy = cy) ”
+  &&  “ (an > bn) ”
+  &&  “ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ (an_pre > bn_pre) ”
-  &&  “ (rp_pre = ap_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
-  &&  “ (0 <= cy) ”
-  &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_ap )) ”
-  &&  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD bp_pre val_b_rp_eq_ap bn_pre )
+  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
 .
-
-Definition mpn_add_partial_solve_wit_9_rp_eq_ap := mpn_add_partial_solve_wit_9_rp_eq_ap_pure -> mpn_add_partial_solve_wit_9_rp_eq_ap_aux.
 
 Definition mpn_add_partial_solve_wit_10_rp_eq_bp_pure :=
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (rp = bp)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) > 0) ”
-  &&  “ (cy = cy) ”
-  &&  “ (0 <= cy) ”
-  &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
 ) \/
 (
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (cy >= 0)) (PreH2 : (bn_pre <= INT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre >= INT_MIN)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (an_pre > bn_pre)) (PreH7 : (rp_pre = bp_pre)) (PreH8 : (an_pre >= bn_pre)) (PreH9 : (an_pre >= 0)) (PreH10 : (bn_pre >= 0)) (PreH11 : (0 <= cy)) (PreH12 : (cy <= UINT_MAX)) (PreH13 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH14 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (cy >= 0)) (PreH2 : (bn <= INT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn >= INT_MIN)) (PreH5 : (an >= INT_MIN)) (PreH6 : (an > bn)) (PreH7 : (rp = bp)) (PreH8 : (an >= bn)) (PreH9 : (an >= 0)) (PreH10 : (bn >= 0)) (PreH11 : (0 <= cy)) (PreH12 : (cy <= UINT_MAX)) (PreH13 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH14 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
 ).
 
 Definition mpn_add_partial_solve_wit_10_rp_eq_bp_pure_split_goal_1 :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (cy >= 0)) (PreH2 : (bn_pre <= INT_MAX)) (PreH3 : (an_pre <= INT_MAX)) (PreH4 : (bn_pre >= INT_MIN)) (PreH5 : (an_pre >= INT_MIN)) (PreH6 : (an_pre > bn_pre)) (PreH7 : (rp_pre = bp_pre)) (PreH8 : (an_pre >= bn_pre)) (PreH9 : (an_pre >= 0)) (PreH10 : (bn_pre >= 0)) (PreH11 : (0 <= cy)) (PreH12 : (cy <= UINT_MAX)) (PreH13 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH14 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  ((( &( "rp" ) )) # Ptr  |-> rp_pre)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp_pre)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap_pre)
-  **  ((( &( "an" ) )) # Int  |-> an_pre)
-  **  ((( &( "bn" ) )) # Int  |-> bn_pre)
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (cy >= 0)) (PreH2 : (bn <= INT_MAX)) (PreH3 : (an <= INT_MAX)) (PreH4 : (bn >= INT_MIN)) (PreH5 : (an >= INT_MIN)) (PreH6 : (an > bn)) (PreH7 : (rp = bp)) (PreH8 : (an >= bn)) (PreH9 : (an >= 0)) (PreH10 : (bn >= 0)) (PreH11 : (0 <= cy)) (PreH12 : (cy <= UINT_MAX)) (PreH13 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH14 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "an" ) )) # Int  |-> an)
+  **  ((( &( "bn" ) )) # Int  |-> bn)
   **  ((( &( "cy" ) )) # UInt  |-> cy)
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
 .
 
 Definition mpn_add_partial_solve_wit_10_rp_eq_bp_aux :=
-forall (val_b_rp_eq_bp: Z) (val_a_rp_eq_bp: Z) (rp_pre: Z) (ap_pre: Z) (an_pre: Z) (bp_pre: Z) (bn_pre: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z) (PreH1 : (an_pre > bn_pre)) (PreH2 : (rp_pre = bp_pre)) (PreH3 : (an_pre >= bn_pre)) (PreH4 : (an_pre >= 0)) (PreH5 : (bn_pre >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp ))) (PreH9 : (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) ))),
-  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
-  **  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (an: Z) (bp: Z) (bn: Z) (val_a_low: Z) (val_a_high: Z) (val_r_low: Z) (cy: Z)  (PreH1 : (an > bn)) (PreH2 : (rp = bp)) (PreH3 : (an >= bn)) (PreH4 : (an >= 0)) (PreH5 : (bn >= 0)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b ))) (PreH9 : (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) ))),
+  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
+  **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 |--
-  “ ((an_pre - bn_pre ) > 0) ”
+  “ ((rp + (bn * sizeof(UINT))) <> (ap + (bn * sizeof(UINT)))) ”
+  &&  “ ((an - bn ) > 0) ”
   &&  “ (cy = cy) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((rp_pre + (bn_pre * sizeof(UINT))) <> (ap_pre + (bn_pre * sizeof(UINT)))) ”
-  &&  “ (an_pre > bn_pre) ”
-  &&  “ (rp_pre = bp_pre) ”
-  &&  “ (an_pre >= bn_pre) ”
-  &&  “ (an_pre >= 0) ”
-  &&  “ (bn_pre >= 0) ”
+  &&  “ (an > bn) ”
+  &&  “ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
   &&  “ (0 <= cy) ”
   &&  “ (cy <= UINT_MAX) ”
-  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn_pre)) ) ) = (val_a_low + val_b_rp_eq_bp )) ”
-  &&  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn_pre)) ) )) ”
-  &&  (mpd_store_Z UINT_MOD (ap_pre + (bn_pre * sizeof(UINT))) val_a_high (an_pre - bn_pre ) )
-  **  (UIntArray.undef_full (rp_pre + (bn_pre * sizeof(UINT))) (an_pre - bn_pre ) )
-  **  (mpd_store_Z UINT_MOD ap_pre val_a_low bn_pre )
-  **  (mpd_store_Z UINT_MOD rp_pre val_r_low bn_pre )
+  &&  “ ((val_r_low + (cy * (Z.pow (UINT_MOD) (bn)) ) ) = (val_a_low + val_b )) ”
+  &&  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  &&  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
+  **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
+  **  (mpd_store_Z UINT_MOD ap val_a_low bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_low bn )
 .
 
 Definition mpn_add_partial_solve_wit_10_rp_eq_bp := mpn_add_partial_solve_wit_10_rp_eq_bp_pure -> mpn_add_partial_solve_wit_10_rp_eq_bp_aux.
 
 Definition mpn_add_which_implies_wit_1 :=
 (
-forall (val_a_rp_eq_ap: Z) (an: Z) (ap: Z) (bn: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
-  (mpd_store_Z UINT_MOD ap val_a_rp_eq_ap an )
+forall (val_a: Z) (an: Z) (ap: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
 |--
-  EX (val_a_high: Z) (val_a_low: Z),
-  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  EX (val_a_low: Z)  (val_a_high: Z) ,
+  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
   **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 ) \/
 (
-forall (val_a_rp_eq_ap: Z) (an: Z) (ap: Z) (bn: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
-  (mpd_store_Z UINT_MOD ap val_a_rp_eq_ap an )
+forall (val_a: Z) (an: Z) (ap: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
 |--
-  EX (val_a_high: Z) (val_a_low: Z),
-  “ (val_a_rp_eq_ap = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  EX (val_a_low: Z)  (val_a_high: Z) ,
+  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
   **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 ).
 
 Definition mpn_add_which_implies_wit_2 :=
 (
-forall (val_a_rp_eq_bp: Z) (an: Z) (ap: Z) (bn: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
-  (mpd_store_Z UINT_MOD ap val_a_rp_eq_bp an )
+forall (val_a: Z) (an: Z) (ap: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
 |--
-  EX (val_a_high: Z) (val_a_low: Z),
-  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  EX (val_a_low: Z)  (val_a_high: Z) ,
+  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
   **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 ) \/
 (
-forall (val_a_rp_eq_bp: Z) (an: Z) (ap: Z) (bn: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
-  (mpd_store_Z UINT_MOD ap val_a_rp_eq_bp an )
+forall (val_a: Z) (an: Z) (ap: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
 |--
-  EX (val_a_high: Z) (val_a_low: Z),
-  “ (val_a_rp_eq_bp = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  EX (val_a_low: Z)  (val_a_high: Z) ,
+  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
   **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 ).
 
 Definition mpn_add_which_implies_wit_3 :=
 (
-forall (val_a_non_alias: Z) (an: Z) (ap: Z) (bn: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
-  (mpd_store_Z UINT_MOD ap val_a_non_alias an )
+forall (val_a: Z) (an: Z) (ap: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
 |--
-  EX (val_a_high: Z) (val_a_low: Z),
-  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  EX (val_a_low: Z)  (val_a_high: Z) ,
+  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
   **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 ) \/
 (
-forall (val_a_non_alias: Z) (an: Z) (ap: Z) (bn: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
-  (mpd_store_Z UINT_MOD ap val_a_non_alias an )
+forall (val_a: Z) (an: Z) (ap: Z) (bn: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+  (mpd_store_Z UINT_MOD ap val_a an )
 |--
-  EX (val_a_high: Z) (val_a_low: Z),
-  “ (val_a_non_alias = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
+  EX (val_a_low: Z)  (val_a_high: Z) ,
+  “ (val_a = (val_a_low + (val_a_high * (Z.pow (UINT_MOD) (bn)) ) )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a_low bn )
   **  (mpd_store_Z UINT_MOD (ap + (bn * sizeof(UINT))) val_a_high (an - bn ) )
 ).
 
 Definition mpn_add_which_implies_wit_4 :=
 (
-forall (an: Z) (bn: Z) (rp: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+forall (an: Z) (bn: Z) (rp: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
   (UIntArray.undef_full rp an )
 |--
   (UIntArray.undef_full rp bn )
   **  (UIntArray.undef_full (rp + (bn * sizeof(UINT))) (an - bn ) )
 ) \/
 (
-forall (an: Z) (bn: Z) (rp: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+forall (an: Z) (bn: Z) (rp: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
   (UIntArray.undef_full rp an )
 |--
   (UIntArray.undef_full rp bn )
@@ -1092,7 +935,7 @@ forall (an: Z) (bn: Z) (rp: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
 ).
 
 Definition mpn_add_which_implies_wit_4_split_goal_spatial :=
-forall (an: Z) (bn: Z) (rp: Z) (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
+forall (an: Z) (bn: Z) (rp: Z)  (PreH1 : (an >= bn)) (PreH2 : (bn >= 0)),
   (UIntArray.undef_full rp an )
 |--
   (UIntArray.undef_full rp bn )
@@ -1122,23 +965,15 @@ Axiom proof_of_mpn_add_return_wit_3_rp_eq_bp : mpn_add_return_wit_3_rp_eq_bp.
 Axiom proof_of_mpn_add_return_wit_4_non_alias : mpn_add_return_wit_4_non_alias.
 Axiom proof_of_mpn_add_return_wit_5_rp_eq_ap : mpn_add_return_wit_5_rp_eq_ap.
 Axiom proof_of_mpn_add_return_wit_6_rp_eq_bp : mpn_add_return_wit_6_rp_eq_bp.
-Axiom proof_of_mpn_add_partial_solve_wit_1_rp_eq_ap_pure : mpn_add_partial_solve_wit_1_rp_eq_ap_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_1_rp_eq_ap : mpn_add_partial_solve_wit_1_rp_eq_ap.
-Axiom proof_of_mpn_add_partial_solve_wit_2_rp_eq_bp_pure : mpn_add_partial_solve_wit_2_rp_eq_bp_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_2_rp_eq_bp : mpn_add_partial_solve_wit_2_rp_eq_bp.
-Axiom proof_of_mpn_add_partial_solve_wit_3_non_alias_pure : mpn_add_partial_solve_wit_3_non_alias_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_3_non_alias : mpn_add_partial_solve_wit_3_non_alias.
-Axiom proof_of_mpn_add_partial_solve_wit_4_non_alias_pure : mpn_add_partial_solve_wit_4_non_alias_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_4_non_alias : mpn_add_partial_solve_wit_4_non_alias.
-Axiom proof_of_mpn_add_partial_solve_wit_5_non_alias_pure : mpn_add_partial_solve_wit_5_non_alias_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_5_non_alias : mpn_add_partial_solve_wit_5_non_alias.
-Axiom proof_of_mpn_add_partial_solve_wit_6_rp_eq_ap_pure : mpn_add_partial_solve_wit_6_rp_eq_ap_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_6_rp_eq_ap : mpn_add_partial_solve_wit_6_rp_eq_ap.
-Axiom proof_of_mpn_add_partial_solve_wit_7_rp_eq_bp_pure : mpn_add_partial_solve_wit_7_rp_eq_bp_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_7_rp_eq_bp : mpn_add_partial_solve_wit_7_rp_eq_bp.
 Axiom proof_of_mpn_add_partial_solve_wit_8_non_alias_pure : mpn_add_partial_solve_wit_8_non_alias_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_8_non_alias : mpn_add_partial_solve_wit_8_non_alias.
-Axiom proof_of_mpn_add_partial_solve_wit_9_rp_eq_ap_pure : mpn_add_partial_solve_wit_9_rp_eq_ap_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_9_rp_eq_ap : mpn_add_partial_solve_wit_9_rp_eq_ap.
 Axiom proof_of_mpn_add_partial_solve_wit_10_rp_eq_bp_pure : mpn_add_partial_solve_wit_10_rp_eq_bp_pure.
 Axiom proof_of_mpn_add_partial_solve_wit_10_rp_eq_bp : mpn_add_partial_solve_wit_10_rp_eq_bp.

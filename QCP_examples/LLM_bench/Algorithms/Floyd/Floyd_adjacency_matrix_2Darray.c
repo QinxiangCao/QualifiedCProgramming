@@ -1,3 +1,5 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.Floyd.storage_model */
+/*@ Import Lean open FloydGraph FloydAdjacencyMatrix2Darray SimpleC.EE.QCP_demos_LLM */
 #include "safeexec_def.h"
 #include "array2_def.h"
 #include "graph_matrix_def.h"

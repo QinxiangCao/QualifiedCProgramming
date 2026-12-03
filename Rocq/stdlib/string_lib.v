@@ -211,7 +211,7 @@ Proof.
   intros.
   rewrite CharArray.undef_seg_empty.
   rewrite CharArray.full_empty.
-  entailer!.
+  Intros; split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma strncpy_c_string_nonzero_lt : forall (src : list Z) i,
@@ -362,7 +362,7 @@ Proof.
   replace (p + 0 * sizeof ( CHAR )) with p by lia.
   rewrite CharArray.seg_empty.
   cancel (p # Char |-> a).
-  entailer!.
+  Intros; split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma helper_chararray_full_snoc : forall p n l a,
@@ -542,5 +542,5 @@ Proof.
   replace (base + offset + -offset * 1) with base by lia.
   replace (extent - offset - -offset) with extent by lia.
   unfold CharArray.seg, CharArray.full, store_array.
-  split; apply derivable1_refl.
+  split; reflexivity.
 Qed.

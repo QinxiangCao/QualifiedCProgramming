@@ -10,7 +10,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open non_overlapping_intervals_goal non_overlapping_intervals_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem forall_indexed (α : Type) (P : α → Prop) (l : List α) (d : α) :
     Forall P l ↔ ∀ i, 0 ≤ i ∧ i < Zlength l → P (Znth i l d) := by
@@ -68,7 +69,7 @@ private theorem pair_bounds_iff (st ed : List Int) (ps : List interval) (hp : Pa
 theorem proof_of_swap_intervals_return_wit_1 : swap_intervals_return_wit_1 := by
   unfold swap_intervals_return_wit_1
   left
-  intro ps ed_l st_l n st_pre ed_pre i_pre j_pre PreH1 PreH2 PreH3 PreH4 PreH5
+  intro n st_l ed_l ps st_pre ed_pre i_pre j_pre PreH1 PreH2 PreH3 PreH4 PreH5
   prop_apply (intArray.full_Zlength st_pre n (replace_Znth j_pre (Znth i_pre st_l 0) (replace_Znth i_pre (Znth j_pre st_l 0) st_l)))
   Intros_p harr
   change Zlength (replace_Znth j_pre (Znth i_pre st_l 0) (replace_Znth i_pre (Znth j_pre st_l 0) st_l)) = n at harr
@@ -79,26 +80,26 @@ theorem proof_of_swap_intervals_return_wit_1 : swap_intervals_return_wit_1 := by
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_partition_intervals_entail_wit_1 : partition_intervals_entail_wit_1 := by
   unfold partition_intervals_entail_wit_1
   left
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre low_pre high_pre PreH1 PreH2 PreH3 PreH4
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre low_pre high_pre PreH1 PreH2 PreH3 PreH4
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st_l)
   Intros_p harr
   change Zlength st_l = intervalsSize_pre at harr
   have hp := lomuto_scan_init__partition_lomuto st_l ed_l ps low_pre high_pre PreH4 PreH1 PreH2 (by omega)
-  Exists st_l ps ed_l
+  Exists st_l ed_l ps
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_partition_intervals_entail_wit_2_1 : partition_intervals_entail_wit_2_1 := by
   unfold partition_intervals_entail_wit_2_1
   left
-  intro ps st_pre ed_pre intervalsSize_pre low_pre high_pre pivot_end j i st1_2 ed1_2 ps1_2 st1_3 ed1_3 ps1_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro ps st_pre ed_pre intervalsSize_pre low_pre high_pre st1_2 ed1_2 ps1_2 i j pivot_end st1_3 ed1_3 ps1_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1_3)
   Intros_p harr
   change Zlength st1_3 = intervalsSize_pre at harr
@@ -112,16 +113,16 @@ theorem proof_of_partition_intervals_entail_wit_2_1 : partition_intervals_entail
   have hfn := (pair_intervals_lengths_and_fields__partition_lomuto st1_3 ed1_3 ps1_3 PreH1).2.2 high_pre (by omega)
   have hpiv := hn.2.2.1
   rw [hfn.2] at hpiv
-  Exists st1_3 ps1_3 ed1_3
+  Exists st1_3 ed1_3 ps1_3
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_partition_intervals_entail_wit_2_2 : partition_intervals_entail_wit_2_2 := by
   unfold partition_intervals_entail_wit_2_2
   left
-  intro ps st_pre ed_pre intervalsSize_pre low_pre high_pre pivot_end j i st1_2 ed1_2 ps1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro ps st_pre ed_pre intervalsSize_pre low_pre high_pre st1_2 ed1_2 ps1_2 i j pivot_end PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1_2)
   Intros_p harr
   change Zlength st1_2 = intervalsSize_pre at harr
@@ -129,16 +130,16 @@ theorem proof_of_partition_intervals_entail_wit_2_2 : partition_intervals_entail
   have hf := (pair_intervals_lengths_and_fields__partition_lomuto st1_2 ed1_2 ps1_2 PreH10).2.2 j (by omega)
   have hg : pivot_end < interval_end (Znth j ps1_2 default_interval) := by rw [hf.2]; exact PreH1
   have hn := lomuto_scan_skip__partition_lomuto ps ps1_2 low_pre high_pre i j pivot_end PreH2 PreH11 hg
-  Exists st1_2 ps1_2 ed1_2
+  Exists st1_2 ed1_2 ps1_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_partition_intervals_return_wit_1 : partition_intervals_return_wit_1 := by
   unfold partition_intervals_return_wit_1
   left
-  intro ps st_pre ed_pre intervalsSize_pre low_pre high_pre pivot_end j i st1_2 ed1_2 ps1_2 st1_3 ed1_3 ps1_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro ps st_pre ed_pre intervalsSize_pre low_pre high_pre st1_2 ed1_2 ps1_2 i j pivot_end st1_3 ed1_3 ps1_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1_3)
   Intros_p harr
   change Zlength st1_3 = intervalsSize_pre at harr
@@ -150,12 +151,12 @@ theorem proof_of_partition_intervals_return_wit_1 : partition_intervals_return_w
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_range_entail_wit_1_1 : quicksort_intervals_range_entail_wit_1_1 := by
   unfold quicksort_intervals_range_entail_wit_1_1
   left
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre left_pre right_pre retval st1 ed1 ps1 st1_2 ed1_2 ps1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre left_pre right_pre st1 ed1 ps1 retval st1_2 ed1_2 ps1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1_2)
   Intros_p harr
   change Zlength st1_2 = intervalsSize_pre at harr
@@ -169,24 +170,24 @@ theorem proof_of_quicksort_intervals_range_entail_wit_1_1 : quicksort_intervals_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_range_entail_wit_1_2 : quicksort_intervals_range_entail_wit_1_2 := by
   unfold quicksort_intervals_range_entail_wit_1_2
   left
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre left_pre right_pre retval st1 ed1 ps1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre left_pre right_pre st1 ed1 ps1 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have hpiv := PreH5.1
   have hs := sorted_range_empty__quicksort_left ps1 left_pre (retval-1) (by omega)
   Exists st1 ed1 ps1
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_range_return_wit_1 : quicksort_intervals_range_return_wit_1 := by
   unfold quicksort_intervals_range_return_wit_1
   left
-  intro ps st_pre ed_pre intervalsSize_pre left_pre right_pre pivot current_st current_ed current_ps st1_2 ed1_2 ps1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro ps st_pre ed_pre intervalsSize_pre left_pre right_pre current_st current_ed current_ps pivot st1_2 ed1_2 ps1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1_2)
   Intros_p harr
   change Zlength st1_2 = intervalsSize_pre at harr
@@ -201,24 +202,24 @@ theorem proof_of_quicksort_intervals_range_return_wit_1 : quicksort_intervals_ra
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_range_return_wit_2 : quicksort_intervals_range_return_wit_2 := by
   unfold quicksort_intervals_range_return_wit_2
   left
-  intro ps st_pre ed_pre intervalsSize_pre left_pre right_pre pivot current_st current_ed current_ps PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro ps st_pre ed_pre intervalsSize_pre left_pre right_pre current_st current_ed current_ps pivot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   have hright := sorted_range_trivial__quicksort_finish current_ps (pivot+1) right_pre (by omega)
   have hs := partition_merge_sorted_ranges__quicksort_finish current_ps left_pre right_pre pivot PreH11 PreH12 hright
   Exists current_st current_ed current_ps
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_range_return_wit_3 : quicksort_intervals_range_return_wit_3 := by
   unfold quicksort_intervals_range_return_wit_3
   left
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   have ho := same_outside_refl__quicksort_finish ps left_pre right_pre
   have hs := sorted_range_trivial__quicksort_finish ps left_pre right_pre PreH1
   have hp : IntervalPermutation ps ps := List.Perm.refl _
@@ -226,7 +227,7 @@ theorem proof_of_quicksort_intervals_range_return_wit_3 : quicksort_intervals_ra
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_return_wit_1 : quicksort_intervals_return_wit_1 := by
   unfold quicksort_intervals_return_wit_1
@@ -241,12 +242,12 @@ theorem proof_of_quicksort_intervals_return_wit_1 : quicksort_intervals_return_w
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_eraseOverlapIntervals_entail_wit_1 : eraseOverlapIntervals_entail_wit_1 := by
   unfold eraseOverlapIntervals_entail_wit_1
   left
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre st1 ed1 ps1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre st1 ed1 ps1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1)
   Intros_p harr
   change Zlength st1 = intervalsSize_pre at harr
@@ -260,12 +261,12 @@ theorem proof_of_eraseOverlapIntervals_entail_wit_1 : eraseOverlapIntervals_enta
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_eraseOverlapIntervals_entail_wit_2_1 : eraseOverlapIntervals_entail_wit_2_1 := by
   unfold eraseOverlapIntervals_entail_wit_2_1
   left
-  intro ps st_pre ed_pre intervalsSize_pre last_end sorted_st_2 sorted_ed_2 sorted_ps_2 kept i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro ps st_pre ed_pre intervalsSize_pre sorted_st_2 sorted_ed_2 sorted_ps_2 i kept last_end PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre sorted_st_2)
   Intros_p harr
   change Zlength sorted_st_2 = intervalsSize_pre at harr
@@ -279,12 +280,12 @@ theorem proof_of_eraseOverlapIntervals_entail_wit_2_1 : eraseOverlapIntervals_en
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_eraseOverlapIntervals_entail_wit_2_2 : eraseOverlapIntervals_entail_wit_2_2 := by
   unfold eraseOverlapIntervals_entail_wit_2_2
   left
-  intro ps st_pre ed_pre intervalsSize_pre last_end sorted_st_2 sorted_ed_2 sorted_ps_2 kept i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro ps st_pre ed_pre intervalsSize_pre sorted_st_2 sorted_ed_2 sorted_ps_2 i kept last_end PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre sorted_st_2)
   Intros_p harr
   change Zlength sorted_st_2 = intervalsSize_pre at harr
@@ -297,12 +298,12 @@ theorem proof_of_eraseOverlapIntervals_entail_wit_2_2 : eraseOverlapIntervals_en
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_eraseOverlapIntervals_return_wit_1 : eraseOverlapIntervals_return_wit_1 := by
   unfold eraseOverlapIntervals_return_wit_1
   left
-  intro ps st_pre ed_pre intervalsSize_pre last_end sorted_st sorted_ed sorted_ps kept i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro ps st_pre ed_pre intervalsSize_pre sorted_st sorted_ed sorted_ps i kept last_end PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre sorted_st)
   Intros_p harr
   change Zlength sorted_st = intervalsSize_pre at harr
@@ -312,32 +313,32 @@ theorem proof_of_eraseOverlapIntervals_return_wit_1 : eraseOverlapIntervals_retu
   have hm := greedy_prefix_yields_minimum_removals__optimum_returns ps sorted_ps kept last_end hperm PreH10 hf
   have hi : intervalsSize_pre = Zlength ps := by omega
   rw [← hi] at hm
-  Exists sorted_ed sorted_st
+  Exists sorted_st sorted_ed
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_eraseOverlapIntervals_return_wit_2 : eraseOverlapIntervals_return_wit_2 := by
   unfold eraseOverlapIntervals_return_wit_2
   left
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre st1_2 ed1_2 ps1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre st1_2 ed1_2 ps1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   prop_apply (intArray.full_Zlength st_pre intervalsSize_pre st1_2)
   Intros_p harr
   change Zlength st1_2 = intervalsSize_pre at harr
   have hl := PreH2.2.1
   have hperm : Zlength ps = Zlength ps1 := congrArg (fun n : Nat => (n : Int)) PreH3.length_eq
   have hm := minimum_removals_empty__optimum_returns ps (by omega)
-  Exists ed1_2 st1_2
+  Exists st1_2 ed1_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_quicksort_intervals_range_partial_solve_wit_2_pure : quicksort_intervals_range_partial_solve_wit_2_pure := by
   unfold quicksort_intervals_range_partial_solve_wit_2_pure
   right
-  intro ps ed_l st_l st_pre ed_pre intervalsSize_pre left_pre right_pre retval st1 ed1 ps1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro st_l ed_l ps st_pre ed_pre intervalsSize_pre left_pre right_pre st1 ed1 ps1 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hp := PreH13.1
   split_pures <;> dump_pre_spatial
   all_goals first | assumption | omega

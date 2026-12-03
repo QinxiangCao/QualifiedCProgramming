@@ -58,7 +58,7 @@ Proof.
   intros.
   simpl.
   Exists nx.
-  entailer!.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Lemma dllseg_dllseg: forall (x y z px py pz: addr) l1 l2,
@@ -70,11 +70,11 @@ Proof.
   revert x px; induction l1; simpl; intros.
   + Intros.
     subst.
-    entailer!.
+    cancel.
   + Intros u.
     Exists u.
     sep_apply IHl1.
-    entailer!.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
 
 Lemma dllseg_head_zero: forall x y px py l,
@@ -84,7 +84,8 @@ Lemma dllseg_head_zero: forall x y px py l,
 Proof.
   intros.
   destruct l; simpl.
-  + entailer!.
+  + Intros. subst.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
   + Intros x0.
     tauto.
 Qed.
@@ -101,10 +102,10 @@ Lemma dllseg_head_neq: forall x y px py l,
 Proof.
   intros.
   destruct l; simpl.
-  + entailer!.
+  + Intros. tauto.
   + Intros z0.
     Exists z0 z l.
-    entailer!.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma dllseg_head_neq_destruct_tail_aux: forall x y px py l,
@@ -121,7 +122,8 @@ Proof.
   intros.
   revert x px; induction l; simpl; intros.
   + rewrite <- derivable1_orp_intros1.
-    entailer!.
+    Intros.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
   + rewrite <- derivable1_orp_intros2.
     Intros z.
     sep_apply IHl.
@@ -131,14 +133,12 @@ Proof.
       Exists px nil a.
       subst.
       simpl.
-      entailer!.
+      split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
     - Intros z0 l0 a0.
       Exists z0 (a :: l0) a0.
       sep_apply (dllseg_len1 x); [ | tauto ].
       sep_apply (dllseg_dllseg x).
-      entailer!.
-      subst.
-      reflexivity.
+      split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; subst; auto].
 Qed.
 
 Lemma dllseg_head_neq_destruct_tail: forall x y px py l,
@@ -157,7 +157,7 @@ Proof.
   apply derivable1_orp_elim.
   + Intros.
     tauto.
-  + entailer!.
+  + reflexivity.
 Qed.
 
 Lemma dllseg_head_neq_destruct_tail': forall x y px py l,
@@ -176,7 +176,7 @@ Proof.
   apply derivable1_orp_elim.
   + Intros.
     tauto.
-  + entailer!.
+  + reflexivity.
 Qed.
 
 Lemma dll_zero : forall (x prev : addr) (l : list Z),
@@ -185,10 +185,11 @@ Lemma dll_zero : forall (x prev : addr) (l : list Z),
 Proof.
   intros.
   destruct l.
-  + entailer!.
+  + simpl. Intros.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
   + simpl.
     Intros. Intros x0.
-    entailer!.
+    tauto.
 Qed.
 
 Lemma dll_not_zero: forall x prev l,
@@ -209,7 +210,7 @@ Proof.
   + simpl. Intros.
     Intros y.
     Exists y z l.
-    entailer!.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma dllseg_dlistrep : forall x y px py l1 l2,
@@ -218,7 +219,9 @@ Proof.
   intros.
   revert x y px py l2.
   induction l1 ; simpl in * ; intros ; auto.
-  - entailer!. subst. entailer!.
+  - Intros. subst. cancel.
   - Intros z. 
-    Exists z. entailer!.
+    Exists z.
+    sep_apply IHl1.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.

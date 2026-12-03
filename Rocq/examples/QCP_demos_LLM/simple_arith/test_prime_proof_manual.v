@@ -1,104 +1,129 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.micromega.Lia.
 From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import test_prime_goal.
 From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import test_prime_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.simple_arith.test_prime_lib.
 Local Open Scope sac.
 
+Lemma proof_of_test_prime_entail_wit_1_split_goal_1 : test_prime_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply no_factor_between_empty; lia.
+Qed.
+
 Lemma proof_of_test_prime_entail_wit_1 : test_prime_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply no_factor_between_empty; lia.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_entail_wit_2_split_goal_1 : test_prime_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply no_factor_between_snoc; assumption.
 Qed.
 
 Lemma proof_of_test_prime_entail_wit_2 : test_prime_entail_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply no_factor_between_snoc; try lia; auto.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_entail_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_return_wit_1_split_goal_1 : test_prime_return_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (d = x) by lia.
+  subst d.
+  apply prime_of_no_factor_from_2; assumption.
 Qed.
 
 Lemma proof_of_test_prime_return_wit_1 : test_prime_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply prime_of_no_factor_from_2; try lia.
-  replace d with x_pre in PreH6 by lia.
-  exact PreH6.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_return_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_return_wit_2_split_goal_1 : test_prime_return_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  apply (not_prime_of_mod_factor x d); [assumption | nia | assumption].
 Qed.
 
 Lemma proof_of_test_prime_return_wit_2 : test_prime_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply not_prime_of_mod_factor with (d := d); lia.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_return_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_return_wit_3_split_goal_1 : test_prime_return_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  apply not_prime_lt_2; lia.
 Qed.
 
 Lemma proof_of_test_prime_return_wit_3 : test_prime_return_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply not_prime_lt_2; lia.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_return_wit_3_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_sqrt_entail_wit_1_split_goal_1 : test_prime_sqrt_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply no_factor_between_empty; lia.
 Qed.
 
 Lemma proof_of_test_prime_sqrt_entail_wit_1 : test_prime_sqrt_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply no_factor_between_empty; lia.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_sqrt_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_sqrt_entail_wit_2_split_goal_1 : test_prime_sqrt_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply no_factor_between_snoc; assumption.
 Qed.
 
 Lemma proof_of_test_prime_sqrt_entail_wit_2 : test_prime_sqrt_entail_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply no_factor_between_snoc; try lia; auto.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_sqrt_entail_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_sqrt_return_wit_1_split_goal_1 : test_prime_sqrt_return_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply (prime_of_no_factor_before_square x d); assumption || lia.
 Qed.
 
 Lemma proof_of_test_prime_sqrt_return_wit_1 : test_prime_sqrt_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply prime_of_no_factor_before_square with (d := d).
-  + lia.
-  + lia.
-  + nia.
-  + exact PreH6.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_sqrt_return_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_sqrt_return_wit_2_split_goal_1 : test_prime_sqrt_return_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  apply (not_prime_of_mod_factor x d); [assumption | nia | assumption].
 Qed.
 
 Lemma proof_of_test_prime_sqrt_return_wit_2 : test_prime_sqrt_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply not_prime_of_mod_factor with (d := d); try lia.
-  nia.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_sqrt_return_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_test_prime_sqrt_return_wit_3_split_goal_1 : test_prime_sqrt_return_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  apply not_prime_lt_2; lia.
 Qed.
 
 Lemma proof_of_test_prime_sqrt_return_wit_3 : test_prime_sqrt_return_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel.
-  - repeat split_pures; dump_pre_spatial; try lia.
-  apply not_prime_lt_2; lia.
+  aggressive_pre_process.
+  Goal_apply proof_of_test_prime_sqrt_return_wit_3_split_goal_1.
 Qed.
+

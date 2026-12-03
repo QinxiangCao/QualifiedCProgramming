@@ -44,6 +44,8 @@ static int cmpi(const void *A, const void *B)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_lib */
+/*@ Import Lean open CF00P089 */
 /* QCP_INSERT_END:P089_1891E_brukhovich_and_exams.support */
 /*@ Extern Coq
       (IntArray::seg : Z -> Z -> Z -> list Z -> Assertion)

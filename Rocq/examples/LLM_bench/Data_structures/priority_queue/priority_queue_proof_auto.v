@@ -52,9 +52,6 @@ Proof. Admitted.
 Lemma proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_build_partial_solve_wit_2_pure : build_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -163,13 +160,7 @@ Proof. Admitted.
 Lemma proof_of_heap_sort_safety_wit_4 : heap_sort_safety_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_heap_sort_partial_solve_wit_1_pure : heap_sort_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_heap_sort_partial_solve_wit_1 : heap_sort_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_heap_sort_partial_solve_wit_2_pure : heap_sort_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_heap_sort_partial_solve_wit_2 : heap_sort_partial_solve_wit_2.

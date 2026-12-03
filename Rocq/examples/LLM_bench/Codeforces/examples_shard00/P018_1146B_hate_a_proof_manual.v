@@ -57,49 +57,39 @@ Proof.
   split; intros k Hk; destruct (PreH3 k Hk); lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold c_string, string_length.
-  replace (CharArray.undef_full out_pre (Zlength given_data + 1)) with
+  replace (CharArray.undef_full out (Zlength given_data + 1)) with
     (CharArray.undef_full
-       (out_pre + 0 * sizeof (CHAR)) (Zlength given_data + 1 - 0)) by
+       (out + 0 * sizeof (CHAR)) (Zlength given_data + 1 - 0)) by
     (f_equal; lia).
   sep_apply_r_atomic
     (CharArray.undef_seg_to_undef_full
-       out_pre 0 (Zlength given_data + 1)).
+       out 0 (Zlength given_data + 1)).
   cancel.
   sep_apply_r_atomic
     (CharArray.undef_full_split_to_undef_seg
-       out_pre (Zlength given_data + 1) 100005 ltac:(lia)).
+       out (Zlength given_data + 1) 100005 ltac:(lia)).
   cancel.
 Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  - unfold c_string, string_length.
-    replace (CharArray.undef_full out_pre (Zlength given_data + 1)) with
-        (CharArray.undef_full
-           (out_pre + 0 * sizeof (CHAR)) (Zlength given_data + 1 - 0)) by
-        (f_equal; lia).
-    sep_apply_r_atomic
-      (CharArray.undef_seg_to_undef_full
-         out_pre 0 (Zlength given_data + 1)).
-    cancel.
-    sep_apply_r_atomic
-      (CharArray.undef_full_split_to_undef_seg
-         out_pre (Zlength given_data + 1) 100005 ltac:(lia)).
-    cancel.
+  - Goal_apply proof_of_solver_entail_wit_1_split_goal_spatial.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -112,11 +102,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_3 : solver_entail_wit_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
 Lemma proof_of_solver_entail_wit_2_split_goal_spatial : solver_entail_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -124,13 +109,18 @@ Proof.
   cancel.
 Qed.
 
+
+
+
+
+
+
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_spatial.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_1_split_goal_1 : solver_entail_wit_3_1_split_goal_1.
@@ -242,11 +232,19 @@ Proof.
   exact PreH11.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_8 : solver_entail_wit_4_split_goal_8.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH5 j H).
-Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
@@ -258,7 +256,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_6.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_7.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_8.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
@@ -302,19 +299,15 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_3 : solver_entail_wit_6_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  assumption.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_1 : solver_entail_wit_7_split_goal_1.
@@ -360,7 +353,7 @@ Proof.
   Exists result.
   split_pure_spatial.
   - sep_apply_l_atomic
-      (CharArray.full_split_to_full out_pre
+      (CharArray.full_split_to_full out
          (Zlength result + 1) (Zlength given_data + 1)
          (replace_Znth prefix 0 (given_data ++ (0 :: nil)))).
     + dump_pre_spatial. lia.
@@ -374,15 +367,15 @@ Proof.
            - exact Hgenerated. }
       sep_apply_l_atomic
         (CharArray.full_to_undef_full
-          (out_pre + (Zlength result + 1) * sizeof(CHAR))
+          (out + (Zlength result + 1) * sizeof(CHAR))
           (Zlength given_data + 1 - (Zlength result + 1))
           (sublist (Zlength result + 1) (Zlength given_data + 1)
             (replace_Znth prefix 0 (given_data ++ (0 :: nil))))).
       sep_apply_l_atomic
         (CharArray.undef_full_to_undef_seg
-          (out_pre + (Zlength result + 1) * sizeof(CHAR))
+          (out + (Zlength result + 1) * sizeof(CHAR))
           (Zlength given_data + 1 - (Zlength result + 1))).
-      rewrite <- (CharArray.undef_seg_shift out_pre
+      rewrite <- (CharArray.undef_seg_shift out
         (Zlength result + 1) 0
         (Zlength given_data + 1 - (Zlength result + 1))).
       replace (Zlength result + 1 + 0) with (Zlength result + 1) by lia.
@@ -391,7 +384,7 @@ Proof.
           (Zlength given_data + 1 - (Zlength result + 1)))
         with (Zlength given_data + 1) by lia.
       sep_apply_l_atomic
-        (CharArray.undef_seg_merge_to_undef_seg out_pre
+        (CharArray.undef_seg_merge_to_undef_seg out
           (Zlength result + 1) (Zlength given_data + 1) 100005).
       * dump_pre_spatial. lia.
       * cancel.
@@ -499,16 +492,16 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_1 : solver_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered_2).
+  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered).
   Intros_p Hlen.
   assert (Hnonneg : 0 <= k).
   { rewrite <- Hlen. apply Zlength_nonneg. }
   prop_apply (CharArray.undef_seg_valid (&( "stripped" )) k 100005).
   Intros_p Hbound.
-  Exists filtered_2.
+  Exists filtered.
   split_pure_spatial.
   - sep_apply_l_atomic (CharArray.full_to_undef_full
-                          (&( "stripped" )) k filtered_2).
+                          (&( "stripped" )) k filtered).
     sep_apply_l_atomic (CharArray.undef_full_to_undef_seg
                           (&( "stripped" )) k).
     sep_apply_l_atomic (CharArray.undef_seg_merge_to_undef_full
@@ -524,16 +517,16 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_2 : solver_which_implies_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered_2).
+  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered).
   Intros_p Hlen.
   assert (Hnonneg : 0 <= k).
   { rewrite <- Hlen. apply Zlength_nonneg. }
   prop_apply (CharArray.undef_seg_valid (&( "stripped" )) k 100005).
   Intros_p Hbound.
-  Exists filtered_2.
+  Exists filtered.
   split_pure_spatial.
   - sep_apply_l_atomic (CharArray.full_to_undef_full
-                          (&( "stripped" )) k filtered_2).
+                          (&( "stripped" )) k filtered).
     sep_apply_l_atomic (CharArray.undef_full_to_undef_seg
                           (&( "stripped" )) k).
     sep_apply_l_atomic (CharArray.undef_seg_merge_to_undef_full
@@ -549,16 +542,16 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_3 : solver_which_implies_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered_2).
+  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered).
   Intros_p Hlen.
   assert (Hnonneg : 0 <= k).
   { rewrite <- Hlen. apply Zlength_nonneg. }
   prop_apply (CharArray.undef_seg_valid (&( "stripped" )) k 100005).
   Intros_p Hbound.
-  Exists filtered_2.
+  Exists filtered.
   split_pure_spatial.
   - sep_apply_l_atomic (CharArray.full_to_undef_full
-                          (&( "stripped" )) k filtered_2).
+                          (&( "stripped" )) k filtered).
     sep_apply_l_atomic (CharArray.undef_full_to_undef_seg
                           (&( "stripped" )) k).
     sep_apply_l_atomic (CharArray.undef_seg_merge_to_undef_full
@@ -574,16 +567,16 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_4 : solver_which_implies_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered_2).
+  prop_apply (CharArray.full_Zlength (&( "stripped" )) k filtered).
   Intros_p Hlen.
   assert (Hnonneg : 0 <= k).
   { rewrite <- Hlen. apply Zlength_nonneg. }
   prop_apply (CharArray.undef_seg_valid (&( "stripped" )) k 100005).
   Intros_p Hbound.
-  Exists filtered_2.
+  Exists filtered.
   split_pure_spatial.
   - sep_apply_l_atomic (CharArray.full_to_undef_full
-                          (&( "stripped" )) k filtered_2).
+                          (&( "stripped" )) k filtered).
     sep_apply_l_atomic (CharArray.undef_full_to_undef_seg
                           (&( "stripped" )) k).
     sep_apply_l_atomic (CharArray.undef_seg_merge_to_undef_full

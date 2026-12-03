@@ -29,14 +29,14 @@ theorem proof_of_modular_power_entail_wit_1 : modular_power_entail_wit_1 := by
 
 theorem proof_of_modular_power_entail_wit_2_1 : modular_power_entail_wit_2_1 := by
   pre_process
-  have ha := rem_nonneg_bounds (a*a) modulus_pre (Int.mul_nonneg PreH5 PreH5) (by omega)
-  have hr := rem_nonneg_bounds (result*a) modulus_pre (Int.mul_nonneg PreH8 PreH5) (by omega)
-  have hq := Z.quot_pos b 2 (by omega) (by decide)
-  have hs := cast_rem (a*a) modulus_pre (Int.mul_nonneg PreH5 PreH5) (by omega) PreH4
-  have ht := cast_rem (result*a) modulus_pre (Int.mul_nonneg PreH8 PreH5) (by omega) PreH4
-  have hp : ModularPowerProgress a_pre b_pre modulus_pre (Z.rem (a*a) modulus_pre)
-      (Z.quot b 2) (Z.rem (result*a) modulus_pre) := by
-    simp only [rem_eq_mod b 2 (by omega) (by decide), rem_eq_mod (a*a) modulus_pre (by positivity) (by omega), rem_eq_mod (result*a) modulus_pre (by positivity) (by omega), zdiv_equiv b 2 (by omega) (by decide)] at *
+  have ha := rem_nonneg_bounds (a_2*a_2) modulus (Int.mul_nonneg PreH5 PreH5) (by omega)
+  have hr := rem_nonneg_bounds (result*a_2) modulus (Int.mul_nonneg PreH8 PreH5) (by omega)
+  have hq := Z.quot_pos b_2 2 (by omega) (by decide)
+  have hs := cast_rem (a_2*a_2) modulus (Int.mul_nonneg PreH5 PreH5) (by omega) PreH4
+  have ht := cast_rem (result*a_2) modulus (Int.mul_nonneg PreH8 PreH5) (by omega) PreH4
+  have hp : ModularPowerProgress a b modulus (Z.rem (a_2*a_2) modulus)
+      (Z.quot b_2 2) (Z.rem (result*a_2) modulus) := by
+    simp only [rem_eq_mod b_2 2 (by omega) (by decide), rem_eq_mod (a_2*a_2) modulus (by positivity) (by omega), rem_eq_mod (result*a_2) modulus (by positivity) (by omega), zdiv_equiv b_2 2 (by omega) (by decide)] at *
     apply modular_power_progress_odd_step__loop_transitions <;> first | assumption | omega
   entailer!
   all_goals simp only [hs, ht] at *
@@ -44,13 +44,13 @@ theorem proof_of_modular_power_entail_wit_2_1 : modular_power_entail_wit_2_1 := 
 
 theorem proof_of_modular_power_entail_wit_2_2 : modular_power_entail_wit_2_2 := by
   pre_process
-  have ha := rem_nonneg_bounds (a*a) modulus_pre (Int.mul_nonneg PreH5 PreH5) (by omega)
-  have hq := Z.quot_pos b 2 (by omega) (by decide)
-  have hs := cast_rem (a*a) modulus_pre (Int.mul_nonneg PreH5 PreH5) (by omega) PreH4
-  have hpar := rem_nonneg_bounds b 2 (by omega) (by decide)
-  have heven : Z.rem b 2 = 0 := by omega
-  have hp : ModularPowerProgress a_pre b_pre modulus_pre (Z.rem (a*a) modulus_pre) (Z.quot b 2) result := by
-    simp only [rem_eq_mod b 2 (by omega) (by decide), rem_eq_mod (a*a) modulus_pre (by positivity) (by omega), zdiv_equiv b 2 (by omega) (by decide)] at *
+  have ha := rem_nonneg_bounds (a_2*a_2) modulus (Int.mul_nonneg PreH5 PreH5) (by omega)
+  have hq := Z.quot_pos b_2 2 (by omega) (by decide)
+  have hs := cast_rem (a_2*a_2) modulus (Int.mul_nonneg PreH5 PreH5) (by omega) PreH4
+  have hpar := rem_nonneg_bounds b_2 2 (by omega) (by decide)
+  have heven : Z.rem b_2 2 = 0 := by omega
+  have hp : ModularPowerProgress a b modulus (Z.rem (a_2*a_2) modulus) (Z.quot b_2 2) result := by
+    simp only [rem_eq_mod b_2 2 (by omega) (by decide), rem_eq_mod (a_2*a_2) modulus (by positivity) (by omega), zdiv_equiv b_2 2 (by omega) (by decide)] at *
     apply modular_power_progress_even_step__loop_transitions <;> first | assumption | omega
   entailer!
   all_goals simp only [hs] at *
@@ -58,11 +58,11 @@ theorem proof_of_modular_power_entail_wit_2_2 : modular_power_entail_wit_2_2 := 
 
 theorem proof_of_modular_power_return_wit_1 : modular_power_return_wit_1 := by
   pre_process
-  have hb : b = 0 := by omega
-  subst b
+  have hb : b_2 = 0 := by omega
+  subst b_2
   entailer!
   unfold ModularPowerProgress at PreH9
   unfold ModularPower
-  simpa only [Z.pow, Int.pow_zero, Int.mul_one, Z.modulo, Int.fmod_eq_of_lt (show 0 ≤ result by omega) (show result < modulus_pre by omega)] using PreH9
+  simpa only [Z.pow, Int.pow_zero, Int.mul_one, Z.modulo, Int.fmod_eq_of_lt (show 0 ≤ result by omega) (show result < modulus by omega)] using PreH9
 
 end SimpleC.EE.LLM_bench.Algorithms.modular_power.modular_power_proof_manual

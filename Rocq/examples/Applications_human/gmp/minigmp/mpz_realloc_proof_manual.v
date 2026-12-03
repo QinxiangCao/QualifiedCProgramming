@@ -8,11 +8,11 @@ Local Open Scope sac.
 Lemma proof_of_mpz_realloc_return_wit_1_preserving_split_goal_spatial : mpz_realloc_return_wit_1_preserving_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hold_zero: old_preserving = 0) by lia.
-  subst old_preserving.
+  assert (Hold_zero: old = 0) by lia.
+  subst old.
   change (Zabs 0) with 0 in *.
   rewrite PreH3.
-  sep_apply (UIntArray.undef_full_to_undef_seg retval); try lia.
+  sep_apply (UIntArray.undef_full_to_undef_seg retval_2); try lia.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros l.
   assert (l = nil).
@@ -20,7 +20,7 @@ Proof.
   subst l.
   destruct H as [Hval [Hlast Hbound]].
   rewrite list_to_Z_nil in Hval.
-  assert (Hn_abs_zero: Zabs n_preserving = 0) by lia.
+  assert (Hn_abs_zero: Zabs n = 0) by lia.
   rewrite Hn_abs_zero in *.
   rewrite UIntArray.full_empty.
   rewrite PreH10.
@@ -56,20 +56,20 @@ Qed.
 Lemma proof_of_mpz_realloc_return_wit_2_raw : mpz_realloc_return_wit_2_raw.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_realloc_return_wit_2_raw_split_goal_spatial cap_raw sz_raw ptr_raw size_pre retval_2 retval retval_3).
+  Goal_apply proof_of_mpz_realloc_return_wit_2_raw_split_goal_spatial.
 Qed.
 
-Lemma proof_of_mpz_realloc_return_wit_4_raw_split_goal_spatial : mpz_realloc_return_wit_4_raw_split_goal_spatial.
+Lemma proof_of_mpz_realloc_return_wit_3_raw_split_goal_spatial : mpz_realloc_return_wit_3_raw_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite <- PreH3.
   cancel.
 Qed.
 
-Lemma proof_of_mpz_realloc_return_wit_4_raw : mpz_realloc_return_wit_4_raw.
+Lemma proof_of_mpz_realloc_return_wit_3_raw : mpz_realloc_return_wit_3_raw.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_realloc_return_wit_4_raw_split_goal_spatial cap_raw sz_raw size_pre retval_2 retval retval_3).
+  Goal_apply proof_of_mpz_realloc_return_wit_3_raw_split_goal_spatial.
 Qed.
 
 Lemma proof_of_mpz_realloc_return_wit_5_preserving_split_goal_1 : mpz_realloc_return_wit_5_preserving_split_goal_1.
@@ -85,8 +85,8 @@ Qed.
 Lemma proof_of_mpz_realloc_return_wit_5_preserving : mpz_realloc_return_wit_5_preserving.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_return_wit_5_preserving_split_goal_spatial.
-  Goal_apply proof_of_mpz_realloc_return_wit_5_preserving_split_goal_1.
+  - Goal_apply proof_of_mpz_realloc_return_wit_5_preserving_split_goal_spatial.
+  - Goal_apply proof_of_mpz_realloc_return_wit_5_preserving_split_goal_1.
 Qed.
 
 Lemma proof_of_mpz_realloc_return_wit_6_preserving_split_goal_1 : mpz_realloc_return_wit_6_preserving_split_goal_1.
@@ -100,26 +100,26 @@ Proof.
   Goal_apply proof_of_mpz_realloc_return_wit_6_preserving_split_goal_1.
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_4_raw_pure_split_goal_1 : mpz_realloc_partial_solve_wit_4_raw_pure_split_goal_1.
+Lemma proof_of_mpz_realloc_partial_solve_wit_5_raw_pure_split_goal_1 : mpz_realloc_partial_solve_wit_5_raw_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_4_raw_pure : mpz_realloc_partial_solve_wit_4_raw_pure.
+Lemma proof_of_mpz_realloc_partial_solve_wit_5_raw_pure : mpz_realloc_partial_solve_wit_5_raw_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_4_raw_pure_split_goal_1.
+  Goal_apply proof_of_mpz_realloc_partial_solve_wit_5_raw_pure_split_goal_1.
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_5_preserving_pure_split_goal_1 : mpz_realloc_partial_solve_wit_5_preserving_pure_split_goal_1.
+Lemma proof_of_mpz_realloc_partial_solve_wit_4_preserving_pure_split_goal_1 : mpz_realloc_partial_solve_wit_4_preserving_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_5_preserving_pure : mpz_realloc_partial_solve_wit_5_preserving_pure.
+Lemma proof_of_mpz_realloc_partial_solve_wit_4_preserving_pure : mpz_realloc_partial_solve_wit_4_preserving_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_5_preserving_pure_split_goal_1.
+  Goal_apply proof_of_mpz_realloc_partial_solve_wit_4_preserving_pure_split_goal_1.
 Qed.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_7_raw_pure_split_goal_1 : mpz_realloc_partial_solve_wit_7_raw_pure_split_goal_1.
@@ -144,26 +144,26 @@ Proof.
   Goal_apply proof_of_mpz_realloc_partial_solve_wit_8_preserving_pure_split_goal_1.
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_9_raw_pure_split_goal_1 : mpz_realloc_partial_solve_wit_9_raw_pure_split_goal_1.
+Lemma proof_of_mpz_realloc_partial_solve_wit_10_raw_pure_split_goal_1 : mpz_realloc_partial_solve_wit_10_raw_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_9_raw_pure : mpz_realloc_partial_solve_wit_9_raw_pure.
+Lemma proof_of_mpz_realloc_partial_solve_wit_10_raw_pure : mpz_realloc_partial_solve_wit_10_raw_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_9_raw_pure_split_goal_1.
+  Goal_apply proof_of_mpz_realloc_partial_solve_wit_10_raw_pure_split_goal_1.
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_10_preserving_pure_split_goal_1 : mpz_realloc_partial_solve_wit_10_preserving_pure_split_goal_1.
+Lemma proof_of_mpz_realloc_partial_solve_wit_9_preserving_pure_split_goal_1 : mpz_realloc_partial_solve_wit_9_preserving_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_mpz_realloc_partial_solve_wit_10_preserving_pure : mpz_realloc_partial_solve_wit_10_preserving_pure.
+Lemma proof_of_mpz_realloc_partial_solve_wit_9_preserving_pure : mpz_realloc_partial_solve_wit_9_preserving_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_10_preserving_pure_split_goal_1.
+  Goal_apply proof_of_mpz_realloc_partial_solve_wit_9_preserving_pure_split_goal_1.
 Qed.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_11_raw_pure_split_goal_1 : mpz_realloc_partial_solve_wit_11_raw_pure_split_goal_1.
@@ -233,4 +233,3 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_mpz_realloc_which_implies_wit_2_split_goal_spatial.
 Qed.
-

@@ -304,31 +304,16 @@ Proof. Admitted.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_4_pure : solver_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_5_pure : solver_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5.
@@ -433,31 +418,16 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_38 : solver_partial_solve_wit_38.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_39_pure : solver_partial_solve_wit_39_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_39 : solver_partial_solve_wit_39.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_40_pure : solver_partial_solve_wit_40_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_40 : solver_partial_solve_wit_40.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_41_pure : solver_partial_solve_wit_41_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_41 : solver_partial_solve_wit_41.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_42_pure : solver_partial_solve_wit_42_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_42 : solver_partial_solve_wit_42.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_43_pure : solver_partial_solve_wit_43_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_43 : solver_partial_solve_wit_43.

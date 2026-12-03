@@ -109,9 +109,6 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
 Proof. Admitted.
 

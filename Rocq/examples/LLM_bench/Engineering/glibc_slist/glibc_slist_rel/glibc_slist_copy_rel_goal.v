@@ -18,23 +18,23 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 (*----- Function glibc_slist_clean_copy -----*)
 
 Definition glibc_slist_clean_copy_safety_wit_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (PreH1 : (safeExec ATrue (glibc_slist_clean_copy_M (l1_low_level_spec)) X_low_level_spec )),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1: (@list Z)) (src: Z)  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (glibc_slist_clean_copy_M (l1)) X )),
   ((( &( "copy" ) )) # Ptr  |->_)
   **  ((( &( "node" ) )) # Ptr  |->_)
   **  ((( &( "dst" ) )) # Ptr  |->_)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  (sll src_pre l1_low_level_spec )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  (sll src l1 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition glibc_slist_clean_copy_safety_wit_2 :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
-  ((( &( "src" ) )) # Ptr  |-> src_pre)
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z)  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
+  ((( &( "src" ) )) # Ptr  |-> src)
   **  ((( &( "copy" ) )) # Ptr  |->_)
   **  ((( &( "node" ) )) # Ptr  |-> node)
-  **  (sllseg src_pre node l1 )
+  **  (sllseg src node l1 )
   **  (sll node l2 )
   **  ((( &( "dst" ) )) # Ptr  |-> dst)
   **  (sll dst l3 )
@@ -44,16 +44,16 @@ forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre:
 .
 
 Definition glibc_slist_clean_copy_safety_wit_3 :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (l2 = (cons (x) (l0)))) (PreH4 : (node <> 0)) (PreH5 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z) (x: Z) (l0: (@list Z)) (y: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (l2 = ((@cons Z) (x) (l0)))) (PreH4 : (node <> 0)) (PreH5 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
   ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
   **  ((( &( "copy" ) )) # Ptr  |-> retval)
   **  ((( &( "node" ) )) # Ptr  |-> node)
-  **  (sllseg src_pre node l1 )
+  **  (sllseg src node l1 )
   **  ((( &( "dst" ) )) # Ptr  |-> dst)
   **  (sll dst l3 )
 |--
@@ -62,16 +62,16 @@ forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre:
 .
 
 Definition glibc_slist_clean_copy_safety_wit_4 :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = (cons (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z) (x: Z) (l0: (@list Z)) (y: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = ((@cons Z) (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
   ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
   **  ((( &( "copy" ) )) # Ptr  |-> retval)
   **  ((( &( "node" ) )) # Ptr  |-> node)
-  **  (sllseg src_pre node l1 )
+  **  (sllseg src node l1 )
   **  ((( &( "dst" ) )) # Ptr  |-> dst)
   **  (sll dst l3 )
 |--
@@ -80,214 +80,179 @@ forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre:
 
 Definition glibc_slist_clean_copy_entail_wit_1 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (PreH1 : (safeExec ATrue (glibc_slist_clean_copy_M (l1_low_level_spec)) X_low_level_spec )),
-  (sll src_pre l1_low_level_spec )
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1: (@list Z)) (src: Z)  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (glibc_slist_clean_copy_M (l1)) X )),
+  (sll src l1 )
 |--
-  EX (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec ) ”
-  &&  (sllseg src_pre src_pre l1 )
-  **  (sll src_pre l2 )
+  EX (l1_2: (@list Z))  (l2: (@list Z))  (l3: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1_2) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X ) ”
+  &&  (sllseg src src l1_2 )
+  **  (sll src l2 )
   **  (sll 0 l3 )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (PreH1 : (safeExec ATrue (glibc_slist_clean_copy_M (l1_low_level_spec)) X_low_level_spec )),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1: (@list Z))  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (glibc_slist_clean_copy_M (l1)) X )),
   TT && emp 
 |--
-  “ (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop ((@nil Z)) (l1_low_level_spec) ((@nil Z)))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec ) ”
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop ((@nil Z)) (l1) ((@nil Z)))) (glibc_slist_clean_copy_M_after_loop)) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_copy_entail_wit_1_split_goal_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (PreH1 : (safeExec ATrue (glibc_slist_clean_copy_M (l1_low_level_spec)) X_low_level_spec )),
-  (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop ((@nil Z)) (l1_low_level_spec) ((@nil Z)))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1: (@list Z))  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (glibc_slist_clean_copy_M (l1)) X )),
+  ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop ((@nil Z)) (l1) ((@nil Z)))) (glibc_slist_clean_copy_M_after_loop)) X )
 .
 
 Definition glibc_slist_clean_copy_entail_wit_2 :=
 (
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = (cons (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z) (x: Z) (l0: (@list Z)) (y: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = ((@cons Z) (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
   ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (sllseg src_pre node l1 )
+  **  (sllseg src node l1 )
   **  (sll dst l3 )
 |--
-  EX (ldst: (@list Z)) (lprefix: (@list Z)) (v: Z) (lrest: (@list Z)),
-  “ (safeExec ATrue (bind ((list_append_raw_M (ldst) ((cons (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec ) ”
+  EX (lprefix: (@list Z))  (lrest: (@list Z))  (ldst: (@list Z))  (v: Z) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) ((list_append_raw_M (ldst) (((@cons Z) (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X ) ”
   &&  “ (node <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_next = 0) ”
-  &&  “ (l2 = (cons (x) (l0))) ”
+  &&  “ (l2 = ((@cons Z) (x) (l0))) ”
   &&  “ (node <> 0) ”
   &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (sllseg src_pre node lprefix )
+  **  (sllseg src node lprefix )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y lrest )
   **  (sll dst ldst )
-  **  (sll retval (cons (v) ((@nil Z))) )
+  **  (sll retval ((@cons Z) (v) ((@nil Z))) )
 ) \/
 (
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = (cons (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (x: Z) (l0: (@list Z)) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = ((@cons Z) (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
   TT && emp 
 |--
-  “ (safeExec ATrue (bind ((list_append_raw_M (l3) ((cons (x) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (l1) (x) (l0)))) X_low_level_spec ) ”
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) ((list_append_raw_M (l3) (((@cons Z) (x) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (l1) (x) (l0)))) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_copy_entail_wit_2_split_goal_1 :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = (cons (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
-  (safeExec ATrue (bind ((list_append_raw_M (l3) ((cons (x) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (l1) (x) (l0)))) X_low_level_spec )
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (x: Z) (l0: (@list Z)) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_next = 0)) (PreH4 : (l2 = ((@cons Z) (x) (l0)))) (PreH5 : (node <> 0)) (PreH6 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
+  ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) ((list_append_raw_M (l3) (((@cons Z) (x) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (l1) (x) (l0)))) X )
 .
 
 Definition glibc_slist_clean_copy_entail_wit_3 :=
 (
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (node: Z) (l2_2: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval_2: Z) (lprefix: (@list Z)) (v: Z) (lrest: (@list Z)) (l3_2: (@list Z)) (retval: Z) (PreH1 : (safeExec ATrue (bind ((return (l3_2))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec )) (PreH2 : (node <> 0)) (PreH3 : (retval_2 <> 0)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval_2 <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (l2_2 = (cons (x) (l0)))) (PreH8 : (node <> 0)),
-  (sll retval l3_2 )
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l2: (@list Z)) (node: Z) (x: Z) (l0: (@list Z)) (y: Z) (retval: Z) (retval_next: Z) (lprefix: (@list Z)) (lrest: (@list Z)) (v: Z) (retval_2: Z) (l3: (@list Z))  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) (((@Monad.ret ( MonadErr.M  unit) _ (@list Z)) (l3))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X )) (PreH2 : (node <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (l2 = ((@cons Z) (x) (l0)))) (PreH8 : (node <> 0)),
+  (sll retval_2 l3 )
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((( &( "copy" ) )) # Ptr  |-> retval_2)
-  **  (sllseg src_pre node lprefix )
+  **  ((( &( "copy" ) )) # Ptr  |-> retval)
+  **  (sllseg src node lprefix )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y lrest )
 |--
-  EX (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec ) ”
+  EX (l1: (@list Z))  (l2_2: (@list Z))  (l3_2: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2_2) (l3_2))) (glibc_slist_clean_copy_M_after_loop)) X ) ”
   &&  ((( &( "copy" ) )) # Ptr  |->_)
-  **  (sllseg src_pre y l1 )
-  **  (sll y l2 )
-  **  (sll retval l3 )
+  **  (sllseg src y l1 )
+  **  (sll y l2_2 )
+  **  (sll retval_2 l3_2 )
 ) \/
 (
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (node: Z) (l2_2: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval_2: Z) (lprefix: (@list Z)) (v: Z) (lrest: (@list Z)) (l3_2: (@list Z)) (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (safeExec ATrue (bind ((return (l3_2))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec )) (PreH4 : (node <> 0)) (PreH5 : (retval_2 <> 0)) (PreH6 : (retval_2 <> 0)) (PreH7 : (retval_2 <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (l2_2 = (cons (x) (l0)))) (PreH10 : (node <> 0)),
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l2: (@list Z)) (node: Z) (x: Z) (l0: (@list Z)) (y: Z) (retval: Z) (retval_next: Z) (lprefix: (@list Z)) (lrest: (@list Z)) (v: Z) (l3: (@list Z))  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) (((@Monad.ret ( MonadErr.M  unit) _ (@list Z)) (l3))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X )) (PreH4 : (node <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (retval <> 0)) (PreH7 : (retval <> 0)) (PreH8 : (retval_next = 0)) (PreH9 : (l2 = ((@cons Z) (x) (l0)))) (PreH10 : (node <> 0)),
   ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (sllseg src_pre node lprefix )
+  **  (sllseg src node lprefix )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
 |--
-  EX (l1: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (lrest) (l3_2))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec ) ”
-  &&  (sllseg src_pre y l1 )
+  EX (l1: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (lrest) (l3))) (glibc_slist_clean_copy_M_after_loop)) X ) ”
+  &&  (sllseg src y l1 )
 ).
 
 Definition glibc_slist_clean_copy_return_wit_1 :=
 (
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : (node = 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2_2) (l3_2))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
-  (sllseg src_pre node l1 )
-  **  (sll node l2_2 )
-  **  (sll dst l3_2 )
-|--
-  EX (l2: (@list Z)) (l3: (@list Z)),
-  “ (safeExec ATrue (return ((maketuple (l2) (l3)))) X_low_level_spec ) ”
-  &&  (sll src_pre l2 )
-  **  (sll dst l3 )
-) \/
-(
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (node: Z) (l1: (@list Z)) (l2_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : (node = 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2_2) (l3_2))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
-  (sllseg src_pre node l1 )
-  **  (sll node l2_2 )
-|--
-  EX (l2: (@list Z)),
-  “ (safeExec ATrue (return ((maketuple (l2) (l3_2)))) X_low_level_spec ) ”
-  &&  (sll src_pre l2 )
-).
-
-Definition glibc_slist_clean_copy_partial_solve_wit_1 :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (node <> 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
-  (sllseg src_pre node l1 )
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z)  (PreH1 : (node = 0)) (PreH2 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
+  (sllseg src node l1 )
   **  (sll node l2 )
   **  (sll dst l3 )
 |--
-  EX (x: Z) (l0: (@list Z)) (y: Z),
-  “ (l2 = (cons (x) (l0))) ”
+  EX (l2_2: (@list Z))  (l3_2: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * (@list Z))) (((@maketuple (@list Z) (@list Z)) (l2_2) (l3_2)))) X ) ”
+  &&  (sll src l2_2 )
+  **  (sll dst l3_2 )
+) \/
+(
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z)  (PreH1 : (node = 0)) (PreH2 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
+  (sllseg src node l1 )
+  **  (sll node l2 )
+|--
+  EX (l2_2: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * (@list Z))) (((@maketuple (@list Z) (@list Z)) (l2_2) (l3)))) X ) ”
+  &&  (sll src l2_2 )
+).
+
+Definition glibc_slist_clean_copy_partial_solve_wit_1 :=
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z)  (PreH1 : (node <> 0)) (PreH2 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
+  (sllseg src node l1 )
+  **  (sll node l2 )
+  **  (sll dst l3 )
+|--
+  EX (x: Z)  (l0: (@list Z))  (y: Z) ,
+  “ (l2 = ((@cons Z) (x) (l0))) ”
   &&  “ (node <> 0) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec ) ”
+  &&  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X ) ”
   &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (sllseg src_pre node l1 )
+  **  (sllseg src node l1 )
   **  (sll dst l3 )
 .
 
-Definition glibc_slist_clean_copy_partial_solve_wit_2_pure :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (PreH1 : (l2 = (cons (x) (l0)))) (PreH2 : (node <> 0)) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
+Definition glibc_slist_clean_copy_partial_solve_wit_2 :=
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (node: Z) (dst: Z) (x: Z) (l0: (@list Z)) (y: Z)  (PreH1 : (l2 = ((@cons Z) (x) (l0)))) (PreH2 : (node <> 0)) (PreH3 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X )),
   ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "copy" ) )) # Ptr  |->_)
-  **  ((( &( "node" ) )) # Ptr  |-> node)
-  **  (sllseg src_pre node l1 )
-  **  ((( &( "dst" ) )) # Ptr  |-> dst)
+  **  (sllseg src node l1 )
   **  (sll dst l3 )
 |--
   “ (x = x) ”
-.
-
-Definition glibc_slist_clean_copy_partial_solve_wit_2_aux :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (PreH1 : (l2 = (cons (x) (l0)))) (PreH2 : (node <> 0)) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec )),
-  ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (sll y l0 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (sllseg src_pre node l1 )
-  **  (sll dst l3 )
-|--
-  “ (x = x) ”
-  &&  “ (l2 = (cons (x) (l0))) ”
+  &&  “ (l2 = ((@cons Z) (x) (l0))) ”
   &&  “ (node <> 0) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X_low_level_spec ) ”
+  &&  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@early_result ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((@list Z) * (@list Z))) ((glibc_slist_clean_copy_M_loop (l1) (l2) (l3))) (glibc_slist_clean_copy_M_after_loop)) X ) ”
   &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (sllseg src_pre node l1 )
+  **  (sllseg src node l1 )
   **  (sll dst l3 )
 .
 
-Definition glibc_slist_clean_copy_partial_solve_wit_2 := glibc_slist_clean_copy_partial_solve_wit_2_pure -> glibc_slist_clean_copy_partial_solve_wit_2_aux.
-
-Definition glibc_slist_clean_copy_partial_solve_wit_3_pure :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l2: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval: Z) (ldst: (@list Z)) (lprefix: (@list Z)) (v: Z) (lrest: (@list Z)) (PreH1 : (safeExec ATrue (bind ((list_append_raw_M (ldst) ((cons (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec )) (PreH2 : (node <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (l2 = (cons (x) (l0)))) (PreH8 : (node <> 0)),
-  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "node" ) )) # Ptr  |-> node)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((( &( "copy" ) )) # Ptr  |-> retval)
-  **  (sllseg src_pre node lprefix )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (sll y lrest )
-  **  ((( &( "dst" ) )) # Ptr  |-> dst)
-  **  (sll dst ldst )
-  **  (sll retval (cons (v) ((@nil Z))) )
-|--
-  “ (safeExec ATrue (bind ((list_append_raw_M (ldst) ((cons (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec ) ”
-.
-
-Definition glibc_slist_clean_copy_partial_solve_wit_3_aux :=
-forall (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src_pre: Z) (dst: Z) (node: Z) (l2: (@list Z)) (x: Z) (l0: (@list Z)) (y: Z) (retval_next: Z) (retval: Z) (ldst: (@list Z)) (lprefix: (@list Z)) (v: Z) (lrest: (@list Z)) (PreH1 : (safeExec ATrue (bind ((list_append_raw_M (ldst) ((cons (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec )) (PreH2 : (node <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (l2 = (cons (x) (l0)))) (PreH8 : (node <> 0)),
+Definition glibc_slist_clean_copy_partial_solve_wit_3 :=
+forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (src: Z) (l2: (@list Z)) (node: Z) (dst: Z) (x: Z) (l0: (@list Z)) (y: Z) (retval: Z) (retval_next: Z) (lprefix: (@list Z)) (lrest: (@list Z)) (ldst: (@list Z)) (v: Z)  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) ((list_append_raw_M (ldst) (((@cons Z) (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X )) (PreH2 : (node <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (l2 = ((@cons Z) (x) (l0)))) (PreH8 : (node <> 0)),
   ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (sllseg src_pre node lprefix )
+  **  (sllseg src node lprefix )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y lrest )
   **  (sll dst ldst )
-  **  (sll retval (cons (v) ((@nil Z))) )
+  **  (sll retval ((@cons Z) (v) ((@nil Z))) )
 |--
-  “ (safeExec ATrue (bind ((list_append_raw_M (ldst) ((cons (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec ) ”
-  &&  “ (safeExec ATrue (bind ((list_append_raw_M (ldst) ((cons (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X_low_level_spec ) ”
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) ((list_append_raw_M (ldst) (((@cons Z) (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X ) ”
+  &&  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (@list Z) ((@list Z) * (@list Z))) ((list_append_raw_M (ldst) (((@cons Z) (v) ((@nil Z)))))) ((residual_prog_in_glibc_slist_clean_copy_M_call_1 (lprefix) (v) (lrest)))) X ) ”
   &&  “ (node <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_next = 0) ”
-  &&  “ (l2 = (cons (x) (l0))) ”
+  &&  “ (l2 = ((@cons Z) (x) (l0))) ”
   &&  “ (node <> 0) ”
   &&  (sll dst ldst )
-  **  (sll retval (cons (v) ((@nil Z))) )
+  **  (sll retval ((@cons Z) (v) ((@nil Z))) )
   **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (sllseg src_pre node lprefix )
+  **  (sllseg src node lprefix )
   **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y lrest )
 .
-
-Definition glibc_slist_clean_copy_partial_solve_wit_3 := glibc_slist_clean_copy_partial_solve_wit_3_pure -> glibc_slist_clean_copy_partial_solve_wit_3_aux.
 
 (* Shallow FunAssertion specs for glibc_slist_clean_copy. *)
 Definition glibc_slist_clean_copy_sig : FuncSig := ([ * struct "list"],  * struct "list")%ctype.
@@ -297,13 +262,13 @@ Definition glibc_slist_clean_copy_low_level_spec : Spec glibc_slist_clean_copy_s
 ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun src_pre =>
-  (“ (safeExec ATrue (glibc_slist_clean_copy_M (l1)) X ) ”
-  &&  (sll src_pre l1 )))
-  (fun src_pre retval =>
-  (EX (l2: (@list Z)) (l3: (@list Z)),
-  “ (safeExec ATrue (return ((maketuple (l2) (l3)))) X ) ”
-  &&  (sll src_pre l2 )
+  (fun src =>
+  (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (glibc_slist_clean_copy_M (l1)) X ) ”
+  &&  (sll src l1 )))
+  (fun src retval =>
+  (EX (l2: (@list Z))  (l3: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * (@list Z))) (((@maketuple (@list Z) (@list Z)) (l2) (l3)))) X ) ”
+  &&  (sll src l2 )
   **  (sll retval l3 )))
   F.
 
@@ -311,32 +276,32 @@ Definition glibc_slist_clean_copy_high_level_spec : Spec glibc_slist_clean_copy_
   fun F =>
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun src_pre =>
-  ((sll src_pre l1 )))
-  (fun src_pre retval =>
-  (EX (l2: (@list Z)),
+  (fun src =>
+  ((sll src l1 )))
+  (fun src retval =>
+  (EX (l2: (@list Z)) ,
   “ (glibc_slist_clean_copy_result l1 l2 ) ”
-  &&  (sll src_pre l1 )
+  &&  (sll src l1 )
   **  (sll retval l2 )))
   F.
 
 Definition glibc_slist_clean_copy_low_level_spec_entail_high_level_spec :=
-forall (src_pre: Z) (l1_high_level_spec: (@list Z)),
-  ((sll src_pre l1_high_level_spec ))
+forall (l1: (@list Z)) (src: Z) ,
+  ((sll src l1 ))
 |--
-EX (X_low_level_spec: (((@list Z) * (@list Z)) -> (unit -> Prop)))(l1_low_level_spec: (@list Z)),
-  (“ (safeExec ATrue (glibc_slist_clean_copy_M (l1_low_level_spec)) X_low_level_spec ) ”
-  &&  (sll src_pre l1_low_level_spec ))
+EX (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l1_2: (@list Z)) ,
+  (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (glibc_slist_clean_copy_M (l1_2)) X ) ”
+  &&  (sll src l1_2 ))
   **
   (ALL (retval: Z),
-  (EX (l2_2: (@list Z)) (l3: (@list Z)),
-  “ (safeExec ATrue (return ((maketuple (l2_2) (l3)))) X_low_level_spec ) ”
-  &&  (sll src_pre l2_2 )
+  (EX (l2_2: (@list Z))  (l3: (@list Z)) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ ((@list Z) * (@list Z))) (((@maketuple (@list Z) (@list Z)) (l2_2) (l3)))) X ) ”
+  &&  (sll src l2_2 )
   **  (sll retval l3 ))
   -*
-  (EX (l2: (@list Z)),
-  “ (glibc_slist_clean_copy_result l1_high_level_spec l2 ) ”
-  &&  (sll src_pre l1_high_level_spec )
+  (EX (l2: (@list Z)) ,
+  “ (glibc_slist_clean_copy_result l1 l2 ) ”
+  &&  (sll src l1 )
   **  (sll retval l2 )))
 .
 
@@ -354,9 +319,7 @@ Axiom proof_of_glibc_slist_clean_copy_entail_wit_2 : glibc_slist_clean_copy_enta
 Axiom proof_of_glibc_slist_clean_copy_entail_wit_3 : glibc_slist_clean_copy_entail_wit_3.
 Axiom proof_of_glibc_slist_clean_copy_return_wit_1 : glibc_slist_clean_copy_return_wit_1.
 Axiom proof_of_glibc_slist_clean_copy_partial_solve_wit_1 : glibc_slist_clean_copy_partial_solve_wit_1.
-Axiom proof_of_glibc_slist_clean_copy_partial_solve_wit_2_pure : glibc_slist_clean_copy_partial_solve_wit_2_pure.
 Axiom proof_of_glibc_slist_clean_copy_partial_solve_wit_2 : glibc_slist_clean_copy_partial_solve_wit_2.
-Axiom proof_of_glibc_slist_clean_copy_partial_solve_wit_3_pure : glibc_slist_clean_copy_partial_solve_wit_3_pure.
 Axiom proof_of_glibc_slist_clean_copy_partial_solve_wit_3 : glibc_slist_clean_copy_partial_solve_wit_3.
 Axiom proof_of_glibc_slist_clean_copy_low_level_spec_entail_high_level_spec : glibc_slist_clean_copy_low_level_spec_entail_high_level_spec.
 

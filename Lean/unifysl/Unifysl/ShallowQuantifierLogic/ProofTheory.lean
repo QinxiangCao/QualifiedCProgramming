@@ -154,7 +154,7 @@ theorem ex_and0 :
     forall {A : Type v} (P Q : A -> @Language.expr L),
       exp (fun a => P a && Q a) |-- (exp P && exp Q) := by
   intro A P Q
-  apply AndDeduction.derivable1s_truep_intros
+  apply AndDeduction.derivable1s_andp_intros
   · exact ShallowExistsDeduction.shallow_exp_left
       (Gamma := Gamma) (fun a : A => P a && Q a) (exp P)
       (fun a =>
@@ -174,7 +174,7 @@ theorem ex_and1' :
     forall {A : Type v} (P : A -> @Language.expr L) (Q : @Language.expr L),
       exp (fun x => P x && Q) |-- (exp P && Q) := by
   intro A P Q
-  apply AndDeduction.derivable1s_truep_intros
+  apply AndDeduction.derivable1s_andp_intros
   · exact ShallowExistsDeduction.shallow_exp_left
       (Gamma := Gamma) (fun x : A => P x && Q) (exp P)
       (fun x =>
@@ -191,7 +191,7 @@ theorem ex_and2' :
     forall {A : Type v} (P : @Language.expr L) (Q : A -> @Language.expr L),
       exp (fun x => P && Q x) |-- (P && exp Q) := by
   intro A P Q
-  apply AndDeduction.derivable1s_truep_intros
+  apply AndDeduction.derivable1s_andp_intros
   · exact ShallowExistsDeduction.shallow_exp_left
       (Gamma := Gamma) (fun x : A => P && Q x) P
       (fun x => AndDeduction.derivable1_andp_elim1
@@ -217,7 +217,7 @@ theorem ex_and1_ :
           (GammaD1 := Gamma) (P x) Q (exp (fun x => P x && Q))).mpr
           (ShallowExistsDeduction.shallow_exp_right
             (Gamma := Gamma) (P x && Q) (fun x => P x && Q) x
-            (AndDeduction.derivable1s_truep_intros
+            (AndDeduction.derivable1s_andp_intros
               (GammaD1 := Gamma) (P x && Q) (P x) Q
               (AndDeduction.derivable1_andp_elim1 (GammaD1 := Gamma) (P x) Q)
               (AndDeduction.derivable1_andp_elim2 (GammaD1 := Gamma) (P x) Q))))
@@ -241,7 +241,7 @@ theorem ex_and2_ :
               (GammaD1 := Gamma) (Q x) P (exp (fun x => P && Q x))).mpr
               (ShallowExistsDeduction.shallow_exp_right
                 (Gamma := Gamma) (Q x && P) (fun x => P && Q x) x
-                (AndDeduction.derivable1s_truep_intros
+                (AndDeduction.derivable1s_andp_intros
                   (GammaD1 := Gamma) (Q x && P) P (Q x)
                   (AndDeduction.derivable1_andp_elim2
                     (GammaD1 := Gamma) (Q x) P)
@@ -848,7 +848,7 @@ theorem sepcon_andp_prop1_ :
     forall (P : @Language.expr L) (Q : Prop) (R : @Language.expr L),
       (P * ((!! Q) && R)) |-- ((!! Q) && (P * R)) := by
   intro P Q R
-  apply AndDeduction.derivable1s_truep_intros
+  apply AndDeduction.derivable1s_andp_intros
   · have hq_to_wand : (!! Q) |-- (P -* (!! Q)) :=
       CoqPropDeduction.coq_prop_left (GammaD1 := GammaD1) Q (P -* (!! Q))
         (fun hQ =>
@@ -890,7 +890,7 @@ theorem sepcon_andp_prop2_ :
             (SepconDeduction.derivable1_sepcon_mono
               (GammaD1 := GammaD1) P P R ((!! Q) && R)
               (derivable1_refl P)
-              (AndDeduction.derivable1s_truep_intros
+              (AndDeduction.derivable1s_andp_intros
                 (GammaD1 := GammaD1) R (!! Q) R
                 (CoqPropDeduction.coq_prop_right
                   (GammaD1 := GammaD1) Q R hQ)
@@ -949,7 +949,7 @@ theorem sepcon_andp_prop5_ [sepcon_andp_prop (L := L)] :
     (derivable1_trans (R * ((!! P) && Q)) ((!! P) && (R * Q))
       ((!! P) && (Q * R))
       (sepcon_andp_prop.sepcon_andp_prop1 (P := R) (Q := P) (R := Q))
-      (AndDeduction.derivable1s_truep_intros
+      (AndDeduction.derivable1s_andp_intros
         (GammaD1 := GammaD1) ((!! P) && (R * Q)) (!! P) (Q * R)
         (AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1)
           (!! P) (R * Q))
@@ -965,7 +965,7 @@ theorem sepcon_andp_prop6_ [sepcon_andp_prop (L := L)] :
   intro P Q R
   exact derivable1_trans ((!! P) && (Q * R)) ((!! P) && (R * Q))
     (((!! P) && Q) * R)
-    (AndDeduction.derivable1s_truep_intros
+    (AndDeduction.derivable1s_andp_intros
       (GammaD1 := GammaD1) ((!! P) && (Q * R)) (!! P) (R * Q)
       (AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1)
         (!! P) (Q * R))
@@ -1125,7 +1125,7 @@ theorem logic_equiv_coq_prop_andp_sepcon_truep {GammaE : LogicEquiv L}
     SepconDeduction.derivable1_sepcon_mono (GammaD1 := GammaD1)
       P P (!! Q) ((!! Q) && TT)
       (derivable1_refl P)
-      (AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+      (AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
         (!! Q) (!! Q) TT
         (derivable1_refl (!! Q))
         (TrueDeduction.derivable1_truep_intros (GammaD1 := GammaD1) (!! Q)))
@@ -1222,7 +1222,7 @@ theorem iter_sepcon_andp_prop_ :
   have h5 :
       ((!! P) && ((iter_sepcon xs1 * x2) * iter_sepcon xs3)) |--
         ((!! P) && iter_sepcon (xs1 ++ (x2 :: xs3))) :=
-    AndDeduction.derivable1s_truep_intros
+    AndDeduction.derivable1s_andp_intros
       (GammaD1 := GammaD1)
       ((!! P) && ((iter_sepcon xs1 * x2) * iter_sepcon xs3))
       (!! P) (iter_sepcon (xs1 ++ (x2 :: xs3)))

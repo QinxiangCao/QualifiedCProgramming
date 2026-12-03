@@ -13,6 +13,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_goal
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   right
@@ -24,13 +25,13 @@ theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   Exists ((1, 1) : Int × Int) ((n, m) : Int × Int)
   simp only [zpair_fst, zpair_snd]
   split_pure_spatial
-  · rel_rw [naive_C_Rules.Int64Array.full_unfold out 4 ([1, n, m] : List Int) (1 : Int),
-      naive_C_Rules.Int64Array.seg_unfold out 1 4 ([n, m] : List Int) (1 : Int),
-      naive_C_Rules.Int64Array.seg_unfold out (1 + 1) 4 [m] n,
-      naive_C_Rules.Int64Array.seg_unfold out ((1 + 1) + 1) 4 [] m]
+  · rel_rw [int64Array.full_unfold out 4 ([1, n, m] : List Int) (1 : Int),
+      int64Array.seg_unfold out 1 4 ([n, m] : List Int) (1 : Int),
+      int64Array.seg_unfold out (1 + 1) 4 [m] n,
+      int64Array.seg_unfold out ((1 + 1) + 1) 4 [] m]
     simp only [Int.reduceAdd]
     rel_rw [
-      naive_C_Rules.Int64Array.seg_empty out 4]
+      int64Array.seg_empty out 4]
     entailer!
   · dump_pre_spatial
     exact hspec

@@ -3764,3 +3764,34 @@ Proof.
   specialize (Houter Hinner).
   lia.
 Qed.
+
+
+Lemma heap_sort_exit__sort_exit : forall g0 k0 g k n hi,
+  Zlength g = n -> Zlength k = n -> -1 <= hi <= 0 -> hi < n ->
+  HeapSortItemsState g0 k0 g k hi -> ItemsIncreasing g k.
+Proof.
+  intros g0 k0 g k n hi Hg Hk Hhi Hn Hstate.
+  destruct Hstate as [_ [_ [_ [_ [Hinc Hcross]]]]].
+  destruct Hinc as [_ Horder].
+  assert (Hpoint : forall t, 0 <= t < n - (hi + 1) ->
+    Znth t (combine (sublist (hi+1) (Zlength g) g)
+                    (sublist (hi+1) (Zlength k) k)) (0,0) =
+    Znth (t+(hi+1)) (combine g k) (0,0)).
+  { intros t Ht.
+    rewrite Znth_combine__count_result by (repeat rewrite Zlength_sublist; lia).
+    rewrite !Znth_sublist by lia.
+    rewrite <- Znth_combine__count_result by lia. reflexivity. }
+  split; [lia |].
+  intros i j [Hi [Hij Hj]].
+  destruct (Z_le_gt_dec i hi) as [Hip | His].
+  - destruct (Z_le_gt_dec j hi) as [Hjp | Hjs].
+    + assert (i=j) by lia. subst. unfold ItemLe. right. split; [reflexivity | lia].
+    + apply Hcross; lia.
+  - specialize (Horder (i-(hi+1)) (j-(hi+1))).
+    rewrite Zlength_sublist in Horder by lia.
+    specialize (Horder ltac:(lia)).
+    rewrite !Hpoint in Horder by lia.
+    replace (i - (hi + 1) + (hi + 1)) with i in Horder by lia.
+    replace (j - (hi + 1) + (hi + 1)) with j in Horder by lia.
+    exact Horder.
+Qed.

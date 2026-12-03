@@ -1,224 +1,139 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import SimpleC.EE.QCP_demos_LLM.sll_insert_sort_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_insert_sort_lib.
 Local Open Scope sac.
 
-Lemma upperbound_insert_app:
-  forall x l1 l2,
-    strict_upperbound x l1 ->
-    insert x (l1 ++ l2) = l1 ++ insert x l2.
-Proof.
-  intros x l1 l2 Hupper.
-  revert l2 Hupper.
-  induction l1; intros l2 Hupper.
-  - reflexivity.
-  - simpl in Hupper.
-    destruct Hupper.
-    simpl.
-    destruct (x >? a) eqn:Hgt.
-    + f_equal.
-      apply IHl1.
-      exact H0.
-    + lia.
-Qed.
-
 Lemma proof_of_insertion_entail_wit_1 : insertion_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists nil.
-  Exists l.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists (@nil Z) l.
+  simpl sllbseg.
   split_pure_spatial.
-  - cancel (&((node_pre) # "list" ->ₛ "data") # Int |-> a).
-    cancel (sll p_pre l).
-    cancel (&((node_pre) # "list" ->ₛ "next") # Ptr |->_).
-    simpl sllbseg.
-    split_pure_spatial.
-    + cancel.
-    + dump_pre_spatial.
-      reflexivity.
-  - split_pures; try (dump_pre_spatial; auto).
+  - cancel (&(node # "list" ->ₛ "data") # Int |-> a). cancel (sll p l). cancel.
+  - split_pures; dump_pre_spatial; simpl; auto.
 Qed.
 
 Lemma proof_of_insertion_entail_wit_2 : insertion_entail_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists y.
-  Exists (l1_2 ++ x :: nil)%list.
-  Exists l0.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists (l1 ++ x :: nil) l0 y.
+  sep_apply_l_atomic (sllbseg_len1 p2 p2_v x ltac:(assumption)).
+  sep_apply_l_atomic (sllbseg_sllbseg ( &( "res" ) ) p2 (&(p2_v # "list" ->ₛ "next")) l1 (x :: nil)).
   split_pure_spatial.
-  - sep_apply (sllbseg_len1 p2 p2_v_2 x); [ | assumption ].
-    sep_apply (sllbseg_sllbseg (&( "res" )) p2 (&((p2_v_2) # "list" ->ₛ "next")) l1_2 (x :: nil)%list).
-    cancel.
-  - split_pures; try (dump_pre_spatial; apply upperbound_app; try assumption; lia).
-    dump_pre_spatial ; auto.
-    dump_pre_spatial.
-    rewrite PreH5.
-    rewrite PreH2.
-    rewrite <- app_assoc.
-    reflexivity.
+  - cancel (&(node # "list" ->ₛ "data") # Int |-> a). cancel (sll y l0). cancel (sllbseg (&( "res" )) (&(p2_v # "list" ->ₛ "next")) (l1 ++ x :: nil)). cancel (&(p2_v # "list" ->ₛ "next") # Ptr |-> y). cancel.
+  - split_pures; dump_pre_spatial; auto.
+    + subst. rewrite <- app_assoc. reflexivity.
+    + apply strict_upperbound_app; assumption.
 Qed.
 
 Lemma proof_of_insertion_entail_wit_3_1 : insertion_entail_wit_3_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst p2_v.
-  sep_apply (sll_zero 0 l2); [ | reflexivity ].
-  Intros_p Hl2.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (sll_zero p2_v l2 ltac:(unfold NULL; assumption)).
+  Intros_p Hnil.
+  subst p2_v l2.
   Left.
-  Exists l1_3.
+  Exists l1.
   split_pure_spatial.
-  - cancel ((&((node_pre) # "list" ->ₛ "data")) # Int |-> a).
-    cancel (sllbseg ( &( "res" ) ) p2 l1_3).
-    cancel ((p2) # Ptr |-> 0).
-    cancel ((&((node_pre) # "list" ->ₛ "next")) # Ptr |->_).
-  - split_pures.
-    + dump_pre_spatial.
-      exact PreH2.
-    + dump_pre_spatial.
-      rewrite Hl2 in PreH3.
-      exact PreH3.
-    + dump_pre_spatial.
-      exact PreH4.
+  - repeat progress cancel.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma proof_of_insertion_entail_wit_4_1 : insertion_entail_wit_4_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (sllbseg_2_sllseg (&("res")) p2 node l1).
+  Intros resv.
   Left.
-  sep_apply (sllbseg_2_sllseg (&( "res" )) p2 node_pre l1_3).
-  Intros resv_2.
-  Exists resv_2.
-  Exists l1_3.
+  Exists resv l1.
   split_pure_spatial.
-  - cancel ((( &( "res" ) )) # Ptr |-> resv_2).
-    cancel (sllseg resv_2 node_pre l1_3).
-    cancel ((&((node_pre) # "list" ->ₛ "data")) # Int |-> a).
-    cancel ((&((node_pre) # "list" ->ₛ "next")) # Ptr |-> 0).
-  - split_pures.
-    + dump_pre_spatial.
-      exact PreH1.
-    + dump_pre_spatial.
-      exact PreH2.
-    + dump_pre_spatial.
-      exact PreH3.
+  - repeat progress cancel.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma proof_of_insertion_entail_wit_4_2 : insertion_entail_wit_4_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Right.
-  sep_apply (sllbseg_2_sllseg (&( "res" )) p2 node_pre l1_3).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (sllbseg_2_sllseg (&("res")) p2 node l1).
   Intros resv.
-  Exists unext_2.
-  Exists resv.
-  Exists l1_3.
-  Exists l0_2.
-  Exists x_2.
-  Exists u_2.
+  Right.
+  Exists resv l1 x l0 u unext.
   split_pure_spatial.
-  - cancel ((( &( "res" ) )) # Ptr |-> resv).
-    cancel (sllseg resv node_pre l1_3).
-    cancel ((&((node_pre) # "list" ->ₛ "data")) # Int |-> a).
-    cancel ((&((node_pre) # "list" ->ₛ "next")) # Ptr |-> u_2).
-    cancel ((&((u_2) # "list" ->ₛ "data")) # Int |-> x_2).
-    cancel ((&((u_2) # "list" ->ₛ "next")) # Ptr |-> unext_2).
-    cancel (sll unext_2 l0_2).
-  - split_pures.
-    + dump_pre_spatial.
-      exact PreH1.
-    + dump_pre_spatial.
-      exact PreH2.
-    + dump_pre_spatial.
-      exact PreH3.
-    + dump_pre_spatial.
-      exact PreH4.
-    + dump_pre_spatial.
-      exact PreH5.
+  - repeat progress cancel.
+  - split_pures; dump_pre_spatial; auto.
+Qed.
+
+Lemma proof_of_insertion_return_wit_1_split_goal_spatial : insertion_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite app_nil_r in *.
+  subst l.
+  rewrite upperbound_insert_nil by assumption.
+  sep_apply_r_atomic (sllseg_sll resv node l1 (a :: nil)).
+  cancel (sllseg resv node l1).
+  simpl sll.
+  Exists 0.
+  split_pure_spatial.
+  - repeat progress cancel.
+  - split_pures; dump_pre_spatial; unfold NULL in *; lia.
 Qed.
 
 Lemma proof_of_insertion_return_wit_1 : insertion_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists ((l1 ++ a :: nil)%list).
+  aggressive_pre_process.
+  Goal_apply proof_of_insertion_return_wit_1_split_goal_spatial.
+Qed.
+
+Lemma proof_of_insertion_return_wit_2_split_goal_spatial : insertion_return_wit_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst l.
+  rewrite upperbound_insert_cons by (assumption || lia).
+  sep_apply_r_atomic (sllseg_sll resv node l1 (a :: x :: l0)).
+  cancel (sllseg resv node l1).
+  simpl sll.
+  Exists u unext.
   split_pure_spatial.
-  - sep_apply (sllseg_len1 node_pre a 0); [ | tauto ].
-    sep_apply (sllseg_sll resv node_pre l1 (a :: nil)%list).
-    cancel (sll resv (l1 ++ a :: nil)%list).
-  - dump_pre_spatial.
-    rewrite PreH2.
-    rewrite app_nil_r.
-    symmetry.
-    apply upperbound_insert_nil.
-    exact PreH3.
+  - repeat progress cancel.
+  - split_pures; dump_pre_spatial; unfold NULL in *; lia.
 Qed.
 
 Lemma proof_of_insertion_return_wit_2 : insertion_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists (((l1 ++ a :: nil)%list ++ x :: l0_2)%list).
-  split_pure_spatial.
-  - sep_apply (sllseg_len1 node_pre a u); [ | tauto ].
-    sep_apply (sllseg_sllseg resv node_pre u l1 (a :: nil)%list).
-    sep_apply_r_atomic (sllseg_sll resv u (l1 ++ a :: nil)%list (x :: l0_2)).
-    simpl sll.
-    Exists unext.
-    split_pure_spatial.
-    + cancel (sllseg resv u (l1 ++ a :: nil)%list).
-      cancel ((&((u) # "list" ->ₛ "data")) # Int |-> x).
-      cancel ((&((u) # "list" ->ₛ "next")) # Ptr |-> unext).
-      cancel (sll unext l0_2).
-    + dump_pre_spatial.
-      exact PreH2.
-  - dump_pre_spatial.
-    rewrite PreH4.
-    assert (a <= x) by lia.
-    rewrite (upperbound_insert_cons a l1 l0_2 x PreH5 H).
-    rewrite <- app_assoc.
-    reflexivity.
+  aggressive_pre_process.
+  Goal_apply proof_of_insertion_return_wit_2_split_goal_spatial.
 Qed.
 
 Lemma proof_of_insertion_sort_entail_wit_1 : insertion_sort_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists nil.
-  Exists nil.
-  Exists l.
+  Exists (@nil Z) (@nil Z) l.
   split_pure_spatial.
   - simpl sll.
     split_pure_spatial.
-    + cancel (sll x_pre l).
-    + dump_pre_spatial.
-      reflexivity.
-  - split_pures.
-    + dump_pre_spatial.
-      reflexivity.
-    + dump_pre_spatial.
-      reflexivity.
+    + cancel (sll x l).
+    + dump_pre_spatial. reflexivity.
+  - split_pures; dump_pre_spatial; reflexivity.
 Qed.
 
 Lemma proof_of_insertion_sort_entail_wit_2 : insertion_sort_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists l0_4.
-  Exists (l1_2 ++ x :: nil)%list.
-  Exists l0_3.
+  Exists l0_3 (l1 ++ x :: nil)%list l0_2.
   split_pure_spatial.
   - sep_apply store_ptr_undef_store_ptr.
-    cancel (sll retval l0_4).
-    cancel (sll y l0_3).
+    cancel (sll retval l0_3).
+    cancel (sll y l0_2).
     cancel (((&( "q" ))) # Ptr |->_).
   - split_pures.
     + dump_pre_spatial.
-      rewrite PreH4.
-      rewrite PreH2.
-      rewrite <- app_assoc.
+      rewrite PreH4, PreH2, <- app_assoc.
       reflexivity.
     + dump_pre_spatial.
-      rewrite PreH1.
-      rewrite <- perm_insert.
-      rewrite PreH5.
+      rewrite PreH1, <- perm_insert, PreH5.
       reflexivity.
     + dump_pre_spatial.
       rewrite PreH1.
@@ -226,24 +141,32 @@ Proof.
       exact PreH6.
 Qed.
 
+Lemma proof_of_insertion_sort_return_wit_1_split_goal_1 : insertion_sort_return_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst p.
+  sep_apply_l_atomic (sll_zero 0 l2 eq_refl).
+  Intros_p Hnil.
+  dump_pre_spatial.
+  subst l2.
+  rewrite app_nil_r in *.
+  subst l.
+  assumption.
+Qed.
+
+Lemma proof_of_insertion_sort_return_wit_1_split_goal_spatial : insertion_sort_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst p.
+  sep_apply_l_atomic (sll_zero 0 l2 eq_refl).
+  Intros_p Hnil.
+  cancel.
+Qed.
+
 Lemma proof_of_insertion_sort_return_wit_1 : insertion_sort_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  rewrite PreH1.
-  sep_apply (sll_zero 0 l2); [ | reflexivity ].
-  Intros_p Hl2.
-  Exists l0_2.
-  split_pure_spatial.
-  - rewrite Hl2 in PreH2.
-    rewrite app_nil_r in PreH2.
-    subst l.
-    cancel (sll res l0_2).
-  - split_pures.
-    + dump_pre_spatial.
-      rewrite Hl2 in PreH2.
-      rewrite app_nil_r in PreH2.
-      subst l.
-      exact PreH3.
-    + dump_pre_spatial.
-      exact PreH4.
+  aggressive_pre_process.
+  - Goal_apply proof_of_insertion_sort_return_wit_1_split_goal_spatial.
+  - Goal_apply proof_of_insertion_sort_return_wit_1_split_goal_1.
 Qed.
+

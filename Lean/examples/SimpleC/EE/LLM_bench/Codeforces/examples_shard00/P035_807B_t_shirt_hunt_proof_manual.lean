@@ -20,7 +20,7 @@ private theorem seed (s : Int) (hs : 0≤s) : Z.rem (Z.quot s 50) 475=Z.modulo (
 
 theorem proof_of_wins_safety_wit_13_split_goal_1 : wins_safety_wit_13_split_goal_1 := by
   unfold wins_safety_wit_13_split_goal_1
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   dump_pre_spatial
   have hr := AUXLib.rem_nonneg_bounds (z*96+42) 475 (by omega) (by omega)
   norm_num only [INT_MIN,INT_MAX]
@@ -28,7 +28,7 @@ theorem proof_of_wins_safety_wit_13_split_goal_1 : wins_safety_wit_13_split_goal
 
 theorem proof_of_wins_safety_wit_13_split_goal_2 : wins_safety_wit_13_split_goal_2 := by
   unfold wins_safety_wit_13_split_goal_2
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   dump_pre_spatial
   have hr := AUXLib.rem_nonneg_bounds (z*96+42) 475 (by omega) (by omega)
   norm_num only [INT_MIN,INT_MAX]
@@ -37,10 +37,10 @@ theorem proof_of_wins_safety_wit_13_split_goal_2 : wins_safety_wit_13_split_goal
 theorem proof_of_wins_safety_wit_13 : wins_safety_wit_13 := by
   unfold wins_safety_wit_13
   right
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pures
-  · exact proof_of_wins_safety_wit_13_split_goal_1 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-  · exact proof_of_wins_safety_wit_13_split_goal_2 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  · exact proof_of_wins_safety_wit_13_split_goal_1 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  · exact proof_of_wins_safety_wit_13_split_goal_2 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
 
 theorem proof_of_wins_entail_wit_1_split_goal_1 : wins_entail_wit_1_split_goal_1 := by
   unfold wins_entail_wit_1_split_goal_1
@@ -78,38 +78,38 @@ theorem proof_of_wins_entail_wit_1 : wins_entail_wit_1 := by
 
 theorem proof_of_wins_entail_wit_2_split_goal_1 : wins_entail_wit_2_split_goal_1 := by
   unfold wins_entail_wit_2_split_goal_1
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have he := AUXLib.rem_eq_mod (z*96+42) 475 (by omega) (by omega)
   rw [he] at PreH1 ⊢
   exact shirt_scan_state_step__wins_scan score_pre place_pre i z PreH2 PreH11 (by omega)
 
 theorem proof_of_wins_entail_wit_2_split_goal_2 : wins_entail_wit_2_split_goal_2 := by
   unfold wins_entail_wit_2_split_goal_2
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have hr := AUXLib.rem_nonneg_bounds (z*96+42) 475 (by omega) (by omega)
   exact hr.2
 
 theorem proof_of_wins_entail_wit_2_split_goal_3 : wins_entail_wit_2_split_goal_3 := by
   unfold wins_entail_wit_2_split_goal_3
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have hr := AUXLib.rem_nonneg_bounds (z*96+42) 475 (by omega) (by omega)
   exact hr.1
 
 theorem proof_of_wins_entail_wit_2 : wins_entail_wit_2 := by
   unfold wins_entail_wit_2
   right
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_wins_entail_wit_2_split_goal_1 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
-      | exact (proof_of_wins_entail_wit_2_split_goal_2 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
-      | exact (proof_of_wins_entail_wit_2_split_goal_3 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
+      | exact (proof_of_wins_entail_wit_2_split_goal_1 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
+      | exact (proof_of_wins_entail_wit_2_split_goal_2 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
+      | exact (proof_of_wins_entail_wit_2_split_goal_3 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
 
 theorem proof_of_wins_return_wit_1_split_goal_1 : wins_return_wit_1_split_goal_1 := by
   unfold wins_return_wit_1_split_goal_1
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   rintro ⟨v₂,hl,hseed,hstep,j,hj,hp⟩
   rcases PreH10 with ⟨v₁,ht,hb,hz,hm⟩
   apply hm j ⟨hj.1,by omega⟩
@@ -119,16 +119,16 @@ theorem proof_of_wins_return_wit_1_split_goal_1 : wins_return_wit_1_split_goal_1
 theorem proof_of_wins_return_wit_1 : wins_return_wit_1 := by
   unfold wins_return_wit_1
   right
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_wins_return_wit_1_split_goal_1 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10)
+      | exact (proof_of_wins_return_wit_1_split_goal_1 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10)
 
 theorem proof_of_wins_return_wit_2_split_goal_1 : wins_return_wit_2_split_goal_1 := by
   unfold wins_return_wit_2_split_goal_1
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   rw [AUXLib.rem_eq_mod (z*96+42) 475 (by omega) (by omega)]
   rcases PreH11 with ⟨v,ht,hb,hz,hm⟩
   refine ⟨v,ht.1,ht.2.1,ht.2.2,i+1,⟨by omega,by omega⟩,?_⟩
@@ -138,12 +138,12 @@ theorem proof_of_wins_return_wit_2_split_goal_1 : wins_return_wit_2_split_goal_1
 theorem proof_of_wins_return_wit_2 : wins_return_wit_2 := by
   unfold wins_return_wit_2
   right
-  intro place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_wins_return_wit_2_split_goal_1 place_pre score_pre z i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
+      | exact (proof_of_wins_return_wit_2_split_goal_1 place_pre score_pre i z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11)
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   unfold solver_entail_wit_1_split_goal_1

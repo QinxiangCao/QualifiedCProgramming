@@ -108,11 +108,11 @@ Lemma int_undef_rec_to_mixed_rec : forall (k : nat) (x : addr) (lo hi m : Z),
         (repeat (repeat None (Z.to_nat m)) k).
 Proof.
   induction k; intros; simpl.
-  - entailer!.
+  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - unfold IntArray2.undef_row_store, IntArray2.mixed_row_store.
     sep_apply IntArray.undef_full_to_mixed_full.
     sep_apply IHk.
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma int_undef_full_to_mixed_full : forall x n m,
@@ -129,11 +129,11 @@ Lemma int_mixed_rec_to_rec : forall (l : list (list Z)) (x : addr) (lo hi m : Z)
   |-- store_array_rec (IntArray2.row_store m) x lo hi l.
 Proof.
   induction l; intros; simpl.
-  - entailer!.
+  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - unfold IntArray2.mixed_row_store, IntArray2.row_store.
     sep_apply IntArray.mixed_full_to_full.
     sep_apply IHl.
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma int_mixed_full_to_full : forall x n m l,
@@ -150,11 +150,11 @@ Lemma char_mixed_rec_to_rec :
   |-- store_array_rec (CharArray2.row_store m) x lo hi l.
 Proof.
   induction l; intros; simpl.
-  - entailer!.
+  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - unfold CharArray2.mixed_row_store, CharArray2.row_store.
     sep_apply CharArray.mixed_full_to_full.
     sep_apply IHl.
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma char_mixed_full_to_full : forall x n m l,
@@ -171,11 +171,11 @@ Lemma char_undef_rec_to_mixed_rec : forall (k : nat) (x : addr) (lo hi m : Z),
         (repeat (repeat None (Z.to_nat m)) k).
 Proof.
   induction k; intros; simpl.
-  - entailer!.
+  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - unfold CharArray2.undef_row_store, CharArray2.mixed_row_store.
     sep_apply CharArray.undef_full_to_mixed_full.
     sep_apply IHk.
-    entailer!.
+    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma char_undef_full_to_mixed_full : forall x n m,

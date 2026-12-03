@@ -6,50 +6,50 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH2 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : (n_pre = (Zlength (days)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH2 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (n = ((@Zlength Z) (days)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH2 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : (n_pre = (Zlength (days)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH2 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (n = ((@Zlength Z) (days)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
 |--
   “ (83 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 83) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH2 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : (n_pre = (Zlength (days)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH2 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (n = ((@Zlength Z) (days)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH2 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : (n_pre = (Zlength (days)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH2 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (n = ((@Zlength Z) (days)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH2 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : (n_pre = (Zlength (days)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH2 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (n = ((@Zlength Z) (days)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
 |--
   “ (70 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 70) ”
@@ -57,51 +57,51 @@ forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((c
 
 Definition solver_entail_wit_1 :=
 (
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (days)))) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (days)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ (n_pre = (Zlength (days))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
-  &&  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+  “ (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (n = ((@Zlength Z) (days))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (days: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (days)))) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+forall (days: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (days)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
   TT && emp 
 |--
-  “ ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
+  “ (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (days: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (days)))) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))
+forall (days: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (days)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (days: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (days)))) (PreH2 : (2 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))
+forall (days: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (days)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) <> 83)) (PreH2 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : (n_pre = (Zlength (days)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) <> 83)) (PreH2 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (n = ((@Zlength Z) (days)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (answer: bool),
+  EX (answer: bool) ,
   “ (Spec days answer ) ”
   &&  “ (VerdictCode answer 0 ) ”
-  &&  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (days: (@list Z)) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) <> 83)) (PreH2 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : (n_pre = (Zlength (days)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+forall (days: (@list Z)) (n: Z)  (PreH1 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) <> 83)) (PreH2 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (n = ((@Zlength Z) (days)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
   TT && emp 
 |--
-  EX (answer: bool),
+  EX (answer: bool) ,
   “ (Spec days answer ) ”
   &&  “ (VerdictCode answer 0 ) ”
   &&  emp
@@ -109,19 +109,19 @@ forall (days: (@list Z)) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@
 
 Definition solver_return_wit_2 :=
 (
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth (n_pre - 1 ) (app (days) ((cons (0) ((@nil Z))))) 0) = 70)) (PreH2 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH3 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH5 : (n_pre = (Zlength (days)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth (n - 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 70)) (PreH2 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH3 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH5 : (n = ((@Zlength Z) (days)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (answer: bool),
+  EX (answer: bool) ,
   “ (Spec days answer ) ”
   &&  “ (VerdictCode answer 1 ) ”
-  &&  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (days: (@list Z)) (n_pre: Z) (PreH1 : ((Znth (n_pre - 1 ) (app (days) ((cons (0) ((@nil Z))))) 0) = 70)) (PreH2 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH3 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH5 : (n_pre = (Zlength (days)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+forall (days: (@list Z)) (n: Z)  (PreH1 : ((Znth (n - 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 70)) (PreH2 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH3 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH5 : (n = ((@Zlength Z) (days)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
   TT && emp 
 |--
-  EX (answer: bool),
+  EX (answer: bool) ,
   “ (Spec days answer ) ”
   &&  “ (VerdictCode answer 1 ) ”
   &&  emp
@@ -129,51 +129,51 @@ forall (days: (@list Z)) (n_pre: Z) (PreH1 : ((Znth (n_pre - 1 ) (app (days) ((c
 
 Definition solver_return_wit_3 :=
 (
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth (n_pre - 1 ) (app (days) ((cons (0) ((@nil Z))))) 0) <> 70)) (PreH2 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH3 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH5 : (n_pre = (Zlength (days)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth (n - 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) <> 70)) (PreH2 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH3 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH5 : (n = ((@Zlength Z) (days)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  EX (answer: bool),
+  EX (answer: bool) ,
   “ (Spec days answer ) ”
   &&  “ (VerdictCode answer 0 ) ”
-  &&  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 ) \/
 (
-forall (days: (@list Z)) (n_pre: Z) (PreH1 : ((Znth (n_pre - 1 ) (app (days) ((cons (0) ((@nil Z))))) 0) <> 70)) (PreH2 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH3 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH5 : (n_pre = (Zlength (days)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+forall (days: (@list Z)) (n: Z)  (PreH1 : ((Znth (n - 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) <> 70)) (PreH2 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH3 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH5 : (n = ((@Zlength Z) (days)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
   TT && emp 
 |--
-  EX (answer: bool),
+  EX (answer: bool) ,
   “ (Spec days answer ) ”
   &&  “ (VerdictCode answer 0 ) ”
   &&  emp
 ).
 
 Definition solver_partial_solve_wit_1 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH2 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : (n_pre = (Zlength (days)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH2 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (n = ((@Zlength Z) (days)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ (n_pre = (Zlength (days))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
-  &&  (((s_pre + (0 * sizeof(CHAR)))) # Char  |-> (Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre 0 0 (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+  “ (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (n = ((@Zlength Z) (days))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
+  &&  (((s + (0 * sizeof(CHAR)))) # Char  |-> (Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s 0 0 (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (days: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83)) (PreH2 : ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH3 : ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0)))) (PreH4 : (n_pre = (Zlength (days)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
-  (CharArray.full s_pre (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+forall (days: (@list Z)) (s: Z) (n: Z)  (PreH1 : ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83)) (PreH2 : (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH3 : (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0)))) (PreH4 : (n = ((@Zlength Z) (days)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70)))),
+  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 |--
-  “ ((Znth 0 (app (days) ((cons (0) ((@nil Z))))) 0) = 83) ”
-  &&  “ ((Znth (0) (days) (0)) = (Znth (0) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ ((Znth ((n_pre - 1 )) (days) (0)) = (Znth ((n_pre - 1 )) ((app (days) ((cons (0) ((@nil Z)))))) (0))) ”
-  &&  “ (n_pre = (Zlength (days))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
-  &&  (((s_pre + ((n_pre - 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (n_pre - 1 ) (app (days) ((cons (0) ((@nil Z))))) 0))
-  **  (CharArray.missing_i s_pre (n_pre - 1 ) 0 (n_pre + 1 ) (app (days) ((cons (0) ((@nil Z))))) )
+  “ ((Znth 0 ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0) = 83) ”
+  &&  “ (((@Znth Z) (0) (days) (0)) = ((@Znth Z) (0) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (((@Znth Z) ((n - 1 )) (days) (0)) = ((@Znth Z) ((n - 1 )) (((@app Z) (days) (((@cons Z) (0) ((@nil Z)))))) (0))) ”
+  &&  “ (n = ((@Zlength Z) (days))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
+  &&  (((s + ((n - 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (n - 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s (n - 1 ) 0 (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

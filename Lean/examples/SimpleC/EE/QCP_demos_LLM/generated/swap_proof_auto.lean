@@ -28,9 +28,6 @@ theorem proof_of_swap_test1_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.gener
 theorem proof_of_swap_test2_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.swap_goal.swap_test2_return_wit_1 := by
   sorry
 
-theorem proof_of_swap_test2_partial_solve_wit_1_pure : SimpleC.EE.QCP_demos_LLM.generated.swap_goal.swap_test2_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_swap_test2_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.swap_goal.swap_test2_partial_solve_wit_1 := by
   sorry
 

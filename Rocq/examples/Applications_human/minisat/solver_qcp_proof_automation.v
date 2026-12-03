@@ -84,7 +84,7 @@ Ltac msat_sift_next_reads
       (apply Znth_zero_past_end__order_select; rewrite Hheaplen, Hsize; lia);
     msat_order_select_orp_left;
     msat_order_select_orp_left;
-    Exists seed_shadow seed_value before heap orderpos;
+    Exists before heap orderpos seed_value seed_shadow;
     rewrite <- Hheaplen;
     ((Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]));
     rewrite ?Hleft_past, ?Hright_past; lia
@@ -98,7 +98,7 @@ Ltac msat_sift_next_reads
          rewrite Hheaplen, Hsize; lia);
       msat_order_select_orp_left;
       msat_order_select_orp_right;
-      Exists seed_shadow seed_value before heap orderpos;
+      Exists before heap orderpos seed_value seed_shadow;
       rewrite <- Hheaplen;
       msat_order_select_offsets_goal
         (2 * selected + 1) (2 * selected + 1 + 1) heap;
@@ -123,7 +123,7 @@ Ltac msat_sift_next_reads
          [ exact Hsift | rewrite Hheaplen, Hsize; lia
          | rewrite Hheaplen, Hsize; lia | lia | lia | lia ]);
       msat_order_select_orp_right;
-      Exists seed_shadow seed_value before heap orderpos;
+      Exists before heap orderpos seed_value seed_shadow;
       rewrite <- Hheaplen;
       msat_order_select_offsets_goal
         (2 * selected + 1) (2 * selected + 1 + 1) heap;
@@ -4565,20 +4565,19 @@ Ltac msat_propagate_scan_begin trl rsn simp :=
     |- context [Vecp.rep_ptr ?slot_ret ?p _] =>
     let Mscan := fresh "Mscan" in
     rewrite <- Hwords in *;
-    match goal with
+    try match goal with
     | Hretval : ?buf_ret = p |- _ => is_var buf_ret; subst buf_ret
     end;
     subst slot_ret;
     sep_apply (Vecp.rep_ptr_bounds
       (Vecp.slot wl (Znth (mt_qhead (ms_core M1)) (mt_trail (ms_core M1)) 0)) p words);
     Intros;
-    Exists trl rsn simp
-      (unsigned_last_nbits (Znth 2 (ms_stats M1) 0 + 1) 64)
-      (ms_wm M1)
-      words words (@nil Z) (@nil Z) words 0 0 (@nil Z) words M1;
     set (Mscan := msolver_propagation_scan_begin M1 simp
       (unsigned_last_nbits (Znth 2 (ms_stats M1) 0 + 1) 64));
-    Exists Mscan;
+    Right;
+    Exists Mscan words words (ms_wm M1) (@nil Z) (@nil Z) words
+      (@nil Z) 0 0 (unsigned_last_nbits (Znth 2 (ms_stats M1) 0 + 1) 64)
+      simp rsn trl M1 words;
     rewrite Hcf in Hreuse_loop;
     assert (Hwatch_map : wmap_exact n (msolver_db M1) (ms_wm M1))
       by (destruct (propagation_inv_context_facts__analyze n F A_arr K M1 Hinv)
@@ -5435,7 +5434,7 @@ Tactic Notation "msat_reducedb_focus_learnt" constr(n) constr(F) constr(A_arr)
       Split;
       [ Intros co pre post;
         unfold db_nil in *;
-        match goal with
+        lazymatch goal with
         | Hc : _ /\ _ |- _ =>
             destruct Hc as [Hdb [Hlits Htag]];
             symmetry in Hdb;
@@ -5447,7 +5446,7 @@ Tactic Notation "msat_reducedb_focus_learnt" constr(n) constr(F) constr(A_arr)
         let cpre := fresh "pre" in
         let cpost := fresh "post" in
         ( Intros cco cpre cpost;
-          match goal with
+          lazymatch goal with
           | Hc : _ /\ _ |- _ =>
           destruct Hc as [Hdb [Hlits Htag]];
           subst lts;
@@ -5464,7 +5463,7 @@ Tactic Notation "msat_reducedb_focus_learnt" constr(n) constr(F) constr(A_arr)
                 [ change (2 <= 0) in Hlen; lia
                 | destruct xs as [|b xs];
                   [ change (2 <= 1) in Hlen; lia
-                  | inversion Hnd as [|x l Hnot Htail];
+                  | inversion Hnd as [|nd_head nd_tail Hnot Htail];
                     let heq := fresh "Heq" in
                     ( intro heq; apply Hnot; simpl; left; simpl in heq;
                       symmetry; exact heq ) ] ]);
@@ -5780,13 +5779,14 @@ Tactic Notation "msat_addclause_return_frame" ident(M) ident(kept) ident(tl)
   [ sep_apply solver_assigns_focus_close_levels_wl;
     sep_apply solver_rep_growable_of_wl;
     cancel
-  | dump_pre_spatial; ac_support_transition;
+  | split_pures; dump_pre_spatial; first [reflexivity |
+    ac_support_transition;
     split; [ assumption |];
     split; [ assumption |];
     split; [ assumption |];
     split; [ change (2 * ms_cap M <= INT_MAX); assumption |];
     split; [ intros _; split; [ assumption | split; assumption ] |];
-    arm ].
+    arm ] ].
 
 Ltac msat_addclause_entailed_return M kept tail Hent :=
   lazymatch type of Hent with entails_clause ?F _ =>
@@ -7047,7 +7047,7 @@ Qed.
 Tactic Notation "msat_analyze_scan_entry"
     ident(mact) ident(ph) ident(ccur) ident(cw2) ident(lrn2)
     ident(opos) ident(aptr) :=
-  match goal with
+  lazymatch goal with
   | Hret : _ = clause_lits_addr ?cc,
     Hloop : analyze_resolution_loop_inv ?nn ?ff ?aa ?kk mact ?foc ph ?cc ccur ?w2 ?cn ?idx ?pp |- _ =>
     assert (Hphase : ph = AnalyzeInitial) by
@@ -7090,8 +7090,8 @@ Tactic Notation "msat_analyze_scan_entry"
        repeat split; try assumption; simpl; try lia; try reflexivity);
     assert (Hhdr : clause_hdr_word lrn2 (Zlength cw2) / 2 = Zlength cw2) by
       (apply clause_hdr_word_div2; apply Zlength_nonneg);
-    Exists aptr opos (@nil Z) (@nil Z) (@nil literal) (-1)
-           (@nil Z) (@nil Z) (@nil literal) w2 mact;
+    Exists mact (@nil Z) (@nil Z) (@nil literal) (-1)
+           (@nil Z) (@nil Z) (@nil literal) w2 aptr opos;
     split_pure_spatial;
     [ rewrite Hret; msat_cancel_sound; change (emp |-- emp); cancel
     | split_pures; dump_pre_spatial;
@@ -7113,7 +7113,7 @@ Tactic Notation "msat_analyze_scan_entry"
 Tactic Notation "msat_analyze_resolve"
     ident(mact) ident(ph) ident(ccur) ident(cw2) ident(lrn2)
     ident(opos) ident(aptr) :=
-  match goal with
+  lazymatch goal with
   | Hret : _ = clause_lits_addr ?cc,
     Hloop : analyze_resolution_loop_inv ?nn ?ff ?aa ?kk mact ?foc ph ?cc ccur ?w2 ?cn ?idx ?pp
     |- _ =>
@@ -7192,8 +7192,7 @@ Tactic Notation "msat_analyze_resolve"
        split; [reflexivity |];
        unfold resolve_learnt, resolve_new_lits; rewrite Htailone; cbn;
        rewrite app_nil_r; reflexivity);
-    Exists aptr opos
-      S0 R0 learnt0 x (zremove x S0) (x :: R0) learnt0 w2 mact;
+    Exists mact S0 R0 learnt0 x (zremove x S0) (x :: R0) learnt0 w2 aptr opos;
     Intros;
     split_pure_spatial;
     [ rewrite Hret; msat_cancel_sound; change (emp |-- emp); cancel
@@ -7872,7 +7871,7 @@ Ltac msat_analyze_scan_stop_head phase j Ccur clause_words2 :=
 Ltac msat_analyze_scan_stop opos act S0 R0 learnt0 x Sscan Rscan learnt
     words M phase j Ccur cw anz K Mact :=
   Left;
-  Exists act opos S0 R0 learnt0 x Sscan Rscan learnt words M;
+  Exists M S0 R0 learnt0 x Sscan Rscan learnt words act opos;
   Intros;
   split_pure_spatial;
   [ msat_cancel_sound; change (emp |-- emp); cancel
@@ -9015,7 +9014,7 @@ Qed.
    discharge its premises from the context, and pick whichever disjunct the
    conclusion is. *)
 Ltac msat_real_satisfied_dispatch :=
-  let s_pre := ident:(s_pre) in
+  let s_pre := ident:(s) in
   let wlists_entry := ident:(wlists_entry) in
   let levels_entry := ident:(levels_entry) in
   let assigns_entry := ident:(assigns_entry) in
@@ -9069,16 +9068,49 @@ Ltac msat_real_satisfied_dispatch :=
       specialize (Hstep Hp); clear Hp
   end;
   unfold stats_propagations, stats_inspects in Hstep |- *;
-  sep_apply Hstep; clear Hstep;
+  (* Align the complete spatial precondition once before rewriting the step.
+     This avoids backtracking over the same large frame in sep_apply. *)
+  let Hordered := fresh "Hordered" in
+  lazymatch type of Hstep with ?P |-- ?Q =>
+    lazymatch goal with |- ?Actual |-- _ =>
+      assert (Hordered : Actual |-- Q) by
+        (rewrite <- Hstep; sepcon_right_assoc; cancel)
+    end
+  end;
+  rewrite Hordered; clear Hordered Hstep;
   (* the step's conclusion is the disjunct WITHOUT [msolver_propagation_scan_begin];
      select it syntactically (unifying against the other arm is very slow) *)
   lazymatch goal with
   | |- _ |-- ?A || _ =>
       lazymatch A with
-      | context [msolver_propagation_scan_begin _ _ _] => apply derivable1_orp_intros2
-      | _ => apply derivable1_orp_intros1
+      | context [msolver_propagation_scan_begin _ _ _] => Right
+      | _ => Left
       end
-  end.
+  end;
+  let sat_trl := fresh "sat_trl" in
+  let sat_rsn := fresh "sat_rsn" in
+  let sat_prop := fresh "sat_prop" in
+  let sat_simp := fresh "sat_simp" in
+  let sat_wm := fresh "sat_wm" in
+  let sat_logical := fresh "sat_logical" in
+  let sat_source := fresh "sat_source" in
+  let sat_moved := fresh "sat_moved" in
+  let sat_garbage := fresh "sat_garbage" in
+  let sat_memory := fresh "sat_memory" in
+  let sat_ii := fresh "sat_ii" in
+  let sat_jj := fresh "sat_jj" in
+  let sat_retained := fresh "sat_retained" in
+  let sat_rest := fresh "sat_rest" in
+  let sat_entry := fresh "sat_entry" in
+  let sat_state := fresh "sat_state" in
+  let sat_level := fresh "sat_level" in
+  Intros sat_trl sat_rsn sat_prop sat_simp sat_wm sat_logical sat_source
+    sat_moved sat_garbage sat_memory sat_ii sat_jj sat_retained sat_rest
+    sat_entry sat_state sat_level;
+  Exists sat_state sat_memory sat_logical sat_wm sat_retained sat_moved
+    sat_rest sat_garbage sat_ii sat_jj sat_prop sat_simp sat_rsn sat_level
+    sat_trl sat_entry sat_source;
+  msat_manual_entailer_with ltac:(first [assumption | reflexivity | lia]).
 
 (* Family BK: binary-keep / unit-conflict-copy / scan-finish closers, cap-free. *)
 
@@ -9103,12 +9135,12 @@ Ltac msat_bk_vecp_fold :=
   end.
 
 Ltac msat_propagate_unit_conflict_copy_close jj :=
-  match goal with
+  lazymatch goal with
   | Hc : ?watch_memory = ?raw_prefix ++ ?scan_current :: ?raw_suffix,
     Hd : Zlength ?raw_prefix = ?ii,
     He : ?candidate_post_memory = ?watch_memory |- _ =>
       Exists (replace_Znth jj scan_current candidate_post_memory)
-        (jj + 1) (ii + 1);
+        (ii + 1) (jj + 1);
       split_pure_spatial;
       [ sep_apply (store_ptr_undef_store_ptr (&("k")));
         sep_apply (store_ptr_undef_store_ptr (&("stop")));
@@ -9144,10 +9176,9 @@ Tactic Notation "msat_binary_keep_new_exists"
           | ?Mr = _ =>
               match type of hfrontier with
               | propagation_scan_frontier ?Me _ _ =>
-                  Exists trl_v rsn_v (Znth 2 (ms_stats Mr) 0)
-                    (ms_simpdb_props Mr) wfull
-                    (rr ++ rt) sw mv gr mr iN jn rr rt Me;
-                  Exists Mr lvl_v
+                  Exists Mr mr (rr ++ rt) wfull rr mv rt gr iN jn
+                    (Znth 2 (ms_stats Mr) 0) (ms_simpdb_props Mr)
+                    rsn_v lvl_v trl_v Me sw
               end
           end
       end
@@ -9204,10 +9235,9 @@ Tactic Notation "msat_binary_keep_same_close"
       | ms_wm ?M = replace_Znth _ _ ?wfull =>
           match type of hfrontier with
           | propagation_scan_frontier ?Me _ _ =>
-              Exists trl_v rsn_v (Znth 2 (ms_stats M) 0)
-                (ms_simpdb_props M) wfull (rr ++ rt) sw
-                mv gr mr iN jn rr rt Me;
-              Exists M lvl_v
+              Exists M mr (rr ++ rt) wfull rr mv rt gr iN jn
+                (Znth 2 (ms_stats M) 0) (ms_simpdb_props M)
+                rsn_v lvl_v trl_v Me sw
           end
       end
   end;
@@ -9256,7 +9286,7 @@ Ltac msat_propagate_binary_keep :=
       H_msolver_seed_shadow H_propagation_caller_frame;
     msat_binary_keep_new_route_eqs K Hrest
       H_solver_propagation_scan_semantics H_solver_shape HMroute Heq
-      scan_current p s_pre;
+      scan_current p s;
     msat_binary_keep_new_frontier Hroute_enqueue
       H_propagation_scan_frontier Htrail_wf Heq;
     msat_binary_keep_new_exists trl rsn levels_entry HMroute Hsem
@@ -9265,7 +9295,7 @@ Ltac msat_propagate_binary_keep :=
     msat_binary_keep_new_side H_ms_wm Hlogical_route HMroute
       Hfrontier_route Hshape_route Hseed_route Hcaller_route;
     msat_binary_keep_new_stats levels_entry rsn Hroute_enqueue
-      H_simp_count H_prop_count s_pre
+      H_simp_count H_prop_count s
   ].
 
 Lemma propagation_scan_finish_step__shared_solver_propagate_normal :

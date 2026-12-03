@@ -32,10 +32,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hinput : Forall (fun hp => 1 <= hp <= Zlength input) input).
   { apply Forall_Znth_bounds__greedy_transitions. exact PreH8. }
-  assert (Hsorted : Forall (fun hp => 1 <= hp <= Zlength input) sorted_2).
+  assert (Hsorted : Forall (fun hp => 1 <= hp <= Zlength input) sorted).
   { eapply Permutation_Forall; eauto. }
   pose proof (Forall_Znth_elim__greedy_transitions
-    sorted_2 1 (Zlength input) k Hsorted ltac:(lia)) as Hbound.
+    sorted 1 (Zlength input) k Hsorted ltac:(lia)) as Hbound.
   lia.
 Qed.
 

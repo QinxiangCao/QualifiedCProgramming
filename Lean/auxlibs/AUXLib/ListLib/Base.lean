@@ -1,3 +1,4 @@
+import AUXLib.Compatibility.List
 import AUXLib.Axioms
 import AUXLib.EqDec
 import Std.Tactic
@@ -12,10 +13,6 @@ abbrev incl {A : Type u} (l1 l2 : List A) : Prop :=
   forall x, In x l1 -> In x l2
 abbrev NoDup {A : Type u} (l : List A) : Prop := l.Nodup
 abbrev Permutation {A : Type u} (l1 l2 : List A) : Prop := l1.Perm l2
-
-inductive Forall {A : Type u} (P : A -> Prop) : List A -> Prop where
-  | nil : Forall P []
-  | cons {x xs} : P x -> Forall P xs -> Forall P (x :: xs)
 
 namespace Forall
 

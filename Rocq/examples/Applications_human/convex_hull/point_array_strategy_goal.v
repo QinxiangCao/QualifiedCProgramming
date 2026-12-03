@@ -25,13 +25,13 @@ Definition point_array_strategy20 :=
       ).
 
 Definition point_array_strategy25 :=
-  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) (__default_Point : Point),
+  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((PointArray.missing_i p i 0 n l)) **
-    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (point_mk (point_x (Znth i l __default_Point)) (point_y (Znth i l __default_Point)))))
+    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (point_mk (point_x (Znth i l inhabitant)) (point_y (Znth i l inhabitant)))))
     |--
     (
     TT &&
@@ -45,13 +45,13 @@ Definition point_array_strategy25 :=
     ).
 
 Definition point_array_strategy26 :=
-  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) (__default_Point : Point),
+  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
     ((PointArray.missing_i p i x y l)) **
-    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (point_mk (point_x (Znth (i - x) l __default_Point)) (point_y (Znth (i - x) l __default_Point)))))
+    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (point_mk (point_x (Znth (i - x) l inhabitant)) (point_y (Znth (i - x) l inhabitant)))))
     |--
     (
     TT &&
@@ -83,7 +83,7 @@ Definition point_array_strategy19 :=
     ).
 
 Definition point_array_strategy1 :=
-  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)),
+  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -95,9 +95,9 @@ Definition point_array_strategy1 :=
     emp **
     ((PointArray.missing_i p i 0 n l))
     ) ** (
-    ALL (v : Point) (__default_Point : Point),
+    ALL (v : Point),
       TT &&
-      (“ (v = (Znth i l __default_Point)) ”) &&
+      (“ (v = (Znth i l inhabitant)) ”) &&
       emp -*
       TT &&
       emp **
@@ -160,7 +160,7 @@ Definition point_array_strategy6 :=
       ).
 
 Definition point_array_strategy7 :=
-  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)),
+  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
@@ -172,9 +172,9 @@ Definition point_array_strategy7 :=
     emp **
     ((PointArray.missing_i p i x y l))
     ) ** (
-    ALL (v : Point) (__default_Point : Point),
+    ALL (v : Point),
       TT &&
-      (“ (v = (Znth (i - x) l __default_Point)) ”) &&
+      (“ (v = (Znth (i - x) l inhabitant)) ”) &&
       emp -*
       TT &&
       emp **
@@ -339,13 +339,13 @@ Definition point_array_strategy28 :=
     ).
 
 Definition point_array_strategy2 :=
-  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) (__default_Point : Point),
+  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((PointArray.missing_i p i 0 n l)) **
-    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (Znth i l __default_Point)))
+    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (Znth i l inhabitant)))
     |--
     (
     TT &&
@@ -359,13 +359,13 @@ Definition point_array_strategy2 :=
     ).
 
 Definition point_array_strategy11 :=
-  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) (__default_Point : Point),
+  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
     ((PointArray.missing_i p i x y l)) **
-    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (Znth (i - x) l __default_Point)))
+    ((store_point (p + (i * (sizeof_front_end_type (FET_alias ("Point"))))) (Znth (i - x) l inhabitant)))
     |--
     (
     TT &&
@@ -458,7 +458,7 @@ Definition point_array_strategy16 :=
     ).
 
 Definition point_array_strategy21 :=
-  forall (i : Z) (n : Z) (__default_Point : Point) (p : Z) (l : (@list Point)),
+  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -468,12 +468,12 @@ Definition point_array_strategy21 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "y") (point_y (Znth i l __default_Point)))) **
+    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "y") (point_y (Znth i l inhabitant)))) **
     ((PointArray.missing_i p i 0 n l))
     ) ** (
     ALL (vx : Z),
       TT &&
-      (“ (vx = (point_x (Znth i l __default_Point))) ”) &&
+      (“ (vx = (point_x (Znth i l inhabitant))) ”) &&
       emp -*
       TT &&
       emp **
@@ -481,7 +481,7 @@ Definition point_array_strategy21 :=
       ).
 
 Definition point_array_strategy22 :=
-  forall (i : Z) (n : Z) (__default_Point : Point) (p : Z) (l : (@list Point)),
+  forall (i : Z) (n : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -491,12 +491,12 @@ Definition point_array_strategy22 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "x") (point_x (Znth i l __default_Point)))) **
+    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "x") (point_x (Znth i l inhabitant)))) **
     ((PointArray.missing_i p i 0 n l))
     ) ** (
     ALL (vy : Z),
       TT &&
-      (“ (vy = (point_y (Znth i l __default_Point))) ”) &&
+      (“ (vy = (point_y (Znth i l inhabitant))) ”) &&
       emp -*
       TT &&
       emp **
@@ -504,7 +504,7 @@ Definition point_array_strategy22 :=
       ).
 
 Definition point_array_strategy23 :=
-  forall (i : Z) (y : Z) (x : Z) (__default_Point : Point) (p : Z) (l : (@list Point)),
+  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
@@ -514,12 +514,12 @@ Definition point_array_strategy23 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "y") (point_y (Znth (i - x) l __default_Point)))) **
+    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "y") (point_y (Znth (i - x) l inhabitant)))) **
     ((PointArray.missing_i p i x y l))
     ) ** (
     ALL (vx : Z),
       TT &&
-      (“ (vx = (point_x (Znth (i - x) l __default_Point))) ”) &&
+      (“ (vx = (point_x (Znth (i - x) l inhabitant))) ”) &&
       emp -*
       TT &&
       emp **
@@ -527,7 +527,7 @@ Definition point_array_strategy23 :=
       ).
 
 Definition point_array_strategy24 :=
-  forall (i : Z) (y : Z) (x : Z) (__default_Point : Point) (p : Z) (l : (@list Point)),
+  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list Point)) `((@Inhabited Point)),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
@@ -537,12 +537,12 @@ Definition point_array_strategy24 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "x") (point_x (Znth (i - x) l __default_Point)))) **
+    ((poly_store FET_int &( (((p + (i * (sizeof_front_end_type (FET_alias ("Point"))))))) # "Point" ->ₛ "x") (point_x (Znth (i - x) l inhabitant)))) **
     ((PointArray.missing_i p i x y l))
     ) ** (
     ALL (vy : Z),
       TT &&
-      (“ (vy = (point_y (Znth (i - x) l __default_Point))) ”) &&
+      (“ (vy = (point_y (Znth (i - x) l inhabitant))) ”) &&
       emp -*
       TT &&
       emp **

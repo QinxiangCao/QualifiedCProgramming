@@ -76,15 +76,6 @@ Proof. Admitted.
 Lemma proof_of_magic_items_safety_wit_35 : magic_items_safety_wit_35.
 Proof. Admitted.
 
-Lemma proof_of_magic_items_entail_wit_7_3 : magic_items_entail_wit_7_3.
-Proof. Admitted.
-
-Lemma proof_of_magic_items_entail_wit_7_4 : magic_items_entail_wit_7_4.
-Proof. Admitted.
-
-Lemma proof_of_magic_items_entail_wit_8_2 : magic_items_entail_wit_8_2.
-Proof. Admitted.
-
 Lemma proof_of_magic_items_return_wit_1 : magic_items_return_wit_1.
 Proof. Admitted.
 

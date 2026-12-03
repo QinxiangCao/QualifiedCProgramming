@@ -9,15 +9,15 @@ Lemma proof_of_modular_inverse_return_wit_1_split_goal_1 : modular_inverse_retur
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold ModularInverse.
-  exists (a_pre * Z.quot x_v modulus_pre + y_v - a_pre).
-  pose proof (Z.quot_rem x_v modulus_pre ltac:(lia)) as Hquot_rem.
+  exists (a * Z.quot x_v modulus + y_v - a).
+  pose proof (Z.quot_rem x_v modulus ltac:(lia)) as Hquot_rem.
   nia.
 Qed.
 
 Lemma proof_of_modular_inverse_return_wit_1_split_goal_2 : modular_inverse_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_abs x_v modulus_pre ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_abs x_v modulus ltac:(lia)) as Hrem.
   lia.
 Qed.
 
@@ -32,15 +32,15 @@ Lemma proof_of_modular_inverse_return_wit_2_split_goal_1 : modular_inverse_retur
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold ModularInverse.
-  exists (a_pre * Z.quot x_v modulus_pre + y_v).
-  pose proof (Z.quot_rem x_v modulus_pre ltac:(lia)) as Hquot_rem.
+  exists (a * Z.quot x_v modulus + y_v).
+  pose proof (Z.quot_rem x_v modulus ltac:(lia)) as Hquot_rem.
   nia.
 Qed.
 
 Lemma proof_of_modular_inverse_return_wit_2_split_goal_2 : modular_inverse_return_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_abs x_v modulus_pre ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_abs x_v modulus ltac:(lia)) as Hrem.
   lia.
 Qed.
 

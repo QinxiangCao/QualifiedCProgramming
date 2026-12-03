@@ -4980,9 +4980,9 @@ Proof.
     replace (dn0 + (i - 1)) with (Zlength (l_low ++ data_np)).
     - replace (l_low ++ data_np ++ l_np_tail ++ l_high)
         with ((l_low ++ data_np) ++ (l_np_tail ++ l_high)).
-      apply sublist_app_exact1.
-      repeat rewrite app_assoc.
-      reflexivity.
+      + apply sublist_app_exact1.
+      + repeat rewrite app_assoc.
+        reflexivity.
     - rewrite Zlength_app, Hlow_len, Hdata_len.
       lia.
   }

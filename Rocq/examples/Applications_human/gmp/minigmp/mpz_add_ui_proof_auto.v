@@ -10,13 +10,7 @@ Proof. Admitted.
 Lemma proof_of_mpz_add_ui_partial_solve_wit_1 : mpz_add_ui_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpz_add_ui_partial_solve_wit_2_pure : mpz_add_ui_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_add_ui_partial_solve_wit_2 : mpz_add_ui_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_mpz_add_ui_partial_solve_wit_3_pure : mpz_add_ui_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_add_ui_partial_solve_wit_3 : mpz_add_ui_partial_solve_wit_3.

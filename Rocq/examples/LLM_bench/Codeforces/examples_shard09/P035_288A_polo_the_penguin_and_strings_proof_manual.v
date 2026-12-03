@@ -32,7 +32,7 @@ Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  subst n_pre. subst k_pre.
+  subst n. subst k.
   assert (length = 1) by lia. subst length.
   unfold PoloCandidate.
   destruct (Z.eq_dec 1 1) as [_ | Hneq]; [|contradiction].
@@ -71,7 +71,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre. subst k_pre.
+  subst n. subst k.
   assert (length = 1) by lia. subst length.
   unfold PoloCandidate.
   destruct (Z.eq_dec 1 1) as [_ | Hneq]; [|contradiction].
@@ -161,11 +161,11 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_split_goal_spatial : solver_entail_wit_6_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = k_pre - 2) by lia.
+  assert (i = k - 2) by lia.
   subst i.
   rewrite polo_candidate_unfold_multi__candidate_completion by lia.
-  replace (n_pre - (k_pre - 2)) with alt by lia.
-  replace (alt + (k_pre - 2) + 1) with (n_pre + 1) by lia.
+  replace (n - (k - 2)) with alt by lia.
+  replace (alt + (k - 2) + 1) with (n + 1) by lia.
   cancel.
 Qed.
 
@@ -180,7 +180,7 @@ Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof PreH9 as Hspec.
-  assert (Hlen : Zlength (PoloCandidate n_pre k_pre) = n_pre).
+  assert (Hlen : Zlength (PoloCandidate n k) = n).
   {
     unfold Spec in Hspec.
     destruct Hspec as [[Hnone _] | [s [Hsome [Hpolo _]]]].
@@ -189,7 +189,7 @@ Proof.
       exact (proj1 Hpolo).
   }
   subst length alphabet_size.
-  Exists (PoloCandidate n_pre k_pre) (Some (PoloCandidate n_pre k_pre)).
+  Exists (Some (PoloCandidate n k)) (PoloCandidate n k).
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -206,7 +206,7 @@ Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof PreH5 as Hspec.
-  assert (Hlen : Zlength (PoloCandidate n_pre k_pre) = n_pre).
+  assert (Hlen : Zlength (PoloCandidate n k) = n).
   {
     unfold Spec in Hspec.
     destruct Hspec as [[Hnone _] | [s [Hsome [Hpolo _]]]].
@@ -214,8 +214,8 @@ Proof.
     - injection Hsome as Heq. subst s.
       exact (proj1 Hpolo).
   }
-  subst n_pre k_pre length alphabet_size.
-  Exists (PoloCandidate 1 1) (Some (PoloCandidate 1 1)).
+  subst n k length alphabet_size.
+  Exists (Some (PoloCandidate 1 1)) (PoloCandidate 1 1).
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -271,10 +271,10 @@ Proof.
   left.
   split; [reflexivity |].
   intros (s & Hs).
-  assert (Hn : n_pre = length) by lia.
+  assert (Hn : n = length) by lia.
   assert (Ha : alphabet_size = 1) by lia.
   rewrite <- Hn, Ha in Hs.
-  pose proof (polostring_one_symbol_length_le_one__impossible_returns n_pre s Hs).
+  pose proof (polostring_one_symbol_length_le_one__impossible_returns n s Hs).
   lia.
 Qed.
 

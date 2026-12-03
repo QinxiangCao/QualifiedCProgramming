@@ -599,7 +599,7 @@ Ltac get_values_len snap :=
    but the table expects an IntPtrArray2 element -- definitionally equal,
    not syntactically. *)
 Ltac backtrack_advance_epilogue current_ranks_2 after_ranks_2 after_snap_2 current_snap_2 row_ptr j row_table live :=
-  Exists current_ranks_2 after_ranks_2 after_snap_2 current_snap_2;
+  Exists current_snap_2 current_ranks_2 after_snap_2 after_ranks_2;
   unfold installed_rows_capacity_rep;
   change (IntArray.full row_ptr
     (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))

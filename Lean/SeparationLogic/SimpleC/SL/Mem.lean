@@ -90,6 +90,20 @@ def mem_join (m1 m2 m : mem) : Prop :=
     (exists n, m1 p = Noperm /\ m2 p = value n /\ m p = value n) \/
     (exists n, m1 p = value n /\ m2 p = Noperm /\ m p = value n)
 
+theorem mem_join_iff (m1 m2 m : mem) :
+    mem_join m1 m2 m ↔ ∀ p,
+      match m1 p, m2 p, m p with
+      | Noperm, Noperm, Noperm => True
+      | Noperm, Noninit, Noninit => True
+      | Noninit, Noperm, Noninit => True
+      | Noperm, value a, value b => a = b
+      | value a, Noperm, value b => a = b
+      | _, _, _ => False := by
+  unfold mem_join
+  apply forall_congr'
+  intro p
+  cases m1 p <;> cases m2 p <;> cases m p <;> simp [eq_comm]
+
 instance mem_join_congr :
     Proper (f_eq ==> f_eq ==> f_eq ==> Iff) mem_join where
   proper := by
@@ -104,6 +118,48 @@ instance mem_join_congr :
 
 def mem_incl (m1 m2 : mem) : Prop :=
   forall p, Not (m1 p = Noperm) -> m2 p = m1 p
+
+def mem_domain_eq (m1 m2 : mem) : Prop := ∀ p,
+  match m1 p, m2 p with
+  | Noperm, Noperm => True
+  | Noperm, _ => False
+  | _, Noperm => False
+  | _, _ => True
+
+theorem mem_domain_eq_iff (m1 m2 : mem) :
+    mem_domain_eq m1 m2 ↔ ∀ p, m1 p = Noperm ↔ m2 p = Noperm := by
+  unfold mem_domain_eq
+  apply forall_congr'
+  intro p
+  cases m1 p <;> cases m2 p <;> simp
+
+private theorem join_noperm_iff (m1 m2 m : mem) (h : mem_join m1 m2 m) (p : addr) :
+    m p = Noperm ↔ m1 p = Noperm ∧ m2 p = Noperm := by
+  have h := (mem_join_iff m1 m2 m).mp h p
+  cases e1 : m1 p <;> cases e2 : m2 p <;> cases e : m p <;> simp_all
+
+theorem mem_domain_eq_join (m1 m1' m2 m2' m m' : mem)
+    (h1 : mem_domain_eq m1 m1') (h2 : mem_domain_eq m2 m2')
+    (hj : mem_join m1 m2 m) (hj' : mem_join m1' m2' m') : mem_domain_eq m m' := by
+  apply (mem_domain_eq_iff m m').mpr
+  intro p
+  rw [join_noperm_iff m1 m2 m hj p, join_noperm_iff m1' m2' m' hj' p,
+    (mem_domain_eq_iff m1 m1').mp h1 p, (mem_domain_eq_iff m2 m2').mp h2 p]
+
+theorem mem_domain_eq_None1 (m1 m2 : mem) (p : addr) (h : mem_domain_eq m1 m2)
+    (hp : m1 p = Noperm) : m2 p = Noperm := ((mem_domain_eq_iff m1 m2).mp h p).mp hp
+
+theorem mem_domain_eq_None2 (m1 m2 : mem) (p : addr) (h : mem_domain_eq m1 m2)
+    (hp : m2 p = Noperm) : m1 p = Noperm := ((mem_domain_eq_iff m1 m2).mp h p).mpr hp
+
+theorem mem_join_domain_eq_cancel {m1 m2 r1 r2 m : mem}
+    (hd : mem_domain_eq m1 m2) (h1 : mem_join m1 r1 m) (h2 : mem_join m2 r2 m) : r1 = r2 := by
+  funext p
+  have hd := (mem_domain_eq_iff m1 m2).mp hd p
+  have h1 := (mem_join_iff m1 r1 m).mp h1 p
+  have h2 := (mem_join_iff m2 r2 m).mp h2 p
+  cases e1 : m1 p <;> cases er1 : r1 p <;> cases e : m p <;> simp_all
+  all_goals cases e2 : m2 p <;> cases er2 : r2 p <;> simp_all
 
 theorem empty_mem_empty : mem_empty empty_mem := by
   intro p

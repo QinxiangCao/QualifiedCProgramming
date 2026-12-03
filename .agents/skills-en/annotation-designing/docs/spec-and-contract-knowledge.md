@@ -216,9 +216,15 @@ Use `Forall2` for corresponding elements of two lists. A condition involving pos
 
 Do not add `InputValid`, `InputValues`, `InputBound`, or `SizeSafe` merely to hide simple ranges. Direct ranges and a retained complete `Pre` may coexist: the former gives the QCP contract visibility, while the latter preserves unexpanded cross-argument and structural semantics. Restating a clause in `Require` never licenses deleting or weakening the Rocq `Pre`; a user-provided `Pre` remains subject to the freeze rule.
 
+For each scalar bound, unfold the entry predicates and substitute the lengths supplied by spatial predicates. Identify the declaration responsible for the bound. In new or authorized contract edits, put simple size bounds in `Require` and keep element domains and cross-array relations in the relevant predicates. If a bound stays in two places, name the independent caller or verification step requiring both. Compare the accepted domain of the complete entry contract before and after editing. Check quantified indices and cross-array endpoints separately: `0 <= i < m` permits reading interval i, but its right endpoint must still be `< n`.
+
 ### 5.3 A statement constraint cannot disappear merely because `Pre` omitted it
 
 The final semantics of `Pre` and `Require` together must carry every guarantee for one invocation: scalar bounds, array lengths, element domains, and cross-argument relations. Do not infer completeness backward from an existing `Pre`; a condition never written into `Pre` cannot be recovered automatically by expanding it.
+
+Inventory guarantees from the statement first, then map each to an active `Require` or `Pre` clause. Check every input scalar in the C signature. Record why a test-count or cross-test total applies only to the outer driver. Comments and coverage notes provide provenance; they are not active constraints.
+
+In a new contract or an authorized annotation edit, omit a redundant `Pre(...)` call only when every conjunct has an equivalent expansion in `Require`. Preserve variables, quantifiers, guards, encodings and pre-state meaning, recording the corresponding locations. Keep the complete call when structural clauses remain unexpanded. Omitting a call does not authorize changing its definition: do not automatically comment out Rocq/Lean `Pre` clauses or replace the body with `True`. Separately authorized definition changes require checking independent callers and dependent theorems, the accepted domains of all affected entries and their relevant backends, rather than only the current solver's combined conditions.
 
 ## 6. Semantic Connections in a QCP Contract
 
@@ -229,6 +235,10 @@ Even when C mutates or reuses an input buffer, decode the logical input passed t
 ### 6.2 A representation bridge does not compute the answer
 
 A contract-level bridge handles representation only: layout, tags, sentinels, old/new state, or composite reconstruction. It does not contain a solver formula or restate how the answer is computed. This kind of representation bridge is distinct from an assertion-level value bridge such as `n == n@pre`.
+
+For each connection between C storage and a logical value, check its source, units and encoding: zero- or one-based physical indices and problem labels, character codes versus numeric digits, whether a length includes the terminating zero, and whether a sentinel overlaps valid values. Derive offsets from actual accesses and both conventions; seeing `j + 1` alone does not justify shifting a logical result. Connect matching conventions directly without a synonymous bridge.
+
+When conversion is needed, check that the bridge interprets the entire admitted input domain and preserves order, length, tags, sentinels and old/new correspondence. Check return values and output arrays separately; do not define conversion only for successful or nonempty cases. Use small boundary inputs for first/last elements, empty outputs and exceptional returns. A meaningful pure relation may express composite reconstruction; write a single equality directly. The bridge must neither exclude legal inputs nor admit incorrect results.
 
 ### 6.3 Separate domain conditions from implementation conditions
 
@@ -249,6 +259,28 @@ Retain required spatial resources separately in the contract; simplifying the ma
 Keep one `Inv Assert` before every loop, containing only mathematical progress, ranges needed by later execution and proof, live resources, necessary read bindings, and `@pre` bridges. State ranges directly, outside progress predicates. Do not copy entry conditions wholesale or repeat length and interval facts already supplied by array resources.
 
 An ordinary `Assert` supplies only state that symbolic execution cannot recover and later reasoning needs. Do not add an assertion for each ordinary sequential statement, single assignment, or automatically propagated fact. Placement still follows the existing workflow and authoring reference.
+
+### 6.7 Return paths, resource changes, and calls
+
+Check success, failure, and early-return paths reachable under the active configuration and `Require`: return values or output memory, old/new state, ownership transfer, and unchanged resources still covered by this contract. A helper promises only the abstract properties its caller needs, but must not omit necessary failure results or returned resources. Irrelevant workspace still requires only returned ownership, not promises about every internal value. Blocking or non-returning behavior is not an ordinary return, and a partial-correctness proof does not establish termination.
+
+Every additional `Require` condition needs justification. Do not strengthen premises without grounds, weaken `Ensure`, or change the problem's input domain to avoid a failure path. State actual overflow, layout, and access-safety conditions explicitly under §5 and §6.3.
+
+Check actual calls, including function-pointer and macro calls resolvable in the active configuration. A caller's callee contract must agree with the callee's formal definition or existing API declaration. A bare prototype is not a complete specification, and a written specification is not a proved implementation. Repair only within the target and dependency scope of the current handoff; do not split C files, expand verification scope, or designate new trusted functions. Record unresolved calls or missing interfaces in `agent_output.md` with the symbol, evidence, and gap, and follow the existing workflow.
+
+### 6.8 Branches selected by the caller's return-value test
+
+Find the actual caller and determine whether it tests the result, dereferences a returned pointer, reads output parameters or forwards the result. When the caller selects a path by the return value and distinct outcomes carry different mathematical conclusions or resources, express the alternatives with top-level `||` in the C `Ensure`. Each branch states a test on the same actual `__return`, its mathematical conclusion and the spatial resources returned or transferred. Follow the API's zero/nonzero, null/non-null or enum semantics. Preserve all permitted results, including arbitrary nonzero values when applicable.
+
+For an interface returning two arrays on success and only an impossibility conclusion on failure, the success branch supplies its result predicate and both arrays. The failure branch supplies impossibility and returns both arrays with appropriate existential contents, constrained only as promised by the API. Derive internal summaries from these public branches using that call's actual return value.
+
+A caller that forwards the result with identical resources may keep a single overall result relation. An exact-value equality or direct scalar relation that already supplies the facts needed by the caller, with identical resources, can be checked directly without enumerating numeric outcomes. Distinct success/failure conclusions hidden in a result predicate or two implications still require the branch-expression review above. Record a missing top-level `||` as an interface improvement; an incorrect semantic claim requires a counterexample or missing resource.
+
+Check a real caller or a minimal interface-conforming caller: after the return-value test, each path should obtain its mathematical facts and resources without unfolding the backend result predicate. Read-only reviews record the call, selected contract, test and path obligations, marking unexecuted checks as static judgments. Run caller symbolic-execution checks only in tasks authorized for that work and retain the command and evidence. For review-only or definition-only tasks, record the outstanding validation.
+
+### 6.9 Logical binders and C names
+
+Give `With`, `exists` and quantified binders names that distinguish logical contents, pre-state and post-state. Check C parameters, locals, globals and logical binders in the actual annotation scope for shadowing or capture; a logical name must not be mistaken for the current program value. When reusing a helper formula, check its free variables and binding sources. Use parsing or checking tools actually available in the repository. An external document's script name does not establish a dependency, and unrelated functions' local names are not automatically conflicts.
 
 ## 7. Ownership of Global Objects
 

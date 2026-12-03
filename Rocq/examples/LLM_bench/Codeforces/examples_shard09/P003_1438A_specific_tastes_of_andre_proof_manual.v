@@ -25,20 +25,29 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH6.
-  lia.
+  destruct (Z_lt_dec k i) as [Hlt | Hlast].
+  - rewrite app_Znth1 by lia. apply PreH7. lia.
+  - assert (k = i) by lia. subst k.
+    rewrite app_Znth2 by lia. rewrite PreH6, Z.sub_diag. reflexivity.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH6. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   assert (HZnth_Forall :
     forall xs : list Z,
@@ -81,7 +90,7 @@ Proof.
     apply HZnth_Forall.
     exact PreH7.
   }
-  assert (Hspec : Spec n_pre written).
+  assert (Hspec : Spec n written).
   {
     unfold Spec, Perfect.
     split.
@@ -114,10 +123,10 @@ Proof.
   split_pure_spatial.
   - rewrite Hi.
     rewrite IntArray.undef_seg_empty.
-    sep_apply_l_atomic (IntArray.seg_to_full out_pre 0 n_pre written).
-    replace (out_pre + 0 * sizeof(INT)) with out_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
-    cancel (IntArray.full out_pre n_pre written).
+    sep_apply_l_atomic (IntArray.seg_to_full out 0 n written).
+    replace (out + 0 * sizeof(INT)) with out by lia.
+    replace (n - 0) with n by lia.
+    cancel (IntArray.full out n written).
   - dump_pre_spatial.
     exact Hspec.
 Qed.

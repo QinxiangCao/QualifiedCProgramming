@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_lib.Spec */
 /*
  * Codeforces 275/A - Lights Out  (rating 900, IMPLEMENTATION)
  *

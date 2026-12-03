@@ -1,6 +1,8 @@
 
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.simple_arith.Apos_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.simple_arith.Apos_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
 /*@ Extern Coq (Always_pos: Z -> Z -> Z -> Z) */
 

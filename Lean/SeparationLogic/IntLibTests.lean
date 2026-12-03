@@ -171,3 +171,46 @@ example : Z.testbit (unsigned_last_nbits (-1) 8) 12 = false := by native_decide
 #print axioms unsigned_Lastnbits_range
 #print axioms signed_last_nbits_eq
 #print axioms unsigned_last_nbits_land_distr
+
+-- Source update: the renamed threshold theorem also permits width zero.
+example (x n m : Int) (h : 0 ≤ n ∧ n ≤ m) :
+    Z.testbit (signed_last_nbits x n) m =
+      decide (Z.pow 2 (n - 1) ≤ Z.modulo x (Z.pow 2 n)) :=
+  Ztestbits_signed_high_geb x n m h
+
+example (x n m : Int) (h : 0 < n ∧ n ≤ m) :
+    Z.testbit (signed_last_nbits x n) m = Z.testbit x (n - 1) :=
+  Ztestbits_signed_high x n m h
+
+example (x y n : Int) (h : 0 ≤ n) :
+    signed_last_nbits (Z.land x y) n = Z.land (signed_last_nbits x n) (signed_last_nbits y n) :=
+  signed_last_nbits_land_distr x y n h
+
+example (x y n : Int) (h : 0 < n) :
+    signed_last_nbits (Z.lor x y) n = Z.lor (signed_last_nbits x n) (signed_last_nbits y n) :=
+  signed_last_nbits_lor_distr x y n h
+
+example (x y n : Int) (h : 0 < n) :
+    signed_last_nbits (Z.ldiff x y) n = Z.ldiff (signed_last_nbits x n) (signed_last_nbits y n) :=
+  signed_last_nbits_ldiff_distr x y n h
+
+example (x y n : Int) (h : 0 < n) :
+    signed_last_nbits (Z.lxor x y) n = Z.lxor (signed_last_nbits x n) (signed_last_nbits y n) :=
+  signed_last_nbits_lxor_distr x y n h
+
+example (x : Int) : signed_last_nbits x 0 = -1 := by
+  simp [signed_last_nbits, Z.modulo, Z.pow]
+  decide
+
+example : Z.testbit (signed_last_nbits 1 1) 10 = true := by decide
+example : Z.testbit (signed_last_nbits 127 8) 8 = false := by decide
+example : Z.testbit (signed_last_nbits (-129) 8) 100 = false := by decide
+-- The positive-width restriction on xor and difference is essential.
+example : signed_last_nbits (Z.lxor 0 0) 0 ≠
+    Z.lxor (signed_last_nbits 0 0) (signed_last_nbits 0 0) := by decide
+example : signed_last_nbits (Z.ldiff 0 0) 0 ≠
+    Z.ldiff (signed_last_nbits 0 0) (signed_last_nbits 0 0) := by decide
+
+#print axioms Ztestbits_signed_high
+#print axioms signed_last_nbits_land_distr
+#print axioms signed_last_nbits_lxor_distr

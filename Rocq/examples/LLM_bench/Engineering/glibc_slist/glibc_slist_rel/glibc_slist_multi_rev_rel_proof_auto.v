@@ -24,9 +24,6 @@ Proof. Admitted.
 Lemma proof_of_glibc_slist_clean_multi_rev_return_wit_1 : glibc_slist_clean_multi_rev_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_glibc_slist_clean_multi_rev_partial_solve_wit_1_pure : glibc_slist_clean_multi_rev_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_glibc_slist_clean_multi_rev_partial_solve_wit_1 : glibc_slist_clean_multi_rev_partial_solve_wit_1.
 Proof. Admitted.
 

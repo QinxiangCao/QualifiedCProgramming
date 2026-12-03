@@ -256,6 +256,23 @@ Definition int_array_strategy13 :=
       ((IntArray.full p n l))
       ).
 
+Definition int_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((IntArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((IntArray.undef_full p n))
+    ).
+
 Definition int_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type int_array_Strategy_Correct.
   Axiom int_array_strategy9_correctness : int_array_strategy9.
   Axiom int_array_strategy10_correctness : int_array_strategy10.
   Axiom int_array_strategy13_correctness : int_array_strategy13.
+  Axiom int_array_strategy104_correctness : int_array_strategy104.
   Axiom int_array_strategy2_correctness : int_array_strategy2.
   Axiom int_array_strategy11_correctness : int_array_strategy11.
   Axiom int_array_strategy31_correctness : int_array_strategy31.

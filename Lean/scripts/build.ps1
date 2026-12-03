@@ -40,12 +40,14 @@ if (-not $lakeCommand) {
 
 $buildPlan = @(
     @{ Path = "compcert_lib"; Target = @() },
-    @{ Path = "unifysl"; Target = @("Unifysl") },
+    @{ Path = "unifysl"; Target = @() },
     @{ Path = "auxlibs"; Target = @() },
     @{ Path = "sets"; Target = @() },
     @{ Path = "listlib"; Target = @() },
     @{ Path = "fixedpoints"; Target = @() },
     @{ Path = "maxminlib"; Target = @() },
+    @{ Path = "sumlib"; Target = @() },
+    @{ Path = "graphlib"; Target = @() },
     @{ Path = "flocq"; Target = @() },
     @{ Path = "SeparationLogic"; Target = @() },
     @{ Path = "MonadLib"; Target = @() },

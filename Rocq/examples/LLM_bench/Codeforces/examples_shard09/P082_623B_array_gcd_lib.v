@@ -8021,3 +8021,32 @@ Proof.
   exists best. split; [| reflexivity].
   sets_unfold. split; [exact HbestG | exact Hlb].
 Qed.
+
+
+Lemma extract_quotient__addfac_division :
+  forall v0 v d fs,
+    1 <= v -> 2 <= d -> 1 <= Zlength fs ->
+    Z.rem v d = 0 -> AddFactorsExtract v0 v d fs ->
+    1 <= Z.quot v d <= v /\
+    AddFactorsExtract v0 (Z.quot v d) d fs /\
+    AddFactorsScan v0 (Z.quot v d) d fs.
+Proof.
+  intros v0 v d fs Hv Hd Hlen Hrem [HF [Hex [Hd' [Hin Hb]]]].
+  assert (Heq : v = d * Z.quot v d).
+  { pose proof (Z.quot_rem v d ltac:(lia)) as H. rewrite Hrem in H. lia. }
+  assert (Hw : 1 <= Z.quot v d <= v) by nia.
+  assert (HF' : FactorsSoFar v0 (Z.quot v d) fs).
+  { eapply factors_so_far_quot__addfac_division_residual; eauto; lia. }
+  assert (Hex' : forall q, 2 <= q -> q < d -> ~ Z.divide q (Z.quot v d)).
+  { intros q Hq Hqd Hdiv. apply (Hex q Hq Hqd).
+    apply Z.divide_trans with (Z.quot v d); [exact Hdiv |].
+    exists d. nia. }
+  assert (Hb' : 2 ^ Zlength fs * Z.quot v d <= v0).
+  { eapply doubling_bound_quot__addfac_division_residual; eauto; lia. }
+  assert (Hweak : 2 ^ (Zlength fs - 1) * Z.quot v d <= v0).
+  { assert (0 <= 2 ^ (Zlength fs - 1)) by (apply Z.pow_nonneg; lia).
+    nia. }
+  split; [exact Hw |]. split.
+  - unfold AddFactorsExtract. split; [exact HF' |]. split; [exact Hex' |]. auto.
+  - unfold AddFactorsScan. split; [exact HF' |]. auto.
+Qed.

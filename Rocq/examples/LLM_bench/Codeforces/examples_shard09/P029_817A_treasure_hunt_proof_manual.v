@@ -9,50 +9,40 @@ Lemma proof_of_solver_entail_wit_1_1 : solver_entail_wit_1_1.
 Proof.
   LLM_pre_process ltac:(lia || auto).
   unfold AbsDiff.
-  destruct (Z.ltb x1_pre x2_pre) eqn:Hlt.
+  destruct (Z.ltb x1 x2) eqn:Hlt.
   - apply Z.ltb_lt in Hlt. lia.
-  - apply Z.ltb_ge in Hlt. entailer!.
+  - apply Z.ltb_ge in Hlt. LLM_pre_process ltac:(lia || int_auto).
 Qed. 
 
 Lemma proof_of_solver_entail_wit_1_2 : solver_entail_wit_1_2.
 Proof.
   LLM_pre_process ltac:(lia || auto).
   unfold AbsDiff.
-  destruct (Z.ltb x1_pre x2_pre) eqn:Hlt.
-  - apply Z.ltb_lt in Hlt. entailer!.
+  destruct (Z.ltb x1 x2) eqn:Hlt.
+  - apply Z.ltb_lt in Hlt. LLM_pre_process ltac:(lia || int_auto).
   - apply Z.ltb_ge in Hlt. lia.
 Qed. 
-
-Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
-Proof.
-  unfold solver_entail_wit_2_1_split_goal_1.
-  intros.
-  unfold AbsDiff.
-  destruct (Z.ltb y1_pre y2_pre) eqn:Hlt.
-  - apply Z.ltb_lt in Hlt. lia.
-  - reflexivity.
-Qed.
 
 Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Proof.
-  aggressive_pre_process.
-  eapply proof_of_solver_entail_wit_2_1_split_goal_1; eauto.
-Qed. 
-
-Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_goal_1.
-Proof.
-  unfold solver_entail_wit_2_2_split_goal_1.
-  intros.
+  LLM_pre_process ltac:(lia || auto).
   unfold AbsDiff.
-  destruct (Z.ltb y1_pre y2_pre) eqn:Hlt.
-  - reflexivity.
-  - apply Z.ltb_ge in Hlt. lia.
-Qed.
+  destruct (Z.ltb y1 y2) eqn:Hlt.
+  - apply Z.ltb_lt in Hlt; lia.
+  - apply Z.ltb_ge in Hlt; split_pure_spatial.
+    + cancel.
+    + split_pures; dump_pre_spatial; lia.
+Qed. 
 
 Lemma proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.
 Proof.
-  aggressive_pre_process.
-  eapply proof_of_solver_entail_wit_2_2_split_goal_1; eauto.
+  LLM_pre_process ltac:(lia || auto).
+  unfold AbsDiff.
+  destruct (Z.ltb y1 y2) eqn:Hlt.
+  - apply Z.ltb_lt in Hlt; split_pure_spatial.
+    + cancel.
+    + split_pures; dump_pre_spatial; lia.
+  - apply Z.ltb_ge in Hlt; lia.
 Qed. 
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.

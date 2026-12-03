@@ -1,456 +1,359 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_LLM Require Import kmp_rel_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import kmp_rel_proof_auto.
 Import naive_C_Rules.
-
-
-From SimpleC.EE.QCP_demos_LLM Require Import kmp_rel_lib.
+From MonadLib Require Export MonadLib.
+From MonadLib.MonadErr Require Export StateRelMonadErr.
+Export MonadNotation.
 Local Open Scope monad.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
+From FP Require Import PartialOrder_Setoid BourbakiWitt.
+Require Import SimpleC.EE.QCP_demos_LLM.kmp_rel_lib.
 Local Open Scope sac.
 
-Ltac kmp_solve :=
-  repeat first
-    [ split_pure_spatial
-    | split_pures
-    | dump_pre_spatial
-    | progress subst
-    | progress cbn in *
-    | progress unfold applyf in *
-    | lia
-    | reflexivity
-    | easy
-    ].
+Lemma proof_of_inner_entail_wit_2_split_goal_1 : inner_entail_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_inner_entail_wit_2_split_goal_2 : inner_entail_wit_2_split_goal_2.
+Proof. Abort.
 
 Lemma proof_of_inner_entail_wit_2 : inner_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply CharArray.full_Zlength.
-  prop_apply IntArray.full_Zlength.
-  rewrite Zlength_app.
-  replace (Zlength (0::nil)) with 1 by easy.
-  pose proof PreH1 as H'.
-  unfold inner_loop in PreH1.
-  unfold_loop in PreH1.
-  unfold inner_body at 1 in PreH1.
-  safe_step PreH1.
-  split_pure_spatial.
-  - Intros_p H4.
-    Intros_p H5.
-    cancel.
-  - split_pures.
-    + Intros_p H6.
-      Intros_p H7.
-      dump_pre_spatial.
-      lia.
-    + Intros_p H6.
-      Intros_p H7.
-      dump_pre_spatial.
-      lia.
-    + Intros_p H6.
-      Intros_p H7.
-      dump_pre_spatial.
-      exact H'.
-    + Intros_p H6.
-      Intros_p H7.
-      dump_pre_spatial.
-      lia.
-    + Intros_p H6.
-      Intros_p H7.
-      dump_pre_spatial.
-      lia.
-Qed. 
+  prop_apply_p (IntArray.full_Zlength vnext m vnext0).
+  Intros_p Hlen.
+  split_pure_spatial; [cancel | ].
+  pose proof PreH1 as Hsafe.
+  unfold inner_loop in Hsafe at 1. prog_nf in Hsafe.
+  unfold_loop in Hsafe. prog_nf in Hsafe.
+  unfold inner_body in Hsafe at 1. prog_nf in Hsafe.
+  safe_step Hsafe.
+  split_pures; dump_pre_spatial; auto; lia.
+Qed.
+
+Lemma proof_of_inner_entail_wit_3_split_goal_1 : inner_entail_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof PreH5 as Hsafe.
+  unfold inner_loop in Hsafe at 1. prog_nf in Hsafe.
+  unfold_loop in Hsafe. prog_nf in Hsafe.
+  unfold inner_body in Hsafe at 1. prog_nf in Hsafe.
+  safe_step Hsafe.
+  rewrite app_Znth1 in PreH2 by lia.
+  safe_choice_r Hsafe.
+  - safe_choice_r Hsafe. unfold continue in Hsafe. prog_nf in Hsafe. exact Hsafe.
+Qed.
 
 Lemma proof_of_inner_entail_wit_3 : inner_entail_wit_3.
-Proof. 
-  LLM_pre_process ltac:(lia || int_auto).
-  split_pure_spatial.
-  - cancel.
-  - split_pures.
-    + dump_pre_spatial.
-      unfold inner_loop in *.
-      unfold_loop in PreH5.
-      unfold inner_body in PreH5.
-      safe_step PreH5.
-      rewrite app_Znth1 in PreH2 by auto.
-      safe_choice_r PreH5.
-      safe_choice_r PreH5; auto.
-      unfold continue in PreH5.
-      prog_nf in PreH5. auto.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-Qed. 
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_inner_entail_wit_3_split_goal_1.
+Qed.
 
-Lemma proof_of_inner_return_wit_2 : inner_return_wit_2.
-Proof. 
+Lemma proof_of_inner_return_wit_1_split_goal_1 : inner_return_wit_1_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  split_pure_spatial.
-  - cancel.
-  - split_pures.
-    + dump_pre_spatial.
-      unfold inner_loop in PreH4.
-      unfold_loop in PreH4.
-      unfold inner_body in PreH4.
-      repeat (prog_nf in PreH4 ; safe_step PreH4).
-      rewrite app_Znth1 in PreH1 by lia.
-      safe_choice_l PreH4; auto.
-      unfold break in PreH4.
-      prog_nf in PreH4. auto.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-Qed. 
+  pose proof PreH5 as Hsafe.
+  unfold inner_loop in Hsafe at 1. prog_nf in Hsafe.
+  unfold_loop in Hsafe. prog_nf in Hsafe.
+  unfold inner_body in Hsafe at 1. prog_nf in Hsafe.
+  safe_step Hsafe.
+  rewrite app_Znth1 in PreH2 by lia.
+  safe_choice_r Hsafe.
+  - safe_choice_l Hsafe. unfold break in Hsafe. prog_nf in Hsafe. exact Hsafe.
+Qed.
 
 Lemma proof_of_inner_return_wit_1 : inner_return_wit_1.
-Proof. 
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_inner_return_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_inner_return_wit_2_split_goal_1 : inner_return_wit_2_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  split_pure_spatial.
-  - cancel.
-  - split_pures.
-    + dump_pre_spatial.
-      unfold inner_loop in PreH5.
-      unfold_loop in PreH5.
-      unfold inner_body at 1 in PreH5.
-      safe_step PreH5.
-      rewrite app_Znth1 in PreH2 by lia.
-      safe_choice_r PreH5.
-      safe_choice_l PreH5.
-      unfold break in PreH5.
-      prog_nf in PreH5.
-      auto.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-Qed. 
+  pose proof PreH4 as Hsafe.
+  unfold inner_loop in Hsafe at 1. prog_nf in Hsafe.
+  unfold_loop in Hsafe. prog_nf in Hsafe.
+  unfold inner_body in Hsafe at 1. prog_nf in Hsafe.
+  safe_step Hsafe.
+  rewrite app_Znth1 in PreH1 by lia.
+  safe_choice_l Hsafe. unfold break in Hsafe. prog_nf in Hsafe. exact Hsafe.
+Qed.
+
+Lemma proof_of_inner_return_wit_2 : inner_return_wit_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_inner_return_wit_2_split_goal_1.
+Qed.
 
 Lemma proof_of_constr_entail_wit_1 : constr_entail_wit_1.
-Proof. 
-  (LLM_pre_process ltac:(lia || int_auto)); subst.
-  Exists (sublist 1 n_low_level_spec l) (0::nil).
-  kmp_solve.
-  prop_apply IntArray.full_Zlength; Intros_p Hlen.
-  destruct l.
-  rewrite Zlength_nil in Hlen; lia.
-  replace (z::l) with ((z::nil) ++ l) by easy.
-  rewrite (replace_Znth_app_l 0 0); try lia.
-  2:{ lazy; auto. }
-  replace (replace_Znth 0 0 (z::nil)) with (0::nil) by easy.
-  rewrite (IntArray.full_split_to_full retval 1 n_low_level_spec); try lia.
-  rewrite sublist_split_app_l; [ | lia | easy].
-  assert (Zlength (0::nil) = 1). 
-  { lazy; auto. }
-  rewrite sublist_self; eauto.
-  replace ((0::nil) ++ l) with (0::l) by easy.
-  replace ((z::nil) ++ l) with (z::l) by easy.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply (IntArray.full_Zlength retval n (replace_Znth 0 0 l)).
+  Intros_p Hlen.
   rewrite replace_Znth_length in Hlen.
-  rewrite (sublist_cons2 1 n_low_level_spec); try lia.
-  2:{
-    rewrite Zlength_cons.
-    rewrite Zlength_cons in Hlen. lia. 
-  }
-  rewrite (sublist_cons2 1 n_low_level_spec); try lia.
-  entailer!.
-  dump_pre_spatial.
-  unfold constr_loop in PreH2.
-  cbn in PreH2.
-  unfold constr_loop_from.
-  cbn.
-  exact PreH2.
-  dump_pre_spatial.
-  lia.
-  dump_pre_spatial.
-  lia.
-Qed. 
+  destruct l as [|a t].
+  - rewrite Zlength_nil in Hlen; lia.
+  - change (replace_Znth 0 0 (a :: t)) with (0 :: t).
+    Exists (0 :: nil) t.
+    split_pure_spatial.
+    + cancel (CharArray.full patn (n+1) (str ++ 0 :: nil)).
+      sep_apply (IntArray.full_split_to_full retval 1 n (0 :: t) ltac:(lia)).
+      assert (Hp: sublist 0 1 (0 :: t) = (0 :: nil)).
+      { change (sublist 0 1 ((0 :: nil) ++ t) = (0 :: nil)).
+        rewrite sublist_split_app_l by (cbn; lia).
+        apply sublist_self; reflexivity. }
+      assert (Hs: sublist 1 n (0 :: t) = t).
+      { rewrite sublist_cons2 by (rewrite Zlength_cons in *; lia).
+        replace (1-1) with 0 by lia.
+        apply sublist_self. rewrite Zlength_cons in Hlen; lia. }
+      rewrite Hp, Hs. cancel.
+    + split_pures; dump_pre_spatial; try lia.
+      unfold constr_loop in PreH1 at 1. prog_nf in PreH1.
+      exact PreH1.
+Qed.
+
+Lemma proof_of_constr_entail_wit_2_split_goal_1 : constr_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply (IntArray.full_Zlength vnext i vnext0).
+  Intros_p Hlen. dump_pre_spatial. exact Hlen.
+Qed.
+
+Lemma proof_of_constr_entail_wit_2_split_goal_2 : constr_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_constr_entail_wit_2_split_goal_spatial : constr_entail_wit_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (IntArray.full_merge_to_full vnext i n vnext0 l0 ltac:(lia)).
+  cancel.
+Qed.
 
 Lemma proof_of_constr_entail_wit_2 : constr_entail_wit_2.
-Proof. 
-  LLM_pre_process ltac:(lia || int_auto).
-  Exists (vnext0 ++ l0).
-  prop_apply (IntArray.full_Zlength vnext).
-  split_pure_spatial.
-  - Intros_p Hz_spatial.
-    cancel (CharArray.full patn_pre (n_low_level_spec + 1) (app str_low_level_spec (cons 0 nil))).
-    sep_apply (IntArray.full_merge_to_full vnext i n_low_level_spec vnext0 l0).
-    + cancel.
-    + lia.
-  - Intros_p Hz.
-    split_pures.
-    + dump_pre_spatial.
-      exact PreH1.
-    + dump_pre_spatial.
-      exact PreH5.
-    + dump_pre_spatial.
-      exact PreH6.
-    + dump_pre_spatial.
-      exact PreH4.
-    + dump_pre_spatial.
-      reflexivity.
-    + dump_pre_spatial.
-      exact Hz.
-    + dump_pre_spatial.
-      exact PreH2.
-    + dump_pre_spatial.
-      exact PreH3.
-Qed. 
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_constr_entail_wit_2_split_goal_spatial.
+  - Goal_apply proof_of_constr_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_constr_entail_wit_2_split_goal_2.
+Qed.
 
 Lemma proof_of_constr_entail_wit_3 : constr_entail_wit_3.
-Proof. 
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold constr_loop_from_after in PreH1.
-  destruct l0_2.
-  - prop_apply (IntArray.full_Zlength vnext).
-    Intros_p Hlen.
-    rewrite PreH5 in Hlen.
-    rewrite replace_Znth_length in Hlen.
-    rewrite Zlength_app, Zlength_nil in Hlen.
-    lia.
-  - subst l.
-    Exists l0_2 (vnext0_2 ++ (j :: nil)).
-    rewrite (replace_Znth_app_r i j vnext0_2 (z :: l0_2)) by (rewrite PreH6; lia).
+  subst l.
+  prop_apply (IntArray.full_Zlength vnext n (replace_Znth i j (vnext0 ++ l0))).
+  Intros_p Hlen.
+  rewrite replace_Znth_length in Hlen.
+  destruct l0 as [|a t].
+  - rewrite Zlength_app, Zlength_nil in Hlen; lia.
+  - Exists (vnext0 ++ (j :: nil)) t.
+    rewrite (replace_Znth_app_r i j vnext0 (a :: t)) by (rewrite PreH6; lia).
     rewrite replace_Znth_nothing by (rewrite PreH6; lia).
-    replace (i - Zlength vnext0_2) with 0 by lia.
-    cbn.
+    replace (i - Zlength vnext0) with 0 by lia.
+    change (replace_Znth 0 j (a :: t)) with (j :: t).
+    replace (vnext0 ++ j :: t) with ((vnext0 ++ (j :: nil)) ++ t)
+      by (rewrite <- app_assoc; reflexivity).
     split_pure_spatial.
-    + cancel (CharArray.full patn_pre (n_low_level_spec + 1) (app str_low_level_spec (cons 0 nil))).
-      prop_apply (IntArray.full_Zlength vnext).
-      Intros_p Hlen.
-      replace (vnext0_2 ++ j :: l0_2) with ((vnext0_2 ++ (j :: nil)) ++ l0_2) in Hlen by (rewrite <- app_assoc; reflexivity).
-      replace (vnext0_2 ++ j :: l0_2) with ((vnext0_2 ++ (j :: nil)) ++ l0_2) by (rewrite <- app_assoc; reflexivity).
-      rewrite (IntArray.full_split_to_full vnext (i + 1) n_low_level_spec) by lia.
-      assert (Hzj: Zlength (vnext0_2 ++ (j :: nil)) = i + 1) by (rewrite Zlength_app; cbn; lia).
-      assert (Hprefix: sublist 0 (i + 1) (((vnext0_2 ++ (j :: nil)) ++ l0_2)) = (vnext0_2 ++ (j :: nil))).
-      {
-        rewrite sublist_split_app_l.
-        - rewrite sublist_self.
-          + reflexivity.
-          + symmetry; exact Hzj.
-        - lia.
-        - lia. 
-      }
-      assert (Hsuffix: sublist (i + 1) n_low_level_spec (((vnext0_2 ++ (j :: nil)) ++ l0_2)) = l0_2).
-      {
-        rewrite sublist_split_app_r with (len := Zlength (vnext0_2 ++ (j :: nil))).
-        - replace (i + 1 - Zlength (vnext0_2 ++ (j :: nil))) with 0 by (rewrite Hzj; lia).
-          rewrite (sublist_self l0_2 (n_low_level_spec - Zlength (vnext0_2 ++ (j :: nil)))).
-          + reflexivity.
-          + rewrite Zlength_app in Hlen. cbn in Hlen. lia.
-        - lia.
-        - rewrite Hzj. lia.
-      }
-      rewrite Hprefix, Hsuffix.
-      replace (vnext + (i + 1) * 4) with (vnext + (i + 1) * sizeof (INT))
-        by (rewrite sizeof_int; lia).
-      cancel.
-    + split_pures.
-      * dump_pre_spatial.
-        exact PreH1.
-      * dump_pre_spatial.
-        lia.
-      * dump_pre_spatial.
-        lia.
-Qed. 
+    + cancel (CharArray.full patn (n+1) (str ++ 0 :: nil)).
+      sep_apply (IntArray.full_split_to_full vnext (i+1) n ((vnext0 ++ (j :: nil)) ++ t) ltac:(lia)).
+      assert (Hz: Zlength (vnext0 ++ (j :: nil)) = i+1)
+        by (rewrite Zlength_app; cbn; lia).
+      assert (Hp: sublist 0 (i+1) ((vnext0 ++ (j :: nil)) ++ t) = vnext0 ++ (j :: nil)).
+      { rewrite sublist_split_app_l by lia.
+        apply sublist_self. lia. }
+      assert (Hs: sublist (i+1) n ((vnext0 ++ (j :: nil)) ++ t) = t).
+      { rewrite sublist_split_app_r with (len := Zlength (vnext0 ++ (j :: nil))) by lia.
+        replace (i+1-Zlength (vnext0 ++ (j :: nil))) with 0 by lia.
+        apply sublist_self. rewrite Zlength_app, Zlength_cons in Hlen. lia. }
+      rewrite Hp, Hs. cancel.
+    + split_pures; dump_pre_spatial; try lia.
+      unfold constr_loop_from_after in PreH1 at 1. prog_nf in PreH1.
+      exact PreH1.
+Qed.
 
 Lemma proof_of_constr_return_wit_1 : constr_return_wit_1.
-Proof. 
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_length (vnext_2 + i * sizeof ( INT ))); Intros.
-  assert (i = n_low_level_spec) by lia; subst i.
+  prop_apply (IntArray.full_length (vnext + i * sizeof ( INT ))).
+  Intros_p Htail.
+  assert (i = n) by lia; subst i.
   prop_apply CharArray.full_Zlength.
   Intros_p Hstr.
+  prop_apply (IntArray.full_Zlength (vnext + n * sizeof ( INT ))).
+  Intros_p Hnil.
   Exists vnext0.
-  prop_apply (IntArray.full_Zlength (vnext_2 + n_low_level_spec * sizeof ( INT ))).
   split_pure_spatial.
-  - Intros_p Hnil.
-    replace (n_low_level_spec - n_low_level_spec) with 0 in Hnil by lia.
+  - replace (n - n) with 0 in Hnil by lia.
     apply Zlength_nil_inv in Hnil; subst l0.
     cbn.
-     Intros_p Hzero.
-     Intros_p Hnil_eq.
+    Intros_p Hzero.
+    Intros_p Hnil_eq.
     cancel.
-  - apply string_Zlength in Hstr.
+  - dump_pre_spatial.
+    apply string_Zlength in Hstr.
     unfold constr_loop_from in PreH2.
+    prog_nf in PreH2.
     unfold_loop in PreH2.
     prog_nf in PreH2.
     safe_choice_r PreH2; try lia.
-    dump_pre_spatial.
     exact PreH2.
-Qed. 
+Qed.
 
-Lemma proof_of_constr_partial_solve_wit_5_pure : constr_partial_solve_wit_5_pure.
-Proof. 
+Lemma proof_of_constr_partial_solve_wit_5_pure_split_goal_1 : constr_partial_solve_wit_5_pure_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_length vnext).
-  Intros_p Hvnext_len.
   prop_apply CharArray.full_Zlength.
   Intros_p Hstr.
   apply string_Zlength in Hstr.
-  split_pures.
-  - dump_pre_spatial.
-    unfold constr_loop_from in PreH2.
-    rewrite Hstr in PreH2.
-    unfold_loop in PreH2.
-    prog_nf in PreH2.
-    safe_choice_l PreH2; try lia.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    unfold constr_loop_from in PreH2.
-    rewrite Hstr in PreH2.
-    unfold_loop in PreH2.
-    prog_nf in PreH2.
-    safe_choice_l PreH2; try lia.
-    unfold constr_body at 1 in PreH2.
-    prog_nf in PreH2.
-    safe_step PreH2.
-    prog_nf in PreH2.
-    unfold constr_loop_from_after.
-    rewrite app_Znth1 by lia.
-    unfold constr_loop_from.
-    rewrite Hstr.
-    exact PreH2.
+  dump_pre_spatial.
+  unfold constr_loop_from in PreH8.
+  prog_nf in PreH8.
+  unfold_loop in PreH8.
+  prog_nf in PreH8.
+  safe_choice_l PreH8; try lia.
+  unfold constr_body in PreH8 at 1.
+  prog_nf in PreH8.
+  safe_step PreH8.
+  prog_nf in PreH8.
+  rewrite app_Znth1 by lia.
+  change (safeExec ATrue (bind (inner_loop 0 str vnext0 (Znth i str 0) j)
+    (fun j' => constr_loop_from 0 str (i + 1) (vnext0 ++ [j']) j')) X).
+  exact PreH8.
+Qed.
+
+Lemma proof_of_constr_partial_solve_wit_5_pure : constr_partial_solve_wit_5_pure.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_constr_partial_solve_wit_5_pure_split_goal_1.
+Qed.
+
+Lemma proof_of_match_entail_wit_1_split_goal_1 : match_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_match_entail_wit_1 : match_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  subst; kmp_solve.
-  - cancel (&( "text_len") # Int |-> m_low_level_spec).
-    cancel (CharArray.full patn_pre (n_low_level_spec + 1) (patn0_low_level_spec ++ 0 :: nil)).
-    cancel (CharArray.full text_pre (m_low_level_spec + 1) (text0_low_level_spec ++ 0 :: nil)).
-    cancel (IntArray.full vnext_pre n_low_level_spec vnext0_low_level_spec).
-    cancel (&( "patn_len") # Int |-> n_low_level_spec).
-  - dump_pre_spatial.
-    unfold match_loop_from.
-    match goal with
-    | H : safeExec ATrue (match_loop _ _ _ _) _ |- _ =>
-        unfold match_loop in H; exact H
-    end.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    lia.
-Qed. 
+  aggressive_pre_process.
+  Goal_apply proof_of_match_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_match_entail_wit_2_split_goal_1 : match_entail_wit_2_split_goal_1.
+Proof. Abort.
 
 Lemma proof_of_match_entail_wit_2 : match_entail_wit_2.
-Proof. 
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply CharArray.full_Zlength.
+  prop_apply_p (CharArray.full_Zlength patn (n + 1) (patn0 ++ 0 :: nil)).
+  Intros_p Hpatn.
+  apply string_Zlength in Hpatn.
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try lia.
+    unfold applyf, match_loop_from_after in PreH2.
+    prog_nf in PreH2.
+    safe_choice_r PreH2.
+    + unfold continue in PreH2.
+      prog_nf in PreH2.
+      exact PreH2.
+    + lia.
+Qed.
+
+Lemma proof_of_match_return_wit_1 : match_return_wit_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (CharArray.full_Zlength text (m + 1) (text0 ++ 0 :: nil)).
   Intros_p Htext.
-  kmp_solve.
-  - apply string_Zlength in Htext.
-    cancel (CharArray.full patn_pre (n_low_level_spec + 1) (patn0_low_level_spec ++ 0 :: nil)).
-    cancel (CharArray.full text_pre (m_low_level_spec + 1) (text0_low_level_spec ++ 0 :: nil)).
-    cancel (IntArray.full vnext_pre n_low_level_spec vnext0_low_level_spec).
-  - apply string_Zlength in Htext.
-    dump_pre_spatial.
-    match goal with
-    | H : safeExec ATrue (applyf _ _) _ |- _ =>
-        unfold match_loop_from_after, applyf in H;
-        rewrite Htext in H;
-        safe_choice_r H; [unfold continue in H; prog_nf in H; exact H | lia]
-    end.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    lia.
-Qed. 
+  apply string_Zlength in Htext.
+  Exists (@None Z).
+  split_pure_spatial.
+  - cancel (CharArray.full patn (n + 1) (patn0 ++ 0 :: nil)).
+    cancel (CharArray.full text (m + 1) (text0 ++ 0 :: nil)).
+    cancel (IntArray.full vnext n vnext0).
+  - split_pures.
+    + dump_pre_spatial.
+      unfold match_loop_from in PreH2 at 1.
+      prog_nf in PreH2.
+      unfold_loop in PreH2.
+      prog_nf in PreH2.
+      safe_choice_r PreH2.
+      * unfold continue in PreH2.
+        prog_nf in PreH2.
+        exact PreH2.
+      * lia.
+    + dump_pre_spatial. reflexivity.
+Qed.
 
 Lemma proof_of_match_return_wit_2 : match_return_wit_2.
 Proof.
-  (LLM_pre_process ltac:(lia || int_auto)); subst.
-  match goal with
-  | H : safeExec ATrue (applyf _ _) _ |- _ =>
-      unfold match_loop_from_after, applyf in H
-  end.
-  prop_apply CharArray.full_Zlength.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (CharArray.full_Zlength patn (n + 1) (patn0 ++ 0 :: nil)).
   Intros_p Hpatn.
   apply string_Zlength in Hpatn.
-  rewrite Hpatn in *; clear Hpatn.
-  Exists (Some (i - n_low_level_spec + 1)).
-  kmp_solve.
-  - cancel (CharArray.full patn_pre (n_low_level_spec + 1) (patn0_low_level_spec ++ 0 :: nil)).
-    cancel (CharArray.full text_pre (m_low_level_spec + 1) (text0_low_level_spec ++ 0 :: nil)).
-    cancel (IntArray.full vnext_pre n_low_level_spec vnext0_low_level_spec).
-  - dump_pre_spatial.
-    safe_choice_l PreH2; try lia.
-    unfold break in PreH2.
-    prog_nf in PreH2.
-    exact PreH2.
-  - dump_pre_spatial.
-    reflexivity.
-Qed. 
+  Exists (Some (i - n + 1)).
+  split_pure_spatial.
+  - cancel (CharArray.full patn (n + 1) (patn0 ++ 0 :: nil)).
+    cancel (CharArray.full text (m + 1) (text0 ++ 0 :: nil)).
+    cancel (IntArray.full vnext n vnext0).
+  - split_pures.
+    + dump_pre_spatial.
+      unfold applyf in PreH2 at 1.
+      prog_nf in PreH2.
+      unfold match_loop_from_after in PreH2 at 1.
+      prog_nf in PreH2.
+      rewrite Hpatn in PreH2.
+      safe_choice_l PreH2; try lia.
+      unfold break in PreH2.
+      prog_nf in PreH2.
+      exact PreH2.
+    + dump_pre_spatial. reflexivity.
+Qed.
 
-Lemma proof_of_match_return_wit_1 : match_return_wit_1.
-Proof. 
+Lemma proof_of_match_partial_solve_wit_4_pure_split_goal_1 : match_partial_solve_wit_4_pure_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (CharArray.full_Zlength text_pre).
-  Intros_p Htext.
-  Exists None.
-  kmp_solve.
-  - cancel (CharArray.full patn_pre (n_low_level_spec + 1) (patn0_low_level_spec ++ 0 :: nil)).
-    cancel (CharArray.full text_pre (m_low_level_spec + 1) (text0_low_level_spec ++ 0 :: nil)).
-    cancel (IntArray.full vnext_pre n_low_level_spec vnext0_low_level_spec).
-  - apply string_Zlength in Htext.
-    dump_pre_spatial.
-    match goal with
-    | H : safeExec ATrue (match_loop_from _ _ _ _ _ _) _ |- _ =>
-        unfold match_loop_from in H;
-        rewrite Htext in H;
-        unfold_loop in H;
-        prog_nf in H;
-        safe_choice_r H; try lia;
-        unfold continue in H;
-        prog_nf in H
-    end.
-    auto.
-  - dump_pre_spatial.
-    reflexivity.
-Qed. 
-
-Lemma proof_of_match_partial_solve_wit_4_pure : match_partial_solve_wit_4_pure.
-Proof. 
-  LLM_pre_process ltac:(lia || int_auto).
-  prop_apply CharArray.full_Zlength.
+  prop_apply_p (CharArray.full_Zlength text (m + 1) (text0 ++ 0 :: nil)).
   Intros_p Htext.
   apply string_Zlength in Htext.
-  split_pures.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    unfold match_loop_from in PreH2.
-    rewrite Htext in PreH2.
-    unfold_loop in PreH2.
-    prog_nf in PreH2.
-    safe_choice_l PreH2; try lia.
-    unfold match_body at 1 in PreH2.
-    prog_nf in PreH2.
-    safe_step PreH2.
-    prog_nf in PreH2.
-    unfold match_loop_from_after.
+  dump_pre_spatial.
+  unfold match_loop_from in PreH10.
+  prog_nf in PreH10.
+  unfold_loop in PreH10.
+  prog_nf in PreH10.
+  safe_choice_l PreH10.
+  - unfold match_body in PreH10 at 1.
+    prog_nf in PreH10.
+    safe_step PreH10.
+    prog_nf in PreH10.
     rewrite app_Znth1 by lia.
-    unfold match_loop_from.
-    rewrite Htext.
-    exact PreH2.
-Qed. 
+    exact PreH10.
+  - lia.
+Qed.
+
+Lemma proof_of_match_partial_solve_wit_4_pure : match_partial_solve_wit_4_pure.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_match_partial_solve_wit_4_pure_split_goal_1.
+Qed.
 
 Lemma proof_of_match_low_level_spec_entail_high_level_spec : match_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold match_low_level_spec_entail_high_level_spec.
-  intros patn_pre text_pre vnext_pre patn0_high_level_spec text0_high_level_spec vnext0_high_level_spec n_high_level_spec m_high_level_spec.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists patn0_high_level_spec text0_high_level_spec vnext0_high_level_spec n_high_level_spec.
-  remember (match_loop 0 patn0_high_level_spec text0_high_level_spec vnext0_high_level_spec) as prog.
-  Exists m_high_level_spec (fun (r: option Z) x => prog.(MonadErr.nrm) tt r x).
+  Exists patn0 text0 vnext0 n.
+  remember (match_loop 0 patn0 text0 vnext0) as prog.
+  Exists m (fun (r: option Z) x => prog.(MonadErr.nrm) tt r x).
   do 2 prop_apply CharArray.full_Zlength; Intros.
   prop_apply IntArray.full_length; Intros.
   apply string_Zlength in H3.
   apply string_Zlength in H4.
   rewrite <- Zlength_correct in H5.
-  assert (Zlength patn0_high_level_spec > 0) by lia.
+  assert (Zlength patn0 > 0) by lia.
   rewrite <- Zlength_nonnil in H6.
-  pose proof match_loop_sound 0 patn0_high_level_spec text0_high_level_spec vnext0_high_level_spec H6 ltac:(lia) H.
+  pose proof match_loop_sound 0 patn0 text0 vnext0 H6 ltac:(lia) H.
 	  split_pure_spatial.
 	  - cancel.
 	    Intros_r retval.
@@ -459,28 +362,28 @@ Proof.
 	    subst prog.
 	    destruct (@Hoare_safeexec_compose unit (option Z)
 	                ATrue
-	                (match_loop 0 patn0_high_level_spec text0_high_level_spec
-	                   vnext0_high_level_spec)
+	                (match_loop 0 patn0 text0
+	                   vnext0)
 	                (fun res _ =>
 	                   match res with
-	                   | Some r => first_occur patn0_high_level_spec text0_high_level_spec r
-	                   | None => no_occurance patn0_high_level_spec text0_high_level_spec
+	                   | Some r => first_occur patn0 text0 r
+	                   | None => no_occurance patn0 text0
 	                   end)
 	                H7 ATrue ret tt H8 I) as [σ [Hpost _]].
 	    destruct ret; simpl in H9; subst retval.
 	    + Right.
 	      split_pure_spatial.
-	      * cancel (CharArray.full patn_pre (n_high_level_spec + 1) (patn0_high_level_spec ++ 0 :: nil)).
-	        cancel (CharArray.full text_pre (m_high_level_spec + 1) (text0_high_level_spec ++ 0 :: nil)).
-	        cancel (IntArray.full vnext_pre n_high_level_spec vnext0_high_level_spec).
+	      * cancel (CharArray.full patn (n + 1) (patn0 ++ 0 :: nil)).
+	        cancel (CharArray.full text (m + 1) (text0 ++ 0 :: nil)).
+	        cancel (IntArray.full vnext n vnext0).
 	      * split_pures.
 	        -- dump_pre_spatial. apply first_occur_nonneg in Hpost; auto.
 	        -- dump_pre_spatial. exact Hpost.
     + Left.
       split_pure_spatial.
-      * cancel (CharArray.full patn_pre (n_high_level_spec + 1) (patn0_high_level_spec ++ 0 :: nil)).
-        cancel (CharArray.full text_pre (m_high_level_spec + 1) (text0_high_level_spec ++ 0 :: nil)).
-        cancel (IntArray.full vnext_pre n_high_level_spec vnext0_high_level_spec).
+      * cancel (CharArray.full patn (n + 1) (patn0 ++ 0 :: nil)).
+        cancel (CharArray.full text (m + 1) (text0 ++ 0 :: nil)).
+        cancel (IntArray.full vnext n vnext0).
 	      * split_pures.
 	        -- dump_pre_spatial. reflexivity.
 	        -- dump_pre_spatial. exact Hpost.
@@ -497,16 +400,14 @@ Qed.
 
 Lemma proof_of_constr_low_level_spec_entail_high_level_spec : constr_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold constr_low_level_spec_entail_high_level_spec.
-  intros patn str_high_level_spec n_high_level_spec.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply CharArray.full_Zlength; Intros.
   apply string_Zlength in H1.
-  Exists str_high_level_spec n_high_level_spec.
-  assert (Zlength str_high_level_spec > 0) by lia.
+  Exists str n.
+  assert (Zlength str > 0) by lia.
   apply Zlength_nonnil in H2.
-  pose proof constr_loop_sound 0 str_high_level_spec H2.
-  Exists (fun r x => (constr_loop 0 str_high_level_spec).(MonadErr.nrm) tt r x).
+  pose proof constr_loop_sound 0 str H2.
+  Exists (fun r x => (constr_loop 0 str).(MonadErr.nrm) tt r x).
   split_pure_spatial.
   - cancel.
     Intros_r retval.
@@ -518,10 +419,10 @@ Proof.
 	    + dump_pre_spatial.
 	      destruct (@Hoare_safeexec_compose unit (list Z)
 	                  ATrue
-	                  (constr_loop 0 str_high_level_spec)
+	                  (constr_loop 0 str)
 	                  (fun vnext _ =>
-	                     is_prefix_func vnext str_high_level_spec /\
-	                     Zlength vnext = Zlength str_high_level_spec)
+	                     is_prefix_func vnext str /\
+	                     Zlength vnext = Zlength str)
 	                  H3 ATrue vnext tt H4 I) as [σ [[Hprefix _] _]].
 	      exact Hprefix.
 	  - split_pures.
@@ -535,28 +436,18 @@ Qed.
 
 Lemma proof_of_inner_low_level_spec_entail_bind_spec : inner_low_level_spec_entail_bind_spec.
 Proof.
-  unfold inner_low_level_spec_entail_bind_spec.
-  intros B str_pre vnext_pre ch j str0_bind_spec vnext0_bind_spec n_bind_spec m_bind_spec X_bind_spec f_bind_spec.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply CharArray.full_Zlength; Intros.
-  prop_apply IntArray.full_Zlength; Intros.
-  apply string_Zlength in H2.
-  apply safeExec_bind in H as (X' & H7 & H8).
-  Exists str0_bind_spec vnext0_bind_spec n_bind_spec m_bind_spec X'.
+  Exists str0 vnext0 n m (fun r (_ : unit) => safeExec ATrue (f r) X).
   split_pure_spatial.
-  - cancel (IntArray.full vnext_pre m_bind_spec vnext0_bind_spec).
-    cancel (CharArray.full str_pre (n_bind_spec + 1) (str0_bind_spec ++ 0 :: nil)).
+  - apply sepcon_cancel_res_emp.
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros.
-    split_pure_spatial.
-    + cancel.
-    + split_pures.
-      * dump_pre_spatial. apply H8. exact H.
-      * dump_pre_spatial. exact H4.
-      * dump_pre_spatial. exact H5.
-  - split_pures.
-    + dump_pre_spatial. exact H7.
-    + dump_pre_spatial. exact H0.
-    + dump_pre_spatial. exact H1.
+    Intros_p Hret. Intros_p Hlo. Intros_p Hhi.
+    split_pure_spatial; [cancel | ].
+    split_pures; dump_pre_spatial; auto.
+    unfold applyf.
+    exact (unit_return_extract__inner_steps retval _ Hret).
+  - split_pures; dump_pre_spatial; auto.
+    apply unit_bind_factor__inner_steps. assumption.
 Qed.
+

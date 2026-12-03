@@ -140,7 +140,7 @@ Lemma proof_of_lengthOfLNDS_entail_wit_6_1_split_goal_1 : lengthOfLNDS_entail_wi
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
-  assert (Htailslen : Zlength (sublist 0 len tails_cur_2) = len).
+  assert (Htailslen : Zlength (sublist 0 len tails_cur) = len).
   { rewrite Zlength_sublist0 by lia; reflexivity. }
   pose proof PreH16 as Hinc.
   eapply UpperBoundPartition_right_preserve__partition_search_steps;
@@ -153,7 +153,7 @@ Lemma proof_of_lengthOfLNDS_entail_wit_6_2_split_goal_1 : lengthOfLNDS_entail_wi
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
-  assert (Htailslen : Zlength (sublist 0 len tails_cur_2) = len).
+  assert (Htailslen : Zlength (sublist 0 len tails_cur) = len).
   { rewrite Zlength_sublist0 by lia; reflexivity. }
   pose proof PreH16 as Hinc.
   eapply UpperBoundPartition_left_preserve__partition_search_steps;
@@ -168,7 +168,7 @@ Proof.
   all: lnd_partition_view.
   subst left.
   pose proof (LNDTailsPublic_append_update__append_transition
-    numsSize_pre l tails_old i len x len PreH4 PreH5
+    numsSize l tails_old i len x len PreH4 PreH5
     ltac:(lia) ltac:(lia) PreH10 ltac:(reflexivity)
     PreH14 PreH15 PreH16 PreH17 PreH18)
     as Hupdate.
@@ -183,7 +183,7 @@ Proof.
   all: lnd_partition_view.
   subst left.
   pose proof (LNDTailsPublic_append_update__append_transition
-    numsSize_pre l tails_old i len x len PreH4 PreH5
+    numsSize l tails_old i len x len PreH4 PreH5
     ltac:(lia) ltac:(lia) PreH10 ltac:(reflexivity)
     PreH14 PreH15 PreH16 PreH17 PreH18)
     as Hupdate.
@@ -198,7 +198,7 @@ Proof.
   all: lnd_partition_view.
   subst left.
   pose proof (LNDTailsPublic_append_update__append_transition
-    numsSize_pre l tails_old i len x len PreH4 PreH5
+    numsSize l tails_old i len x len PreH4 PreH5
     ltac:(lia) ltac:(lia) PreH10 ltac:(reflexivity)
     PreH14 PreH15 PreH16 PreH17 PreH18)
     as Hupdate.
@@ -213,7 +213,7 @@ Proof.
   all: lnd_partition_view.
   subst left.
   pose proof (LNDTailsPublic_append_update__append_transition
-    numsSize_pre l tails_old i len x len PreH4 PreH5
+    numsSize l tails_old i len x len PreH4 PreH5
     ltac:(lia) ltac:(lia) PreH10 ltac:(reflexivity)
     PreH14 PreH15 PreH16 PreH17 PreH18)
     as Hupdate.
@@ -228,7 +228,7 @@ Proof.
   all: lnd_partition_view.
   subst left.
   pose proof (LNDTailsPublic_append_update__append_transition
-    numsSize_pre l tails_old i len x len PreH4 PreH5
+    numsSize l tails_old i len x len PreH4 PreH5
     ltac:(lia) ltac:(lia) PreH10 ltac:(reflexivity)
     PreH14 PreH15 PreH16 PreH17 PreH18)
     as Hupdate.
@@ -241,7 +241,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
   pose proof (LNDTailsPublic_replace_update__replace_transition
-    l tails_old i len x left numsSize_pre PreH5 ltac:(lia) PreH10
+    l tails_old i len x left numsSize PreH5 ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) ltac:(lia) PreH14 PreH15 PreH16 PreH17 PreH18) as Hnew.
   destruct Hnew as [_ [_ [_ Hmin]]].
   exact Hmin.
@@ -252,7 +252,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
   pose proof (LNDTailsPublic_replace_update__replace_transition
-    l tails_old i len x left numsSize_pre PreH5 ltac:(lia) PreH10
+    l tails_old i len x left numsSize PreH5 ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) ltac:(lia) PreH14 PreH15 PreH16 PreH17 PreH18) as Hnew.
   destruct Hnew as [_ [_ [Hopt _]]].
   exact Hopt.
@@ -263,7 +263,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
   pose proof (LNDTailsPublic_replace_update__replace_transition
-    l tails_old i len x left numsSize_pre PreH5 ltac:(lia) PreH10
+    l tails_old i len x left numsSize PreH5 ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) ltac:(lia) PreH14 PreH15 PreH16 PreH17 PreH18) as Hnew.
   destruct Hnew as [_ [Hreal _]].
   exact Hreal.
@@ -274,7 +274,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
   pose proof (LNDTailsPublic_replace_update__replace_transition
-    l tails_old i len x left numsSize_pre PreH5 ltac:(lia) PreH10
+    l tails_old i len x left numsSize PreH5 ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) ltac:(lia) PreH14 PreH15 PreH16 PreH17 PreH18) as Hnew.
   exact (proj1 Hnew).
 Qed.
@@ -307,12 +307,12 @@ Qed.
 Lemma proof_of_lengthOfLNDS_entail_wit_3 : lengthOfLNDS_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  replace fill with numsSize_pre in * by lia.
+  replace fill with numsSize in * by lia.
   Exists initialized.
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.seg_to_full (&( "tails" )) 0 numsSize_pre initialized).
+  - sep_apply_l_atomic (IntArray.seg_to_full (&( "tails" )) 0 numsSize initialized).
     replace ((&( "tails" )) + 0 * sizeof(INT)) with (&( "tails" )) by lia.
-    replace (numsSize_pre - 0) with numsSize_pre by lia. entailer!.
+    replace (numsSize - 0) with numsSize by lia. LLM_pre_process ltac:(lia || nia || int_auto).
   - split_pures; dump_pre_spatial; try assumption; try lia.
     all: first
       [ solve [unfold LNDTailsRepresentation, sublist; simpl; auto]
@@ -355,17 +355,17 @@ Proof.
   assert (Hupdate :
     replace_Znth left x tails_cur =
       sublist 0 left tails_cur ++
-      x :: sublist (left + 1) numsSize_pre tails_cur).
+      x :: sublist (left + 1) numsSize tails_cur).
   { rewrite <- PreH5.
     apply (replace_Znth_sublist Z 0); lia. }
   rewrite Hupdate.
   Exists tails_cur.
   split_pure_spatial.
-  - cancel (IntArray.full nums_pre numsSize_pre l).
-    cancel (IntArray.full (&( "tails" )) numsSize_pre
+  - cancel (IntArray.full nums numsSize l).
+    cancel (IntArray.full (&( "tails" )) numsSize
       (sublist 0 left tails_cur ++
-       x :: sublist (left + 1) numsSize_pre tails_cur)).
-    all: entailer!.
+       x :: sublist (left + 1) numsSize tails_cur)).
+    all: LLM_pre_process ltac:(lia || nia || int_auto).
   - split_pures; dump_pre_spatial; try lia; auto.
     all: lnd_partition_view; assumption.
 Qed.
@@ -394,10 +394,10 @@ Lemma proof_of_lengthOfLNDS_entail_wit_10 : lengthOfLNDS_entail_wit_10.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.full_to_undef_full (&( "tails" )) numsSize_pre tails_cur).
-    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "tails" )) numsSize_pre).
-    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "tails" )) 0 numsSize_pre 100000 ltac:(lia)).
-    simpl. replace ((&( "tails" )) + 0) with (&( "tails" )) by lia. entailer!.
+  - sep_apply_l_atomic (IntArray.full_to_undef_full (&( "tails" )) numsSize tails_cur).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "tails" )) numsSize).
+    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "tails" )) 0 numsSize 100000 ltac:(lia)).
+    simpl. replace ((&( "tails" )) + 0) with (&( "tails" )) by lia. LLM_pre_process ltac:(lia || nia || int_auto).
   - dump_pre_spatial.
     unfold LNDSLength, LNDSOptimalLength in *.
     replace (Zlength l) with i by lia. exact PreH12.

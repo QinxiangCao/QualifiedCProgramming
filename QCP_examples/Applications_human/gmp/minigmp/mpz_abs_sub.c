@@ -130,8 +130,8 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       INT_MIN < bsize && bsize <= INT_MAX &&
       0 <= rcap && rcap <= INT_MAX &&
       0 <= bcap && bcap <= INT_MAX &&
-      Zabs(rsize) <= rcap && same_sign(za_r_eq_a, rsize) &&
-      Zabs(bsize) <= bcap && same_sign(zb_r_eq_a, bsize) &&
+      Zabs(rsize) <= rcap && same_sign(za, rsize) &&
+      Zabs(bsize) <= bcap && same_sign(zb, bsize) &&
       has_permission(&rp) *
       has_permission(&cmp) *
       has_permission(&bn) *
@@ -142,23 +142,23 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(a@pre->_mp_size), rsize) *
       store(&(a@pre->_mp_alloc), rcap) *
       store(&(a@pre->_mp_d), unsigned int *, rptr) *
-      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(za_r_eq_a), Zabs(rsize)) *
+      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(za), Zabs(rsize)) *
       UIntArray::undef_seg(rptr, Zabs(rsize), rcap) *
       store(&(b@pre->_mp_size), bsize) *
       store(&(b@pre->_mp_alloc), bcap) *
       store(&(b@pre->_mp_d), unsigned int *, bptr) *
-      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb_r_eq_a), Zabs(bsize)) *
+      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb), Zabs(bsize)) *
       UIntArray::undef_seg(bptr, Zabs(bsize), bcap)
-  $ r_eq_a */
-  /*@ Given rptr rsize rcap bptr bsize bcap $ r_eq_a */
+  $ (r_eq_a) r_eq_a */
+  /*@ Given rptr rsize rcap bptr bsize bcap $ (r_eq_a) r_eq_a */
   an = gmp_abs(a->_mp_size);
   bn = gmp_abs(b->_mp_size);
   cmp = mpn_cmp4(a->_mp_d, an, b->_mp_d, bn);
   if (cmp > 0) {
     /*@ Assert
-      cmp > 0 && Zabs(za_r_eq_a) > Zabs(zb_r_eq_a) && cmp == 1 &&
+      cmp > 0 && Zabs(za) > Zabs(zb) && cmp == 1 &&
       an == Zabs(rsize) && bn == Zabs(bsize) &&
-      same_sign(za_r_eq_a, rsize) && same_sign(zb_r_eq_a, bsize) &&
+      same_sign(za, rsize) && same_sign(zb, bsize) &&
       Zabs(rsize) <= rcap && 0 <= rcap && rcap <= INT_MAX &&
       Zabs(bsize) <= bcap &&
       r == r@pre && r@pre == a@pre && b == b@pre &&
@@ -167,29 +167,29 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(r->_mp_size), rsize) *
       store(&(r->_mp_alloc), rcap) *
       store(&(r->_mp_d), unsigned int *, rptr) *
-      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(za_r_eq_a), Zabs(rsize)) *
+      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(za), Zabs(rsize)) *
       UIntArray::undef_seg(rptr, Zabs(rsize), rcap) *
       store(&(b->_mp_size), bsize) *
       store(&(b->_mp_alloc), bcap) *
       store(&(b->_mp_d), unsigned int *, bptr) *
-      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb_r_eq_a), bn) *
+      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb), bn) *
       UIntArray::undef_seg(bptr, bn, bcap)
-    $ r_eq_a */
-    /*@ 1 <= an && an <= INT_MAX by local $ r_eq_a */
-    /*@ 0 <= bn && bn <= INT_MAX by local $ r_eq_a */
-    /*@ 0 <= r->_mp_alloc && r->_mp_alloc <= INT_MAX by local $ r_eq_a */
+    $ (r_eq_a) r_eq_a */
+    /*@ 1 <= an && an <= INT_MAX by local $ (r_eq_a) r_eq_a */
+    /*@ 0 <= bn && bn <= INT_MAX by local $ (r_eq_a) r_eq_a */
+    /*@ 0 <= r->_mp_alloc && r->_mp_alloc <= INT_MAX by local $ (r_eq_a) r_eq_a */
 /*@ Assert
       exists rptr rsize rcap,
-      cmp > 0 && Zabs(n_non_alias) > Zabs(m_non_alias) && cmp == 1 &&
+      cmp > 0 && Zabs(n) > Zabs(m) && cmp == 1 &&
       bn == Zabs(b@pre->_mp_size) &&
-      same_sign(m_non_alias, b@pre->_mp_size) &&
+      same_sign(m, b@pre->_mp_size) &&
       Zabs(b@pre->_mp_size) <= b@pre->_mp_alloc &&
       an == Zabs(a@pre->_mp_size) &&
-      same_sign(n_non_alias, a@pre->_mp_size) &&
+      same_sign(n, a@pre->_mp_size) &&
       Zabs(a@pre->_mp_size) <= a@pre->_mp_alloc &&
-      Zabs(rsize) <= rcap && same_sign(l_non_alias, rsize) && rcap >= 0 &&
-      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n_non_alias), an) *
-      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m_non_alias), bn) *
+      Zabs(rsize) <= rcap && same_sign(l, rsize) && rcap >= 0 &&
+      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n), an) *
+      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m), bn) *
       has_permission(&rp) *
       UIntArray::undef_seg(b@pre->_mp_d, Zabs(b@pre->_mp_size), b@pre->_mp_alloc) *
       UIntArray::undef_seg(a@pre->_mp_d, Zabs(a@pre->_mp_size), a@pre->_mp_alloc) *
@@ -197,40 +197,40 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(r->_mp_size), rsize) *
       store(&(r->_mp_alloc), rcap) *
       UIntArray::undef_seg(rptr, Zabs(rsize), rcap) *
-      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(l_non_alias), Zabs(rsize)) *
+      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(l), Zabs(rsize)) *
       (b == b@pre) * (a == a@pre) * (r == r@pre)
-      $ non_alias
+      $ (non_alias) non_alias
       */
     rp = mrz_realloc_if(r, an);
 /*@ Assert
       exists rsize rcap,
-      cmp > 0 && Zabs(n_non_alias) > Zabs(m_non_alias) && cmp == 1 &&
+      cmp > 0 && Zabs(n) > Zabs(m) && cmp == 1 &&
       bn == Zabs(b@pre->_mp_size) &&
-      same_sign(m_non_alias, b@pre->_mp_size) &&
+      same_sign(m, b@pre->_mp_size) &&
       Zabs(b@pre->_mp_size) <= b@pre->_mp_alloc &&
       an == Zabs(a@pre->_mp_size) &&
-      same_sign(n_non_alias, a@pre->_mp_size) &&
+      same_sign(n, a@pre->_mp_size) &&
       Zabs(a@pre->_mp_size) <= a@pre->_mp_alloc &&
-      same_sign(l_non_alias, rsize) && Zabs(rsize) <= rcap && rcap >= 0 &&
+      same_sign(l, rsize) && Zabs(rsize) <= rcap && rcap >= 0 &&
       r->_mp_size == rsize &&
       r->_mp_alloc == Z::max(Z::max(an, 1), rcap) &&
       r->_mp_d == rp &&
-      is_compact_Z(UINT_MOD, Zabs(l_non_alias), Zabs(rsize)) &&
+      is_compact_Z(UINT_MOD, Zabs(l), Zabs(rsize)) &&
       an < Z::max(Z::max(an + 1, 1), rcap) &&
-      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n_non_alias), an) *
-      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m_non_alias), bn) *
+      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n), an) *
+      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m), bn) *
       UIntArray::undef_seg(b@pre->_mp_d, Zabs(b@pre->_mp_size), b@pre->_mp_alloc) *
       UIntArray::undef_seg(a@pre->_mp_d, Zabs(a@pre->_mp_size), a@pre->_mp_alloc) *
       (b == b@pre) * (a == a@pre) * (r == r@pre) *
       UIntArray::undef_full(rp, an) *
       UIntArray::undef_seg(rp, an, Z::max(Z::max(an, 1), rcap))   
-      $ non_alias
+      $ (non_alias) non_alias
       */
     /*@ Assert
       exists rptr_new rcap_new,
-      cmp > 0 && Zabs(za_r_eq_a) > Zabs(zb_r_eq_a) && cmp == 1 &&
+      cmp > 0 && Zabs(za) > Zabs(zb) && cmp == 1 &&
       an == Zabs(rsize) && bn == Zabs(bsize) &&
-      same_sign(za_r_eq_a, rsize) && same_sign(zb_r_eq_a, bsize) &&
+      same_sign(za, rsize) && same_sign(zb, bsize) &&
       Zabs(rsize) <= rcap_new && 0 <= rcap_new && rcap_new <= INT_MAX &&
       Zabs(bsize) <= bcap &&
       an <= rcap_new &&
@@ -240,23 +240,23 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(a->_mp_size), rsize) *
       store(&(a->_mp_alloc), rcap_new) *
       store(&(a->_mp_d), unsigned int *, rptr_new) *
-      mpd_store_Z_compact(UINT_MOD, rptr_new, Zabs(za_r_eq_a), an) *
+      mpd_store_Z_compact(UINT_MOD, rptr_new, Zabs(za), an) *
       UIntArray::undef_seg(rptr_new, an, rcap_new) *
       store(&(b->_mp_size), bsize) *
       store(&(b->_mp_alloc), bcap) *
       store(&(b->_mp_d), unsigned int *, bptr) *
-      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb_r_eq_a), bn) *
+      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb), bn) *
       UIntArray::undef_seg(bptr, bn, bcap)
-    $ r_eq_a */
+    $ (r_eq_a) r_eq_a */
     mpn_sub(rp, a->_mp_d, an, b->_mp_d, bn)
-      /*@ where (non_alias) $ non_alias
-          where (rp_eq_ap) val_a = Zabs(za_r_eq_a), val_b = Zabs(zb_r_eq_a) $ r_eq_a */;
+      /*@ where (non_alias) $ (non_alias) non_alias
+          where (rp_eq_ap) val_a = Zabs(za), val_b = Zabs(zb) $ (r_eq_a) r_eq_a */;
     return mpn_normalized_size(rp, an);
   } else if (cmp < 0) {
     /*@ Assert
-      cmp < 0 && Zabs(za_r_eq_a) < Zabs(zb_r_eq_a) && cmp == -1 &&
+      cmp < 0 && Zabs(za) < Zabs(zb) && cmp == -1 &&
       an == Zabs(rsize) && bn == Zabs(bsize) &&
-      same_sign(za_r_eq_a, rsize) && same_sign(zb_r_eq_a, bsize) &&
+      same_sign(za, rsize) && same_sign(zb, bsize) &&
       Zabs(rsize) <= rcap && 0 <= rcap && rcap <= INT_MAX &&
       Zabs(bsize) <= bcap &&
       r == r@pre && r@pre == a@pre && b == b@pre &&
@@ -265,29 +265,29 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(r->_mp_size), rsize) *
       store(&(r->_mp_alloc), rcap) *
       store(&(r->_mp_d), unsigned int *, rptr) *
-      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(za_r_eq_a), Zabs(rsize)) *
+      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(za), Zabs(rsize)) *
       UIntArray::undef_seg(rptr, Zabs(rsize), rcap) *
       store(&(b->_mp_size), bsize) *
       store(&(b->_mp_alloc), bcap) *
       store(&(b->_mp_d), unsigned int *, bptr) *
-      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb_r_eq_a), bn) *
+      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb), bn) *
       UIntArray::undef_seg(bptr, bn, bcap)
-    $ r_eq_a */
-    /*@ 1 <= bn && bn <= INT_MAX by local $ r_eq_a */
-    /*@ 0 <= an && an <= INT_MAX by local $ r_eq_a */
-    /*@ 0 <= r->_mp_alloc && r->_mp_alloc <= INT_MAX by local $ r_eq_a */
+    $ (r_eq_a) r_eq_a */
+    /*@ 1 <= bn && bn <= INT_MAX by local $ (r_eq_a) r_eq_a */
+    /*@ 0 <= an && an <= INT_MAX by local $ (r_eq_a) r_eq_a */
+    /*@ 0 <= r->_mp_alloc && r->_mp_alloc <= INT_MAX by local $ (r_eq_a) r_eq_a */
 /*@ Assert
       exists rptr rsize rcap,
-      cmp < 0 && cmp <= 0 && Zabs(n_non_alias) < Zabs(m_non_alias) && cmp == -1 &&
+      cmp < 0 && cmp <= 0 && Zabs(n) < Zabs(m) && cmp == -1 &&
       bn == Zabs(b@pre->_mp_size) &&
-      same_sign(m_non_alias, b@pre->_mp_size) &&
+      same_sign(m, b@pre->_mp_size) &&
       Zabs(b@pre->_mp_size) <= b@pre->_mp_alloc &&
       an == Zabs(a@pre->_mp_size) &&
-      same_sign(n_non_alias, a@pre->_mp_size) &&
+      same_sign(n, a@pre->_mp_size) &&
       Zabs(a@pre->_mp_size) <= a@pre->_mp_alloc &&
-      Zabs(rsize) <= rcap && same_sign(l_non_alias, rsize) && rcap >= 0 &&
-      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n_non_alias), an) *
-      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m_non_alias), bn) *
+      Zabs(rsize) <= rcap && same_sign(l, rsize) && rcap >= 0 &&
+      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n), an) *
+      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m), bn) *
       has_permission(&rp) *
       UIntArray::undef_seg(b@pre->_mp_d, Zabs(b@pre->_mp_size), b@pre->_mp_alloc) *
       UIntArray::undef_seg(a@pre->_mp_d, Zabs(a@pre->_mp_size), a@pre->_mp_alloc) *
@@ -295,40 +295,40 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(r->_mp_size), rsize) *
       store(&(r->_mp_alloc), rcap) *
       UIntArray::undef_seg(rptr, Zabs(rsize), rcap) *
-      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(l_non_alias), Zabs(rsize)) *
+      mpd_store_Z_compact(UINT_MOD, rptr, Zabs(l), Zabs(rsize)) *
       (b == b@pre) * (a == a@pre) * (r == r@pre)
-      $ non_alias
+      $ (non_alias) non_alias
       */
     rp = mrz_realloc_if(r, bn);
 /*@ Assert
       exists rsize rcap,
-      cmp < 0 && cmp <= 0 && Zabs(n_non_alias) < Zabs(m_non_alias) && cmp == -1 &&
+      cmp < 0 && cmp <= 0 && Zabs(n) < Zabs(m) && cmp == -1 &&
       bn == Zabs(b@pre->_mp_size) &&
-      same_sign(m_non_alias, b@pre->_mp_size) &&
+      same_sign(m, b@pre->_mp_size) &&
       Zabs(b@pre->_mp_size) <= b@pre->_mp_alloc &&
       an == Zabs(a@pre->_mp_size) &&
-      same_sign(n_non_alias, a@pre->_mp_size) &&
+      same_sign(n, a@pre->_mp_size) &&
       Zabs(a@pre->_mp_size) <= a@pre->_mp_alloc &&
-      same_sign(l_non_alias, rsize) && Zabs(rsize) <= rcap && rcap >= 0 &&
+      same_sign(l, rsize) && Zabs(rsize) <= rcap && rcap >= 0 &&
       r->_mp_size == rsize &&
       r->_mp_alloc == Z::max(Z::max(bn, 1), rcap) &&
       r->_mp_d == rp &&
-      is_compact_Z(UINT_MOD, Zabs(l_non_alias), Zabs(rsize)) &&
+      is_compact_Z(UINT_MOD, Zabs(l), Zabs(rsize)) &&
       bn < Z::max(Z::max(bn + 1, 1), rcap) &&
-      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n_non_alias), an) *
-      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m_non_alias), bn) *
+      mpd_store_Z_compact(UINT_MOD, a@pre->_mp_d, Zabs(n), an) *
+      mpd_store_Z_compact(UINT_MOD, b@pre->_mp_d, Zabs(m), bn) *
       UIntArray::undef_seg(b@pre->_mp_d, Zabs(b@pre->_mp_size), b@pre->_mp_alloc) *
       UIntArray::undef_seg(a@pre->_mp_d, Zabs(a@pre->_mp_size), a@pre->_mp_alloc) *
       (b == b@pre) * (a == a@pre) * (r == r@pre) *
       UIntArray::undef_full(rp, bn) *
       UIntArray::undef_seg(rp, bn, Z::max(Z::max(bn, 1), rcap))   
-      $ non_alias
+      $ (non_alias) non_alias
       */
     /*@ Assert
       exists rptr_new rcap_new,
-      cmp < 0 && Zabs(za_r_eq_a) < Zabs(zb_r_eq_a) && cmp == -1 &&
+      cmp < 0 && Zabs(za) < Zabs(zb) && cmp == -1 &&
       an == Zabs(rsize) && bn == Zabs(bsize) &&
-      same_sign(za_r_eq_a, rsize) && same_sign(zb_r_eq_a, bsize) &&
+      same_sign(za, rsize) && same_sign(zb, bsize) &&
       Zabs(rsize) <= rcap_new && 0 <= rcap_new && rcap_new <= INT_MAX &&
       Zabs(bsize) <= bcap &&
       bn <= rcap_new &&
@@ -338,18 +338,18 @@ int mpz_abs_sub(mpz_ptr r, mpz_srcptr a, mpz_srcptr b)
       store(&(a->_mp_size), rsize) *
       store(&(a->_mp_alloc), rcap_new) *
       store(&(a->_mp_d), unsigned int *, rptr_new) *
-      mpd_store_Z_compact(UINT_MOD, rptr_new, Zabs(za_r_eq_a), an) *
+      mpd_store_Z_compact(UINT_MOD, rptr_new, Zabs(za), an) *
       UIntArray::undef_seg(rptr_new, an, bn) *
       UIntArray::undef_seg(rptr_new, bn, rcap_new) *
       store(&(b->_mp_size), bsize) *
       store(&(b->_mp_alloc), bcap) *
       store(&(b->_mp_d), unsigned int *, bptr) *
-      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb_r_eq_a), bn) *
+      mpd_store_Z_compact(UINT_MOD, bptr, Zabs(zb), bn) *
       UIntArray::undef_seg(bptr, bn, bcap)
-    $ r_eq_a */
+    $ (r_eq_a) r_eq_a */
     mpn_sub(rp, b->_mp_d, bn, a->_mp_d, an)
-      /*@ where (non_alias) $ non_alias
-          where (rp_eq_bp) val_a = Zabs(zb_r_eq_a), val_b = Zabs(za_r_eq_a) $ r_eq_a */;
+      /*@ where (non_alias) $ (non_alias) non_alias
+          where (rp_eq_bp) val_a = Zabs(zb), val_b = Zabs(za) $ (r_eq_a) r_eq_a */;
     return -mpn_normalized_size(rp, bn);
   } else {
     return 0;

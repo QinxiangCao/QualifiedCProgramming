@@ -11,24 +11,20 @@ Proof.
   apply CompletedRows_initial.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists 0 total.
+  Exists total 0.
   split_pure_spatial.
-  - cancel (CharArray.full s_pre n_pre bits).
+  - cancel (CharArray.full s n bits).
   - split_pures.
     all: try solve [dump_pre_spatial; lia].
     all: try solve [dump_pre_spatial; assumption].
@@ -124,9 +120,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (row_total_2 + (cnt + 1)) base_2.
+  Exists base (row_total + (cnt + 1)).
   split_pure_spatial.
-  - cancel (CharArray.full s_pre n_pre bits).
+  - cancel (CharArray.full s n bits).
   - split_pures.
     all: try solve [dump_pre_spatial; lia].
     all: try solve [dump_pre_spatial; exact PreH8].
@@ -141,9 +137,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (row_total_2 + cnt) base_2.
+  Exists base (row_total + cnt).
   split_pure_spatial.
-  - cancel (CharArray.full s_pre n_pre bits).
+  - cancel (CharArray.full s n bits).
   - split_pures.
     all: try solve [dump_pre_spatial; lia].
     all: try solve [dump_pre_spatial; exact PreH7].
@@ -158,9 +154,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_3 : solver_entail_wit_4_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (row_total_2 + cnt) base_2.
+  Exists base (row_total + cnt).
   split_pure_spatial.
-  - cancel (CharArray.full s_pre n_pre bits).
+  - cancel (CharArray.full s n bits).
   - split_pures.
     all: try solve [dump_pre_spatial; lia].
     all: try solve [dump_pre_spatial; exact PreH8].
@@ -175,7 +171,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (k = n_pre) by lia.
+  assert (k = n) by lia.
   subst k.
   apply CompletedRows_extend.
   - rewrite <- PreH4. lia.
@@ -189,17 +185,15 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_3 : solver_entail_wit_5_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.

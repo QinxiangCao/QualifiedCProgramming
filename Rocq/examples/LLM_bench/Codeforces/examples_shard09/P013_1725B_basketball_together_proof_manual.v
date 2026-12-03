@@ -12,9 +12,9 @@ Proof.
   dump_pre_spatial.
   pose proof (PreH7 i ltac:(lia)) as Hpower.
   rewrite zdiv_equiv by lia.
-  assert (Hdiv_nonnegative : 0 <= d_pre / Znth i sorted 0) by
+  assert (Hdiv_nonnegative : 0 <= d / Znth i sorted 0) by
     (apply Z.div_pos; lia).
-  assert (Hdiv_upper : d_pre / Znth i sorted 0 <= d_pre) by
+  assert (Hdiv_upper : d / Znth i sorted 0 <= d) by
     (apply Z.div_le_upper_bound; nia).
   lia.
 Qed.
@@ -25,7 +25,7 @@ Proof.
   dump_pre_spatial.
   pose proof (PreH7 i ltac:(lia)) as Hpower.
   rewrite zdiv_equiv by lia.
-  assert (Hdiv_nonnegative : 0 <= d_pre / Znth i sorted 0) by
+  assert (Hdiv_nonnegative : 0 <= d / Znth i sorted 0) by
     (apply Z.div_pos; lia).
   lia.
 Qed.
@@ -43,9 +43,9 @@ Proof.
   dump_pre_spatial.
   pose proof (PreH7 i ltac:(lia)) as Hpower.
   rewrite zdiv_equiv by lia.
-  assert (Hdiv_nonnegative : 0 <= d_pre / Znth i sorted 0) by
+  assert (Hdiv_nonnegative : 0 <= d / Znth i sorted 0) by
     (apply Z.div_pos; lia).
-  assert (Hdiv_upper : d_pre / Znth i sorted 0 <= d_pre) by
+  assert (Hdiv_upper : d / Znth i sorted 0 <= d) by
     (apply Z.div_le_upper_bound; nia).
   lia.
 Qed.
@@ -56,7 +56,7 @@ Proof.
   dump_pre_spatial.
   pose proof (PreH7 i ltac:(lia)) as Hpower.
   rewrite zdiv_equiv by lia.
-  assert (Hdiv_nonnegative : 0 <= d_pre / Znth i sorted 0) by
+  assert (Hdiv_nonnegative : 0 <= d / Znth i sorted 0) by
     (apply Z.div_pos; lia).
   lia.
 Qed.
@@ -117,17 +117,12 @@ Proof.
   unfold TeamNeed. exact PreH1.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8. assumption.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
@@ -146,7 +141,7 @@ Proof.
   subst wins.
   specialize (PreH8 i ltac:(lia)) as [Hpower _].
   rewrite Z.quot_div_nonneg by lia.
-  assert (Hdiv : 0 <= d_pre / Znth i sorted_2 0) by
+  assert (Hdiv : 0 <= d / Znth i sorted 0) by
     (apply Z.div_pos; lia).
   lia.
 Qed.
@@ -162,7 +157,7 @@ Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst wins.
-  assert (i = n_pre) by lia. subst i.
+  assert (i = n) by lia. subst i.
   eapply basketball_greedy_prefix_complete_spec__terminal_correctness;
     try eassumption; try lia.
   intros j Hj. specialize (PreH7 j Hj). lia.

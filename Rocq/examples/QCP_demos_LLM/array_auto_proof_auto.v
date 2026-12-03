@@ -232,16 +232,10 @@ Proof. Admitted.
 Lemma proof_of_array_to_list_return_wit_1 : array_to_list_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_array_to_list_partial_solve_wit_1_pure : array_to_list_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_array_to_list_partial_solve_wit_1 : array_to_list_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_array_to_list_partial_solve_wit_2 : array_to_list_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_array_to_list_partial_solve_wit_3_pure : array_to_list_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_array_to_list_partial_solve_wit_3 : array_to_list_partial_solve_wit_3.

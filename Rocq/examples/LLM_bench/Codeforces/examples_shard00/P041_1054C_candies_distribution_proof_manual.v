@@ -14,7 +14,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   apply PreH5.
   rewrite PreH3.
   assumption.
@@ -23,7 +23,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   apply PreH4.
   assumption.
 Qed.
@@ -39,8 +39,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  change (CandyCandidatePrefix n_pre l_data r_data (i + 1)
-    (prefix_2 ++ CandyCandidateAt n_pre l_data r_data i :: nil)).
+  change (CandyCandidatePrefix n l_data r_data (i + 1)
+    (prefix ++ CandyCandidateAt n l_data r_data i :: nil)).
   apply candy_candidate_prefix_snoc__candidate_construction.
   - exact PreH10.
   - lia.
@@ -55,17 +55,17 @@ Qed.
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   Exists prefix.
   rewrite IntArray.undef_seg_empty.
-  sep_apply (IntArray.seg_to_full a_pre 0 n_pre prefix).
-  replace (a_pre + 0 * sizeof (INT)) with a_pre by lia.
+  sep_apply (IntArray.seg_to_full a 0 n prefix).
+  replace (a + 0 * sizeof (INT)) with a by lia.
   rewrite Z.sub_0_r.
   split_pure_spatial.
-  - cancel (IntArray.full l_pre n_pre l_data).
-    cancel (IntArray.full r_pre n_pre r_data).
-    cancel (IntArray.full a_pre n_pre prefix).
+  - cancel (IntArray.full l n l_data).
+    cancel (IntArray.full r n r_data).
+    cancel (IntArray.full a n prefix).
   - split_pures.
     + dump_pre_spatial. exact PreH2.
     + dump_pre_spatial. exact PreH3.
@@ -87,24 +87,14 @@ Proof.
   LLM_pre_process ltac:(apply candy_left_count_zero__checking_entry).
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7; assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6; assumption.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_goal_1.
@@ -143,27 +133,17 @@ Proof.
   exact PreH17.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_3 : solver_entail_wit_6_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_4 : solver_entail_wit_6_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1.
@@ -195,7 +175,7 @@ Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   eapply (candy_checked_prefix_succ__right_scan_commit
-    n_pre l_data r_data candidate_2 i j cl cr).
+    n l_data r_data candidate i j cl cr).
   - exact PreH20.
   - exact PreH11.
   - lia.
@@ -210,32 +190,20 @@ Proof.
   - exact PreH15.
 Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_2 : solver_entail_wit_8_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_3 : solver_entail_wit_8_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  exact H.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   unfold Spec.
   left.
@@ -259,9 +227,9 @@ Proof.
   intros a Hexplains.
   pose proof
     (candy_candidate_canonical_explains__rejected_return
-      n_pre l_data r_data a candidate PreH4 Hexplains PreH10)
+      n l_data r_data a candidate PreH4 Hexplains PreH10)
     as Hcandidate_explains.
-  assert (Hcandidate_length : Zlength candidate = n_pre).
+  assert (Hcandidate_length : Zlength candidate = n).
   { destruct PreH10 as [Hlength _]. exact Hlength. }
   destruct Hcandidate_explains as [_ [_ Hreports]].
   specialize (Hreports i) as [Hleft _].
@@ -286,9 +254,9 @@ Proof.
   intros a Hexplains.
   pose proof
     (candy_candidate_canonical_explains__rejected_return
-      n_pre l_data r_data a candidate PreH3 Hexplains PreH9)
+      n l_data r_data a candidate PreH3 Hexplains PreH9)
     as Hcandidate_explains.
-  assert (Hcandidate_length : Zlength candidate = n_pre).
+  assert (Hcandidate_length : Zlength candidate = n).
   { destruct PreH9 as [Hlength _]. exact Hlength. }
   pose proof
     (candy_explains_value_bound__rejected_return
@@ -313,14 +281,14 @@ Proof.
   intros a Hexplains.
   pose proof
     (candy_candidate_canonical_explains__rejected_return
-      n_pre l_data r_data a candidate PreH5 Hexplains PreH11)
+      n l_data r_data a candidate PreH5 Hexplains PreH11)
     as Hcandidate_explains.
-  assert (Hcandidate_length : Zlength candidate = n_pre).
+  assert (Hcandidate_length : Zlength candidate = n).
   { destruct PreH11 as [Hlength _]. exact Hlength. }
   destruct Hcandidate_explains as [_ [_ Hreports]].
   specialize (Hreports i) as [_ Hright].
   - rewrite Hcandidate_length. lia.
-  - assert (j = n_pre) by lia.
+  - assert (j = n) by lia.
     subst j.
     unfold CandyRightCount in PreH22.
     rewrite Hcandidate_length in Hright.

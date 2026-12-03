@@ -13,7 +13,7 @@ Proof.
   sep_apply_l_atomic (IntArray2.full_split_to_missing_i p i n m rows).
   - dump_pre_spatial.
     lia.
-  - rewrite (Znth_indep rows i __default_app1_Z nil) by lia.
+  - rewrite (Znth_indep rows i inhabitant nil) by lia.
     sep_apply_l_atomic
       (IntArray.full_split_to_missing_i
         (p + i * m * sizeof_front_end_type FET_int)
@@ -50,11 +50,11 @@ Proof.
   prop_apply (IntArray2.missing_i_Zlength p i 0 n m rows).
   Intros.
   pose proof (IntArray2.missing_i_merge_to_full
-        p i n m rows (Znth i rows __default_app1_Z)).
+        p i n m rows (Znth i rows inhabitant)) as Hmerge.
   change (IntArray2.ElemArray.full (IntArray2.row_addr p m i)
-m (Znth i rows __default_app1_Z)) with (IntArray.full (p + i * m * sizeof ( INT )) m
-(Znth i rows __default_app1_Z)) in H2.
-  sep_apply H2 ; try lia.
+m (Znth i rows inhabitant)) with (IntArray.full (p + i * m * sizeof ( INT )) m
+(Znth i rows inhabitant)) in Hmerge.
+  sep_apply Hmerge ; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.
@@ -67,7 +67,7 @@ Proof.
   prop_apply (IntArray2.full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.full_split_to_missing_i p i n m rows) ; try lia.
   cancel (IntArray2.missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i __default_app1_Z nil) by lia.
+  rewrite (Znth_indep rows i inhabitant nil) by lia.
   change (IntArray2.ElemArray.full (IntArray2.row_addr p m i) m (Znth i rows nil)) with
     (IntArray.full (p + i * m * sizeof ( INT )) m (Znth i rows nil)).
   sep_apply (IntArray.full_split_to_missing_i (p + i * m * sizeof ( INT )) j m (Znth i rows nil) 0) ; try lia.
@@ -90,7 +90,7 @@ Proof.
   Intros.
   sep_apply (IntArray2.full_split_to_missing_i p i n m rows); try lia.
   cancel (IntArray2.missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i __default_app1_Z nil) by lia.
+  rewrite (Znth_indep rows i inhabitant nil) by lia.
   change (IntArray2.ElemArray.full (IntArray2.row_addr p m i)
     m (Znth i rows nil)) with
     (IntArray.full (p + i * m * sizeof (INT)) m
@@ -113,11 +113,11 @@ Proof.
   prop_apply (IntArray2.missing_i_Zlength p i 0 n m rows).
   Intros.
   pose proof (IntArray2.missing_i_merge_to_full
-        p i n m rows (Znth i rows __default_app1_Z)) as Hmerge.
+        p i n m rows (Znth i rows inhabitant)) as Hmerge.
   change (IntArray2.ElemArray.full (IntArray2.row_addr p m i)
-    m (Znth i rows __default_app1_Z)) with
+    m (Znth i rows inhabitant)) with
     (IntArray.full (p + i * m * sizeof (INT)) m
-      (Znth i rows __default_app1_Z)) in Hmerge.
+      (Znth i rows inhabitant)) in Hmerge.
   rewrite !Z.mul_assoc.
   sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.

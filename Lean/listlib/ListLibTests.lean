@@ -257,3 +257,39 @@ example :
 #print axioms ListLib.is_subsequence_spec
 
 end ListLibTests
+
+-- Current-source contracts: independent carrier universes and unequal list lengths.
+section SourceUpdate1002cac
+universe u v
+open ListLib
+example {A : Type u} {B : Type v} (f : A → B) (n : Nat) (l : List A)
+    (d : A) (d' : B) (h : n < l.length) :
+    nth n (l.map f) d' = f (nth n l d) := ListLib.nth_map f n l d d' h
+example {A : Type u} {B : Type v} (i : Int) (xs : List A) (ys : List B)
+    (a : A) (b : B) (hx : 0 ≤ i ∧ i < Zlength xs) (hy : 0 ≤ i ∧ i < Zlength ys) :
+    Znth i (xs.zip ys) (a,b) = (Znth i xs a, Znth i ys b) :=
+  ListLib.Znth_combine i xs ys a b hx hy
+example : remove_Znth (-2) [10, 20, 30] = [20, 30] := rfl
+example : remove_nth 8 [10, 20, 30] = [10, 20, 30] := rfl
+example {A : Type u} (n : Nat) : remove_nth n ([] : List A) = [] := rfl
+example {A : Type u} (x : A) (xs : List A) : remove_nth 0 (x :: xs) = xs := rfl
+example {A : Type u} (n : Nat) (x : A) (xs : List A) :
+    remove_nth (n + 1) (x :: xs) = x :: remove_nth n xs := rfl
+example : replace_Znth (-2) 9 [1,2] = [9,2] := rfl
+example : replace_Znth 8 9 [1,2] = [1,2] := rfl
+example : Znth 1 ([1,2].zip [10,20,30]) (0,0) = (2,20) := rfl
+example : Zlength ([1,2].zip [10,20,30]) = 2 := rfl
+example {A : Type u} {B : Type v} (i : Int) (xs : List A) (ys : List B)
+    (a : A) (b : B) :
+    replace_Znth i (a,b) (xs.zip ys) = (replace_Znth i a xs).zip (replace_Znth i b ys) :=
+  ListLib.replace_Znth_combine i xs ys a b
+#print axioms ListLib.nth_map
+#print axioms ListLib.map_replace_Znth
+#print axioms ListLib.map_remove_Znth
+#print axioms ListLib.replace_Znth_decomp
+#print axioms ListLib.remove_Znth_decomp
+#print axioms ListLib.Znth_combine
+#print axioms ListLib.replace_Znth_combine_l
+#print axioms ListLib.replace_Znth_combine_r
+#print axioms ListLib.replace_Znth_combine
+end SourceUpdate1002cac

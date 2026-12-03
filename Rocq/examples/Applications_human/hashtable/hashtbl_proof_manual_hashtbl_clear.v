@@ -8,22 +8,22 @@ Local Open Scope sac.
 Lemma proof_of_hashtbl_clear_entail_wit_1 : hashtbl_clear_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply_p (PtrArray.full_Zlength h_bucks_3 211 lh_2).
+  prop_apply_p (PtrArray.full_Zlength h_bucks 211 lh).
   Intros_p Hlength.
-  assert (Hbounds0 : 0 <= 0 < Zlength lh_2) by lia.
+  assert (Hbounds0 : 0 <= 0 < Zlength lh) by lia.
   destruct
-    (proj2 (PreH3 0 (Znth 0 lh_2 0))
+    (proj2 (PreH3 0 (Znth 0 lh 0))
       (conj Hbounds0 eq_refl))
     as [li Hbucket].
   assert (Hnonnegative :
-    forall a value, b_2 a = Some value -> 0 <= a).
+    forall a value, b a = Some value -> 0 <= a).
   { intros a [head bucket] Hlookup.
     destruct (proj1 (PreH3 a head)) as [Hbounds _].
     { exists bucket.
       exact Hlookup. }
     lia. }
   assert (Hremaining :
-    remaining_after_bucket_index m1_node_2 m1_node_2 0).
+    remaining_after_bucket_index m1_node m1_node 0).
   { unfold remaining_after_bucket_index.
     intros k p.
     split.
@@ -36,30 +36,29 @@ Proof.
       exact Hlookup. }
   sep_apply
     (PtrArray.full_split_to_missing_i
-      h_bucks_3 0 211 lh_2 0 ltac:(lia)).
+      h_bucks 0 211 lh 0 ltac:(lia)).
   sep_apply
     (store_map_split store_sll 0
-      (Znth 0 lh_2 0, li) b_2 Hbucket).
+      (Znth 0 lh 0, li) b Hbucket).
   simpl store_sll.
   sep_apply
     (store_map_missing_zero_to_missing_first__clear_setup
-      (addr * list addr) store_sll b_2 Hnonnegative).
+      (addr * list addr) store_sll b Hnonnegative).
   prop_apply_p
-    (sll_nodup__clear_transition (Znth 0 lh_2 0) li).
+    (sll_nodup__clear_transition (Znth 0 lh 0) li).
   Intros_p Hnodup.
   prop_apply_p
-    (store_name_map_injective_all__clear_transition m1_node_2).
+    (store_name_map_injective_all__clear_transition m1_node).
   Intros_p Hinjective.
   destruct
     (bucket_key_list_exists_remaining__clear_transition
-      m1_node_2 m1_node_2 b_2 0 (Znth 0 lh_2 0) li
+      m1_node m1_node b 0 (Znth 0 lh 0) li
       Hinjective Hnodup PreH4 Hremaining Hbucket)
     as [ks Hcurrent].
   pose proof (proj1 Hcurrent) as Hkeys.
-  Exists (Znth 0 lh_2 0) h_bucks_3 li ks l_2 top_2
-    m1_node_2 lh_2 b_2 m1_node_2.
+  Exists m1_node m1_node li (Znth 0 lh 0) lh b l ks top h_bucks.
   split_pure_spatial.
-  - normalize; repeat cancel.
+  - normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: first [assumption | lia].
@@ -70,52 +69,37 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (clear_next_bucket_or_finish__clear_transition
-      h_bucks_3 buck_i_2 m1_node_2 m_rem_2 i lh_2 b_2 li_2 ks_i_2
+      h_bucks buck_i m1_node m_rem i lh b li ks_i
       ltac:(unfold NBUCK; lia) PreH5 PreH6 PreH7 PreH11) as Hclear.
   unfold NBUCK in Hclear.
   assert (Hreframe :
-    PtrArray.full h_bucks_3 211
-      (replace_Znth i 0 (replace_Znth i buck_i_2 lh_2)) **
-    (store_map store_name (KP.remove_keys m_rem_2 ks_i_2) **
+    PtrArray.full h_bucks 211
+      (replace_Znth i 0 (replace_Znth i buck_i lh)) **
+    (store_map store_name (KP.remove_keys m_rem ks_i) **
      (store_map store_uint m2 **
-      (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> top_2 **
-       (dll top_2 0 l_2 **
-        (&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks_3 **
-         store_map_missing_first_i_Z store_sll b_2 i))))) |--
-    ((PtrArray.full h_bucks_3 211
-        (replace_Znth i 0 (replace_Znth i buck_i_2 lh_2)) **
-      store_map store_name (KP.remove_keys m_rem_2 ks_i_2)) **
-     store_map_missing_first_i_Z store_sll b_2 i) **
+      (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top **
+       (dll top 0 l **
+        (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks **
+         store_map_missing_first_i_Z store_sll b i))))) |--
+    ((PtrArray.full h_bucks 211
+        (replace_Znth i 0 (replace_Znth i buck_i lh)) **
+      store_map store_name (KP.remove_keys m_rem ks_i)) **
+     store_map_missing_first_i_Z store_sll b i) **
     (store_map store_uint m2 **
-     (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> top_2 **
-      (dll top_2 0 l_2 **
-       &(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks_3)))).
-  { normalize; repeat cancel. }
+     (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top **
+      (dll top 0 l **
+       &(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks)))).
+  { normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto). }
   rewrite Hreframe.
   rewrite Hclear.
   Split.
-  - Intros buck_i li ks_i.
+  - Intros next_buck next_li next_keys.
     rename H into Hnext.
     Left.
-    Exists buck_i h_bucks_3 li ks_i l_2 top_2
-      (KP.remove_keys m_rem_2 ks_i_2) (replace_Znth i 0 lh_2)
-      (fun j => if Z.eq_dec j i then Some (0, li_2) else b_2 j)
-      m1_node_2.
+    Exists m1_node (KP.remove_keys m_rem ks_i) next_li next_buck (replace_Znth i 0 lh)
+      (fun j => if Z.eq_dec j i then Some (0, li) else b j) l next_keys top h_bucks.
     split_pure_spatial.
-    + cancel (store_map store_name (KP.remove_keys m_rem_2 ks_i_2)).
-      cancel (store_map store_uint m2).
-      cancel
-        ((h_bucks_3 + (i + 1) * sizeof(PTR)) # Ptr |-> buck_i).
-      cancel (sll buck_i li).
-      cancel (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> top_2).
-      cancel (dll top_2 0 l_2).
-      cancel
-        (&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks_3).
-      cancel
-        (PtrArray.missing_i h_bucks_3 (i + 1) 0 211
-          (replace_Znth i 0 lh_2)).
-      unfold derivable1.
-      auto.
+    + normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + destruct Hnext as [Hcontain [Hrepr [Hremaining [Hbounds Hcurrent]]]].
       destruct Hbounds as [Hlo Hhi].
       pose proof Hcurrent as Hcurrent_full.
@@ -126,19 +110,10 @@ Proof.
       all: lia.
   - Intros_p Hfinish.
     Right.
-    Exists h_bucks_3 l_2 top_2
-      (KP.remove_keys m_rem_2 ks_i_2) (replace_Znth i 0 lh_2)
-      (fun j => if Z.eq_dec j i then Some (0, li_2) else b_2 j)
-      m1_node_2.
+    Exists m1_node (KP.remove_keys m_rem ks_i) (replace_Znth i 0 lh)
+      (fun j => if Z.eq_dec j i then Some (0, li) else b j) l top h_bucks.
     split_pure_spatial.
-    + cancel (store_map store_name (KP.remove_keys m_rem_2 ks_i_2)).
-      cancel (store_map store_uint m2).
-      cancel (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> top_2).
-      cancel (dll top_2 0 l_2).
-      cancel
-        (&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks_3).
-      cancel
-        (PtrArray.full h_bucks_3 211 (replace_Znth i 0 lh_2)).
+    + normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + destruct Hfinish as [Hcontain [Hrepr [Hremaining Hbound]]].
       repeat split_pures.
       all: dump_pre_spatial.
@@ -149,16 +124,16 @@ Qed.
 Lemma proof_of_hashtbl_clear_return_wit_1 : hashtbl_clear_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists top l_2 m_rem_2 m1_node_2.
+  Exists m1_node l m_rem top.
   split_pure_spatial.
-  - repeat cancel.
+  - sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     + dump_pre_spatial.
       assumption.
     + dump_pre_spatial.
       apply
         (remaining_after_ge_nbuck__clear_final
-          m1_node_2 m_rem_2 i).
+          m1_node m_rem i).
       * unfold NBUCK.
         lia.
       * assumption.
@@ -170,9 +145,9 @@ Proof.
   unfold store_hash_skeleton.
   Intros m1_node l lh top h_bucks b.
   unfold NBUCK, NULL.
-  Exists top h_bucks lh b l m1_node.
+  Exists m1_node lh h_bucks b l top.
   split_pure_spatial.
-  - normalize; repeat cancel.
+  - normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: assumption.

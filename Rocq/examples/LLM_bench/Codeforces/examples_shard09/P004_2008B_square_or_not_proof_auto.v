@@ -136,25 +136,13 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_44 : solver_safety_wit_44.
 Proof. Admitted.
 
+Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
+Proof. Admitted.
+
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2.
-Proof. Admitted.
-
-Lemma proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1.
-Proof. Admitted.
-
-Lemma proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2.
-Proof. Admitted.
-
-Lemma proof_of_solver_entail_wit_7_3 : solver_entail_wit_7_3.
-Proof. Admitted.
-
-Lemma proof_of_solver_entail_wit_7_4 : solver_entail_wit_7_4.
-Proof. Admitted.
-
-Lemma proof_of_solver_entail_wit_7_5 : solver_entail_wit_7_5.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

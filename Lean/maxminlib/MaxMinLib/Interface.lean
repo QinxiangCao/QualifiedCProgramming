@@ -5,21 +5,23 @@ open AUXLib
 
 namespace MaxMinLib
 
-private theorem pred_equiv_intro {A : Type} {P Q : A -> Prop}
+universe u
+
+private theorem pred_equiv_intro {A : Type u} {P Q : A -> Prop}
     (h : forall a, P a <-> Q a) : Sets.equiv P Q := by
   change forall a, P a <-> Q a
   exact h
 
-private theorem union_mem_iff {A : Type} (P Q : A -> Prop) (a : A) :
+private theorem union_mem_iff {A : Type u} (P Q : A -> Prop) (a : A) :
     (Sets.union P Q) a <-> P a \/ Q a := by
   change P a \/ Q a <-> P a \/ Q a
   rfl
 
-private theorem union_left {A : Type} {P Q : A -> Prop} {a : A}
+private theorem union_left {A : Type u} {P Q : A -> Prop} {a : A}
     (h : P a) : (Sets.union P Q) a :=
   (union_mem_iff P Q a).mpr (Or.inl h)
 
-private theorem union_right {A : Type} {P Q : A -> Prop} {a : A}
+private theorem union_right {A : Type u} {P Q : A -> Prop} {a : A}
     (h : Q a) : (Sets.union P Q) a :=
   (union_mem_iff P Q a).mpr (Or.inr h)
 
@@ -151,7 +153,7 @@ opaque Nat_le_total (x y : Nat) : AUXLib.Sumbool (x <= y) (y <= x) := by
   · exact AUXLib.Sumbool.left h
   · exact AUXLib.Sumbool.right (by omega)
 
-theorem min_nonempty_exists {A : Type} (f : A -> Nat) (P : A -> Prop) :
+theorem min_nonempty_exists {A : Type u} (f : A -> Nat) (P : A -> Prop) :
     (exists a, P a) ->
     exists b, min_value_of_subset Nat.le P f b := by
   classical
@@ -175,7 +177,7 @@ theorem min_nonempty_exists {A : Type} (f : A -> Nat) (P : A -> Prop) :
             · exact False.elim (hsmall ⟨a, ha, by omega⟩)
   exact hmain (f a0) a0 ha0 rfl
 
-theorem min_union_iff {A : Type} (f : A -> Nat) (P Q : A -> Prop) :
+theorem min_union_iff {A : Type u} (f : A -> Nat) (P Q : A -> Prop) :
     Sets.equiv
       (min_value_of_subset Nat.le (Sets.union P Q) f)
       (min_value_of_subset Nat.le
@@ -406,7 +408,7 @@ theorem Z_op_le_min_le_r (x y : Option Int) :
     Z_op_le (Z_op_min x y) y := by
   cases x <;> cases y <;> simp [Z_op_le, Z_op_min, Int.min_le_right]
 
-theorem Z_op_finite_min {A : Type} (f : A -> Option Int) (P : A -> Prop)
+theorem Z_op_finite_min {A : Type u} (f : A -> Option Int) (P : A -> Prop)
     (xs : List A) (x : A) :
     x ∈ xs -> P x -> (forall y, P y -> y ∈ xs) ->
     exists m, min_object_of_subset Z_op_le P f m := by

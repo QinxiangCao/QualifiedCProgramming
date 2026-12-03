@@ -37,6 +37,14 @@
 */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib */
+/*@ Printing Lean Name Array2::some_rows := SimpleC.EE.LLM_bench.Codeforces.Array2.some_rows */
+/*@ Printing Lean Name Array2::mixed_cell := SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_cell */
+/*@ Printing Lean Name Array2::mixed_val := SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val */
+/*@ Printing Lean Name Array2::mixed_def := SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_def */
+/*@ Printing Lean Name Array2::replace_mixed_row := SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row */
+/*@ Printing Lean Name Array2::replace_row := SimpleC.EE.LLM_bench.Codeforces.Array2.replace_row */
+
 
 /*@ include strategies "array2.strategies" */
 /*@ include strategies "array2_char.strategies" */

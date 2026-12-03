@@ -10,7 +10,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open energy_necklace_goal energy_necklace_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem app_nth (l : List Int) (x i : Int) (hi : 0 ≤ i ∧ i < Zlength l) :
     Znth i (l++[x]) 0 = Znth i l 0 := ListLib.app_Znth1 0 l [x] i hi
@@ -186,25 +186,25 @@ theorem proof_of_energyNecklace_safety_wit_32 : energyNecklace_safety_wit_32 := 
 
 theorem proof_of_energyNecklace_entail_wit_8 : energyNecklace_entail_wit_8 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 len width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro beads_l n_pre vals_l_2 dp_l_2 total width len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have hp : EnergyLeftComplete vals_l_2 dp_l_2 width len 0 := by intro l r idx hl; omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
+    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_9 : energyNecklace_entail_wit_9 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 left len width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro beads_l n_pre vals_l_2 dp_l_2 total width len left PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hp : EnergySplitBest vals_l_2 dp_l_2 width len left left 0 := Or.inl ⟨rfl,rfl⟩
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
+    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_10 : energyNecklace_entail_wit_10 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 best split right left len width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  intro beads_l n_pre vals_l_2 dp_l_2 total width len left right split best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -253,8 +253,8 @@ theorem proof_of_energyNecklace_entail_wit_12_2 : energyNecklace_entail_wit_12_2
     all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_13 : energyNecklace_entail_wit_13 := by
-  right
-  intro beads_l n_pre vals_l_2 dp_l_2 total width len left right split left_value right_value gain candidate best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44
+  intro beads_l beads_pre n_pre vals_l_2 dp_l_2 total width len left right split left_value right_value gain candidate best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44
+  Exists vals_l_2 dp_l_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -262,7 +262,7 @@ theorem proof_of_energyNecklace_entail_wit_13 : energyNecklace_entail_wit_13 := 
 
 theorem proof_of_energyNecklace_entail_wit_14 : energyNecklace_entail_wit_14 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 best split right left len width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  intro beads_l n_pre vals_l_2 dp_l_2 total width len left right split best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
   have hd : EnergyLenDone vals_l_2 dp_l_2 total width len := ⟨by omega,by assumption,by assumption,by assumption,by omega,PreH29⟩
   have hlp : EnergyLeftProgress vals_l_2 dp_l_2 total width len left := ⟨hd,by omega,by omega,PreH32⟩
   have hsp : EnergySplitProgress vals_l_2 dp_l_2 total width len left split best := ⟨hlp,by omega,by omega,by omega,rfl,⟨by omega,by omega⟩,⟨by omega,by omega⟩,PreH38⟩
@@ -274,7 +274,7 @@ theorem proof_of_energyNecklace_entail_wit_14 : energyNecklace_entail_wit_14 := 
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
+    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_15 : energyNecklace_entail_wit_15 := by
   right
@@ -295,7 +295,7 @@ theorem proof_of_energyNecklace_entail_wit_15 : energyNecklace_entail_wit_15 := 
 
 theorem proof_of_energyNecklace_entail_wit_16 : energyNecklace_entail_wit_16 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 left len width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro beads_l n_pre vals_l_2 dp_l_2 total width len left PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hd : EnergyLenDone vals_l_2 dp_l_2 total width len := ⟨by omega,by assumption,by assumption,by assumption,by omega,PreH20⟩
   have hlp : EnergyLeftProgress vals_l_2 dp_l_2 total width len left := ⟨hd,by omega,by omega,PreH23⟩
   have hx := EnergyLeftProgress_finish_len__dp_interval_progress vals_l_2 dp_l_2 total width len left PreH1 PreH11 hlp
@@ -303,27 +303,27 @@ theorem proof_of_energyNecklace_entail_wit_16 : energyNecklace_entail_wit_16 := 
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
+    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_17 : energyNecklace_entail_wit_17 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 len width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro beads_l n_pre vals_l_2 dp_l_2 total width len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have he : len=n_pre+1 := by omega
   have hp : EnergyLengthsComplete vals_l_2 dp_l_2 width (n_pre+1) := by simpa only [he] using PreH18
   have ha : EnergyAnswerBest vals_l_2 n_pre 0 0 := Or.inl ⟨rfl,rfl⟩
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
+    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_18 : energyNecklace_entail_wit_18 := by
   right
-  intro beads_l n_pre vals_l_2 dp_l_2 answer start width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  intro beads_l n_pre vals_l_2 dp_l_2 total width start answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
   have hp : EnergyIntervalBest vals_l_2 start (start+n_pre-1) (Znth (start*width+start+n_pre-1) dp_l_2 0) := PreH20 n_pre start (start+n_pre-1) _ ⟨by omega,by omega⟩ rfl (by dsimp only [EnergyCellIndex]; ring) PreH8 (by omega)
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
+    all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_19 : energyNecklace_entail_wit_19 := by
   right
@@ -362,8 +362,8 @@ theorem proof_of_energyNecklace_entail_wit_20_2 : energyNecklace_entail_wit_20_2
     all_goals first | assumption | omega | (simp only [Zlength_replace_Znth]; omega) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_21 : energyNecklace_entail_wit_21 := by
-  right
-  intro beads_l n_pre vals_l_2 dp_l_2 total width start_2 value answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
+  intro beads_l beads_pre n_pre vals_l_2 dp_l_2 total width start_2 value answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
+  Exists vals_l_2 dp_l_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -440,7 +440,7 @@ theorem proof_of_energyNecklace_entail_wit_1 : energyNecklace_entail_wit_1 := by
 
 theorem proof_of_energyNecklace_entail_wit_2 : energyNecklace_entail_wit_2 := by
   right
-  intro beads_l n_pre i vals_l_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro beads_l n_pre vals_l_2 total width i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hlen : Zlength (vals_l_2++[Znth i beads_l 0]) = i+1 := by simp only [Zlength_app,Zlength_cons,Zlength_nil]; omega
   have hp : Forall2 Eq (sublist 0 (i+1) (vals_l_2++[Znth i beads_l 0])) (sublist 0 (i+1) beads_l) := by
     apply prefix_view_make _ _ (i+1) (by omega) (by omega) (by omega)
@@ -457,7 +457,7 @@ theorem proof_of_energyNecklace_entail_wit_2 : energyNecklace_entail_wit_2 := by
 
 theorem proof_of_energyNecklace_entail_wit_3 : energyNecklace_entail_wit_3 := by
   right
-  intro beads_l n_pre i vals_l_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro beads_l n_pre vals_l_2 total width i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have he : i=n_pre := by omega
   have hz : Forall2 Eq (sublist n_pre (n_pre+0) vals_l_2) (sublist 0 0 beads_l) := by simp only [Int.add_zero,Zsublist_nil vals_l_2 n_pre n_pre (by omega),Zsublist_nil beads_l 0 0 (by omega)]; exact .nil
   have hp := PreH12
@@ -470,7 +470,7 @@ theorem proof_of_energyNecklace_entail_wit_3 : energyNecklace_entail_wit_3 := by
 
 theorem proof_of_energyNecklace_entail_wit_4 : energyNecklace_entail_wit_4 := by
   right
-  intro beads_l n_pre i vals_l_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro beads_l n_pre vals_l_2 total width i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hlen : Zlength (vals_l_2++[Znth i beads_l 0]) = n_pre+(i+1) := by simp only [Zlength_app,Zlength_cons,Zlength_nil]; omega
   have hp : Forall2 Eq (sublist 0 n_pre (vals_l_2++[Znth i beads_l 0])) (sublist 0 n_pre beads_l) := by
     apply prefix_view_make _ _ n_pre (by omega) (by omega) (by omega)
@@ -494,7 +494,7 @@ theorem proof_of_energyNecklace_entail_wit_4 : energyNecklace_entail_wit_4 := by
 
 theorem proof_of_energyNecklace_entail_wit_5 : energyNecklace_entail_wit_5 := by
   right
-  intro beads_l n_pre i vals_l_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro beads_l n_pre vals_l_2 total width i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have he : i=n_pre := by omega
   have hd : EnergyValsDuplicated beads_l vals_l_2 n_pre := by
     refine ⟨by omega,by assumption,by omega,?_,?_⟩
@@ -509,7 +509,7 @@ theorem proof_of_energyNecklace_entail_wit_5 : energyNecklace_entail_wit_5 := by
 
 theorem proof_of_energyNecklace_entail_wit_6 : energyNecklace_entail_wit_6 := by
   right
-  intro beads_l n_pre vals_l_2 i dp_l_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro beads_l n_pre vals_l_2 dp_l_2 total width i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hz : Forall (Eq (0 : Int)) (dp_l_2++[0]) := by
     apply Forall.iff_forall_mem.mpr
     intro x hx
@@ -524,7 +524,7 @@ theorem proof_of_energyNecklace_entail_wit_6 : energyNecklace_entail_wit_6 := by
 
 theorem proof_of_energyNecklace_entail_wit_7 : energyNecklace_entail_wit_7 := by
   right
-  intro beads_l n_pre vals_l_2 i dp_l_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro beads_l n_pre vals_l_2 dp_l_2 total width i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have he : i=total*width := by omega
   have hz : EnergyZeroTable dp_l_2 total width := ⟨by omega,by assumption,by omega,fun k hk => (nth_property _ dp_l_2 k PreH12 (by omega)).symm⟩
   have hd := EnergyZeroTable_len_done_2__prefix_table_bootstrap vals_l_2 dp_l_2 total width (by have h := PreH13.2.2.1; omega) hz
@@ -533,11 +533,11 @@ theorem proof_of_energyNecklace_entail_wit_7 : energyNecklace_entail_wit_7 := by
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | rfl | exact Forall.nil | (simp only [Zlength_app,Zlength_cons,Zlength_nil]; omega) | nlinarith
+    all_goals first | assumption | rfl | exact Forall.nil | (simp only [Zlength_app,Zlength_cons,Zlength_nil]; omega) | (simpa only [PreH3] using hp) | nlinarith
 
 theorem proof_of_energyNecklace_entail_wit_22 : energyNecklace_entail_wit_22 := by
   right
-  intro beads_l n_pre vals_l dp_l answer start_2 width total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  intro beads_l n_pre vals_l dp_l total width start_2 answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
   have hp : EnergyAnswerProgress beads_l vals_l dp_l n_pre total width start_2 answer := ⟨PreH14,PreH13,PreH3,⟨PreH8,PreH9⟩,⟨PreH10,PreH11⟩,PreH28⟩
   have ha := EnergyAnswerProgress_finish__answer_loop beads_l vals_l dp_l n_pre total width start_2 answer PreH4 hp PreH1 PreH9
   split_pure_spatial

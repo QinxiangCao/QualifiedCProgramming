@@ -8,9 +8,9 @@ Local Open Scope sac.
 Lemma proof_of_numeral_value_safety_wit_4_split_goal_1 : numeral_value_safety_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hdigit : 0 <= Znth i digits 0 < b_pre).
+  assert (Hdigit : 0 <= Znth i digits 0 < b).
   { apply PreH7. lia. }
-  assert (Hnext : v * b_pre + Znth i digits 0 <= 40 ^ (i + 1) - 1).
+  assert (Hnext : v * b + Znth i digits 0 <= 40 ^ (i + 1) - 1).
   { apply pow40_successor_bound__numeral_arithmetic; lia. }
   assert (Hlimit : 40 ^ (i + 1) - 1 <= 9223372036854775807).
   { apply pow40_int64_bound__numeral_arithmetic. lia. }
@@ -21,7 +21,7 @@ Qed.
 Lemma proof_of_numeral_value_safety_wit_4_split_goal_2 : numeral_value_safety_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hdigit : 0 <= Znth i digits 0 < b_pre).
+  assert (Hdigit : 0 <= Znth i digits 0 < b).
   { apply PreH7. lia. }
   dump_pre_spatial.
   nia.
@@ -37,7 +37,7 @@ Qed.
 Lemma proof_of_numeral_value_safety_wit_5_split_goal_1 : numeral_value_safety_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hnext : v * b_pre + 0 <= 40 ^ (i + 1) - 1).
+  assert (Hnext : v * b + 0 <= 40 ^ (i + 1) - 1).
   { apply pow40_successor_bound__numeral_arithmetic; lia. }
   assert (Hlimit : 40 ^ (i + 1) - 1 <= 9223372036854775807).
   { apply pow40_int64_bound__numeral_arithmetic. lia. }
@@ -67,25 +67,21 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_numeral_value_entail_wit_1_split_goal_3 : numeral_value_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  lia.
-Qed.
+
+
+
 
 Lemma proof_of_numeral_value_entail_wit_1 : numeral_value_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_numeral_value_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_numeral_value_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_numeral_value_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_numeral_value_entail_wit_2_split_goal_1 : numeral_value_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hdigit : 0 <= Znth i digits 0 < b_pre).
+  assert (Hdigit : 0 <= Znth i digits 0 < b).
   { apply PreH7. lia. }
   apply pow40_successor_bound__numeral_arithmetic; lia.
 Qed.
@@ -108,7 +104,7 @@ Qed.
 Lemma proof_of_numeral_value_return_wit_1_split_goal_1 : numeral_value_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH6 in PreH10.
   rewrite numeral_sublist_full__numeral_endpoints in PreH10.
@@ -167,26 +163,4 @@ Lemma proof_of_solver_return_wit_3 : solver_return_wit_3.
 Proof.
   aggressive_pre_process.
   Goal_apply proof_of_solver_return_wit_3_split_goal_1.
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure_split_goal_1 : solver_partial_solve_wit_1_pure_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(idtac).
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_1.
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_2_pure_split_goal_1 : solver_partial_solve_wit_2_pure_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(idtac).
-Qed.
-
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_partial_solve_wit_2_pure_split_goal_1.
 Qed.

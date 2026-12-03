@@ -10,34 +10,34 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_init_set -----*)
 
 Definition mpz_init_set_return_wit_1 :=
-forall (z: Z) (r_pre: Z) (x_pre: Z),
-  (store_Z r_pre z )
-  **  (store_Z x_pre z )
+forall (z: Z) (r: Z) (x: Z) ,
+  (store_Z r z )
+  **  (store_Z x z )
 |--
-  (store_Z r_pre z )
-  **  (store_Z x_pre z )
+  (store_Z r z )
+  **  (store_Z x z )
 .
 
 Definition mpz_init_set_partial_solve_wit_1 :=
-forall (z: Z) (r_pre: Z) (x_pre: Z),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z x_pre z )
+forall (z: Z) (r: Z) (x: Z) ,
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z x z )
 |--
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z x_pre z )
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z x z )
 .
 
 Definition mpz_init_set_partial_solve_wit_2 :=
-forall (z: Z) (r_pre: Z) (x_pre: Z),
-  (store_Z r_pre 0 )
-  **  (store_Z x_pre z )
+forall (z: Z) (r: Z) (x: Z) ,
+  (store_Z r 0 )
+  **  (store_Z x z )
 |--
-  (store_Z r_pre 0 )
-  **  (store_Z x_pre z )
+  (store_Z r 0 )
+  **  (store_Z x z )
 .
 
 Module Type VC_Correct.

@@ -6,30 +6,39 @@ open AUXLib
 
 namespace MaxMinLib
 
-class TotalOrder {T : Type} (le : T -> T -> Prop) where
+universe u v
+
+class TotalOrder {T : Type u} (le : T -> T -> Prop) where
   le_refl : forall x, le x x
   le_trans : forall x y z, le x y -> le y z -> le x z
   le_antisym : forall x y, le x y -> le y x -> x = y
   le_total : forall x y, AUXLib.Sumbool (le x y) (le y x)
 
-theorem le_total_cases {T : Type} (le : T -> T -> Prop) [TotalOrder le] :
+@[match_pattern] abbrev Build_TotalOrder (T : Type u) (le : T -> T -> Prop)
+    (le_refl : forall x, le x x)
+    (le_trans : forall x y z, le x y -> le y z -> le x z)
+    (le_antisym : forall x y, le x y -> le y x -> x = y)
+    (le_total : forall x y, AUXLib.Sumbool (le x y) (le y x)) : TotalOrder le :=
+  ⟨le_refl, le_trans, le_antisym, le_total⟩
+
+theorem le_total_cases {T : Type u} (le : T -> T -> Prop) [TotalOrder le] :
     forall x y, le x y \/ le y x := by
   intro x y
   cases TotalOrder.le_total (le := le) x y with
   | left h => exact Or.inl h
   | right h => exact Or.inr h
 
-def le_max {T : Type} (le : T -> T -> Prop) [TotalOrder le] (x y : T) : T :=
+def le_max {T : Type u} (le : T -> T -> Prop) [TotalOrder le] (x y : T) : T :=
   match TotalOrder.le_total (le := le) x y with
   | AUXLib.Sumbool.left _ => y
   | AUXLib.Sumbool.right _ => x
 
-def le_min {T : Type} (le : T -> T -> Prop) [TotalOrder le] (x y : T) : T :=
+def le_min {T : Type u} (le : T -> T -> Prop) [TotalOrder le] (x y : T) : T :=
   match TotalOrder.le_total (le := le) x y with
   | AUXLib.Sumbool.left _ => x
   | AUXLib.Sumbool.right _ => y
 
-theorem max_r {T : Type} (le : T -> T -> Prop) [TotalOrder le]
+theorem max_r {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
     (x y : T) (h : le x y) : le_max le x y = y := by
   unfold le_max
   cases TotalOrder.le_total (le := le) x y with
@@ -37,7 +46,7 @@ theorem max_r {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   | right hyx =>
       exact TotalOrder.le_antisym (le := le) x y h hyx
 
-theorem max_l {T : Type} (le : T -> T -> Prop) [TotalOrder le]
+theorem max_l {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
     (x y : T) (h : le y x) : le_max le x y = x := by
   unfold le_max
   cases TotalOrder.le_total (le := le) x y with
@@ -45,7 +54,7 @@ theorem max_l {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       exact (TotalOrder.le_antisym (le := le) x y hxy h).symm
   | right _ => rfl
 
-theorem max_comm {T : Type} (le : T -> T -> Prop) [TotalOrder le]
+theorem max_comm {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
     (x y : T) : le_max le x y = le_max le y x := by
   cases TotalOrder.le_total (le := le) x y with
   | left hxy =>
@@ -53,7 +62,7 @@ theorem max_comm {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   | right hyx =>
       rw [max_l le x y hyx, max_r le y x hyx]
 
-theorem max_assoc {T : Type} (le : T -> T -> Prop) [TotalOrder le]
+theorem max_assoc {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
     (x y z : T) : le_max le x (le_max le y z) = le_max le (le_max le x y) z := by
   cases TotalOrder.le_total (le := le) y z with
   | left hyz =>
@@ -73,7 +82,7 @@ theorem max_assoc {T : Type} (le : T -> T -> Prop) [TotalOrder le]
           have hzx : le z x := TotalOrder.le_trans (le := le) z y x hzy hyx
           rw [max_l le x y hyx, max_l le x z hzx]
 
-theorem min_r {T : Type} (le : T -> T -> Prop) [TotalOrder le]
+theorem min_r {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
     (x y : T) (h : le x y) : le_min le x y = x := by
   unfold le_min
   cases TotalOrder.le_total (le := le) x y with
@@ -81,7 +90,7 @@ theorem min_r {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   | right hyx =>
       exact (TotalOrder.le_antisym (le := le) x y h hyx).symm
 
-theorem min_l {T : Type} (le : T -> T -> Prop) [TotalOrder le]
+theorem min_l {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
     (x y : T) (h : le y x) : le_min le x y = y := by
   unfold le_min
   cases TotalOrder.le_total (le := le) x y with
@@ -89,48 +98,48 @@ theorem min_l {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       exact TotalOrder.le_antisym (le := le) x y hxy h
   | right _ => rfl
 
-private theorem pred_equiv_as_forall {A : Type} {P Q : A -> Prop}
+private theorem pred_equiv_as_forall {A : Type u} {P Q : A -> Prop}
     (h : Sets.equiv P Q) : forall a, P a <-> Q a := by
   change forall a, P a <-> Q a at h
   exact h
 
-private theorem pred_equiv_intro {A : Type} {P Q : A -> Prop}
+private theorem pred_equiv_intro {A : Type v} {P Q : A -> Prop}
     (h : forall a, P a <-> Q a) : Sets.equiv P Q := by
   change forall a, P a <-> Q a
   exact h
 
-private theorem union_mem_iff {A : Type} (P Q : A -> Prop) (a : A) :
+private theorem union_mem_iff {A : Type v} (P Q : A -> Prop) (a : A) :
     (Sets.union P Q) a <-> P a \/ Q a := by
   change P a \/ Q a <-> P a \/ Q a
   rfl
 
-private theorem union_left {A : Type} {P Q : A -> Prop} {a : A}
+private theorem union_left {A : Type v} {P Q : A -> Prop} {a : A}
     (h : P a) : (Sets.union P Q) a :=
   (union_mem_iff P Q a).mpr (Or.inl h)
 
-private theorem union_right {A : Type} {P Q : A -> Prop} {a : A}
+private theorem union_right {A : Type v} {P Q : A -> Prop} {a : A}
     (h : Q a) : (Sets.union P Q) a :=
   (union_mem_iff P Q a).mpr (Or.inr h)
 
-private theorem empty_false {A : Type} (a : A) :
+private theorem empty_false {A : Type v} (a : A) :
     (Sets.empty : A -> Prop) a <-> False := by
   change False <-> False
   rfl
 
-private theorem singleton_eq {A : Type} (a b : A) :
+private theorem singleton_eq {A : Type v} (a b : A) :
     Sets.singleton a b <-> a = b := by
   rfl
 
-def max_object_of_subset {T : Type} (le : T -> T -> Prop)
-    {A : Type} (X : A -> Prop) (f : A -> T) (a : A) : Prop :=
+def max_object_of_subset {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (X : A -> Prop) (f : A -> T) (a : A) : Prop :=
   X a /\ forall b, X b -> le (f b) (f a)
 
-def max_value_of_subset {T : Type} (le : T -> T -> Prop)
-    {A : Type} (X : A -> Prop) (f : A -> T) (n : T) : Prop :=
+def max_value_of_subset {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (X : A -> Prop) (f : A -> T) (n : T) : Prop :=
   exists a, max_object_of_subset le X f a /\ f a = n
 
-def max_value_of_subset_with_default {T : Type} (le : T -> T -> Prop)
-    {A : Type} (X : A -> Prop) (f : A -> T)
+def max_value_of_subset_with_default {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (X : A -> Prop) (f : A -> T)
     (default : T) (n : T) : Prop :=
   (max_value_of_subset le X f n /\ le default n) \/
   ((forall a, X a -> le (f a) default) /\ default = n)
@@ -156,21 +165,21 @@ scoped macro_rules
 
 end MaxMinNotation
 
-theorem max_object_sound {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (a : A) :
+theorem max_object_sound {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (a : A) :
     max_object_of_subset le P f a ->
     forall b : A, P b -> le (f b) (f a) := by
   intro h b hb
   exact h.2 b hb
 
-theorem max_object_legal {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (a : A) :
+theorem max_object_legal {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (a : A) :
     max_object_of_subset le P f a -> P a := by
   intro h
   exact h.1
 
-theorem max_default_ge_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
+theorem max_default_ge_default {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
     max_value_of_subset_with_default le P f default n -> le default n := by
   intro h
   rcases h with ⟨_, hle⟩ | ⟨_, hEq⟩
@@ -178,8 +187,8 @@ theorem max_default_ge_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · rw [← hEq]
     exact TotalOrder.le_refl (le := le) default
 
-private theorem max_object_of_subset_congr_set {T : Type}
-    (le : T -> T -> Prop) {A : Type}
+private theorem max_object_of_subset_congr_set {T : Type u}
+    (le : T -> T -> Prop) {A : Type v}
     {X Y : A -> Prop} (hXY : Sets.equiv X Y) (f : A -> T) (a : A) :
     max_object_of_subset le X f a <-> max_object_of_subset le Y f a := by
   have hXY' := pred_equiv_as_forall hXY
@@ -189,8 +198,8 @@ private theorem max_object_of_subset_congr_set {T : Type}
   · intro h
     exact ⟨(hXY' a).mpr h.1, fun b hb => h.2 b ((hXY' b).mp hb)⟩
 
-instance max_object_of_subset_congr {T : Type} (le : T -> T -> Prop)
-    {A : Type} :
+instance max_object_of_subset_congr {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} :
     Proper (Sets.equiv ==> Eq ==> Eq ==> Iff)
       (max_object_of_subset (T := T) (A := A) le) where
   proper := by
@@ -199,8 +208,8 @@ instance max_object_of_subset_congr {T : Type} (le : T -> T -> Prop)
     subst b
     exact max_object_of_subset_congr_set le hXY f a
 
-instance max_value_of_subset_congr {T : Type} (le : T -> T -> Prop)
-    {A : Type} :
+instance max_value_of_subset_congr {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} :
     Proper (Sets.equiv ==> Eq ==> Eq ==> Iff)
       (max_value_of_subset (T := T) (A := A) le) where
   proper := by
@@ -213,8 +222,8 @@ instance max_value_of_subset_congr {T : Type} (le : T -> T -> Prop)
     · rintro ⟨a, hobj, hEq⟩
       exact ⟨a, (max_object_of_subset_congr_set le hXY f a).mpr hobj, hEq⟩
 
-instance max_value_of_subset_with_default_congr {T : Type} (le : T -> T -> Prop)
-    {A : Type} :
+instance max_value_of_subset_with_default_congr {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} :
     Proper (Sets.equiv ==> Eq ==> Eq ==> Eq ==> Iff)
       (max_value_of_subset_with_default (T := T) (A := A) le) where
   proper := by
@@ -233,8 +242,8 @@ instance max_value_of_subset_with_default_congr {T : Type} (le : T -> T -> Prop)
       · exact Or.inl ⟨((max_value_of_subset_congr le).proper X Y hXY f f rfl n n rfl).mpr hmax, hle⟩
       · exact Or.inr ⟨(fun a ha => hall a ((hXY' a).mp ha)), hEq⟩
 
-theorem max_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (n m : T) :
+theorem max_unique {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f : A -> T) (P : A -> Prop) (n m : T) :
     max_value_of_subset le P f n ->
     max_value_of_subset le P f m ->
     n = m := by
@@ -243,8 +252,8 @@ theorem max_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst m
   exact TotalOrder.le_antisym (le := le) (f a) (f b) (hbMax a haP) (haMax b hbP)
 
-theorem max_default_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (default n m : T) :
+theorem max_default_unique {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f : A -> T) (P : A -> Prop) (default n m : T) :
     max_value_of_subset_with_default le P f default n ->
     max_value_of_subset_with_default le P f default m ->
     n = m := by
@@ -264,8 +273,8 @@ theorem max_default_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · subst n
       exact hmeq
 
-theorem max_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
+theorem max_le {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
     max_value_of_subset le P1 f1 n1 ->
     max_value_of_subset le P2 f2 n2 ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
@@ -276,8 +285,8 @@ theorem max_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   rcases hrel a1 ha1 with ⟨a2', ha2', hle⟩
   exact TotalOrder.le_trans (le := le) (f1 a1) (f2 a2') (f2 a2) hle (ha2max a2' ha2')
 
-theorem max_default_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop)
+theorem max_default_le {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop)
     (default n1 n2 : T) :
     max_value_of_subset_with_default le P1 f1 default n1 ->
     max_value_of_subset_with_default le P2 f2 default n2 ->
@@ -298,8 +307,8 @@ theorem max_default_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · subst n2
       exact TotalOrder.le_refl (le := le) default
 
-theorem max_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
+theorem max_eq {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
     max_value_of_subset le P1 f1 n1 ->
     max_value_of_subset le P2 f2 n2 ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
@@ -310,8 +319,8 @@ theorem max_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     (max_le le f1 f2 P1 P2 n1 n2 h1 h2 h12)
     (max_le le f2 f1 P2 P1 n2 n1 h2 h1 h21)
 
-theorem max_default_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n1 n2 : T) :
+theorem max_default_eq {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n1 n2 : T) :
     max_value_of_subset_with_default le P1 f1 default n1 ->
     max_value_of_subset_with_default le P2 f2 default n2 ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
@@ -322,8 +331,8 @@ theorem max_default_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     (max_default_le le f1 f2 P1 P2 default n1 n2 h1 h2 h12)
     (max_default_le le f2 f1 P2 P1 default n2 n1 h2 h1 h21)
 
-theorem max_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
+theorem max_eq_forward' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
     max_value_of_subset le P1 f1 n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f2 a2) (f1 a1)) ->
@@ -343,16 +352,16 @@ theorem max_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       TotalOrder.le_trans (le := le) (f2 a2) (f1 a1) (f1 a) ha2_le_a1 (haMax a1 ha1)
     exact TotalOrder.le_antisym (le := le) (f2 a2) (f1 a) hback hle2
 
-theorem max_eq_forward {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
+theorem max_eq_forward {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
     max_value_of_subset le P1 f1 n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f2 a2) (f1 a1)) ->
     max_value_of_subset le P2 f2 n :=
   max_eq_forward' le f1 f2 P1 P2 n
 
-theorem max_default_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
+theorem max_default_eq_forward' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
     max_value_of_subset_with_default le P1 f1 default n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f2 a2) (f1 a1)) ->
@@ -365,16 +374,16 @@ theorem max_default_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     rcases h21 a2 ha2 with ⟨a1, ha1, hle⟩
     exact TotalOrder.le_trans (le := le) (f2 a2) (f1 a1) default hle (hall a1 ha1)
 
-theorem max_default_eq_forward {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
+theorem max_default_eq_forward {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
     max_value_of_subset_with_default le P1 f1 default n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f1 a1) (f2 a2)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f2 a2) (f1 a1)) ->
     max_value_of_subset_with_default le P2 f2 default n :=
   max_default_eq_forward' le f1 f2 P1 P2 default n
 
-theorem max_mono_incr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
+theorem max_mono_incr_bind' {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
     max_value_of_subset le P f n ->
     (forall n1 n2, le n1 n2 -> le (g n1) (g n2)) ->
     max_value_of_subset le P (fun a => g (f a)) (g n) := by
@@ -382,8 +391,8 @@ theorem max_mono_incr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst n
   exact ⟨a, ⟨⟨ha, fun b hb => hg (f b) (f a) (haMax b hb)⟩, rfl⟩⟩
 
-theorem max_mono_incr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
+theorem max_mono_incr_bind {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
     max_value_of_subset le P f n ->
     (forall a, g a = h (f a)) ->
     (forall n1 n2, le n1 n2 -> le (h n1) (h n2)) ->
@@ -399,8 +408,8 @@ theorem max_mono_incr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · rw [hgdef a]
     exact hha
 
-theorem max_object_union_left {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
+theorem max_object_union_left {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
     max_object_of_subset le P f a ->
     (forall b, Q b -> le (f b) n) ->
     le n (f a) ->
@@ -413,8 +422,8 @@ theorem max_object_union_left {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · exact hP.2 b hbP
     · exact TotalOrder.le_trans (le := le) (f b) n (f a) (hQ b hbQ) hn
 
-theorem max_object_union1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a b : A) (f : A -> T) (P Q : A -> Prop) :
+theorem max_object_union1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a b : A) (f : A -> T) (P Q : A -> Prop) :
     max_object_of_subset le P f a ->
     max_object_of_subset le Q f b ->
     le (f b) (f a) ->
@@ -422,8 +431,8 @@ theorem max_object_union1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   intro hP hQ hba
   exact max_object_union_left le a f P Q (f b) hP (fun c hc => hQ.2 c hc) hba
 
-theorem max_object_union_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
+theorem max_object_union_right {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
     (forall b, P b -> le (f b) n) ->
     max_object_of_subset le Q f a ->
     le n (f a) ->
@@ -436,8 +445,8 @@ theorem max_object_union_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · exact TotalOrder.le_trans (le := le) (f b) n (f a) (hP b hbP) hn
     · exact hQ.2 b hbQ
 
-theorem max_object_union2 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a b : A) (f : A -> T) (P Q : A -> Prop) :
+theorem max_object_union2 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a b : A) (f : A -> T) (P Q : A -> Prop) :
     max_object_of_subset le P f a ->
     max_object_of_subset le Q f b ->
     le (f a) (f b) ->
@@ -445,8 +454,8 @@ theorem max_object_union2 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   intro hP hQ hab
   exact max_object_union_right le b f P Q (f a) (fun c hc => hP.2 c hc) hQ hab
 
-theorem max_object_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a b : A) (f : A -> T) (P Q : A -> Prop) :
+theorem max_object_union {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a b : A) (f : A -> T) (P Q : A -> Prop) :
     max_object_of_subset le P f a ->
     max_object_of_subset le Q f b ->
     max_object_of_subset le (Sets.union P Q) f a \/
@@ -456,8 +465,8 @@ theorem max_object_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   | left hab => exact Or.inr (max_object_union2 le a b f P Q hP hQ hab)
   | right hba => exact Or.inl (max_object_union1 le a b f P Q hP hQ hba)
 
-theorem max_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q : A -> Prop) :
+theorem max_union' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q : A -> Prop) :
     max_value_of_subset le P f n ->
     max_value_of_subset le Q f m ->
     max_value_of_subset le (Sets.union P Q) f (le_max le n m) := by
@@ -472,8 +481,8 @@ theorem max_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       rw [max_l le (f a) (f b) hba]
       exact ⟨a, ⟨max_object_union1 le a b f P Q hPa hQb hba, rfl⟩⟩
 
-theorem max_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q R : A -> Prop) :
+theorem max_union {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q R : A -> Prop) :
     max_value_of_subset le P f n ->
     max_value_of_subset le Q f m ->
     (forall a, P a \/ Q a <-> R a) ->
@@ -486,8 +495,8 @@ theorem max_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro a ha
     exact ⟨a, (union_mem_iff P Q a).mpr ((hR a).mpr ha), TotalOrder.le_refl (le := le) (f a)⟩
 
-theorem max_default_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q : A -> Prop) (default : T) :
+theorem max_default_union' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q : A -> Prop) (default : T) :
     max_value_of_subset_with_default le P f default n ->
     max_value_of_subset_with_default le Q f default m ->
     max_value_of_subset_with_default le (Sets.union P Q) f default (le_max le n m) := by
@@ -526,8 +535,8 @@ theorem max_default_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       · exact hPall a haP
       · exact hQall a haQ
 
-theorem max_default_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q R : A -> Prop) (default : T) :
+theorem max_default_union {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q R : A -> Prop) (default : T) :
     max_value_of_subset_with_default le P f default n ->
     max_value_of_subset_with_default le Q f default m ->
     (forall a, P a \/ Q a <-> R a) ->
@@ -540,8 +549,8 @@ theorem max_default_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro a ha
     exact ⟨a, (union_mem_iff P Q a).mpr ((hR a).mpr ha), TotalOrder.le_refl (le := le) (f a)⟩
 
-theorem max_object_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) :
+theorem max_object_1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) :
     max_object_of_subset le (Sets.singleton a) f a := by
   constructor
   · exact rfl
@@ -550,8 +559,8 @@ theorem max_object_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     subst b
     exact TotalOrder.le_refl (le := le) (f a)
 
-theorem max_empty {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) :
+theorem max_empty {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) :
     Sets.equiv (max_value_of_subset le (Sets.empty : A -> Prop) f)
       (Sets.empty : T -> Prop) := by
   apply pred_equiv_intro
@@ -562,13 +571,13 @@ theorem max_empty {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro h
     exact False.elim ((empty_false n).mp h)
 
-theorem max_1' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) :
+theorem max_1' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) :
     max_value_of_subset le (Sets.singleton a) f (f a) :=
   ⟨a, ⟨max_object_1 le a f, rfl⟩⟩
 
-theorem max_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (P : A -> Prop) (f : A -> T) :
+theorem max_1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (P : A -> Prop) (f : A -> T) :
     (forall a0, P a0 <-> a = a0) ->
     max_value_of_subset le P f (f a) := by
   intro hP
@@ -580,8 +589,8 @@ theorem max_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     subst b
     exact TotalOrder.le_refl (le := le) (f a)
 
-theorem max_singleton {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) :
+theorem max_singleton {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) :
     Sets.equiv (max_value_of_subset le (Sets.singleton a) f) (Sets.singleton (f a)) := by
   apply pred_equiv_intro
   intro n
@@ -595,8 +604,8 @@ theorem max_singleton {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     rw [← hEq]
     exact max_1' le a f
 
-theorem max_default_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) (default : T) :
+theorem max_default_1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) (default : T) :
     max_value_of_subset_with_default le (Sets.singleton a) f default
       (le_max le (f a) default) := by
   cases TotalOrder.le_total (le := le) (f a) default with
@@ -611,15 +620,15 @@ theorem max_default_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       rw [max_l le (f a) default h]
       exact Or.inl ⟨max_1' le a f, h⟩
 
-theorem max_union_1_right' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (a : A) (f : A -> T) (P : A -> Prop) :
+theorem max_union_1_right' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n : T) (a : A) (f : A -> T) (P : A -> Prop) :
     max_value_of_subset le P f n ->
     max_value_of_subset le (Sets.union P (Sets.singleton a)) f (le_max le n (f a)) := by
   intro h
   exact max_union' le n (f a) f P (Sets.singleton a) h (max_1' le a f)
 
-theorem max_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) :
+theorem max_union_1_right {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) :
     max_value_of_subset le P f n ->
     m = f a ->
     (forall b, Q b <-> P b \/ a = b) ->
@@ -638,8 +647,8 @@ theorem max_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · exact ⟨b, union_right ((singleton_eq a b).mpr hbS),
         TotalOrder.le_refl (le := le) (f b)⟩
 
-theorem max_default_union_1_right' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (a : A) (f : A -> T) (P : A -> Prop) (default : T) :
+theorem max_default_union_1_right' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n : T) (a : A) (f : A -> T) (P : A -> Prop) (default : T) :
     max_value_of_subset_with_default le P f default n ->
     max_value_of_subset_with_default le (Sets.union P (Sets.singleton a)) f default
       (le_max le n (f a)) := by
@@ -656,8 +665,8 @@ theorem max_default_union_1_right' {T : Type} (le : T -> T -> Prop) [TotalOrder 
   exact max_default_union' le n (le_max le (f a) default) f P (Sets.singleton a) default
     h (max_default_1 le a f default)
 
-theorem max_default_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) (default : T) :
+theorem max_default_union_1_right {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) (default : T) :
     max_value_of_subset_with_default le P f default n ->
     m = f a ->
     (forall b, Q b <-> P b \/ a = b) ->
@@ -677,8 +686,8 @@ theorem max_default_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder l
     · exact ⟨b, union_right ((singleton_eq a b).mpr hbS),
         TotalOrder.le_refl (le := le) (f b)⟩
 
-theorem max_default_default_inv {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
+theorem max_default_default_inv {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
     max_value_of_subset_with_default le P f default n ->
     Sets.equiv P (Sets.empty : A -> Prop) ->
     n = default := by
@@ -689,8 +698,8 @@ theorem max_default_default_inv {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     exact False.elim ((hEmpty' a).mp ha)
   · exact hEq.symm
 
-theorem max_default_default' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (default : T) :
+theorem max_default_default' {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (default : T) :
     Sets.equiv P (Sets.empty : A -> Prop) ->
     max_value_of_subset_with_default le P f default default := by
   intro hEmpty
@@ -699,8 +708,8 @@ theorem max_default_default' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   intro a ha
   exact False.elim ((hEmpty' a).mp ha)
 
-theorem max_default_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (default : T) :
+theorem max_default_default {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (default : T) :
     (forall a, ¬ P a) ->
     max_value_of_subset_with_default le P f default default := by
   intro h
@@ -713,16 +722,16 @@ theorem max_default_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro hf
     exact False.elim hf
 
-def min_object_of_subset {T : Type} (le : T -> T -> Prop)
-    {A : Type} (X : A -> Prop) (f : A -> T) (a : A) : Prop :=
+def min_object_of_subset {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (X : A -> Prop) (f : A -> T) (a : A) : Prop :=
   X a /\ forall b, X b -> le (f a) (f b)
 
-def min_value_of_subset {T : Type} (le : T -> T -> Prop)
-    {A : Type} (X : A -> Prop) (f : A -> T) (n : T) : Prop :=
+def min_value_of_subset {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (X : A -> Prop) (f : A -> T) (n : T) : Prop :=
   exists a, min_object_of_subset le X f a /\ f a = n
 
-def min_value_of_subset_with_default {T : Type} (le : T -> T -> Prop)
-    {A : Type} (X : A -> Prop) (f : A -> T)
+def min_value_of_subset_with_default {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (X : A -> Prop) (f : A -> T)
     (default : T) (n : T) : Prop :=
   (min_value_of_subset le X f n /\ le n default) \/
   ((forall a, X a -> le default (f a)) /\ n = default)
@@ -748,21 +757,21 @@ scoped macro_rules
 
 end MaxMinNotation
 
-theorem min_object_sound {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (a : A) :
+theorem min_object_sound {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (a : A) :
     min_object_of_subset le P f a ->
     forall b : A, P b -> le (f a) (f b) := by
   intro h b hb
   exact h.2 b hb
 
-theorem min_object_legal {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (a : A) :
+theorem min_object_legal {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (a : A) :
     min_object_of_subset le P f a -> P a := by
   intro h
   exact h.1
 
-theorem min_default_le_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
+theorem min_default_le_default {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
     min_value_of_subset_with_default le P f default n -> le n default := by
   intro h
   rcases h with ⟨_, hle⟩ | ⟨_, hEq⟩
@@ -770,8 +779,8 @@ theorem min_default_le_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · rw [hEq]
     exact TotalOrder.le_refl (le := le) default
 
-private theorem min_object_of_subset_congr_set {T : Type}
-    (le : T -> T -> Prop) {A : Type}
+private theorem min_object_of_subset_congr_set {T : Type u}
+    (le : T -> T -> Prop) {A : Type v}
     {X Y : A -> Prop} (hXY : Sets.equiv X Y) (f : A -> T) (a : A) :
     min_object_of_subset le X f a <-> min_object_of_subset le Y f a := by
   have hXY' := pred_equiv_as_forall hXY
@@ -781,8 +790,8 @@ private theorem min_object_of_subset_congr_set {T : Type}
   · intro h
     exact ⟨(hXY' a).mpr h.1, fun b hb => h.2 b ((hXY' b).mp hb)⟩
 
-instance min_object_of_subset_congr {T : Type} (le : T -> T -> Prop)
-    {A : Type} :
+instance min_object_of_subset_congr {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} :
     Proper (Sets.equiv ==> Eq ==> Eq ==> Iff)
       (min_object_of_subset (T := T) (A := A) le) where
   proper := by
@@ -791,8 +800,8 @@ instance min_object_of_subset_congr {T : Type} (le : T -> T -> Prop)
     subst b
     exact min_object_of_subset_congr_set le hXY f a
 
-instance min_value_of_subset_congr {T : Type} (le : T -> T -> Prop)
-    {A : Type} :
+instance min_value_of_subset_congr {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} :
     Proper (Sets.equiv ==> Eq ==> Eq ==> Iff)
       (min_value_of_subset (T := T) (A := A) le) where
   proper := by
@@ -805,8 +814,8 @@ instance min_value_of_subset_congr {T : Type} (le : T -> T -> Prop)
     · rintro ⟨a, hobj, hEq⟩
       exact ⟨a, (min_object_of_subset_congr_set le hXY f a).mpr hobj, hEq⟩
 
-instance min_value_of_subset_with_default_congr {T : Type} (le : T -> T -> Prop)
-    {A : Type} :
+instance min_value_of_subset_with_default_congr {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} :
     Proper (Sets.equiv ==> Eq ==> Eq ==> Eq ==> Iff)
       (min_value_of_subset_with_default (T := T) (A := A) le) where
   proper := by
@@ -825,8 +834,8 @@ instance min_value_of_subset_with_default_congr {T : Type} (le : T -> T -> Prop)
       · exact Or.inl ⟨((min_value_of_subset_congr le).proper X Y hXY f f rfl n n rfl).mpr hmin, hle⟩
       · exact Or.inr ⟨(fun a ha => hall a ((hXY' a).mp ha)), hEq⟩
 
-theorem min_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (n m : T) :
+theorem min_unique {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f : A -> T) (P : A -> Prop) (n m : T) :
     min_value_of_subset le P f n ->
     min_value_of_subset le P f m ->
     n = m := by
@@ -835,8 +844,8 @@ theorem min_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst m
   exact TotalOrder.le_antisym (le := le) (f a) (f b) (haMin b hbP) (hbMin a haP)
 
-theorem min_default_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (default n m : T) :
+theorem min_default_unique {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f : A -> T) (P : A -> Prop) (default n m : T) :
     min_value_of_subset_with_default le P f default n ->
     min_value_of_subset_with_default le P f default m ->
     n = m := by
@@ -856,8 +865,8 @@ theorem min_default_unique {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · subst n
       exact hmeq.symm
 
-theorem min_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
+theorem min_le {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
     min_value_of_subset le P1 f1 n1 ->
     min_value_of_subset le P2 f2 n2 ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
@@ -868,8 +877,8 @@ theorem min_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   rcases hrel a1 ha1 with ⟨a2', ha2', hle⟩
   exact TotalOrder.le_trans (le := le) (f2 a2) (f2 a2') (f1 a1) (ha2min a2' ha2') hle
 
-theorem min_default_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop)
+theorem min_default_le {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop)
     (default n1 n2 : T) :
     min_value_of_subset_with_default le P1 f1 default n1 ->
     min_value_of_subset_with_default le P2 f2 default n2 ->
@@ -890,8 +899,8 @@ theorem min_default_le {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · subst n2
       exact TotalOrder.le_refl (le := le) default
 
-theorem min_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
+theorem min_eq {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n1 n2 : T) :
     min_value_of_subset le P1 f1 n1 ->
     min_value_of_subset le P2 f2 n2 ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
@@ -902,8 +911,8 @@ theorem min_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     (min_le le f2 f1 P2 P1 n2 n1 h2 h1 h21)
     (min_le le f1 f2 P1 P2 n1 n2 h1 h2 h12)
 
-theorem min_default_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n1 n2 : T) :
+theorem min_default_eq {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n1 n2 : T) :
     min_value_of_subset_with_default le P1 f1 default n1 ->
     min_value_of_subset_with_default le P2 f2 default n2 ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
@@ -914,8 +923,8 @@ theorem min_default_eq {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     (min_default_le le f2 f1 P2 P1 default n2 n1 h2 h1 h21)
     (min_default_le le f1 f2 P1 P2 default n1 n2 h1 h2 h12)
 
-theorem min_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
+theorem min_eq_forward' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
     min_value_of_subset le P1 f1 n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f1 a1) (f2 a2)) ->
@@ -934,16 +943,16 @@ theorem min_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     exact TotalOrder.le_antisym (le := le) (f2 a2) (f1 a) ha2_le_a
       (TotalOrder.le_trans (le := le) (f1 a) (f1 a1) (f2 a2) (haMin a1 ha1) ha1_le_a2)
 
-theorem min_eq_forward {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
+theorem min_eq_forward {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (n : T) :
     min_value_of_subset le P1 f1 n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f1 a1) (f2 a2)) ->
     min_value_of_subset le P2 f2 n :=
   min_eq_forward' le f1 f2 P1 P2 n
 
-theorem min_default_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
+theorem min_default_eq_forward' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
     min_value_of_subset_with_default le P1 f1 default n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f1 a1) (f2 a2)) ->
@@ -956,16 +965,16 @@ theorem min_default_eq_forward' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     rcases h21 a2 ha2 with ⟨a1, ha1, hle⟩
     exact TotalOrder.le_trans (le := le) default (f1 a1) (f2 a2) (hall a1 ha1) hle
 
-theorem min_default_eq_forward {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
+theorem min_default_eq_forward {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (f1 f2 : A -> T) (P1 P2 : A -> Prop) (default n : T) :
     min_value_of_subset_with_default le P1 f1 default n ->
     (forall a1, P1 a1 -> exists a2, P2 a2 /\ le (f2 a2) (f1 a1)) ->
     (forall a2, P2 a2 -> exists a1, P1 a1 /\ le (f1 a1) (f2 a2)) ->
     min_value_of_subset_with_default le P2 f2 default n :=
   min_default_eq_forward' le f1 f2 P1 P2 default n
 
-theorem min_mono_incr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
+theorem min_mono_incr_bind' {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
     min_value_of_subset le P f n ->
     (forall n1 n2, le n1 n2 -> le (g n1) (g n2)) ->
     min_value_of_subset le P (fun a => g (f a)) (g n) := by
@@ -973,8 +982,8 @@ theorem min_mono_incr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst n
   exact ⟨a, ⟨⟨ha, fun b hb => hg (f a) (f b) (haMin b hb)⟩, rfl⟩⟩
 
-theorem min_mono_incr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
+theorem min_mono_incr_bind {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
     min_value_of_subset le P f n ->
     (forall a, g a = h (f a)) ->
     (forall n1 n2, le n1 n2 -> le (h n1) (h n2)) ->
@@ -990,8 +999,8 @@ theorem min_mono_incr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · rw [hgdef a]
     exact hha
 
-theorem min_object_union_left {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
+theorem min_object_union_left {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
     min_object_of_subset le P f a ->
     (forall b, Q b -> le n (f b)) ->
     le (f a) n ->
@@ -1004,8 +1013,8 @@ theorem min_object_union_left {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · exact hP.2 b hbP
     · exact TotalOrder.le_trans (le := le) (f a) n (f b) hn (hQ b hbQ)
 
-theorem min_object_union1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a b : A) (f : A -> T) (P Q : A -> Prop) :
+theorem min_object_union1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a b : A) (f : A -> T) (P Q : A -> Prop) :
     min_object_of_subset le P f a ->
     min_object_of_subset le Q f b ->
     le (f a) (f b) ->
@@ -1013,8 +1022,8 @@ theorem min_object_union1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   intro hP hQ hab
   exact min_object_union_left le a f P Q (f b) hP (fun c hc => hQ.2 c hc) hab
 
-theorem min_object_union_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
+theorem min_object_union_right {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) (P Q : A -> Prop) (n : T) :
     (forall b, P b -> le n (f b)) ->
     min_object_of_subset le Q f a ->
     le (f a) n ->
@@ -1027,8 +1036,8 @@ theorem min_object_union_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · exact TotalOrder.le_trans (le := le) (f a) n (f b) hn (hP b hbP)
     · exact hQ.2 b hbQ
 
-theorem min_object_union2 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a b : A) (f : A -> T) (P Q : A -> Prop) :
+theorem min_object_union2 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a b : A) (f : A -> T) (P Q : A -> Prop) :
     min_object_of_subset le P f a ->
     min_object_of_subset le Q f b ->
     le (f b) (f a) ->
@@ -1036,8 +1045,8 @@ theorem min_object_union2 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   intro hP hQ hba
   exact min_object_union_right le b f P Q (f a) (fun c hc => hP.2 c hc) hQ hba
 
-theorem min_object_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a b : A) (f : A -> T) (P Q : A -> Prop) :
+theorem min_object_union {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a b : A) (f : A -> T) (P Q : A -> Prop) :
     min_object_of_subset le P f a ->
     min_object_of_subset le Q f b ->
     min_object_of_subset le (Sets.union P Q) f a \/
@@ -1047,8 +1056,8 @@ theorem min_object_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   | inl hab => exact Or.inl (min_object_union1 le a b f P Q hP hQ hab)
   | inr hba => exact Or.inr (min_object_union2 le a b f P Q hP hQ hba)
 
-theorem min_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q : A -> Prop) :
+theorem min_union' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q : A -> Prop) :
     min_value_of_subset le P f n ->
     min_value_of_subset le Q f m ->
     min_value_of_subset le (Sets.union P Q) f (le_min le n m) := by
@@ -1063,8 +1072,8 @@ theorem min_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       rw [min_l le (f a) (f b) hba]
       exact ⟨b, ⟨min_object_union2 le a b f P Q hPa hQb hba, rfl⟩⟩
 
-theorem min_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q R : A -> Prop) :
+theorem min_union {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q R : A -> Prop) :
     min_value_of_subset le P f n ->
     min_value_of_subset le Q f m ->
     (forall a, P a \/ Q a <-> R a) ->
@@ -1077,8 +1086,8 @@ theorem min_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro a ha
     exact ⟨a, (union_mem_iff P Q a).mpr ((hR a).mpr ha), TotalOrder.le_refl (le := le) (f a)⟩
 
-theorem min_default_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q : A -> Prop) (default : T) :
+theorem min_default_union' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q : A -> Prop) (default : T) :
     min_value_of_subset_with_default le P f default n ->
     min_value_of_subset_with_default le Q f default m ->
     min_value_of_subset_with_default le (Sets.union P Q) f default (le_min le n m) := by
@@ -1117,8 +1126,8 @@ theorem min_default_union' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       · exact hPall a haP
       · exact hQall a haQ
 
-theorem min_default_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q R : A -> Prop) (default : T) :
+theorem min_default_union {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (f : A -> T) (P Q R : A -> Prop) (default : T) :
     min_value_of_subset_with_default le P f default n ->
     min_value_of_subset_with_default le Q f default m ->
     (forall a, P a \/ Q a <-> R a) ->
@@ -1131,8 +1140,8 @@ theorem min_default_union {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro a ha
     exact ⟨a, (union_mem_iff P Q a).mpr ((hR a).mpr ha), TotalOrder.le_refl (le := le) (f a)⟩
 
-theorem min_object_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) :
+theorem min_object_1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) :
     min_object_of_subset le (Sets.singleton a) f a := by
   constructor
   · exact rfl
@@ -1141,8 +1150,8 @@ theorem min_object_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     subst b
     exact TotalOrder.le_refl (le := le) (f a)
 
-theorem min_empty {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) :
+theorem min_empty {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) :
     Sets.equiv (min_value_of_subset le (Sets.empty : A -> Prop) f)
       (Sets.empty : T -> Prop) := by
   apply pred_equiv_intro
@@ -1153,13 +1162,13 @@ theorem min_empty {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro h
     exact False.elim ((empty_false n).mp h)
 
-theorem min_1' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) :
+theorem min_1' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) :
     min_value_of_subset le (Sets.singleton a) f (f a) :=
   ⟨a, ⟨min_object_1 le a f, rfl⟩⟩
 
-theorem min_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (P : A -> Prop) (f : A -> T) :
+theorem min_1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (P : A -> Prop) (f : A -> T) :
     (forall a0, P a0 <-> a = a0) ->
     min_value_of_subset le P f (f a) := by
   intro hP
@@ -1171,8 +1180,8 @@ theorem min_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     subst b
     exact TotalOrder.le_refl (le := le) (f a)
 
-theorem min_singleton {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) :
+theorem min_singleton {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) :
     Sets.equiv (min_value_of_subset le (Sets.singleton a) f) (Sets.singleton (f a)) := by
   apply pred_equiv_intro
   intro n
@@ -1186,8 +1195,8 @@ theorem min_singleton {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     rw [← hEq]
     exact min_1' le a f
 
-theorem min_default_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (a : A) (f : A -> T) (default : T) :
+theorem min_default_1 {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (a : A) (f : A -> T) (default : T) :
     min_value_of_subset_with_default le (Sets.singleton a) f default
       (le_min le (f a) default) := by
   cases TotalOrder.le_total (le := le) (f a) default with
@@ -1202,15 +1211,15 @@ theorem min_default_1 {T : Type} (le : T -> T -> Prop) [TotalOrder le]
       subst b
       exact h
 
-theorem min_union_1_right' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (a : A) (f : A -> T) (P : A -> Prop) :
+theorem min_union_1_right' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n : T) (a : A) (f : A -> T) (P : A -> Prop) :
     min_value_of_subset le P f n ->
     min_value_of_subset le (Sets.union P (Sets.singleton a)) f (le_min le n (f a)) := by
   intro h
   exact min_union' le n (f a) f P (Sets.singleton a) h (min_1' le a f)
 
-theorem min_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) :
+theorem min_union_1_right {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) :
     min_value_of_subset le P f n ->
     m = f a ->
     (forall b, Q b <-> P b \/ a = b) ->
@@ -1229,8 +1238,8 @@ theorem min_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     · exact ⟨b, union_right ((singleton_eq a b).mpr hbS),
         TotalOrder.le_refl (le := le) (f b)⟩
 
-theorem min_default_union_1_right' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (a : A) (f : A -> T) (P : A -> Prop) (default : T) :
+theorem min_default_union_1_right' {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n : T) (a : A) (f : A -> T) (P : A -> Prop) (default : T) :
     min_value_of_subset_with_default le P f default n ->
     min_value_of_subset_with_default le (Sets.union P (Sets.singleton a)) f default
       (le_min le n (f a)) := by
@@ -1247,8 +1256,8 @@ theorem min_default_union_1_right' {T : Type} (le : T -> T -> Prop) [TotalOrder 
   exact min_default_union' le n (le_min le (f a) default) f P (Sets.singleton a) default
     h (min_default_1 le a f default)
 
-theorem min_default_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) (default : T) :
+theorem min_default_union_1_right {T : Type u} (le : T -> T -> Prop) [TotalOrder le]
+    {A : Type v} (n m : T) (a : A) (f : A -> T) (P Q : A -> Prop) (default : T) :
     min_value_of_subset_with_default le P f default n ->
     m = f a ->
     (forall b, Q b <-> P b \/ a = b) ->
@@ -1268,8 +1277,8 @@ theorem min_default_union_1_right {T : Type} (le : T -> T -> Prop) [TotalOrder l
     · exact ⟨b, union_right ((singleton_eq a b).mpr hbS),
         TotalOrder.le_refl (le := le) (f b)⟩
 
-theorem min_default_default_inv {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
+theorem min_default_default_inv {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (n : T) (f : A -> T) (P : A -> Prop) (default : T) :
     min_value_of_subset_with_default le P f default n ->
     Sets.equiv P (Sets.empty : A -> Prop) ->
     n = default := by
@@ -1280,8 +1289,8 @@ theorem min_default_default_inv {T : Type} (le : T -> T -> Prop) [TotalOrder le]
     exact False.elim ((hEmpty' a).mp ha)
   · exact hEq
 
-theorem min_default_default' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (default : T) :
+theorem min_default_default' {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (default : T) :
     Sets.equiv P (Sets.empty : A -> Prop) ->
     min_value_of_subset_with_default le P f default default := by
   intro hEmpty
@@ -1290,8 +1299,8 @@ theorem min_default_default' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   intro a ha
   exact False.elim ((hEmpty' a).mp ha)
 
-theorem min_default_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (P : A -> Prop) (default : T) :
+theorem min_default_default {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (P : A -> Prop) (default : T) :
     (forall a, ¬ P a) ->
     min_value_of_subset_with_default le P f default default := by
   intro h
@@ -1304,8 +1313,8 @@ theorem min_default_default {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · intro hf
     exact False.elim hf
 
-theorem max_mono_decr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
+theorem max_mono_decr_bind' {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
     max_value_of_subset le P f n ->
     (forall n1 n2, le n1 n2 -> le (g n2) (g n1)) ->
     min_value_of_subset le P (fun a => g (f a)) (g n) := by
@@ -1313,8 +1322,8 @@ theorem max_mono_decr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst n
   exact ⟨a, ⟨⟨ha, fun b hb => hg (f b) (f a) (haMax b hb)⟩, rfl⟩⟩
 
-theorem max_mono_decr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
+theorem max_mono_decr_bind {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
     max_value_of_subset le P f n ->
     (forall a, g a = h (f a)) ->
     (forall n1 n2, le n1 n2 -> le (h n2) (h n1)) ->
@@ -1330,8 +1339,8 @@ theorem max_mono_decr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · rw [hgdef a]
     exact hha
 
-theorem min_mono_decr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
+theorem min_mono_decr_bind' {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (f : A -> T) (g : T -> T) (P : A -> Prop) (n : T) :
     min_value_of_subset le P f n ->
     (forall n1 n2, le n1 n2 -> le (g n2) (g n1)) ->
     max_value_of_subset le P (fun a => g (f a)) (g n) := by
@@ -1339,8 +1348,8 @@ theorem min_mono_decr_bind' {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst n
   exact ⟨a, ⟨⟨ha, fun b hb => hg (f a) (f b) (haMin b hb)⟩, rfl⟩⟩
 
-theorem min_mono_decr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
+theorem min_mono_decr_bind {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (h : T -> T) (f g : A -> T) (P : A -> Prop) (n m : T) :
     min_value_of_subset le P f n ->
     (forall a, g a = h (f a)) ->
     (forall n1 n2, le n1 n2 -> le (h n2) (h n1)) ->
@@ -1356,8 +1365,8 @@ theorem min_mono_decr_bind {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   · rw [hgdef a]
     exact hha
 
-theorem min_exists_union_l {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q : A -> Prop) :
+theorem min_exists_union_l {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (n m : T) (f : A -> T) (P Q : A -> Prop) :
     (exists a, P a /\ f a = n) ->
     min_value_of_subset le (Sets.union P Q) f m ->
     le m n := by
@@ -1366,8 +1375,8 @@ theorem min_exists_union_l {T : Type} (le : T -> T -> Prop) [TotalOrder le]
   subst m
   exact hbMin a (union_left haP)
 
-theorem min_exists_union_r {T : Type} (le : T -> T -> Prop) [TotalOrder le]
-    {A : Type} (n m : T) (f : A -> T) (P Q : A -> Prop) :
+theorem min_exists_union_r {T : Type u} (le : T -> T -> Prop)
+    {A : Type v} (n m : T) (f : A -> T) (P Q : A -> Prop) :
     (exists a, Q a /\ f a = n) ->
     min_value_of_subset le (Sets.union P Q) f m ->
     le m n := by

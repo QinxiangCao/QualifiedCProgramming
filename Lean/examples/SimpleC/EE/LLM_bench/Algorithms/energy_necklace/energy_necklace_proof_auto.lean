@@ -127,6 +127,12 @@ theorem proof_of_energyNecklace_safety_wit_44 : SimpleC.EE.LLM_bench.Algorithms.
 theorem proof_of_energyNecklace_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal.energyNecklace_safety_wit_45 := by
   sorry
 
+theorem proof_of_energyNecklace_entail_wit_13 : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal.energyNecklace_entail_wit_13 := by
+  sorry
+
+theorem proof_of_energyNecklace_entail_wit_21 : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal.energyNecklace_entail_wit_21 := by
+  sorry
+
 theorem proof_of_energyNecklace_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal.energyNecklace_return_wit_1 := by
   sorry
 

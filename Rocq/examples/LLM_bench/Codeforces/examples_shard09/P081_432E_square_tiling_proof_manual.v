@@ -42,7 +42,7 @@ Lemma proof_of_conflicts_return_wit_1_split_goal_1 : conflicts_return_wit_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NeighborConflict.
-  destruct (Z.eq_dec left_override_pre 0); simpl in *; intuition nia.
+  destruct (Z.eq_dec left_override 0); simpl in *; intuition nia.
 Qed.
 
 Lemma proof_of_conflicts_return_wit_1 : conflicts_return_wit_1.
@@ -56,10 +56,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hsigned :
       signed_last_nbits
-        (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+        (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { assert (Hbounds :
-        0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+        0 <= i * m + j - 1 < Zlength flat).
     { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
       nia. }
     match goal with Hcanonical : CanonicalGrid flat |- _ =>
@@ -85,7 +85,7 @@ Lemma proof_of_conflicts_return_wit_3_split_goal_1 : conflicts_return_wit_3_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NeighborConflict.
-  destruct (Z.eq_dec left_override_pre 0); simpl in *; intuition nia.
+  destruct (Z.eq_dec left_override 0); simpl in *; intuition nia.
 Qed.
 
 Lemma proof_of_conflicts_return_wit_3 : conflicts_return_wit_3.
@@ -99,10 +99,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hsigned :
       signed_last_nbits
-        (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+        (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { assert (Hbounds :
-        0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+        0 <= i * m + j - 1 < Zlength flat).
     { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
       nia. }
     match goal with Hcanonical : CanonicalGrid flat |- _ =>
@@ -128,7 +128,7 @@ Lemma proof_of_conflicts_return_wit_5_split_goal_1 : conflicts_return_wit_5_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NeighborConflict.
-  destruct (Z.eq_dec left_override_pre 0); simpl in *; intuition nia.
+  destruct (Z.eq_dec left_override 0); simpl in *; intuition nia.
 Qed.
 
 Lemma proof_of_conflicts_return_wit_5 : conflicts_return_wit_5.
@@ -142,10 +142,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hsigned :
       signed_last_nbits
-        (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+        (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { assert (Hbounds :
-        0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+        0 <= i * m + j - 1 < Zlength flat).
     { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
       nia. }
     match goal with Hcanonical : CanonicalGrid flat |- _ =>
@@ -171,7 +171,7 @@ Lemma proof_of_conflicts_return_wit_7_split_goal_1 : conflicts_return_wit_7_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NeighborConflict.
-  destruct (Z.eq_dec left_override_pre 0); simpl in *; intuition nia.
+  destruct (Z.eq_dec left_override 0); simpl in *; intuition nia.
 Qed.
 
 Lemma proof_of_conflicts_return_wit_7 : conflicts_return_wit_7.
@@ -185,10 +185,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hsigned :
       signed_last_nbits
-        (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+        (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { assert (Hbounds :
-        0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+        0 <= i * m + j - 1 < Zlength flat).
     { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
       nia. }
     match goal with Hcanonical : CanonicalGrid flat |- _ =>
@@ -214,7 +214,7 @@ Lemma proof_of_conflicts_return_wit_9_split_goal_1 : conflicts_return_wit_9_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NeighborConflict.
-  destruct (Z.eq_dec left_override_pre 0); simpl in *; intuition nia.
+  destruct (Z.eq_dec left_override 0); simpl in *; intuition nia.
 Qed.
 
 Lemma proof_of_conflicts_return_wit_9 : conflicts_return_wit_9.
@@ -228,10 +228,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hsigned :
       signed_last_nbits
-        (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+        (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { assert (Hbounds :
-        0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+        0 <= i * m + j - 1 < Zlength flat).
     { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
       nia. }
     match goal with Hcanonical : CanonicalGrid flat |- _ =>
@@ -257,7 +257,7 @@ Lemma proof_of_conflicts_return_wit_11_split_goal_1 : conflicts_return_wit_11_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NeighborConflict.
-  destruct (Z.eq_dec left_override_pre 0); simpl in *; intuition nia.
+  destruct (Z.eq_dec left_override 0); simpl in *; intuition nia.
 Qed.
 
 Lemma proof_of_conflicts_return_wit_11 : conflicts_return_wit_11.
@@ -278,7 +278,7 @@ Proof.
          [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -308,7 +308,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -336,7 +336,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -364,7 +364,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -392,7 +392,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -420,7 +420,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -448,7 +448,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -476,7 +476,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -504,7 +504,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -532,7 +532,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -560,7 +560,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -588,7 +588,7 @@ Proof.
        [[Hj Hleft] | [Hj0 Hover]]]]].
   all: try lia.
   all: try congruence.
-  all: try (destruct (Z.eq_dec left_override_pre 0) as [Hoverride | Hoverride];
+  all: try (destruct (Z.eq_dec left_override 0) as [Hoverride | Hoverride];
             subst; simpl in *; try lia; try congruence).
   all: try match goal with
        | Hneq : signed_last_nbits ?x 8 <> ?x |- False =>
@@ -737,7 +737,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -752,15 +752,15 @@ Lemma proof_of_conflicts_return_wit_34_split_goal_1 : conflicts_return_wit_34_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -785,7 +785,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -800,15 +800,15 @@ Lemma proof_of_conflicts_return_wit_36_split_goal_1 : conflicts_return_wit_36_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -833,7 +833,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -848,15 +848,15 @@ Lemma proof_of_conflicts_return_wit_38_split_goal_1 : conflicts_return_wit_38_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -881,7 +881,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -896,15 +896,15 @@ Lemma proof_of_conflicts_return_wit_40_split_goal_1 : conflicts_return_wit_40_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -929,7 +929,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -944,15 +944,15 @@ Lemma proof_of_conflicts_return_wit_42_split_goal_1 : conflicts_return_wit_42_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -977,7 +977,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -992,15 +992,15 @@ Lemma proof_of_conflicts_return_wit_44_split_goal_1 : conflicts_return_wit_44_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -1025,7 +1025,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -1040,15 +1040,15 @@ Lemma proof_of_conflicts_return_wit_46_split_goal_1 : conflicts_return_wit_46_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -1073,7 +1073,7 @@ Proof.
   unfold NeighborConflict.
   right; right; right; left.
   split; [lia |].
-  destruct (Z.eq_dec c_pre 0) as [Hzero | Hnonzero].
+  destruct (Z.eq_dec c 0) as [Hzero | Hnonzero].
   - lia.
   - reflexivity.
 Qed.
@@ -1088,15 +1088,15 @@ Lemma proof_of_conflicts_return_wit_48_split_goal_1 : conflicts_return_wit_48_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hbounds :
-      0 <= i_pre * m_pre + j_pre - 1 < Zlength flat).
+      0 <= i * m + j - 1 < Zlength flat).
   { match goal with Hlength : Zlength flat = _ |- _ => rewrite Hlength end.
     nia. }
   match goal with Hcanonical : CanonicalGrid flat |- _ =>
     specialize (Hcanonical _ Hbounds)
   end.
   assert (Hsigned :
-      signed_last_nbits (Znth (i_pre * m_pre + j_pre - 1) flat 0) 8 =
-      Znth (i_pre * m_pre + j_pre - 1) flat 0).
+      signed_last_nbits (Znth (i * m + j - 1) flat 0) 8 =
+      Znth (i * m + j - 1) flat 0).
   { match goal with
     | Hcanonical : _ = 0 \/ _ |- _ =>
         destruct Hcanonical as [Hzero | Hrange]
@@ -1249,7 +1249,7 @@ Lemma proof_of_cell_colour_return_wit_1_split_goal_1 : cell_colour_return_wit_1_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (neighbor_conflict_five_colour_choice__colour_selection
-    flat n_pre m_pre i_pre j_pre left_override_pre)
+    flat n m i j left_override)
     as (color & Hcolor & Hfree).
   exfalso.
   apply Hfree.
@@ -1339,22 +1339,22 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold EmptySquarePrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off ((r - i_pre) * s_pre + (q - j_pre)))
+  destruct (Z_lt_ge_dec off ((r - i) * s + (q - j)))
     as [Hold | Hnew].
   - apply PreH23. nia.
-  - assert (off = (r - i_pre) * s_pre + (q - j_pre)) by nia.
+  - assert (off = (r - i) * s + (q - j)) by nia.
     subst off.
-    replace (((r - i_pre) * s_pre + (q - j_pre)) / s_pre)
-      with (r - i_pre).
+    replace (((r - i) * s + (q - j)) / s)
+      with (r - i).
     2: { rewrite Z.div_add_l by lia.
          rewrite Z.div_small by lia.
          lia. }
-    replace (((r - i_pre) * s_pre + (q - j_pre)) mod s_pre)
-      with (q - j_pre).
+    replace (((r - i) * s + (q - j)) mod s)
+      with (q - j).
     2: { rewrite Z.add_comm, Z.mod_add, Z.mod_small by lia.
          reflexivity. }
-    replace ((i_pre + (r - i_pre)) * m_pre +
-             (j_pre + (q - j_pre))) with (r * m_pre + q) by lia.
+    replace ((i + (r - i)) * m +
+             (j + (q - j))) with (r * m + q) by lia.
     exact PreH24.
 Qed.
 
@@ -1401,8 +1401,8 @@ Proof.
   - apply Z.add_nonneg_nonneg.
     + apply Z.mul_nonneg_nonneg; lia.
     + lia.
-  - transitivity (i_pre * m_pre).
-    + replace (i_pre * m_pre) with ((i_pre - 1) * m_pre + m_pre) by ring.
+  - transitivity (i * m).
+    + replace (i * m) with ((i - 1) * m + m) by ring.
       lia.
     + apply Z.mul_lt_mono_pos_r; lia.
 Qed.
@@ -1421,12 +1421,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold HorizontalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (q - j_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (q - j)) as [Hold | Hnew].
   - apply PreH26. lia.
-  - assert (off = q - j_pre) by lia.
+  - assert (off = q - j) by lia.
     subst off.
     split; intro Hboundary.
-    + replace (j_pre + (q - j_pre)) with q by lia.
+    + replace (j + (q - j)) with q by lia.
       exact PreH2.
     + lia.
 Qed.
@@ -1449,9 +1449,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold HorizontalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (q - j_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (q - j)) as [Hold | Hnew].
   - apply PreH25. lia.
-  - assert (off = q - j_pre) by lia.
+  - assert (off = q - j) by lia.
     subst off.
     split; intro Hboundary; lia.
 Qed.
@@ -1467,13 +1467,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold HorizontalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (q - j_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (q - j)) as [Hold | Hnew].
   - apply PreH26. lia.
-  - assert (off = q - j_pre) by lia.
+  - assert (off = q - j) by lia.
     subst off.
     split; intro Hboundary.
     + lia.
-    + replace (j_pre + (q - j_pre)) with q by lia.
+    + replace (j + (q - j)) with q by lia.
       exact PreH1.
 Qed.
 
@@ -1495,14 +1495,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold HorizontalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (q - j_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (q - j)) as [Hold | Hnew].
   - apply PreH27. lia.
-  - assert (off = q - j_pre) by lia.
+  - assert (off = q - j) by lia.
     subst off.
     split; intro Hboundary.
-    + replace (j_pre + (q - j_pre)) with q by lia.
+    + replace (j + (q - j)) with q by lia.
       exact PreH3.
-    + replace (j_pre + (q - j_pre)) with q by lia.
+    + replace (j + (q - j)) with q by lia.
       exact PreH1.
 Qed.
 
@@ -1513,9 +1513,9 @@ Proof.
   - apply Z.add_nonneg_nonneg.
     + apply Z.mul_nonneg_nonneg; lia.
     + lia.
-  - apply Z.lt_le_trans with (m := (i_pre + s_pre + 1) * m_pre).
-    + replace ((i_pre + s_pre + 1) * m_pre) with
-        ((i_pre + s_pre) * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (i + s + 1) * m).
+    + replace ((i + s + 1) * m) with
+        ((i + s) * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1554,12 +1554,12 @@ Lemma proof_of_can_place_entail_wit_7_split_goal_3 : can_place_entail_wit_7_spli
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= i_pre * m_pre) by
+  - assert (Hprod : 0 <= i * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (i_pre + 1) * m_pre).
-    + replace ((i_pre + 1) * m_pre) with
-        (i_pre * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (i + 1) * m).
+    + replace ((i + 1) * m) with
+        (i * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1568,12 +1568,12 @@ Lemma proof_of_can_place_entail_wit_7_split_goal_4 : can_place_entail_wit_7_spli
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= i_pre * m_pre) by
+  - assert (Hprod : 0 <= i * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (i_pre + 1) * m_pre).
-    + replace ((i_pre + 1) * m_pre) with
-        (i_pre * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (i + 1) * m).
+    + replace ((i + 1) * m) with
+        (i * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1592,12 +1592,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold VerticalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (r - i_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (r - i)) as [Hold | Hnew].
   - apply PreH27. lia.
-  - assert (off = r - i_pre) by lia.
+  - assert (off = r - i) by lia.
     subst off.
     split; intro Hboundary.
-    + replace (i_pre + (r - i_pre)) with r by lia.
+    + replace (i + (r - i)) with r by lia.
       exact PreH2.
     + lia.
 Qed.
@@ -1606,12 +1606,12 @@ Lemma proof_of_can_place_entail_wit_8_1_split_goal_2 : can_place_entail_wit_8_1_
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= (r + 1) * m_pre) by
+  - assert (Hprod : 0 <= (r + 1) * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (r + 2) * m_pre).
-    + replace ((r + 2) * m_pre) with
-        ((r + 1) * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (r + 2) * m).
+    + replace ((r + 2) * m) with
+        ((r + 1) * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1628,9 +1628,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold VerticalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (r - i_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (r - i)) as [Hold | Hnew].
   - apply PreH26. lia.
-  - assert (off = r - i_pre) by lia.
+  - assert (off = r - i) by lia.
     subst off.
     split; intro Hboundary; lia.
 Qed.
@@ -1646,13 +1646,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold VerticalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (r - i_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (r - i)) as [Hold | Hnew].
   - apply PreH27. lia.
-  - assert (off = r - i_pre) by lia.
+  - assert (off = r - i) by lia.
     subst off.
     split; intro Hboundary.
     + lia.
-    + replace (i_pre + (r - i_pre)) with r by lia.
+    + replace (i + (r - i)) with r by lia.
       exact PreH1.
 Qed.
 
@@ -1660,12 +1660,12 @@ Lemma proof_of_can_place_entail_wit_8_3_split_goal_2 : can_place_entail_wit_8_3_
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= (r + 1) * m_pre) by
+  - assert (Hprod : 0 <= (r + 1) * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (r + 2) * m_pre).
-    + replace ((r + 2) * m_pre) with
-        ((r + 1) * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (r + 2) * m).
+    + replace ((r + 2) * m) with
+        ((r + 1) * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1682,14 +1682,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold VerticalBoundaryClearPrefix in *.
   intros off Hoff.
-  destruct (Z_lt_ge_dec off (r - i_pre)) as [Hold | Hnew].
+  destruct (Z_lt_ge_dec off (r - i)) as [Hold | Hnew].
   - apply PreH28. lia.
-  - assert (off = r - i_pre) by lia.
+  - assert (off = r - i) by lia.
     subst off.
     split; intro Hboundary.
-    + replace (i_pre + (r - i_pre)) with r by lia.
+    + replace (i + (r - i)) with r by lia.
       exact PreH3.
-    + replace (i_pre + (r - i_pre)) with r by lia.
+    + replace (i + (r - i)) with r by lia.
       exact PreH1.
 Qed.
 
@@ -1697,12 +1697,12 @@ Lemma proof_of_can_place_entail_wit_8_4_split_goal_2 : can_place_entail_wit_8_4_
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= (r + 1) * m_pre) by
+  - assert (Hprod : 0 <= (r + 1) * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (r + 2) * m_pre).
-    + replace ((r + 2) * m_pre) with
-        ((r + 1) * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (r + 2) * m).
+    + replace ((r + 2) * m) with
+        ((r + 1) * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1711,12 +1711,12 @@ Lemma proof_of_can_place_entail_wit_8_4_split_goal_3 : can_place_entail_wit_8_4_
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= (r + 1) * m_pre) by
+  - assert (Hprod : 0 <= (r + 1) * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (r + 2) * m_pre).
-    + replace ((r + 2) * m_pre) with
-        ((r + 1) * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (r + 2) * m).
+    + replace ((r + 2) * m) with
+        ((r + 1) * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -1738,29 +1738,29 @@ Proof.
   split; [exact PreH15 |].
   split.
   - intros row column Hrow Hcolumn.
-    specialize (PreH22 ((row - i_pre) * s_pre + (column - j_pre))).
+    specialize (PreH22 ((row - i) * s + (column - j))).
     assert (Hoff :
-      0 <= (row - i_pre) * s_pre + (column - j_pre) <
-        s_pre * s_pre) by nia.
+      0 <= (row - i) * s + (column - j) <
+        s * s) by nia.
     specialize (PreH22 Hoff).
-    replace ((row - i_pre) * s_pre + (column - j_pre))
-      with ((column - j_pre) + (row - i_pre) * s_pre) in PreH22 by ring.
+    replace ((row - i) * s + (column - j))
+      with ((column - j) + (row - i) * s) in PreH22 by ring.
     rewrite Z.div_add in PreH22 by lia.
     rewrite Z.div_small in PreH22 by lia.
     rewrite Z.mod_add in PreH22 by lia.
     rewrite Z.mod_small in PreH22 by lia.
-    replace (i_pre + (0 + (row - i_pre))) with row in PreH22 by ring.
-    replace (j_pre + (column - j_pre)) with column in PreH22 by ring.
+    replace (i + (0 + (row - i))) with row in PreH22 by ring.
+    replace (j + (column - j)) with column in PreH22 by ring.
     exact PreH22.
   - split.
     + intros column Hcolumn.
-      specialize (PreH23 (column - j_pre)).
-      replace (j_pre + (column - j_pre)) with column in PreH23 by ring.
+      specialize (PreH23 (column - j)).
+      replace (j + (column - j)) with column in PreH23 by ring.
       apply PreH23.
       lia.
     + intros row Hrow.
-      specialize (PreH24 (row - i_pre)).
-      replace (i_pre + (row - i_pre)) with row in PreH24 by ring.
+      specialize (PreH24 (row - i)).
+      replace (i + (row - i)) with row in PreH24 by ring.
       apply PreH24.
       lia.
 Qed.
@@ -1956,14 +1956,14 @@ Proof.
       CharArray.full_shape x n
       |-- EX l : list Z, CharArray.full x n l).
   {
-    intros x n.
+    intros x arr_size.
     unfold CharArray.full_shape, CharArray.full,
       store_undef_array, store_array.
     apply Hshape_rec.
   }
-  sep_apply_l_atomic (Hshape_full g_pre (n_pre * m_pre)).
+  sep_apply_l_atomic (Hshape_full g (n * m)).
   Intros flat.
-  prop_apply_p (CharArray.full_Zlength g_pre (n_pre * m_pre) flat).
+  prop_apply_p (CharArray.full_Zlength g (n * m) flat).
   Intros_p Hflat_length.
   Exists flat.
   split_pure_spatial.
@@ -1975,14 +1975,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i * m_pre + 0) with (i * m_pre) by lia.
+  replace (i * m + 0) with (i * m) by lia.
   exact PreH9.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace (i * m_pre + 0) with (i * m_pre) by lia.
+  replace (i * m + 0) with (i * m) by lia.
   split.
   - apply Z.mul_nonneg_nonneg; lia.
   - apply Z.mul_lt_mono_pos_r; lia.
@@ -1998,7 +1998,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace ((i + 1) * m_pre) with (i * m_pre + j) by nia.
+  replace ((i + 1) * m) with (i * m + j) by nia.
   exact PreH12.
 Qed.
 
@@ -2013,7 +2013,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold ZeroPrefix in *.
   intros k Hk.
-  destruct (Z.eq_dec k (i * m_pre + j)) as [Heq | Hneq].
+  destruct (Z.eq_dec k (i * m + j)) as [Heq | Hneq].
   - subst k.
     rewrite Znth_replace_Znth_Same by lia.
     reflexivity.
@@ -2035,11 +2035,11 @@ Lemma proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= i * m_pre) by
+  - assert (Hprod : 0 <= i * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (i + 1) * m_pre).
-    + replace ((i + 1) * m_pre) with (i * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (i + 1) * m).
+    + replace ((i + 1) * m) with (i * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -2055,10 +2055,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (0 * m_pre) with 0 by lia.
+  replace (0 * m) with 0 by lia.
   apply GreedyTrace_zero.
   - exact PreH8.
-  - replace (n_pre * m_pre) with (i * m_pre) by nia.
+  - replace (n * m) with (i * m) by nia.
     exact PreH9.
 Qed.
 
@@ -2069,7 +2069,7 @@ Proof.
   intros k Hk.
   left.
   apply PreH9.
-  replace (i * m_pre) with (n_pre * m_pre) by nia.
+  replace (i * m) with (n * m) by nia.
   rewrite <- PreH8.
   exact Hk.
 Qed.
@@ -2084,14 +2084,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i * m_pre + 0) with (i * m_pre) by lia.
+  replace (i * m + 0) with (i * m) by lia.
   exact PreH10.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace (i * m_pre + 0) with (i * m_pre) by lia.
+  replace (i * m + 0) with (i * m) by lia.
   split.
   - apply Z.mul_nonneg_nonneg; lia.
   - apply Z.mul_lt_mono_pos_r; lia.
@@ -2111,7 +2111,7 @@ Proof.
   eapply GreedyTrace_skip.
   - exact PreH13.
   - split; assumption.
-  - specialize (PreH12 (i * m_pre + j)).
+  - specialize (PreH12 (i * m + j)).
     destruct (PreH12 ltac:(lia)) as [Hzero | Hcolor].
     + contradiction.
     + exact Hcolor.
@@ -2127,13 +2127,13 @@ Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (five_colour_neighbour_available__solver_colour_search
-    grid_2 n_pre m_pre i j PreH2 PreH4
+    grid n m i j PreH2 PreH4
     ltac:(lia) ltac:(lia) PreH14) as [available [[Havlo Havhi] Hplace]].
-  assert (Hnone : NoPlaceableColorBelow grid_2 n_pre m_pre i j 65).
+  assert (Hnone : NoPlaceableColorBelow grid n m i j 65).
   { unfold NoPlaceableColorBelow.
     intros color Hcolor.
     lia. }
-  Exists available grid_2.
+  Exists grid available.
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -2146,7 +2146,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (proj1
     (can_place_one_iff_legal_color__solver_colour_search
-       grid_2 n_pre m_pre i j t PreH5 PreH7
+       grid n m i j t PreH5 PreH7
        ltac:(lia) ltac:(lia) PreH18 ltac:(lia)) PreH2) as Hlegal.
   split; [exact Hlegal |].
   unfold NoPlaceableColorBelow in PreH20.
@@ -2154,7 +2154,7 @@ Proof.
   apply (PreH20 d Hd).
   apply (proj2
     (can_place_one_iff_legal_color__solver_colour_search
-       grid_2 n_pre m_pre i j d PreH5 PreH7
+       grid n m i j d PreH5 PreH7
        ltac:(lia) ltac:(lia) PreH18 ltac:(lia))).
   exact Hlegal_d.
 Qed.
@@ -2179,7 +2179,7 @@ Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hnone_next :
-      NoPlaceableColorBelow grid_2 n_pre m_pre i j (t + 1)).
+      NoPlaceableColorBelow grid n m i j (t + 1)).
   { unfold NoPlaceableColorBelow in *.
     intros color Hcolor.
     destruct (Z_lt_ge_dec color t) as [Hlt | Hge].
@@ -2187,7 +2187,7 @@ Proof.
     - assert (color = t) by lia.
       subst color.
       exact PreH2. }
-  Exists available_2 grid_2.
+  Exists grid available.
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -2326,7 +2326,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_20_colour_found : solver_entail_wit_20_colour_found.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists current_2 before_2.
+  Exists before current.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial;
@@ -2338,7 +2338,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_21_colour_found : solver_entail_wit_21_colour_found.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists current_2 before_2.
+  Exists before current.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial;
@@ -2352,9 +2352,9 @@ Lemma proof_of_solver_entail_wit_22_colour_found : solver_entail_wit_22_colour_f
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hindex :
-      0 <= r * m_pre + q < Zlength current_2).
+      0 <= r * m + q < Zlength current).
   { rewrite PreH21. apply PreH19. exact PreH1. }
-  Exists (replace_Znth (r * m_pre + q) c current_2) before_2.
+  Exists before (replace_Znth (r * m + q) c current).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial;
@@ -2367,7 +2367,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_23_split_goal_1 : solver_entail_wit_23_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace ((i + 1) * m_pre) with (i * m_pre + j) by lia.
+  replace ((i + 1) * m) with (i * m + j) by lia.
   exact PreH13.
 Qed.
 
@@ -2380,7 +2380,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_24_colour_found_split_goal_1 : solver_entail_wit_24_colour_found_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i * m_pre + (j + 1)) with ((i * m_pre + j) + 1) by lia.
+  replace (i * m + (j + 1)) with ((i * m + j) + 1) by lia.
   eapply GreedyTrace_place with
       (before := before) (i := i) (j := j)
       (color := c) (side := size).
@@ -2398,11 +2398,11 @@ Lemma proof_of_solver_entail_wit_24_colour_found_split_goal_2 : solver_entail_wi
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= i * m_pre) by
+  - assert (Hprod : 0 <= i * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (i + 1) * m_pre).
-    + replace ((i + 1) * m_pre) with (i * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (i + 1) * m).
+    + replace ((i + 1) * m) with (i * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -2417,7 +2417,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_25_split_goal_1 : solver_entail_wit_25_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i * m_pre + (j + 1)) with ((i * m_pre + j) + 1) by lia.
+  replace (i * m + (j + 1)) with ((i * m + j) + 1) by lia.
   exact PreH11.
 Qed.
 
@@ -2425,11 +2425,11 @@ Lemma proof_of_solver_entail_wit_25_split_goal_2 : solver_entail_wit_25_split_go
 Proof.
   LLM_pre_process ltac:(int_auto).
   split.
-  - assert (Hprod : 0 <= i * m_pre) by
+  - assert (Hprod : 0 <= i * m) by
       (apply Z.mul_nonneg_nonneg; lia).
     lia.
-  - apply Z.lt_le_trans with (m := (i + 1) * m_pre).
-    + replace ((i + 1) * m_pre) with (i * m_pre + m_pre) by ring.
+  - apply Z.lt_le_trans with (m := (i + 1) * m).
+    + replace ((i + 1) * m) with (i * m + m) by ring.
       lia.
     + apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
@@ -2444,15 +2444,15 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  assert (Hpartial : PartialTilingState n_pre m_pre (n_pre * m_pre) grid).
-  { apply (greedy_trace_implies_partial_tiling__solver_final n_pre m_pre
-      (n_pre * m_pre) grid PreH2 PreH4).
-    replace (n_pre * m_pre) with (i * m_pre) by lia. exact PreH10. }
-  destruct (complete_partial_tiling_implies_spec__solver_final n_pre m_pre grid
+  assert (Hi : i = n) by lia.
+  assert (Hpartial : PartialTilingState n m (n * m) grid).
+  { apply (greedy_trace_implies_partial_tiling__solver_final n m
+      (n * m) grid PreH2 PreH4).
+    replace (n * m) with (i * m) by lia. exact PreH10. }
+  destruct (complete_partial_tiling_implies_spec__solver_final n m grid
     PreH2 PreH4 PreH8 Hpartial) as [out [Hflat Hspec]].
   Exists out.
   split_pure_spatial.
   - unfold Flatten in Hflat. rewrite Hflat. cancel.
-  - entailer!.
+  - LLM_pre_process ltac:(lia || int_auto).
 Qed.

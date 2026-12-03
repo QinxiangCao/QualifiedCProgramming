@@ -411,30 +411,29 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  exact H.
-Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_ge_dec q j).
+  - rewrite app_Znth1 by lia. apply PreH14. lia.
+  - assert (q=j) by lia. subst q. rewrite app_Znth2 by lia.
+    rewrite PreH13, Z.sub_diag, Znth0_cons. reflexivity.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH13.
@@ -444,16 +443,17 @@ Qed.
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hj : j = k_pre + 1) by lia.
-  assert (Hinitlen : Zlength initialized = k_pre + 1) by lia.
+  assert (Hj : j = k + 1) by lia.
+  assert (Hinitlen : Zlength initialized = k + 1) by lia.
   subst j.
-  assert (Hp : 1 <= Znth 0 prog 0 <= k_pre).
+  assert (Hp : 1 <= Znth 0 prog 0 <= k).
   { apply PreH9. lia. }
   assert (Hcost0 :
       1 <= Znth (Znth 0 prog 0) (0 :: cold_costs) 0 <= 1000000000).
@@ -461,12 +461,12 @@ Proof.
     specialize (PreH10 (Znth 0 prog 0 - 1) ltac:(lia)).
     lia. }
   assert (Hdp_len :
-      Zlength (replace_Znth 0 0 initialized) = k_pre + 1).
+      Zlength (replace_Znth 0 0 initialized) = k + 1).
   { rewrite Zlength_replace_Znth. exact Hinitlen. }
   assert (Hdp0 : Znth 0 (replace_Znth 0 0 initialized) 0 = 0).
   { rewrite Znth_replace_Znth_Same by (rewrite Hinitlen; lia).
     reflexivity. }
-  assert (Hdp_range : forall q, 0 <= q <= k_pre ->
+  assert (Hdp_range : forall q, 0 <= q <= k ->
       Znth q (replace_Znth 0 0 initialized) 0 = DP_INF \/
       (-1 * 1000000000 <= Znth q (replace_Znth 0 0 initialized) 0 /\
        Znth q (replace_Znth 0 0 initialized) 0 <= 1 * 1000000000)).
@@ -482,7 +482,7 @@ Proof.
       (replace_Znth 0 0 initialized)
       (Znth (Znth 0 prog 0) (0 :: cold_costs) 0) 0).
   { apply (normalized_schedule_state_initial__initialization
-      prog cold_costs hot_costs initialized n_pre k_pre).
+      prog cold_costs hot_costs initialized n k).
     - exact PreH2.
     - exact PreH6.
     - exact PreH4.
@@ -512,7 +512,7 @@ Proof.
   set (hotc := Znth x (0 :: hot_costs) 0).
   set (coldc := Znth x (0 :: cold_costs) 0).
   assert (Hxy : x = y) by (unfold x, y; exact PreH3).
-  assert (Hxbound : 1 <= x <= k_pre).
+  assert (Hxbound : 1 <= x <= k).
   { unfold x. apply PreH12. lia. }
   assert (Hidx : 0 <= x < Zlength dp) by lia.
   assert (Hdpdefault : Znth x dp DP_INF = Znth x dp 0).
@@ -605,6 +605,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_1_split_goal_5 : solver_entail_wit_4_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
+  specialize (PreH12 i ltac:(lia)).
+  specialize (PreH13 (Znth i prog 0 - 1) ltac:(lia)).
+  rewrite Znth_cons in * by lia. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_6 : solver_entail_wit_4_1_split_goal_6.
@@ -631,25 +634,25 @@ Proof.
   rewrite Znth_cons in * by lia. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_1_split_goal_9 : solver_entail_wit_4_1_split_goal_9.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto || auto).
-  specialize (PreH12 i ltac:(lia)).
-  specialize (PreH13 (Znth i prog 0 - 1) ltac:(lia)).
-  rewrite Znth_cons in * by lia. lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_1_split_goal_10 : solver_entail_wit_4_1_split_goal_10.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto || auto).
-  apply PreH13. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_1_split_goal_11 : solver_entail_wit_4_1_split_goal_11.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto || auto).
-  apply PreH12. assumption.
-Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
@@ -662,17 +665,14 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_6.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_7.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_8.
-  - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_9.
-  - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_10.
-  - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_11.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
   set (x := Znth i prog 0). set (y := Znth (i - 1) prog 0).
-  assert (Hx : 1 <= x <= k_pre) by (unfold x; apply PreH12; lia).
-  assert (Hy : 1 <= y <= k_pre) by (unfold y; apply PreH12; lia).
+  assert (Hx : 1 <= x <= k) by (unfold x; apply PreH12; lia).
+  assert (Hy : 1 <= y <= k) by (unfold y; apply PreH12; lia).
   specialize (PreH13 (x - 1) ltac:(lia)).
   fold x in PreH1, H |- *. fold y in H |- *.
   repeat (rewrite Znth_cons in PreH1 by lia).
@@ -693,8 +693,8 @@ Lemma proof_of_solver_entail_wit_4_2_split_goal_2 : solver_entail_wit_4_2_split_
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
   set (x := Znth i prog 0). set (y := Znth (i - 1) prog 0).
-  assert (Hx : 1 <= x <= k_pre) by (unfold x; apply PreH12; lia).
-  assert (Hy : 1 <= y <= k_pre) by (unfold y; apply PreH12; lia).
+  assert (Hx : 1 <= x <= k) by (unfold x; apply PreH12; lia).
+  assert (Hy : 1 <= y <= k) by (unfold y; apply PreH12; lia).
   specialize (PreH13 (x - 1) ltac:(lia)).
   fold x in PreH1, H |- *. fold y in H |- *.
   repeat (rewrite Znth_cons in PreH1 by lia).
@@ -761,7 +761,11 @@ Proof.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_7 : solver_entail_wit_4_2_split_goal_7.
-Proof. LLM_pre_process ltac:(lia || nia || int_auto || auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto || auto).
+  specialize (PreH12 i ltac:(lia)). specialize (PreH13 (Znth i prog 0 - 1) ltac:(lia)).
+  repeat (rewrite Znth_cons in * by lia). lia.
+Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_8 : solver_entail_wit_4_2_split_goal_8.
 Proof.
@@ -784,24 +788,29 @@ Proof.
   repeat (rewrite Znth_cons in * by lia). lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_2_split_goal_11 : solver_entail_wit_4_2_split_goal_11.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto || auto).
-  specialize (PreH12 i ltac:(lia)). specialize (PreH13 (Znth i prog 0 - 1) ltac:(lia)).
-  repeat (rewrite Znth_cons in * by lia). lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_2_split_goal_12 : solver_entail_wit_4_2_split_goal_12.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto || auto).
-  apply PreH13. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_2_split_goal_13 : solver_entail_wit_4_2_split_goal_13.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto || auto).
-  apply PreH12. assumption.
-Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
@@ -816,9 +825,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_8.
   - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_9.
   - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_10.
-  - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_11.
-  - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_12.
-  - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_13.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_3 : solver_entail_wit_4_3.
@@ -826,18 +832,18 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
   set (x := Znth i prog 0). set (y := Znth (i - 1) prog 0).
   pose proof PreH13 as Hallcost.
-  assert (Hx : 1 <= x <= k_pre) by (unfold x; apply PreH12; lia).
-  assert (Hy : 1 <= y <= k_pre) by (unfold y; apply PreH12; lia).
+  assert (Hx : 1 <= x <= k) by (unfold x; apply PreH12; lia).
+  assert (Hy : 1 <= y <= k) by (unfold y; apply PreH12; lia).
   specialize (PreH13 (x - 1) ltac:(lia)).
   assert (Hhotc : Znth x (0 :: hot_costs) 0 = Znth (x - 1) hot_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcoldc : Znth x (0 :: cold_costs) 0 = Znth (x - 1) cold_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcandidate : mind + off + Znth (x - 1) cold_costs 0 <=
-      Znth x dp_2 0 + off + Znth (x - 1) hot_costs 0).
+      Znth x dp 0 + off + Znth (x - 1) hot_costs 0).
   { fold x in PreH1. rewrite Hhotc, Hcoldc in PreH1. lia. }
   pose proof (normalized_baseline_transition_branches__state_transitions
-    prog cold_costs hot_costs i dp_2 off mind x y
+    prog cold_costs hot_costs i dp off mind x y
     (Znth (x - 1) hot_costs 0)
     ltac:(rewrite <- PreH9; lia) ltac:(reflexivity) ltac:(reflexivity)
     ltac:(rewrite PreH10 in PreH16; exact PreH16)
@@ -848,7 +854,7 @@ Proof.
       destruct (Z.eq_dec x y); [reflexivity|contradiction])
     ltac:(tauto) ltac:(tauto) PreH21 Hcandidate) as HB.
   cbn in HB.
-  Left. Exists dp_2. split_pure_spatial.
+  Left. Exists dp. split_pure_spatial.
   - repeat cancel.
   - split_pures;
       try (dump_pre_spatial; lia);
@@ -891,18 +897,18 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
   set (x := Znth i prog 0). set (y := Znth (i - 1) prog 0).
   pose proof PreH13 as Hallcost.
-  assert (Hx : 1 <= x <= k_pre) by (unfold x; apply PreH12; lia).
-  assert (Hy : 1 <= y <= k_pre) by (unfold y; apply PreH12; lia).
+  assert (Hx : 1 <= x <= k) by (unfold x; apply PreH12; lia).
+  assert (Hy : 1 <= y <= k) by (unfold y; apply PreH12; lia).
   specialize (PreH13 (x - 1) ltac:(lia)).
   assert (Hhotc : Znth x (0 :: hot_costs) 0 = Znth (x - 1) hot_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcoldc : Znth x (0 :: cold_costs) 0 = Znth (x - 1) cold_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcandidate : mind + off + Znth (x - 1) cold_costs 0 <=
-      Znth x dp_2 0 + off + Znth (x - 1) hot_costs 0).
+      Znth x dp 0 + off + Znth (x - 1) hot_costs 0).
   { fold x in PreH1. rewrite Hhotc, Hcoldc in PreH1. lia. }
   pose proof (normalized_baseline_transition_branches__state_transitions
-    prog cold_costs hot_costs i dp_2 off mind x y
+    prog cold_costs hot_costs i dp off mind x y
     (Znth (x - 1) cold_costs 0)
     ltac:(rewrite <- PreH9; lia) ltac:(reflexivity) ltac:(reflexivity)
     ltac:(rewrite PreH10 in PreH16; exact PreH16)
@@ -913,7 +919,7 @@ Proof.
       destruct (Z.eq_dec x y); [contradiction|reflexivity])
     ltac:(lia) ltac:(tauto) PreH21 Hcandidate) as HB.
   cbn in HB.
-  Left. Exists dp_2. split_pure_spatial.
+  Left. Exists dp. split_pure_spatial.
   - repeat cancel.
   - split_pures;
       try (dump_pre_spatial; lia);
@@ -958,18 +964,18 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
   set (x := Znth i prog 0). set (y := Znth (i - 1) prog 0).
   pose proof PreH12 as Hallcost.
-  assert (Hx : 1 <= x <= k_pre) by (unfold x; apply PreH11; lia).
-  assert (Hy : 1 <= y <= k_pre) by (unfold y; apply PreH11; lia).
+  assert (Hx : 1 <= x <= k) by (unfold x; apply PreH11; lia).
+  assert (Hy : 1 <= y <= k) by (unfold y; apply PreH11; lia).
   specialize (PreH12 (x - 1) ltac:(lia)).
   assert (Hhotc : Znth x (0 :: hot_costs) 0 = Znth (x - 1) hot_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcoldc : Znth x (0 :: cold_costs) 0 = Znth (x - 1) cold_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcandidate : mind + off + Znth (x - 1) cold_costs 0 <=
-      Znth x dp_2 0 + off + Znth (x - 1) hot_costs 0).
+      Znth x dp 0 + off + Znth (x - 1) hot_costs 0).
   { fold x in PreH1. lia. }
   pose proof (normalized_baseline_transition_branches__state_transitions
-    prog cold_costs hot_costs i dp_2 off mind x y
+    prog cold_costs hot_costs i dp off mind x y
     (Znth (x - 1) hot_costs 0)
     ltac:(rewrite <- PreH8; lia) ltac:(reflexivity) ltac:(reflexivity)
     ltac:(rewrite PreH9 in PreH15; exact PreH15)
@@ -980,7 +986,7 @@ Proof.
       destruct (Z.eq_dec x y); [reflexivity|contradiction])
     ltac:(tauto) ltac:(tauto) PreH20 Hcandidate) as HB.
   cbn in HB.
-  Left. Exists dp_2. split_pure_spatial.
+  Left. Exists dp. split_pure_spatial.
   - repeat cancel.
   - split_pures;
       try (dump_pre_spatial; lia);
@@ -1023,18 +1029,18 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto || auto).
   set (x := Znth i prog 0). set (y := Znth (i - 1) prog 0).
   pose proof PreH12 as Hallcost.
-  assert (Hx : 1 <= x <= k_pre) by (unfold x; apply PreH11; lia).
-  assert (Hy : 1 <= y <= k_pre) by (unfold y; apply PreH11; lia).
+  assert (Hx : 1 <= x <= k) by (unfold x; apply PreH11; lia).
+  assert (Hy : 1 <= y <= k) by (unfold y; apply PreH11; lia).
   specialize (PreH12 (x - 1) ltac:(lia)).
   assert (Hhotc : Znth x (0 :: hot_costs) 0 = Znth (x - 1) hot_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcoldc : Znth x (0 :: cold_costs) 0 = Znth (x - 1) cold_costs 0).
   { rewrite Znth_cons by lia. reflexivity. }
   assert (Hcandidate : mind + off + Znth (x - 1) cold_costs 0 <=
-      Znth x dp_2 0 + off + Znth (x - 1) hot_costs 0).
+      Znth x dp 0 + off + Znth (x - 1) hot_costs 0).
   { fold x in PreH1. lia. }
   pose proof (normalized_baseline_transition_branches__state_transitions
-    prog cold_costs hot_costs i dp_2 off mind x y
+    prog cold_costs hot_costs i dp off mind x y
     (Znth (x - 1) cold_costs 0)
     ltac:(rewrite <- PreH8; lia) ltac:(reflexivity) ltac:(reflexivity)
     ltac:(rewrite PreH9 in PreH15; exact PreH15)
@@ -1045,7 +1051,7 @@ Proof.
       destruct (Z.eq_dec x y); [contradiction|reflexivity])
     ltac:(lia) ltac:(tauto) PreH20 Hcandidate) as HB.
   cbn in HB.
-  Left. Exists dp_2. split_pure_spatial.
+  Left. Exists dp. split_pure_spatial.
   - repeat cancel.
   - split_pures;
       try (dump_pre_spatial; lia);
@@ -1106,17 +1112,13 @@ Proof.
   exact PreH24.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_1_split_goal_4 : solver_entail_wit_5_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_1_split_goal_5 : solver_entail_wit_5_1_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1.
 Proof.
@@ -1124,8 +1126,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_1_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_5_1_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_2_split_goal_1 : solver_entail_wit_5_2_split_goal_1.
@@ -1149,17 +1149,13 @@ Proof.
   exact PreH24.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_2_split_goal_4 : solver_entail_wit_5_2_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_2_split_goal_5 : solver_entail_wit_5_2_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2.
 Proof.
@@ -1167,8 +1163,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_2_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_2_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_2_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_5_2_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_3_split_goal_1 : solver_entail_wit_5_3_split_goal_1.
@@ -1192,17 +1186,13 @@ Proof.
   exact PreH24.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_3_split_goal_4 : solver_entail_wit_5_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_3_split_goal_5 : solver_entail_wit_5_3_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5_3 : solver_entail_wit_5_3.
 Proof.
@@ -1210,8 +1200,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_3_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_3_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_3_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_5_3_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_4_split_goal_1 : solver_entail_wit_5_4_split_goal_1.
@@ -1235,17 +1223,13 @@ Proof.
   exact PreH24.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_4_split_goal_4 : solver_entail_wit_5_4_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_4_split_goal_5 : solver_entail_wit_5_4_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5_4 : solver_entail_wit_5_4.
 Proof.
@@ -1253,8 +1237,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_4_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_4_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_4_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_4_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_5_4_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_5_split_goal_1 : solver_entail_wit_5_5_split_goal_1.
@@ -1278,17 +1260,13 @@ Proof.
   exact PreH24.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_5_split_goal_4 : solver_entail_wit_5_5_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_5_split_goal_5 : solver_entail_wit_5_5_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5_5 : solver_entail_wit_5_5.
 Proof.
@@ -1296,124 +1274,82 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_5_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_5_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_5_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_5_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_5_5_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_6_split_goal_1 : solver_entail_wit_5_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH33 q_3 H).
+  specialize (PreH33 q H).
   destruct PreH33 as [Hinf | [Hlo Hhi]].
   - left. exact Hinf.
   - right. split; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_6_split_goal_2 : solver_entail_wit_5_6_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH10 q_2 H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_6_split_goal_3 : solver_entail_wit_5_6_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH9 q H).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_5_6 : solver_entail_wit_5_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_5_6_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_5_6_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_5_6_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_7_split_goal_1 : solver_entail_wit_5_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH33 q_3 H).
+  specialize (PreH33 q H).
   destruct PreH33 as [Hinf | [Hlo Hhi]].
   - left. exact Hinf.
   - right. split; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_7_split_goal_2 : solver_entail_wit_5_7_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH10 q_2 H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_7_split_goal_3 : solver_entail_wit_5_7_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH9 q H).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_5_7 : solver_entail_wit_5_7.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_5_7_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_5_7_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_5_7_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_8_split_goal_1 : solver_entail_wit_5_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH33 q_3 H).
+  specialize (PreH33 q H).
   destruct PreH33 as [Hinf | [Hlo Hhi]].
   - left. exact Hinf.
   - right. split; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_8_split_goal_2 : solver_entail_wit_5_8_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH10 q_2 H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_8_split_goal_3 : solver_entail_wit_5_8_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH9 q H).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_5_8 : solver_entail_wit_5_8.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_5_8_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_5_8_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_5_8_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_9_split_goal_1 : solver_entail_wit_5_9_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH33 q_3 H).
+  specialize (PreH33 q H).
   destruct PreH33 as [Hinf | [Hlo Hhi]].
   - left. exact Hinf.
   - right. split; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_9_split_goal_2 : solver_entail_wit_5_9_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH10 q_2 H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_5_9_split_goal_3 : solver_entail_wit_5_9_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH9 q H).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_5_9 : solver_entail_wit_5_9.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_5_9_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_5_9_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_5_9_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
@@ -1431,7 +1367,7 @@ Lemma proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply_l_atomic
-    (Int64Array.full_to_full_shape d_pre (k_pre + 1) dp).
+    (Int64Array.full_to_full_shape d (k + 1) dp).
   cancel.
 Qed.
 

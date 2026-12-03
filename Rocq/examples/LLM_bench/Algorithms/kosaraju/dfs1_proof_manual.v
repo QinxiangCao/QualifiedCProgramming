@@ -191,7 +191,7 @@ Qed.
 Lemma proof_of_dfs1_entail_wit_1_split_goal_13 : dfs1_entail_wit_1_split_goal_13.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hvis_len : Zlength vis1_l_low_level_spec = n_pre).
+  assert (Hvis_len : Zlength vis1_l = n).
   { unfold csr_wf1 in PreH1.
     destruct PreH1 as [_ [_ [Hvis _]]].
     rewrite <- PreH3.
@@ -200,12 +200,12 @@ Proof.
   intros t Ht.
   specialize (PreH5 t Ht) as [Hrange Hvis].
   split; [exact Hrange |].
-  destruct (Z.eq_dec (Znth t fin_l_low_level_spec 0) u_pre) as [Heq | Hne].
+  destruct (Z.eq_dec (Znth t fin_l 0) u) as [Heq | Hne].
   - subst.
     rewrite PreH10 in Hvis.
     contradiction.
-  - rewrite (Znth_replace_neq vis1_l_low_level_spec
-      (Znth t fin_l_low_level_spec 0) u_pre 1 0) by lia.
+  - rewrite (Znth_replace_neq vis1_l
+      (Znth t fin_l 0) u 1 0) by lia.
     exact Hvis.
 Qed.
 
@@ -274,17 +274,15 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_dfs1_entail_wit_2_split_goal_3 : dfs1_entail_wit_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
+
+
+
 
 Lemma proof_of_dfs1_entail_wit_2 : dfs1_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_dfs1_entail_wit_2_split_goal_1.
   - Goal_apply proof_of_dfs1_entail_wit_2_split_goal_2.
-  - Goal_apply proof_of_dfs1_entail_wit_2_split_goal_3.
 Qed.
 
 Lemma proof_of_dfs1_entail_wit_3_1_split_goal_1 : dfs1_entail_wit_3_1_split_goal_1.
@@ -295,7 +293,7 @@ Proof.
   specialize (PreH10 (spare + 1) ltac:(lia)) as Hpreserve.
   replace (timer_v_ + spare + 1) with (timer_v_ + (spare + 1)) by lia.
   apply Hpreserve.
-  replace (timer_m_2 + (spare + 1)) with (timer_m_2 + spare + 1) by lia.
+  replace (timer_m + (spare + 1)) with (timer_m + spare + 1) by lia.
   apply PreH36; lia.
 Qed.
 
@@ -343,7 +341,7 @@ Qed.
 Lemma proof_of_dfs1_entail_wit_3_1_split_goal_7 : dfs1_entail_wit_3_1_split_goal_7.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Htimer0 : (0 <= timer_v_low_level_spec)%Z).
+  assert (Htimer0 : (0 <= timer_v)%Z).
   { unfold dfs1_active_sequence_extension, dfs1_sequence_extension in PreH18.
     destruct PreH18 as [[[Htimer0 _] _] _].
     exact Htimer0. }
@@ -369,27 +367,21 @@ Qed.
 Lemma proof_of_dfs1_entail_wit_3_2_split_goal_1 : dfs1_entail_wit_3_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
+  eapply dfs1_skip_sequence_close__dfs1_active; eauto.
+  - rewrite <- PreH10; exact PreH13.
+  - rewrite <- PreH29, PreH4; lia.
+  - rewrite <- PreH29; exact PreH1.
 Qed.
 
-Lemma proof_of_dfs1_entail_wit_3_2_split_goal_2 : dfs1_entail_wit_3_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  dfs1_solve_split.
-Qed.
+
 
 Lemma proof_of_dfs1_entail_wit_3_2 : dfs1_entail_wit_3_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_dfs1_entail_wit_3_2_split_goal_1.
-  - Goal_apply proof_of_dfs1_entail_wit_3_2_split_goal_2.
 Qed.
 
 Lemma proof_of_dfs1_return_wit_1_split_goal_1 : dfs1_return_wit_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
-
-Lemma proof_of_dfs1_return_wit_1_split_goal_2 : dfs1_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   intros spare Hspare Hbound.
@@ -397,13 +389,13 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_dfs1_return_wit_1_split_goal_3 : dfs1_return_wit_1_split_goal_3.
+Lemma proof_of_dfs1_return_wit_1_split_goal_2 : dfs1_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   destruct PreH7 as [_ Hfresh].
   eapply (dfs1_return_close_sequence_active
-    g_low_level_spec radj_col_l_low_level_spec radj_row_l_low_level_spec
-    u_pre i vis1_m fin_m timer_m X_low_level_spec).
+    g radj_col_l radj_row_l
+    u i vis1_m fin_m timer_m X).
   - rewrite PreH4. lia.
   - rewrite PreH4. lia.
   - unfold csr_wf1 in PreH2.
@@ -415,7 +407,7 @@ Proof.
   - exact PreH8.
 Qed.
 
-Lemma proof_of_dfs1_return_wit_1_split_goal_4 : dfs1_return_wit_1_split_goal_4.
+Lemma proof_of_dfs1_return_wit_1_split_goal_3 : dfs1_return_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   eapply dfs1_finish_prefix_marked_extend; eauto; try lia.
@@ -426,17 +418,17 @@ Proof.
   exact Hfin.
 Qed.
 
-Lemma proof_of_dfs1_return_wit_1_split_goal_5 : dfs1_return_wit_1_split_goal_5.
+Lemma proof_of_dfs1_return_wit_1_split_goal_4 : dfs1_return_wit_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Htimer0 : (0 <= timer_v_low_level_spec)%Z).
+  assert (Htimer0 : (0 <= timer_v)%Z).
   { pose proof PreH7 as Hactive.
     unfold dfs1_active_sequence_extension, dfs1_sequence_extension in Hactive.
     destruct Hactive as [[[Htimer0 _] _] _].
     exact Htimer0. }
   eapply (dfs1_sequence_extension_close_active
-    g_low_level_spec vis1_l_low_level_spec fin_l_low_level_spec
-    timer_v_low_level_spec vis1_m fin_m timer_m u_pre).
+    g vis1_l fin_l
+    timer_v vis1_m fin_m timer_m u).
   - exact PreH7.
   - unfold csr_wf1 in PreH2.
     destruct PreH2 as
@@ -447,7 +439,7 @@ Proof.
   - exact PreH23.
 Qed.
 
-Lemma proof_of_dfs1_return_wit_1_split_goal_6 : dfs1_return_wit_1_split_goal_6.
+Lemma proof_of_dfs1_return_wit_1_split_goal_5 : dfs1_return_wit_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   unfold dfs1_sequence_state_ready in *.
@@ -466,16 +458,15 @@ Proof.
   - split; [exact Hfaith | lia].
 Qed.
 
-Lemma proof_of_dfs1_return_wit_1_split_goal_7 : dfs1_return_wit_1_split_goal_7.
+Lemma proof_of_dfs1_return_wit_1_split_goal_6 : dfs1_return_wit_1_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  unfold csr_wf1 in PreH2.
-  destruct PreH2 as
-    [Hvalid [Hrow [Hvis [Hfin [Hm [Hlo [Hhi [Hcol [Hroword Hcap]]]]]]]]].
-  repeat (split; try assumption).
+  unfold csr_wf1 in *.
   rewrite Zlength_replace_Znth.
-  exact Hfin.
+  exact PreH2.
 Qed.
+
+
 
 Lemma proof_of_dfs1_return_wit_1 : dfs1_return_wit_1.
 Proof.
@@ -486,7 +477,6 @@ Proof.
   - Goal_apply proof_of_dfs1_return_wit_1_split_goal_4.
   - Goal_apply proof_of_dfs1_return_wit_1_split_goal_5.
   - Goal_apply proof_of_dfs1_return_wit_1_split_goal_6.
-  - Goal_apply proof_of_dfs1_return_wit_1_split_goal_7.
 Qed.
 
 Lemma proof_of_dfs1_partial_solve_wit_6_pure_split_goal_1 : dfs1_partial_solve_wit_6_pure_split_goal_1.
@@ -495,8 +485,8 @@ Proof.
   apply derivable1s_coq_prop_r.
   rewrite PreH43 in PreH15 |- *.
   eapply (dfs1_recurse_sequence_close__dfs1_active
-    g_low_level_spec radj_col_l_low_level_spec radj_row_l_low_level_spec
-    u_pre i vis1_m fin_m timer_m X_low_level_spec).
+    g radj_col_l radj_row_l
+    u i vis1_m fin_m timer_m X).
   - rewrite <- PreH24. exact PreH27.
   - rewrite <- PreH43.
     rewrite PreH18.
@@ -513,35 +503,33 @@ Qed.
 
 Lemma proof_of_dfs1_low_level_spec_entail_bind_spec : dfs1_low_level_spec_entail_bind_spec.
 Proof.
-  unfold dfs1_low_level_spec_entail_bind_spec.
-  intros B u n_pre radj_col_pre radj_row_pre vis1_pre fin_pre timer_p_pre g_bind_spec radj_col_l_bind_spec radj_row_l_bind_spec vis1_l_bind_spec fin_l_bind_spec timer_v_bind_spec X_bind_spec f_bind_spec.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   match goal with
   | Hsafe : safeExec _ (bind _ _) _ |- _ =>
       apply safeExec_bind in Hsafe as
         (X_low_level_spec & Hsafe_first & Hsafe_cont)
   end.
-  Exists g_bind_spec radj_col_l_bind_spec radj_row_l_bind_spec
-    vis1_l_bind_spec fin_l_bind_spec timer_v_bind_spec X_low_level_spec.
+  Exists g radj_col_l radj_row_l
+    vis1_l fin_l timer_v X_low_level_spec.
   split_pure_spatial.
-  - cancel (IntArray.full radj_col_pre
-      (m_of radj_row_l_bind_spec) radj_col_l_bind_spec).
-    cancel (IntArray.full radj_row_pre
-      (n_pre + 1) radj_row_l_bind_spec).
-    cancel (IntArray.full vis1_pre n_pre vis1_l_bind_spec).
-    cancel (IntArray.full fin_pre n_pre fin_l_bind_spec).
-    cancel ((timer_p_pre) # Int |-> timer_v_bind_spec).
+  - cancel (IntArray.full radj_col
+      (m_of radj_row_l) radj_col_l).
+    cancel (IntArray.full radj_row
+      (n + 1) radj_row_l).
+    cancel (IntArray.full vis1 n vis1_l).
+    cancel (IntArray.full fin n fin_l).
+    cancel ((timer_p) # Int |-> timer_v).
     apply derivable1_wand_sepcon_adjoint.
-    Intros timer_v_out vis1_l_out fin_l_out.
-    Exists timer_v_out vis1_l_out fin_l_out.
+    Intros vis1_l_out fin_l_out timer_v_out.
+    Exists vis1_l_out fin_l_out timer_v_out.
     split_pure_spatial.
-    + cancel (IntArray.full radj_col_pre
-        (m_of radj_row_l_bind_spec) radj_col_l_bind_spec).
-      cancel (IntArray.full radj_row_pre
-        (n_pre + 1) radj_row_l_bind_spec).
-      cancel (IntArray.full vis1_pre n_pre vis1_l_out).
-      cancel (IntArray.full fin_pre n_pre fin_l_out).
-      cancel ((timer_p_pre) # Int |-> timer_v_out).
+    + cancel (IntArray.full radj_col
+        (m_of radj_row_l) radj_col_l).
+      cancel (IntArray.full radj_row
+        (n + 1) radj_row_l).
+      cancel (IntArray.full vis1 n vis1_l_out).
+      cancel (IntArray.full fin n fin_l_out).
+      cancel ((timer_p) # Int |-> timer_v_out).
     + split_pures; dump_pre_spatial; try assumption.
       match goal with
       | Hret : safeExec _ (return tt) X_low_level_spec |- _ =>
@@ -552,31 +540,29 @@ Qed.
 
 Lemma proof_of_dfs1_low_level_spec_entail_high_level_spec : dfs1_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold dfs1_low_level_spec_entail_high_level_spec.
-  intros u n_pre radj_col_pre radj_row_pre vis1_pre fin_pre timer_p_pre g_high_level_spec radj_col_l_high_level_spec radj_row_l_high_level_spec vis1_l_high_level_spec fin_l_high_level_spec timer_v_high_level_spec X_high_level_spec.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists g_high_level_spec radj_col_l_high_level_spec
-    radj_row_l_high_level_spec vis1_l_high_level_spec
-    fin_l_high_level_spec timer_v_high_level_spec X_high_level_spec.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists g radj_col_l
+    radj_row_l vis1_l
+    fin_l timer_v X.
   split_pure_spatial.
-  - cancel (IntArray.full radj_col_pre
-      (m_of radj_row_l_high_level_spec) radj_col_l_high_level_spec).
-    cancel (IntArray.full radj_row_pre
-      (n_pre + 1) radj_row_l_high_level_spec).
-    cancel (IntArray.full vis1_pre n_pre vis1_l_high_level_spec).
-    cancel (IntArray.full fin_pre n_pre fin_l_high_level_spec).
-    cancel ((timer_p_pre) # Int |-> timer_v_high_level_spec).
+  - cancel (IntArray.full radj_col
+      (m_of radj_row_l) radj_col_l).
+    cancel (IntArray.full radj_row
+      (n + 1) radj_row_l).
+    cancel (IntArray.full vis1 n vis1_l).
+    cancel (IntArray.full fin n fin_l).
+    cancel ((timer_p) # Int |-> timer_v).
     apply derivable1_wand_sepcon_adjoint.
-    Intros timer_v_out vis1_l_out fin_l_out.
+    Intros vis1_l_out fin_l_out timer_v_out.
     Exists vis1_l_out fin_l_out timer_v_out.
     split_pure_spatial.
-    + cancel (IntArray.full radj_col_pre
-        (m_of radj_row_l_high_level_spec) radj_col_l_high_level_spec).
-      cancel (IntArray.full radj_row_pre
-        (n_pre + 1) radj_row_l_high_level_spec).
-      cancel (IntArray.full vis1_pre n_pre vis1_l_out).
-      cancel (IntArray.full fin_pre n_pre fin_l_out).
-      cancel ((timer_p_pre) # Int |-> timer_v_out).
+    + cancel (IntArray.full radj_col
+        (m_of radj_row_l) radj_col_l).
+      cancel (IntArray.full radj_row
+        (n + 1) radj_row_l).
+      cancel (IntArray.full vis1 n vis1_l_out).
+      cancel (IntArray.full fin n fin_l_out).
+      cancel ((timer_p) # Int |-> timer_v_out).
     + split_pures; dump_pre_spatial; assumption.
   - split_pures; dump_pre_spatial; assumption.
 Qed. 

@@ -1,0 +1,23 @@
+import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_goal
+
+set_option linter.unusedVariables false
+
+namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_proof_auto
+
+theorem proof_of_glibc_slist_clean_iter_twice_safety_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_goal.glibc_slist_clean_iter_twice_safety_wit_1 := by
+  sorry
+
+theorem proof_of_glibc_slist_clean_iter_twice_safety_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_goal.glibc_slist_clean_iter_twice_safety_wit_2 := by
+  sorry
+
+theorem proof_of_glibc_slist_clean_iter_twice_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_goal.glibc_slist_clean_iter_twice_safety_wit_4 := by
+  sorry
+
+theorem proof_of_glibc_slist_clean_iter_twice_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_goal.glibc_slist_clean_iter_twice_partial_solve_wit_1 := by
+  sorry
+
+theorem proof_of_glibc_slist_clean_iter_twice_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_goal.glibc_slist_clean_iter_twice_partial_solve_wit_2 := by
+  sorry
+
+
+end SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_twice_rel_proof_auto

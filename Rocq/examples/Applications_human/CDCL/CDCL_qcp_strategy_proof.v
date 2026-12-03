@@ -17,8 +17,8 @@ Proof.
   lia.
   - Intros row_ptr.
   Exists row_ptr.
-  rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
-  change (IntPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)) with (IntArray.full row_ptr (Zlength (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)).
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
+  change (IntPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)) with (IntArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)).
   cdcl_entailer.
   Intros_r v.
   apply_sepcon_adjoint.
@@ -45,11 +45,11 @@ Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
   unfold installed_rows_capacity_rep.
-  pose proof (IntPtrArray2.missing_i_merge_to_full p i live row_ptr rows (Znth i rows __default_app1_Z) ltac:(lia)) as Hmerge.
+  pose proof (IntPtrArray2.missing_i_merge_to_full p i live row_ptr rows (Znth i rows inhabitant) ltac:(lia)) as Hmerge.
   rewrite replace_Znth_Znth in Hmerge.
   sep_apply_r_atomic Hmerge.
   cdcl_entailer.
-  sep_apply (derivable1_sepcon_comm (IntArray.full row_ptr (Zlength (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)) ((p + i * sizeof(PTR)) # Ptr |-> row_ptr)).
+  sep_apply (derivable1_sepcon_comm (IntArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)) ((p + i * sizeof(PTR)) # Ptr |-> row_ptr)).
   reflexivity.
 Qed.
 

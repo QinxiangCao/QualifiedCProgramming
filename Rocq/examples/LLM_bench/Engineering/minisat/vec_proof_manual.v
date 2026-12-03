@@ -17,9 +17,9 @@ Proof.
   rewrite (IntArray.full_empty retval 0).
   split_pure_spatial.
   - cancel (IntArray.undef_seg retval 0 4).
-    cancel (&(v_pre # "veci_t" ->ₛ "size") # Int |-> 0).
-    cancel (&(v_pre # "veci_t" ->ₛ "cap") # Int |-> 4).
-    cancel (&(v_pre # "veci_t" ->ₛ "ptr") # Ptr |-> retval).
+    cancel (&(v # "veci_t" ->ₛ "size") # Int |-> 0).
+    cancel (&(v # "veci_t" ->ₛ "cap") # Int |-> 4).
+    cancel (&(v # "veci_t" ->ₛ "ptr") # Ptr |-> retval).
   - split_pures.
     + dump_pre_spatial.
       repeat split; try assumption; try lia; try (compute; lia).
@@ -45,16 +45,16 @@ Proof.
   split_pure_spatial.
   - sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v_pre) # "veci_t" ->ₛ "size")) (Zlength xs)).
+        (&((v) # "veci_t" ->ₛ "size")) (Zlength xs)).
     sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v_pre) # "veci_t" ->ₛ "cap")) cap).
+        (&((v) # "veci_t" ->ₛ "cap")) cap).
     sep_apply_l_atomic
       (store_ptr_undef_store_ptr
-        (&((v_pre) # "veci_t" ->ₛ "ptr")) buf).
-    cancel (&((v_pre) # "veci_t" ->ₛ "size") # Int |->_).
-    cancel (&((v_pre) # "veci_t" ->ₛ "cap") # Int |->_).
-    cancel (&((v_pre) # "veci_t" ->ₛ "ptr") # Ptr |->_).
+        (&((v) # "veci_t" ->ₛ "ptr")) buf).
+    cancel (&((v) # "veci_t" ->ₛ "size") # Int |->_).
+    cancel (&((v) # "veci_t" ->ₛ "cap") # Int |->_).
+    cancel (&((v) # "veci_t" ->ₛ "ptr") # Ptr |->_).
   - dump_pre_spatial.
     exact PreH5.
 Qed.
@@ -70,7 +70,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_veci, veci_raw, veci_header, veci_buffer.
   Intros buf cap.
-  Exists cap buf.
+  Exists buf cap.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -79,7 +79,7 @@ Qed.
 Lemma proof_of_veci_begin_return_wit_1 : veci_begin_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cap_2.
+  Exists cap.
   unfold veci_raw, veci_header, veci_buffer.
   split_pure_spatial.
   - repeat cancel.
@@ -99,7 +99,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_veci, veci_raw, veci_header, veci_buffer.
   Intros buf cap.
-  Exists cap buf.
+  Exists buf cap.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -112,9 +112,9 @@ Proof.
   Exists buf cap.
   unfold veci_raw, veci_header, veci_buffer.
   split_pure_spatial.
-  - cancel (&((v_pre) # "veci_t" ->ₛ "size") # Int |-> Zlength xs).
-    cancel (&((v_pre) # "veci_t" ->ₛ "cap") # Int |-> cap).
-    cancel (&((v_pre) # "veci_t" ->ₛ "ptr") # Ptr |-> buf).
+  - cancel (&((v) # "veci_t" ->ₛ "size") # Int |-> Zlength xs).
+    cancel (&((v) # "veci_t" ->ₛ "cap") # Int |-> cap).
+    cancel (&((v) # "veci_t" ->ₛ "ptr") # Ptr |-> buf).
     cancel (IntArray.full buf (Zlength xs) xs).
     cancel (IntArray.undef_seg buf (Zlength xs) cap).
   - dump_pre_spatial.
@@ -137,7 +137,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_veci, veci_raw, veci_header, veci_buffer.
   Intros buf cap.
-  Exists cap buf.
+  Exists buf cap.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -150,8 +150,8 @@ Proof.
   rewrite Zlength_sublist by lia.
   sep_apply_l_atomic
     (veci_buffer_truncate__resize_prefix
-      buf xs cap k_pre ltac:(lia) ltac:(lia)).
-  replace (k_pre - 0) with k_pre by lia.
+      buf xs cap k ltac:(lia) ltac:(lia)).
+  replace (k - 0) with k by lia.
   split_pure_spatial.
   - repeat cancel.
   - dump_pre_spatial.
@@ -252,14 +252,14 @@ Qed.
 Lemma proof_of_veci_resize_which_implies_wit_1 : veci_resize_which_implies_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_spatial cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_1 cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_2 cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_3 cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_4 cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_5 cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_6 cap buf xs v).
-  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_7 cap buf xs v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_spatial xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_1 xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_2 xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_3 xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_4 xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_5 xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_6 xs buf cap v).
+  - Goal_apply (proof_of_veci_resize_which_implies_wit_1_split_goal_7 xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_entail_wit_1_2_split_goal_1 : veci_push_entail_wit_1_2_split_goal_1.
@@ -292,7 +292,7 @@ Proof.
       [Hstride [Hcap_nonneg
         [Htwocap_signed [Hgcap_signed [Hgalloc Haddr]]]]].
   unfold vec_alloc_ok.
-  entailer!; lia.
+  LLM_pre_process ltac:(lia || nia || int_auto); lia.
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_1 : veci_push_which_implies_wit_1_split_goal_1.
@@ -300,7 +300,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_1 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_1 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_2 : veci_push_which_implies_wit_1_split_goal_2.
@@ -308,7 +308,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_2 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_2 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_3 : veci_push_which_implies_wit_1_split_goal_3.
@@ -316,7 +316,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_3 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_3 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_4 : veci_push_which_implies_wit_1_split_goal_4.
@@ -324,7 +324,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_4 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_4 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_5 : veci_push_which_implies_wit_1_split_goal_5.
@@ -332,7 +332,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_5 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_5 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_6 : veci_push_which_implies_wit_1_split_goal_6.
@@ -340,7 +340,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_6 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_6 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_7 : veci_push_which_implies_wit_1_split_goal_7.
@@ -348,7 +348,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_7 as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_7 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_1_split_goal_spatial : veci_push_which_implies_wit_1_split_goal_spatial.
@@ -356,7 +356,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_veci_resize_which_implies_wit_1_split_goal_spatial as Hresize.
   unfold veci_resize_which_implies_wit_1_split_goal_spatial in Hresize.
-  sep_apply (Hresize cap buf xs v).
+  sep_apply (Hresize xs buf cap v).
   cancel (&(v # "veci_t" ->ₛ "size") # Int |-> Zlength xs).
   cancel (&(v # "veci_t" ->ₛ "cap") # Int |-> cap).
   cancel (&(v # "veci_t" ->ₛ "ptr") # Ptr |-> buf).
@@ -367,20 +367,20 @@ Qed.
 Lemma proof_of_veci_push_which_implies_wit_1 : veci_push_which_implies_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_spatial cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_1 cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_2 cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_3 cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_4 cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_5 cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_6 cap buf xs v).
-  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_7 cap buf xs v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_spatial xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_1 xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_2 xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_3 xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_4 xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_5 xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_6 xs buf cap v).
+  - Goal_apply (proof_of_veci_push_which_implies_wit_1_split_goal_7 xs buf cap v).
 Qed.
 
 Lemma proof_of_veci_push_which_implies_wit_2 : veci_push_which_implies_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists curbuf_2 curcap_2.
+  Exists curbuf curcap.
   unfold veci_raw, veci_header, veci_buffer.
   assert (Hlen : Zlength (xs +:: e) = Zlength xs + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
@@ -405,9 +405,9 @@ Proof.
   rewrite (PtrArray.full_empty retval 0).
   split_pure_spatial.
   - cancel (PtrArray.undef_seg retval 0 4).
-    cancel (&(v_pre # "vecp_t" ->ₛ "size") # Int |-> 0).
-    cancel (&(v_pre # "vecp_t" ->ₛ "cap") # Int |-> 4).
-    cancel (&(v_pre # "vecp_t" ->ₛ "ptr") # Ptr |-> retval).
+    cancel (&(v # "vecp_t" ->ₛ "size") # Int |-> 0).
+    cancel (&(v # "vecp_t" ->ₛ "cap") # Int |-> 4).
+    cancel (&(v # "vecp_t" ->ₛ "ptr") # Ptr |-> retval).
   - split_pures.
     + dump_pre_spatial.
       repeat split; try assumption; try lia; try (compute; lia).
@@ -433,16 +433,16 @@ Proof.
   split_pure_spatial.
   - sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v_pre) # "vecp_t" ->ₛ "size")) (Zlength xs)).
+        (&((v) # "vecp_t" ->ₛ "size")) (Zlength xs)).
     sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v_pre) # "vecp_t" ->ₛ "cap")) cap).
+        (&((v) # "vecp_t" ->ₛ "cap")) cap).
     sep_apply_l_atomic
       (store_ptr_undef_store_ptr
-        (&((v_pre) # "vecp_t" ->ₛ "ptr")) buf).
-    cancel (&((v_pre) # "vecp_t" ->ₛ "size") # Int |->_).
-    cancel (&((v_pre) # "vecp_t" ->ₛ "cap") # Int |->_).
-    cancel (&((v_pre) # "vecp_t" ->ₛ "ptr") # Ptr |->_).
+        (&((v) # "vecp_t" ->ₛ "ptr")) buf).
+    cancel (&((v) # "vecp_t" ->ₛ "size") # Int |->_).
+    cancel (&((v) # "vecp_t" ->ₛ "cap") # Int |->_).
+    cancel (&((v) # "vecp_t" ->ₛ "ptr") # Ptr |->_).
   - dump_pre_spatial.
     exact PreH5.
 Qed.
@@ -458,7 +458,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_vecp, vecp_raw, vecp_header, vecp_buffer.
   Intros buf cap.
-  Exists cap buf.
+  Exists buf cap.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -467,7 +467,7 @@ Qed.
 Lemma proof_of_vecp_begin_return_wit_1 : vecp_begin_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cap_2.
+  Exists cap.
   unfold vecp_raw, vecp_header, vecp_buffer.
   split_pure_spatial.
   - repeat cancel.
@@ -487,7 +487,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_vecp, vecp_raw, vecp_header, vecp_buffer.
   Intros buf cap.
-  Exists cap buf.
+  Exists buf cap.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -500,9 +500,9 @@ Proof.
   Exists buf cap.
   unfold vecp_raw, vecp_header, vecp_buffer.
   split_pure_spatial.
-  - cancel (&((v_pre) # "vecp_t" ->ₛ "size") # Int |-> Zlength xs).
-    cancel (&((v_pre) # "vecp_t" ->ₛ "cap") # Int |-> cap).
-    cancel (&((v_pre) # "vecp_t" ->ₛ "ptr") # Ptr |-> buf).
+  - cancel (&((v) # "vecp_t" ->ₛ "size") # Int |-> Zlength xs).
+    cancel (&((v) # "vecp_t" ->ₛ "cap") # Int |-> cap).
+    cancel (&((v) # "vecp_t" ->ₛ "ptr") # Ptr |-> buf).
     cancel (PtrArray.full buf (Zlength xs) xs).
     cancel (PtrArray.undef_seg buf (Zlength xs) cap).
   - dump_pre_spatial.
@@ -525,7 +525,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_vecp, vecp_raw, vecp_header, vecp_buffer.
   Intros buf cap.
-  Exists cap buf.
+  Exists buf cap.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -538,8 +538,8 @@ Proof.
   rewrite Zlength_sublist by lia.
   sep_apply_l_atomic
     (vecp_buffer_truncate__resize_prefix
-      buf xs cap k_pre ltac:(lia) ltac:(lia)).
-  replace (k_pre - 0) with k_pre by lia.
+      buf xs cap k ltac:(lia) ltac:(lia)).
+  replace (k - 0) with k by lia.
   split_pure_spatial.
   - repeat cancel.
   - dump_pre_spatial.
@@ -640,14 +640,14 @@ Qed.
 Lemma proof_of_vecp_resize_which_implies_wit_1 : vecp_resize_which_implies_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_1 cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_2 cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_3 cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_4 cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_5 cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_6 cap buf xs v).
-  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_7 cap buf xs v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_1 xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_2 xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_3 xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_4 xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_5 xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_6 xs buf cap v).
+  - Goal_apply (proof_of_vecp_resize_which_implies_wit_1_split_goal_7 xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_entail_wit_1_2_split_goal_1 : vecp_push_entail_wit_1_2_split_goal_1.
@@ -680,7 +680,7 @@ Proof.
       [Hstride [Hcap_nonneg
         [Htwocap_signed [Hgcap_signed [Hgalloc Haddr]]]]].
   unfold vec_alloc_ok.
-  entailer!; lia.
+  LLM_pre_process ltac:(lia || nia || int_auto); lia.
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_1 : vecp_push_which_implies_wit_1_split_goal_1.
@@ -688,7 +688,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_1 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_1 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_2 : vecp_push_which_implies_wit_1_split_goal_2.
@@ -696,7 +696,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_2 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_2 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_3 : vecp_push_which_implies_wit_1_split_goal_3.
@@ -704,7 +704,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_3 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_3 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_4 : vecp_push_which_implies_wit_1_split_goal_4.
@@ -712,7 +712,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_4 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_4 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_5 : vecp_push_which_implies_wit_1_split_goal_5.
@@ -720,7 +720,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_5 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_5 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_6 : vecp_push_which_implies_wit_1_split_goal_6.
@@ -728,7 +728,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_6 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_6 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_7 : vecp_push_which_implies_wit_1_split_goal_7.
@@ -736,7 +736,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_7 as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_7 in Hresize.
-  exact (Hresize cap buf xs v).
+  exact (Hresize xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_1_split_goal_spatial : vecp_push_which_implies_wit_1_split_goal_spatial.
@@ -744,7 +744,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof proof_of_vecp_resize_which_implies_wit_1_split_goal_spatial as Hresize.
   unfold vecp_resize_which_implies_wit_1_split_goal_spatial in Hresize.
-  sep_apply (Hresize cap buf xs v).
+  sep_apply (Hresize xs buf cap v).
   cancel (&(v # "vecp_t" ->ₛ "size") # Int |-> Zlength xs).
   cancel (&(v # "vecp_t" ->ₛ "cap") # Int |-> cap).
   cancel (&(v # "vecp_t" ->ₛ "ptr") # Ptr |-> buf).
@@ -755,20 +755,20 @@ Qed.
 Lemma proof_of_vecp_push_which_implies_wit_1 : vecp_push_which_implies_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_spatial cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_1 cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_2 cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_3 cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_4 cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_5 cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_6 cap buf xs v).
-  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_7 cap buf xs v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_spatial xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_1 xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_2 xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_3 xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_4 xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_5 xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_6 xs buf cap v).
+  - Goal_apply (proof_of_vecp_push_which_implies_wit_1_split_goal_7 xs buf cap v).
 Qed.
 
 Lemma proof_of_vecp_push_which_implies_wit_2 : vecp_push_which_implies_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists curbuf_2 curcap_2.
+  Exists curbuf curcap.
   unfold vecp_raw, vecp_header, vecp_buffer.
   assert (Hlen : Zlength (xs +:: e) = Zlength xs + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).

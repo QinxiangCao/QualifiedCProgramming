@@ -9,32 +9,24 @@ Local Open Scope sac.
 Lemma proof_of_overlap_safety_wit_23_split_goal_1 : overlap_safety_wit_23_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (prefix_right_maxima_value_bounds__priority_overlap_safety_bounds
-       sorted prefix nb_pre (lo - 1) PreH15 PreH19 PreH21 ltac:(lia))
-    as Hprefix_bounds.
-  pose proof
-    (segments_bounded_znth_bounds__priority_overlap_safety_bounds
-       left i __default__Prod_Z_Z PreH17 ltac:(lia)) as Hleft_bounds.
-  destruct Hprefix_bounds as [Hprefix_lower Hprefix_upper].
-  destruct Hleft_bounds as [Hleft_lower [Hleft_proper Hleft_upper]].
   dump_pre_spatial.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i inhabitant ltac:(assumption) ltac:(lia)) as Hbounds.
+  pose proof (prefix_right_maxima_value_bounds__priority_overlap_safety_bounds
+    sorted prefix nb (lo - 1) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(lia)) as Hprefix_bounds.
   lia.
 Qed.
 
 Lemma proof_of_overlap_safety_wit_23_split_goal_2 : overlap_safety_wit_23_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (prefix_right_maxima_value_bounds__priority_overlap_safety_bounds
-       sorted prefix nb_pre (lo - 1) PreH15 PreH19 PreH21 ltac:(lia))
-    as Hprefix_bounds.
-  pose proof
-    (segments_bounded_znth_bounds__priority_overlap_safety_bounds
-       left i __default__Prod_Z_Z PreH17 ltac:(lia)) as Hleft_bounds.
-  destruct Hprefix_bounds as [Hprefix_lower Hprefix_upper].
-  destruct Hleft_bounds as [Hleft_lower [Hleft_proper Hleft_upper]].
   dump_pre_spatial.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i inhabitant ltac:(assumption) ltac:(lia)) as Hbounds.
+  pose proof (prefix_right_maxima_value_bounds__priority_overlap_safety_bounds
+    sorted prefix nb (lo - 1) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(lia)) as Hprefix_bounds.
   lia.
 Qed.
 
@@ -48,22 +40,18 @@ Qed.
 Lemma proof_of_overlap_safety_wit_24_split_goal_1 : overlap_safety_wit_24_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (segments_bounded_znth_bounds__priority_overlap_safety_bounds
-       left i __default__Prod_Z_Z PreH17 ltac:(lia)) as Hleft_bounds.
-  destruct Hleft_bounds as [Hleft_lower [Hleft_proper Hleft_upper]].
   dump_pre_spatial.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i inhabitant ltac:(assumption) ltac:(lia)) as Hbounds.
   lia.
 Qed.
 
 Lemma proof_of_overlap_safety_wit_24_split_goal_2 : overlap_safety_wit_24_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (segments_bounded_znth_bounds__priority_overlap_safety_bounds
-       left i __default__Prod_Z_Z PreH17 ltac:(lia)) as Hleft_bounds.
-  destruct Hleft_bounds as [Hleft_lower [Hleft_proper Hleft_upper]].
   dump_pre_spatial.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i inhabitant ltac:(assumption) ltac:(lia)) as Hbounds.
   lia.
 Qed.
 
@@ -77,13 +65,13 @@ Qed.
 Lemma proof_of_overlap_entail_wit_1 : overlap_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists sorted_2 (@nil Z).
+  Exists sorted (@nil Z).
   unfold PrefixRightMaxima.
   simpl Zlength.
   split_pure_spatial.
   - rewrite (IntArray.full_empty retval 0).
     replace (retval + (0 * sizeof(INT))) with retval by lia.
-    replace (nb_pre - 0) with nb_pre by lia.
+    replace (nb - 0) with nb by lia.
     split_pure_spatial.
     + cancel.
     + dump_pre_spatial. lia.
@@ -97,37 +85,37 @@ Qed.
 Lemma proof_of_overlap_entail_wit_2 : overlap_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists sorted_2 prefix_2.
+  Exists sorted prefix.
   split_pure_spatial.
-  - cancel (SegArray.full a_pre na_pre left).
+  - cancel (SegArray.full a na left).
     unfold SegArray.full, store_array.
     sep_apply_l_atomic
       (store_array_rec_split_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre 0 i nb_pre sorted_2 ltac:(lia)).
+         (Z * Z) store_segment b 0 i nb sorted ltac:(lia)).
     replace (i - 0) with i by lia.
-    replace (nb_pre - 0) with nb_pre by lia.
+    replace (nb - 0) with nb by lia.
     sep_apply_l_atomic
       (store_array_rec_split_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre i (i + 1) nb_pre
-         (sublist i nb_pre sorted_2) ltac:(lia)).
+         (Z * Z) store_segment b i (i + 1) nb
+         (sublist i nb sorted) ltac:(lia)).
     replace (i + 1 - i) with 1 by lia.
     rewrite !Zsublist_Zsublist by lia.
     replace (0 + i) with i by lia.
     replace (1 + i) with (i + 1) by lia.
-    replace (nb_pre - i + i) with nb_pre by lia.
-    rewrite (sublist_single __default__Prod_Z_Z i sorted_2) by lia.
+    replace (nb - i + i) with nb by lia.
+    rewrite (sublist_single inhabitant i sorted) by lia.
     cbn [store_array_rec store_segment].
     sep_apply_l_atomic
       (segarray_rec_shift__overlap_prefix_construction
-         b_pre (i + 1) (i + 1) nb_pre
-         (sublist (i + 1) nb_pre sorted_2)).
+         b (i + 1) (i + 1) nb
+         (sublist (i + 1) nb sorted)).
     replace (i + 1 - (i + 1)) with 0 by lia.
-    replace (nb_pre - (i + 1)) with ((nb_pre - i) - 1) by lia.
+    replace (nb - (i + 1)) with ((nb - i) - 1) by lia.
     Intros_p Hseg_end.
     Intros_p Hseg_nil.
     sep_apply_l_atomic
       (IntArray.undef_full_split_to_undef_full
-         (pref + i * sizeof(INT)) 1 (nb_pre - i) ltac:(lia)).
+         (pref + i * sizeof(INT)) 1 (nb - i) ltac:(lia)).
     replace (pref + i * sizeof(INT) + 1 * sizeof(INT)) with
       (pref + (i + 1) * sizeof(INT)) by ring.
     rewrite (IntArray.undef_full_unfold
@@ -137,15 +125,15 @@ Proof.
     replace (pref + i * sizeof(INT) + 0 * sizeof(INT)) with
       (pref + i * sizeof(INT)) by ring.
     asrt_simpl.
-    cancel (IntArray.full pref i prefix_2).
+    cancel (IntArray.full pref i prefix).
     cancel (IntArray.undef_full
-      (pref + (i + 1) * sizeof(INT)) (nb_pre - i - 1)).
+      (pref + (i + 1) * sizeof(INT)) (nb - i - 1)).
     cancel ((pref + i * sizeof(INT)) # Int |->_).
-    cancel (store_array_rec store_segment b_pre 0 i
-      (sublist 0 i sorted_2)).
+    cancel (store_array_rec store_segment b 0 i
+      (sublist 0 i sorted)).
     cancel (store_array_rec store_segment
-      (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>")
-      0 (nb_pre - i - 1) (sublist (i + 1) nb_pre sorted_2)).
+      (b + (i + 1) * sizeof_alias_type "anonymous struct 1")
+      0 (nb - i - 1) (sublist (i + 1) nb sorted)).
     reflexivity.
   - split_pures; dump_pre_spatial; try lia; try assumption.
 Qed.
@@ -153,255 +141,87 @@ Qed.
 Lemma proof_of_overlap_entail_wit_3_1 : overlap_entail_wit_3_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists sorted_2
-    (prefix_2 ++ (Znth (i - 1) prefix_2 0 :: nil)).
+  assert (Hnth : Znth i sorted inhabitant = Znth i sorted (0, 0)).
+  { apply Znth_indep. lia. }
+  Exists sorted (prefix ++ [Znth (i - 1) prefix 0]).
   split_pure_spatial.
-  - cancel (SegArray.full a_pre na_pre left).
-    unfold SegArray.full, store_array.
-    sep_apply_r_atomic
-      (store_array_rec_sublist_merge_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre 0 i nb_pre sorted_2
-         ltac:(lia) ltac:(lia)).
-    replace (i - 0) with i by lia.
-    replace (nb_pre - 0) with nb_pre by lia.
-    sepcon_assoc_change.
-    sep_apply_r_atomic
-      (store_array_rec_sublist_merge_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre i (i + 1) nb_pre
-         (sublist i nb_pre sorted_2) ltac:(lia)
-         ltac:(rewrite Zlength_sublist; lia)).
-    replace (i + 1 - i) with 1 by lia.
-    rewrite !Zsublist_Zsublist by lia.
-    replace (0 + i) with i by lia.
-    replace (1 + i) with (i + 1) by lia.
-    replace (nb_pre - i + i) with nb_pre by lia.
-    rewrite (sublist_single __default__Prod_Z_Z i sorted_2) by lia.
-    cbn [store_array_rec store_segment].
-    sep_apply_l_atomic
-      (segarray_rec_shift__overlap_prefix_construction
-         (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>")
-         (-(i + 1)) 0 (nb_pre - i - 1)
-         (sublist (i + 1) nb_pre sorted_2)).
-    assert (Hsize :
-      sizeof_front_end_type (FET_alias "<anonymous struct>") =
-      sizeof_alias_type "<anonymous struct>") by reflexivity.
-    rewrite Hsize.
-    replace
-      (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>" +
-       -(i + 1) * sizeof_alias_type "<anonymous struct>")
-      with b_pre by ring.
-    replace (0 - -(i + 1)) with (i + 1) by lia.
-    replace (nb_pre - i - 1 - -(i + 1)) with nb_pre by lia.
-    sepcon_assoc_change.
+  - sep_apply_l_atomic
+      (seg_array_full_merge_at_flat__overlap_binary_search
+         b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
       (int_full_snoc_cell_merge__overlap_prefix_construction
-         pref i prefix_2 (Znth (i - 1) prefix_2 0)
-         PreH11).
-    split_pure_spatial.
-    + unfold store_segment.
-      rewrite Hsize.
-      replace (nb_pre - (i + 1)) with (nb_pre - i - 1) by lia.
-      cancel (IntArray.full pref (i + 1)
-        (prefix_2 ++ (Znth (i - 1) prefix_2 0 :: nil))).
-      cancel (IntArray.undef_full
-        (pref + (i + 1) * sizeof(INT)) (nb_pre - i - 1)).
-      cancel (store_array_rec store_segment b_pre 0 i
-        (sublist 0 i sorted_2)).
-      cancel (store_array_rec store_segment b_pre (i + 1) nb_pre
-        (sublist (i + 1) nb_pre sorted_2)).
-      reflexivity.
-    + split_pures; dump_pre_spatial; reflexivity.
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try lia; try assumption.
+         pref i prefix (Znth (i - 1) prefix 0) ltac:(lia)).
+    replace (nb - (i + 1)) with (nb - i - 1) by lia.
+    cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     all: try (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
-    assert (Hnew :
-      snd (Znth i sorted_2 (0, 0)) < Znth (i - 1) prefix_2 0).
-    { rewrite (Znth_indep sorted_2 i (0, 0) __default__Prod_Z_Z) by lia.
-      lia. }
+    rewrite Hnth in *.
     rewrite <- (Z.max_l
-      (Znth (i - 1) prefix_2 0)
-      (snd (Znth i sorted_2 (0, 0)))) by lia.
-    apply prefix_right_maxima_snoc__overlap_prefix_construction.
-    + lia.
-    + exact PreH17.
+      (Znth (i - 1) prefix 0) (snd (Znth i sorted (0, 0)))) by lia.
+    apply prefix_right_maxima_snoc__overlap_prefix_construction; [lia | assumption].
 Qed.
 
 Lemma proof_of_overlap_entail_wit_3_2 : overlap_entail_wit_3_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hnth :
-    Znth i sorted_2 __default__Prod_Z_Z = Znth i sorted_2 (0, 0)).
+  assert (Hnth : Znth i sorted inhabitant = Znth i sorted (0, 0)).
   { apply Znth_indep. lia. }
-  rewrite Hnth in *.
-  Exists sorted_2
-    (prefix_2 ++ (snd (Znth i sorted_2 (0, 0)) :: nil)).
+  Exists sorted (prefix ++ [snd (Znth i sorted inhabitant)]).
   split_pure_spatial.
-  - cancel (SegArray.full a_pre na_pre left).
-    unfold SegArray.full, store_array.
-    sep_apply_r_atomic
-      (store_array_rec_sublist_merge_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre 0 i nb_pre sorted_2
-         ltac:(lia) ltac:(lia)).
-    replace (i - 0) with i by lia.
-    replace (nb_pre - 0) with nb_pre by lia.
-    sepcon_assoc_change.
-    sep_apply_r_atomic
-      (store_array_rec_sublist_merge_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre i (i + 1) nb_pre
-         (sublist i nb_pre sorted_2) ltac:(lia)
-         ltac:(rewrite Zlength_sublist; lia)).
-    replace (i + 1 - i) with 1 by lia.
-    rewrite !Zsublist_Zsublist by lia.
-    replace (0 + i) with i by lia.
-    replace (1 + i) with (i + 1) by lia.
-    replace (nb_pre - i + i) with nb_pre by lia.
-    rewrite (sublist_single __default__Prod_Z_Z i sorted_2) by lia.
-    cbn [store_array_rec store_segment].
-    sep_apply_l_atomic
-      (segarray_rec_shift__overlap_prefix_construction
-         (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>")
-         (-(i + 1)) 0 (nb_pre - i - 1)
-         (sublist (i + 1) nb_pre sorted_2)).
-    assert (Hsize :
-      sizeof_front_end_type (FET_alias "<anonymous struct>") =
-      sizeof_alias_type "<anonymous struct>") by reflexivity.
-    rewrite Hsize.
-    replace
-      (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>" +
-       -(i + 1) * sizeof_alias_type "<anonymous struct>")
-      with b_pre by ring.
-    replace (0 - -(i + 1)) with (i + 1) by lia.
-    replace (nb_pre - i - 1 - -(i + 1)) with nb_pre by lia.
-    sepcon_assoc_change.
+  - sep_apply_l_atomic
+      (seg_array_full_merge_at_flat__overlap_binary_search
+         b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
       (int_full_snoc_cell_merge__overlap_prefix_construction
-         pref i prefix_2 (snd (Znth i sorted_2 (0, 0)))
-         PreH10).
-    split_pure_spatial.
-    + unfold store_segment.
-      rewrite Hsize.
-      rewrite Hnth.
-      replace (nb_pre - (i + 1)) with (nb_pre - i - 1) by lia.
-      cancel (IntArray.full pref (i + 1)
-        (prefix_2 ++ (snd (Znth i sorted_2 (0, 0)) :: nil))).
-      cancel (IntArray.undef_full
-        (pref + (i + 1) * sizeof(INT)) (nb_pre - i - 1)).
-      cancel (store_array_rec store_segment b_pre 0 i
-        (sublist 0 i sorted_2)).
-      cancel (store_array_rec store_segment b_pre (i + 1) nb_pre
-        (sublist (i + 1) nb_pre sorted_2)).
-      reflexivity.
-    + split_pures; dump_pre_spatial; reflexivity.
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try lia; try assumption.
+         pref i prefix (snd (Znth i sorted inhabitant)) ltac:(lia)).
+    replace (nb - (i + 1)) with (nb - i - 1) by lia.
+    cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     all: try (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
-    assert (Hprefix_nil : prefix_2 = nil).
-    { destruct prefix_2 as [|value values].
+    assert (Hprefix_nil : prefix = nil).
+    { destruct prefix as [|value values].
       - reflexivity.
       - rewrite Zlength_cons in PreH10.
         pose proof (Zlength_nonneg values). lia. }
-    rewrite Hprefix_nil. simpl.
-    rewrite PreH1.
-    apply prefix_right_maxima_singleton__overlap_prefix_construction.
-    lia.
+    rewrite Hprefix_nil, Hnth, PreH1. simpl.
+    apply prefix_right_maxima_singleton__overlap_prefix_construction. lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_3_3 : overlap_entail_wit_3_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hnth :
-    Znth i sorted_2 __default__Prod_Z_Z = Znth i sorted_2 (0, 0)).
+  assert (Hnth : Znth i sorted inhabitant = Znth i sorted (0, 0)).
   { apply Znth_indep. lia. }
-  rewrite Hnth in *.
-  Exists sorted_2
-    (prefix_2 ++ (snd (Znth i sorted_2 (0, 0)) :: nil)).
+  Exists sorted (prefix ++ [snd (Znth i sorted inhabitant)]).
   split_pure_spatial.
-  - cancel (SegArray.full a_pre na_pre left).
-    unfold SegArray.full, store_array.
-    sep_apply_r_atomic
-      (store_array_rec_sublist_merge_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre 0 i nb_pre sorted_2
-         ltac:(lia) ltac:(lia)).
-    replace (i - 0) with i by lia.
-    replace (nb_pre - 0) with nb_pre by lia.
-    sepcon_assoc_change.
-    sep_apply_r_atomic
-      (store_array_rec_sublist_merge_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b_pre i (i + 1) nb_pre
-         (sublist i nb_pre sorted_2) ltac:(lia)
-         ltac:(rewrite Zlength_sublist; lia)).
-    replace (i + 1 - i) with 1 by lia.
-    rewrite !Zsublist_Zsublist by lia.
-    replace (0 + i) with i by lia.
-    replace (1 + i) with (i + 1) by lia.
-    replace (nb_pre - i + i) with nb_pre by lia.
-    rewrite (sublist_single __default__Prod_Z_Z i sorted_2) by lia.
-    cbn [store_array_rec store_segment].
-    sep_apply_l_atomic
-      (segarray_rec_shift__overlap_prefix_construction
-         (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>")
-         (-(i + 1)) 0 (nb_pre - i - 1)
-         (sublist (i + 1) nb_pre sorted_2)).
-    assert (Hsize :
-      sizeof_front_end_type (FET_alias "<anonymous struct>") =
-      sizeof_alias_type "<anonymous struct>") by reflexivity.
-    rewrite Hsize.
-    replace
-      (b_pre + (i + 1) * sizeof_alias_type "<anonymous struct>" +
-       -(i + 1) * sizeof_alias_type "<anonymous struct>")
-      with b_pre by ring.
-    replace (0 - -(i + 1)) with (i + 1) by lia.
-    replace (nb_pre - i - 1 - -(i + 1)) with nb_pre by lia.
-    sepcon_assoc_change.
+  - sep_apply_l_atomic
+      (seg_array_full_merge_at_flat__overlap_binary_search
+         b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
       (int_full_snoc_cell_merge__overlap_prefix_construction
-         pref i prefix_2 (snd (Znth i sorted_2 (0, 0)))
-         PreH11).
-    split_pure_spatial.
-    + unfold store_segment.
-      rewrite Hsize.
-      rewrite Hnth.
-      replace (nb_pre - (i + 1)) with (nb_pre - i - 1) by lia.
-      cancel (IntArray.full pref (i + 1)
-        (prefix_2 ++ (snd (Znth i sorted_2 (0, 0)) :: nil))).
-      cancel (IntArray.undef_full
-        (pref + (i + 1) * sizeof(INT)) (nb_pre - i - 1)).
-      cancel (store_array_rec store_segment b_pre 0 i
-        (sublist 0 i sorted_2)).
-      cancel (store_array_rec store_segment b_pre (i + 1) nb_pre
-        (sublist (i + 1) nb_pre sorted_2)).
-      reflexivity.
-    + split_pures; dump_pre_spatial; reflexivity.
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try lia; try assumption.
+         pref i prefix (snd (Znth i sorted inhabitant)) ltac:(lia)).
+    replace (nb - (i + 1)) with (nb - i - 1) by lia.
+    cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     all: try (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+    rewrite Hnth in *.
     rewrite <- (Z.max_r
-      (Znth (i - 1) prefix_2 0)
-      (snd (Znth i sorted_2 (0, 0)))) by lia.
-    apply prefix_right_maxima_snoc__overlap_prefix_construction.
-    + lia.
-    + exact PreH17.
+      (Znth (i - 1) prefix 0) (snd (Znth i sorted (0, 0)))) by lia.
+    apply prefix_right_maxima_snoc__overlap_prefix_construction; [lia | assumption].
 Qed.
 
 Lemma proof_of_overlap_entail_wit_4 : overlap_entail_wit_4.
 Proof.
-  unfold overlap_entail_wit_4.
-  left.
-  intros.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = nb_pre) by lia.
-  subst i.
-  Exists prefix_2 sorted_2.
+  assert (Hi : i = nb) by lia.
+  Exists sorted prefix.
   rewrite Hi in *.
-  replace (nb_pre - nb_pre) with 0 by lia.
+  replace (nb - nb) with 0 by lia.
   rewrite IntArray.undef_full_empty.
   split_pure_spatial.
-  - cancel (SegArray.full a_pre na_pre left).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    cancel (IntArray.full pref nb_pre prefix_2).
+  - cancel (SegArray.full a na left).
+    cancel (SegArray.full b nb sorted).
+    cancel (IntArray.full pref nb prefix).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia; try assumption.
@@ -431,40 +251,40 @@ Proof.
     pose proof (Z.mod_pos_bound (lo + hi) 2 ltac:(lia)) as Hmod.
     lia.
   }
-  assert (Hmid_array : 0 <= (lo + hi) ÷ 2 < nb_pre) by lia.
-  Exists prefix_2 sorted_2.
+  assert (Hmid_array : 0 <= (lo + hi) ÷ 2 < nb) by lia.
+  Exists sorted prefix.
   split_pure_spatial.
   - sep_apply_l_atomic
       (seg_array_full_split_at__overlap_binary_search
-         a_pre na_pre left i __default__Prod_Z_Z (eq_sym PreH2) ltac:(lia)).
+         a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
     sep_apply_l_atomic
       (seg_array_full_split_at__overlap_binary_search
-         b_pre nb_pre sorted_2 ((lo + hi) ÷ 2) __default__Prod_Z_Z
+         b nb sorted ((lo + hi) ÷ 2) inhabitant
          PreH15 Hmid_array).
     unfold store_segment.
-    cancel ((&(((a_pre + (i * sizeof ("<anonymous struct>"))))
+    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
                   # "anonymous struct 1" ->ₛ "l")) # Int
-              |-> fst (Znth i left __default__Prod_Z_Z)).
-    cancel ((&(((a_pre + (i * sizeof ("<anonymous struct>"))))
+              |-> fst (Znth i left inhabitant)).
+    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
                   # "anonymous struct 1" ->ₛ "r")) # Int
-              |-> snd (Znth i left __default__Prod_Z_Z)).
-    cancel ((&(((b_pre + (((lo + hi) ÷ 2) * sizeof ("<anonymous struct>"))))
+              |-> snd (Znth i left inhabitant)).
+    cancel ((&(((b + (((lo + hi) ÷ 2) * sizeof ("anonymous struct 1"))))
                   # "anonymous struct 1" ->ₛ "l")) # Int
-              |-> fst (Znth ((lo + hi) ÷ 2) sorted_2 __default__Prod_Z_Z)).
-    cancel ((&(((b_pre + (((lo + hi) ÷ 2) * sizeof ("<anonymous struct>"))))
+              |-> fst (Znth ((lo + hi) ÷ 2) sorted inhabitant)).
+    cancel ((&(((b + (((lo + hi) ÷ 2) * sizeof ("anonymous struct 1"))))
                   # "anonymous struct 1" ->ₛ "r")) # Int
-              |-> snd (Znth ((lo + hi) ÷ 2) sorted_2 __default__Prod_Z_Z)).
-    cancel (SegArray.full a_pre i (sublist 0 i left)).
+              |-> snd (Znth ((lo + hi) ÷ 2) sorted inhabitant)).
+    cancel (SegArray.full a i (sublist 0 i left)).
     cancel (SegArray.full
-      (a_pre + (i + 1) * sizeof ("<anonymous struct>"))
-      (na_pre - i - 1) (sublist (i + 1) na_pre left)).
-    cancel (SegArray.full b_pre ((lo + hi) ÷ 2)
-      (sublist 0 ((lo + hi) ÷ 2) sorted_2)).
+      (a + (i + 1) * sizeof ("anonymous struct 1"))
+      (na - i - 1) (sublist (i + 1) na left)).
+    cancel (SegArray.full b ((lo + hi) ÷ 2)
+      (sublist 0 ((lo + hi) ÷ 2) sorted)).
     cancel (SegArray.full
-      (b_pre + (((lo + hi) ÷ 2) + 1) * sizeof ("<anonymous struct>"))
-      (nb_pre - ((lo + hi) ÷ 2) - 1)
-      (sublist (((lo + hi) ÷ 2) + 1) nb_pre sorted_2)).
-    cancel (IntArray.full pref nb_pre prefix_2).
+      (b + (((lo + hi) ÷ 2) + 1) * sizeof ("anonymous struct 1"))
+      (nb - ((lo + hi) ÷ 2) - 1)
+      (sublist (((lo + hi) ÷ 2) + 1) nb sorted)).
+    cancel (IntArray.full pref nb prefix).
   - split_pures; dump_pre_spatial; try assumption; try lia; int_auto.
 Qed.
 
@@ -472,18 +292,18 @@ Lemma proof_of_overlap_entail_wit_7_1 : overlap_entail_wit_7_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hmd_default :
-    Znth md sorted_2 __default__Prod_Z_Z = Znth md sorted_2 (0, 0)).
+    Znth md sorted inhabitant = Znth md sorted (0, 0)).
   {
     apply Znth_indep.
     rewrite PreH16.
     lia.
   }
   assert (Hmd_key :
-    fst (Znth md sorted_2 (0, 0)) <=
-    fst (Znth i left __default__Prod_Z_Z)).
+    fst (Znth md sorted (0, 0)) <=
+    fst (Znth i left inhabitant)).
   { rewrite <- Hmd_default. lia. }
   assert (Hbracket :
-    UpperBoundBracket sorted_2 (fst (Znth i left __default__Prod_Z_Z))
+    UpperBoundBracket sorted (fst (Znth i left inhabitant))
       (md + 1) hi).
   {
     eapply upper_bound_bracket_advance_lo__overlap_binary_search.
@@ -495,17 +315,17 @@ Proof.
     - rewrite PreH16. exact PreH13.
     - exact Hmd_key.
   }
-  Exists prefix_2 sorted_2.
+  Exists sorted prefix.
   split_pure_spatial.
   - sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
-         a_pre na_pre left i __default__Prod_Z_Z (eq_sym PreH2) ltac:(lia)).
+         a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
     sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
-         b_pre nb_pre sorted_2 md __default__Prod_Z_Z PreH16 ltac:(lia)).
-    cancel (SegArray.full a_pre na_pre left).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    cancel (IntArray.full pref nb_pre prefix_2).
+         b nb sorted md inhabitant PreH16 ltac:(lia)).
+    cancel (SegArray.full a na left).
+    cancel (SegArray.full b nb sorted).
+    cancel (IntArray.full pref nb prefix).
   - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.
 
@@ -513,18 +333,18 @@ Lemma proof_of_overlap_entail_wit_7_2 : overlap_entail_wit_7_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hmd_default :
-    Znth md sorted_2 __default__Prod_Z_Z = Znth md sorted_2 (0, 0)).
+    Znth md sorted inhabitant = Znth md sorted (0, 0)).
   {
     apply Znth_indep.
     rewrite PreH16.
     lia.
   }
   assert (Hkey_md :
-    fst (Znth i left __default__Prod_Z_Z) <
-    fst (Znth md sorted_2 (0, 0))).
+    fst (Znth i left inhabitant) <
+    fst (Znth md sorted (0, 0))).
   { rewrite <- Hmd_default. lia. }
   assert (Hbracket :
-    UpperBoundBracket sorted_2 (fst (Znth i left __default__Prod_Z_Z))
+    UpperBoundBracket sorted (fst (Znth i left inhabitant))
       lo md).
   {
     eapply upper_bound_bracket_lower_hi__overlap_binary_search.
@@ -536,186 +356,159 @@ Proof.
     - rewrite PreH16. exact PreH13.
     - exact Hkey_md.
   }
-  Exists prefix_2 sorted_2.
+  Exists sorted prefix.
   split_pure_spatial.
   - sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
-         a_pre na_pre left i __default__Prod_Z_Z (eq_sym PreH2) ltac:(lia)).
+         a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
     sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
-         b_pre nb_pre sorted_2 md __default__Prod_Z_Z PreH16 ltac:(lia)).
-    cancel (SegArray.full a_pre na_pre left).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    cancel (IntArray.full pref nb_pre prefix_2).
+         b nb sorted md inhabitant PreH16 ltac:(lia)).
+    cancel (SegArray.full a na left).
+    cancel (SegArray.full b nb sorted).
+    cancel (IntArray.full pref nb prefix).
   - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_8 : overlap_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists prefix_2 sorted_2.
+  Exists sorted prefix.
   split_pure_spatial.
   - sep_apply_l_atomic
       (seg_array_full_split_at__overlap_binary_search
-         a_pre na_pre left i __default__Prod_Z_Z (eq_sym PreH2) ltac:(lia)).
+         a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
     unfold store_segment.
-    cancel ((&(((a_pre + (i * sizeof ("<anonymous struct>"))))
+    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
                   # "anonymous struct 1" ->ₛ "l")) # Int
-              |-> fst (Znth i left __default__Prod_Z_Z)).
-    cancel ((&(((a_pre + (i * sizeof ("<anonymous struct>"))))
+              |-> fst (Znth i left inhabitant)).
+    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
                   # "anonymous struct 1" ->ₛ "r")) # Int
-              |-> snd (Znth i left __default__Prod_Z_Z)).
-    cancel (SegArray.full a_pre i (sublist 0 i left)).
+              |-> snd (Znth i left inhabitant)).
+    cancel (SegArray.full a i (sublist 0 i left)).
     cancel (SegArray.full
-      (a_pre + (i + 1) * sizeof ("<anonymous struct>"))
-      (na_pre - i - 1) (sublist (i + 1) na_pre left)).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    cancel (IntArray.full pref nb_pre prefix_2).
+      (a + (i + 1) * sizeof ("anonymous struct 1"))
+      (na - i - 1) (sublist (i + 1) na left)).
+    cancel (SegArray.full b nb sorted).
+    cancel (IntArray.full pref nb prefix).
   - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_9_1 : overlap_entail_wit_9_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hz : Znth i left __default__Prod_Z_Z = Znth i left (0, 0)).
-  { apply Znth_indep. lia. }
-  rewrite Hz in *.
-  pose proof (directed_overlap_step_prefix_grow__overlap_directed_scan_step
-    left right sorted_2 prefix_2 nb_pre i lo hi best ltac:(lia) PreH18
-    PreH19 PreH22 PreH24 PreH16 PreH12 ltac:(lia) ltac:(lia)
-    PreH1 PreH2 PreH14 PreH23) as Hnext.
-  assert (Hcap : Znth (lo - 1) prefix_2 0 -
-      fst (Znth i left (0, 0)) <= 1000000000).
-  { pose proof PreH22 as Hpref_for_bound.
-    destruct Hpref_for_bound as [_ Hmax].
-    specialize (Hmax (lo - 1) ltac:(lia)).
-    unfold MaxMin.max_value_of_subset,
-      MaxMin.max_object_of_subset in Hmax.
-    destruct Hmax as [k [[Hkrange _] Heq]].
-    change (0 <= k <= lo - 1) in Hkrange.
-    pose proof (bounded_Znth__overlap_directed_scan_step
-      sorted_2 k (0, 0) PreH20 ltac:(lia)) as [_ [_ Hright]].
-    pose proof (bounded_Znth__overlap_directed_scan_step
-      left i (0, 0) PreH18 ltac:(lia)) as [Hleft _].
-    lia. }
-  Exists prefix_2 sorted_2.
+  assert (Hindex : 0 <= i < Zlength left) by lia.
+  assert (Hdefault : Znth i left inhabitant = Znth i left (0, 0)).
+  { apply Znth_indep. exact Hindex. }
+  rewrite Hdefault in *.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i (0, 0) ltac:(assumption) Hindex) as Hbounds.
+  Exists sorted prefix.
   split_pure_spatial.
-  - cancel (IntArray.full pref nb_pre prefix_2).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    sep_apply_l_atomic
-      (store_segment_fold__overlap_directed_scan_step
-        a_pre i (Znth i left (0, 0))).
-    sep_apply_l_atomic
-      (seg_array_merge_current__overlap_directed_scan_step
-        a_pre na_pre i left (0, 0) PreH3 ltac:(lia)).
-    cancel.
+  - cancel (IntArray.full pref nb prefix).
+    cancel (SegArray.full b nb sorted).
+    sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
+      a na left i (0, 0) ltac:(lia) ltac:(lia)).
+    repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
+    eapply directed_overlap_step_prefix_grow__overlap_directed_scan_step
+      with (sorted := sorted) (prefix := prefix) (limit := nb)
+           (lo := lo) (hi := hi) (best := best); eauto; lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_9_2 : overlap_entail_wit_9_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hz : Znth i left __default__Prod_Z_Z = Znth i left (0, 0)).
-  { apply Znth_indep. lia. }
-  rewrite Hz in *.
-  pose proof (directed_overlap_step_left_grow__overlap_directed_scan_step
-    left right sorted_2 prefix_2 nb_pre i lo hi best ltac:(lia) PreH18
-    PreH19 PreH22 PreH24 PreH16 PreH12 ltac:(lia) ltac:(lia)
-    PreH1 ltac:(lia) PreH23) as Hnext.
-  pose proof (bounded_Znth__overlap_directed_scan_step
-    left i (0, 0) PreH18 ltac:(lia)) as [Hleft [_ Hright]].
-  Exists prefix_2 sorted_2.
+  assert (Hindex : 0 <= i < Zlength left) by lia.
+  assert (Hdefault : Znth i left inhabitant = Znth i left (0, 0)).
+  { apply Znth_indep. exact Hindex. }
+  rewrite Hdefault in *.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i (0, 0) ltac:(assumption) Hindex) as Hbounds.
+  Exists sorted prefix.
   split_pure_spatial.
-  - cancel (IntArray.full pref nb_pre prefix_2).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    sep_apply_l_atomic
-      (store_segment_fold__overlap_directed_scan_step
-        a_pre i (Znth i left (0, 0))).
-    sep_apply_l_atomic
-      (seg_array_merge_current__overlap_directed_scan_step
-        a_pre na_pre i left (0, 0) PreH3 ltac:(lia)).
-    cancel.
+  - cancel (IntArray.full pref nb prefix).
+    cancel (SegArray.full b nb sorted).
+    sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
+      a na left i (0, 0) ltac:(lia) ltac:(lia)).
+    repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
+    eapply directed_overlap_step_left_grow__overlap_directed_scan_step
+      with (sorted := sorted) (prefix := prefix) (limit := nb)
+           (lo := lo) (hi := hi) (best := best); eauto; lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_9_3 : overlap_entail_wit_9_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hz : Znth i left __default__Prod_Z_Z = Znth i left (0, 0)).
-  { apply Znth_indep. lia. }
-  rewrite Hz in *.
-  pose proof (directed_overlap_step_prefix_keep__overlap_directed_scan_step
-    left right sorted_2 prefix_2 nb_pre i lo hi best PreH19 PreH22
-    PreH24 PreH16 PreH12 ltac:(lia) ltac:(lia) PreH1 PreH14 PreH23)
-    as Hnext.
-  Exists prefix_2 sorted_2.
+  assert (Hindex : 0 <= i < Zlength left) by lia.
+  assert (Hdefault : Znth i left inhabitant = Znth i left (0, 0)).
+  { apply Znth_indep. exact Hindex. }
+  rewrite Hdefault in *.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i (0, 0) ltac:(assumption) Hindex) as Hbounds.
+  Exists sorted prefix.
   split_pure_spatial.
-  - cancel (IntArray.full pref nb_pre prefix_2).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    sep_apply_l_atomic
-      (store_segment_fold__overlap_directed_scan_step
-        a_pre i (Znth i left (0, 0))).
-    sep_apply_l_atomic
-      (seg_array_merge_current__overlap_directed_scan_step
-        a_pre na_pre i left (0, 0) PreH3 ltac:(lia)).
-    cancel.
+  - cancel (IntArray.full pref nb prefix).
+    cancel (SegArray.full b nb sorted).
+    sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
+      a na left i (0, 0) ltac:(lia) ltac:(lia)).
+    repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
+    eapply directed_overlap_step_prefix_keep__overlap_directed_scan_step
+      with (sorted := sorted) (prefix := prefix) (limit := nb)
+           (lo := lo) (hi := hi); eauto; lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_9_4 : overlap_entail_wit_9_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hz : Znth i left __default__Prod_Z_Z = Znth i left (0, 0)).
-  { apply Znth_indep. lia. }
-  rewrite Hz in *.
-  pose proof (directed_overlap_step_left_keep__overlap_directed_scan_step
-    left right sorted_2 prefix_2 nb_pre i lo hi best ltac:(lia) PreH18
-    PreH19 PreH22 PreH24 PreH16 PreH12 ltac:(lia) ltac:(lia)
-    PreH1 ltac:(lia) PreH23) as Hnext.
-  Exists prefix_2 sorted_2.
+  assert (Hindex : 0 <= i < Zlength left) by lia.
+  assert (Hdefault : Znth i left inhabitant = Znth i left (0, 0)).
+  { apply Znth_indep. exact Hindex. }
+  rewrite Hdefault in *.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i (0, 0) ltac:(assumption) Hindex) as Hbounds.
+  Exists sorted prefix.
   split_pure_spatial.
-  - cancel (IntArray.full pref nb_pre prefix_2).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    sep_apply_l_atomic
-      (store_segment_fold__overlap_directed_scan_step
-        a_pre i (Znth i left (0, 0))).
-    sep_apply_l_atomic
-      (seg_array_merge_current__overlap_directed_scan_step
-        a_pre na_pre i left (0, 0) PreH3 ltac:(lia)).
-    cancel.
+  - cancel (IntArray.full pref nb prefix).
+    cancel (SegArray.full b nb sorted).
+    sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
+      a na left i (0, 0) ltac:(lia) ltac:(lia)).
+    repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
+    eapply directed_overlap_step_left_keep__overlap_directed_scan_step
+      with (sorted := sorted) (prefix := prefix) (limit := nb)
+           (lo := lo) (hi := hi); eauto; lia.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_9_5 : overlap_entail_wit_9_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hz : Znth i left __default__Prod_Z_Z = Znth i left (0, 0)).
-  { apply Znth_indep. lia. }
-  rewrite Hz in *.
-  pose proof (directed_overlap_step_empty_keep__overlap_directed_scan_step
-    left right sorted_2 i lo hi best PreH17 PreH22 PreH10 PreH23 PreH21)
-    as Hnext.
-  Exists prefix_2 sorted_2.
+  assert (Hindex : 0 <= i < Zlength left) by lia.
+  assert (Hdefault : Znth i left inhabitant = Znth i left (0, 0)).
+  { apply Znth_indep. exact Hindex. }
+  rewrite Hdefault in *.
+  pose proof (segments_bounded_znth_bounds__priority_overlap_safety_bounds
+    left i (0, 0) ltac:(assumption) Hindex) as Hbounds.
+  Exists sorted prefix.
   split_pure_spatial.
-  - cancel (IntArray.full pref nb_pre prefix_2).
-    cancel (SegArray.full b_pre nb_pre sorted_2).
-    sep_apply_l_atomic
-      (store_segment_fold__overlap_directed_scan_step
-        a_pre i (Znth i left (0, 0))).
-    sep_apply_l_atomic
-      (seg_array_merge_current__overlap_directed_scan_step
-        a_pre na_pre i left (0, 0) PreH1 ltac:(lia)).
-    cancel.
+  - cancel (IntArray.full pref nb prefix).
+    cancel (SegArray.full b nb sorted).
+    sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
+      a na left i (0, 0) ltac:(lia) ltac:(lia)).
+    repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
+    eapply directed_overlap_step_empty_keep__overlap_directed_scan_step
+      with (sorted := sorted) (lo := lo) (hi := hi); eauto; lia.
 Qed.
 
 Lemma proof_of_overlap_return_wit_1_split_goal_1 : overlap_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold DirectedOverlapMaximum.
-  rewrite <- PreH2.
-  replace i with na_pre in PreH19 by lia.
-  exact PreH19.
+  replace (Zlength left) with i by lia.
+  assumption.
 Qed.
 
 Lemma proof_of_overlap_return_wit_1 : overlap_return_wit_1.
@@ -733,7 +526,7 @@ Qed.
 
 Lemma proof_of_overlap_return_wit_2_split_goal_2 : overlap_return_wit_2_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(apply Permutation_refl).
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_overlap_return_wit_2 : overlap_return_wit_2.
@@ -752,7 +545,7 @@ Qed.
 
 Lemma proof_of_overlap_return_wit_3_split_goal_2 : overlap_return_wit_3_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(apply Permutation_refl).
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_overlap_return_wit_3 : overlap_return_wit_3.
@@ -765,15 +558,15 @@ Qed.
 Lemma proof_of_overlap_partial_solve_wit_1_pure_split_goal_1 : overlap_partial_solve_wit_1_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold SegmentAllocationSize.
   dump_pre_spatial.
-  lia.
+  unfold SegmentAllocationSize.
+  ring.
 Qed.
 
 Lemma proof_of_overlap_partial_solve_wit_1_pure : overlap_partial_solve_wit_1_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_overlap_partial_solve_wit_1_pure_split_goal_1.
+  pose proof (@proof_of_overlap_partial_solve_wit_1_pure_split_goal_1 left right a na b nb PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
@@ -789,11 +582,11 @@ Proof.
   split_pure_spatial.
   - replace (retval + 0) with retval by lia.
     replace (retval_2 + 0) with retval_2 by lia.
-    replace (n_pre - 0) with n_pre by lia.
-    cancel (SegArray.undef_full retval_2 n_pre).
-    cancel (SegArray.undef_full retval n_pre).
-    cancel (IntArray.full a_pre n_pre values).
-    cancel (IntArray.full b_pre n_pre b_data).
+    replace (n - 0) with n by lia.
+    cancel (SegArray.undef_full retval_2 n).
+    cancel (SegArray.undef_full retval n).
+    cancel (IntArray.full a n values).
+    cancel (IntArray.full b n b_data).
   - split_pures; dump_pre_spatial; simpl in *; try lia; eauto.
     + intros k Hk. apply PreH6. lia.
     + intros k Hk. apply PreH7. lia.
@@ -802,35 +595,35 @@ Qed.
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists decreasing_2 increasing_2.
+  Exists increasing decreasing.
   unfold SegArray.undef_full, store_undef_array in *.
-  replace (Z.to_nat (n_pre - nx))
-    with (S (Z.to_nat ((n_pre - nx) - 1))) by lia.
+  replace (Z.to_nat (n - nx))
+    with (S (Z.to_nat ((n - nx) - 1))) by lia.
   simpl store_undef_array_rec.
   split_pure_spatial.
   - sep_apply
       (undef_segment_rec_shift__solver_initialization_and_frame
-        (Z.to_nat (n_pre - nx - 1))
-        (x + nx * sizeof_front_end_type (FET_alias "<anonymous struct>"))
-        1 1 (n_pre - nx)).
+        (Z.to_nat (n - nx - 1))
+        (x + nx * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+        1 1 (n - nx)).
     replace
-      (x + nx * sizeof_front_end_type (FET_alias "<anonymous struct>") +
-       1 * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (x + nx * sizeof_front_end_type (FET_alias "anonymous struct 1") +
+       1 * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       with
-      (x + (nx + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (x + (nx + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       by lia.
     unfold undef_segment.
-    cancel (IntArray.full b_pre n_pre b_data).
-    cancel (IntArray.full a_pre n_pre values).
-    cancel (SegArray.full x nx increasing_2).
-    cancel (SegArray.full y ny decreasing_2).
+    cancel (IntArray.full b n b_data).
+    cancel (IntArray.full a n values).
+    cancel (SegArray.full x nx increasing).
+    cancel (SegArray.full y ny decreasing).
     replace (1 - 1) with 0 by lia.
-    change (sizeof ("<anonymous struct>"))
-      with (sizeof_alias_type "<anonymous struct>") in *.
+    change (sizeof ("anonymous struct 1"))
+      with (sizeof_alias_type "anonymous struct 1") in *.
     replace
-      (x + nx * sizeof_alias_type "<anonymous struct>" +
-       0 * sizeof_alias_type "<anonymous struct>")
-      with (x + nx * sizeof_alias_type "<anonymous struct>") by lia.
+      (x + nx * sizeof_alias_type "anonymous struct 1" +
+       0 * sizeof_alias_type "anonymous struct 1")
+      with (x + nx * sizeof_alias_type "anonymous struct 1") by lia.
     cancel.
   - split_pures; dump_pre_spatial; try lia; eauto.
 Qed.
@@ -838,35 +631,35 @@ Qed.
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists decreasing_2 increasing_2.
+  Exists increasing decreasing.
   unfold SegArray.undef_full, store_undef_array in *.
-  replace (Z.to_nat (n_pre - ny))
-    with (S (Z.to_nat ((n_pre - ny) - 1))) by lia.
+  replace (Z.to_nat (n - ny))
+    with (S (Z.to_nat ((n - ny) - 1))) by lia.
   simpl store_undef_array_rec.
   split_pure_spatial.
   - sep_apply
       (undef_segment_rec_shift__solver_initialization_and_frame
-        (Z.to_nat (n_pre - ny - 1))
-        (y + ny * sizeof_front_end_type (FET_alias "<anonymous struct>"))
-        1 1 (n_pre - ny)).
+        (Z.to_nat (n - ny - 1))
+        (y + ny * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+        1 1 (n - ny)).
     replace
-      (y + ny * sizeof_front_end_type (FET_alias "<anonymous struct>") +
-       1 * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (y + ny * sizeof_front_end_type (FET_alias "anonymous struct 1") +
+       1 * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       with
-      (y + (ny + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (y + (ny + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       by lia.
     unfold undef_segment.
-    cancel (IntArray.full b_pre n_pre b_data).
-    cancel (IntArray.full a_pre n_pre values).
-    cancel (SegArray.full x nx increasing_2).
-    cancel (SegArray.full y ny decreasing_2).
+    cancel (IntArray.full b n b_data).
+    cancel (IntArray.full a n values).
+    cancel (SegArray.full x nx increasing).
+    cancel (SegArray.full y ny decreasing).
     replace (1 - 1) with 0 by lia.
-    change (sizeof ("<anonymous struct>"))
-      with (sizeof_alias_type "<anonymous struct>") in *.
+    change (sizeof ("anonymous struct 1"))
+      with (sizeof_alias_type "anonymous struct 1") in *.
     replace
-      (y + ny * sizeof_alias_type "<anonymous struct>" +
-       0 * sizeof_alias_type "<anonymous struct>")
-      with (y + ny * sizeof_alias_type "<anonymous struct>") by lia.
+      (y + ny * sizeof_alias_type "anonymous struct 1" +
+       0 * sizeof_alias_type "anonymous struct 1")
+      with (y + ny * sizeof_alias_type "anonymous struct 1") by lia.
     cancel.
   - split_pures; dump_pre_spatial; try lia; eauto.
 Qed.
@@ -874,81 +667,41 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hlt : Znth i values 0 < Znth i b_data 0) by lia.
-  pose proof (PreH5 i ltac:(lia)) as Haval.
-  pose proof (PreH6 i ltac:(lia)) as Hbval.
-  assert (Hstate_next :
-    SolverScanState values b_data (i + 1) (base - d)
-      (increasing_2 ++ (Znth i values 0, Znth i b_data 0) :: nil)%list decreasing_2).
-  {
-    replace (base - d) with
-      (base + (Znth i b_data 0 - Znth i values 0)) by lia.
-    apply solver_scan_state_step_lt__solver_scan_transitions_and_exit;
-      assumption.
-  }
-  assert (Hbounded_next :
-    SegmentsBounded
-      (increasing_2 ++ (Znth i values 0, Znth i b_data 0) :: nil)%list).
-  {
-    apply segments_bounded_snoc__solver_scan_transitions_and_exit;
-      try assumption; lia.
-  }
-  Exists decreasing_2
-    (increasing_2 ++ (Znth i values 0, Znth i b_data 0) :: nil)%list.
+  pose proof (PreH5 i ltac:(lia)) as Ha.
+  pose proof (PreH6 i ltac:(lia)) as Hb.
+  Exists (increasing ++ [(Znth i values 0, Znth i b_data 0)])%list decreasing.
   split_pure_spatial.
-  - sep_apply
-      (segarray_full_snoc_lr__solver_scan_transitions_and_exit
-         x nx increasing_2 (Znth i values 0) (Znth i b_data 0)
-         ltac:(lia)).
-    replace (n_pre - nx - 1) with (n_pre - (nx + 1)) by lia.
+  - replace (n - (nx + 1)) with (n - nx - 1) by lia.
+    sep_apply (segarray_full_snoc_lr__solver_scan_transitions_and_exit x nx increasing (Znth i values 0) (Znth i b_data 0) ltac:(lia)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
-    rewrite Zlength_app, Zlength_cons, Zlength_nil.
-    lia.
+    + rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
+    + replace (base - d) with (base + (Znth i b_data 0 - Znth i values 0)) by lia.
+      apply solver_scan_state_step_lt__solver_scan_transitions_and_exit; assumption || lia.
+    + apply segments_bounded_snoc__solver_scan_transitions_and_exit; assumption || lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hgt : Znth i b_data 0 < Znth i values 0) by lia.
-  pose proof (PreH5 i ltac:(lia)) as Haval.
-  pose proof (PreH6 i ltac:(lia)) as Hbval.
-  assert (Hstate_next :
-    SolverScanState values b_data (i + 1) (base + d) increasing_2
-      (decreasing_2 ++ (Znth i b_data 0, Znth i values 0) :: nil)%list).
-  {
-    replace (base + d) with
-      (base + (Znth i values 0 - Znth i b_data 0)) by lia.
-    apply solver_scan_state_step_gt__solver_scan_transitions_and_exit;
-      assumption.
-  }
-  assert (Hbounded_next :
-    SegmentsBounded
-      (decreasing_2 ++ (Znth i b_data 0, Znth i values 0) :: nil)%list).
-  {
-    apply segments_bounded_snoc__solver_scan_transitions_and_exit;
-      try assumption; lia.
-  }
-  Exists
-    (decreasing_2 ++ (Znth i b_data 0, Znth i values 0) :: nil)%list
-    increasing_2.
+  pose proof (PreH5 i ltac:(lia)) as Ha.
+  pose proof (PreH6 i ltac:(lia)) as Hb.
+  Exists increasing (decreasing ++ [(Znth i b_data 0, Znth i values 0)])%list.
   split_pure_spatial.
-  - sep_apply
-      (segarray_full_snoc_lr__solver_scan_transitions_and_exit
-         y ny decreasing_2 (Znth i b_data 0) (Znth i values 0)
-         ltac:(lia)).
-    replace (n_pre - ny - 1) with (n_pre - (ny + 1)) by lia.
+  - replace (n - (ny + 1)) with (n - ny - 1) by lia.
+    sep_apply (segarray_full_snoc_lr__solver_scan_transitions_and_exit y ny decreasing (Znth i b_data 0) (Znth i values 0) ltac:(lia)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
-    rewrite Zlength_app, Zlength_cons, Zlength_nil.
-    lia.
+    + rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
+    + replace (base + d) with (base + (Znth i values 0 - Znth i b_data 0)) by lia.
+      apply solver_scan_state_step_gt__solver_scan_transitions_and_exit; assumption || lia.
+    + apply segments_bounded_snoc__solver_scan_transitions_and_exit; assumption || lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_3_split_goal_1 : solver_entail_wit_4_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply solver_scan_state_step_eq__solver_scan_transitions_and_exit;
-    try assumption; lia.
+  apply solver_scan_state_step_eq__solver_scan_transitions_and_exit; assumption || lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_3 : solver_entail_wit_4_3.
@@ -960,88 +713,100 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
-    values b_data i base increasing decreasing (eq_trans Hi PreH2) PreH18)
-    as [Hinc [Hdec Hbase]].
-  rewrite <- PreH2 in Hinc, Hdec.
-  rewrite <- Hdec.
+  match goal with
+  | Hstate : SolverScanState ?a ?b ?i ?base ?inc ?dec |- _ =>
+    assert (Hi : i = Zlength a) by lia;
+    pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
+      a b i base inc dec Hi Hstate) as [Hinc [Hdec Hbase]]
+  end.
+  replace n with (Zlength values) by lia.
   dump_pre_spatial.
-  exact PreH20.
+  try rewrite <- Hinc; try rewrite <- Hdec; auto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
-    values b_data i base increasing decreasing (eq_trans Hi PreH2) PreH18)
-    as [Hinc [Hdec Hbase]].
-  rewrite <- PreH2 in Hinc, Hdec.
-  rewrite <- Hinc.
+  match goal with
+  | Hstate : SolverScanState ?a ?b ?i ?base ?inc ?dec |- _ =>
+    assert (Hi : i = Zlength a) by lia;
+    pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
+      a b i base inc dec Hi Hstate) as [Hinc [Hdec Hbase]]
+  end.
+  replace n with (Zlength values) by lia.
   dump_pre_spatial.
-  exact PreH19.
+  try rewrite <- Hinc; try rewrite <- Hdec; auto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_3 : solver_entail_wit_5_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
-    values b_data i base increasing decreasing (eq_trans Hi PreH2) PreH18)
-    as [Hinc [Hdec Hbase]].
-  rewrite <- PreH2 in Hinc, Hdec.
+  match goal with
+  | Hstate : SolverScanState ?a ?b ?i ?base ?inc ?dec |- _ =>
+    assert (Hi : i = Zlength a) by lia;
+    pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
+      a b i base inc dec Hi Hstate) as [Hinc [Hdec Hbase]]
+  end.
+  replace n with (Zlength values) by lia.
   dump_pre_spatial.
-  exact Hbase.
+  try rewrite <- Hinc; try rewrite <- Hdec; auto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_4 : solver_entail_wit_5_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
-    values b_data i base increasing decreasing (eq_trans Hi PreH2) PreH18)
-    as [Hinc [Hdec Hbase]].
-  rewrite <- PreH2 in Hinc, Hdec.
-  rewrite <- Hdec.
+  match goal with
+  | Hstate : SolverScanState ?a ?b ?i ?base ?inc ?dec |- _ =>
+    assert (Hi : i = Zlength a) by lia;
+    pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
+      a b i base inc dec Hi Hstate) as [Hinc [Hdec Hbase]]
+  end.
+  replace n with (Zlength values) by lia.
   dump_pre_spatial.
-  lia.
+  try rewrite <- Hinc; try rewrite <- Hdec; auto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_5 : solver_entail_wit_5_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
-    values b_data i base increasing decreasing (eq_trans Hi PreH2) PreH18)
-    as [Hinc [Hdec Hbase]].
-  rewrite <- PreH2 in Hinc, Hdec.
-  rewrite <- Hinc.
+  match goal with
+  | Hstate : SolverScanState ?a ?b ?i ?base ?inc ?dec |- _ =>
+    assert (Hi : i = Zlength a) by lia;
+    pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
+      a b i base inc dec Hi Hstate) as [Hinc [Hdec Hbase]]
+  end.
+  replace n with (Zlength values) by lia.
   dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_5_split_goal_6 : solver_entail_wit_5_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_entail_wit_5_split_goal_7 : solver_entail_wit_5_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
+  try rewrite <- Hinc; try rewrite <- Hdec; auto; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_spatial : solver_entail_wit_5_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
-  pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
-    values b_data i base increasing decreasing (eq_trans Hi PreH2) PreH18)
-    as [Hinc [Hdec Hbase]].
-  rewrite <- PreH2 in Hinc, Hdec.
-  rewrite <- Hinc, <- Hdec.
+  match goal with
+  | Hstate : SolverScanState ?a ?b ?i ?base ?inc ?dec |- _ =>
+    assert (Hi : i = Zlength a) by lia;
+    pose proof (solver_scan_state_at_length__solver_scan_transitions_and_exit
+      a b i base inc dec Hi Hstate) as [Hinc [Hdec Hbase]]
+  end.
+  replace n with (Zlength values) by lia.
+  rewrite Hinc, Hdec.
   cancel.
 Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
@@ -1052,39 +817,32 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_1_split_goal_1 : solver_entail_wit_6_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
-  assert (Hreverse : DirectedOverlapMaximum
-    (DecreasingIntervals values b_data (Zlength values))
-    (IncreasingIntervals values b_data (Zlength values)) retval_2).
-  { eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
-    - apply Permutation_sym. exact PreH9.
-    - exact PreH5. }
-  assert (Hmaximum : SwappingOverlapMaximum values b_data retval).
-  { eapply swapping_overlap_maximum_from_directed__solver_final_maximum_and_spec;
-      eauto; lia. }
+  subst n.
   eapply spec_from_swapping_overlap_maximum__solver_final_maximum_and_spec;
-    eauto.
+    [eassumption | eassumption |].
+  eapply swapping_overlap_maximum_from_directed__solver_final_maximum_and_spec with (reverse := retval_2).
+  - eassumption.
+  - eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
+    + apply Permutation_sym. eassumption.
+    + eassumption.
+  - lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_1_split_goal_2 : solver_entail_wit_6_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
-  assert (Hreverse : DirectedOverlapMaximum
-    (DecreasingIntervals values b_data (Zlength values))
-    (IncreasingIntervals values b_data (Zlength values)) retval_2).
-  { eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
-    - apply Permutation_sym. exact PreH9.
-    - exact PreH5. }
-  eapply swapping_overlap_maximum_from_directed__solver_final_maximum_and_spec;
-    eauto; lia.
+  subst n.
+  eapply swapping_overlap_maximum_from_directed__solver_final_maximum_and_spec with (reverse := retval_2).
+  - eassumption.
+  - eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
+    + apply Permutation_sym. eassumption.
+    + eassumption.
+  - lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1.
@@ -1097,32 +855,27 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_2_split_goal_1 : solver_entail_wit_6_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
-  assert (Hreverse : DirectedOverlapMaximum
-    (DecreasingIntervals values b_data (Zlength values))
-    (IncreasingIntervals values b_data (Zlength values)) retval).
-  { eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
-    - apply Permutation_sym. exact PreH9.
-    - exact PreH5. }
-  assert (Hmaximum : SwappingOverlapMaximum values b_data retval).
-  { eapply swapping_overlap_maximum_from_directed_reverse__solver_final_maximum_and_spec;
-      eauto; lia. }
+  subst n.
   eapply spec_from_swapping_overlap_maximum__solver_final_maximum_and_spec;
-    eauto.
+    [eassumption | eassumption |].
+  eapply swapping_overlap_maximum_from_directed_reverse__solver_final_maximum_and_spec with (forward := retval).
+  - eassumption.
+  - eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
+    + apply Permutation_sym. eassumption.
+    + eassumption.
+  - lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_2_split_goal_2 : solver_entail_wit_6_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
-  assert (Hreverse : DirectedOverlapMaximum
-    (DecreasingIntervals values b_data (Zlength values))
-    (IncreasingIntervals values b_data (Zlength values)) retval).
-  { eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
-    - apply Permutation_sym. exact PreH9.
-    - exact PreH5. }
-  eapply swapping_overlap_maximum_from_directed_reverse__solver_final_maximum_and_spec;
-    eauto; lia.
+  subst n.
+  eapply swapping_overlap_maximum_from_directed_reverse__solver_final_maximum_and_spec with (forward := retval).
+  - eassumption.
+  - eapply directed_overlap_maximum_permutation_left__solver_final_maximum_and_spec.
+    + apply Permutation_sym. eassumption.
+    + eassumption.
+  - lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2.
@@ -1140,7 +893,7 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_1.
+  - pose proof (@proof_of_solver_partial_solve_wit_1_pure_split_goal_1 values b_data n a b retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_2_pure_split_goal_1 : solver_partial_solve_wit_2_pure_split_goal_1.
@@ -1151,27 +904,24 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_2_pure_split_goal_1.
+  - pose proof (@proof_of_solver_partial_solve_wit_2_pure_split_goal_1 values b_data n a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_11_pure_split_goal_1 : solver_partial_solve_wit_11_pure_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(rewrite <- PreH27; apply Zlength_nonneg).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial; pose proof (Zlength_nonneg decreasing_after); lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_11_pure_split_goal_2 : solver_partial_solve_wit_11_pure_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold SegArray.undef_full at 2.
-  unfold store_undef_array.
-  destruct (Z_le_gt_dec 0 (n_pre - ny)) as [Hnonneg | Hneg].
-  - dump_pre_spatial.
-    lia.
-  - replace (Z.to_nat (n_pre - ny)) with 0%nat by lia.
-    simpl store_undef_array_rec.
-    Intros_p Hzero.
-    dump_pre_spatial.
-    lia.
+  destruct (Z_le_gt_dec ny n) as [Hbound | Hbound].
+  - dump_pre_spatial. lia.
+  - unfold SegArray.undef_full, store_undef_array.
+    assert (Hzero : Z.to_nat (n - ny) = 0%nat) by lia.
+    rewrite Hzero. cbn [store_undef_array_rec].
+    Intros_p Hempty. dump_pre_spatial. lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_11_pure : solver_partial_solve_wit_11_pure.
@@ -1183,22 +933,19 @@ Qed.
 
 Lemma proof_of_solver_partial_solve_wit_12_pure_split_goal_1 : solver_partial_solve_wit_12_pure_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(rewrite <- PreH26; apply Zlength_nonneg).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial; pose proof (Zlength_nonneg increasing_after); lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_12_pure_split_goal_2 : solver_partial_solve_wit_12_pure_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold SegArray.undef_full.
-  unfold store_undef_array.
-  destruct (Z_le_gt_dec 0 (n_pre - nx)) as [Hnonneg | Hneg].
-  - dump_pre_spatial.
-    lia.
-  - replace (Z.to_nat (n_pre - nx)) with 0%nat by lia.
-    simpl store_undef_array_rec.
-    Intros_p Hzero.
-    dump_pre_spatial.
-    lia.
+  destruct (Z_le_gt_dec nx n) as [Hbound | Hbound].
+  - dump_pre_spatial. lia.
+  - unfold SegArray.undef_full, store_undef_array.
+    assert (Hzero : Z.to_nat (n - nx) = 0%nat) by lia.
+    rewrite Hzero. cbn [store_undef_array_rec].
+    Intros_p Hempty. dump_pre_spatial. lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_12_pure : solver_partial_solve_wit_12_pure.
@@ -1207,3 +954,4 @@ Proof.
   - Goal_apply proof_of_solver_partial_solve_wit_12_pure_split_goal_1.
   - Goal_apply proof_of_solver_partial_solve_wit_12_pure_split_goal_2.
 Qed.
+

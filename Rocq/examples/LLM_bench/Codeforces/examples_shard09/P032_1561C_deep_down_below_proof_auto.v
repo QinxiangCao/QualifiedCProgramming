@@ -241,9 +241,6 @@ Proof. Admitted.
 Lemma proof_of_sort_caves_partial_solve_wit_9 : sort_caves_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_sort_caves_partial_solve_wit_10_pure : sort_caves_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_sort_caves_partial_solve_wit_10 : sort_caves_partial_solve_wit_10.
 Proof. Admitted.
 
@@ -263,9 +260,6 @@ Lemma proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

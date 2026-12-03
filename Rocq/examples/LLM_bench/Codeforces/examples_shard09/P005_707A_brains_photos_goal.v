@@ -6,35 +6,35 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Zlength Z) ((Znth i photo inhabitant))) = m))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((Znth j (Znth i photo inhabitant) 0) = 67) \/ ((Znth j (Znth i photo inhabitant) 0) = 77)) \/ ((Znth j (Znth i photo inhabitant) 0) = 89)) \/ ((Znth j (Znth i photo inhabitant) 0) = 87)) \/ ((Znth j (Znth i photo inhabitant) 0) = 71)) \/ ((Znth j (Znth i photo inhabitant) 0) = 66))))),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : (n_pre = (Zlength (photo)))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (1 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH7 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH8 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n_pre * m_pre ))) (PreH11 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (n = ((@Zlength (@list Z)) (photo)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH8 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n * m ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  **  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  “ ((n_pre * m_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre * m_pre )) ”
+  “ ((n * m ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n * m )) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : (i < (n_pre * m_pre ))) (PreH2 : (n_pre = (Zlength (photo)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH8 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH9 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n_pre * m_pre ))) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < (n * m ))) (PreH2 : (n = ((@Zlength (@list Z)) (photo)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH9 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n * m ))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (67 <= INT_MAX) ”
@@ -42,11 +42,11 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 .
 
 Definition solver_safety_wit_4 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) <> 67)) (PreH2 : (i < (n_pre * m_pre ))) (PreH3 : (n_pre = (Zlength (photo)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (1 <= m_pre)) (PreH7 : (m_pre <= 100)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH9 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH10 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n_pre * m_pre ))) (PreH13 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH2 : (i < (n * m ))) (PreH3 : (n = ((@Zlength (@list Z)) (photo)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH10 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n * m ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (77 <= INT_MAX) ”
@@ -54,11 +54,11 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 .
 
 Definition solver_safety_wit_5 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) <> 77)) (PreH2 : ((Znth i (concat (photo)) 0) <> 67)) (PreH3 : (i < (n_pre * m_pre ))) (PreH4 : (n_pre = (Zlength (photo)))) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (1 <= m_pre)) (PreH8 : (m_pre <= 100)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH10 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH11 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n_pre * m_pre ))) (PreH14 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH3 : (i < (n * m ))) (PreH4 : (n = ((@Zlength (@list Z)) (photo)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH11 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n * m ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (89 <= INT_MAX) ”
@@ -66,11 +66,11 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 .
 
 Definition solver_safety_wit_6 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 77)) (PreH2 : ((Znth i (concat (photo)) 0) <> 67)) (PreH3 : (i < (n_pre * m_pre ))) (PreH4 : (n_pre = (Zlength (photo)))) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (1 <= m_pre)) (PreH8 : (m_pre <= 100)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH10 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH11 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n_pre * m_pre ))) (PreH14 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 77)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH3 : (i < (n * m ))) (PreH4 : (n = ((@Zlength (@list Z)) (photo)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH11 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n * m ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (1 <= INT_MAX) ”
@@ -78,11 +78,11 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 .
 
 Definition solver_safety_wit_7 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 67)) (PreH2 : (i < (n_pre * m_pre ))) (PreH3 : (n_pre = (Zlength (photo)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (1 <= m_pre)) (PreH7 : (m_pre <= 100)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH9 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH10 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n_pre * m_pre ))) (PreH13 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 67)) (PreH2 : (i < (n * m ))) (PreH3 : (n = ((@Zlength (@list Z)) (photo)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH10 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n * m ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (1 <= INT_MAX) ”
@@ -90,11 +90,11 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 .
 
 Definition solver_safety_wit_8 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 89)) (PreH2 : ((Znth i (concat (photo)) 0) <> 77)) (PreH3 : ((Znth i (concat (photo)) 0) <> 67)) (PreH4 : (i < (n_pre * m_pre ))) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (1 <= m_pre)) (PreH9 : (m_pre <= 100)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH11 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH12 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n_pre * m_pre ))) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (1 <= INT_MAX) ”
@@ -102,22 +102,22 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 .
 
 Definition solver_safety_wit_9 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : (i >= (n_pre * m_pre ))) (PreH2 : (n_pre = (Zlength (photo)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH8 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH9 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n_pre * m_pre ))) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
-  **  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= (n * m ))) (PreH2 : (n = ((@Zlength (@list Z)) (photo)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH9 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n * m ))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) <> 89)) (PreH2 : ((Znth i (concat (photo)) 0) <> 77)) (PreH3 : ((Znth i (concat (photo)) 0) <> 67)) (PreH4 : (i < (n_pre * m_pre ))) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (1 <= m_pre)) (PreH9 : (m_pre <= 100)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH11 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH12 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n_pre * m_pre ))) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
-  **  ((( &( "px" ) )) # Ptr  |-> px_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -126,86 +126,87 @@ forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __def
 
 Definition solver_entail_wit_1 :=
 (
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Zlength Z) ((Znth i photo inhabitant))) = m))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((Znth j (Znth i photo inhabitant) 0) = 67) \/ ((Znth j (Znth i photo inhabitant) 0) = 77)) \/ ((Znth j (Znth i photo inhabitant) 0) = 89)) \/ ((Znth j (Znth i photo inhabitant) 0) = 87)) \/ ((Znth j (Znth i photo inhabitant) 0) = 71)) \/ ((Znth j (Znth i photo inhabitant) 0) = 66))))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  “ (n_pre = (Zlength (photo))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre)) ”
-  &&  “ forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66)))) ”
-  &&  “ ((Zlength ((concat (photo)))) = (n_pre * m_pre )) ”
+  “ (n = ((@Zlength (@list Z)) (photo))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m)) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66)))) ”
+  &&  “ (((@Zlength Z) (((@concat Z) (photo)))) = (n * m )) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= (n_pre * m_pre )) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89))) ”
-  &&  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  &&  “ (0 <= (n * m )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 ) \/
 (
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
+forall (photo: (@list (@list Z))) (n: Z) (m: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Zlength Z) ((Znth i photo inhabitant))) = m))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((Znth j (Znth i photo inhabitant) 0) = 67) \/ ((Znth j (Znth i photo inhabitant) 0) = 77)) \/ ((Znth j (Znth i photo inhabitant) 0) = 89)) \/ ((Znth j (Znth i photo inhabitant) 0) = 87)) \/ ((Znth j (Znth i photo inhabitant) 0) = 71)) \/ ((Znth j (Znth i photo inhabitant) 0) = 66))))),
   TT && emp 
 |--
-  “ forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89))) ”
-  &&  “ ((Zlength ((concat (photo)))) = (n_pre * m_pre )) ”
-  &&  “ forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66)))) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre)) ”
+  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  “ (((@Zlength Z) (((@concat Z) (photo)))) = (n * m )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
-  forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))
+forall (photo: (@list (@list Z))) (n: Z) (m: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Zlength Z) ((Znth i photo inhabitant))) = m))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((Znth j (Znth i photo inhabitant) 0) = 67) \/ ((Znth j (Znth i photo inhabitant) 0) = 77)) \/ ((Znth j (Znth i photo inhabitant) 0) = 89)) \/ ((Znth j (Znth i photo inhabitant) 0) = 87)) \/ ((Znth j (Znth i photo inhabitant) 0) = 71)) \/ ((Znth j (Znth i photo inhabitant) 0) = 66))))),
+  forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
-  ((Zlength ((concat (photo)))) = (n_pre * m_pre ))
-.
-
-Definition solver_entail_wit_1_split_goal_3 :=
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
-  forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))
-.
-
-Definition solver_entail_wit_1_split_goal_4 :=
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) __default__List_Z (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Zlength ((Znth i photo __default__List_Z))) = m_pre))) (PreH7 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> forall (j: Z), (((0 <= j) /\ (j < m_pre)) -> (((((((Znth j (Znth i_2 photo __default__List_Z) 0) = 67) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 77)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 89)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 87)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 71)) \/ ((Znth j (Znth i_2 photo __default__List_Z) 0) = 66))))),
-  forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))
+forall (photo: (@list (@list Z))) (n: Z) (m: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Zlength Z) ((Znth i photo inhabitant))) = m))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((Znth j (Znth i photo inhabitant) 0) = 67) \/ ((Znth j (Znth i photo inhabitant) 0) = 77)) \/ ((Znth j (Znth i photo inhabitant) 0) = 89)) \/ ((Znth j (Znth i photo inhabitant) 0) = 87)) \/ ((Znth j (Znth i photo inhabitant) 0) = 71)) \/ ((Znth j (Znth i photo inhabitant) 0) = 66))))),
+  (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))
 .
 
 Definition solver_entail_wit_2 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) <> 89)) (PreH2 : ((Znth i (concat (photo)) 0) <> 77)) (PreH3 : ((Znth i (concat (photo)) 0) <> 67)) (PreH4 : (i < (n_pre * m_pre ))) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (1 <= m_pre)) (PreH9 : (m_pre <= 100)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH11 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH12 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n_pre * m_pre ))) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+(
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  “ (n_pre = (Zlength (photo))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre)) ”
-  &&  “ forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66)))) ”
-  &&  “ ((Zlength ((concat (photo)))) = (n_pre * m_pre )) ”
+  “ (n = ((@Zlength (@list Z)) (photo))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m)) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66)))) ”
+  &&  “ (((@Zlength Z) (((@concat Z) (photo)))) = (n * m )) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= (n_pre * m_pre )) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89))) ”
-  &&  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  &&  “ ((i + 1 ) <= (n * m )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
+) \/
+(
+forall (photo: (@list (@list Z))) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  TT && emp 
+|--
+  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  emp
+).
+
+Definition solver_entail_wit_2_split_goal_1 :=
+forall (photo: (@list (@list Z))) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : (i >= (n_pre * m_pre ))) (PreH2 : (n_pre = (Zlength (photo)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH8 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH9 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n_pre * m_pre ))) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= (n * m ))) (PreH2 : (n = ((@Zlength (@list Z)) (photo)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH9 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n * m ))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 0 ) ”
-  &&  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  &&  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 ) \/
 (
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : (i >= (n_pre * m_pre ))) (PreH2 : (n_pre = (Zlength (photo)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH8 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH9 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n_pre * m_pre ))) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
+forall (photo: (@list (@list Z))) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= (n * m ))) (PreH2 : (n = ((@Zlength (@list Z)) (photo)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH9 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n * m ))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
   TT && emp 
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 0 ) ”
   &&  emp
@@ -213,19 +214,19 @@ forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z
 
 Definition solver_return_wit_2 :=
 (
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 77)) (PreH2 : ((Znth i (concat (photo)) 0) <> 67)) (PreH3 : (i < (n_pre * m_pre ))) (PreH4 : (n_pre = (Zlength (photo)))) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (1 <= m_pre)) (PreH8 : (m_pre <= 100)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH10 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH11 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n_pre * m_pre ))) (PreH14 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 77)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH3 : (i < (n * m ))) (PreH4 : (n = ((@Zlength (@list Z)) (photo)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH11 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n * m ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
-  &&  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  &&  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 ) \/
 (
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 77)) (PreH2 : ((Znth i (concat (photo)) 0) <> 67)) (PreH3 : (i < (n_pre * m_pre ))) (PreH4 : (n_pre = (Zlength (photo)))) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (1 <= m_pre)) (PreH8 : (m_pre <= 100)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH10 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH11 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n_pre * m_pre ))) (PreH14 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
+forall (photo: (@list (@list Z))) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 77)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH3 : (i < (n * m ))) (PreH4 : (n = ((@Zlength (@list Z)) (photo)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH11 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n * m ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
   TT && emp 
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
   &&  emp
@@ -233,19 +234,19 @@ forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z
 
 Definition solver_return_wit_3 :=
 (
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 67)) (PreH2 : (i < (n_pre * m_pre ))) (PreH3 : (n_pre = (Zlength (photo)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (1 <= m_pre)) (PreH7 : (m_pre <= 100)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH9 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH10 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n_pre * m_pre ))) (PreH13 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 67)) (PreH2 : (i < (n * m ))) (PreH3 : (n = ((@Zlength (@list Z)) (photo)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH10 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n * m ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
-  &&  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  &&  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 ) \/
 (
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 67)) (PreH2 : (i < (n_pre * m_pre ))) (PreH3 : (n_pre = (Zlength (photo)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (1 <= m_pre)) (PreH7 : (m_pre <= 100)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH9 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH10 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n_pre * m_pre ))) (PreH13 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
+forall (photo: (@list (@list Z))) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 67)) (PreH2 : (i < (n * m ))) (PreH3 : (n = ((@Zlength (@list Z)) (photo)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH10 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n * m ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
   TT && emp 
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
   &&  emp
@@ -253,85 +254,85 @@ forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z
 
 Definition solver_return_wit_4 :=
 (
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 89)) (PreH2 : ((Znth i (concat (photo)) 0) <> 77)) (PreH3 : ((Znth i (concat (photo)) 0) <> 67)) (PreH4 : (i < (n_pre * m_pre ))) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (1 <= m_pre)) (PreH9 : (m_pre <= 100)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH11 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH12 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n_pre * m_pre ))) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
-  &&  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+  &&  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 ) \/
 (
-forall (photo: (@list (@list Z))) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) = 89)) (PreH2 : ((Znth i (concat (photo)) 0) <> 77)) (PreH3 : ((Znth i (concat (photo)) 0) <> 67)) (PreH4 : (i < (n_pre * m_pre ))) (PreH5 : (n_pre = (Zlength (photo)))) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (1 <= m_pre)) (PreH9 : (m_pre <= 100)) (PreH10 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH11 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH12 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n_pre * m_pre ))) (PreH15 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
+forall (photo: (@list (@list Z))) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) = 89)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH3 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH4 : (i < (n * m ))) (PreH5 : (n = ((@Zlength (@list Z)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH12 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n * m ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
   TT && emp 
 |--
-  EX (out: bool),
+  EX (out: bool) ,
   “ (Spec photo out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
   &&  emp
 ).
 
 Definition solver_partial_solve_wit_1 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : (i < (n_pre * m_pre ))) (PreH2 : (n_pre = (Zlength (photo)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (1 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH8 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH9 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n_pre * m_pre ))) (PreH12 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < (n * m ))) (PreH2 : (n = ((@Zlength (@list Z)) (photo)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH9 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n * m ))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  “ (i < (n_pre * m_pre )) ”
-  &&  “ (n_pre = (Zlength (photo))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre)) ”
-  &&  “ forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66)))) ”
-  &&  “ ((Zlength ((concat (photo)))) = (n_pre * m_pre )) ”
+  “ (i < (n * m )) ”
+  &&  “ (n = ((@Zlength (@list Z)) (photo))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m)) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66)))) ”
+  &&  “ (((@Zlength Z) (((@concat Z) (photo)))) = (n * m )) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= (n_pre * m_pre )) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89))) ”
-  &&  (((px_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (concat (photo)) 0))
-  **  (CharArray.missing_i px_pre i 0 (n_pre * m_pre ) (concat (photo)) )
+  &&  “ (i <= (n * m )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  (((px + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@concat Z) (photo)) 0))
+  **  (CharArray.missing_i px i 0 (n * m ) ((@concat Z) (photo)) )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) <> 67)) (PreH2 : (i < (n_pre * m_pre ))) (PreH3 : (n_pre = (Zlength (photo)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (1 <= m_pre)) (PreH7 : (m_pre <= 100)) (PreH8 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH9 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH10 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n_pre * m_pre ))) (PreH13 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH2 : (i < (n * m ))) (PreH3 : (n = ((@Zlength (@list Z)) (photo)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH10 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n * m ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  “ ((Znth i (concat (photo)) 0) <> 67) ”
-  &&  “ (i < (n_pre * m_pre )) ”
-  &&  “ (n_pre = (Zlength (photo))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre)) ”
-  &&  “ forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66)))) ”
-  &&  “ ((Zlength ((concat (photo)))) = (n_pre * m_pre )) ”
+  “ ((Znth i ((@concat Z) (photo)) 0) <> 67) ”
+  &&  “ (i < (n * m )) ”
+  &&  “ (n = ((@Zlength (@list Z)) (photo))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m)) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66)))) ”
+  &&  “ (((@Zlength Z) (((@concat Z) (photo)))) = (n * m )) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= (n_pre * m_pre )) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89))) ”
-  &&  (((px_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (concat (photo)) 0))
-  **  (CharArray.missing_i px_pre i 0 (n_pre * m_pre ) (concat (photo)) )
+  &&  “ (i <= (n * m )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  (((px + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@concat Z) (photo)) 0))
+  **  (CharArray.missing_i px i 0 (n * m ) ((@concat Z) (photo)) )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (photo: (@list (@list Z))) (px_pre: Z) (n_pre: Z) (m_pre: Z) (i: Z) __default__List_Z (PreH1 : ((Znth i (concat (photo)) 0) <> 77)) (PreH2 : ((Znth i (concat (photo)) 0) <> 67)) (PreH3 : (i < (n_pre * m_pre ))) (PreH4 : (n_pre = (Zlength (photo)))) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (1 <= m_pre)) (PreH8 : (m_pre <= 100)) (PreH9 : forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre))) (PreH10 : forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66))))) (PreH11 : ((Zlength ((concat (photo)))) = (n_pre * m_pre ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n_pre * m_pre ))) (PreH14 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89)))),
-  (CharArray.full px_pre (n_pre * m_pre ) (concat (photo)) )
+forall (photo: (@list (@list Z))) (px: Z) (n: Z) (m: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i ((@concat Z) (photo)) 0) <> 77)) (PreH2 : ((Znth i ((@concat Z) (photo)) 0) <> 67)) (PreH3 : (i < (n * m ))) (PreH4 : (n = ((@Zlength (@list Z)) (photo)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66))))) (PreH11 : (((@Zlength Z) (((@concat Z) (photo)))) = (n * m ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n * m ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89)))),
+  (CharArray.full px (n * m ) ((@concat Z) (photo)) )
 |--
-  “ ((Znth i (concat (photo)) 0) <> 77) ”
-  &&  “ ((Znth i (concat (photo)) 0) <> 67) ”
-  &&  “ (i < (n_pre * m_pre )) ”
-  &&  “ (n_pre = (Zlength (photo))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
-  &&  “ forall (r: Z), (((0 <= r) /\ (r < n_pre)) -> ((Zlength ((Znth r photo __default__List_Z))) = m_pre)) ”
-  &&  “ forall (r_2: Z), (((0 <= r_2) /\ (r_2 < n_pre)) -> forall (c: Z), (((0 <= c) /\ (c < m_pre)) -> (((((((Znth c (Znth r_2 photo __default__List_Z) 0) = 67) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 77)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 89)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 87)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 71)) \/ ((Znth c (Znth r_2 photo __default__List_Z) 0) = 66)))) ”
-  &&  “ ((Zlength ((concat (photo)))) = (n_pre * m_pre )) ”
+  “ ((Znth i ((@concat Z) (photo)) 0) <> 77) ”
+  &&  “ ((Znth i ((@concat Z) (photo)) 0) <> 67) ”
+  &&  “ (i < (n * m )) ”
+  &&  “ (n = ((@Zlength (@list Z)) (photo))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r photo inhabitant))) = m)) ”
+  &&  “ forall (r : Z), (((0 <= r) /\ (r < n)) -> forall (c : Z), (((0 <= c) /\ (c < m)) -> (((((((Znth c (Znth r photo inhabitant) 0) = 67) \/ ((Znth c (Znth r photo inhabitant) 0) = 77)) \/ ((Znth c (Znth r photo inhabitant) 0) = 89)) \/ ((Znth c (Znth r photo inhabitant) 0) = 87)) \/ ((Znth c (Znth r photo inhabitant) 0) = 71)) \/ ((Znth c (Znth r photo inhabitant) 0) = 66)))) ”
+  &&  “ (((@Zlength Z) (((@concat Z) (photo)))) = (n * m )) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= (n_pre * m_pre )) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < i)) -> ((((Znth k (concat (photo)) 0) <> 67) /\ ((Znth k (concat (photo)) 0) <> 77)) /\ ((Znth k (concat (photo)) 0) <> 89))) ”
-  &&  (((px_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (concat (photo)) 0))
-  **  (CharArray.missing_i px_pre i 0 (n_pre * m_pre ) (concat (photo)) )
+  &&  “ (i <= (n * m )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((((Znth k ((@concat Z) (photo)) 0) <> 67) /\ ((Znth k ((@concat Z) (photo)) 0) <> 77)) /\ ((Znth k ((@concat Z) (photo)) 0) <> 89))) ”
+  &&  (((px + (i * sizeof(CHAR)))) # Char  |-> (Znth i ((@concat Z) (photo)) 0))
+  **  (CharArray.missing_i px i 0 (n * m ) ((@concat Z) (photo)) )
 .
 
 Module Type VC_Correct.

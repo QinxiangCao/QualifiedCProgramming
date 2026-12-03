@@ -96,7 +96,7 @@ theorem proof_of_maxAreaLinear_entail_wit_1 : maxAreaLinear_entail_wit_1 := by
 
 theorem proof_of_maxAreaLinear_entail_wit_2_1_split_goal_1 : maxAreaLinear_entail_wit_2_1_split_goal_1 := by
   unfold maxAreaLinear_entail_wit_2_1_split_goal_1
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -116,7 +116,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_1_split_goal_1 : maxAreaLinear_entai
 
 theorem proof_of_maxAreaLinear_entail_wit_2_1_split_goal_3 : maxAreaLinear_entail_wit_2_1_split_goal_3 := by
   unfold maxAreaLinear_entail_wit_2_1_split_goal_3
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -128,7 +128,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_1_split_goal_3 : maxAreaLinear_entai
 theorem proof_of_maxAreaLinear_entail_wit_2_1 : maxAreaLinear_entail_wit_2_1 := by
   unfold maxAreaLinear_entail_wit_2_1
   right
-  intro l n best right left hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
+  intro l n left right best hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
   have low := annotation_Forall_nth _ l left 0 hlow (by omega)
   have high := annotation_Forall_nth _ l left 0 hhigh (by omega)
   have bounds := rectangle_bounds l n left right hn hl0 hlr hrn hlow hhigh left
@@ -146,7 +146,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_1 : maxAreaLinear_entail_wit_2_1 := 
 
 theorem proof_of_maxAreaLinear_entail_wit_2_2_split_goal_1 : maxAreaLinear_entail_wit_2_2_split_goal_1 := by
   unfold maxAreaLinear_entail_wit_2_2_split_goal_1
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -166,7 +166,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_2_split_goal_1 : maxAreaLinear_entai
 
 theorem proof_of_maxAreaLinear_entail_wit_2_2_split_goal_3 : maxAreaLinear_entail_wit_2_2_split_goal_3 := by
   unfold maxAreaLinear_entail_wit_2_2_split_goal_3
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -178,7 +178,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_2_split_goal_3 : maxAreaLinear_entai
 theorem proof_of_maxAreaLinear_entail_wit_2_2 : maxAreaLinear_entail_wit_2_2 := by
   unfold maxAreaLinear_entail_wit_2_2
   right
-  intro l n best right left hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
+  intro l n left right best hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
   have low := annotation_Forall_nth _ l right 0 hlow (by omega)
   have high := annotation_Forall_nth _ l right 0 hhigh (by omega)
   have bounds := rectangle_bounds l n left right hn hl0 hlr hrn hlow hhigh right
@@ -196,7 +196,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_2 : maxAreaLinear_entail_wit_2_2 := 
 
 theorem proof_of_maxAreaLinear_entail_wit_2_3_split_goal_1 : maxAreaLinear_entail_wit_2_3_split_goal_1 := by
   unfold maxAreaLinear_entail_wit_2_3_split_goal_1
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -212,7 +212,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_3_split_goal_1 : maxAreaLinear_entai
 
 theorem proof_of_maxAreaLinear_entail_wit_2_3_split_goal_2 : maxAreaLinear_entail_wit_2_3_split_goal_2 := by
   unfold maxAreaLinear_entail_wit_2_3_split_goal_2
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -224,7 +224,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_3_split_goal_2 : maxAreaLinear_entai
 theorem proof_of_maxAreaLinear_entail_wit_2_3 : maxAreaLinear_entail_wit_2_3 := by
   unfold maxAreaLinear_entail_wit_2_3
   right
-  intro l n best right left hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
+  intro l n left right best hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
   have low := annotation_Forall_nth _ l left 0 hlow (by omega)
   have high := annotation_Forall_nth _ l left 0 hhigh (by omega)
   have bounds := rectangle_bounds l n left right hn hl0 hlr hrn hlow hhigh left
@@ -239,7 +239,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_3 : maxAreaLinear_entail_wit_2_3 := 
 
 theorem proof_of_maxAreaLinear_entail_wit_2_4_split_goal_1 : maxAreaLinear_entail_wit_2_4_split_goal_1 := by
   unfold maxAreaLinear_entail_wit_2_4_split_goal_1
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -255,7 +255,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_4_split_goal_1 : maxAreaLinear_entai
 
 theorem proof_of_maxAreaLinear_entail_wit_2_4_split_goal_2 : maxAreaLinear_entail_wit_2_4_split_goal_2 := by
   unfold maxAreaLinear_entail_wit_2_4_split_goal_2
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -267,7 +267,7 @@ theorem proof_of_maxAreaLinear_entail_wit_2_4_split_goal_2 : maxAreaLinear_entai
 theorem proof_of_maxAreaLinear_entail_wit_2_4 : maxAreaLinear_entail_wit_2_4 := by
   unfold maxAreaLinear_entail_wit_2_4
   right
-  intro l n best right left hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
+  intro l n left right best hbest hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
   have low := annotation_Forall_nth _ l right 0 hlow (by omega)
   have high := annotation_Forall_nth _ l right 0 hhigh (by omega)
   have bounds := rectangle_bounds l n left right hn hl0 hlr hrn hlow hhigh right
@@ -428,7 +428,7 @@ theorem proof_of_maxAreaLinear_entail_wit_3_2 : maxAreaLinear_entail_wit_3_2 := 
 
 theorem proof_of_maxAreaLinear_return_wit_1_split_goal_1 : maxAreaLinear_return_wit_1_split_goal_1 := by
   unfold maxAreaLinear_return_wit_1_split_goal_1
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   first
   | assumption
   | omega
@@ -450,7 +450,7 @@ theorem proof_of_maxAreaLinear_return_wit_1_split_goal_1 : maxAreaLinear_return_
 theorem proof_of_maxAreaLinear_return_wit_1 : maxAreaLinear_return_wit_1 := by
   unfold maxAreaLinear_return_wit_1
   right
-  intro l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   have PreH1 : (left >= right) := NewPreH1
   have PreH2 : (2 <= heightSize_pre) := NewPreH2
   have PreH3 : (heightSize_pre <= 100000) := NewPreH3
@@ -472,12 +472,12 @@ theorem proof_of_maxAreaLinear_return_wit_1 : maxAreaLinear_return_wit_1 := by
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | Goal_apply (proof_of_maxAreaLinear_return_wit_1_split_goal_1 l heightSize_pre maximumArea right left NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12)
+    | exact (proof_of_maxAreaLinear_return_wit_1_split_goal_1 l heightSize_pre left right maximumArea NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12)
 
 theorem proof_of_maxAreaLinear_safety_wit_10 : maxAreaLinear_safety_wit_10 := by
   unfold maxAreaLinear_safety_wit_10
   right
-  intro l addr n best right left hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
+  intro l addr n left right best hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
   have bounds := rectangle_bounds l n left right hn hl0 hlr hrn hlow hhigh left
   split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
 
@@ -485,7 +485,7 @@ theorem proof_of_maxAreaLinear_safety_wit_10 : maxAreaLinear_safety_wit_10 := by
 theorem proof_of_maxAreaLinear_safety_wit_11 : maxAreaLinear_safety_wit_11 := by
   unfold maxAreaLinear_safety_wit_11
   right
-  intro l addr n best right left hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
+  intro l addr n left right best hcmp hlr hn0 hn hlen hl0 hle hrn hb0 hb hinv hlow hhigh
   have bounds := rectangle_bounds l n left right hn hl0 hlr hrn hlow hhigh right
   split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
 

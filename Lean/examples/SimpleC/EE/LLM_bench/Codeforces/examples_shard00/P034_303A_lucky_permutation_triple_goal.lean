@@ -1,0 +1,661 @@
+import SimpleC.SL.LeanPrinterPrelude
+
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 4000
+set_option linter.unusedVariables false
+
+namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_goal
+
+open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+local instance : SacContext := ⟨naive_C_Rules⟩
+
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+
+noncomputable def solver_safety_wit_1 : Prop :=
+  forall (n : Int) (out : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.undef_full out (3 * n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_2 : Prop :=
+  forall (n : Int) (out : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.undef_full out (3 * n))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_3 : Prop :=
+  forall (n : Int) (out : Int) ,
+forall (PreH1 : ((Z.land n 1) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.undef_full out (3 * n))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (n : Int) (out : Int) ,
+forall (PreH1 : ((Z.land n 1) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  ((( &( "i" ) )) # Int |->_)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.undef_full out (3 * n))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  (intArray.seg out (0 : Int) (i + 1) (a ++ (i :: (@List.nil Int))))
+  ** (intArray.undef_seg out (i + 1) (3 * n))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  ((( &( "i" ) )) # Int |->_)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.seg out (0 : Int) i a)
+  ** (intArray.undef_seg out i (3 * n))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  (intArray.seg out n ((n + i) + 1) (b ++ (i :: (@List.nil Int))))
+  ** (intArray.undef_seg out ((n + i) + 1) (3 * n))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (n + i) b)
+  ** (intArray.undef_seg out (n + i) (3 * n))
+|--
+  “ ((n + i) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (n + i)) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  ((( &( "i" ) )) # Int |->_)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (n + i) b)
+  ** (intArray.undef_seg out (n + i) (3 * n))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  (intArray.seg out (2 * n) (((2 * n) + i) + 1) (c ++ ((Z.rem (2 * i) n) :: (@List.nil Int))))
+  ** (intArray.undef_seg out (((2 * n) + i) + 1) (3 * n))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ (((2 * n) + i) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * n) + i)) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ ((2 * n) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (2 * n)) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ (2 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 2) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ (((2 * i) ≠ (INT_MIN)) ∨ (n ≠ (-1))) ” &&
+  “ (n ≠ (0 : Int)) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ ((2 * i) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (2 * i)) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ (2 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 2) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_entail_wit_1 : Prop :=
+  (
+forall (n : Int) (out : Int) ,
+forall (PreH1 : ((Z.land n 1) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  (intArray.undef_full out (3 * n))
+|--
+  EX a : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (0 : Int)) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ (IdentityRange (0 : Int) a) ”
+  &&  (intArray.seg out (0 : Int) (0 : Int) a)
+  ** (intArray.undef_seg out (0 : Int) (3 * n))
+) ∨
+(
+forall (n : Int) ,
+forall (PreH1 : ((Z.land n 1) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  TT && emp 
+|--
+  “ (IdentityRange (0 : Int) (@List.nil Int)) ” &&
+  “ ((Z.rem n 2) = 1) ”
+  &&  emp
+)
+
+noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
+  forall (n : Int) ,
+forall (PreH1 : ((Z.land n 1) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  (IdentityRange (0 : Int) (@List.nil Int))
+
+noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
+  forall (n : Int) ,
+forall (PreH1 : ((Z.land n 1) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  ((Z.rem n 2) = 1)
+
+noncomputable def solver_entail_wit_2 : Prop :=
+  (
+forall (n : Int) (out : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  (intArray.seg out (0 : Int) (i + 1) (a ++ (i :: (@List.nil Int))))
+  ** (intArray.undef_seg out (i + 1) (3 * n))
+|--
+  EX a_2 : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (i + 1)) ” &&
+  “ ((i + 1) <= n) ” &&
+  “ (IdentityRange (i + 1) a_2) ”
+  &&  (intArray.seg out (0 : Int) (i + 1) a_2)
+  ** (intArray.undef_seg out (i + 1) (3 * n))
+) ∨
+(
+forall (n : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  TT && emp 
+|--
+  “ (IdentityRange (i + 1) (a ++ (i :: (@List.nil Int)))) ”
+  &&  emp
+)
+
+noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
+  forall (n : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  (IdentityRange (i + 1) (a ++ (i :: (@List.nil Int))))
+
+noncomputable def solver_entail_wit_3 : Prop :=
+  (
+forall (n : Int) (out : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  (intArray.seg out (0 : Int) i a)
+  ** (intArray.undef_seg out i (3 * n))
+|--
+  EX a_2 : (List Int), EX b : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (0 : Int)) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ (IdentityRange n a_2) ” &&
+  “ (IdentityRange (0 : Int) b) ”
+  &&  (intArray.seg out (0 : Int) n a_2)
+  ** (intArray.seg out n (n + (0 : Int)) b)
+  ** (intArray.undef_seg out (n + (0 : Int)) (3 * n))
+) ∨
+(
+forall (n : Int) (out : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  (intArray.seg out (0 : Int) i a)
+|--
+  EX a_2 : (List Int), EX b : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (0 : Int)) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ (IdentityRange n a_2) ” &&
+  “ (IdentityRange (0 : Int) b) ”
+  &&  (intArray.seg out (0 : Int) n a_2)
+  ** (intArray.seg out n (n + (0 : Int)) b)
+)
+
+noncomputable def solver_entail_wit_4 : Prop :=
+  (
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  (intArray.seg out n ((n + i) + 1) (b ++ (i :: (@List.nil Int))))
+  ** (intArray.undef_seg out ((n + i) + 1) (3 * n))
+  ** (intArray.seg out (0 : Int) n a)
+|--
+  EX a_2 : (List Int), EX b_2 : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (i + 1)) ” &&
+  “ ((i + 1) <= n) ” &&
+  “ (IdentityRange n a_2) ” &&
+  “ (IdentityRange (i + 1) b_2) ”
+  &&  (intArray.seg out (0 : Int) n a_2)
+  ** (intArray.seg out n (n + (i + 1)) b_2)
+  ** (intArray.undef_seg out (n + (i + 1)) (3 * n))
+) ∨
+(
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  (intArray.seg out n ((n + i) + 1) (b ++ (i :: (@List.nil Int))))
+|--
+  EX b_2 : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (i + 1)) ” &&
+  “ ((i + 1) <= n) ” &&
+  “ (IdentityRange n a) ” &&
+  “ (IdentityRange (i + 1) b_2) ”
+  &&  (intArray.seg out n (n + (i + 1)) b_2)
+)
+
+noncomputable def solver_entail_wit_5 : Prop :=
+  (
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (n + i) b)
+  ** (intArray.undef_seg out (n + i) (3 * n))
+|--
+  EX a_2 : (List Int), EX b_2 : (List Int), EX c : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (0 : Int)) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ (IdentityRange n a_2) ” &&
+  “ (IdentityRange n b_2) ” &&
+  “ (TwiceModRange n (0 : Int) c) ”
+  &&  (intArray.seg out (0 : Int) n a_2)
+  ** (intArray.seg out n (2 * n) b_2)
+  ** (intArray.seg out (2 * n) ((2 * n) + (0 : Int)) c)
+  ** (intArray.undef_seg out ((2 * n) + (0 : Int)) (3 * n))
+) ∨
+(
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  (intArray.seg out n (n + i) b)
+|--
+  EX b_2 : (List Int), EX c : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (0 : Int)) ” &&
+  “ ((0 : Int) <= n) ” &&
+  “ (IdentityRange n a) ” &&
+  “ (IdentityRange n b_2) ” &&
+  “ (TwiceModRange n (0 : Int) c) ”
+  &&  (intArray.seg out n (2 * n) b_2)
+  ** (intArray.seg out (2 * n) ((2 * n) + (0 : Int)) c)
+)
+
+noncomputable def solver_entail_wit_6 : Prop :=
+  (
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  (intArray.seg out (2 * n) (((2 * n) + i) + 1) (c ++ ((Z.rem (2 * i) n) :: (@List.nil Int))))
+  ** (intArray.undef_seg out (((2 * n) + i) + 1) (3 * n))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+|--
+  EX a_2 : (List Int), EX b_2 : (List Int), EX c_2 : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (i + 1)) ” &&
+  “ ((i + 1) <= n) ” &&
+  “ (IdentityRange n a_2) ” &&
+  “ (IdentityRange n b_2) ” &&
+  “ (TwiceModRange n (i + 1) c_2) ”
+  &&  (intArray.seg out (0 : Int) n a_2)
+  ** (intArray.seg out n (2 * n) b_2)
+  ** (intArray.seg out (2 * n) ((2 * n) + (i + 1)) c_2)
+  ** (intArray.undef_seg out ((2 * n) + (i + 1)) (3 * n))
+) ∨
+(
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  (intArray.seg out (2 * n) (((2 * n) + i) + 1) (c ++ ((Z.rem (2 * i) n) :: (@List.nil Int))))
+|--
+  EX c_2 : (List Int),
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= (i + 1)) ” &&
+  “ ((i + 1) <= n) ” &&
+  “ (IdentityRange n a) ” &&
+  “ (IdentityRange n b) ” &&
+  “ (TwiceModRange n (i + 1) c_2) ”
+  &&  (intArray.seg out (2 * n) ((2 * n) + (i + 1)) c_2)
+)
+
+noncomputable def solver_return_wit_1 : Prop :=
+  (
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  EX a_2 : (List Int), EX b_2 : (List Int), EX c_2 : (List Int),
+  “ (1 = 1) ” &&
+  “ ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib.Spec  n ((@Option.some (((List Int) × (List Int)) × (List Int))) (((@Prod.mk ((List Int) × (List Int)) (List Int)) (((@Prod.mk (List Int) (List Int)) (a_2) (b_2))) (c_2))))) ”
+  &&  (intArray.full out (3 * n) (a_2 ++ (b_2 ++ c_2)))
+) ∨
+(
+forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+|--
+  EX a_2 : (List Int), EX b_2 : (List Int), EX c_2 : (List Int),
+  “ ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib.Spec  n ((@Option.some (((List Int) × (List Int)) × (List Int))) (((@Prod.mk ((List Int) × (List Int)) (List Int)) (((@Prod.mk (List Int) (List Int)) (a_2) (b_2))) (c_2))))) ”
+  &&  (intArray.full out (3 * n) (a_2 ++ (b_2 ++ c_2)))
+)
+
+noncomputable def solver_return_wit_2 : Prop :=
+  (
+forall (n : Int) (out : Int) ,
+forall (PreH1 : ((Z.land n 1) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  (intArray.undef_full out (3 * n))
+|--
+  “ ((0 : Int) = (0 : Int)) ” &&
+  “ ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib.Spec  n (@Option.none (((List Int) × (List Int)) × (List Int)))) ”
+  &&  (intArray.undef_full out (3 * n))
+) ∨
+(
+forall (n : Int) ,
+forall (PreH1 : ((Z.land n 1) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  TT && emp 
+|--
+  “ ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib.Spec  n (@Option.none (((List Int) × (List Int)) × (List Int)))) ”
+  &&  emp
+)
+
+noncomputable def solver_return_wit_2_split_goal_1 : Prop :=
+  forall (n : Int) ,
+forall (PreH1 : ((Z.land n 1) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) ,
+  ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib.Spec  n (@Option.none (((List Int) × (List Int)) × (List Int))))
+
+noncomputable def solver_partial_solve_wit_1 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a)) ,
+  (intArray.seg out (0 : Int) i a)
+  ** (intArray.undef_seg out i (3 * n))
+|--
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= i) ” &&
+  “ (i <= n) ” &&
+  “ (IdentityRange i a) ”
+  &&  (((out + (i * sizeof(INT)))) # Int |->_)
+  ** (intArray.undef_seg out (i + 1) (3 * n))
+  ** (intArray.seg out (0 : Int) i a)
+
+noncomputable def solver_partial_solve_wit_2 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange i b)) ,
+  (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (n + i) b)
+  ** (intArray.undef_seg out (n + i) (3 * n))
+|--
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= i) ” &&
+  “ (i <= n) ” &&
+  “ (IdentityRange n a) ” &&
+  “ (IdentityRange i b) ”
+  &&  (((out + ((n + i) * sizeof(INT)))) # Int |->_)
+  ** (intArray.undef_seg out ((n + i) + 1) (3 * n))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (n + i) b)
+
+noncomputable def solver_partial_solve_wit_3 : Prop :=
+  forall (n : Int) (out : Int) (a : (List Int)) (b : (List Int)) (c : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((Z.rem n 2) = 1)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a)) (PreH8 : (IdentityRange n b)) (PreH9 : (TwiceModRange n i c)) ,
+  (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+  ** (intArray.undef_seg out ((2 * n) + i) (3 * n))
+|--
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ ((Z.rem n 2) = 1) ” &&
+  “ ((0 : Int) <= i) ” &&
+  “ (i <= n) ” &&
+  “ (IdentityRange n a) ” &&
+  “ (IdentityRange n b) ” &&
+  “ (TwiceModRange n i c) ”
+  &&  (((out + (((2 * n) + i) * sizeof(INT)))) # Int |->_)
+  ** (intArray.undef_seg out (((2 * n) + i) + 1) (3 * n))
+  ** (intArray.seg out (0 : Int) n a)
+  ** (intArray.seg out n (2 * n) b)
+  ** (intArray.seg out (2 * n) ((2 * n) + i) c)
+
+
+structure VC_Correct : Type where
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
+  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2
+  proof_of_solver_entail_wit_3 : solver_entail_wit_3
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4
+  proof_of_solver_entail_wit_5 : solver_entail_wit_5
+  proof_of_solver_entail_wit_6 : solver_entail_wit_6
+  proof_of_solver_return_wit_1 : solver_return_wit_1
+  proof_of_solver_return_wit_2 : solver_return_wit_2
+
+end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_goal

@@ -42,7 +42,7 @@ Lemma proof_of_glibc_slist_clean_iter_back_2_entail_wit_1 : glibc_slist_clean_it
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists l1_low_level_spec.
+  Exists l1.
   Exists (@nil Z).
   split_pure_spatial.
   - simpl sll.
@@ -57,7 +57,7 @@ Proof.
     dump_pre_spatial.
     unfold glibc_slist_clean_iter_back_2_M_loop1.
     prog_nf.
-    replace (app l1_low_level_spec nil) with l1_low_level_spec by (symmetry; apply app_nil_r).
+    replace (app l1 nil) with l1 by (symmetry; apply app_nil_r).
     exact PreH2.
   Unshelve.
   all: repeat (split_pure_spatial || split_pures).
@@ -75,19 +75,14 @@ Proof.
     subst; contradiction.
   - simpl sllseg.
     Intros y.
-    Exists y.
-    Exists ldone_2.
-    Exists (@nil Z).
-    Exists d.
-    Exists l0.
-    Exists (d :: l0).
+    Exists (@nil Z) (d :: l0) ldone y d l0.
     split_pure_spatial.
-    + simpl (sllseg x_pre x_pre (@nil Z)).
+    + simpl (sllseg x x (@nil Z)).
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(x_pre # "list" ->ₛ "next") # Ptr |-> y).
-        cancel (&(x_pre # "list" ->ₛ "data") # Int |-> d).
+      * cancel (&(x # "list" ->ₛ "next") # Ptr |-> y).
+        cancel (&(x # "list" ->ₛ "data") # Int |-> d).
         cancel (sllseg y st l0).
-        cancel (sll st ldone_2).
+        cancel (sll st ldone).
       * dump_pre_spatial. reflexivity.
     + split_pure_and_solve.
       unfold glibc_slist_clean_iter_back_2_M_loop1 in PreH2 at 1.
@@ -106,7 +101,7 @@ Proof.
           (r <- glibc_slist_clean_iter_back_2_M_loop2_aux (d :: l0, s);;
            a' <- glibc_slist_clean_iter_back_2_M_loop1_after_inner_2 (d :: l0, s) r;;
            r1 <- repeat_break glibc_slist_clean_iter_back_2_M_loop1_body a';;
-           glibc_slist_clean_iter_back_2_M_loop1_end (d :: app l0 ldone_2) r1)) in PreH2.
+           glibc_slist_clean_iter_back_2_M_loop1_end (d :: app l0 ldone) r1)) in PreH2.
         2:{
           apply common_step_equiv; intros r.
           apply common_step_equiv; intros a'.
@@ -141,24 +136,17 @@ Lemma proof_of_glibc_slist_clean_iter_back_2_entail_wit_3 : glibc_slist_clean_it
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  destruct lrest_2 as [| vnext lrest_next].
+  destruct lrest as [| vnext lrest_next].
   - simpl sllseg.
     Intros.
     subst; contradiction.
   - simpl sllseg.
-    Intros y.
-    Exists y.
-    Exists ldone_2.
-    Exists (app lpre_2 (v_2 :: nil)).
-    Exists vnext.
-    Exists lrest_next.
-    Exists (vnext :: lrest_next).
+    Intros local_y.
+    Exists (app lpre (v :: nil)) (vnext :: lrest_next) ldone local_y vnext lrest_next.
     split_pure_spatial.
-    + sep_apply_left (sllseg_len1 node v_2 y_2 PreH4).
-      sep_apply_left (sllseg_sllseg x_pre node y_2 lpre_2 (v_2 :: nil)).
+    + sep_apply_left (sllseg_len1 node v y PreH4).
+      sep_apply_left (sllseg_sllseg x node y lpre (v :: nil)).
       cancel.
-      change (app lpre_2 (v_2 :: nil)) with (lpre_2 +:: v_2).
-      reflexivity.
     + split_pure_and_solve.
       unfold glibc_slist_clean_iter_back_2_M_loop2 in PreH3 at 1.
       prog_nf in PreH3.
@@ -175,8 +163,8 @@ Proof.
         eapply (safeExec_proequiv _
           (r <- glibc_slist_clean_iter_back_2_M_loop2_aux (vnext :: lrest_next, s);;
            glibc_slist_clean_iter_back_2_M_loop2_cont
-             (app (app lpre_2 (v_2 :: vnext :: lrest_next)) ldone_2)
-             (app lpre_2 (v_2 :: vnext :: lrest_next)) s r)) in PreH3.
+             (app (app lpre (v :: vnext :: lrest_next)) ldone)
+             (app lpre (v :: vnext :: lrest_next)) s r)) in PreH3.
         2:{
           unfold glibc_slist_clean_iter_back_2_M_loop2_aux.
           rewrite bind_ret_l.
@@ -184,18 +172,18 @@ Proof.
         }
         dump_pre_spatial.
         unfold glibc_slist_clean_iter_back_2_M_loop2.
-        pose proof (app_assoc lpre_2 (v_2 :: nil) (vnext :: lrest_next)) as Happ.
+        pose proof (app_assoc lpre (v :: nil) (vnext :: lrest_next)) as Happ.
         simpl in Happ.
         eapply (safeExec_proequiv _
           (r <- glibc_slist_clean_iter_back_2_M_loop2_aux (vnext :: lrest_next, s);;
            glibc_slist_clean_iter_back_2_M_loop2_cont
-             (app (app (app lpre_2 (v_2 :: nil)) (vnext :: lrest_next)) ldone_2)
-             (app (app lpre_2 (v_2 :: nil)) (vnext :: lrest_next)) s r)) in PreH3.
+             (app (app (app lpre (v :: nil)) (vnext :: lrest_next)) ldone)
+             (app (app lpre (v :: nil)) (vnext :: lrest_next)) s r)) in PreH3.
         2:{
-          change (app (app lpre_2 (v_2 :: nil)) (vnext :: lrest_next))
-            with (lpre_2 +:: v_2 ++ vnext :: lrest_next).
-          change (app (app (app lpre_2 (v_2 :: nil)) (vnext :: lrest_next)) ldone_2)
-            with (app (lpre_2 +:: v_2 ++ vnext :: lrest_next) ldone_2).
+          change (app (app lpre (v :: nil)) (vnext :: lrest_next))
+            with (lpre +:: v ++ vnext :: lrest_next).
+          change (app (app (app lpre (v :: nil)) (vnext :: lrest_next)) ldone)
+            with (app (lpre +:: v ++ vnext :: lrest_next) ldone).
           rewrite <- Happ.
           reflexivity.
         }
@@ -209,9 +197,7 @@ Proof.
         destruct PreH7 as [_ Htail].
         destruct PreH8 as [Hlen _].
         split.
-        -- unfold app in Hlen.
-           unfold app.
-           rewrite Zlength_app in Hlen.
+        --            rewrite Zlength_app in Hlen.
            rewrite !Zlength_cons in Hlen.
            rewrite Zlength_app.
            rewrite Zlength_cons.
@@ -235,42 +221,40 @@ Proof.
         -- inversion Hforall_tail; subst; assumption.
   Unshelve.
   * assert (Hrange_reassoc:
-      range (app (app lpre_2 (v_2 :: nil)) (vnext :: lrest_next))) by
+      range (app (app lpre (v :: nil)) (vnext :: lrest_next))) by
       (unfold range in *; destruct PreH8 as [Hlen Hforall]; split;
        [ assert (Hlen_eq:
-           Zlength (app (app lpre_2 (v_2 :: nil)) (vnext :: lrest_next)) =
-           Zlength (app lpre_2 (v_2 :: vnext :: lrest_next)))
-           by (clear - lpre_2 v_2 vnext lrest_next;
-               induction lpre_2 as [|a lpre IH]; simpl; auto;
+           Zlength (app (app lpre (v :: nil)) (vnext :: lrest_next)) =
+           Zlength (app lpre (v :: vnext :: lrest_next)))
+           by (clear - lpre v vnext lrest_next;
+               induction lpre as [|a lpre IH]; simpl; auto;
                rewrite !Zlength_cons; rewrite IH; reflexivity);
          rewrite Hlen_eq; exact Hlen
        | revert Hforall;
-         clear - lpre_2 v_2 vnext lrest_next;
-         induction lpre_2 as [|a lpre IH]; intros Hforall; simpl in *; auto;
+         clear - lpre v vnext lrest_next;
+         induction lpre as [|a lpre IH]; intros Hforall; simpl in *; auto;
          inversion Hforall; subst; constructor; auto ]).
     dump_pre_spatial. exact Hrange_reassoc.
   * assert (Hprev:
       glibc_slist_clean_iter_back_2_prev_case node
-        (app lpre_2 (v_2 :: nil)) y_2 x_pre) by
+        (app lpre (v :: nil)) y x) by
       (unfold glibc_slist_clean_iter_back_2_prev_case; intros Hnode; contradiction).
     dump_pre_spatial. exact Hprev.
 Qed.
 Lemma proof_of_glibc_slist_clean_iter_back_2_low_level_spec_entail_high_level_spec :
   glibc_slist_clean_iter_back_2_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold glibc_slist_clean_iter_back_2_low_level_spec_entail_high_level_spec.
-  intros x l1_high_level_spec.
   LLM_pre_process ltac:(int_auto).
   Exists (MonadErr.nrm
-    (glibc_slist_clean_iter_back_2_M l1_high_level_spec) tt).
-  Exists l1_high_level_spec.
+    (glibc_slist_clean_iter_back_2_M l1) tt).
+  Exists l1.
   apply sepcon_cancel_end.
   - repeat (split_pure_spatial || split_pures).
     + cancel.
     + dump_pre_spatial. exact H.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
-      destruct (glibc_slist_clean_iter_back_2_M_Hoare l1_high_level_spec) as [_ Herr].
+      destruct (glibc_slist_clean_iter_back_2_M_Hoare l1) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact H | exact Herr0].
   - Intros_r retval.
@@ -280,10 +264,10 @@ Proof.
     Intros r.
     Intros.
     destruct (@Hoare_safeexec_compose unit (list Z * Z)
-                (fun _ : unit => range l1_high_level_spec)
-                (glibc_slist_clean_iter_back_2_M l1_high_level_spec)
-                (fun r _ => r = (l1_high_level_spec, list_sum l1_high_level_spec))
-                (glibc_slist_clean_iter_back_2_M_Hoare l1_high_level_spec)
+                (fun _ : unit => range l1)
+                (glibc_slist_clean_iter_back_2_M l1)
+                (fun r _ => r = (l1, list_sum l1))
+                (glibc_slist_clean_iter_back_2_M_Hoare l1)
                 ATrue (maketuple l2 r) tt H0 H) as [sigma' [Hret _]].
     unfold maketuple in Hret.
     inversion Hret; subst.
@@ -298,7 +282,7 @@ Proof.
   destruct lrest as [| w rest].
   2: {
     simpl sllseg.
-    destruct ldone_2 as [| done ldone0].
+    destruct ldone as [| done ldone0].
     - simpl sll. Intros z. subst; contradiction.
     - simpl sll. Intros z y0.
       sep_apply (dup_store_int (&(st # "list" ->ₛ "data")) w done).
@@ -308,8 +292,7 @@ Proof.
   pose proof (cleanup_iter_back_sum_bounds _ _ _ _ _ PreH4) as [Hsum_lo Hsum_hi].
   specialize (PreH13 eq_refl) as [Hlpre Hnode].
   subst_eqs.
-  Exists v.
-  Exists ldone_2.
+  Exists ldone v.
   split_pure_spatial.
   - simpl sllseg. simpl sll.
     Exists st.
@@ -317,10 +300,10 @@ Proof.
     split_pure_spatial.
     + cancel.
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(x_pre # "list" ->ₛ "data") # Int |-> v).
-        cancel (&(x_pre # "list" ->ₛ "next") # Ptr |-> st).
-        cancel (sll st ldone_2).
-        cancel (&("node") # Ptr |-> x_pre).
+      * cancel (&(x # "list" ->ₛ "data") # Int |-> v).
+        cancel (&(x # "list" ->ₛ "next") # Ptr |-> st).
+        cancel (sll st ldone).
+        cancel (&("node") # Ptr |-> x).
         cancel (&("prev") # Ptr |-> 0).
     + dump_pre_spatial. exact PreH5.
   - split_pure_and_solve.
@@ -376,7 +359,7 @@ Proof.
   destruct lrest as [| w rest].
   2: {
     simpl sllseg.
-    destruct ldone_2 as [| done ldone0].
+    destruct ldone as [| done ldone0].
     - simpl sll. Intros z. subst; contradiction.
     - simpl sll. Intros z y0.
       sep_apply (dup_store_int (&(st # "list" ->ₛ "data")) w done).
@@ -385,7 +368,7 @@ Proof.
   simpl (sllseg st st (@nil Z)). Intros.
   pose proof (cleanup_iter_back_sum_bounds _ _ _ _ _ PreH4) as [Hsum_lo Hsum_hi].
   Exists lpre.
-  Exists (v :: ldone_2).
+  Exists (v :: ldone).
   split_pure_spatial.
   - simpl sll.
     Exists st.
@@ -394,7 +377,7 @@ Proof.
     split_pure_spatial.
     + cancel (&(node # "list" ->ₛ "data") # Int |-> v).
       cancel (&(node # "list" ->ₛ "next") # Ptr |-> st).
-      cancel (sll st ldone_2).
+      cancel (sll st ldone).
       reflexivity.
     + dump_pre_spatial. exact PreH5.
   - split_pure_and_solve.
@@ -440,7 +423,7 @@ Proof.
         { induction l as [| a tl IH]; intros last_value done; simpl; try reflexivity.
           f_equal; apply IH.
         }
-        specialize (Happ_all lpre v ldone_2) as Happ.
+        specialize (Happ_all lpre v ldone) as Happ.
         rewrite <- Happ in PreH4.
         dump_pre_spatial.
         exact PreH4.

@@ -6,85 +6,85 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
-  **  ((( &( "j" ) )) # Int64  |-> j_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (Int64Array.undef_full out_pre 4 )
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "j" ) )) # Int64  |-> j)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (Int64Array.undef_full out 4 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
-  **  ((( &( "j" ) )) # Int64  |-> j_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (Int64Array.undef_full out_pre 4 )
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "j" ) )) # Int64  |-> j)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (Int64Array.undef_full out 4 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (Int64Array.undef_seg out_pre 1 4 )
-  **  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
-  **  ((( &( "j" ) )) # Int64  |-> j_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (Int64Array.undef_seg out 1 4 )
+  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "j" ) )) # Int64  |-> j)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (Int64Array.undef_seg out_pre 1 4 )
-  **  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
-  **  ((( &( "j" ) )) # Int64  |-> j_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (Int64Array.undef_seg out 1 4 )
+  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "j" ) )) # Int64  |-> j)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (Int64Array.undef_seg out_pre (1 + 1 ) 4 )
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
-  **  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
-  **  ((( &( "j" ) )) # Int64  |-> j_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (Int64Array.undef_seg out (1 + 1 ) 4 )
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "j" ) )) # Int64  |-> j)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (Int64Array.undef_seg out_pre ((1 + 1 ) + 1 ) 4 )
-  **  (((out_pre + (2 * sizeof(INT64)))) # Int64  |-> n_pre)
-  **  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
-  **  ((( &( "n" ) )) # Int64  |-> n_pre)
-  **  ((( &( "m" ) )) # Int64  |-> m_pre)
-  **  ((( &( "i" ) )) # Int64  |-> i_pre)
-  **  ((( &( "j" ) )) # Int64  |-> j_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (Int64Array.undef_seg out ((1 + 1 ) + 1 ) 4 )
+  **  (((out + (2 * sizeof(INT64)))) # Int64  |-> n)
+  **  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "j" ) )) # Int64  |-> j)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
@@ -92,111 +92,111 @@ forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z)
 
 Definition solver_return_wit_1 :=
 (
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (Int64Array.undef_seg out_pre (((1 + 1 ) + 1 ) + 1 ) 4 )
-  **  (((out_pre + (3 * sizeof(INT64)))) # Int64  |-> m_pre)
-  **  (((out_pre + (2 * sizeof(INT64)))) # Int64  |-> n_pre)
-  **  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (Int64Array.undef_seg out (((1 + 1 ) + 1 ) + 1 ) 4 )
+  **  (((out + (3 * sizeof(INT64)))) # Int64  |-> m)
+  **  (((out + (2 * sizeof(INT64)))) # Int64  |-> n)
+  **  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 |--
-  EX (p: (Z * Z)) (q: (Z * Z)),
-  “ (Spec n_pre m_pre start p q ) ”
-  &&  (Int64Array.full out_pre 4 (cons ((zpair_fst (p))) ((cons ((zpair_snd (p))) ((cons ((zpair_fst (q))) ((cons ((zpair_snd (q))) ((@nil Z))))))))) )
+  EX (p: (Z * Z))  (q: (Z * Z)) ,
+  “ (Spec n m start p q ) ”
+  &&  (Int64Array.full out 4 ((@cons Z) ((zpair_fst (p))) (((@cons Z) ((zpair_snd (p))) (((@cons Z) ((zpair_fst (q))) (((@cons Z) ((zpair_snd (q))) ((@nil Z))))))))) )
 ) \/
 (
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= INT64_MAX)) (PreH2 : (n_pre <= INT64_MAX)) (PreH3 : (m_pre <= INT64_MAX)) (PreH4 : (1 >= INT64_MIN)) (PreH5 : (n_pre >= INT64_MIN)) (PreH6 : (m_pre >= INT64_MIN)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 1000000000)) (PreH9 : (1 <= m_pre)) (PreH10 : (m_pre <= 1000000000)) (PreH11 : (i_pre = (zpair_fst (start)))) (PreH12 : (j_pre = (zpair_snd (start)))) (PreH13 : (1 <= i_pre)) (PreH14 : (i_pre <= n_pre)) (PreH15 : (1 <= j_pre)) (PreH16 : (j_pre <= m_pre)),
-  (((out_pre + (3 * sizeof(INT64)))) # Int64  |-> m_pre)
-  **  (((out_pre + (2 * sizeof(INT64)))) # Int64  |-> n_pre)
-  **  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= INT64_MAX)) (PreH2 : (n <= INT64_MAX)) (PreH3 : (m <= INT64_MAX)) (PreH4 : (1 >= INT64_MIN)) (PreH5 : (n >= INT64_MIN)) (PreH6 : (m >= INT64_MIN)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 1000000000)) (PreH11 : (i = (zpair_fst (start)))) (PreH12 : (j = (zpair_snd (start)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= j)) (PreH16 : (j <= m)),
+  (((out + (3 * sizeof(INT64)))) # Int64  |-> m)
+  **  (((out + (2 * sizeof(INT64)))) # Int64  |-> n)
+  **  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 |--
-  EX (p: (Z * Z)) (q: (Z * Z)),
-  “ (Spec n_pre m_pre start p q ) ”
-  &&  (Int64Array.full out_pre 4 (cons ((zpair_fst (p))) ((cons ((zpair_snd (p))) ((cons ((zpair_fst (q))) ((cons ((zpair_snd (q))) ((@nil Z))))))))) )
+  EX (p: (Z * Z))  (q: (Z * Z)) ,
+  “ (Spec n m start p q ) ”
+  &&  (Int64Array.full out 4 ((@cons Z) ((zpair_fst (p))) (((@cons Z) ((zpair_snd (p))) (((@cons Z) ((zpair_fst (q))) (((@cons Z) ((zpair_snd (q))) ((@nil Z))))))))) )
 ).
 
 Definition solver_partial_solve_wit_1 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (Int64Array.undef_full out_pre 4 )
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (Int64Array.undef_full out 4 )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000000) ”
-  &&  “ (i_pre = (zpair_fst (start))) ”
-  &&  “ (j_pre = (zpair_snd (start))) ”
-  &&  “ (1 <= i_pre) ”
-  &&  “ (i_pre <= n_pre) ”
-  &&  “ (1 <= j_pre) ”
-  &&  “ (j_pre <= m_pre) ”
-  &&  (((out_pre + (0 * sizeof(INT64)))) # Int64  |->_)
-  **  (Int64Array.undef_seg out_pre 1 4 )
+  “ (1 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  “ (i = (zpair_fst (start))) ”
+  &&  “ (j = (zpair_snd (start))) ”
+  &&  “ (1 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (1 <= j) ”
+  &&  “ (j <= m) ”
+  &&  (((out + (0 * sizeof(INT64)))) # Int64  |->_)
+  **  (Int64Array.undef_seg out 1 4 )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (Int64Array.undef_seg out_pre 1 4 )
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (Int64Array.undef_seg out 1 4 )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000000) ”
-  &&  “ (i_pre = (zpair_fst (start))) ”
-  &&  “ (j_pre = (zpair_snd (start))) ”
-  &&  “ (1 <= i_pre) ”
-  &&  “ (i_pre <= n_pre) ”
-  &&  “ (1 <= j_pre) ”
-  &&  “ (j_pre <= m_pre) ”
-  &&  (((out_pre + (1 * sizeof(INT64)))) # Int64  |->_)
-  **  (Int64Array.undef_seg out_pre (1 + 1 ) 4 )
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  “ (1 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  “ (i = (zpair_fst (start))) ”
+  &&  “ (j = (zpair_snd (start))) ”
+  &&  “ (1 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (1 <= j) ”
+  &&  “ (j <= m) ”
+  &&  (((out + (1 * sizeof(INT64)))) # Int64  |->_)
+  **  (Int64Array.undef_seg out (1 + 1 ) 4 )
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (Int64Array.undef_seg out_pre (1 + 1 ) 4 )
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (Int64Array.undef_seg out (1 + 1 ) 4 )
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000000) ”
-  &&  “ (i_pre = (zpair_fst (start))) ”
-  &&  “ (j_pre = (zpair_snd (start))) ”
-  &&  “ (1 <= i_pre) ”
-  &&  “ (i_pre <= n_pre) ”
-  &&  “ (1 <= j_pre) ”
-  &&  “ (j_pre <= m_pre) ”
-  &&  (((out_pre + (2 * sizeof(INT64)))) # Int64  |->_)
-  **  (Int64Array.undef_missing_i out_pre 2 (1 + 1 ) 4 )
-  **  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  “ (1 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  “ (i = (zpair_fst (start))) ”
+  &&  “ (j = (zpair_snd (start))) ”
+  &&  “ (1 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (1 <= j) ”
+  &&  “ (j <= m) ”
+  &&  (((out + (2 * sizeof(INT64)))) # Int64  |->_)
+  **  (Int64Array.undef_missing_i out 2 (1 + 1 ) 4 )
+  **  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (start: (Z * Z)) (n_pre: Z) (m_pre: Z) (i_pre: Z) (j_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 1000000000)) (PreH3 : (1 <= m_pre)) (PreH4 : (m_pre <= 1000000000)) (PreH5 : (i_pre = (zpair_fst (start)))) (PreH6 : (j_pre = (zpair_snd (start)))) (PreH7 : (1 <= i_pre)) (PreH8 : (i_pre <= n_pre)) (PreH9 : (1 <= j_pre)) (PreH10 : (j_pre <= m_pre)),
-  (Int64Array.undef_seg out_pre ((1 + 1 ) + 1 ) 4 )
-  **  (((out_pre + (2 * sizeof(INT64)))) # Int64  |-> n_pre)
-  **  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+forall (start: (Z * Z)) (n: Z) (m: Z) (i: Z) (j: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (i = (zpair_fst (start)))) (PreH6 : (j = (zpair_snd (start)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= m)),
+  (Int64Array.undef_seg out ((1 + 1 ) + 1 ) 4 )
+  **  (((out + (2 * sizeof(INT64)))) # Int64  |-> n)
+  **  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 1000000000) ”
-  &&  “ (1 <= m_pre) ”
-  &&  “ (m_pre <= 1000000000) ”
-  &&  “ (i_pre = (zpair_fst (start))) ”
-  &&  “ (j_pre = (zpair_snd (start))) ”
-  &&  “ (1 <= i_pre) ”
-  &&  “ (i_pre <= n_pre) ”
-  &&  “ (1 <= j_pre) ”
-  &&  “ (j_pre <= m_pre) ”
-  &&  (((out_pre + (3 * sizeof(INT64)))) # Int64  |->_)
-  **  (Int64Array.undef_missing_i out_pre 3 ((1 + 1 ) + 1 ) 4 )
-  **  (((out_pre + (2 * sizeof(INT64)))) # Int64  |-> n_pre)
-  **  (((out_pre + (1 * sizeof(INT64)))) # Int64  |-> 1)
-  **  (((out_pre + (0 * sizeof(INT64)))) # Int64  |-> 1)
+  “ (1 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  “ (i = (zpair_fst (start))) ”
+  &&  “ (j = (zpair_snd (start))) ”
+  &&  “ (1 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (1 <= j) ”
+  &&  “ (j <= m) ”
+  &&  (((out + (3 * sizeof(INT64)))) # Int64  |->_)
+  **  (Int64Array.undef_missing_i out 3 ((1 + 1 ) + 1 ) 4 )
+  **  (((out + (2 * sizeof(INT64)))) # Int64  |-> n)
+  **  (((out + (1 * sizeof(INT64)))) # Int64  |-> 1)
+  **  (((out + (0 * sizeof(INT64)))) # Int64  |-> 1)
 .
 
 Module Type VC_Correct.

@@ -1,3 +1,5 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib */
 struct PointF {
   float x;
   float y;

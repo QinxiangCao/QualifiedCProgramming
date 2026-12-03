@@ -25,16 +25,10 @@ theorem proof_of_dll_copy_return_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.dll_
 theorem proof_of_dll_copy_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.dll_auto_goal.dll_copy_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_dll_copy_partial_solve_wit_2_pure : SimpleC.EE.QCP_demos_LLM.generated.dll_auto_goal.dll_copy_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_dll_copy_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.dll_auto_goal.dll_copy_partial_solve_wit_2 := by
   sorry
 
 theorem proof_of_dll_copy_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.dll_auto_goal.dll_copy_partial_solve_wit_3 := by
-  sorry
-
-theorem proof_of_dll_copy_partial_solve_wit_4_pure : SimpleC.EE.QCP_demos_LLM.generated.dll_auto_goal.dll_copy_partial_solve_wit_4_pure := by
   sorry
 
 theorem proof_of_dll_copy_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.dll_auto_goal.dll_copy_partial_solve_wit_4 := by

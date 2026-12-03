@@ -98,13 +98,7 @@ Proof. Admitted.
 Lemma proof_of_partition_xy_points_partial_solve_wit_5 : partition_xy_points_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_partition_xy_points_partial_solve_wit_6_pure : partition_xy_points_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_xy_points_partial_solve_wit_6 : partition_xy_points_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_partition_xy_points_partial_solve_wit_7_pure : partition_xy_points_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_xy_points_partial_solve_wit_7 : partition_xy_points_partial_solve_wit_7.
@@ -131,25 +125,13 @@ Proof. Admitted.
 Lemma proof_of_quicksort_xy_points_safety_wit_7 : quicksort_xy_points_safety_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_xy_points_partial_solve_wit_1_pure : quicksort_xy_points_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_xy_points_partial_solve_wit_1 : quicksort_xy_points_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_xy_points_partial_solve_wit_2_pure : quicksort_xy_points_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_xy_points_partial_solve_wit_2 : quicksort_xy_points_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_xy_points_partial_solve_wit_3_pure : quicksort_xy_points_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_xy_points_partial_solve_wit_3 : quicksort_xy_points_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_xy_points_partial_solve_wit_4_pure : quicksort_xy_points_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_xy_points_partial_solve_wit_4 : quicksort_xy_points_partial_solve_wit_4.
@@ -350,13 +332,7 @@ Proof. Admitted.
 Lemma proof_of_andrew_monotone_chain_safety_wit_3 : andrew_monotone_chain_safety_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_andrew_monotone_chain_partial_solve_wit_1_pure : andrew_monotone_chain_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_andrew_monotone_chain_partial_solve_wit_1 : andrew_monotone_chain_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_andrew_monotone_chain_partial_solve_wit_2_pure : andrew_monotone_chain_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_andrew_monotone_chain_partial_solve_wit_2 : andrew_monotone_chain_partial_solve_wit_2.

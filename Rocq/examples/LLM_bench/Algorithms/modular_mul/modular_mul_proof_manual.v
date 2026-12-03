@@ -45,7 +45,7 @@ Lemma proof_of_modular_mul_entail_wit_2_1_split_goal_2 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (res + a) modulus_pre ltac:(lia)) as Hres_rem.
+    (Z.rem_bound_abs (res + a_2) modulus ltac:(lia)) as Hres_rem.
   lia.
 Qed.
 
@@ -53,7 +53,7 @@ Lemma proof_of_modular_mul_entail_wit_2_1_split_goal_3 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (res + a) modulus_pre ltac:(lia)) as Hres_rem.
+    (Z.rem_bound_abs (res + a_2) modulus ltac:(lia)) as Hres_rem.
   lia.
 Qed.
 
@@ -61,7 +61,7 @@ Lemma proof_of_modular_mul_entail_wit_2_1_split_goal_4 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (a + a) modulus_pre ltac:(lia)) as Ha_rem.
+    (Z.rem_bound_abs (a_2 + a_2) modulus ltac:(lia)) as Ha_rem.
   lia.
 Qed.
 
@@ -69,7 +69,7 @@ Lemma proof_of_modular_mul_entail_wit_2_1_split_goal_5 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (a + a) modulus_pre ltac:(lia)) as Ha_rem.
+    (Z.rem_bound_abs (a_2 + a_2) modulus ltac:(lia)) as Ha_rem.
   lia.
 Qed.
 
@@ -78,7 +78,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite zdiv_equiv by lia.
   pose proof
-    (Z.div_le_upper_bound b 2 b ltac:(lia) ltac:(lia)) as Hhalf_le.
+    (Z.div_le_upper_bound b_2 2 b_2 ltac:(lia) ltac:(lia)) as Hhalf_le.
   lia.
 Qed.
 
@@ -114,7 +114,7 @@ Lemma proof_of_modular_mul_entail_wit_2_2_split_goal_2 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (res + a) modulus_pre ltac:(lia)) as Hres_rem.
+    (Z.rem_bound_abs (res + a_2) modulus ltac:(lia)) as Hres_rem.
   lia.
 Qed.
 
@@ -122,7 +122,7 @@ Lemma proof_of_modular_mul_entail_wit_2_2_split_goal_3 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (res + a) modulus_pre ltac:(lia)) as Hres_rem.
+    (Z.rem_bound_abs (res + a_2) modulus ltac:(lia)) as Hres_rem.
   lia.
 Qed.
 
@@ -130,7 +130,7 @@ Lemma proof_of_modular_mul_entail_wit_2_2_split_goal_4 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (a + a) modulus_pre ltac:(lia)) as Ha_rem.
+    (Z.rem_bound_abs (a_2 + a_2) modulus ltac:(lia)) as Ha_rem.
   lia.
 Qed.
 
@@ -138,7 +138,7 @@ Lemma proof_of_modular_mul_entail_wit_2_2_split_goal_5 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (Z.rem_bound_abs (a + a) modulus_pre ltac:(lia)) as Ha_rem.
+    (Z.rem_bound_abs (a_2 + a_2) modulus ltac:(lia)) as Ha_rem.
   lia.
 Qed.
 
@@ -147,7 +147,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite zdiv_equiv by lia.
   pose proof
-    (Z.div_le_upper_bound b 2 b ltac:(lia) ltac:(lia)) as Hhalf_le.
+    (Z.div_le_upper_bound b_2 2 b_2 ltac:(lia) ltac:(lia)) as Hhalf_le.
   lia.
 Qed.
 
@@ -173,10 +173,10 @@ Qed.
 Lemma proof_of_modular_mul_entail_wit_2_3_split_goal_1 : modular_mul_entail_wit_2_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hbmod : Z.rem b 2 = 0).
+  assert (Hbmod : Z.rem b_2 2 = 0).
   {
     pose proof
-      (Z.rem_bound_pos b 2 ltac:(lia) ltac:(lia)) as Hbmod_bound.
+      (Z.rem_bound_pos b_2 2 ltac:(lia) ltac:(lia)) as Hbmod_bound.
     lia.
   }
   subst flag.
@@ -187,7 +187,7 @@ Lemma proof_of_modular_mul_entail_wit_2_3_split_goal_2 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (z_rem_strict_bounds__even_transition (a + a) modulus_pre ltac:(lia))
+    (z_rem_strict_bounds__even_transition (a_2 + a_2) modulus ltac:(lia))
     as Hmod_bound.
   lia.
 Qed.
@@ -196,7 +196,7 @@ Lemma proof_of_modular_mul_entail_wit_2_3_split_goal_3 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (z_rem_strict_bounds__even_transition (a + a) modulus_pre ltac:(lia))
+    (z_rem_strict_bounds__even_transition (a_2 + a_2) modulus ltac:(lia))
     as Hmod_bound.
   lia.
 Qed.
@@ -226,10 +226,10 @@ Qed.
 Lemma proof_of_modular_mul_entail_wit_2_4_split_goal_1 : modular_mul_entail_wit_2_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hbmod : Z.rem b 2 = 0).
+  assert (Hbmod : Z.rem b_2 2 = 0).
   {
     pose proof
-      (Z.rem_bound_pos b 2 ltac:(lia) ltac:(lia)) as Hbmod_bound.
+      (Z.rem_bound_pos b_2 2 ltac:(lia) ltac:(lia)) as Hbmod_bound.
     lia.
   }
   subst flag.
@@ -240,7 +240,7 @@ Lemma proof_of_modular_mul_entail_wit_2_4_split_goal_2 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (z_rem_strict_bounds__even_transition (a + a) modulus_pre ltac:(lia))
+    (z_rem_strict_bounds__even_transition (a_2 + a_2) modulus ltac:(lia))
     as Hmod_bound.
   lia.
 Qed.
@@ -249,7 +249,7 @@ Lemma proof_of_modular_mul_entail_wit_2_4_split_goal_3 : modular_mul_entail_wit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (z_rem_strict_bounds__even_transition (a + a) modulus_pre ltac:(lia))
+    (z_rem_strict_bounds__even_transition (a_2 + a_2) modulus ltac:(lia))
     as Hmod_bound.
   lia.
 Qed.
@@ -279,11 +279,11 @@ Qed.
 Lemma proof_of_modular_mul_return_wit_1_split_goal_1 : modular_mul_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (b = 0) by lia.
-  subst b.
+  assert (b_2 = 0) by lia.
+  subst b_2.
   subst flag.
   eapply modular_mul_progress_finish__final_result with
-      (current_multiplicand := a) (remaining_multiplier := 0) (sign := -1).
+      (current_multiplicand := a_2) (remaining_multiplier := 0) (sign := -1).
   - reflexivity.
   - right. reflexivity.
   - lia.
@@ -299,11 +299,11 @@ Qed.
 Lemma proof_of_modular_mul_return_wit_2_split_goal_1 : modular_mul_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (b = 0) by lia.
-  subst b.
+  assert (b_2 = 0) by lia.
+  subst b_2.
   subst flag.
   eapply modular_mul_progress_finish__final_result with
-      (current_multiplicand := a) (remaining_multiplier := 0) (sign := 1).
+      (current_multiplicand := a_2) (remaining_multiplier := 0) (sign := 1).
   - reflexivity.
   - left. reflexivity.
   - lia.

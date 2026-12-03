@@ -8,9 +8,6 @@ Local Open Scope sac.
 Lemma proof_of_get_pre_safety_wit_1 : get_pre_safety_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_get_pre_partial_solve_wit_1_pure : get_pre_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_get_pre_partial_solve_wit_1 : get_pre_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -33,9 +30,6 @@ Lemma proof_of_delete_partial_solve_wit_2 : delete_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_delete_partial_solve_wit_3 : delete_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_delete_partial_solve_wit_4_pure : delete_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_delete_partial_solve_wit_4 : delete_partial_solve_wit_4.

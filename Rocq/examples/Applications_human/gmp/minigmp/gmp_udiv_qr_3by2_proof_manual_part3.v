@@ -28,8 +28,8 @@ Proof.
   change (4294967296 ÷ 2) with 2147483648 in *.
   assert (Hqext_bounds: 1 <= qhat + 1 <= 4294967296) by abstract lia.
   assert (Heq_qhat:
-    n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-    (qhat + 1) * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+    n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+    (qhat + 1) * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite <- PreH1. exact PreH26. }
   destruct (Z.eq_dec (qhat + 1) 4294967296) as [Hwrap | Hnowrap].
   - assert (Hlow: unsigned_last_nbits (qhat + 1) 32 = 0).
@@ -39,8 +39,8 @@ Proof.
       apply Z.mod_same.
       lia. }
     assert (Heq_wrap:
-      n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-      4294967296 * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+      n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+      4294967296 * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
     { rewrite Hwrap in Heq_qhat. exact Heq_qhat. }
     Right.
     Exists 4294967296.
@@ -80,8 +80,8 @@ Proof.
   change (4294967296 ÷ 2) with 2147483648 in *.
   assert (Hqext_bounds: 1 <= qhat + 1 <= 4294967296) by lia.
   assert (Heq_qhat:
-    n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre + 4294967296 ^ 2 =
-    (qhat + 1) * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+    n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 + 4294967296 ^ 2 =
+    (qhat + 1) * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite <- PreH1. exact PreH27. }
   destruct (Z.eq_dec (qhat + 1) 4294967296) as [Hwrap | Hnowrap].
   - assert (Hlow: unsigned_last_nbits (qhat + 1) 32 = 0).
@@ -92,8 +92,8 @@ Proof.
       lia. }
     Right.
     assert (Heq_wrap:
-      n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre + 4294967296 ^ 2 =
-      4294967296 * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+      n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 + 4294967296 ^ 2 =
+      4294967296 * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
     { rewrite Hwrap in Heq_qhat. exact Heq_qhat. }
     Exists 4294967296.
     split_pure_spatial.
@@ -132,8 +132,8 @@ Proof.
   change (4294967296 ÷ 2) with 2147483648 in *.
   assert (Hqext_bounds: 1 <= qhat + 1 <= 4294967296) by lia.
   assert (Heq_qhat:
-    n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-    (qhat + 1) * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+    n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+    (qhat + 1) * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite <- PreH1. exact PreH27. }
   destruct (Z.eq_dec (qhat + 1) 4294967296) as [Hwrap | Hnowrap].
   - assert (Hlow: unsigned_last_nbits (qhat + 1) 32 = 0).
@@ -143,8 +143,8 @@ Proof.
       apply Z.mod_same.
       lia. }
     assert (Heq_wrap:
-      n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-      4294967296 * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+      n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+      4294967296 * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
     { rewrite Hwrap in Heq_qhat. exact Heq_qhat. }
     Right.
     Exists 4294967296.

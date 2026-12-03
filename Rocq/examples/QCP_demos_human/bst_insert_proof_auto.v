@@ -20,9 +20,6 @@ Proof. Admitted.
 Lemma proof_of_insert_partial_solve_wit_1 : insert_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_insert_partial_solve_wit_2_pure : insert_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_insert_partial_solve_wit_2 : insert_partial_solve_wit_2.
 Proof. Admitted.
 

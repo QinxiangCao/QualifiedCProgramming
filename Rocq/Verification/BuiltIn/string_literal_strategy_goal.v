@@ -24,12 +24,14 @@ Definition string_literal_strategy1 :=
 Definition string_literal_strategy3 :=
   forall (addr : Z) (s : string) (LitMap : (string -> Z)) (l : (@list string)),
     TT &&
+    (“ (StringNotIn s l) ”) &&
     (“ (addr = (LitMap s)) ”) &&
     emp **
     ((GlobalStrings_missing LitMap l))
     |--
     (
     TT &&
+    (“ (StringNotIn s l) ”) &&
     emp **
     ((GlobalStrings_missing LitMap (@cons string s l)))
     ) ** (
@@ -50,13 +52,14 @@ Definition string_literal_strategy5 :=
     |--
     (
     TT &&
+    (“ (valid_stringLit s) ”) &&
     emp **
-    ((store_stringLit addr s))
+    ((CharArray.full addr ((StringLength s) + 1) (StringToList s ((StringLength s) + 1))))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Znth i (StringToList s (i + 1))  0)) ”) &&
-      emp -*
+      emp **
+      ((poly_store FET_char (addr + (i * sizeof(CHAR))) v)) -*
       TT &&
       emp **
       ((poly_store FET_char (addr + (i * sizeof(CHAR))) v))
@@ -111,16 +114,70 @@ Definition string_literal_strategy8 :=
     |--
     (
     TT &&
+    (“ (valid_string zs) ”) &&
     emp **
-    ((store_string addr zs))
+    ((CharArray.full addr ((string_length zs) + 1) (c_string zs)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Znth i (c_string zs)  0)) ”) &&
-      emp -*
+      emp **
+      ((poly_store FET_char (addr + (i * sizeof(CHAR))) v)) -*
       TT &&
       emp **
       ((poly_store FET_char (addr + (i * sizeof(CHAR))) v))
+      ).
+
+Definition string_literal_strategy9 :=
+  TT &&
+  emp
+  |--
+  (
+  TT &&
+  emp
+  ) ** (
+  ALL (s : string),
+    TT &&
+    emp -*
+    TT &&
+    (“ (StringNotIn s (@nil string)) ”) &&
+    emp
+    ).
+
+Definition string_literal_strategy10 :=
+  TT &&
+  emp
+  |--
+  (
+  TT &&
+  emp
+  ) ** (
+  ALL (tail : (@list string)) (s : string) (head : string),
+    TT &&
+    (“ (s <> head) ”) &&
+    (“ (StringNotIn s tail) ”) &&
+    emp -*
+    TT &&
+    (“ (StringNotIn s (@cons string head tail)) ”) &&
+    emp
+    ).
+
+Definition string_literal_strategy17 :=
+  forall (addr : Z) (zs1 : (@list Z)),
+    TT &&
+    emp **
+    ((store_string addr zs1))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    ALL (zs2 : (@list Z)),
+      TT &&
+      (“ (zs1 = zs2) ”) &&
+      emp -*
+      TT &&
+      emp **
+      ((store_string addr zs2))
       ).
 
 Definition string_literal_strategy2 :=
@@ -134,6 +191,62 @@ Definition string_literal_strategy2 :=
     TT &&
     emp **
     ((GlobalStrings LitMap))
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp
+    ).
+
+Definition string_literal_strategy12 :=
+  forall (s : string),
+    TT &&
+    (“ (StringLookup s (@nil string)) ”) &&
+    emp
+    |--
+    (
+    TT &&
+    (“ (StringNotIn s (@nil string)) ”) &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp
+    ).
+
+Definition string_literal_strategy13 :=
+  forall (s : string) (head : string) (tail : (@list string)),
+    TT &&
+    (“ (StringLookup s (@cons string head tail)) ”) &&
+    (“ (s <> head) ”) &&
+    emp
+    |--
+    (
+    TT &&
+    (“ (StringLookup s (@cons string head tail)) ”) &&
+    (“ (StringLookup s tail) ”) &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp
+    ).
+
+Definition string_literal_strategy14 :=
+  forall (s : string) (head : string) (tail : (@list string)),
+    TT &&
+    (“ (StringLookup s (@cons string head tail)) ”) &&
+    (“ (StringNotIn s tail) ”) &&
+    (“ (s <> head) ”) &&
+    emp
+    |--
+    (
+    TT &&
+    (“ (StringNotIn s tail) ”) &&
+    (“ (StringNotIn s (@cons string head tail)) ”) &&
+    emp
     ) ** (
     TT &&
     emp -*
@@ -159,6 +272,63 @@ Definition string_literal_strategy4 :=
     emp
     ).
 
+Definition string_literal_strategy11 :=
+  forall (xs : (@list string)) (s : string) (map : (string -> Z)),
+    TT &&
+    emp **
+    ((GlobalStrings_missing map xs))
+    |--
+    (
+    TT &&
+    (“ (StringLookup s xs) ”) &&
+    emp **
+    ((GlobalStrings_missing map xs))
+    ) ** (
+    ALL (addr : Z),
+      TT &&
+      emp **
+      ((store_stringLit addr s)) -*
+      TT &&
+      emp **
+      ((store_stringLit addr s))
+      ).
+
+Definition string_literal_strategy15 :=
+  TT &&
+  emp
+  |--
+  (
+  TT &&
+  emp
+  ) ** (
+  ALL (s : string) (addr : Z),
+    TT &&
+    (“ (valid_stringLit s) ”) &&
+    emp **
+    ((CharArray.full addr ((StringLength s) + 1) (StringToList s ((StringLength s) + 1)))) -*
+    TT &&
+    emp **
+    ((store_stringLit addr s))
+    ).
+
+Definition string_literal_strategy16 :=
+  TT &&
+  emp
+  |--
+  (
+  TT &&
+  emp
+  ) ** (
+  ALL (zs : (@list Z)) (addr : Z),
+    TT &&
+    (“ (valid_string zs) ”) &&
+    emp **
+    ((CharArray.full addr ((string_length zs) + 1) (c_string zs))) -*
+    TT &&
+    emp **
+    ((store_string addr zs))
+    ).
+
 Module Type string_literal_Strategy_Correct.
 
   Axiom string_literal_strategy1_correctness : string_literal_strategy1.
@@ -167,7 +337,16 @@ Module Type string_literal_Strategy_Correct.
   Axiom string_literal_strategy6_correctness : string_literal_strategy6.
   Axiom string_literal_strategy7_correctness : string_literal_strategy7.
   Axiom string_literal_strategy8_correctness : string_literal_strategy8.
+  Axiom string_literal_strategy9_correctness : string_literal_strategy9.
+  Axiom string_literal_strategy10_correctness : string_literal_strategy10.
+  Axiom string_literal_strategy17_correctness : string_literal_strategy17.
   Axiom string_literal_strategy2_correctness : string_literal_strategy2.
+  Axiom string_literal_strategy12_correctness : string_literal_strategy12.
+  Axiom string_literal_strategy13_correctness : string_literal_strategy13.
+  Axiom string_literal_strategy14_correctness : string_literal_strategy14.
   Axiom string_literal_strategy4_correctness : string_literal_strategy4.
+  Axiom string_literal_strategy11_correctness : string_literal_strategy11.
+  Axiom string_literal_strategy15_correctness : string_literal_strategy15.
+  Axiom string_literal_strategy16_correctness : string_literal_strategy16.
 
 End string_literal_Strategy_Correct.

@@ -12,6 +12,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P082-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_lib */
+/*@ Import Lean open CF09P082 */
 /*@ Extern Coq
       (Spec : Z -> Z -> list Z -> Z -> Prop)
 */

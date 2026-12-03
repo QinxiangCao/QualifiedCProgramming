@@ -42,6 +42,9 @@ Proof. Admitted.
 Lemma proof_of_max_fill_array2_safety_wit_16 : max_fill_array2_safety_wit_16.
 Proof. Admitted.
 
+Lemma proof_of_max_fill_array2_entail_wit_1 : max_fill_array2_entail_wit_1.
+Proof. Admitted.
+
 Lemma proof_of_max_fill_array2_return_wit_1 : max_fill_array2_return_wit_1.
 Proof. Admitted.
 

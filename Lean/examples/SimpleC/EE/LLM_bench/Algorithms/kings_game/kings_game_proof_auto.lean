@@ -214,9 +214,6 @@ theorem proof_of_kings_game_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Algorithm
 theorem proof_of_kings_game_partial_solve_wit_6 : SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_goal.kings_game_partial_solve_wit_6 := by
   sorry
 
-theorem proof_of_kings_game_partial_solve_wit_7_pure : SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_goal.kings_game_partial_solve_wit_7_pure := by
-  sorry
-
 theorem proof_of_kings_game_partial_solve_wit_7 : SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_goal.kings_game_partial_solve_wit_7 := by
   sorry
 

@@ -230,7 +230,7 @@ elab_rules : command
   ArrayLib.mixed_full_merge_to_mixed_full,
   ArrayLib.undef_full_merge_to_undef_full,
   ArrayLib.full_shape_merge_to_full_shape
-] => 2966188296363905218
+] => 3465089426545050392
 
 #check ArrayLibCoreSig
 #check ArrayLibCoreSig.canonical

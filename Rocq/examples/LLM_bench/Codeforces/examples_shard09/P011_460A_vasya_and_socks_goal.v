@@ -6,202 +6,214 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (2 <= m_pre)) (PreH4 : (m_pre <= 100)),
+forall (n: Z) (m: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100)),
   ((( &( "days" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (2 <= m_pre)) (PreH4 : (m_pre <= 100)) (PreH5 : (0 <= days)) (PreH6 : (days <= 200)) (PreH7 : (0 <= n)) (PreH8 : (n <= 100)) (PreH9 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH10 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100)) (PreH5 : (0 <= days)) (PreH6 : (days <= 200)) (PreH7 : (0 <= n_2)) (PreH8 : (n_2 <= 100)) (PreH9 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH10 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "n" ) )) # Int  |-> n_2)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n > 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "n" ) )) # Int  |-> n_2)
 |--
   “ ((days + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (days + 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n > 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "days" ) )) # Int  |-> (days + 1 ))
-  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "n" ) )) # Int  |-> n_2)
 |--
-  “ ((n - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n - 1 )) ”
+  “ ((n_2 - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n_2 - 1 )) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n > 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "days" ) )) # Int  |-> (days + 1 ))
-  **  ((( &( "n" ) )) # Int  |-> (n - 1 ))
+  **  ((( &( "n" ) )) # Int  |-> (n_2 - 1 ))
 |--
-  “ (((days + 1 ) <> (INT_MIN)) \/ (m_pre <> (-1))) ”
-  &&  “ (m_pre <> 0) ”
+  “ (((days + 1 ) <> (INT_MIN)) \/ (m <> (-1))) ”
+  &&  “ (m <> 0) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n > 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "days" ) )) # Int  |-> (days + 1 ))
-  **  ((( &( "n" ) )) # Int  |-> (n - 1 ))
+  **  ((( &( "n" ) )) # Int  |-> (n_2 - 1 ))
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) = 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((( &( "m" ) )) # Int  |-> m_pre)
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "days" ) )) # Int  |-> (days + 1 ))
-  **  ((( &( "n" ) )) # Int  |-> (n - 1 ))
+  **  ((( &( "n" ) )) # Int  |-> (n_2 - 1 ))
 |--
-  “ (((n - 1 ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((n - 1 ) + 1 )) ”
+  “ (((n_2 - 1 ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((n_2 - 1 ) + 1 )) ”
 .
 
 Definition solver_entail_wit_1 :=
 (
-forall (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (2 <= m_pre)) (PreH4 : (m_pre <= 100)),
+forall (n: Z) (m: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100)),
   TT && emp 
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (2 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (2 <= m) ”
+  &&  “ (m <= 100) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 200) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = ((n_pre + (0 ÷ m_pre ) ) - 0 )) ”
-  &&  “ forall (d: Z), (((1 <= d) /\ (d <= 0)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0)) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((n + (0 ÷ m ) ) - 0 )) ”
+  &&  “ forall (d : Z), (((1 <= d) /\ (d <= 0)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0)) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (2 <= m_pre)) (PreH4 : (m_pre <= 100)),
+forall (n: Z) (m: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100)),
   TT && emp 
 |--
-  “ forall (d: Z), (((1 <= d) /\ (d <= 0)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0)) ”
-  &&  “ (n_pre = ((n_pre + (0 ÷ m_pre ) ) - 0 )) ”
+  “ forall (d : Z), (((1 <= d) /\ (d <= 0)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0)) ”
+  &&  “ (n = ((n + (0 ÷ m ) ) - 0 )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (2 <= m_pre)) (PreH4 : (m_pre <= 100)),
-  forall (d: Z), (((1 <= d) /\ (d <= 0)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))
+forall (n: Z) (m: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100)),
+  forall (d : Z), (((1 <= d) /\ (d <= 0)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (n_pre: Z) (m_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : (2 <= m_pre)) (PreH4 : (m_pre <= 100)),
-  (n_pre = ((n_pre + (0 ÷ m_pre ) ) - 0 ))
+forall (n: Z) (m: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100)),
+  (n = ((n + (0 ÷ m ) ) - 0 ))
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) = 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   TT && emp 
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (2 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (2 <= m) ”
+  &&  “ (m <= 100) ”
   &&  “ (0 <= (days + 1 )) ”
   &&  “ ((days + 1 ) <= 200) ”
-  &&  “ (0 <= ((n - 1 ) + 1 )) ”
-  &&  “ (((n - 1 ) + 1 ) <= 100) ”
-  &&  “ (((n - 1 ) + 1 ) = ((n_pre + ((days + 1 ) ÷ m_pre ) ) - (days + 1 ) )) ”
-  &&  “ forall (d: Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0)) ”
+  &&  “ (0 <= ((n_2 - 1 ) + 1 )) ”
+  &&  “ (((n_2 - 1 ) + 1 ) <= 100) ”
+  &&  “ (((n_2 - 1 ) + 1 ) = ((n + ((days + 1 ) ÷ m ) ) - (days + 1 ) )) ”
+  &&  “ forall (d : Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0)) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) = 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   TT && emp 
 |--
-  “ (((((n_pre + (days ÷ m_pre ) ) - days ) - 1 ) + 1 ) = ((n_pre + ((days + 1 ) ÷ m_pre ) ) - (days + 1 ) )) ”
+  “ forall (d : Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0)) ”
+  &&  “ (((((n + (days ÷ m ) ) - days ) - 1 ) + 1 ) = ((n + ((days + 1 ) ÷ m ) ) - (days + 1 ) )) ”
   &&  “ ((days + 1 ) <= 200) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) = 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  (((((n_pre + (days ÷ m_pre ) ) - days ) - 1 ) + 1 ) = ((n_pre + ((days + 1 ) ÷ m_pre ) ) - (days + 1 ) ))
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  forall (d : Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))
 .
 
 Definition solver_entail_wit_2_1_split_goal_2 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) = 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  (((((n + (days ÷ m ) ) - days ) - 1 ) + 1 ) = ((n + ((days + 1 ) ÷ m ) ) - (days + 1 ) ))
+.
+
+Definition solver_entail_wit_2_1_split_goal_3 :=
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   ((days + 1 ) <= 200)
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) <> 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) <> 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   TT && emp 
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (2 <= m_pre) ”
-  &&  “ (m_pre <= 100) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (2 <= m) ”
+  &&  “ (m <= 100) ”
   &&  “ (0 <= (days + 1 )) ”
   &&  “ ((days + 1 ) <= 200) ”
-  &&  “ (0 <= (n - 1 )) ”
-  &&  “ ((n - 1 ) <= 100) ”
-  &&  “ ((n - 1 ) = ((n_pre + ((days + 1 ) ÷ m_pre ) ) - (days + 1 ) )) ”
-  &&  “ forall (d: Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0)) ”
+  &&  “ (0 <= (n_2 - 1 )) ”
+  &&  “ ((n_2 - 1 ) <= 100) ”
+  &&  “ ((n_2 - 1 ) = ((n + ((days + 1 ) ÷ m ) ) - (days + 1 ) )) ”
+  &&  “ forall (d : Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0)) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) <> 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) <> 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   TT && emp 
 |--
-  “ ((((n_pre + (days ÷ m_pre ) ) - days ) - 1 ) = ((n_pre + ((days + 1 ) ÷ m_pre ) ) - (days + 1 ) )) ”
+  “ forall (d : Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0)) ”
+  &&  “ ((((n + (days ÷ m ) ) - days ) - 1 ) = ((n + ((days + 1 ) ÷ m ) ) - (days + 1 ) )) ”
   &&  “ ((days + 1 ) <= 200) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) <> 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  ((((n_pre + (days ÷ m_pre ) ) - days ) - 1 ) = ((n_pre + ((days + 1 ) ÷ m_pre ) ) - (days + 1 ) ))
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) <> 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  forall (d : Z), (((1 <= d) /\ (d <= (days + 1 ))) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))
 .
 
 Definition solver_entail_wit_2_2_split_goal_2 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (((days + 1 ) % ( m_pre ) ) <> 0)) (PreH2 : (n > 0)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (2 <= m_pre)) (PreH6 : (m_pre <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n)) (PreH10 : (n <= 100)) (PreH11 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH12 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) <> 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  ((((n + (days ÷ m ) ) - days ) - 1 ) = ((n + ((days + 1 ) ÷ m ) ) - (days + 1 ) ))
+.
+
+Definition solver_entail_wit_2_2_split_goal_3 :=
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (((days + 1 ) % ( m ) ) <> 0)) (PreH2 : (n_2 > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : (0 <= days)) (PreH8 : (days <= 200)) (PreH9 : (0 <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH12 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   ((days + 1 ) <= 200)
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n <= 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 <= 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   TT && emp 
 |--
-  “ (Spec n_pre m_pre days ) ”
+  “ (Spec n m days ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n <= 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 <= 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
   TT && emp 
 |--
-  “ (Spec n_pre m_pre days ) ”
+  “ (Spec n m days ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (m_pre: Z) (n: Z) (days: Z) (PreH1 : (n <= 0)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (2 <= m_pre)) (PreH5 : (m_pre <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (n = ((n_pre + (days ÷ m_pre ) ) - days ))) (PreH11 : forall (d: Z), (((1 <= d) /\ (d <= days)) -> (((n_pre + ((d - 1 ) ÷ m_pre ) ) - (d - 1 ) ) > 0))),
-  (Spec n_pre m_pre days )
+forall (n: Z) (m: Z) (days: Z) (n_2: Z)  (PreH1 : (n_2 <= 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : (0 <= days)) (PreH7 : (days <= 200)) (PreH8 : (0 <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (days ÷ m ) ) - days ))) (PreH11 : forall (d : Z), (((1 <= d) /\ (d <= days)) -> (((n + ((d - 1 ) ÷ m ) ) - (d - 1 ) ) > 0))),
+  (Spec n m days )
 .
 
 Module Type VC_Correct.

@@ -20,13 +20,13 @@ Proof.
   split_pure_spatial.
   - cancel.
   - split_pure_and_solve.
-    sep_apply_left (sll_not_zero' x_pre l1_low_level_spec PreH1).
+    sep_apply_left (sll_not_zero' x l1 PreH1).
     Intros.
     unfold list_append_raw_M in PreH2 at 1.
     prog_nf in PreH2.
     unfold list_append_raw_M_before in PreH2 at 1.
     prog_nf in PreH2.
-    destruct l1_low_level_spec; [contradiction|].
+    destruct l1; [contradiction|].
     prog_nf in PreH2.
     unfold list_append_raw_M_normal in PreH2 at 1.
     prog_nf in PreH2.
@@ -39,13 +39,13 @@ Lemma proof_of_list_append_raw_return_wit_1 : list_append_raw_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists (l2 ++ v :: l2_low_level_spec).
+  Exists (l2_2 ++ v :: l2).
   split_pure_spatial.
-  - sep_apply_right (sllseg_sll x_pre retval l2 (v :: l2_low_level_spec)).
+  - sep_apply_right (sllseg_sll x retval l2_2 (v :: l2)).
     simpl.
-    Exists y_pre.
+    Exists y.
     split_pure_spatial.
-    + cancel (&(retval # "list" ->ₛ "next") # Ptr |-> y_pre).
+    + cancel (&(retval # "list" ->ₛ "next") # Ptr |-> y).
       cancel (&(retval # "list" ->ₛ "data") # Int |-> v).
       cancel.
     + dump_pre_spatial. exact PreH2.
@@ -59,8 +59,8 @@ Lemma proof_of_list_append_raw_return_wit_2 : list_append_raw_return_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  destruct l1_low_level_spec as [| a l1_low_level_spec].
-  - Exists l2_low_level_spec.
+  destruct l1 as [| a l1].
+  - Exists l2.
     split_pure_spatial.
     + simpl.
       cancel.
@@ -74,12 +74,12 @@ Proof.
       prog_nf in PreH2.
       dump_pre_spatial.
       exact PreH2.
-  - Exists l2_low_level_spec.
+  - Exists l2.
     split_pure_spatial.
-    + simpl. Intros y.
+    + simpl. Intros local_y.
       exfalso; apply H; reflexivity.
     + split_pure_and_solve.
-      simpl. Intros y.
+      simpl. Intros local_y.
       exfalso; apply H; reflexivity.
 Qed.
 
@@ -87,16 +87,16 @@ Lemma proof_of_list_append_raw_low_level_spec_entail_high_level_spec : list_appe
 Proof.
   LLM_pre_process ltac:(int_auto).
   Exists (MonadErr.nrm
-    (list_append_raw_M l1_high_level_spec l2_high_level_spec) tt).
-  Exists l1_high_level_spec.
-  Exists l2_high_level_spec.
+    (list_append_raw_M l1 l2) tt).
+  Exists l1.
+  Exists l2.
   apply sepcon_cancel_end.
   - split_pure_spatial.
     + cancel.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
       destruct (list_append_raw_M_Hoare
-        l1_high_level_spec l2_high_level_spec) as [_ Herr].
+        l1 l2) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact I | exact Herr0].
   - Intros_r retval.
@@ -105,10 +105,10 @@ Proof.
     Intros l3.
     destruct (@Hoare_safeexec_compose unit (list Z)
                 ATrue
-                (list_append_raw_M l1_high_level_spec l2_high_level_spec)
-                (fun r _ => r = app l1_high_level_spec l2_high_level_spec)
+                (list_append_raw_M l1 l2)
+                (fun r _ => r = app l1 l2)
                 (list_append_raw_M_Hoare
-                  l1_high_level_spec l2_high_level_spec)
+                  l1 l2)
                 ATrue l3 tt H I) as [sigma' [Hret _]].
     subst l3.
     cancel.

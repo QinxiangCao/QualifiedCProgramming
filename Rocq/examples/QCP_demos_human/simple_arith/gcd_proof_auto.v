@@ -12,9 +12,6 @@ Proof. Admitted.
 Lemma proof_of_gcd_entail_wit_1 : gcd_entail_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_gcd_partial_solve_wit_1_pure : gcd_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_gcd_partial_solve_wit_1 : gcd_partial_solve_wit_1.
 Proof. Admitted.
 

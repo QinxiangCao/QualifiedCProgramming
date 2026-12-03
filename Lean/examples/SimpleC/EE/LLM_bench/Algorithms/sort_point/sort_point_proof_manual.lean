@@ -15,7 +15,7 @@ open SimpleC.SL.SeparationLogic
 open sort_point_goal sort_point_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem coord_product (x y : Int) (hx : -20000 ≤ x ∧ x ≤ 20000) (hy : -20000 ≤ y ∧ y ≤ 20000) :
     -400000000 ≤ x*y ∧ x*y ≤ 400000000 := by
@@ -1585,7 +1585,7 @@ theorem proof_of_cmp_polar_values_return_wit_50 : cmp_polar_values_return_wit_50
 
 theorem proof_of_swap_points_return_wit_1 : swap_points_return_wit_1 := by
   right
-  intro pts_l flat n_pre i_pre j_pre current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12
+  intro flat pts_l n_pre i_pre j_pre current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12
   have PreH1 : ((0 : Int) <= i_pre) := current_PreH1
   have PreH2 : (i_pre < n_pre) := current_PreH2
   have PreH3 : ((0 : Int) <= j_pre) := current_PreH3
@@ -1609,7 +1609,7 @@ theorem proof_of_swap_points_return_wit_1 : swap_points_return_wit_1 := by
 
 theorem proof_of_partition_points_entail_wit_1 : partition_points_entail_wit_1 := by
   right
-  intro pts_l flat n_pre low_pre high_pre gx_pre gy_pre current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11
+  intro flat pts_l n_pre low_pre high_pre gx_pre gy_pre current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11
   have tail_current_PreH8 := (coords_map_tail _ _ current_PreH8)
   have tail_current_PreH9 := (coords_map_tail _ _ current_PreH9)
   have tail_current_PreH10 := (coords_map_tail _ _ current_PreH10)
@@ -1623,7 +1623,6 @@ theorem proof_of_partition_points_entail_wit_1 : partition_points_entail_wit_1 :
   have PreH7 : (FlatPoints flat pts_l) := current_PreH7
   have PreH8 : (PointCoordsBound ((mk_point (gx_pre) (gy_pre)) :: pts_l)) := by first | apply coords_from_maps <;> assumption | apply coords_tail_from_maps <;> assumption | (apply coords_permutation_from_maps <;> assumption) | (apply coords_cons_permutation_from_maps <;> assumption) | (apply coords_cons_from_maps <;> first | assumption | (constructor <;> unfold CoordInBounds <;> simp only [point_x, point_y, mk_point] <;> omega))
   have hp := flat_points_lookup_point flat pts_l high_pre (by omega) PreH7
-  Exists pts_l
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -1643,8 +1642,8 @@ theorem proof_of_partition_points_entail_wit_1 : partition_points_entail_wit_1 :
       | exact bound_tail _ _ PreH8
 
 theorem proof_of_partition_points_entail_wit_2_1 : partition_points_entail_wit_2_1 := by
-  right
-  intro pts_l n_pre low_pre high_pre gx_pre gy_pre pivot_x pivot_y j i retval flat_cur_2 pts_cur_2 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26
+  left
+  intro pts_l coords_pre n_pre low_pre high_pre gx_pre gy_pre flat_cur_2 pts_cur_2 i j pivot_y pivot_x retval current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26
   have tail_current_PreH22 := (coords_map_tail _ _ current_PreH22)
   have tail_current_PreH23 := (coords_map_tail _ _ current_PreH23)
   have tail_current_PreH24 := (coords_map_tail _ _ current_PreH24)
@@ -1693,7 +1692,7 @@ theorem proof_of_partition_points_entail_wit_2_1 : partition_points_entail_wit_2
         exact PreH23.2.2.2.2 (i+1) (by omega)
       · rw [Znth_point_swap_points_other _ _ _ _ _ hi hj (by omega) (by omega) he]
         exact PreH23.2.2.2.2 k (by omega)
-  Exists (point_swap_points pts_cur_2 (i+1) j)
+  Exists (point_swap_flat flat_cur_2 (i+1) j) (point_swap_points pts_cur_2 (i+1) j)
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -1712,8 +1711,8 @@ theorem proof_of_partition_points_entail_wit_2_1 : partition_points_entail_wit_2
         | exact coords_bound_cons _ _ (bound_head _ _ PreH22) PreH3
 
 theorem proof_of_partition_points_entail_wit_2_2 : partition_points_entail_wit_2_2 := by
-  right
-  intro pts_l n_pre low_pre high_pre gx_pre gy_pre pivot_x pivot_y j i retval flat_cur_2 pts_cur_2 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24
+  left
+  intro pts_l coords_pre n_pre low_pre high_pre gx_pre gy_pre flat_cur_2 pts_cur_2 i j pivot_y pivot_x retval current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24
   have tail_current_PreH20 := (coords_map_tail _ _ current_PreH20)
   have tail_current_PreH21 := (coords_map_tail _ _ current_PreH21)
   have tail_current_PreH22 := (coords_map_tail _ _ current_PreH22)
@@ -1749,7 +1748,7 @@ theorem proof_of_partition_points_entail_wit_2_2 : partition_points_entail_wit_2
     by_cases he : k = j
     · subst k; exact hlt
     · exact PreH20.2.2.2.2 k (by omega)
-  Exists pts_cur_2
+  Exists flat_cur_2 pts_cur_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -1757,7 +1756,7 @@ theorem proof_of_partition_points_entail_wit_2_2 : partition_points_entail_wit_2
 
 theorem proof_of_partition_points_return_wit_1 : partition_points_return_wit_1 := by
   right
-  intro pts_l n_pre low_pre high_pre gx_pre gy_pre pivot_x pivot_y j i flat_cur pts_cur current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24
+  intro pts_l n_pre low_pre high_pre gx_pre gy_pre flat_cur pts_cur i j pivot_y pivot_x current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24
   have tail_current_PreH20 := (coords_map_tail _ _ current_PreH20)
   have tail_current_PreH21 := (coords_map_tail _ _ current_PreH21)
   have tail_current_PreH22 := (coords_map_tail _ _ current_PreH22)
@@ -1805,7 +1804,7 @@ theorem proof_of_partition_points_return_wit_1 : partition_points_return_wit_1 :
 
 theorem proof_of_partition_points_partial_solve_wit_5_pure : partition_points_partial_solve_wit_5_pure := by
   right
-  intro pts_l coords_pre n_pre low_pre high_pre gx_pre gy_pre flat_cur pivot_x pivot_y pts_cur j i current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38 current_PreH39 current_PreH40 current_PreH41 current_PreH42 current_PreH43 current_PreH44
+  intro pts_l coords_pre n_pre low_pre high_pre gx_pre gy_pre flat_cur pts_cur i j pivot_y pivot_x current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38 current_PreH39 current_PreH40 current_PreH41 current_PreH42 current_PreH43 current_PreH44
   have tail_current_PreH40 := (coords_map_tail _ _ current_PreH40)
   have tail_current_PreH41 := (coords_map_tail _ _ current_PreH41)
   have tail_current_PreH42 := (coords_map_tail _ _ current_PreH42)
@@ -1903,7 +1902,7 @@ theorem proof_of_quicksort_points_range_return_wit_4 : quicksort_points_range_re
 
 theorem proof_of_quicksort_points_range_return_wit_3 : quicksort_points_range_return_wit_3 := by
   right
-  intro flat n_pre left_pre right_pre gx_pre gy_pre pts_l flat_out_2 pts_out_2 retval flat_out_3 pts_out_3 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29
+  intro flat n_pre left_pre right_pre gx_pre gy_pre pts_l retval flat_out_2 pts_out_2 flat_out_3 pts_out_3 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29
   have tail_current_PreH26 := (coords_map_tail _ _ current_PreH26)
   have tail_current_PreH27 := (coords_map_tail _ _ current_PreH27)
   have tail_current_PreH28 := (coords_map_tail _ _ current_PreH28)
@@ -1948,7 +1947,7 @@ theorem proof_of_quicksort_points_range_return_wit_3 : quicksort_points_range_re
 
 theorem proof_of_quicksort_points_range_return_wit_1 : quicksort_points_range_return_wit_1 := by
   right
-  intro flat n_pre left_pre right_pre gx_pre gy_pre pts_l flat_out_2 pts_out_2 retval flat_out_3 pts_out_3 flat_out_4 pts_out_4 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31
+  intro flat n_pre left_pre right_pre gx_pre gy_pre pts_l retval flat_out_2 pts_out_2 flat_out_3 pts_out_3 flat_out_4 pts_out_4 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31
   have tail_current_PreH28 := (coords_map_tail _ _ current_PreH28)
   have tail_current_PreH29 := (coords_map_tail _ _ current_PreH29)
   have tail_current_PreH30 := (coords_map_tail _ _ current_PreH30)
@@ -2005,7 +2004,7 @@ theorem proof_of_quicksort_points_range_return_wit_1 : quicksort_points_range_re
 
 theorem proof_of_quicksort_points_range_return_wit_2 : quicksort_points_range_return_wit_2 := by
   right
-  intro flat n_pre left_pre right_pre gx_pre gy_pre pts_l flat_out_2 pts_out_2 retval flat_out_3 pts_out_3 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29
+  intro flat n_pre left_pre right_pre gx_pre gy_pre pts_l retval flat_out_2 pts_out_2 flat_out_3 pts_out_3 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29
   have tail_current_PreH26 := (coords_map_tail _ _ current_PreH26)
   have tail_current_PreH27 := (coords_map_tail _ _ current_PreH27)
   have tail_current_PreH28 := (coords_map_tail _ _ current_PreH28)
@@ -2050,7 +2049,7 @@ theorem proof_of_quicksort_points_range_return_wit_2 : quicksort_points_range_re
 
 theorem proof_of_quicksort_points_range_partial_solve_wit_2_pure : quicksort_points_range_partial_solve_wit_2_pure := by
   right
-  intro flat coords_pre n_pre left_pre right_pre gx_pre gy_pre pts_l flat_out pts_out retval current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38
+  intro flat coords_pre n_pre left_pre right_pre gx_pre gy_pre pts_l retval flat_out pts_out current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38
   have tail_current_PreH35 := (coords_map_tail _ _ current_PreH35)
   have tail_current_PreH36 := (coords_map_tail _ _ current_PreH36)
   have tail_current_PreH37 := (coords_map_tail _ _ current_PreH37)
@@ -2092,7 +2091,7 @@ theorem proof_of_quicksort_points_range_partial_solve_wit_2_pure : quicksort_poi
 
 theorem proof_of_quicksort_points_range_partial_solve_wit_3_pure : quicksort_points_range_partial_solve_wit_3_pure := by
   right
-  intro flat coords_pre n_pre left_pre right_pre gx_pre gy_pre pts_l flat_out_2 pts_out retval flat_out pts_out_2 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38 current_PreH39 current_PreH40 current_PreH41
+  intro flat coords_pre n_pre left_pre right_pre gx_pre gy_pre pts_l retval flat_out_2 pts_out flat_out pts_out_2 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38 current_PreH39 current_PreH40 current_PreH41
   have tail_current_PreH38 := (coords_map_tail _ _ current_PreH38)
   have tail_current_PreH39 := (coords_map_tail _ _ current_PreH39)
   have tail_current_PreH40 := (coords_map_tail _ _ current_PreH40)
@@ -2139,7 +2138,7 @@ theorem proof_of_quicksort_points_range_partial_solve_wit_3_pure : quicksort_poi
 
 theorem proof_of_quicksort_points_range_partial_solve_wit_4_pure : quicksort_points_range_partial_solve_wit_4_pure := by
   right
-  intro flat coords_pre n_pre left_pre right_pre gx_pre gy_pre pts_l flat_out pts_out retval current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38 current_PreH39
+  intro flat coords_pre n_pre left_pre right_pre gx_pre gy_pre pts_l retval flat_out pts_out current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14 current_PreH15 current_PreH16 current_PreH17 current_PreH18 current_PreH19 current_PreH20 current_PreH21 current_PreH22 current_PreH23 current_PreH24 current_PreH25 current_PreH26 current_PreH27 current_PreH28 current_PreH29 current_PreH30 current_PreH31 current_PreH32 current_PreH33 current_PreH34 current_PreH35 current_PreH36 current_PreH37 current_PreH38 current_PreH39
   have tail_current_PreH36 := (coords_map_tail _ _ current_PreH36)
   have tail_current_PreH37 := (coords_map_tail _ _ current_PreH37)
   have tail_current_PreH38 := (coords_map_tail _ _ current_PreH38)
@@ -2182,7 +2181,7 @@ theorem proof_of_quicksort_points_range_partial_solve_wit_4_pure : quicksort_poi
 
 theorem proof_of_sort_return_wit_1 : sort_return_wit_1 := by
   right
-  intro gy gx pts_l flat n_pre flat_out_2 pts_out_2 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10
+  intro flat pts_l gx gy n_pre flat_out_2 pts_out_2 current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10
   have tail_current_PreH7 := (coords_map_tail _ _ current_PreH7)
   have tail_current_PreH8 := (coords_map_tail _ _ current_PreH8)
   have tail_current_PreH9 := (coords_map_tail _ _ current_PreH9)
@@ -2207,7 +2206,7 @@ theorem proof_of_sort_return_wit_1 : sort_return_wit_1 := by
 
 theorem proof_of_sort_partial_solve_wit_1_pure : sort_partial_solve_wit_1_pure := by
   right
-  intro gy gx pts_l flat pts_pre n_pre current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14
+  intro flat pts_l gx gy pts_pre n_pre current_PreH1 current_PreH2 current_PreH3 current_PreH4 current_PreH5 current_PreH6 current_PreH7 current_PreH8 current_PreH9 current_PreH10 current_PreH11 current_PreH12 current_PreH13 current_PreH14
   have tail_current_PreH11 := (coords_map_tail _ _ current_PreH11)
   have tail_current_PreH12 := (coords_map_tail _ _ current_PreH12)
   have tail_current_PreH13 := (coords_map_tail _ _ current_PreH13)

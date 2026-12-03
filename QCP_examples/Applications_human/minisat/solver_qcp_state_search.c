@@ -1807,26 +1807,26 @@ static lbool solver_search(solver* s, int nof_conflicts, int nof_learnts)
                       solver_model_copy_frame_at(
                         s, Mselected, levels, search_wl)
                     which implies exists (Mdone : msolver)
-                                         (model_words : list Z),
+                                         (model_words_done : list Z),
                       ms_cap(Mdone) == ms_cap(M) &&
                       solver_search_reuse(M, Mdone) &&
                       model_copy_finish(
                         n, F, A_arr, A_inst, Mselected,
-                        model_words, Mdone) &&
+                        model_words_done, Mdone) &&
                       solver_rep_assigns_levels_at(
                         s, Mdone, values, levels, search_wl) *
                       has_permission(&i)
                  */
-                /*@ Given Mdone model_words */
+                /*@ Given Mdone model_words_done */
                 /*@ model_copy_finish(
                       n, F, A_arr, A_inst, Mselected,
-                      model_words, Mdone) &&
+                      model_words_done, Mdone) &&
                       solver_rep_assigns_levels_at(
                         s, Mdone, values, levels, search_wl)
                     which implies
                       model_copy_finish(
                         n, F, A_arr, A_inst, Mselected,
-                        model_words, Mdone) &&
+                        model_words_done, Mdone) &&
                       store(&(s->root_level), int,
                         ms_root_level(Mdone)) *
                       Veci::rep(&(s->trail_lim),
@@ -1836,7 +1836,7 @@ static lbool solver_search(solver* s, int nof_conflicts, int nof_learnts)
                  */
                 /*@ model_copy_finish(
                       n, F, A_arr, A_inst, Mselected,
-                      model_words, Mdone) &&
+                      model_words_done, Mdone) &&
                       store(&(s->root_level), int,
                         ms_root_level(Mdone)) *
                       Veci::rep(&(s->trail_lim),
@@ -1845,7 +1845,7 @@ static lbool solver_search(solver* s, int nof_conflicts, int nof_learnts)
                     which implies
                       model_copy_finish(
                         n, F, A_arr, A_inst, Mselected,
-                        model_words, Mdone) &&
+                        model_words_done, Mdone) &&
                       solver_cancel_pre(
                         s, ms_root_level(Mdone), Mdone, search_wl) *
                       solver_levels_slice_at(s, Mdone, levels)
@@ -1857,7 +1857,7 @@ static lbool solver_search(solver* s, int nof_conflicts, int nof_learnts)
                       solver_search_reuse(M, Mselected) &&
           model_copy_finish(
                       n, F, A_arr, A_inst, Mselected,
-                      model_words, Mdone) &&
+                      model_words_done, Mdone) &&
                       solver_cancel_post(
                       s, ms_root_level(Mdone), Mdone, search_wl) *
                       solver_levels_slice_at(s, Mdone, levels) *

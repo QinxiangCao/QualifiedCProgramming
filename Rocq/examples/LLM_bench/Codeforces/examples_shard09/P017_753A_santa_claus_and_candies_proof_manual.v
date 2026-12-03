@@ -114,13 +114,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (i = k) as Hi by lia. subst i.
   Exists (replace_Znth (k - 1)
-    (Znth (k - 1) written 0 + (n_pre - used)) written).
+    (Znth (k - 1) written 0 + (n - used)) written).
   split_pure_spatial.
   - replace (k - 1 - 0) with (k - 1) by lia.
     cancel.
   - pose proof
       (greedy_candy_plan_spec__greedy_finalization
-        n_pre k used written ltac:(lia) PreH6 PreH8 PreH9 PreH12)
+        n k used written ltac:(lia) PreH6 PreH8 PreH9 PreH12)
       as [Hplan Hspec].
     split_pures; dump_pre_spatial; auto.
 Qed.
@@ -128,12 +128,12 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists out_spec_2.
+  Exists out_spec.
   unfold GreedyCandyPlan in PreH9.
   destruct PreH9 as [Hlen _].
   split_pure_spatial.
   - rewrite Hlen.
-    cancel (IntArray.full out_pre k out_spec_2).
-    cancel (IntArray.undef_seg out_pre k n_pre).
+    cancel (IntArray.full out k out_spec).
+    cancel (IntArray.undef_seg out k n).
   - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.

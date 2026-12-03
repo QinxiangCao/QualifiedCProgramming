@@ -1,8 +1,13 @@
+/*@ Printing Lean Name insert := SimpleC.EE.QCP_demos_LLM.insert */
+/*@ Printing Lean Name increasing := SimpleC.EE.QCP_demos_LLM.increasing */
+/*@ Printing Lean Name strict_upperbound := SimpleC.EE.QCP_demos_LLM.strict_upperbound */
 
 
 #include "sll_def.h"
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.sll_insert_sort_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.sll_insert_sort_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
 /*@ Extern Coq (Permutation: list Z -> list Z -> Prop)
                (increasing: list Z -> Prop)

@@ -15,13 +15,9 @@ structure CArchSig : Type where
   ptr_align : Int
   addr_max_unsigned : Int
   ptr_size_pos : 0 < Int.ofNat ptr_size
-  ptr_size_32_or_64 : ptr_size = 4 ∨ ptr_size = 8
-  ptr_align_pos : 0 < ptr_align
-  ptr_aligned_aligned_4 :
-    ∀ x, Z.modulo x ptr_align = 0 → Z.modulo x 4 = 0
-  addr_max_unsigned_ge_7 : 7 ≤ addr_max_unsigned
-  ptr_size_fits_addr : Int.ofNat ptr_size - 1 ≤ addr_max_unsigned
-  int_max_fits_addr : Int.max_unsigned ≤ addr_max_unsigned
+  ptr_align_power_two : ∃ k : Nat, ptr_align = Z.pow 2 (Int.ofNat k)
+  addr_max_unsigned_nonneg : 0 ≤ addr_max_unsigned
+  addr_max_unsigned_fits_ptr : addr_max_unsigned < Z.pow 2 (8 * Int.ofNat ptr_size)
 
 namespace CArchSig
 
@@ -42,6 +38,20 @@ def valid_object (self : CArchSig) (p len align : Int) : Prop :=
 
 def valid_ptr_value (self : CArchSig) (v : Int) : Prop :=
   0 ≤ v ∧ v ≤ self.addr_max_unsigned
+
+theorem ptr_align_pos (self : CArchSig) : 0 < self.ptr_align := by
+  obtain ⟨k, hk⟩ := self.ptr_align_power_two
+  rw [hk]
+  exact Int.pow_pos (by decide)
+
+theorem valid_ptr_value_range (self : CArchSig) (v : Int)
+    (h : self.valid_ptr_value v) : 0 ≤ v ∧ v < Z.pow 2 self.ptr_width_Z :=
+  ⟨h.1, Int.lt_of_le_of_lt h.2 self.addr_max_unsigned_fits_ptr⟩
+
+theorem aligned_weaken (self : CArchSig) (a b p : Int)
+    (_ha : 0 < a) (_hb : 0 < b) (hab : a ∣ b)
+    (h : self.aligned b p) : self.aligned a p := by
+  exact Int.fmod_eq_zero_of_dvd (Int.dvd_trans hab (Int.dvd_of_fmod_eq_zero h))
 
 end CArchSig
 
@@ -90,12 +100,9 @@ def Arch32 : CArchSig where
   ptr_align := Arch32.ptr_align
   addr_max_unsigned := Arch32.addr_max_unsigned
   ptr_size_pos := Arch32.ptr_size_pos
-  ptr_size_32_or_64 := Arch32.ptr_size_32_or_64
-  ptr_align_pos := Arch32.ptr_align_pos
-  ptr_aligned_aligned_4 := Arch32.ptr_aligned_aligned_4
-  addr_max_unsigned_ge_7 := Arch32.addr_max_unsigned_ge_7
-  ptr_size_fits_addr := Arch32.ptr_size_fits_addr
-  int_max_fits_addr := Arch32.int_max_fits_addr
+  ptr_align_power_two := ⟨2, by decide⟩
+  addr_max_unsigned_nonneg := by decide
+  addr_max_unsigned_fits_ptr := by decide
 
 namespace Arch64
 
@@ -145,68 +152,9 @@ def Arch64 : CArchSig where
   ptr_align := Arch64.ptr_align
   addr_max_unsigned := Arch64.addr_max_unsigned
   ptr_size_pos := Arch64.ptr_size_pos
-  ptr_size_32_or_64 := Arch64.ptr_size_32_or_64
-  ptr_align_pos := Arch64.ptr_align_pos
-  ptr_aligned_aligned_4 := Arch64.ptr_aligned_aligned_4
-  addr_max_unsigned_ge_7 := Arch64.addr_max_unsigned_ge_7
-  ptr_size_fits_addr := Arch64.ptr_size_fits_addr
-  int_max_fits_addr := Arch64.int_max_fits_addr
-
-structure CEndianSig : Type where
-  bytes_eqm : (n : Nat) → Vector Int n → Vector Int n → Prop
-  n_bytes_to_Z : (n : Nat) → Vector Int n → Int
-  Z_to_n_bytes : Int → (length : Nat) → Vector Int length
-  merge_n_bytes : (n : Nat) → Vector Int n → Int → Prop
-  merge_short : Int → Int → Int → Prop
-  merge_int : Int → Int → Int → Int → Int → Prop
-  merge_int64 : Int → Int → Int → Int → Int → Int → Int → Int → Int → Prop
-  eqm_bytes_to_Z_eq :
-    ∀ n (v1 v2 : Vector Int n),
-      bytes_eqm n v1 v2 → n_bytes_to_Z n v1 = n_bytes_to_Z n v2
-  Z_to_n_bytes_to_Z :
-    ∀ length v,
-      n_bytes_to_Z length (Z_to_n_bytes v length) =
-        Z.modulo v (Z.pow 2 (8 * Int.ofNat length))
-  merge_n_bytes_self :
-    ∀ n (v : Vector Int n), merge_n_bytes n v (n_bytes_to_Z n v)
-  merge_byte_equiv_merge_n_bytes :
-    ∀ x y, Byte.eqm x y ↔ merge_n_bytes 1 #v[x] y
-  merge_short_equiv_merge_n_bytes :
-    ∀ x1 x2 y, merge_short x1 x2 y ↔ merge_n_bytes 2 #v[x1, x2] y
-  merge_int_equiv_merge_n_bytes :
-    ∀ x1 x2 x3 x4 y,
-      merge_int x1 x2 x3 x4 y ↔ merge_n_bytes 4 #v[x1, x2, x3, x4] y
-  merge_int64_equiv_merge_n_bytes :
-    ∀ x1 x2 x3 x4 x5 x6 x7 x8 y,
-      merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 y ↔
-        merge_n_bytes 8 #v[x1, x2, x3, x4, x5, x6, x7, x8] y
-  merge_short_eqm :
-    ∀ x1 x2 y1 y2 v,
-      Byte.eqm x1 y1 → Byte.eqm x2 y2 →
-      merge_short x1 x2 v → merge_short y1 y2 v
-  merge_int_eqm :
-    ∀ x1 x2 x3 x4 y1 y2 y3 y4 v,
-      Byte.eqm x1 y1 → Byte.eqm x2 y2 → Byte.eqm x3 y3 → Byte.eqm x4 y4 →
-      merge_int x1 x2 x3 x4 v → merge_int y1 y2 y3 y4 v
-  merge_int64_eqm :
-    ∀ x1 x2 x3 x4 x5 x6 x7 x8 y1 y2 y3 y4 y5 y6 y7 y8 v,
-      Byte.eqm x1 y1 → Byte.eqm x2 y2 → Byte.eqm x3 y3 → Byte.eqm x4 y4 →
-      Byte.eqm x5 y5 → Byte.eqm x6 y6 → Byte.eqm x7 y7 → Byte.eqm x8 y8 →
-      merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 v →
-      merge_int64 y1 y2 y3 y4 y5 y6 y7 y8 v
-  merge_short_value_eqm :
-    ∀ x1 x2 v v',
-      Z.modulo v (Z.pow 2 16) = Z.modulo v' (Z.pow 2 16) →
-      merge_short x1 x2 v → merge_short x1 x2 v'
-  merge_int_value_eqm :
-    ∀ x1 x2 x3 x4 v v',
-      Z.modulo v (Z.pow 2 32) = Z.modulo v' (Z.pow 2 32) →
-      merge_int x1 x2 x3 x4 v → merge_int x1 x2 x3 x4 v'
-  merge_int64_value_eqm :
-    ∀ x1 x2 x3 x4 x5 x6 x7 x8 v v',
-      Z.modulo v (Z.pow 2 64) = Z.modulo v' (Z.pow 2 64) →
-      merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 v →
-      merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 v'
+  ptr_align_power_two := ⟨3, by decide⟩
+  addr_max_unsigned_nonneg := by decide
+  addr_max_unsigned_fits_ptr := by decide
 
 def vector_cons {α : Type} {n : Nat}
     (x : α) (xs : Vector α n) : Vector α (n + 1) :=
@@ -273,13 +221,197 @@ private theorem byte_eqm_iff_mod_eq (x y : Int) :
       · exact Byte.eqm_refl2 _ _ h
       · exact Byte.eqm_sym y (Z.modulo y 256) (Zbits.eqmod_mod 256 y)
 
-namespace BigEndian
 
-def bytes_eqm : (n : Nat) → Vector Int n → Vector Int n → Prop
+def byte_vector_eqm : (n : Nat) → Vector Int n → Vector Int n → Prop
   | 0, _, _ => True
   | n + 1, v1, v2 =>
       Byte.eqm (vector_head v1) (vector_head v2) ∧
-        bytes_eqm n (vector_tail v1) (vector_tail v2)
+        byte_vector_eqm n (vector_tail v1) (vector_tail v2)
+
+structure CEndianSig : Type where
+  n_bytes_to_Z : (n : Nat) → Vector Int n → Int
+  Z_to_n_bytes : Int → (length : Nat) → Vector Int length
+  eqm_bytes_to_Z_eq : ∀ n (v1 v2 : Vector Int n),
+    byte_vector_eqm n v1 v2 → n_bytes_to_Z n v1 = n_bytes_to_Z n v2
+  Z_to_n_bytes_to_Z : ∀ length v,
+    n_bytes_to_Z length (Z_to_n_bytes v length) = Z.modulo v (Z.pow 2 (8 * Int.ofNat length))
+  n_bytes_to_Z_single : ∀ x, n_bytes_to_Z 1 #v[x] = Z.modulo x (Z.pow 2 8)
+
+namespace CEndianSig
+
+def bytes_eqm (_self : CEndianSig) := byte_vector_eqm
+
+def merge_n_bytes (self : CEndianSig) (n : Nat) (bytes : Vector Int n) (v : Int) : Prop :=
+  Z.modulo v (Z.pow 2 (8 * Int.ofNat n)) = self.n_bytes_to_Z n bytes
+
+theorem merge_n_bytes_eqm (self : CEndianSig) (n : Nat) (v1 v2 : Vector Int n) (x : Int)
+    (h : self.bytes_eqm n v1 v2) (hm : self.merge_n_bytes n v1 x) :
+    self.merge_n_bytes n v2 x := hm.trans (self.eqm_bytes_to_Z_eq n v1 v2 h)
+
+theorem merge_n_bytes_value_eqm (self : CEndianSig) (n : Nat) (bytes : Vector Int n) (v v' : Int)
+    (h : Z.modulo v (Z.pow 2 (8 * Int.ofNat n)) = Z.modulo v' (Z.pow 2 (8 * Int.ofNat n)))
+    (hm : self.merge_n_bytes n bytes v) : self.merge_n_bytes n bytes v' := h.symm.trans hm
+
+private def byte_vectors : (n : Nat) → List (Vector Int n)
+  | 0 => [#v[]]
+  | n + 1 => (List.range 256).flatMap fun b =>
+      (byte_vectors n).map (vector_cons (Int.ofNat b))
+
+private theorem byte_vectors_cover (n : Nat) (bytes : Vector Int n) :
+    ∃ canon, canon ∈ byte_vectors n ∧ byte_vector_eqm n bytes canon := by
+  induction n with
+  | zero => exact ⟨#v[], by simp [byte_vectors], trivial⟩
+  | succ n ih =>
+    obtain ⟨canon, hc, he⟩ := ih (vector_tail bytes)
+    let b := Z.modulo (vector_head bytes) 256
+    have hb0 : 0 ≤ b := Int.fmod_nonneg_of_pos _ (by decide)
+    have hb1 : b < 256 := Int.fmod_lt_of_pos _ (by decide)
+    have hb : Int.ofNat b.toNat = b := Int.toNat_of_nonneg hb0
+    refine ⟨vector_cons b canon, ?_, ?_⟩
+    · apply List.mem_flatMap.mpr
+      refine ⟨b.toNat, List.mem_range.mpr (by omega), ?_⟩
+      apply List.mem_map.mpr
+      exact ⟨canon, hc, by rw [hb]⟩
+    · simp only [byte_vector_eqm, vector_head_cons, vector_tail_cons]
+      exact ⟨Zbits.eqmod_mod 256 _, he⟩
+
+private theorem byte_vectors_length (n : Nat) :
+    (byte_vectors n).length = (Z.pow 2 (8 * Int.ofNat n)).toNat := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [byte_vectors, List.length_flatMap]
+    simp only [List.length_map, List.map_const', List.length_range, List.sum_replicate_nat, ih]
+    rw [pow_bytes_succ, Int.toNat_mul (by decide) (Int.le_of_lt (pow_bytes_pos n))]
+    rfl
+
+-- Equal finite cardinality turns the round-trip coverage into a range bound.
+private theorem reverse_subset {xs ys : List Int} (hd : xs.Nodup)
+    (hl : ys.length ≤ xs.length) (hs : xs ⊆ ys) : ys ⊆ xs := by
+  induction xs generalizing ys with
+  | nil =>
+    have hy : ys = [] := List.eq_nil_of_length_eq_zero (by simpa using hl)
+    simp [hy]
+  | cons a xs ih =>
+    obtain ⟨ha, hd⟩ := List.nodup_cons.mp hd
+    have hay : a ∈ ys := hs (by simp)
+    have hlen := List.length_erase_of_mem hay
+    have hsub : xs ⊆ ys.erase a := by
+      intro x hx
+      have hne : x ≠ a := by intro he; subst x; exact ha hx
+      exact (List.mem_erase_of_ne hne).mpr (hs (by simp [hx]))
+    have hr := ih hd (ys := ys.erase a) (by simp only [List.length_cons] at hl; omega) hsub
+    intro x hx
+    by_cases hxa : x = a
+    · simp [hxa]
+    · exact List.mem_cons.mpr (Or.inr (hr ((List.mem_erase_of_ne hxa).mpr hx)))
+
+theorem n_bytes_to_Z_range (self : CEndianSig) (n : Nat) (bytes : Vector Int n) :
+    0 ≤ self.n_bytes_to_Z n bytes ∧ self.n_bytes_to_Z n bytes < Z.pow 2 (8 * Int.ofNat n) := by
+  let modulus := Z.pow 2 (8 * Int.ofNat n)
+  have hp : 0 < modulus := pow_bytes_pos n
+  let residues := (List.range modulus.toNat).map Int.ofNat
+  let decoded := (byte_vectors n).map (self.n_bytes_to_Z n)
+  have hcover : residues ⊆ decoded := by
+    intro r hr
+    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hr
+    have hk := List.mem_range.mp hk
+    obtain ⟨canon, hc, he⟩ := byte_vectors_cover n (self.Z_to_n_bytes (Int.ofNat k) n)
+    apply List.mem_map.mpr
+    refine ⟨canon, hc, ?_⟩
+    rw [← self.eqm_bytes_to_Z_eq n _ _ he, self.Z_to_n_bytes_to_Z]
+    apply Int.fmod_eq_of_lt
+    · exact Int.ofNat_zero_le k
+    · change (k : Int) < modulus
+      omega
+  have hdup : residues.Nodup := List.Pairwise.map Int.ofNat (by
+    intro a b hab he
+    exact hab (Int.ofNat_inj.mp he)) List.nodup_range
+  have hlen : decoded.length ≤ residues.length := by
+    simp only [decoded, residues, List.length_map, List.length_range, byte_vectors_length]
+    exact Nat.le_refl _
+  obtain ⟨canon, hc, he⟩ := byte_vectors_cover n bytes
+  have hin : self.n_bytes_to_Z n bytes ∈ decoded :=
+    List.mem_map.mpr ⟨canon, hc, (self.eqm_bytes_to_Z_eq n _ _ he).symm⟩
+  have hr := reverse_subset hdup hlen hcover hin
+  obtain ⟨k, hk, he⟩ := List.mem_map.mp hr
+  have hk := List.mem_range.mp hk
+  change (k : Int) = self.n_bytes_to_Z n bytes at he
+  change 0 ≤ self.n_bytes_to_Z n bytes ∧ self.n_bytes_to_Z n bytes < modulus
+  omega
+
+theorem merge_n_bytes_self (self : CEndianSig) (n : Nat) (bytes : Vector Int n) :
+    self.merge_n_bytes n bytes (self.n_bytes_to_Z n bytes) :=
+  Int.fmod_eq_of_lt (self.n_bytes_to_Z_range n bytes).1 (self.n_bytes_to_Z_range n bytes).2
+
+theorem merge_byte_equiv_merge_n_bytes (self : CEndianSig) (x y : Int) :
+    Byte.eqm x y ↔ self.merge_n_bytes 1 #v[x] y := by
+  unfold merge_n_bytes
+  rw [self.n_bytes_to_Z_single, byte_eqm_iff_mod_eq]
+  exact eq_comm
+
+-- Compatibility names for clients being migrated to the generic byte interface.
+-- These are definitions and consequences, never additional implementation laws.
+def merge_short (self : CEndianSig) (a b v : Int) := self.merge_n_bytes 2 #v[a,b] v
+def merge_int (self : CEndianSig) (a b c d v : Int) := self.merge_n_bytes 4 #v[a,b,c,d] v
+def merge_int64 (self : CEndianSig) (a b c d e f g h v : Int) := self.merge_n_bytes 8 #v[a,b,c,d,e,f,g,h] v
+
+theorem merge_short_equiv_merge_n_bytes (self : CEndianSig) (a b v : Int) :
+    self.merge_short a b v ↔ self.merge_n_bytes 2 #v[a,b] v := Iff.rfl
+theorem merge_int_equiv_merge_n_bytes (self : CEndianSig) (a b c d v : Int) :
+    self.merge_int a b c d v ↔ self.merge_n_bytes 4 #v[a,b,c,d] v := Iff.rfl
+theorem merge_int64_equiv_merge_n_bytes (self : CEndianSig) (a b c d e f g h v : Int) :
+    self.merge_int64 a b c d e f g h v ↔ self.merge_n_bytes 8 #v[a,b,c,d,e,f,g,h] v := Iff.rfl
+
+theorem merge_short_eqm (self : CEndianSig) (x1 x2 y1 y2 v : Int)
+    (h1 : Byte.eqm x1 y1)
+    (h2 : Byte.eqm x2 y2)
+    (hm : self.merge_short x1 x2 v) : self.merge_short y1 y2 v := by
+  apply self.merge_n_bytes_eqm 2 #v[x1,x2] _ v _ hm
+  exact ⟨h1, h2, trivial⟩
+
+theorem merge_short_value_eqm (self : CEndianSig) (x1 x2 v v' : Int)
+    (h : Z.modulo v (Z.pow 2 16) = Z.modulo v' (Z.pow 2 16))
+    (hm : self.merge_short x1 x2 v) : self.merge_short x1 x2 v' :=
+  self.merge_n_bytes_value_eqm 2 _ v v' h hm
+
+theorem merge_int_eqm (self : CEndianSig) (x1 x2 x3 x4 y1 y2 y3 y4 v : Int)
+    (h1 : Byte.eqm x1 y1)
+    (h2 : Byte.eqm x2 y2)
+    (h3 : Byte.eqm x3 y3)
+    (h4 : Byte.eqm x4 y4)
+    (hm : self.merge_int x1 x2 x3 x4 v) : self.merge_int y1 y2 y3 y4 v := by
+  apply self.merge_n_bytes_eqm 4 #v[x1,x2,x3,x4] _ v _ hm
+  exact ⟨h1, h2, h3, h4, trivial⟩
+
+theorem merge_int_value_eqm (self : CEndianSig) (x1 x2 x3 x4 v v' : Int)
+    (h : Z.modulo v (Z.pow 2 32) = Z.modulo v' (Z.pow 2 32))
+    (hm : self.merge_int x1 x2 x3 x4 v) : self.merge_int x1 x2 x3 x4 v' :=
+  self.merge_n_bytes_value_eqm 4 _ v v' h hm
+
+theorem merge_int64_eqm (self : CEndianSig) (x1 x2 x3 x4 x5 x6 x7 x8 y1 y2 y3 y4 y5 y6 y7 y8 v : Int)
+    (h1 : Byte.eqm x1 y1)
+    (h2 : Byte.eqm x2 y2)
+    (h3 : Byte.eqm x3 y3)
+    (h4 : Byte.eqm x4 y4)
+    (h5 : Byte.eqm x5 y5)
+    (h6 : Byte.eqm x6 y6)
+    (h7 : Byte.eqm x7 y7)
+    (h8 : Byte.eqm x8 y8)
+    (hm : self.merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 v) : self.merge_int64 y1 y2 y3 y4 y5 y6 y7 y8 v := by
+  apply self.merge_n_bytes_eqm 8 #v[x1,x2,x3,x4,x5,x6,x7,x8] _ v _ hm
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, trivial⟩
+
+theorem merge_int64_value_eqm (self : CEndianSig) (x1 x2 x3 x4 x5 x6 x7 x8 v v' : Int)
+    (h : Z.modulo v (Z.pow 2 64) = Z.modulo v' (Z.pow 2 64))
+    (hm : self.merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 v) : self.merge_int64 x1 x2 x3 x4 x5 x6 x7 x8 v' :=
+  self.merge_n_bytes_value_eqm 8 _ v v' h hm
+
+end CEndianSig
+
+namespace BigEndian
+
+abbrev bytes_eqm := byte_vector_eqm
 
 def n_bytes_to_Z : (n : Nat) → Vector Int n → Int
   | 0, _ => 0
@@ -505,34 +637,17 @@ theorem merge_int64_value_eqm (x1 x2 x3 x4 x5 x6 x7 x8 v v' : Int)
 end BigEndian
 
 def BigEndian : CEndianSig where
-  bytes_eqm := BigEndian.bytes_eqm
   n_bytes_to_Z := BigEndian.n_bytes_to_Z
   Z_to_n_bytes := BigEndian.Z_to_n_bytes
-  merge_n_bytes := BigEndian.merge_n_bytes
-  merge_short := BigEndian.merge_short
-  merge_int := BigEndian.merge_int
-  merge_int64 := BigEndian.merge_int64
   eqm_bytes_to_Z_eq := BigEndian.eqm_bytes_to_Z_eq
   Z_to_n_bytes_to_Z := BigEndian.Z_to_n_bytes_to_Z
-  merge_n_bytes_self := BigEndian.merge_n_bytes_self
-  merge_byte_equiv_merge_n_bytes := BigEndian.merge_byte_equiv_merge_n_bytes
-  merge_short_equiv_merge_n_bytes := BigEndian.merge_short_equiv_merge_n_bytes
-  merge_int_equiv_merge_n_bytes := BigEndian.merge_int_equiv_merge_n_bytes
-  merge_int64_equiv_merge_n_bytes := BigEndian.merge_int64_equiv_merge_n_bytes
-  merge_short_eqm := BigEndian.merge_short_eqm
-  merge_int_eqm := BigEndian.merge_int_eqm
-  merge_int64_eqm := BigEndian.merge_int64_eqm
-  merge_short_value_eqm := BigEndian.merge_short_value_eqm
-  merge_int_value_eqm := BigEndian.merge_int_value_eqm
-  merge_int64_value_eqm := BigEndian.merge_int64_value_eqm
+  n_bytes_to_Z_single := by
+    intro x
+    simp [BigEndian.n_bytes_to_Z, vector_head, Z.pow]
 
 namespace LittleEndian
 
-def bytes_eqm : (n : Nat) → Vector Int n → Vector Int n → Prop
-  | 0, _, _ => True
-  | n + 1, v1, v2 =>
-      Byte.eqm (vector_head v1) (vector_head v2) ∧
-        bytes_eqm n (vector_tail v1) (vector_tail v2)
+abbrev bytes_eqm := byte_vector_eqm
 
 def n_bytes_to_Z : (n : Nat) → Vector Int n → Int
   | 0, _ => 0
@@ -762,25 +877,12 @@ theorem merge_int64_value_eqm (x1 x2 x3 x4 x5 x6 x7 x8 v v' : Int)
 end LittleEndian
 
 def LittleEndian : CEndianSig where
-  bytes_eqm := LittleEndian.bytes_eqm
   n_bytes_to_Z := LittleEndian.n_bytes_to_Z
   Z_to_n_bytes := LittleEndian.Z_to_n_bytes
-  merge_n_bytes := LittleEndian.merge_n_bytes
-  merge_short := LittleEndian.merge_short
-  merge_int := LittleEndian.merge_int
-  merge_int64 := LittleEndian.merge_int64
   eqm_bytes_to_Z_eq := LittleEndian.eqm_bytes_to_Z_eq
   Z_to_n_bytes_to_Z := LittleEndian.Z_to_n_bytes_to_Z
-  merge_n_bytes_self := LittleEndian.merge_n_bytes_self
-  merge_byte_equiv_merge_n_bytes := LittleEndian.merge_byte_equiv_merge_n_bytes
-  merge_short_equiv_merge_n_bytes := LittleEndian.merge_short_equiv_merge_n_bytes
-  merge_int_equiv_merge_n_bytes := LittleEndian.merge_int_equiv_merge_n_bytes
-  merge_int64_equiv_merge_n_bytes := LittleEndian.merge_int64_equiv_merge_n_bytes
-  merge_short_eqm := LittleEndian.merge_short_eqm
-  merge_int_eqm := LittleEndian.merge_int_eqm
-  merge_int64_eqm := LittleEndian.merge_int64_eqm
-  merge_short_value_eqm := LittleEndian.merge_short_value_eqm
-  merge_int_value_eqm := LittleEndian.merge_int_value_eqm
-  merge_int64_value_eqm := LittleEndian.merge_int64_value_eqm
+  n_bytes_to_Z_single := by
+    intro x
+    simp [LittleEndian.n_bytes_to_Z, vector_head, Z.pow]
 
 end SimpleC.SL.CArch

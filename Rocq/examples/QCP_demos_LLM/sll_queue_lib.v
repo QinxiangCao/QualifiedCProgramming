@@ -29,3 +29,21 @@ Definition store_queue (x: addr) (l: list Z): Assertion :=
     sllseg h t l **
     &(t # "list" ->ₛ "data") # Int |-> u **
     &(t # "list" ->ₛ "next") # Ptr |-> v.
+
+
+Lemma queue_segment_snoc__enqueue : forall (h t r: Z) (l: list Z) (x u v: Z),
+  t <> 0 -> r <> 0 ->
+  sllseg h t l **
+  &(t # "list" ->ₛ "data") # Int |-> x **
+  &(t # "list" ->ₛ "next") # Ptr |-> r **
+  &(r # "list" ->ₛ "data") # Int |-> u **
+  &(r # "list" ->ₛ "next") # Ptr |-> v |--
+  sllseg h r (l ++ [x]) **
+  &(r # "list" ->ₛ "data") # Int |-> u **
+  &(r # "list" ->ₛ "next") # Ptr |-> v.
+Proof.
+  intros h t r l x u v Ht Hr.
+  sep_apply (sllseg_len1 t x r Ht).
+  sep_apply (sllseg_sllseg h t r l [x]).
+  cancel.
+Qed.

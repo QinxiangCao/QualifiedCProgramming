@@ -35,7 +35,7 @@ Lemma proof_of_mpn_div_qr_2_invert_entail_wit_2_1_split_goal_1 :
   mpn_div_qr_2_invert_entail_wit_2_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (unsigned_Lastnbits_range (Z.shiftl d0_pre shift) 32 ltac:(lia))
+  pose proof (unsigned_Lastnbits_range (Z.shiftl d0 shift) 32 ltac:(lia))
     as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -46,7 +46,7 @@ Lemma proof_of_mpn_div_qr_2_invert_entail_wit_2_1_split_goal_2 :
   mpn_div_qr_2_invert_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (unsigned_Lastnbits_range (Z.shiftl d0_pre shift) 32 ltac:(lia))
+  pose proof (unsigned_Lastnbits_range (Z.shiftl d0 shift) 32 ltac:(lia))
     as Hrange.
   lia.
 Qed.
@@ -56,10 +56,10 @@ Lemma proof_of_mpn_div_qr_2_invert_entail_wit_2_1_split_goal_3 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (mpn_lshift_join_limb_bound
-    (unsigned_last_nbits (d1_pre * 2 ^ shift) 32)
-    d0_pre d1_pre shift ltac:(lia) ltac:(lia) ltac:(reflexivity)) as Hrange.
-  replace (unsigned_last_nbits (d1_pre * 2 ^ shift) 32)
-    with (unsigned_last_nbits (Z.shiftl d1_pre shift) 32) in Hrange.
+    (unsigned_last_nbits (d1 * 2 ^ shift) 32)
+    d0 d1 shift ltac:(lia) ltac:(lia) ltac:(reflexivity)) as Hrange.
+  replace (unsigned_last_nbits (d1 * 2 ^ shift) 32)
+    with (unsigned_last_nbits (Z.shiftl d1 shift) 32) in Hrange.
   2: { rewrite Z.shiftl_mul_pow2 by lia. reflexivity. }
   change UINT_MOD with 4294967296 in Hrange.
   change UINT_MAX with 4294967295.
@@ -70,16 +70,16 @@ Lemma proof_of_mpn_div_qr_2_invert_entail_wit_2_1_split_goal_4 :
   mpn_div_qr_2_invert_entail_wit_2_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hlow_bound: 0 <= d0_pre < UINT_MOD) by (unfold UINT_MOD; lia).
+  assert (Hlow_bound: 0 <= d0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hshift_bound: 1 <= shift < 32) by lia.
-  pose proof (mpn_lshift_lor_add d1_pre d0_pre shift Hlow_bound Hshift_bound)
+  pose proof (mpn_lshift_lor_add d1 d0 shift Hlow_bound Hshift_bound)
     as Hlor.
-  replace (unsigned_last_nbits (d1_pre * 2 ^ shift) 32)
-    with (unsigned_last_nbits (Z.shiftl d1_pre shift) 32) in Hlor.
+  replace (unsigned_last_nbits (d1 * 2 ^ shift) 32)
+    with (unsigned_last_nbits (Z.shiftl d1 shift) 32) in Hlor.
   2: { rewrite Z.shiftl_mul_pow2 by lia. reflexivity. }
   assert (Hd1bits:
-    unsigned_last_nbits (Z.shiftl d1_pre shift) 32 =
-      d1_pre * 2 ^ shift).
+    unsigned_last_nbits (Z.shiftl d1 shift) 32 =
+      d1 * 2 ^ shift).
   {
     rewrite Z.shiftl_mul_pow2 by lia.
     apply unsigned_last_nbits_eq.
@@ -88,7 +88,7 @@ Proof.
   rewrite Hlor, Hd1bits.
   change (Z.quot UINT_MOD 2) with (2 ^ 31).
   eapply Z.le_trans; [exact PreH8|].
-  assert (Hsh: 0 <= Z.shiftr d0_pre (32 - shift)).
+  assert (Hsh: 0 <= Z.shiftr d0 (32 - shift)).
   {
     rewrite Z.shiftr_div_pow2 by lia.
     apply Z.div_pos; lia.
@@ -100,26 +100,26 @@ Lemma proof_of_mpn_div_qr_2_invert_entail_wit_2_1_split_goal_5 :
   mpn_div_qr_2_invert_entail_wit_2_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hlow_bound: 0 <= d0_pre < UINT_MOD) by (unfold UINT_MOD; lia).
+  assert (Hlow_bound: 0 <= d0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hshift_bound: 1 <= shift < 32) by lia.
-  pose proof (mpn_lshift_lor_add d1_pre d0_pre shift Hlow_bound Hshift_bound)
+  pose proof (mpn_lshift_lor_add d1 d0 shift Hlow_bound Hshift_bound)
     as Hlor.
-  replace (unsigned_last_nbits (d1_pre * 2 ^ shift) 32)
-    with (unsigned_last_nbits (Z.shiftl d1_pre shift) 32) in Hlor.
+  replace (unsigned_last_nbits (d1 * 2 ^ shift) 32)
+    with (unsigned_last_nbits (Z.shiftl d1 shift) 32) in Hlor.
   2: { rewrite Z.shiftl_mul_pow2 by lia. reflexivity. }
   assert (Hd1bits:
-    unsigned_last_nbits (Z.shiftl d1_pre shift) 32 =
-      d1_pre * 2 ^ shift).
+    unsigned_last_nbits (Z.shiftl d1 shift) 32 =
+      d1 * 2 ^ shift).
   {
     rewrite Z.shiftl_mul_pow2 by lia.
     apply unsigned_last_nbits_eq.
     lia.
   }
-  pose proof (mpn_lshift_limb_decompose d0_pre shift Hlow_bound Hshift_bound)
+  pose proof (mpn_lshift_limb_decompose d0 shift Hlow_bound Hshift_bound)
     as Hdec.
   rewrite Hlor, Hd1bits.
-  replace ((d1_pre * UINT_MOD + d0_pre) * 2 ^ shift) with
-    (d1_pre * 2 ^ shift * UINT_MOD + d0_pre * 2 ^ shift) by ring.
+  replace ((d1 * UINT_MOD + d0) * 2 ^ shift) with
+    (d1 * 2 ^ shift * UINT_MOD + d0 * 2 ^ shift) by ring.
   rewrite <- Hdec.
   ring.
 Qed.
@@ -143,7 +143,7 @@ Proof.
   subst shift.
   change (Z.quot UINT_MOD 2) with (2 ^ 31).
   change (2 ^ 0) with 1 in PreH8.
-  replace (d1_pre * 1) with d1_pre in PreH8 by ring.
+  replace (d1 * 1) with d1 in PreH8 by ring.
   exact PreH8.
 Qed.
 
@@ -182,7 +182,7 @@ Proof.
     repeat split.
     + lia.
     + lia.
-    + assert (Hprod_pos: 0 < (d1_pre * UINT_MOD + d0_pre) * 2 ^ shift).
+    + assert (Hprod_pos: 0 < (d1 * UINT_MOD + d0) * 2 ^ shift).
       {
         rewrite <- PreH9.
         unfold UINT_MOD in *.

@@ -313,6 +313,9 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_105 : solver_safety_wit_105.
 Proof. Admitted.
 
+Lemma proof_of_solver_entail_wit_15 : solver_entail_wit_15.
+Proof. Admitted.
+
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof. Admitted.
 
@@ -323,9 +326,6 @@ Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_4_pure : solver_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4.
@@ -349,13 +349,7 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_11_pure : solver_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_12_pure : solver_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12.
@@ -379,13 +373,7 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_19_pure : solver_partial_solve_wit_19_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_20_pure : solver_partial_solve_wit_20_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_20 : solver_partial_solve_wit_20.
@@ -398,9 +386,6 @@ Lemma proof_of_solver_partial_solve_wit_22 : solver_partial_solve_wit_22.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_24_pure : solver_partial_solve_wit_24_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24.

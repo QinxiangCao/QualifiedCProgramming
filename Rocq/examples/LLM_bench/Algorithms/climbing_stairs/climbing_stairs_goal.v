@@ -6,30 +6,30 @@ Local Open Scope sac.
 (*----- Function climbStairs -----*)
 
 Definition climbStairs_safety_wit_1 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   ((( &( "prev" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition climbStairs_safety_wit_2 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   ((( &( "curr" ) )) # Int  |->_)
   **  ((( &( "prev" ) )) # Int  |-> 1)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition climbStairs_safety_wit_3 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "curr" ) )) # Int  |-> 1)
   **  ((( &( "prev" ) )) # Int  |-> 1)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -37,9 +37,9 @@ forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
 
 Definition climbStairs_safety_wit_4 :=
 (
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   ((( &( "next" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev" ) )) # Int  |-> prev)
   **  ((( &( "curr" ) )) # Int  |-> curr)
@@ -48,9 +48,9 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
   &&  “ ((INT_MIN) <= (prev + curr )) ”
 ) \/
 (
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   ((( &( "next" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev" ) )) # Int  |-> prev)
   **  ((( &( "curr" ) )) # Int  |-> curr)
@@ -60,9 +60,9 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
 ).
 
 Definition climbStairs_safety_wit_4_split_goal_1 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   ((( &( "next" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev" ) )) # Int  |-> prev)
   **  ((( &( "curr" ) )) # Int  |-> curr)
@@ -71,9 +71,9 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
 .
 
 Definition climbStairs_safety_wit_4_split_goal_2 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   ((( &( "next" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev" ) )) # Int  |-> prev)
   **  ((( &( "curr" ) )) # Int  |-> curr)
@@ -82,9 +82,9 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
 .
 
 Definition climbStairs_safety_wit_5 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   ((( &( "next" ) )) # Int  |-> (prev + curr ))
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev" ) )) # Int  |-> curr)
   **  ((( &( "curr" ) )) # Int  |-> (prev + curr ))
@@ -94,9 +94,9 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
 .
 
 Definition climbStairs_safety_wit_6 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   ((( &( "next" ) )) # Int  |-> (prev + curr ))
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev" ) )) # Int  |-> curr)
   **  ((( &( "curr" ) )) # Int  |-> (prev + curr ))
@@ -107,13 +107,13 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
 
 Definition climbStairs_entail_wit_1 :=
 (
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   TT && emp 
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 45) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 45) ”
   &&  “ (2 <= 2) ”
-  &&  “ (2 <= (n_pre + 1 )) ”
+  &&  “ (2 <= (n + 1 )) ”
   &&  “ (0 <= 1) ”
   &&  “ (0 <= 1) ”
   &&  “ (ClimbingStairsCount (2 - 2 ) 1 ) ”
@@ -121,7 +121,7 @@ forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   TT && emp 
 |--
   “ (ClimbingStairsCount (2 - 1 ) 1 ) ”
@@ -130,24 +130,24 @@ forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
 ).
 
 Definition climbStairs_entail_wit_1_split_goal_1 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   (ClimbingStairsCount (2 - 1 ) 1 )
 .
 
 Definition climbStairs_entail_wit_1_split_goal_2 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 45)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 45)),
   (ClimbingStairsCount (2 - 2 ) 1 )
 .
 
 Definition climbStairs_entail_wit_2 :=
 (
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   TT && emp 
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 45) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 45) ”
   &&  “ (2 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= (n_pre + 1 )) ”
+  &&  “ ((i + 1 ) <= (n + 1 )) ”
   &&  “ (0 <= curr) ”
   &&  “ (0 <= (prev + curr )) ”
   &&  “ (ClimbingStairsCount ((i + 1 ) - 2 ) curr ) ”
@@ -155,7 +155,7 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   TT && emp 
 |--
   “ (ClimbingStairsCount ((i + 1 ) - 1 ) (prev + curr ) ) ”
@@ -164,34 +164,34 @@ forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 
 ).
 
 Definition climbStairs_entail_wit_2_split_goal_1 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   (ClimbingStairsCount ((i + 1 ) - 1 ) (prev + curr ) )
 .
 
 Definition climbStairs_entail_wit_2_split_goal_2 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i <= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   (ClimbingStairsCount ((i + 1 ) - 2 ) curr )
 .
 
 Definition climbStairs_return_wit_1 :=
 (
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i > n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   TT && emp 
 |--
-  “ (ClimbingStairsCount n_pre curr ) ”
+  “ (ClimbingStairsCount n curr ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i > n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
   TT && emp 
 |--
-  “ (ClimbingStairsCount n_pre curr ) ”
+  “ (ClimbingStairsCount n curr ) ”
   &&  emp
 ).
 
 Definition climbStairs_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (curr: Z) (prev: Z) (i: Z) (PreH1 : (i > n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n_pre + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
-  (ClimbingStairsCount n_pre curr )
+forall (n: Z) (i: Z) (prev: Z) (curr: Z)  (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 45)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (0 <= prev)) (PreH7 : (0 <= curr)) (PreH8 : (ClimbingStairsCount (i - 2 ) prev )) (PreH9 : (ClimbingStairsCount (i - 1 ) curr )),
+  (ClimbingStairsCount n curr )
 .
 
 Module Type VC_Correct.

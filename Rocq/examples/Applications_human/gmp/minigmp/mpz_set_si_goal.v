@@ -10,67 +10,67 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_set_si -----*)
 
 Definition mpz_set_si_safety_wit_1 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre = x0)),
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x = x0)),
   ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  (store_Z r_pre old )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  (store_Z r old )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpz_set_si_safety_wit_2 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)),
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)),
   ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  (store_Z r_pre old )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  (store_Z r old )
 |--
   “ (32 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 32) ”
 .
 
 Definition mpz_set_si_safety_wit_3 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)),
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)),
   ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  (store_Z r_pre old )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  (store_Z r old )
 |--
   “ (32 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 32) ”
 .
 
 Definition mpz_set_si_safety_wit_4 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)),
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)),
   ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  (store_Z r_pre old )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  (store_Z r old )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition mpz_set_si_safety_wit_5 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)),
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)),
   ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  (store_Z r_pre old )
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  (store_Z r old )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpz_set_si_safety_wit_6 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (ptr: Z) (size: Z) (cap: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)) (PreH3 : (same_sign old size )) (PreH4 : ((Zabs (size)) <= cap)) (PreH5 : (cap >= 0)) (PreH6 : (cap <= INT_MAX)) (PreH7 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+forall (old: Z) (x0: Z) (r: Z) (x: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)) (PreH3 : (same_sign old size )) (PreH4 : ((Zabs (size)) <= cap)) (PreH5 : (cap >= 0)) (PreH6 : (cap <= INT_MAX)) (PreH7 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
   **  ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.undef_full ptr cap )
 |--
   “ (1 <= INT_MAX) ”
@@ -78,74 +78,74 @@ forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (ptr: Z) (size: Z) (cap: Z) (PreH1
 .
 
 Definition mpz_set_si_safety_wit_7 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_addr_v)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 0 1 )
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_p_v)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 0 1 )
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpz_set_si_safety_wit_8 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_addr_v)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 0 1 )
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_p_v)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 0 1 )
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
-  “ ((x_pre + 1 ) <> (INT_MIN)) ”
+  “ ((x + 1 ) <> (INT_MIN)) ”
 .
 
 Definition mpz_set_si_safety_wit_9 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_addr_v)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 0 1 )
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_p_v)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 0 1 )
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
-  “ ((x_pre + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x_pre + 1 )) ”
+  “ ((x + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + 1 )) ”
 .
 
 Definition mpz_set_si_safety_wit_10 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_addr_v)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 0 1 )
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_p_v)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 0 1 )
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpz_set_si_safety_wit_11 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "rp" ) )) # Ptr  |-> rp_addr_v)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 0 1 )
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_p_v)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 0 1 )
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -153,64 +153,64 @@ forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1
 
 Definition mpz_set_si_entail_wit_1 :=
 (
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (ptr_2: Z) (size_2: Z) (cap_2: Z) (PreH1 : (same_sign old size_2 )) (PreH2 : ((Zabs (size_2)) <= cap_2)) (PreH3 : (x_pre < 0)) (PreH4 : (x_pre = x0)),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  (UIntArray.undef_seg ptr_2 (Zabs (size_2)) cap_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_2 (Zabs (old)) (Zabs (size_2)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+forall (old: Z) (x0: Z) (r: Z) (x: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign old size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (x < 0)) (PreH4 : (x = x0)),
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (old)) (Zabs (size)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
 |--
-  EX (ptr: Z) (cap: Z) (size: Z),
-  “ (x_pre < 0) ”
-  &&  “ (x_pre = x0) ”
-  &&  “ (same_sign old size ) ”
-  &&  “ ((Zabs (size)) <= cap) ”
-  &&  “ (cap >= 0) ”
-  &&  “ (cap <= INT_MAX) ”
-  &&  “ ((Zabs ((-1))) <= (Z.max (1) (cap))) ”
-  &&  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (UIntArray.undef_full ptr cap )
-) \/
-(
-forall (x0: Z) (old: Z) (x_pre: Z) (ptr_2: Z) (size_2: Z) (cap_2: Z) (PreH1 : (same_sign old size_2 )) (PreH2 : ((Zabs (size_2)) <= cap_2)) (PreH3 : (x_pre < 0)) (PreH4 : (x_pre = x0)),
-  (UIntArray.undef_seg ptr_2 (Zabs (size_2)) cap_2 )
-  **  (mpd_store_Z_compact UINT_MOD ptr_2 (Zabs (old)) (Zabs (size_2)) )
-|--
-  EX (size: Z),
-  “ (x_pre < 0) ”
-  &&  “ (x_pre = x0) ”
-  &&  “ (same_sign old size ) ”
-  &&  “ ((Zabs (size)) <= cap_2) ”
+  EX (ptr_2: Z)  (size_2: Z)  (cap_2: Z) ,
+  “ (x < 0) ”
+  &&  “ (x = x0) ”
+  &&  “ (same_sign old size_2 ) ”
+  &&  “ ((Zabs (size_2)) <= cap_2) ”
   &&  “ (cap_2 >= 0) ”
   &&  “ (cap_2 <= INT_MAX) ”
   &&  “ ((Zabs ((-1))) <= (Z.max (1) (cap_2))) ”
-  &&  (UIntArray.undef_full ptr_2 cap_2 )
+  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  (UIntArray.undef_full ptr_2 cap_2 )
+) \/
+(
+forall (old: Z) (x0: Z) (x: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign old size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (x < 0)) (PreH4 : (x = x0)),
+  (UIntArray.undef_seg ptr (Zabs (size)) cap )
+  **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (old)) (Zabs (size)) )
+|--
+  EX (size_2: Z) ,
+  “ (x < 0) ”
+  &&  “ (x = x0) ”
+  &&  “ (same_sign old size_2 ) ”
+  &&  “ ((Zabs (size_2)) <= cap) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs ((-1))) <= (Z.max (1) (cap))) ”
+  &&  (UIntArray.undef_full ptr cap )
 ).
 
 Definition mpz_set_si_entail_wit_2 :=
 (
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: Z) (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+forall (old: Z) (x0: Z) (r: Z) (x: Z) (size: Z) (cap: Z) (retval: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
   (UIntArray.undef_full retval (Z.max (1) (cap)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
 |--
-  EX (cap_new: Z),
+  EX (cap_new: Z) ,
   “ (cap_new = (Z.max (1) (cap))) ”
-  &&  “ (x_pre < 0) ”
-  &&  “ (x_pre = x0) ”
+  &&  “ (x < 0) ”
+  &&  “ (x = x0) ”
   &&  “ (cap_new >= 1) ”
   &&  “ (cap_new <= INT_MAX) ”
-  &&  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
+  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)
   **  (UIntArray.undef_seg retval 0 1 )
   **  (UIntArray.undef_seg retval 1 cap_new )
 ) \/
 (
-forall (x0: Z) (old: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: Z) (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+forall (old: Z) (x0: Z) (x: Z) (size: Z) (cap: Z) (retval: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
   (UIntArray.undef_full retval (Z.max (1) (cap)) )
 |--
   “ (z__mp_alloc <= INT_MAX) ”
@@ -220,21 +220,21 @@ forall (x0: Z) (old: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: 
 ).
 
 Definition mpz_set_si_entail_wit_2_split_goal_1 :=
-forall (x0: Z) (old: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: Z) (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+forall (old: Z) (x0: Z) (x: Z) (size: Z) (cap: Z) (retval: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
   (UIntArray.undef_full retval (Z.max (1) (cap)) )
 |--
   “ (z__mp_alloc <= INT_MAX) ”
 .
 
 Definition mpz_set_si_entail_wit_2_split_goal_2 :=
-forall (x0: Z) (old: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: Z) (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+forall (old: Z) (x0: Z) (x: Z) (size: Z) (cap: Z) (retval: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
   (UIntArray.undef_full retval (Z.max (1) (cap)) )
 |--
   “ (z__mp_alloc >= 1) ”
 .
 
 Definition mpz_set_si_entail_wit_2_split_goal_spatial :=
-forall (x0: Z) (old: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: Z) (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+forall (old: Z) (x0: Z) (x: Z) (size: Z) (cap: Z) (retval: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (same_sign old size )) (PreH5 : ((Zabs (size)) <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (cap <= INT_MAX)) (PreH8 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
   (UIntArray.undef_full retval (Z.max (1) (cap)) )
 |--
   (UIntArray.undef_seg retval 0 1 )
@@ -242,107 +242,91 @@ forall (x0: Z) (old: Z) (x_pre: Z) (size: Z) (cap: Z) (z__mp_alloc: Z) (retval: 
 .
 
 Definition mpz_set_si_return_wit_1 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (x_pre = x0)),
-  (store_Z r_pre x0 )
+forall (x0: Z) (r: Z) (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (x = x0)),
+  (store_Z r x0 )
 |--
-  (store_Z r_pre x0 )
+  (store_Z r x0 )
 .
 
 Definition mpz_set_si_return_wit_2 :=
 (
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  (((rp_addr_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x_pre + 1 )) + 1 ))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  (((rp_p_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x + 1 )) + 1 ))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
-  (store_Z r_pre x0 )
+  (store_Z r x0 )
 ) \/
 (
-forall (x0: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (((-(x_pre + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x_pre + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x_pre < 0)) (PreH5 : (x_pre = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
-  (((rp_addr_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x_pre + 1 )) + 1 ))
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (((-(x + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x < 0)) (PreH5 : (x = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
+  (((rp_p_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x + 1 )) + 1 ))
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ ((Zabs ((-1))) <= cap_new) ”
   &&  “ (same_sign x0 (-1) ) ”
-  &&  (UIntArray.undef_seg rp_addr_v (Zabs ((-1))) cap_new )
-  **  (mpd_store_Z_compact UINT_MOD rp_addr_v (Zabs (x0)) (Zabs ((-1))) )
+  &&  (UIntArray.undef_seg rp_p_v (Zabs ((-1))) cap_new )
+  **  (mpd_store_Z_compact UINT_MOD rp_p_v (Zabs (x0)) (Zabs ((-1))) )
 ).
 
 Definition mpz_set_si_return_wit_2_split_goal_1 :=
-forall (x0: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (((-(x_pre + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x_pre + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x_pre < 0)) (PreH5 : (x_pre = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
-  (((rp_addr_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x_pre + 1 )) + 1 ))
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (((-(x + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x < 0)) (PreH5 : (x = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
+  (((rp_p_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x + 1 )) + 1 ))
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ ((Zabs ((-1))) <= cap_new) ”
 .
 
 Definition mpz_set_si_return_wit_2_split_goal_2 :=
-forall (x0: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (((-(x_pre + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x_pre + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x_pre < 0)) (PreH5 : (x_pre = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
-  (((rp_addr_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x_pre + 1 )) + 1 ))
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (((-(x + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x < 0)) (PreH5 : (x = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
+  (((rp_p_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x + 1 )) + 1 ))
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ (same_sign x0 (-1) ) ”
 .
 
 Definition mpz_set_si_return_wit_2_split_goal_spatial :=
-forall (x0: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (((-(x_pre + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x_pre + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x_pre < 0)) (PreH5 : (x_pre = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
-  (((rp_addr_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x_pre + 1 )) + 1 ))
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (((-(x + 1 )) + 1 ) <= UINT_MAX)) (PreH2 : (((-(x + 1 )) + 1 ) >= 0)) (PreH3 : (cap_new = (Z.max (1) (cap)))) (PreH4 : (x < 0)) (PreH5 : (x = x0)) (PreH6 : (cap_new >= 1)) (PreH7 : (cap_new <= INT_MAX)),
+  (((rp_p_v + (0 * sizeof(UINT)))) # UInt  |-> ((-(x + 1 )) + 1 ))
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
-  (UIntArray.undef_seg rp_addr_v (Zabs ((-1))) cap_new )
-  **  (mpd_store_Z_compact UINT_MOD rp_addr_v (Zabs (x0)) (Zabs ((-1))) )
+  (UIntArray.undef_seg rp_p_v (Zabs ((-1))) cap_new )
+  **  (mpd_store_Z_compact UINT_MOD rp_p_v (Zabs (x0)) (Zabs ((-1))) )
 .
 
-Definition mpz_set_si_partial_solve_wit_1_pure :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (x_pre = x0)),
-  ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  (store_Z r_pre old )
+Definition mpz_set_si_partial_solve_wit_1 :=
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x >= 0)) (PreH2 : (x = x0)),
+  (store_Z r old )
 |--
-  “ (x_pre = x0) ”
+  “ (x = x0) ”
   &&  “ (0 <= x0) ”
+  &&  “ (x >= 0) ”
+  &&  “ (x = x0) ”
+  &&  (store_Z r old )
 .
-
-Definition mpz_set_si_partial_solve_wit_1_aux :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : (x_pre = x0)),
-  (store_Z r_pre old )
-|--
-  “ (x_pre = x0) ”
-  &&  “ (0 <= x0) ”
-  &&  “ (x_pre >= 0) ”
-  &&  “ (x_pre = x0) ”
-  &&  (store_Z r_pre old )
-.
-
-Definition mpz_set_si_partial_solve_wit_1 := mpz_set_si_partial_solve_wit_1_pure -> mpz_set_si_partial_solve_wit_1_aux.
 
 Definition mpz_set_si_partial_solve_wit_2 :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)),
-  (store_Z r_pre old )
+forall (old: Z) (x0: Z) (r: Z) (x: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)),
+  (store_Z r old )
 |--
-  EX (ptr: Z) (size: Z) (cap: Z),
+  EX (ptr: Z)  (size: Z)  (cap: Z) ,
   “ (same_sign old size ) ”
   &&  “ ((Zabs (size)) <= cap) ”
-  &&  “ (x_pre < 0) ”
-  &&  “ (x_pre = x0) ”
-  &&  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  &&  “ (x < 0) ”
+  &&  “ (x = x0) ”
+  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (old)) (Zabs (size)) )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
 .
 
-Definition mpz_set_si_partial_solve_wit_3_pure :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (ptr: Z) (size: Z) (cap: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)) (PreH3 : (same_sign old size )) (PreH4 : ((Zabs (size)) <= cap)) (PreH5 : (cap >= 0)) (PreH6 : (cap <= INT_MAX)) (PreH7 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "rp" ) )) # Ptr  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+Definition mpz_set_si_partial_solve_wit_3 :=
+forall (old: Z) (x0: Z) (r: Z) (x: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (x < 0)) (PreH2 : (x = x0)) (PreH3 : (same_sign old size )) (PreH4 : ((Zabs (size)) <= cap)) (PreH5 : (cap >= 0)) (PreH6 : (cap <= INT_MAX)) (PreH7 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.undef_full ptr cap )
 |--
   “ (cap >= 0) ”
@@ -350,53 +334,37 @@ forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (ptr: Z) (size: Z) (cap: Z) (PreH1
   &&  “ (1 >= 0) ”
   &&  “ (1 <= INT_MAX) ”
   &&  “ ((Zabs ((-1))) <= (Z.max (1) (cap))) ”
-.
-
-Definition mpz_set_si_partial_solve_wit_3_aux :=
-forall (x0: Z) (old: Z) (r_pre: Z) (x_pre: Z) (ptr: Z) (size: Z) (cap: Z) (PreH1 : (x_pre < 0)) (PreH2 : (x_pre = x0)) (PreH3 : (same_sign old size )) (PreH4 : ((Zabs (size)) <= cap)) (PreH5 : (cap >= 0)) (PreH6 : (cap <= INT_MAX)) (PreH7 : ((Zabs ((-1))) <= (Z.max (1) (cap)))),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (UIntArray.undef_full ptr cap )
-|--
-  “ (cap >= 0) ”
-  &&  “ (cap <= INT_MAX) ”
-  &&  “ (1 >= 0) ”
-  &&  “ (1 <= INT_MAX) ”
-  &&  “ ((Zabs ((-1))) <= (Z.max (1) (cap))) ”
-  &&  “ (x_pre < 0) ”
-  &&  “ (x_pre = x0) ”
+  &&  “ (x < 0) ”
+  &&  “ (x = x0) ”
   &&  “ (same_sign old size ) ”
   &&  “ ((Zabs (size)) <= cap) ”
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ ((Zabs ((-1))) <= (Z.max (1) (cap))) ”
   &&  (UIntArray.undef_full ptr cap )
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
-Definition mpz_set_si_partial_solve_wit_3 := mpz_set_si_partial_solve_wit_3_pure -> mpz_set_si_partial_solve_wit_3_aux.
-
 Definition mpz_set_si_partial_solve_wit_4 :=
-forall (x0: Z) (r_pre: Z) (x_pre: Z) (cap: Z) (cap_new: Z) (rp_addr_v: Z) (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x_pre < 0)) (PreH3 : (x_pre = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
-  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 0 1 )
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+forall (x0: Z) (r: Z) (x: Z) (cap: Z) (cap_new: Z) (rp_p_v: Z)  (PreH1 : (cap_new = (Z.max (1) (cap)))) (PreH2 : (x < 0)) (PreH3 : (x = x0)) (PreH4 : (cap_new >= 1)) (PreH5 : (cap_new <= INT_MAX)),
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 0 1 )
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 |--
   “ (cap_new = (Z.max (1) (cap))) ”
-  &&  “ (x_pre < 0) ”
-  &&  “ (x_pre = x0) ”
+  &&  “ (x < 0) ”
+  &&  “ (x = x0) ”
   &&  “ (cap_new >= 1) ”
   &&  “ (cap_new <= INT_MAX) ”
-  &&  (((rp_addr_v + (0 * sizeof(UINT)))) # UInt  |->_)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
-  **  ((&((r_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_addr_v)
-  **  (UIntArray.undef_seg rp_addr_v 1 cap_new )
+  &&  (((rp_p_v + (0 * sizeof(UINT)))) # UInt  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (-1))
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_new)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> rp_p_v)
+  **  (UIntArray.undef_seg rp_p_v 1 cap_new )
 .
 
 Module Type VC_Correct.
@@ -419,10 +387,8 @@ Axiom proof_of_mpz_set_si_entail_wit_1 : mpz_set_si_entail_wit_1.
 Axiom proof_of_mpz_set_si_entail_wit_2 : mpz_set_si_entail_wit_2.
 Axiom proof_of_mpz_set_si_return_wit_1 : mpz_set_si_return_wit_1.
 Axiom proof_of_mpz_set_si_return_wit_2 : mpz_set_si_return_wit_2.
-Axiom proof_of_mpz_set_si_partial_solve_wit_1_pure : mpz_set_si_partial_solve_wit_1_pure.
 Axiom proof_of_mpz_set_si_partial_solve_wit_1 : mpz_set_si_partial_solve_wit_1.
 Axiom proof_of_mpz_set_si_partial_solve_wit_2 : mpz_set_si_partial_solve_wit_2.
-Axiom proof_of_mpz_set_si_partial_solve_wit_3_pure : mpz_set_si_partial_solve_wit_3_pure.
 Axiom proof_of_mpz_set_si_partial_solve_wit_3 : mpz_set_si_partial_solve_wit_3.
 Axiom proof_of_mpz_set_si_partial_solve_wit_4 : mpz_set_si_partial_solve_wit_4.
 

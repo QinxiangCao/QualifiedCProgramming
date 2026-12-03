@@ -1,0 +1,22 @@
+import SimpleC.EE.QCP_demos_human.sll_queue_proof_auto
+import SimpleC.EE.QCP_demos_human.sll_queue_proof_manual
+
+namespace SimpleC.EE.QCP_demos_human.sll_queue_goal_check
+
+open SimpleC.EE.QCP_demos_human.sll_queue_proof_auto
+open SimpleC.EE.QCP_demos_human.sll_queue_proof_manual
+
+def VC_Correctness : SimpleC.EE.QCP_demos_human.sll_queue_goal.VC_Correct where
+  proof_of_enqueue_partial_solve_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_auto.proof_of_enqueue_partial_solve_wit_1
+  proof_of_enqueue_partial_solve_wit_2 := SimpleC.EE.QCP_demos_human.sll_queue_proof_auto.proof_of_enqueue_partial_solve_wit_2
+  proof_of_dequeue_partial_solve_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_auto.proof_of_dequeue_partial_solve_wit_1
+  proof_of_dequeue_partial_solve_wit_2 := SimpleC.EE.QCP_demos_human.sll_queue_proof_auto.proof_of_dequeue_partial_solve_wit_2
+  proof_of_init_empty_queue_partial_solve_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_auto.proof_of_init_empty_queue_partial_solve_wit_1
+  proof_of_init_empty_queue_partial_solve_wit_2 := SimpleC.EE.QCP_demos_human.sll_queue_proof_auto.proof_of_init_empty_queue_partial_solve_wit_2
+  proof_of_enqueue_return_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_manual.proof_of_enqueue_return_wit_1
+  proof_of_enqueue_which_implies_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_manual.proof_of_enqueue_which_implies_wit_1
+  proof_of_dequeue_return_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_manual.proof_of_dequeue_return_wit_1
+  proof_of_dequeue_which_implies_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_manual.proof_of_dequeue_which_implies_wit_1
+  proof_of_init_empty_queue_return_wit_1 := SimpleC.EE.QCP_demos_human.sll_queue_proof_manual.proof_of_init_empty_queue_return_wit_1
+
+end SimpleC.EE.QCP_demos_human.sll_queue_goal_check

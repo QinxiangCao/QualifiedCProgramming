@@ -32,7 +32,7 @@ Lemma proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH8 i ltac:(lia)) as Hentry.
-  pose proof (ChessDistance_bounds (Znth i sorted 0) i half_pre
+  pose proof (ChessDistance_bounds (Znth i sorted 0) i half
     ltac:(lia) Hentry ltac:(lia)) as Hdist.
   destruct Hdist as [[Hodd_nonneg Hodd_upper] [Heven_nonneg Heven_upper]].
   dump_pre_spatial.
@@ -56,7 +56,7 @@ Lemma proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH9 i ltac:(lia)) as Hentry.
-  pose proof (ChessDistance_bounds (Znth i sorted 0) i half_pre
+  pose proof (ChessDistance_bounds (Znth i sorted 0) i half
     ltac:(lia) Hentry ltac:(lia)) as Hdist.
   destruct Hdist as [[Hodd_nonneg Hodd_upper] [Heven_nonneg Heven_upper]].
   dump_pre_spatial.
@@ -85,7 +85,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  eapply (Permutation_preserves_Znth_bounds positions l1 half_pre 1 (2 * half_pre));
+  eapply (Permutation_preserves_Znth_bounds positions l1 half 1 (2 * half));
     eauto; lia.
 Qed.
 
@@ -118,7 +118,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (ChessDistance_bounds (Znth i sorted_2 0) i half_pre
+  pose proof (ChessDistance_bounds (Znth i sorted 0) i half
                 ltac:(lia) (PreH9 i ltac:(lia)) PreH5) as [_ Heven].
   unfold EvenTarget in Heven.
   rewrite PreH1.
@@ -133,7 +133,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_4 : solver_entail_wit_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (ChessDistance_bounds (Znth i sorted_2 0) i half_pre
+  pose proof (ChessDistance_bounds (Znth i sorted 0) i half
                 ltac:(lia) (PreH9 i ltac:(lia)) PreH5) as [Hodd _].
   unfold OddTarget in Hodd.
   rewrite PreH2.
@@ -166,7 +166,7 @@ Proof.
   - exact PreH5.
   - exact PreH9.
   - exact PreH10.
-  - replace half_pre with i by lia.
+  - replace half with i by lia.
     exact PreH17.
   - exact PreH1.
 Qed.
@@ -188,7 +188,7 @@ Proof.
   - exact PreH5.
   - exact PreH9.
   - exact PreH10.
-  - replace half_pre with i by lia.
+  - replace half with i by lia.
     exact PreH17.
   - lia.
 Qed.

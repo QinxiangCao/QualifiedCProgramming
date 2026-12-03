@@ -16,7 +16,7 @@ Qed.
 Lemma proof_of_gmp_abs_return_wit_1 : gmp_abs_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_gmp_abs_return_wit_1_split_goal_1.
+  pose proof (@proof_of_gmp_abs_return_wit_1_split_goal_1 x PreH1 PreH2 PreH3) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_gmp_abs_return_wit_2_split_goal_1 : gmp_abs_return_wit_2_split_goal_1.
@@ -29,7 +29,7 @@ Qed.
 Lemma proof_of_gmp_abs_return_wit_2 : gmp_abs_return_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_gmp_abs_return_wit_2_split_goal_1.
+  pose proof (@proof_of_gmp_abs_return_wit_2_split_goal_1 x PreH1 PreH2 PreH3) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_gmp_max_return_wit_1_split_goal_1 : gmp_max_return_wit_1_split_goal_1.
@@ -42,7 +42,7 @@ Qed.
 Lemma proof_of_gmp_max_return_wit_1 : gmp_max_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_gmp_max_return_wit_1_split_goal_1.
+  pose proof (@proof_of_gmp_max_return_wit_1_split_goal_1 a b PreH1) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_gmp_max_return_wit_2_split_goal_1 : gmp_max_return_wit_2_split_goal_1.
@@ -55,7 +55,7 @@ Qed.
 Lemma proof_of_gmp_max_return_wit_2 : gmp_max_return_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_gmp_max_return_wit_2_split_goal_1.
+  pose proof (@proof_of_gmp_max_return_wit_2_split_goal_1 a b PreH1) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_copyi_entail_wit_1_split_goal_1 : mpn_copyi_entail_wit_1_split_goal_1.
@@ -72,8 +72,8 @@ Qed.
 Lemma proof_of_mpn_copyi_entail_wit_1 : mpn_copyi_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_copyi_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_mpn_copyi_entail_wit_1_split_goal_2.
+  - pose proof (@proof_of_mpn_copyi_entail_wit_1_split_goal_1 val n l PreH1 PreH2 PreH3) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_copyi_entail_wit_1_split_goal_2 val n l PreH1 PreH2 PreH3) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_copyi_entail_wit_2_split_goal_1 : mpn_copyi_entail_wit_2_split_goal_1.
@@ -87,13 +87,13 @@ Qed.
 Lemma proof_of_mpn_copyi_entail_wit_2 : mpn_copyi_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_copyi_entail_wit_2_split_goal_1.
+  pose proof (@proof_of_mpn_copyi_entail_wit_2_split_goal_1 val n l i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_copyi_return_wit_1_split_goal_spatial : mpn_copyi_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia. subst i.
+  assert (i = n) by lia. subst i.
   rewrite sublist_self by lia.
   unfold mpd_store_Z, mpd_store_list.
   Exists l l.
@@ -104,7 +104,7 @@ Qed.
 Lemma proof_of_mpn_copyi_return_wit_1 : mpn_copyi_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_copyi_return_wit_1_split_goal_spatial.
+  pose proof (@proof_of_mpn_copyi_return_wit_1_split_goal_spatial val d s n l i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_copyi_which_implies_wit_1 : mpn_copyi_which_implies_wit_1.
@@ -120,41 +120,41 @@ Qed.
 Lemma proof_of_mpn_cmp_entail_wit_1_split_goal_1 : mpn_cmp_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (n_pre - 1 + 1) with n_pre by lia.
+  replace (n - 1 + 1) with n by lia.
   rewrite !Zsublist_nil by lia. reflexivity.
 Qed.
 
 Lemma proof_of_mpn_cmp_entail_wit_1 : mpn_cmp_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_cmp_entail_wit_1_split_goal_1.
+  pose proof (@proof_of_mpn_cmp_entail_wit_1_split_goal_1 val1 val2 n l1 l2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp_entail_wit_2_split_goal_1 : mpn_cmp_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (n - 1 + 1) with n by lia.
-  rewrite (sublist_split n n_pre (n+1) l1) by lia.
-  rewrite (sublist_split n n_pre (n+1) l2) by lia.
-  rewrite (sublist_single 0 n l1) by lia.
-  rewrite (sublist_single 0 n l2) by lia.
+  replace (n_2 - 1 + 1) with n_2 by lia.
+  rewrite (sublist_split n_2 n (n_2+1) l1) by lia.
+  rewrite (sublist_split n_2 n (n_2+1) l2) by lia.
+  rewrite (sublist_single 0 n_2 l1) by lia.
+  rewrite (sublist_single 0 n_2 l2) by lia.
   congruence.
 Qed.
 
 Lemma proof_of_mpn_cmp_entail_wit_2 : mpn_cmp_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_cmp_entail_wit_2_split_goal_1.
+  pose proof (@proof_of_mpn_cmp_entail_wit_2_split_goal_1 val1 val2 n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp_return_wit_1_split_goal_1 : mpn_cmp_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (n = -1) by lia. subst n.
+  assert (n_2 = -1) by lia. subst n_2.
   replace (-1 + 1) with 0 in * by lia.
-  rewrite (sublist_self l1 n_pre ltac:(lia)) in PreH4.
-  rewrite (sublist_self l2 n_pre ltac:(lia)) in PreH4.
+  rewrite (sublist_self l1 n ltac:(lia)) in PreH4.
+  rewrite (sublist_self l2 n ltac:(lia)) in PreH4.
   congruence.
 Qed.
 
@@ -164,16 +164,16 @@ Proof.
   unfold mpd_store_Z_compact, mpd_store_list.
   Exists l1 l2.
   split_pure_spatial.
-  - replace (Zlength l1) with n_pre by lia.
-    replace (Zlength l2) with n_pre by lia. cancel.
+  - replace (Zlength l1) with n by lia.
+    replace (Zlength l2) with n by lia. cancel.
   - split_pures; dump_pre_spatial; tauto.
 Qed.
 
 Lemma proof_of_mpn_cmp_return_wit_1 : mpn_cmp_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_cmp_return_wit_1_split_goal_spatial.
-  - Goal_apply proof_of_mpn_cmp_return_wit_1_split_goal_1.
+  - pose proof (@proof_of_mpn_cmp_return_wit_1_split_goal_spatial val1 val2 ap bp n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_cmp_return_wit_1_split_goal_1 val1 val2 ap bp n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp_return_wit_2_split_goal_1 : mpn_cmp_return_wit_2_split_goal_1.
@@ -181,9 +181,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   assert (list_to_Z UINT_MOD l2 < list_to_Z UINT_MOD l1).
-  { apply (list_to_Z_cmp_same_length UINT_MOD UINT_MOD_pos l2 l1 n); try lia; try assumption.
-    replace (Zlength l1) with n_pre by lia.
-    replace (Zlength l2) with n_pre by lia. symmetry; assumption. }
+  { apply (list_to_Z_cmp_same_length UINT_MOD UINT_MOD_pos l2 l1 n_2); try lia; try assumption.
+    replace (Zlength l1) with n by lia.
+    replace (Zlength l2) with n by lia. symmetry; assumption. }
   lia.
 Qed.
 
@@ -193,16 +193,16 @@ Proof.
   unfold mpd_store_Z_compact, mpd_store_list.
   Exists l1 l2.
   split_pure_spatial.
-  - replace (Zlength l1) with n_pre by lia.
-    replace (Zlength l2) with n_pre by lia. cancel.
+  - replace (Zlength l1) with n by lia.
+    replace (Zlength l2) with n by lia. cancel.
   - split_pures; dump_pre_spatial; tauto.
 Qed.
 
 Lemma proof_of_mpn_cmp_return_wit_2 : mpn_cmp_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_cmp_return_wit_2_split_goal_spatial.
-  - Goal_apply proof_of_mpn_cmp_return_wit_2_split_goal_1.
+  - pose proof (@proof_of_mpn_cmp_return_wit_2_split_goal_spatial val1 val2 ap bp n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_cmp_return_wit_2_split_goal_1 val1 val2 ap bp n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp_return_wit_3_split_goal_1 : mpn_cmp_return_wit_3_split_goal_1.
@@ -210,9 +210,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   assert (list_to_Z UINT_MOD l1 < list_to_Z UINT_MOD l2).
-  { apply (list_to_Z_cmp_same_length UINT_MOD UINT_MOD_pos l1 l2 n); try lia; try assumption.
-    replace (Zlength l1) with n_pre by lia.
-    replace (Zlength l2) with n_pre by lia. assumption. }
+  { apply (list_to_Z_cmp_same_length UINT_MOD UINT_MOD_pos l1 l2 n_2); try lia; try assumption.
+    replace (Zlength l1) with n by lia.
+    replace (Zlength l2) with n by lia. assumption. }
   lia.
 Qed.
 
@@ -222,16 +222,16 @@ Proof.
   unfold mpd_store_Z_compact, mpd_store_list.
   Exists l1 l2.
   split_pure_spatial.
-  - replace (Zlength l1) with n_pre by lia.
-    replace (Zlength l2) with n_pre by lia. cancel.
+  - replace (Zlength l1) with n by lia.
+    replace (Zlength l2) with n by lia. cancel.
   - split_pures; dump_pre_spatial; tauto.
 Qed.
 
 Lemma proof_of_mpn_cmp_return_wit_3 : mpn_cmp_return_wit_3.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_cmp_return_wit_3_split_goal_spatial.
-  - Goal_apply proof_of_mpn_cmp_return_wit_3_split_goal_1.
+  - pose proof (@proof_of_mpn_cmp_return_wit_3_split_goal_spatial val1 val2 ap bp n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_cmp_return_wit_3_split_goal_1 val1 val2 ap bp n l1 l2 n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp_which_implies_wit_1 : mpn_cmp_which_implies_wit_1.
@@ -239,7 +239,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros l1 l2.
-  Exists l2 l1.
+  Exists l1 l2.
   split_pure_spatial.
   - replace (Zlength l1) with n by lia.
     replace (Zlength l2) with n by lia. cancel.
@@ -255,7 +255,7 @@ Qed.
 Lemma proof_of_mpn_cmp4_return_wit_1 : mpn_cmp4_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_cmp4_return_wit_1_split_goal_spatial.
+  pose proof (@proof_of_mpn_cmp4_return_wit_1_split_goal_spatial val1 val2 ap an bp bn retval PreH1 PreH2 PreH3 PreH4 PreH5) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp4_return_wit_2_split_goal_spatial : mpn_cmp4_return_wit_2_split_goal_spatial.
@@ -267,7 +267,7 @@ Qed.
 Lemma proof_of_mpn_cmp4_return_wit_2 : mpn_cmp4_return_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_cmp4_return_wit_2_split_goal_spatial.
+  pose proof (@proof_of_mpn_cmp4_return_wit_2_split_goal_spatial val1 val2 ap an bp bn retval PreH1 PreH2 PreH3 PreH4 PreH5) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp4_return_wit_3_split_goal_spatial : mpn_cmp4_return_wit_3_split_goal_spatial.
@@ -279,7 +279,7 @@ Qed.
 Lemma proof_of_mpn_cmp4_return_wit_3 : mpn_cmp4_return_wit_3.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_cmp4_return_wit_3_split_goal_spatial.
+  pose proof (@proof_of_mpn_cmp4_return_wit_3_split_goal_spatial val1 val2 ap an bp bn retval PreH1 PreH2 PreH3 PreH4 PreH5) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_cmp4_return_wit_4_split_goal_1 : mpn_cmp4_return_wit_4_split_goal_1.
@@ -320,7 +320,7 @@ Qed.
 
 Lemma proof_of_mpn_normalized_size_entail_wit_2_split_goal_1 : mpn_normalized_size_entail_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(idtac).
   rewrite sublist_self; try lia.
 Qed.
 
@@ -334,18 +334,18 @@ Qed.
 Lemma proof_of_mpn_normalized_size_entail_wit_2 : mpn_normalized_size_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_normalized_size_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_mpn_normalized_size_entail_wit_2_split_goal_2.
+  - pose proof (@proof_of_mpn_normalized_size_entail_wit_2_split_goal_1 val n l PreH1 PreH2 PreH3 PreH4 PreH5) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_normalized_size_entail_wit_2_split_goal_2 val n l PreH1 PreH2 PreH3 PreH4 PreH5) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_normalized_size_entail_wit_3_split_goal_1 : mpn_normalized_size_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Znth_sublist in PreH1 ; try lia.
-  replace (n - 1 + 0) with (n - 1) in * by lia.
-  rewrite (sublist_split 0 n (n-1)) in *  ; try lia.
-  set (m := n - 1) in *.
-  replace n with (m + 1) in * by lia.
+  replace (n_2 - 1 + 0) with (n_2 - 1) in * by lia.
+  rewrite (sublist_split 0 n_2 (n_2-1)) in *  ; try lia.
+  set (m := n_2 - 1) in *.
+  replace n_2 with (m + 1) in * by lia.
   rewrite (sublist_single 0 m l) in * ; try lia.
   rewrite PreH1 in *.
   unfold UINT_MOD in *.
@@ -357,19 +357,19 @@ Lemma proof_of_mpn_normalized_size_entail_wit_3_split_goal_spatial : mpn_normali
 Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Znth_sublist in PreH1 ; try lia.
-  replace (n - 1 + 0) with (n - 1) in * by lia.
-  rewrite (sublist_split 0 n (n-1)) in *  ; try lia.
-  set (m := n - 1) in *.
-  replace n with (m + 1) in * by lia.
+  replace (n_2 - 1 + 0) with (n_2 - 1) in * by lia.
+  rewrite (sublist_split 0 n_2 (n_2-1)) in *  ; try lia.
+  set (m := n_2 - 1) in *.
+  replace n_2 with (m + 1) in * by lia.
   rewrite (sublist_single 0 m l) in * ; try lia.
   rewrite PreH1 in *.
   unfold UINT_MOD in *.
   rewrite list_to_Z_concat in PreH5 ; [ | lia | apply list_within_bound_sublist ; [ lia | lia | tauto] | simpl ; lia].
-  sep_apply (UIntArray.full_split_to_seg xp_pre m) ; try lia.
-  sep_apply (UIntArray.seg_to_undef_seg xp_pre m ).
+  sep_apply (UIntArray.full_split_to_seg xp m) ; try lia.
+  sep_apply (UIntArray.seg_to_undef_seg xp m ).
   sep_apply UIntArray.undef_seg_merge_to_undef_seg ; try lia.
   sep_apply UIntArray.seg_to_full.
-  replace (xp_pre + 0 * sizeof ( UINT )) with (xp_pre) by lia.
+  replace (xp + 0 * sizeof ( UINT )) with (xp) by lia.
   replace (m - 0) with m by lia.
   assert (Hm_sub_len : m = Zlength(sublist 0 m l)).
   {
@@ -383,16 +383,16 @@ Qed.
 Lemma proof_of_mpn_normalized_size_entail_wit_3 : mpn_normalized_size_entail_wit_3.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_normalized_size_entail_wit_3_split_goal_spatial.
-  - Goal_apply proof_of_mpn_normalized_size_entail_wit_3_split_goal_1.
+  - pose proof (@proof_of_mpn_normalized_size_entail_wit_3_split_goal_spatial val xp n l n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_normalized_size_entail_wit_3_split_goal_1 val xp n l n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_normalized_size_return_wit_1_split_goal_spatial : mpn_normalized_size_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z_compact.
-  assert (n = 0) by lia.
-  subst n.
+  assert (n_2 = 0) by lia.
+  subst n_2.
   rewrite Zsublist_nil in * ; try lia.
   unfold mpd_store_list.
   Exists nil.
@@ -407,7 +407,7 @@ Qed.
 Lemma proof_of_mpn_normalized_size_return_wit_1 : mpn_normalized_size_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_normalized_size_return_wit_1_split_goal_spatial.
+  - pose proof (@proof_of_mpn_normalized_size_return_wit_1_split_goal_spatial val xp n l n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_normalized_size_return_wit_2_split_goal_spatial : mpn_normalized_size_return_wit_2_split_goal_spatial.
@@ -415,27 +415,27 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z_compact.
   unfold mpd_store_list.
-  Exists (sublist 0 n l).
+  Exists (sublist 0 n_2 l).
   rewrite Zlength_sublist ; try lia.
-  replace (n - 0) with n by lia.
-  pose proof (list_within_bound_sublist UINT_MOD l 0 n (ltac:(lia)) (ltac:(lia)) (ltac:(tauto))).
+  replace (n_2 - 0) with n_2 by lia.
+  pose proof (list_within_bound_sublist UINT_MOD l 0 n_2 (ltac:(lia)) (ltac:(lia)) (ltac:(tauto))).
   split_pure_spatial; [cancel |].
   repeat split_pures; dump_pre_spatial;
     try assumption; try reflexivity; try lia.
   rewrite list_last_to_Znth.
   + rewrite Zlength_sublist ; try lia.
-    replace (n - 0 -  1) with (n - 1) by lia.
-    pose proof (list_within_bound_Znth UINT_MOD UINT_MOD_pos (sublist 0 n l) (n - 1) (ltac:(lia)) (ltac:(tauto))).
+    replace (n_2 - 0 -  1) with (n_2 - 1) by lia.
+    pose proof (list_within_bound_Znth UINT_MOD UINT_MOD_pos (sublist 0 n_2 l) (n_2 - 1) (ltac:(lia)) (ltac:(tauto))).
     repeat split; try assumption; lia.
   + intro Hnil. rewrite Hnil in PreH1.
     unfold Znth in PreH1. simpl in PreH1.
-    contradiction PreH1; destruct (Z.to_nat (n - 1)); reflexivity.
+    contradiction PreH1; destruct (Z.to_nat (n_2 - 1)); reflexivity.
 Qed.
 
 Lemma proof_of_mpn_normalized_size_return_wit_2 : mpn_normalized_size_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_normalized_size_return_wit_2_split_goal_spatial.
+  - pose proof (@proof_of_mpn_normalized_size_return_wit_2_split_goal_spatial val xp n l n_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_normalized_size_which_implies_wit_1 : mpn_normalized_size_which_implies_wit_1.
@@ -456,8 +456,8 @@ Qed.
 Lemma proof_of_mpn_add_1_entail_wit_1_1_split_goal_1 : mpn_add_1_entail_wit_1_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (unsigned_Lastnbits_range (Znth i l 0 + b) 32 ltac:(lia)) as Hrange.
-  assert (list_within_bound UINT_MOD (unsigned_last_nbits (Znth i l 0 + b) 32
+  pose proof (unsigned_Lastnbits_range (Znth i l 0 + b_2) 32 ltac:(lia)) as Hrange.
+  assert (list_within_bound UINT_MOD (unsigned_last_nbits (Znth i l 0 + b_2) 32
     :: nil)) by (simpl; unfold UINT_MOD in *; lia).
   apply list_within_bound_concat; try tauto.
 Qed.
@@ -472,29 +472,33 @@ Qed.
 Lemma proof_of_mpn_add_1_entail_wit_1_1_split_goal_3 : mpn_add_1_entail_wit_1_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  rewrite list_to_Z_concat; try lia; try tauto.
-  rewrite PreH10. simpl list_to_Z.
-  rewrite PreH8.
-  rewrite (sublist_split 0 (i + 1) i); try lia.
-  rewrite (sublist_single 0 i l); try lia.
-  rewrite list_to_Z_concat; try lia; try tauto.
-  - rewrite PreH9. simpl list_to_Z.
-    rewrite Zlength_sublist; try lia.
-    replace (i - 0) with i by lia.
-    unfold unsigned_last_nbits.
-    replace (2 ^ 32) with 4294967296 in * by reflexivity.
-    pose proof (Z_mod_add_uncarry (Znth i l 0) b UINT_MOD
-      ltac:(unfold UINT_MOD; lia)
-      ltac:(apply list_within_bound_Znth; try lia; auto)
-      ltac:(lia) PreH1) as Hsum.
-    change 4294967296 with UINT_MOD.
-    rewrite <- Hsum.
-    replace (val1_2 + Znth i l 0 * UINT_MOD ^ i + b_pre)
-      with ((val1_2 + b_pre) + Znth i l 0 * UINT_MOD ^ i) by ring.
-    rewrite <- PreH7.
-    ring.
-  - apply list_within_bound_sublist; try lia; try tauto.
-  - simpl. split; try tauto. apply list_within_bound_Znth; try lia. auto.
+  rewrite list_to_Z_concat.
+  - rewrite PreH10. simpl list_to_Z.
+    rewrite PreH8.
+    rewrite (sublist_split 0 (i + 1) i); try lia.
+    rewrite (sublist_single 0 i l); try lia.
+    rewrite list_to_Z_concat.
+    + rewrite PreH9. simpl list_to_Z.
+      rewrite Zlength_sublist; try lia.
+      replace (i - 0) with i by lia.
+      unfold unsigned_last_nbits.
+      replace (2 ^ 32) with 4294967296 in * by reflexivity.
+      pose proof (Z_mod_add_uncarry (Znth i l 0) b_2 UINT_MOD
+        ltac:(unfold UINT_MOD; lia)
+        ltac:(apply list_within_bound_Znth; try lia; auto)
+        ltac:(lia) PreH1) as Hsum.
+      change 4294967296 with UINT_MOD.
+      rewrite <- Hsum.
+      replace (val1 + Znth i l 0 * UINT_MOD ^ i + b)
+        with ((val1 + b) + Znth i l 0 * UINT_MOD ^ i) by ring.
+      rewrite <- PreH7.
+      ring.
+    + unfold UINT_MOD; lia.
+    + apply list_within_bound_sublist; try lia; try tauto.
+    + simpl. split; try tauto.
+      apply list_within_bound_Znth; try lia; auto.
+  - unfold UINT_MOD; lia.
+  - exact PreH11.
   - simpl. split; try tauto.
     change UINT_MOD with (2 ^ 32).
     apply unsigned_Lastnbits_range; lia.
@@ -503,16 +507,16 @@ Qed.
 Lemma proof_of_mpn_add_1_entail_wit_1_1 : mpn_add_1_entail_wit_1_1.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_1_split_goal_1.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_1_split_goal_2.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_1_split_goal_3.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_1_split_goal_1.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_1_split_goal_2.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_1_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_add_1_entail_wit_1_2_split_goal_1 : mpn_add_1_entail_wit_1_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (unsigned_Lastnbits_range (Znth i l 0 + b) 32 ltac:(lia)) as Hrange.
-  assert (list_within_bound UINT_MOD (unsigned_last_nbits (Znth i l 0 + b) 32
+  pose proof (unsigned_Lastnbits_range (Znth i l 0 + b_2) 32 ltac:(lia)) as Hrange.
+  assert (list_within_bound UINT_MOD (unsigned_last_nbits (Znth i l 0 + b_2) 32
     :: nil)).
   { simpl. unfold UINT_MOD in *. lia. }
   apply list_within_bound_concat; try tauto.
@@ -528,35 +532,39 @@ Qed.
 Lemma proof_of_mpn_add_1_entail_wit_1_2_split_goal_3 : mpn_add_1_entail_wit_1_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  rewrite list_to_Z_concat; try lia; try tauto.
-  rewrite PreH10. simpl list_to_Z.
-  rewrite PreH8.
-  rewrite (sublist_split 0 (i + 1) i); try lia.
-  rewrite (sublist_single 0 i l); try lia.
-  rewrite list_to_Z_concat; try lia; try tauto.
-  - rewrite PreH9. simpl list_to_Z.
-    rewrite Zlength_sublist; try lia.
-    replace (i - 0) with i by lia.
-    unfold unsigned_last_nbits.
-    replace (2 ^ 32) with 4294967296 in * by reflexivity.
-    pose proof (Z_mod_add_carry (Znth i l 0) b UINT_MOD
-      ltac:(unfold UINT_MOD; lia)
-      ltac:(apply list_within_bound_Znth; try lia; auto)
-      ltac:(lia) PreH1) as Hsum.
-    change 4294967296 with UINT_MOD.
-    rewrite Z.pow_add_r by lia.
-    replace (UINT_MOD ^ 1) with UINT_MOD by reflexivity.
-    replace (val2_2 + (Znth i l 0 + b) mod UINT_MOD * UINT_MOD ^ i +
-      1 * (UINT_MOD ^ i * UINT_MOD))
-      with (val2_2 + ((Znth i l 0 + b) mod UINT_MOD + UINT_MOD) * UINT_MOD ^ i)
-      by ring.
-    rewrite <- Hsum.
-    replace (val1_2 + Znth i l 0 * UINT_MOD ^ i + b_pre)
-      with ((val1_2 + b_pre) + Znth i l 0 * UINT_MOD ^ i) by ring.
-    rewrite <- PreH7.
-    ring.
-  - apply list_within_bound_sublist; try lia; try tauto.
-  - simpl. split; try tauto. apply list_within_bound_Znth; try lia. auto.
+  rewrite list_to_Z_concat.
+  - rewrite PreH10. simpl list_to_Z.
+    rewrite PreH8.
+    rewrite (sublist_split 0 (i + 1) i); try lia.
+    rewrite (sublist_single 0 i l); try lia.
+    rewrite list_to_Z_concat.
+    + rewrite PreH9. simpl list_to_Z.
+      rewrite Zlength_sublist; try lia.
+      replace (i - 0) with i by lia.
+      unfold unsigned_last_nbits.
+      replace (2 ^ 32) with 4294967296 in * by reflexivity.
+      pose proof (Z_mod_add_carry (Znth i l 0) b_2 UINT_MOD
+        ltac:(unfold UINT_MOD; lia)
+        ltac:(apply list_within_bound_Znth; try lia; auto)
+        ltac:(lia) PreH1) as Hsum.
+      change 4294967296 with UINT_MOD.
+      rewrite Z.pow_add_r by lia.
+      replace (UINT_MOD ^ 1) with UINT_MOD by reflexivity.
+      replace (val2 + (Znth i l 0 + b_2) mod UINT_MOD * UINT_MOD ^ i +
+        1 * (UINT_MOD ^ i * UINT_MOD))
+        with (val2 + ((Znth i l 0 + b_2) mod UINT_MOD + UINT_MOD) * UINT_MOD ^ i)
+        by ring.
+      rewrite <- Hsum.
+      replace (val1 + Znth i l 0 * UINT_MOD ^ i + b)
+        with ((val1 + b) + Znth i l 0 * UINT_MOD ^ i) by ring.
+      rewrite <- PreH7.
+      ring.
+    + unfold UINT_MOD; lia.
+    + apply list_within_bound_sublist; try lia; try tauto.
+    + simpl. split; try tauto.
+      apply list_within_bound_Znth; try lia; auto.
+  - unfold UINT_MOD; lia.
+  - exact PreH11.
   - simpl. split; try tauto.
     change UINT_MOD with (2 ^ 32).
     apply unsigned_Lastnbits_range; lia.
@@ -570,19 +578,19 @@ Qed.
 Lemma proof_of_mpn_add_1_entail_wit_1_2 : mpn_add_1_entail_wit_1_2.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_1.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_2.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_3.
-  + Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_4.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_1.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_2.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_3.
+  - Goal_apply proof_of_mpn_add_1_entail_wit_1_2_split_goal_4.
 Qed.
 
 Lemma proof_of_mpn_add_1_entail_wit_2_1 : mpn_add_1_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  set (new := unsigned_last_nbits (Znth 0 l 0 + b_pre) 32).
-  sep_apply (UIntArray.seg_single rp_pre 0 new).
-  sep_apply (UIntArray.seg_to_full rp_pre 0 (0 + 1) (new :: nil)).
-  replace (rp_pre + 0 * sizeof ( UINT )) with (rp_pre) by lia.
+  set (new := unsigned_last_nbits (Znth 0 l 0 + b) 32).
+  sep_apply (UIntArray.seg_single rp 0 new).
+  sep_apply (UIntArray.seg_to_full rp 0 (0 + 1) (new :: nil)).
+  replace (rp + 0 * sizeof ( UINT )) with (rp) by lia.
   replace (0 + 1 - 0) with 1 by lia.
   replace (0 + 1) with 1 by lia.
   Exists (new :: nil).
@@ -594,14 +602,14 @@ Proof.
   { simpl. split; [exact Hnew_range | tauto]. }
   assert (Hmain:
     list_to_Z UINT_MOD (new :: nil) + 0 * UINT_MOD ^ 1 =
-    list_to_Z UINT_MOD (sublist 0 1 l) + b_pre).
+    list_to_Z UINT_MOD (sublist 0 1 l) + b).
   {
     subst new.
     unfold UINT_MOD in *; simpl.
     unfold unsigned_last_nbits in *.
     replace (2 ^ 32) with 4294967296 in * by reflexivity.
     rewrite (sublist_single 0); try lia. simpl.
-    pose proof (Z_mod_add_uncarry (Znth 0 l 0) b_pre 4294967296
+    pose proof (Z_mod_add_uncarry (Znth 0 l 0) b 4294967296
       ltac:(lia) ltac:(apply list_within_bound_Znth; try lia; auto)
       ltac:(lia) PreH1) as Hsum.
     rewrite <- Hsum.
@@ -617,10 +625,10 @@ Qed.
 Lemma proof_of_mpn_add_1_entail_wit_2_2 : mpn_add_1_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  set (new := unsigned_last_nbits (Znth 0 l 0 + b_pre) 32).
-  sep_apply (UIntArray.seg_single rp_pre 0 new).
-  sep_apply (UIntArray.seg_to_full rp_pre 0 (0 + 1) (new :: nil)).
-  replace (rp_pre + 0 * sizeof ( UINT )) with (rp_pre) by lia.
+  set (new := unsigned_last_nbits (Znth 0 l 0 + b) 32).
+  sep_apply (UIntArray.seg_single rp 0 new).
+  sep_apply (UIntArray.seg_to_full rp 0 (0 + 1) (new :: nil)).
+  replace (rp + 0 * sizeof ( UINT )) with (rp) by lia.
   replace (0 + 1 - 0) with 1 by lia.
   replace (0 + 1) with 1 by lia.
   Exists (new :: nil).
@@ -632,14 +640,14 @@ Proof.
   { simpl. split; [exact Hnew_range | tauto]. }
   assert (Hmain:
     list_to_Z UINT_MOD (new :: nil) + 1 * UINT_MOD ^ 1 =
-    list_to_Z UINT_MOD (sublist 0 1 l) + b_pre).
+    list_to_Z UINT_MOD (sublist 0 1 l) + b).
   {
     subst new.
     rewrite (sublist_single 0); try lia.
     simpl.
     unfold unsigned_last_nbits in *.
     replace (2 ^ 32) with 4294967296 in * by reflexivity.
-    pose proof (Z_mod_add_carry (Znth 0 l 0) b_pre 4294967296
+    pose proof (Z_mod_add_carry (Znth 0 l 0) b 4294967296
       ltac:(lia) ltac:(apply list_within_bound_Znth; try lia; auto)
       ltac:(lia) PreH1) as Hsum.
     rewrite <- Hsum.
@@ -656,15 +664,15 @@ Lemma proof_of_mpn_add_1_return_wit_1 : mpn_add_1_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z , mpd_store_list.
-  assert (Hlen_done : i = n_pre) by lia. subst i.
+  assert (Hlen_done : i = n) by lia. subst i.
   match goal with
-  | Hlen : Zlength l' = n_pre |- _ => rewrite Hlen
+  | Hlen : Zlength l' = n |- _ => rewrite Hlen
   end.
   rewrite UIntArray.undef_seg_empty.
   rewrite Hlen_done in PreH8.
   rewrite sublist_self in PreH8 by lia.
   assert (val = val1) by lia. subst val1.
-  assert (Hmain: val2 + b * UINT_MOD ^ n_pre = val + b_pre).
+  assert (Hmain: val2 + b_2 * UINT_MOD ^ n = val + b).
   { rewrite Hlen_done in PreH6. lia. }
   Exists val2.
   Exists l l'.
@@ -672,7 +680,7 @@ Proof.
   | Hval2 : list_to_Z _ l' = val2 |- _ => rewrite Hval2
   end.
   match goal with
-  | Hlen : Zlength l' = n_pre |- _ => rewrite Hlen
+  | Hlen : Zlength l' = n |- _ => rewrite Hlen
   end.
   rewrite PreH11.
   split_pure_spatial.
@@ -715,8 +723,8 @@ Qed.
 Lemma proof_of_mpn_add_n_entail_wit_1 : mpn_add_n_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_1_split_goal_1.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_1_split_goal_2.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_1_split_goal_1 val_a val_b n l_a l_b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_1_split_goal_2 val_a val_b n l_a l_b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_add_n_entail_wit_2_1_split_goal_1 : mpn_add_n_entail_wit_2_1_split_goal_1.
@@ -737,15 +745,15 @@ Proof.
     ltac:(lia)) as Hinner_range.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hval_app:
-    list_to_Z UINT_MOD (l_r_2 ++ out :: nil) =
-    val_r_2 + out * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l_r ++ out :: nil) =
+    val_r + out * UINT_MOD ^ i).
   {
-    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r_2 out Hout_range).
+    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r out Hout_range).
     rewrite PreH10, PreH12; ring.
   }
   assert (Ha_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_a) =
-    val_a_prefix_2 + Znth i l_a 0 * UINT_MOD ^ i).
+    val_a_prefix + Znth i l_a 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i).
     - rewrite PreH8; ring.
@@ -754,7 +762,7 @@ Proof.
   }
   assert (Hb_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_b) =
-    val_b_prefix_2 + Znth i l_b 0 * UINT_MOD ^ i).
+    val_b_prefix + Znth i l_b 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i).
     - rewrite PreH9; ring.
@@ -798,9 +806,9 @@ Qed.
 Lemma proof_of_mpn_add_n_entail_wit_2_1 : mpn_add_n_entail_wit_2_1.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_1_split_goal_1.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_1_split_goal_2.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_1_split_goal_3.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_1_split_goal_1 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_1_split_goal_2 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_1_split_goal_3 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_add_n_entail_wit_2_2_split_goal_1 : mpn_add_n_entail_wit_2_2_split_goal_1.
@@ -821,15 +829,15 @@ Proof.
     ltac:(lia)) as Hinner_range.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hval_app:
-    list_to_Z UINT_MOD (l_r_2 ++ out :: nil) =
-    val_r_2 + out * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l_r ++ out :: nil) =
+    val_r + out * UINT_MOD ^ i).
   {
-    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r_2 out Hout_range).
+    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r out Hout_range).
     rewrite PreH10, PreH12; ring.
   }
   assert (Ha_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_a) =
-    val_a_prefix_2 + Znth i l_a 0 * UINT_MOD ^ i).
+    val_a_prefix + Znth i l_a 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i).
     - rewrite PreH8; ring.
@@ -838,7 +846,7 @@ Proof.
   }
   assert (Hb_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_b) =
-    val_b_prefix_2 + Znth i l_b 0 * UINT_MOD ^ i).
+    val_b_prefix + Znth i l_b 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i).
     - rewrite PreH9; ring.
@@ -882,9 +890,9 @@ Qed.
 Lemma proof_of_mpn_add_n_entail_wit_2_2 : mpn_add_n_entail_wit_2_2.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_2_split_goal_1.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_2_split_goal_2.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_2_split_goal_3.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_2_split_goal_1 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_2_split_goal_2 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_2_split_goal_3 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_add_n_entail_wit_2_3_split_goal_1 : mpn_add_n_entail_wit_2_3_split_goal_1.
@@ -905,15 +913,15 @@ Proof.
     ltac:(lia)) as Hinner_range.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hval_app:
-    list_to_Z UINT_MOD (l_r_2 ++ out :: nil) =
-    val_r_2 + out * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l_r ++ out :: nil) =
+    val_r + out * UINT_MOD ^ i).
   {
-    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r_2 out Hout_range).
+    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r out Hout_range).
     rewrite PreH10, PreH12; ring.
   }
   assert (Ha_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_a) =
-    val_a_prefix_2 + Znth i l_a 0 * UINT_MOD ^ i).
+    val_a_prefix + Znth i l_a 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i).
     - rewrite PreH8; ring.
@@ -922,7 +930,7 @@ Proof.
   }
   assert (Hb_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_b) =
-    val_b_prefix_2 + Znth i l_b 0 * UINT_MOD ^ i).
+    val_b_prefix + Znth i l_b 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i).
     - rewrite PreH9; ring.
@@ -966,9 +974,9 @@ Qed.
 Lemma proof_of_mpn_add_n_entail_wit_2_3 : mpn_add_n_entail_wit_2_3.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_3_split_goal_1.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_3_split_goal_2.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_3_split_goal_3.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_3_split_goal_1 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_3_split_goal_2 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_3_split_goal_3 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_add_n_entail_wit_2_4_split_goal_1 : mpn_add_n_entail_wit_2_4_split_goal_1.
@@ -989,15 +997,15 @@ Proof.
     ltac:(lia)) as Hinner_range.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hval_app:
-    list_to_Z UINT_MOD (l_r_2 ++ out :: nil) =
-    val_r_2 + out * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l_r ++ out :: nil) =
+    val_r + out * UINT_MOD ^ i).
   {
-    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r_2 out HOut_range).
+    rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 l_r out HOut_range).
     rewrite PreH10, PreH12; ring.
   }
   assert (Ha_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_a) =
-    val_a_prefix_2 + Znth i l_a 0 * UINT_MOD ^ i).
+    val_a_prefix + Znth i l_a 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i).
     - rewrite PreH8; ring.
@@ -1006,7 +1014,7 @@ Proof.
   }
   assert (Hb_sub:
     list_to_Z UINT_MOD (sublist 0 (i + 1) l_b) =
-    val_b_prefix_2 + Znth i l_b 0 * UINT_MOD ^ i).
+    val_b_prefix + Znth i l_b 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i).
     - rewrite PreH9; ring.
@@ -1050,17 +1058,17 @@ Qed.
 Lemma proof_of_mpn_add_n_entail_wit_2_4 : mpn_add_n_entail_wit_2_4.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_4_split_goal_1.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_4_split_goal_2.
-  + Goal_apply proof_of_mpn_add_n_entail_wit_2_4_split_goal_3.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_4_split_goal_1 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_4_split_goal_2 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
+  + pose proof (@proof_of_mpn_add_n_entail_wit_2_4_split_goal_3 val_a val_b n l_a l_b l_r val_a_prefix val_b_prefix val_r i cy PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_add_n_return_wit_1 : mpn_add_n_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hdone : i = n_pre) by lia. subst i.
-  assert (Hmain : val_r + cy * UINT_MOD ^ n_pre =
-      val_a_implementation + val_b_implementation).
+  assert (Hdone : i = n) by lia. subst i.
+  assert (Hmain : val_r + cy * UINT_MOD ^ n =
+      val_a + val_b).
   {
     rewrite Hdone in PreH11.
     rewrite sublist_self in PreH6 by lia.
@@ -1084,7 +1092,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold mpd_store_Z, mpd_store_list.
   Intros l1 l2.
-  Exists l2 l1.
+  Exists l1 l2.
   rewrite <- H0, <- H2.
   split_pure_spatial.
   - cancel.
@@ -1094,7 +1102,7 @@ Qed.
 Lemma proof_of_mpn_add_return_wit_1 : mpn_add_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (val_r_out_2 + val' * UINT_MOD ^ bn_pre).
+  Exists (val_r_out + val' * UINT_MOD ^ bn).
   unfold mpd_store_Z , mpd_store_list.
   Intros la' lr' la lb.
   destruct H as [Hla'_val Hla'_bound].
@@ -1103,26 +1111,26 @@ Proof.
   destruct H5 as [Hlb_val Hlb_bound].
   Exists (la ++ la') lb (l_r ++ lr').
   rewrite <- H6, <- H4, <- H2, <- H0.
-  sep_apply (UIntArray.full_merge_to_full rp_pre) ; try lia.
-  sep_apply (UIntArray.full_merge_to_full ap_pre) ; try lia.
+  sep_apply (UIntArray.full_merge_to_full rp) ; try lia.
+  sep_apply (UIntArray.full_merge_to_full ap) ; try lia.
   repeat rewrite Zlength_app.
   try rewrite PreH9.
   try rewrite <- H6; try rewrite <- H4; try rewrite <- H2; try rewrite <- H0.
-  replace (bn_pre + (an_pre - bn_pre)) with an_pre by lia.
+  replace (bn + (an - bn)) with an by lia.
   split_pure_spatial.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try reflexivity; try assumption; try lia.
     all : try apply list_within_bound_concat ; try tauto.
     all : unfold UINT_MOD in *.
-  + replace (an_pre) with (bn_pre + (an_pre - bn_pre)) by lia.
+  + replace (an) with (bn + (an - bn)) by lia.
     rewrite Z.pow_add_r by lia.
-    replace (val_r_out_2 + val' * 4294967296 ^ bn_pre +
-      retval * (4294967296 ^ bn_pre * 4294967296 ^ (an_pre - bn_pre)))
-      with (val_r_out_2 + (val' + retval * 4294967296 ^ (an_pre - bn_pre)) *
-        4294967296 ^ bn_pre) by ring.
+    replace (val_r_out + val' * 4294967296 ^ bn +
+      retval_2 * (4294967296 ^ bn * 4294967296 ^ (an - bn)))
+      with (val_r_out + (val' + retval_2 * 4294967296 ^ (an - bn)) *
+        4294967296 ^ bn) by ring.
     rewrite PreH13.
-    replace (val_a_low + val_a_high * 4294967296 ^ bn_pre + val_b)
-      with ((val_a_low + val_b) + val_a_high * 4294967296 ^ bn_pre) by ring.
+    replace (val_a_low + val_a_high * 4294967296 ^ bn + val_b)
+      with ((val_a_low + val_b) + val_a_high * 4294967296 ^ bn) by ring.
     rewrite <- PreH12.
     rewrite PreH1.
     ring.
@@ -1143,15 +1151,15 @@ Qed.
 Lemma proof_of_mpn_add_return_wit_2 : mpn_add_return_wit_2.
 Proof. 
   LLM_pre_process ltac:(int_auto).
-  assert (an_pre = bn_pre) by lia. subst an_pre.
-  Exists val_r_out_2.
+  assert (an = bn) by lia. subst an.
+  Exists val_r_out.
   unfold mpd_store_Z , mpd_store_list.
   Intros la lb lr.
   destruct H as [Hla_val Hla_bound].
   destruct H1 as [Hlb_val Hlb_bound].
   destruct H3 as [Hlr_val Hlr_bound].
   Exists la lb l_r.
-  replace (bn_pre - bn_pre) with 0 in * by lia.
+  replace (bn - bn) with 0 in * by lia.
   symmetry in H4.
   apply Zlength_nil_inv in H4.
   subst lr. simpl in Hlr_val.
@@ -1182,7 +1190,7 @@ Proof.
   Intros l.
   destruct H as [Hval Hbound].
   pose proof H0 as Hlen.
-  Exists (list_to_Z UINT_MOD (sublist bn an l)) (list_to_Z UINT_MOD (sublist 0 bn l)) .
+  Exists (list_to_Z UINT_MOD (sublist 0 bn l)) (list_to_Z UINT_MOD (sublist bn an l)).
   Exists (sublist 0 bn l) (sublist bn an l).
   rewrite Zlength_sublist ; try lia.
   sep_apply (UIntArray.full_split_to_full ap bn) ; try lia.
@@ -1193,16 +1201,17 @@ Proof.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try reflexivity; try assumption; try lia.
     all : try apply list_within_bound_sublist ; try lia ; try tauto.
-    rewrite <- Hval.
-    rewrite <- (sublist_self l an) at 1; try lia.
-    rewrite (sublist_split 0 an bn) ; try lia.
-    unfold UINT_MOD in *.
-    rewrite list_to_Z_concat ; try lia.
-    rewrite Zlength_sublist ; try lia.
-    replace (bn - 0) with bn by lia.
-    lia.
-    + apply list_within_bound_sublist; try lia; try tauto.
-    + apply list_within_bound_sublist; try lia; try tauto.
+    + rewrite <- Hval.
+      rewrite <- (sublist_self l an) at 1; try lia.
+      rewrite (sublist_split 0 an bn) ; try lia.
+      unfold UINT_MOD in *.
+      rewrite list_to_Z_concat.
+      * rewrite Zlength_sublist ; try lia.
+        replace (bn - 0) with bn by lia.
+        lia.
+      * lia.
+      * apply list_within_bound_sublist; try lia; try tauto.
+      * apply list_within_bound_sublist; try lia; try tauto.
     + split; [reflexivity |].
       apply list_within_bound_sublist; try lia; try tauto.
     + split; [reflexivity |].
@@ -1218,7 +1227,7 @@ Qed.
 Lemma proof_of_mpn_add_which_implies_wit_2 : mpn_add_which_implies_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_add_which_implies_wit_2_split_goal_spatial.
+  pose proof (@proof_of_mpn_add_which_implies_wit_2_split_goal_spatial an bn rp PreH1 PreH2) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_add_which_implies_wit_3 : mpn_add_which_implies_wit_3.
@@ -1240,15 +1249,15 @@ Lemma proof_of_gmp_umul_ppmm_return_wit_1_split_goal_1 : gmp_umul_ppmm_return_wi
 Proof.
   LLM_pre_process ltac:(int_auto).
   
-  (* 证明数学等式：w1_value * UINT_MOD + w0_value = u_pre * v_pre *)
+  (* 证明数学等式：w1_value * UINT_MOD + w0_value = u * v *)
   (* 使用GmpAux.v中的umul_ppmm_correct_with_carry引理 *)
   unfold UINT_MOD.
   
   (* 定义算法中的各个部分 *)
-  set (ul := Z.land u_pre 65535).
-  set (uh := Z.shiftr u_pre 16).
-  set (vl := Z.land v_pre 65535).
-  set (vh := Z.shiftr v_pre 16).
+  set (ul := Z.land u 65535).
+  set (uh := Z.shiftr u 16).
+  set (vl := Z.land v 65535).
+  set (vh := Z.shiftr v 16).
   set (x0 := ul * vl).
   set (x1 := ul * vh).
   set (x2 := uh * vl).
@@ -1259,11 +1268,11 @@ Proof.
   (* 定义w1和w0根据引理 *)
   set (w1 := ((x3 + 65536) mod 4294967296 + Z.shiftr x1'' 16) mod 4294967296).
   set (w0 := ((Z.shiftl x1'' 16) mod 4294967296 + Z.land x0 65535) mod 4294967296).
-  assert (Hu32: 0 <= u_pre < 4294967296) by lia.
-  assert (Hv32: 0 <= v_pre < 4294967296) by lia.
+  assert (Hu32: 0 <= u < 4294967296) by lia.
+  assert (Hv32: 0 <= v < 4294967296) by lia.
   
-  (* 使用umul_ppmm_correct_with_carry引理证明w1 * 4294967296 + w0 = u_pre * v_pre *)
-  pose proof (umul_ppmm_correct_with_carry u_pre v_pre ul uh vl vh x0 x1 x2 x3
+  (* 使用umul_ppmm_correct_with_carry引理证明w1 * 4294967296 + w0 = u * v *)
+  pose proof (umul_ppmm_correct_with_carry u v ul uh vl vh x0 x1 x2 x3
     Hu32
     Hv32
     eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl) as Hlemma.
@@ -1273,22 +1282,22 @@ Proof.
     pose proof Hv32 as Hv.
     
 
-    assert (Hx1_exp: 0 <= Z.land u_pre 65535 * Z.shiftr v_pre 16 < 4294967296).
-    { pose proof (land_65535_bounds u_pre Hu32) as Hul.
-      pose proof (shiftr_16_bounds v_pre Hv) as Hvh.
+    assert (Hx1_exp: 0 <= Z.land u 65535 * Z.shiftr v 16 < 4294967296).
+    { pose proof (land_65535_bounds u Hu32) as Hul.
+      pose proof (shiftr_16_bounds v Hv) as Hvh.
       split; [apply Z.mul_nonneg_nonneg; lia | nia]. }
-    assert (Hx0_exp: 0 <= Z.land u_pre 65535 * Z.land v_pre 65535 < 4294967296).
-    { pose proof (land_65535_bounds u_pre Hu32) as Hul.
-      pose proof (land_65535_bounds v_pre Hv32) as Hvl.
+    assert (Hx0_exp: 0 <= Z.land u 65535 * Z.land v 65535 < 4294967296).
+    { pose proof (land_65535_bounds u Hu32) as Hul.
+      pose proof (land_65535_bounds v Hv32) as Hvl.
       split; [apply Z.mul_nonneg_nonneg; lia | nia]. }
-    assert (Hx2_exp: 0 <= Z.shiftr u_pre 16 * Z.land v_pre 65535 < 4294967296).
-    { pose proof (shiftr_16_bounds u_pre Hu) as Huh.
-      pose proof (land_65535_bounds v_pre Hv32) as Hvl.
+    assert (Hx2_exp: 0 <= Z.shiftr u 16 * Z.land v 65535 < 4294967296).
+    { pose proof (shiftr_16_bounds u Hu) as Huh.
+      pose proof (land_65535_bounds v Hv32) as Hvl.
       split; [apply Z.mul_nonneg_nonneg; lia | nia]. }
 
-    rewrite (unsigned_last_nbits_eq (Z.land u_pre 65535 * Z.shiftr v_pre 16) 32) in PreH1 by lia.
-    rewrite (unsigned_last_nbits_eq (Z.land u_pre 65535 * Z.land v_pre 65535) 32) in PreH1 by lia.
-    rewrite (unsigned_last_nbits_eq (Z.shiftr u_pre 16 * Z.land v_pre 65535) 32) in PreH1 by lia.
+    rewrite (unsigned_last_nbits_eq (Z.land u 65535 * Z.shiftr v 16) 32) in PreH1 by lia.
+    rewrite (unsigned_last_nbits_eq (Z.land u 65535 * Z.land v 65535) 32) in PreH1 by lia.
+    rewrite (unsigned_last_nbits_eq (Z.shiftr u 16 * Z.land v 65535) 32) in PreH1 by lia.
     unfold unsigned_last_nbits in PreH1.
     change (2 ^ 32) with 4294967296 in PreH1.
     unfold x1'', x1', x0, x1, x2, ul, uh, vl, vh.
@@ -1314,22 +1323,22 @@ Proof.
   
   
   (* 证明各部分在范围内 *)
-  assert (Hul_bounds: 0 <= Z.land u_pre 65535 < 65536) by (apply land_65535_bounds; assumption).
-  assert (Hvl_bounds: 0 <= Z.land v_pre 65535 < 65536) by (apply land_65535_bounds; assumption).
-  assert (Huh_bounds: 0 <= Z.shiftr u_pre 16 < 65536) by (apply shiftr_16_bounds; exact Hu).
-  assert (Hvh_bounds: 0 <= Z.shiftr v_pre 16 < 65536) by (apply shiftr_16_bounds; exact Hv).
+  assert (Hul_bounds: 0 <= Z.land u 65535 < 65536) by (apply land_65535_bounds; assumption).
+  assert (Hvl_bounds: 0 <= Z.land v 65535 < 65536) by (apply land_65535_bounds; assumption).
+  assert (Huh_bounds: 0 <= Z.shiftr u 16 < 65536) by (apply shiftr_16_bounds; exact Hu).
+  assert (Hvh_bounds: 0 <= Z.shiftr v 16 < 65536) by (apply shiftr_16_bounds; exact Hv).
   
   (* 各乘积在 [0, 2^32) 范围内 *)
-  assert (Hx0_small: 0 <= Z.land u_pre 65535 * Z.land v_pre 65535 < 4294967296) by nia.
-  assert (Hx1_small: 0 <= Z.land u_pre 65535 * Z.shiftr v_pre 16 < 4294967296) by nia.
-  assert (Hx2_small: 0 <= Z.shiftr u_pre 16 * Z.land v_pre 65535 < 4294967296) by nia.
-  assert (Hx3_small: 0 <= Z.shiftr u_pre 16 * Z.shiftr v_pre 16 < 4294967296) by nia.
+  assert (Hx0_small: 0 <= Z.land u 65535 * Z.land v 65535 < 4294967296) by nia.
+  assert (Hx1_small: 0 <= Z.land u 65535 * Z.shiftr v 16 < 4294967296) by nia.
+  assert (Hx2_small: 0 <= Z.shiftr u 16 * Z.land v 65535 < 4294967296) by nia.
+  assert (Hx3_small: 0 <= Z.shiftr u 16 * Z.shiftr v 16 < 4294967296) by nia.
   
   (* 简化 mod 操作 *)
-  rewrite (Z.mod_small (Z.land u_pre 65535 * Z.land v_pre 65535) 4294967296) by lia.
-  rewrite (Z.mod_small (Z.land u_pre 65535 * Z.shiftr v_pre 16) 4294967296) by lia.
-  rewrite (Z.mod_small (Z.shiftr u_pre 16 * Z.land v_pre 65535) 4294967296) by lia.
-  rewrite (Z.mod_small (Z.shiftr u_pre 16 * Z.shiftr v_pre 16) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.land u 65535 * Z.land v 65535) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.land u 65535 * Z.shiftr v 16) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.shiftr u 16 * Z.land v 65535) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.shiftr u 16 * Z.shiftr v 16) 4294967296) by lia.
   
   exact Hlemma.
 Qed.
@@ -1337,22 +1346,22 @@ Qed.
 Lemma proof_of_gmp_umul_ppmm_return_wit_1 : gmp_umul_ppmm_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_gmp_umul_ppmm_return_wit_1_split_goal_1.
+  pose proof (@proof_of_gmp_umul_ppmm_return_wit_1_split_goal_1 u v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_gmp_umul_ppmm_return_wit_2_split_goal_1 : gmp_umul_ppmm_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   
-  (* 证明数学等式：w1_value * UINT_MOD + w0_value = u_pre * v_pre *)
+  (* 证明数学等式：w1_value * UINT_MOD + w0_value = u * v *)
   (* 使用GmpAux.v中的umul_ppmm_correct_no_carry引理 *)
   unfold UINT_MOD.
   
   (* 定义算法中的各个部分 *)
-  set (ul := Z.land u_pre 65535).
-  set (uh := Z.shiftr u_pre 16).
-  set (vl := Z.land v_pre 65535).
-  set (vh := Z.shiftr v_pre 16).
+  set (ul := Z.land u 65535).
+  set (uh := Z.shiftr u 16).
+  set (vl := Z.land v 65535).
+  set (vh := Z.shiftr v 16).
   set (x0 := ul * vl).
   set (x1 := ul * vh).
   set (x2 := uh * vl).
@@ -1363,11 +1372,11 @@ Proof.
   (* 定义w1和w0根据引理（无进位情况） *)
   set (w1 := (x3 + Z.shiftr x1'' 16) mod 4294967296).
   set (w0 := ((Z.shiftl x1'' 16) mod 4294967296 + Z.land x0 65535) mod 4294967296).
-  assert (Hu32: 0 <= u_pre < 4294967296) by lia.
-  assert (Hv32: 0 <= v_pre < 4294967296) by lia.
+  assert (Hu32: 0 <= u < 4294967296) by lia.
+  assert (Hv32: 0 <= v < 4294967296) by lia.
   
   (* 使用umul_ppmm_correct_no_carry引理 *)
-  pose proof (umul_ppmm_correct_no_carry u_pre v_pre ul uh vl vh x0 x1 x2 x3
+  pose proof (umul_ppmm_correct_no_carry u v ul uh vl vh x0 x1 x2 x3
     Hu32
     Hv32
     eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl eq_refl) as Hlemma.
@@ -1377,22 +1386,22 @@ Proof.
     pose proof Hv32 as Hv.
     
 
-    assert (Hx1_exp: 0 <= Z.land u_pre 65535 * Z.shiftr v_pre 16 < 4294967296).
-    { pose proof (land_65535_bounds u_pre Hu32) as Hul.
-      pose proof (shiftr_16_bounds v_pre Hv) as Hvh.
+    assert (Hx1_exp: 0 <= Z.land u 65535 * Z.shiftr v 16 < 4294967296).
+    { pose proof (land_65535_bounds u Hu32) as Hul.
+      pose proof (shiftr_16_bounds v Hv) as Hvh.
       split; [apply Z.mul_nonneg_nonneg; lia | nia]. }
-    assert (Hx0_exp: 0 <= Z.land u_pre 65535 * Z.land v_pre 65535 < 4294967296).
-    { pose proof (land_65535_bounds u_pre Hu32) as Hul.
-      pose proof (land_65535_bounds v_pre Hv32) as Hvl.
+    assert (Hx0_exp: 0 <= Z.land u 65535 * Z.land v 65535 < 4294967296).
+    { pose proof (land_65535_bounds u Hu32) as Hul.
+      pose proof (land_65535_bounds v Hv32) as Hvl.
       split; [apply Z.mul_nonneg_nonneg; lia | nia]. }
-    assert (Hx2_exp: 0 <= Z.shiftr u_pre 16 * Z.land v_pre 65535 < 4294967296).
-    { pose proof (shiftr_16_bounds u_pre Hu) as Huh.
-      pose proof (land_65535_bounds v_pre Hv32) as Hvl.
+    assert (Hx2_exp: 0 <= Z.shiftr u 16 * Z.land v 65535 < 4294967296).
+    { pose proof (shiftr_16_bounds u Hu) as Huh.
+      pose proof (land_65535_bounds v Hv32) as Hvl.
       split; [apply Z.mul_nonneg_nonneg; lia | nia]. }
 
-    rewrite (unsigned_last_nbits_eq (Z.land u_pre 65535 * Z.shiftr v_pre 16) 32) in PreH1 by lia.
-    rewrite (unsigned_last_nbits_eq (Z.land u_pre 65535 * Z.land v_pre 65535) 32) in PreH1 by lia.
-    rewrite (unsigned_last_nbits_eq (Z.shiftr u_pre 16 * Z.land v_pre 65535) 32) in PreH1 by lia.
+    rewrite (unsigned_last_nbits_eq (Z.land u 65535 * Z.shiftr v 16) 32) in PreH1 by lia.
+    rewrite (unsigned_last_nbits_eq (Z.land u 65535 * Z.land v 65535) 32) in PreH1 by lia.
+    rewrite (unsigned_last_nbits_eq (Z.shiftr u 16 * Z.land v 65535) 32) in PreH1 by lia.
     unfold unsigned_last_nbits in PreH1.
     change (2 ^ 32) with 4294967296 in PreH1.
     unfold x1'', x1', x0, x1, x2, ul, uh, vl, vh.
@@ -1423,22 +1432,22 @@ Proof.
   
   
   (* 证明各部分在范围内 *)
-  assert (Hul_bounds: 0 <= Z.land u_pre 65535 < 65536) by (apply land_65535_bounds; assumption).
-  assert (Hvl_bounds: 0 <= Z.land v_pre 65535 < 65536) by (apply land_65535_bounds; assumption).
-  assert (Huh_bounds: 0 <= Z.shiftr u_pre 16 < 65536) by (apply shiftr_16_bounds; exact Hu).
-  assert (Hvh_bounds: 0 <= Z.shiftr v_pre 16 < 65536) by (apply shiftr_16_bounds; exact Hv).
+  assert (Hul_bounds: 0 <= Z.land u 65535 < 65536) by (apply land_65535_bounds; assumption).
+  assert (Hvl_bounds: 0 <= Z.land v 65535 < 65536) by (apply land_65535_bounds; assumption).
+  assert (Huh_bounds: 0 <= Z.shiftr u 16 < 65536) by (apply shiftr_16_bounds; exact Hu).
+  assert (Hvh_bounds: 0 <= Z.shiftr v 16 < 65536) by (apply shiftr_16_bounds; exact Hv).
   
   (* 各乘积在 [0, 2^32) 范围内 *)
-  assert (Hx0_small: 0 <= Z.land u_pre 65535 * Z.land v_pre 65535 < 4294967296) by nia.
-  assert (Hx1_small: 0 <= Z.land u_pre 65535 * Z.shiftr v_pre 16 < 4294967296) by nia.
-  assert (Hx2_small: 0 <= Z.shiftr u_pre 16 * Z.land v_pre 65535 < 4294967296) by nia.
-  assert (Hx3_small: 0 <= Z.shiftr u_pre 16 * Z.shiftr v_pre 16 < 4294967296) by nia.
+  assert (Hx0_small: 0 <= Z.land u 65535 * Z.land v 65535 < 4294967296) by nia.
+  assert (Hx1_small: 0 <= Z.land u 65535 * Z.shiftr v 16 < 4294967296) by nia.
+  assert (Hx2_small: 0 <= Z.shiftr u 16 * Z.land v 65535 < 4294967296) by nia.
+  assert (Hx3_small: 0 <= Z.shiftr u 16 * Z.shiftr v 16 < 4294967296) by nia.
   
   (* 简化 mod 操作 *)
-  rewrite (Z.mod_small (Z.land u_pre 65535 * Z.land v_pre 65535) 4294967296) by lia.
-  rewrite (Z.mod_small (Z.land u_pre 65535 * Z.shiftr v_pre 16) 4294967296) by lia.
-  rewrite (Z.mod_small (Z.shiftr u_pre 16 * Z.land v_pre 65535) 4294967296) by lia.
-  rewrite (Z.mod_small (Z.shiftr u_pre 16 * Z.shiftr v_pre 16) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.land u 65535 * Z.land v 65535) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.land u 65535 * Z.shiftr v 16) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.shiftr u 16 * Z.land v 65535) 4294967296) by lia.
+  rewrite (Z.mod_small (Z.shiftr u 16 * Z.shiftr v 16) 4294967296) by lia.
   
   exact Hlemma.
 Qed.
@@ -1446,7 +1455,7 @@ Qed.
 Lemma proof_of_gmp_umul_ppmm_return_wit_2 : gmp_umul_ppmm_return_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_gmp_umul_ppmm_return_wit_2_split_goal_1.
+  pose proof (@proof_of_gmp_umul_ppmm_return_wit_2_split_goal_1 u v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_mul_1_entail_wit_1_split_goal_1 : mpn_mul_1_entail_wit_1_split_goal_1.
@@ -1467,135 +1476,110 @@ Qed.
 Lemma proof_of_mpn_mul_1_entail_wit_1 : mpn_mul_1_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_1_split_goal_3.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_1_split_goal_1 : mpn_mul_1_entail_wit_5_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (HM: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  assert (Hcl: 0 <= cl < UINT_MOD) by (unfold UINT_MOD; lia).
-  assert (Hlpl: 0 <= lpl < UINT_MOD) by (unfold UINT_MOD; lia).
-  assert (Hres: 0 <= unsigned_last_nbits (lpl + cl) 32 < UINT_MOD).
-  { unfold unsigned_last_nbits, UINT_MOD. apply Z.mod_pos_bound. lia. }
-  assert (Hsum: lpl + cl = unsigned_last_nbits (lpl + cl) 32).
-  { unfold unsigned_last_nbits. apply Z_mod_add_uncarry; unfold UINT_MOD, unsigned_last_nbits in *; lia. }
-  rewrite (list_to_Z_concat_r UINT_MOD HM l_rp_2 (unsigned_last_nbits (lpl + cl) 32) Hres).
-  rewrite PreH10.
-  rewrite (list_to_Z_list_append UINT_MOD HM l i) by (auto; lia).
-  rewrite Z.pow_add_r by lia.
-  rewrite Z.pow_1_r.
-  nia.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_1_split_goal_2 : mpn_mul_1_entail_wit_5_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  apply list_within_bound_concat; auto.
-  simpl; split; auto.
-  unfold unsigned_last_nbits, UINT_MOD.
-  pose proof (Z.mod_pos_bound (lpl + cl) (2 ^ 32)).
-  lia.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_1_split_goal_3 : mpn_mul_1_entail_wit_5_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  rewrite Zlength_app, Zlength_cons, Zlength_nil.
-  lia.
+  - pose proof (@proof_of_mpn_mul_1_entail_wit_1_split_goal_1 l n vl PreH1 PreH2 PreH3 PreH4 PreH5 PreH6) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_mul_1_entail_wit_1_split_goal_3 l n vl PreH1 PreH2 PreH3 PreH4 PreH5 PreH6) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_mul_1_entail_wit_5_1 : mpn_mul_1_entail_wit_5_1.
 Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_1_split_goal_1.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_1_split_goal_2.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_1_split_goal_3.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_2_split_goal_1 : mpn_mul_1_entail_wit_5_2_split_goal_1.
-Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (HM: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  assert (Hcl: 0 <= cl < UINT_MOD) by (unfold UINT_MOD; lia).
-  assert (Hlpl: 0 <= lpl < UINT_MOD) by (unfold UINT_MOD; lia).
-  assert (Hres: 0 <= unsigned_last_nbits (lpl + cl) 32 < UINT_MOD).
-  { unfold unsigned_last_nbits, UINT_MOD. apply Z.mod_pos_bound. lia. }
-  assert (Hsum: lpl + cl = unsigned_last_nbits (lpl + cl) 32 + UINT_MOD).
-  { unfold unsigned_last_nbits. apply Z_mod_add_carry; try (unfold UINT_MOD; lia). exact PreH1. }
-  assert (Hdigit: 0 <= Znth i l 0 < UINT_MOD).
-  { apply list_within_bound_Znth_bound; auto; lia. }
-  assert (Hprod: Znth i l 0 * vl_pre <= (UINT_MOD - 1) * (UINT_MOD - 1)).
-  { apply Z.mul_le_mono_nonneg; unfold UINT_MOD in *; lia. }
-  assert (Hhigh: hpl <= UINT_MOD - 2) by (unfold UINT_MOD in *; nia).
-  assert (Hhighmod: unsigned_last_nbits (1 + hpl) 32 = 1 + hpl).
-  { unfold unsigned_last_nbits. apply Z.mod_small. unfold UINT_MOD in *; lia. }
-  rewrite Hhighmod.
-  rewrite (list_to_Z_concat_r UINT_MOD HM l_rp_2 (unsigned_last_nbits (lpl + cl) 32) Hres).
-  rewrite PreH10.
-  rewrite (list_to_Z_list_append UINT_MOD HM l i) by (auto; lia).
-  rewrite Z.pow_add_r by lia.
-  rewrite Z.pow_1_r.
-  nia.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_2_split_goal_2 : mpn_mul_1_entail_wit_5_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  apply list_within_bound_concat; auto.
-  simpl; split; auto.
-  unfold unsigned_last_nbits, UINT_MOD.
-  pose proof (Z.mod_pos_bound (lpl + cl) (2 ^ 32)).
-  lia.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_2_split_goal_3 : mpn_mul_1_entail_wit_5_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  rewrite Zlength_app, Zlength_cons, Zlength_nil.
-  lia.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_2_split_goal_4 : mpn_mul_1_entail_wit_5_2_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold unsigned_last_nbits, UINT_MOD.
-  pose proof (Z.mod_pos_bound (1 + hpl) (2 ^ 32)).
-  lia.
-Qed.
-
-Lemma proof_of_mpn_mul_1_entail_wit_5_2_split_goal_5 : mpn_mul_1_entail_wit_5_2_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold unsigned_last_nbits, UINT_MOD.
-  pose proof (Z.mod_pos_bound (1 + hpl) (2 ^ 32)).
-  lia.
+  Exists (l_rp ++ unsigned_last_nbits (lpl + cl) 32 :: nil).
+  split_pure_spatial.
+  - cancel (UIntArray.full up n l).
+    cancel (UIntArray.seg rp 0 (i + 1)
+      (l_rp ++ unsigned_last_nbits (lpl + cl) 32 :: nil)).
+    cancel (UIntArray.undef_seg rp (i + 1) n).
+    sep_apply (store_uint_undef_store_uint (&("lpl"))
+      (unsigned_last_nbits (lpl + cl) 32)).
+    sep_apply (store_uint_undef_store_uint (&("hpl")) hpl).
+    sep_apply (store_uint_undef_store_uint (&("ul")) (Znth i l 0)).
+    cancel.
+  - repeat split_pures; dump_pre_spatial; try assumption; try lia; try reflexivity.
+    + rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH10; lia.
+    + apply list_within_bound_concat; auto.
+      simpl; split; auto.
+      unfold unsigned_last_nbits, UINT_MOD.
+      pose proof (Z.mod_pos_bound (lpl + cl) (2 ^ 32)).
+      lia.
+    + assert (HM: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
+      assert (Hcl: 0 <= cl < UINT_MOD) by (unfold UINT_MOD; lia).
+      assert (Hlpl: 0 <= lpl < UINT_MOD) by (unfold UINT_MOD; lia).
+      assert (Hres: 0 <= unsigned_last_nbits (lpl + cl) 32 < UINT_MOD).
+      { unfold unsigned_last_nbits, UINT_MOD. apply Z.mod_pos_bound. lia. }
+      assert (Hsum: lpl + cl = unsigned_last_nbits (lpl + cl) 32).
+      { unfold unsigned_last_nbits. apply Z_mod_add_uncarry;
+          unfold UINT_MOD, unsigned_last_nbits in *; lia. }
+      rewrite (list_to_Z_concat_r UINT_MOD HM l_rp
+        (unsigned_last_nbits (lpl + cl) 32) Hres).
+      rewrite PreH10.
+      rewrite (list_to_Z_list_append UINT_MOD HM l i) by (auto; lia).
+      rewrite Z.pow_add_r by lia.
+      rewrite Z.pow_1_r.
+      nia.
 Qed.
 
 Lemma proof_of_mpn_mul_1_entail_wit_5_2 : mpn_mul_1_entail_wit_5_2.
 Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_2_split_goal_1.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_2_split_goal_2.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_2_split_goal_3.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_2_split_goal_4.
-  - Goal_apply proof_of_mpn_mul_1_entail_wit_5_2_split_goal_5.
+  LLM_pre_process ltac:(int_auto).
+  Exists (l_rp ++ unsigned_last_nbits (lpl + cl) 32 :: nil).
+  split_pure_spatial.
+  - cancel (UIntArray.full up n l).
+    cancel (UIntArray.seg rp 0 (i + 1)
+      (l_rp ++ unsigned_last_nbits (lpl + cl) 32 :: nil)).
+    cancel (UIntArray.undef_seg rp (i + 1) n).
+    sep_apply (store_uint_undef_store_uint (&("lpl"))
+      (unsigned_last_nbits (lpl + cl) 32)).
+    sep_apply (store_uint_undef_store_uint (&("hpl")) hpl).
+    sep_apply (store_uint_undef_store_uint (&("ul")) (Znth i l 0)).
+    cancel.
+  - repeat split_pures; dump_pre_spatial; try assumption; try lia; try reflexivity.
+    + unfold unsigned_last_nbits, UINT_MOD.
+      pose proof (Z.mod_pos_bound (1 + hpl) (2 ^ 32)); lia.
+    + unfold unsigned_last_nbits, UINT_MOD.
+      pose proof (Z.mod_pos_bound (1 + hpl) (2 ^ 32)); lia.
+    + rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH10; lia.
+    + apply list_within_bound_concat; auto.
+      simpl; split; auto.
+      unfold unsigned_last_nbits, UINT_MOD.
+      pose proof (Z.mod_pos_bound (lpl + cl) (2 ^ 32)); lia.
+    + assert (HM: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
+      assert (Hcl: 0 <= cl < UINT_MOD) by (unfold UINT_MOD; lia).
+      assert (Hlpl: 0 <= lpl < UINT_MOD) by (unfold UINT_MOD; lia).
+      assert (Hres: 0 <= unsigned_last_nbits (lpl + cl) 32 < UINT_MOD).
+      { unfold unsigned_last_nbits, UINT_MOD. apply Z.mod_pos_bound. lia. }
+      assert (Hsum: lpl + cl = unsigned_last_nbits (lpl + cl) 32 + UINT_MOD).
+      { unfold unsigned_last_nbits. apply Z_mod_add_carry;
+          try (unfold UINT_MOD; lia). exact PreH1. }
+      assert (Hdigit: 0 <= Znth i l 0 < UINT_MOD).
+      { apply list_within_bound_Znth_bound; auto; lia. }
+      assert (Hprod: Znth i l 0 * vl <= (UINT_MOD - 1) * (UINT_MOD - 1)).
+      { apply Z.mul_le_mono_nonneg; unfold UINT_MOD in *; lia. }
+      assert (Hhigh: hpl <= UINT_MOD - 2) by (unfold UINT_MOD in *; nia).
+      assert (Hhighmod: unsigned_last_nbits (1 + hpl) 32 = 1 + hpl).
+      { unfold unsigned_last_nbits. apply Z.mod_small. unfold UINT_MOD in *; lia. }
+      rewrite Hhighmod.
+      rewrite (list_to_Z_concat_r UINT_MOD HM l_rp
+        (unsigned_last_nbits (lpl + cl) 32) Hres).
+      rewrite PreH10.
+      rewrite (list_to_Z_list_append UINT_MOD HM l i) by (auto; lia).
+      rewrite Z.pow_add_r by lia.
+      rewrite Z.pow_1_r.
+      nia.
 Qed.
 
 Lemma proof_of_mpn_mul_1_return_wit_1_split_goal_1 : mpn_mul_1_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hi_eq: i = n_pre) by lia.
+  assert (Hi_eq: i = n) by lia.
   rewrite Hi_eq in *.
-  rewrite (sublist_self l n_pre) in PreH8 by lia.
+  rewrite (sublist_self l n) in PreH8 by lia.
   exact PreH8.
 Qed.
 
 Lemma proof_of_mpn_mul_1_return_wit_1 : mpn_mul_1_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_mul_1_return_wit_1_split_goal_1.
+  pose proof (@proof_of_mpn_mul_1_return_wit_1_split_goal_1 l n vl l_rp i cl PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_sub_1_entail_wit_1_1_split_goal_1 : mpn_sub_1_entail_wit_1_1_split_goal_1.
@@ -1604,14 +1588,11 @@ Proof.
   ring_simplify.
   pose proof (list_within_bound_Znth_bound UINT_MOD l i ltac:(lia) PreH9).
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial_2 (Znth i l 0 - b)).
-  rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l i).
-  match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
-  end.
-  lia.
-  - lia.
-  - assumption.
+  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial (Znth i l 0 - b_2)).
+  - rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l i).
+    + rewrite PreH8; lia.
+    + lia.
+    + assumption.
   - unfold UINT_MOD in *; lia.
 Qed.
 
@@ -1629,7 +1610,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Zlength_app.
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite Zlength_cons, Zlength_nil; lia.
 Qed.
@@ -1637,9 +1618,9 @@ Qed.
 Lemma proof_of_mpn_sub_1_entail_wit_1_1 : mpn_sub_1_entail_wit_1_1.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_sub_1_entail_wit_1_1_split_goal_1.
-  + Goal_apply proof_of_mpn_sub_1_entail_wit_1_1_split_goal_2.
-  + Goal_apply proof_of_mpn_sub_1_entail_wit_1_1_split_goal_3.
+  - Goal_apply proof_of_mpn_sub_1_entail_wit_1_1_split_goal_1.
+  - Goal_apply proof_of_mpn_sub_1_entail_wit_1_1_split_goal_2.
+  - Goal_apply proof_of_mpn_sub_1_entail_wit_1_1_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_sub_1_entail_wit_1_2_split_goal_1 : mpn_sub_1_entail_wit_1_2_split_goal_1.
@@ -1647,17 +1628,17 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Z.mul_1_l.
   pose proof (list_within_bound_Znth_bound UINT_MOD l i ltac:(unfold UINT_MOD; lia) PreH9).
-  assert (Hb_is_1: b = 1) by (unfold UINT_MOD in *; lia).
+  assert (Hb_is_1: b_2 = 1) by (unfold UINT_MOD in *; lia).
   assert (HZnth0: Znth i l 0 = 0) by (unfold UINT_MOD in *; lia).
-  subst b.
+  subst b_2.
   rewrite HZnth0.
   unfold unsigned_last_nbits.
   replace ((0 - 1) mod 2^32) with (2^32 - 1) by reflexivity.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
   assert (Hval_range: 0 <= 2^32 - 1 < UINT_MOD) by (unfold UINT_MOD; lia).
-  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial_2 (2^32 - 1) Hval_range).
+  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial (2^32 - 1) Hval_range).
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   assert (Hi_range: 0 <= i < Zlength l) by lia.
   rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l i Hi_range PreH9).
@@ -1665,8 +1646,8 @@ Proof.
   unfold UINT_MOD in *.
   replace (4294967296 ^ (i + 1)) with (4294967296 * 4294967296 ^ i)
     by (rewrite Z.pow_add_r by lia; ring).
-  assert (Heq: list_to_Z 4294967296 data_rp_partial_2 =
-    list_to_Z 4294967296 (sublist 0 i l) - b_pre + 4294967296 ^ i) by lia.
+  assert (Heq: list_to_Z 4294967296 data_rp_partial =
+    list_to_Z 4294967296 (sublist 0 i l) - b + 4294967296 ^ i) by lia.
   rewrite Heq; ring.
 Qed.
 
@@ -1676,7 +1657,7 @@ Proof.
   apply list_within_bound_app_single.
   - assumption.
   - unfold unsigned_last_nbits, UINT_MOD.
-    pose proof (Z.mod_pos_bound (Znth i l 0 - b) (2^32) ltac:(lia)).
+    pose proof (Z.mod_pos_bound (Znth i l 0 - b_2) (2^32) ltac:(lia)).
     lia.
 Qed.
 
@@ -1685,7 +1666,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Zlength_app.
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite Zlength_cons, Zlength_nil; lia.
 Qed.
@@ -1693,17 +1674,17 @@ Qed.
 Lemma proof_of_mpn_sub_1_entail_wit_1_2 : mpn_sub_1_entail_wit_1_2.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_sub_1_entail_wit_1_2_split_goal_1.
-  + Goal_apply proof_of_mpn_sub_1_entail_wit_1_2_split_goal_2.
-  + Goal_apply proof_of_mpn_sub_1_entail_wit_1_2_split_goal_3.
+  - Goal_apply proof_of_mpn_sub_1_entail_wit_1_2_split_goal_1.
+  - Goal_apply proof_of_mpn_sub_1_entail_wit_1_2_split_goal_2.
+  - Goal_apply proof_of_mpn_sub_1_entail_wit_1_2_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_sub_1_entail_wit_2_1 : mpn_sub_1_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists ((Znth 0 l 0 - b_pre) :: nil).
+  Exists ((Znth 0 l 0 - b) :: nil).
   split_pure_spatial.
-  + sep_apply_l_atomic (UIntArray.seg_single rp_pre 0 (Znth 0 l 0 - b_pre)).
+  + sep_apply_l_atomic (UIntArray.seg_single rp 0 (Znth 0 l 0 - b)).
     cancel.
     replace (0 + 1) with 1 by lia.
     cancel.
@@ -1729,45 +1710,45 @@ Qed.
 Lemma proof_of_mpn_sub_1_entail_wit_2_2 : mpn_sub_1_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists ((unsigned_last_nbits (Znth 0 l 0 - b_pre) 32) :: nil).
+  Exists ((unsigned_last_nbits (Znth 0 l 0 - b) 32) :: nil).
   split_pure_spatial.
-  + sep_apply_l_atomic
-      (UIntArray.seg_single rp_pre 0 (unsigned_last_nbits (Znth 0 l 0 - b_pre) 32)).
+  - sep_apply_l_atomic
+      (UIntArray.seg_single rp 0 (unsigned_last_nbits (Znth 0 l 0 - b) 32)).
     cancel.
     replace (0 + 1) with 1 by lia.
     cancel.
-  + repeat split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
-    - unfold list_within_bound. simpl.
+  - repeat split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
+    + unfold list_within_bound. simpl.
       unfold unsigned_last_nbits, UINT_MOD.
-      pose proof (Z.mod_pos_bound (Znth 0 l 0 - b_pre) (2^32)).
+      pose proof (Z.mod_pos_bound (Znth 0 l 0 - b) (2^32)).
       lia.
-    - simpl.
+    + simpl.
       unfold list_to_Z, sublist.
       simpl.
       destruct l.
-      { simpl. rewrite Zlength_nil in PreH2. lia. }
-      { simpl.
+      * simpl. rewrite Zlength_nil in PreH2. lia.
+      * simpl.
         unfold Znth in *. simpl in *.
         unfold unsigned_last_nbits, UINT_MOD in *.
         unfold list_within_bound in PreH4.
         simpl in PreH4.
         destruct PreH4 as [[Hz_ge Hz_lt] _].
         change (Znth 0 (z :: l) 0) with z in PreH1.
-        assert (Hneg: z - b_pre < 0) by lia.
-        assert (Hlow: - 4294967296 < z - b_pre) by lia.
-        assert (Hmod_eq: (z - b_pre) mod 2^32 = z - b_pre + 4294967296).
+        assert (Hneg: z - b < 0) by lia.
+        assert (Hlow: - 4294967296 < z - b) by lia.
+        assert (Hmod_eq: (z - b) mod 2^32 = z - b + 4294967296).
         { symmetry.
           apply Z.mod_unique with (-1).
-          left. lia.
-          ring. }
+          - left. lia.
+          - ring. }
         rewrite Hmod_eq.
-        lia. }
+        lia.
 Qed.
 
 Lemma proof_of_mpn_sub_1_return_wit_1 : mpn_sub_1_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hi_eq_n: i = n_pre) by lia.
+  assert (Hi_eq_n: i = n) by lia.
   pose proof PreH11 as Hmain.
   rewrite Hi_eq_n in Hmain.
   rewrite sublist_self in Hmain by lia.
@@ -1778,15 +1759,15 @@ Proof.
   Exists data_rp_partial.
   unfold mpd_store_list.
   rewrite Hi_eq_n.
-  rewrite (UIntArray.undef_seg_empty rp_pre n_pre).
+  rewrite (UIntArray.undef_seg_empty rp n).
   split_pure_spatial.
   - rewrite PreH6.
     rewrite PreH7.
     rewrite Hi_eq_n.
     cancel.
     sep_apply UIntArray.seg_to_full.
-    replace (rp_pre + 0 * sizeof ( UINT )) with rp_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
+    replace (rp + 0 * sizeof ( UINT )) with rp by lia.
+    replace (n - 0) with n by lia.
     cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia.
     + split; assumption.
@@ -1826,8 +1807,8 @@ Qed.
 Lemma proof_of_mpn_sub_n_entail_wit_1 : mpn_sub_n_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_sub_n_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_mpn_sub_n_entail_wit_1_split_goal_3.
+  - pose proof (@proof_of_mpn_sub_n_entail_wit_1_split_goal_1 val_a val_b n l_a l_b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpn_sub_n_entail_wit_1_split_goal_3 val_a val_b n l_a l_b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_sub_n_entail_wit_2_1_split_goal_1 : mpn_sub_n_entail_wit_2_1_split_goal_1.
@@ -1842,16 +1823,14 @@ Proof.
   { unfold unsigned_last_nbits, UINT_MOD in *. rewrite Z.mod_small; lia. }
   try rewrite Z.mul_0_l; try rewrite Z.sub_0_r.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial_2
+  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial
     (Znth i l_a 0 - unsigned_last_nbits (Znth i l_b 0 + cy) 32)).
-  match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
-  end.
-  rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i ltac:(lia) PreH11).
-  rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i ltac:(lia) PreH12).
-  rewrite Hulb_eq.
-  lia.
-  rewrite Hulb_eq. unfold UINT_MOD in *. lia.
+  - rewrite PreH10.
+    rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i ltac:(lia) PreH11).
+    rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i ltac:(lia) PreH12).
+    rewrite Hulb_eq.
+    lia.
+  - rewrite Hulb_eq. unfold UINT_MOD in *. lia.
 Qed.
 
 Lemma proof_of_mpn_sub_n_entail_wit_2_1_split_goal_2 : mpn_sub_n_entail_wit_2_1_split_goal_2.
@@ -1874,7 +1853,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Zlength_app.
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite Zlength_cons, Zlength_nil; lia.
 Qed.
@@ -1882,9 +1861,9 @@ Qed.
 Lemma proof_of_mpn_sub_n_entail_wit_2_1 : mpn_sub_n_entail_wit_2_1.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_1_split_goal_1.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_1_split_goal_2.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_1_split_goal_3.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_1_split_goal_1.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_1_split_goal_2.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_1_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_sub_n_entail_wit_2_2_split_goal_1 : mpn_sub_n_entail_wit_2_2_split_goal_1.
@@ -1902,11 +1881,11 @@ Proof.
     apply Z.mod_pos_bound; lia. }
   rewrite Z.mul_1_l.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial_2
+  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial
     (unsigned_last_nbits (Znth i l_a 0 -
       unsigned_last_nbits (Znth i l_b 0 + cy) 32) 32) Hnew_bound).
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i ltac:(lia) PreH11).
   rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i ltac:(lia) PreH12).
@@ -1941,7 +1920,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Zlength_app.
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite Zlength_cons, Zlength_nil; lia.
 Qed.
@@ -1949,9 +1928,9 @@ Qed.
 Lemma proof_of_mpn_sub_n_entail_wit_2_2 : mpn_sub_n_entail_wit_2_2.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_2_split_goal_1.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_2_split_goal_2.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_2_split_goal_3.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_2_split_goal_1.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_2_split_goal_2.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_2_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_sub_n_entail_wit_2_3_split_goal_1 : mpn_sub_n_entail_wit_2_3_split_goal_1.
@@ -1968,23 +1947,23 @@ Proof.
   { unfold unsigned_last_nbits, UINT_MOD in *.
     rewrite Z.mod_eq by lia.
     replace ((Znth i l_b 0 + cy) / 2^32) with 1.
-    { ring. }
-    apply Z.div_unique with (Znth i l_b 0 + cy - 2^32). lia. lia. }
+    - ring.
+    - apply Z.div_unique with (Znth i l_b 0 + cy - 2^32).
+      + lia.
+      + lia. }
   rewrite Z.mul_1_l.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial_2
+  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial
     (Znth i l_a 0 - unsigned_last_nbits (Znth i l_b 0 + cy) 32)).
-  match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
-  end.
-  rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i ltac:(lia) PreH11).
-  rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i ltac:(lia) PreH12).
-  rewrite Hulb_bp_eq.
-  unfold UINT_MOD in *.
-  replace (i + 1) with (Z.succ i) by lia.
-  rewrite Z.pow_succ_r by lia.
-  nia.
-  rewrite Hulb_bp_eq. lia.
+  - rewrite PreH10.
+    rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i ltac:(lia) PreH11).
+    rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i ltac:(lia) PreH12).
+    rewrite Hulb_bp_eq.
+    unfold UINT_MOD in *.
+    replace (i + 1) with (Z.succ i) by lia.
+    rewrite Z.pow_succ_r by lia.
+    nia.
+  - rewrite Hulb_bp_eq. lia.
 Qed.
 
 Lemma proof_of_mpn_sub_n_entail_wit_2_3_split_goal_2 : mpn_sub_n_entail_wit_2_3_split_goal_2.
@@ -2015,7 +1994,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Zlength_app.
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite Zlength_cons, Zlength_nil; lia.
 Qed.
@@ -2023,9 +2002,9 @@ Qed.
 Lemma proof_of_mpn_sub_n_entail_wit_2_3 : mpn_sub_n_entail_wit_2_3.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_3_split_goal_1.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_3_split_goal_2.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_3_split_goal_3.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_3_split_goal_1.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_3_split_goal_2.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_3_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_sub_n_entail_wit_2_4_split_goal_1 : mpn_sub_n_entail_wit_2_4_split_goal_1.
@@ -2042,20 +2021,20 @@ Proof.
   { unfold unsigned_last_nbits, UINT_MOD in *.
     rewrite Z.mod_eq by lia.
     replace ((Znth i l_b 0 + cy) / 2^32) with 1.
-    { ring. }
-    apply Z.div_unique with (Znth i l_b 0 + cy - 2^32). lia. lia. }
+    - ring.
+    - apply Z.div_unique with (Znth i l_b 0 + cy - 2^32).
+      + lia.
+      + lia. }
   assert (Hulb_range: 0 <= unsigned_last_nbits (Znth i l_b 0 + cy) 32 < UINT_MOD).
   { unfold unsigned_last_nbits, UINT_MOD. apply Z.mod_pos_bound; lia. }
   assert (Hnew_bound: 0 <= unsigned_last_nbits (Znth i l_a 0 - unsigned_last_nbits (Znth i l_b 0 + cy) 32) 32 < UINT_MOD).
   { unfold unsigned_last_nbits, UINT_MOD. apply Z.mod_pos_bound; lia. }
   replace (1 + 1) with 2 by lia.
   assert (Hmod_gt0: 0 < UINT_MOD) by (unfold UINT_MOD; lia).
-  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial_2
+  rewrite (list_to_Z_concat_r UINT_MOD Hmod_gt0 data_rp_partial
     (unsigned_last_nbits (Znth i l_a 0 -
       unsigned_last_nbits (Znth i l_b 0 + cy) 32) 32) Hnew_bound).
-  match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
-  end.
+  rewrite PreH10.
   rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_a i ltac:(lia) PreH11).
   rewrite (list_to_Z_list_append UINT_MOD Hmod_gt0 l_b i ltac:(lia) PreH12).
   rewrite Hulb_eq.
@@ -2066,7 +2045,9 @@ Proof.
     Znth i l_a 0 - (Znth i l_b 0 + cy - 4294967296)) by lia.
   assert (Hmod_eq: (Znth i l_a 0 - (Znth i l_b 0 + cy - 4294967296)) mod 2^32 =
                    Znth i l_a 0 - (Znth i l_b 0 + cy - 4294967296) + 4294967296).
-  { symmetry. apply Z.mod_unique with (-1). left. lia. ring. }
+  { symmetry. apply Z.mod_unique with (-1).
+    - left. lia.
+    - ring. }
   rewrite Hmod_eq.
   replace (i + 1) with (Z.succ i) by lia.
   rewrite Z.pow_succ_r by lia.
@@ -2087,7 +2068,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite Zlength_app.
   match goal with
-  | [ Hlen : Zlength data_rp_partial_2 = i |- _ ] => rewrite Hlen
+  | [ Hlen : Zlength data_rp_partial = i |- _ ] => rewrite Hlen
   end.
   rewrite Zlength_cons, Zlength_nil; lia.
 Qed.
@@ -2095,19 +2076,19 @@ Qed.
 Lemma proof_of_mpn_sub_n_entail_wit_2_4 : mpn_sub_n_entail_wit_2_4.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_4_split_goal_1.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_4_split_goal_2.
-  + Goal_apply proof_of_mpn_sub_n_entail_wit_2_4_split_goal_3.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_4_split_goal_1.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_4_split_goal_2.
+  - Goal_apply proof_of_mpn_sub_n_entail_wit_2_4_split_goal_3.
 Qed.
 
 Lemma proof_of_mpn_sub_n_return_wit_1 : mpn_sub_n_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hi_eq: i = n_pre) by lia.
+  assert (Hi_eq: i = n) by lia.
   pose proof PreH14 as Hmain.
   rewrite Hi_eq in Hmain.
-  rewrite (sublist_self l_a n_pre) in Hmain by lia.
-  rewrite (sublist_self l_b n_pre) in Hmain by lia.
+  rewrite (sublist_self l_a n) in Hmain by lia.
+  rewrite (sublist_self l_b n) in Hmain by lia.
   rewrite PreH12, PreH13 in Hmain.
   Exists (list_to_Z UINT_MOD data_rp_partial).
   unfold mpd_store_Z, mpd_store_list.
@@ -2115,13 +2096,13 @@ Proof.
   Exists l_b.
   Exists data_rp_partial.
   rewrite Hi_eq.
-  rewrite (UIntArray.undef_seg_empty rp_pre n_pre).
+  rewrite (UIntArray.undef_seg_empty rp n).
   split_pure_spatial.
   - rewrite PreH6, PreH7, PreH8, Hi_eq.
     cancel.
     sep_apply UIntArray.seg_to_full.
-    replace (rp_pre + 0 * sizeof ( UINT )) with rp_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
+    replace (rp + 0 * sizeof ( UINT )) with rp by lia.
+    replace (n - 0) with n by lia.
     cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia.
     + split; assumption.
@@ -2135,8 +2116,7 @@ Proof.
   unfold mpd_store_Z, mpd_store_list.
   Intros l_a.
   Intros l_b.
-  Exists l_b.
-  Exists l_a.
+  Exists l_a l_b.
   rewrite <- H0. rewrite <- H2.
   split_pure_spatial.
   - cancel.
@@ -2148,7 +2128,7 @@ Qed.
 Lemma proof_of_mpn_sub_return_wit_1 : mpn_sub_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (val_r + val' * UINT_MOD ^ bn_pre).
+  Exists (val_r + val' * UINT_MOD ^ bn).
   unfold mpd_store_Z, mpd_store_list.
   Intros data_hi data_r_hi.
   Intros data_2 data_3.
@@ -2159,67 +2139,59 @@ Proof.
   Exists (data_2 ++ data_hi).
   Exists data_3.
   Exists (l_r ++ data_r_hi).
-  replace (an_pre - bn_pre - (an_pre - bn_pre)) with 0 by lia.
-  replace (bn_pre - bn_pre) with 0 by lia.
-  replace (an_pre - an_pre) with 0 by lia.
+  replace (an - bn - (an - bn)) with 0 by lia.
+  replace (bn - bn) with 0 by lia.
+  replace (an - an) with 0 by lia.
   rewrite <- H0, <- H2, <- H4, <- H6.
-  sep_apply (UIntArray.full_merge_to_full rp_pre bn_pre an_pre l_r data_r_hi); try lia.
-  sep_apply_l_atomic (UIntArray.full_merge_to_full ap_pre bn_pre an_pre data_2 data_hi); try lia.
-  assert (Zlength (l_r ++ data_r_hi) = an_pre) as Hlen_r by (rewrite Zlength_app; lia).
-  assert (Zlength (data_2 ++ data_hi) = an_pre) as Hlen_a by (rewrite Zlength_app; lia).
-  assert (list_to_Z UINT_MOD (l_r ++ data_r_hi) = val_r + val' * UINT_MOD ^ bn_pre) as Hval_r_out.
-  { rewrite list_to_Z_app by exact UINT_MOD_pos.
-    rewrite PreH12, Hdata_r_hi_val, PreH11. reflexivity. }
-  assert (list_to_Z UINT_MOD (data_2 ++ data_hi) = val_a_implementation) as Hval_a_out.
-  { rewrite list_to_Z_app by exact UINT_MOD_pos.
-    rewrite Hdata_lo_val, Hdata_hi_val, <- H4, <- PreH15. lia. }
-  try rewrite Hval_r_out.
-  try rewrite Hval_a_out.
+  sep_apply (UIntArray.full_merge_to_full rp bn an l_r data_r_hi); try lia.
+  sep_apply_l_atomic (UIntArray.full_merge_to_full ap bn an data_2 data_hi); try lia.
   - dump_pre_spatial; lia.
-  - split_pure_spatial.
-    + replace (Zlength (l_r ++ data_r_hi)) with an_pre by (rewrite Zlength_app; lia).
-    replace (Zlength (data_2 ++ data_hi)) with an_pre by (rewrite Zlength_app; lia).
-    cancel.
+  - assert (Zlength (l_r ++ data_r_hi) = an) as Hlen_r by (rewrite Zlength_app; lia).
+    assert (Zlength (data_2 ++ data_hi) = an) as Hlen_a by (rewrite Zlength_app; lia).
+    assert (list_to_Z UINT_MOD (l_r ++ data_r_hi) = val_r + val' * UINT_MOD ^ bn) as Hval_r_out.
+    { rewrite list_to_Z_app by exact UINT_MOD_pos.
+      rewrite PreH12, Hdata_r_hi_val, PreH11. reflexivity. }
+    assert (list_to_Z UINT_MOD (data_2 ++ data_hi) = val_a) as Hval_a_out.
+    { rewrite list_to_Z_app by exact UINT_MOD_pos.
+      rewrite Hdata_lo_val, Hdata_hi_val, <- H4, <- PreH15. lia. }
+    try rewrite Hval_r_out.
+    try rewrite Hval_a_out.
+    split_pure_spatial.
+    + replace (Zlength (l_r ++ data_r_hi)) with an by (rewrite Zlength_app; lia).
+      replace (Zlength (data_2 ++ data_hi)) with an by (rewrite Zlength_app; lia).
+      cancel.
     + repeat split_pures; dump_pre_spatial; try reflexivity; try assumption; try lia.
-    * rewrite PreH15.
-      assert (Hr_eq: val_r = val_a_lo - val_b_implementation + retval_2 * UINT_MOD ^ bn_pre) by lia.
-      rewrite Hr_eq.
-      assert (Hhi_eq: val' = val_a_hi - retval_2 + retval * UINT_MOD ^ (an_pre - bn_pre)) by lia.
-      rewrite Hhi_eq.
-      replace (UINT_MOD ^ an_pre) with
-        (UINT_MOD ^ bn_pre * UINT_MOD ^ (an_pre - bn_pre)) by
-        (rewrite <- Z.pow_add_r; try lia; f_equal; lia).
-      lia.
-    * split.
-      { rewrite list_to_Z_app by exact UINT_MOD_pos.
-        rewrite Hdata_lo_val, Hdata_hi_val, <- H4, <- PreH15.
-        lia. }
-      { apply list_within_bound_concat; auto. }
-    * rewrite Zlength_app; lia.
-    * split; assumption.
-    * split.
-      { rewrite list_to_Z_app by exact UINT_MOD_pos.
-        rewrite PreH12, Hdata_r_hi_val, PreH11.
-        reflexivity. }
-      { apply list_within_bound_concat; auto. }
-    * rewrite Zlength_app; lia.
+      * rewrite PreH15.
+        assert (Hr_eq: val_r = val_a_lo - val_b + retval * UINT_MOD ^ bn) by lia.
+        rewrite Hr_eq.
+        assert (Hhi_eq: val' = val_a_hi - retval + retval_2 * UINT_MOD ^ (an - bn)) by lia.
+        rewrite Hhi_eq.
+        replace (UINT_MOD ^ an) with
+          (UINT_MOD ^ bn * UINT_MOD ^ (an - bn)) by
+          (rewrite <- Z.pow_add_r; try lia; f_equal; lia).
+        lia.
+      * split; [reflexivity |].
+        apply list_within_bound_concat; auto.
+      * split; assumption.
+      * split; [reflexivity |].
+        apply list_within_bound_concat; auto.
 Qed.
 
 Lemma proof_of_mpn_sub_return_wit_2 : mpn_sub_return_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Heq: an_pre = bn_pre) by lia. subst an_pre.
+  assert (Heq: an = bn) by lia. subst an.
   Exists val_r.
-  replace (bn_pre - bn_pre) with 0 by lia.
-  sep_apply (mpd_store_Z_zero_to_emp (ap_pre + bn_pre * sizeof(UINT)) val_a_hi).
+  replace (bn - bn) with 0 by lia.
+  sep_apply (mpd_store_Z_zero_to_emp (ap + bn * sizeof(UINT)) val_a_hi).
   Intros.
   assert (Hhi_zero: val_a_hi = 0) by lia.
-  assert (Hval_eq: val_a_implementation = val_a_lo) by lia.
-  subst val_a_implementation.
-  sep_apply (UIntArray_full_to_mpd_store_Z_exact rp_pre bn_pre l_r val_r PreH8 PreH9 PreH10).
+  assert (Hval_eq: val_a = val_a_lo) by lia.
+  subst val_a.
+  sep_apply (UIntArray_full_to_mpd_store_Z_exact rp bn l_r val_r PreH8 PreH9 PreH10).
   rewrite UIntArray.undef_full_empty.
   rewrite Hhi_zero.
-  replace (val_a_lo + 0 * UINT_MOD ^ bn_pre) with val_a_lo by lia.
+  replace (val_a_lo + 0 * UINT_MOD ^ bn) with val_a_lo by lia.
   split_pure_spatial.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia.
@@ -2230,8 +2202,8 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z, mpd_store_list.
   Intros data_a.
-  Exists (list_to_Z UINT_MOD (sublist bn an data_a)).
   Exists (list_to_Z UINT_MOD (sublist 0 bn data_a)).
+  Exists (list_to_Z UINT_MOD (sublist bn an data_a)).
   Exists (sublist 0 bn data_a).
   Exists (sublist bn an data_a).
   rewrite Zlength_sublist; try lia.
@@ -2243,16 +2215,18 @@ Proof.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try reflexivity; try assumption; try lia.
     all : try apply list_within_bound_sublist ; try lia ; try tauto.
-    destruct H as [Hval_a Hbound_a].
-    rewrite <- Hval_a.
-    assert (data_a = sublist 0 an data_a) as Heq.
-    { rewrite sublist_self. reflexivity. lia. }
-    rewrite Heq at 1.
-    rewrite (sublist_split 0 an bn data_a); try lia.
-    rewrite list_to_Z_app by exact UINT_MOD_pos.
-    rewrite Zlength_sublist; try lia.
-    replace (bn - 0) with bn by lia.
-    reflexivity.
+    + destruct H as [Hval_a Hbound_a].
+      rewrite <- Hval_a.
+      assert (data_a = sublist 0 an data_a) as Heq.
+      { rewrite sublist_self.
+        - reflexivity.
+        - lia. }
+      rewrite Heq at 1.
+      rewrite (sublist_split 0 an bn data_a); try lia.
+      rewrite list_to_Z_app by exact UINT_MOD_pos.
+      rewrite Zlength_sublist; try lia.
+      replace (bn - 0) with bn by lia.
+      reflexivity.
     + split; [reflexivity |].
       destruct H as [_ Hbound].
       apply list_within_bound_sublist; try lia; try tauto.
@@ -2270,7 +2244,7 @@ Qed.
 Lemma proof_of_mpn_sub_which_implies_wit_2 : mpn_sub_which_implies_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_sub_which_implies_wit_2_split_goal_spatial.
+  pose proof (@proof_of_mpn_sub_which_implies_wit_2_split_goal_spatial an bn rp PreH1 PreH2) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpn_sub_which_implies_wit_3 : mpn_sub_which_implies_wit_3.
@@ -2291,8 +2265,8 @@ Qed.
 Lemma proof_of_mpz_clear_return_wit_2_split_goal_spatial : mpz_clear_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst cap_2.
-  assert (Hsize_abs: Zabs size_2 = 0) by lia.
+  subst cap.
+  assert (Hsize_abs: Zabs size = 0) by lia.
   rewrite Hsize_abs.
   rewrite UIntArray.undef_seg_empty.
   unfold mpd_store_Z_compact, mpd_store_list.
@@ -2321,7 +2295,7 @@ Proof.
   subst old.
   change (Zabs 0) with 0 in *.
   rewrite PreH3.
-  sep_apply (UIntArray.undef_full_to_undef_seg retval); try lia.
+  sep_apply (UIntArray.undef_full_to_undef_seg retval_2); try lia.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros l.
   assert (l = nil).
@@ -2348,7 +2322,7 @@ Qed.
 Lemma proof_of_mpz_realloc_return_wit_1 : mpz_realloc_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_return_wit_1_split_goal_spatial.
+  pose proof (@proof_of_mpz_realloc_return_wit_1_split_goal_spatial ptr old cap n size retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpz_realloc_return_wit_3_split_goal_1 : mpz_realloc_return_wit_3_split_goal_1.
@@ -2364,8 +2338,8 @@ Qed.
 Lemma proof_of_mpz_realloc_return_wit_3 : mpz_realloc_return_wit_3.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_realloc_return_wit_3_split_goal_spatial.
-  - Goal_apply proof_of_mpz_realloc_return_wit_3_split_goal_1.
+  - pose proof (@proof_of_mpz_realloc_return_wit_3_split_goal_spatial ptr old cap n size retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mpz_realloc_return_wit_3_split_goal_1 ptr old cap n size retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpz_realloc_return_wit_4_split_goal_1 : mpz_realloc_return_wit_4_split_goal_1.
@@ -2376,7 +2350,7 @@ Qed.
 Lemma proof_of_mpz_realloc_return_wit_4 : mpz_realloc_return_wit_4.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_realloc_return_wit_4_split_goal_1.
+  Goal_apply proof_of_mpz_realloc_return_wit_4_split_goal_1.
 Qed.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_2_pure_split_goal_1 : mpz_realloc_partial_solve_wit_2_pure_split_goal_1.
@@ -2387,7 +2361,7 @@ Qed.
 Lemma proof_of_mpz_realloc_partial_solve_wit_2_pure : mpz_realloc_partial_solve_wit_2_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_2_pure_split_goal_1.
+  pose proof (@proof_of_mpz_realloc_partial_solve_wit_2_pure_split_goal_1 ptr old cap n r size retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_3_pure_split_goal_1 : mpz_realloc_partial_solve_wit_3_pure_split_goal_1.
@@ -2398,7 +2372,7 @@ Qed.
 Lemma proof_of_mpz_realloc_partial_solve_wit_3_pure : mpz_realloc_partial_solve_wit_3_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_3_pure_split_goal_1.
+  pose proof (@proof_of_mpz_realloc_partial_solve_wit_3_pure_split_goal_1 ptr old cap n r size retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_4_pure_split_goal_1 : mpz_realloc_partial_solve_wit_4_pure_split_goal_1.
@@ -2409,7 +2383,7 @@ Qed.
 Lemma proof_of_mpz_realloc_partial_solve_wit_4_pure : mpz_realloc_partial_solve_wit_4_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_4_pure_split_goal_1.
+  pose proof (@proof_of_mpz_realloc_partial_solve_wit_4_pure_split_goal_1 old cap n r size retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_5_pure_split_goal_1 : mpz_realloc_partial_solve_wit_5_pure_split_goal_1.
@@ -2420,7 +2394,7 @@ Qed.
 Lemma proof_of_mpz_realloc_partial_solve_wit_5_pure : mpz_realloc_partial_solve_wit_5_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_realloc_partial_solve_wit_5_pure_split_goal_1.
+  pose proof (@proof_of_mpz_realloc_partial_solve_wit_5_pure_split_goal_1 ptr old cap n r size retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mrz_realloc_if_return_wit_1_split_goal_1 : mrz_realloc_if_return_wit_1_split_goal_1.
@@ -2436,16 +2410,16 @@ Qed.
 Lemma proof_of_mrz_realloc_if_return_wit_1_split_goal_spatial : mrz_realloc_if_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (Z.max n_pre cap) with cap by lia.
+  replace (Z.max n cap) with cap by lia.
   cancel.
 Qed.
 
 Lemma proof_of_mrz_realloc_if_return_wit_1 : mrz_realloc_if_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mrz_realloc_if_return_wit_1_split_goal_spatial.
-  - Goal_apply proof_of_mrz_realloc_if_return_wit_1_split_goal_1.
-  - Goal_apply proof_of_mrz_realloc_if_return_wit_1_split_goal_2.
+  - pose proof (@proof_of_mrz_realloc_if_return_wit_1_split_goal_spatial ptr old cap m n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mrz_realloc_if_return_wit_1_split_goal_1 ptr old cap m n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mrz_realloc_if_return_wit_1_split_goal_2 ptr old cap m n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mrz_realloc_if_return_wit_2_split_goal_1 : mrz_realloc_if_return_wit_2_split_goal_1.
@@ -2461,16 +2435,16 @@ Qed.
 Lemma proof_of_mrz_realloc_if_return_wit_2_split_goal_spatial : mrz_realloc_if_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (Z.max n_pre cap) with (Z.max n_pre 1) by lia.
+  replace (Z.max n cap) with (Z.max n 1) by lia.
   cancel.
 Qed.
 
 Lemma proof_of_mrz_realloc_if_return_wit_2 : mrz_realloc_if_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mrz_realloc_if_return_wit_2_split_goal_spatial.
-  - Goal_apply proof_of_mrz_realloc_if_return_wit_2_split_goal_1.
-  - Goal_apply proof_of_mrz_realloc_if_return_wit_2_split_goal_2.
+  - pose proof (@proof_of_mrz_realloc_if_return_wit_2_split_goal_spatial old cap m n retval r__mp_alloc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mrz_realloc_if_return_wit_2_split_goal_1 old cap m n retval r__mp_alloc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
+  - pose proof (@proof_of_mrz_realloc_if_return_wit_2_split_goal_2 old cap m n retval r__mp_alloc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_mpz_sgn_return_wit_1_split_goal_1 : mpz_sgn_return_wit_1_split_goal_1.
@@ -2569,8 +2543,12 @@ Qed.
 Lemma proof_of_mpz_abs_add_entail_wit_1_1 : mpz_abs_add_entail_wit_1_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_abs_add_entail_wit_1_1_split_goal_1 l m n size cap retval size_2 cap_2 retval_2 size_3 cap_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
-  - Goal_apply (proof_of_mpz_abs_add_entail_wit_1_1_split_goal_2 l m n a_pre b_pre size cap retval size_2 cap_2 retval_2 size_3 cap_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
+  - Goal_apply (@proof_of_mpz_abs_add_entail_wit_1_1_split_goal_1
+      n m l size cap retval size_2 cap_2 retval_2 size_3 cap_3
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
+  - Goal_apply (@proof_of_mpz_abs_add_entail_wit_1_1_split_goal_2
+      n m l a b size cap retval size_2 cap_2 retval_2 size_3 cap_3
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
 Qed.
 
 Lemma proof_of_mpz_abs_add_entail_wit_1_2_split_goal_1 : mpz_abs_add_entail_wit_1_2_split_goal_1.
@@ -2586,28 +2564,30 @@ Qed.
 Lemma proof_of_mpz_abs_add_entail_wit_1_2 : mpz_abs_add_entail_wit_1_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_abs_add_entail_wit_1_2_split_goal_1 l m n size cap retval size_2 cap_2 retval_2 size_3 cap_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
-  - Goal_apply (proof_of_mpz_abs_add_entail_wit_1_2_split_goal_2 l m n a_pre b_pre size cap retval size_2 cap_2 retval_2 size_3 cap_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
+  - Goal_apply (@proof_of_mpz_abs_add_entail_wit_1_2_split_goal_1
+      n m l size cap retval size_2 cap_2 retval_2 size_3 cap_3
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
+  - Goal_apply (@proof_of_mpz_abs_add_entail_wit_1_2_split_goal_2
+      n m l a b size cap retval size_2 cap_2 retval_2 size_3 cap_3
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9).
 Qed.
 
 Lemma proof_of_mpz_abs_add_entail_wit_2 : mpz_abs_add_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (Z.max (Z.max (an + 1) 1) rcap_2)
-    with (Z.max (an + 1) rcap_2) by lia.
+  replace (Z.max (Z.max (an + 1) 1) rcap)
+    with (Z.max (an + 1) rcap) by lia.
   sep_apply (mpd_store_Z_compact_undef_tail_to_undef_split
-    retval (Zabs l) (Zabs rsize_2) an
-    (Z.max (an + 1) rcap_2)); try lia.
+    retval (Zabs l) (Zabs rsize) an
+    (Z.max (an + 1) rcap)); try lia.
   Intros_p Hcompact.
-  Exists bptr_2; Exists aptr_2; Exists retval; Exists z__mp_alloc.
-  Exists rcap_2; Exists rsize_2; Exists bcap_2; Exists acap_2.
-  Exists bsize_2; Exists asize_2; Exists n_new_2; Exists m_new_2.
+  Exists n_new m_new aptr bptr asize bsize acap bcap rsize rcap z__mp_alloc retval.
   split_pure_spatial.
-  - replace (Z.max (Z.max (an + 1) 1) rcap_2)
-      with (Z.max (an + 1) rcap_2) by lia.
+  - replace (Z.max (Z.max (an + 1) 1) rcap)
+      with (Z.max (an + 1) rcap) by lia.
     cancel (UIntArray.undef_full retval an).
     cancel (UIntArray.undef_seg retval an
-      (Z.max (an + 1) rcap_2)).
+      (Z.max (an + 1) rcap)).
     repeat cancel.
   - split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
@@ -2620,7 +2600,7 @@ Proof.
     ltac:(lia) ltac:(lia)) as Hadd_ret.
   prop_apply_p Hadd_ret.
   Intros_p Habs_return_1.
-  prop_apply_p (store_int_range (&( r_pre # "__mpz_struct" ->ₛ "_mp_alloc")) r__mp_alloc).
+  prop_apply_p (store_int_range (&( r # "__mpz_struct" ->ₛ "_mp_alloc")) r__mp_alloc).
   Intros_p Habs_return_2.
   match goal with
   | Halloc : Int.min_signed <= r__mp_alloc <= Int.max_signed,
@@ -2660,13 +2640,13 @@ Proof.
       - rewrite Z.max_l by lia; lia.
     }
     match goal with
-    | Hperm : Permutation (Prod2 a n_new :: Prod2 b m_new :: nil)
-                          (Prod2 a_pre n :: Prod2 b_pre m :: nil) |- _ =>
+    | Hperm : Permutation (Prod2 a_2 n_new :: Prod2 b_2 m_new :: nil)
+                          (Prod2 a n :: Prod2 b m :: nil) |- _ =>
         pose proof (Permutation_length_2 Hperm) as HP
     end.
     destruct HP as [[Hpair1 Hpair2] | [Hpair1 Hpair2]].
     + unfold Prod2 in Hpair1, Hpair2.
-      inversion Hpair1; inversion Hpair2; subst a_pre n b_pre m; clear Hpair1 Hpair2.
+      inversion Hpair1; inversion Hpair2; subst a n b_2 m; clear Hpair1 Hpair2.
       unfold store_Z at 1.
       Exists aptr; Exists asize; Exists acap.
       unfold store_Z at 1.
@@ -2695,7 +2675,7 @@ Proof.
       * split_pures; dump_pre_spatial.
         all: try assumption; try (unfold same_sign; left; lia); lia.
     + unfold Prod2 in Hpair1, Hpair2.
-      inversion Hpair1; inversion Hpair2; subst a_pre n b_pre m; clear Hpair1 Hpair2.
+      inversion Hpair1; inversion Hpair2; subst a_2 n_new b_2 m_new; clear Hpair1 Hpair2.
       unfold store_Z at 1.
       Exists bptr; Exists bsize; Exists bcap.
       unfold store_Z at 1.
@@ -2704,11 +2684,11 @@ Proof.
       Exists rp; Exists rsize; Exists (Z.max (Z.max (an + 1) 1) rcap).
       rewrite Hsize_ret.
       replace (Zabs an) with an by lia.
-      replace (Zabs (Zabs m_new + Zabs n_new)) with (Zabs m_new + Zabs n_new) by lia.
-      replace (Zabs m_new + Zabs n_new) with val_r_out by lia.
-      sep_apply (mpd_store_Z_to_mpd_store_Z_compact bptr (Zabs m_new) bn);
+      replace (Zabs (Zabs n + Zabs m)) with (Zabs n + Zabs m) by lia.
+      replace (Zabs n + Zabs m) with val_r_out by lia.
+      sep_apply (mpd_store_Z_to_mpd_store_Z_compact bptr (Zabs n) bn);
         try assumption.
-      sep_apply (mpd_store_Z_to_mpd_store_Z_compact aptr (Zabs n_new) an);
+      sep_apply (mpd_store_Z_to_mpd_store_Z_compact aptr (Zabs m) an);
         try assumption.
       sep_apply (mpd_store_Z_to_mpd_store_Z_compact rp val_r_out an);
         try assumption.
@@ -2749,13 +2729,13 @@ Proof.
       lia.
     }
     match goal with
-    | Hperm : Permutation (Prod2 a n_new :: Prod2 b m_new :: nil)
-                          (Prod2 a_pre n :: Prod2 b_pre m :: nil) |- _ =>
+    | Hperm : Permutation (Prod2 a_2 n_new :: Prod2 b_2 m_new :: nil)
+                          (Prod2 a n :: Prod2 b m :: nil) |- _ =>
         pose proof (Permutation_length_2 Hperm) as HP
     end.
     destruct HP as [[Hpair1 Hpair2] | [Hpair1 Hpair2]].
     + unfold Prod2 in Hpair1, Hpair2.
-      inversion Hpair1; inversion Hpair2; subst a_pre n b_pre m; clear Hpair1 Hpair2.
+      inversion Hpair1; inversion Hpair2; subst a n b_2 m; clear Hpair1 Hpair2.
       unfold store_Z at 1.
       Exists aptr; Exists asize; Exists acap.
       unfold store_Z at 1.
@@ -2784,7 +2764,7 @@ Proof.
         pose proof (Z.pow_pos_nonneg UINT_MOD an UINT_MOD_pos (Z.ge_le _ _ Han_nonneg)).
         lia.
     + unfold Prod2 in Hpair1, Hpair2.
-      inversion Hpair1; inversion Hpair2; subst a_pre n b_pre m; clear Hpair1 Hpair2.
+      inversion Hpair1; inversion Hpair2; subst a_2 n_new b_2 m_new; clear Hpair1 Hpair2.
       unfold store_Z at 1.
       Exists bptr; Exists bsize; Exists bcap.
       unfold store_Z at 1.
@@ -2793,13 +2773,13 @@ Proof.
       Exists rp; Exists rsize; Exists (Z.max (Z.max (an + 1) 1) rcap).
       rewrite Hsize_ret.
       replace (Zabs (an + 1)) with (an + 1) by lia.
-      replace (Zabs (Zabs m_new + Zabs n_new)) with (Zabs m_new + Zabs n_new) by lia.
-      sep_apply (mpd_store_Z_to_mpd_store_Z_compact bptr (Zabs m_new) bn);
+      replace (Zabs (Zabs n + Zabs m)) with (Zabs n + Zabs m) by lia.
+      sep_apply (mpd_store_Z_to_mpd_store_Z_compact bptr (Zabs n) bn);
         try assumption.
-      sep_apply (mpd_store_Z_to_mpd_store_Z_compact aptr (Zabs n_new) an);
+      sep_apply (mpd_store_Z_to_mpd_store_Z_compact aptr (Zabs m) an);
         try assumption.
       sep_apply (mpd_store_Z_append_one_compact rp val_r_out an).
-      replace (val_r_out + UINT_MOD ^ an) with (Zabs m_new + Zabs n_new) by lia.
+      replace (val_r_out + UINT_MOD ^ an) with (Zabs n + Zabs m) by lia.
       rewrite PreH29, PreH30.
       replace (Zabs asize) with an by lia.
       replace (Zabs bsize) with bn by lia.
@@ -2808,7 +2788,7 @@ Proof.
       * split_pures; dump_pre_spatial.
         all: try assumption; try lia.
         unfold same_sign; left.
-        pose proof (is_compact_Z_bounds UINT_MOD UINT_MOD_pos (Zabs n_new) an PreH17)
+        pose proof (is_compact_Z_bounds UINT_MOD UINT_MOD_pos (Zabs m) an PreH17)
           as [Han_nonneg _].
         pose proof (Z.pow_pos_nonneg UINT_MOD an UINT_MOD_pos (Z.ge_le _ _ Han_nonneg)).
         lia.
@@ -2817,7 +2797,13 @@ Qed.
 Lemma proof_of_mpz_abs_add_return_wit_1 : mpz_abs_add_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_abs_add_return_wit_1_split_goal_spatial.
+  Goal_apply (@proof_of_mpz_abs_add_return_wit_1_split_goal_spatial
+    n m l r a b n_new m_new aptr bptr asize bsize acap bcap rsize rcap
+    b_2 a_2 an bn r__mp_alloc r__mp_d rp retval val_r_out
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+    PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+    PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32).
 Qed.
 
 Lemma proof_of_mpz_abs_add_partial_solve_wit_2_pure_split_goal_1 : mpz_abs_add_partial_solve_wit_2_pure_split_goal_1.
@@ -2831,21 +2817,25 @@ Qed.
 Lemma proof_of_mpz_abs_add_partial_solve_wit_2_pure : mpz_abs_add_partial_solve_wit_2_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_abs_add_partial_solve_wit_2_pure_split_goal_1.
+  Goal_apply (@proof_of_mpz_abs_add_partial_solve_wit_2_pure_split_goal_1
+    n m l r a b ptr size cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6).
 Qed.
 
 Lemma proof_of_mpz_abs_add_partial_solve_wit_4_pure_split_goal_1 : mpz_abs_add_partial_solve_wit_4_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
-  pose proof (Z.abs_le size).
-  destruct (Z_le_gt_dec 0 size); rewrite ?Z.abs_eq, ?Z.abs_neq in * by lia; lia.
+  pose proof (Z.abs_le size_2).
+  destruct (Z_le_gt_dec 0 size_2); rewrite ?Z.abs_eq, ?Z.abs_neq in * by lia; lia.
 Qed.
 
 Lemma proof_of_mpz_abs_add_partial_solve_wit_4_pure : mpz_abs_add_partial_solve_wit_4_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_abs_add_partial_solve_wit_4_pure_split_goal_1.
+  Goal_apply (@proof_of_mpz_abs_add_partial_solve_wit_4_pure_split_goal_1
+    n m l r a b ptr size cap retval ptr_2 size_2 cap_2
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+    PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15).
 Qed.
 
 Lemma proof_of_mpz_abs_add_partial_solve_wit_7_pure_split_goal_1 : mpz_abs_add_partial_solve_wit_7_pure_split_goal_1.
@@ -2870,8 +2860,16 @@ Qed.
 Lemma proof_of_mpz_abs_add_partial_solve_wit_7_pure : mpz_abs_add_partial_solve_wit_7_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_abs_add_partial_solve_wit_7_pure_split_goal_1.
-  - Goal_apply proof_of_mpz_abs_add_partial_solve_wit_7_pure_split_goal_2.
+  - Goal_apply (@proof_of_mpz_abs_add_partial_solve_wit_7_pure_split_goal_1
+      n m l r a b n_new m_new aptr bptr asize bsize acap bcap rptr rsize rcap
+      b_2 a_2 an bn PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+      PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+      PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
+  - Goal_apply (@proof_of_mpz_abs_add_partial_solve_wit_7_pure_split_goal_2
+      n m l r a b n_new m_new aptr bptr asize bsize acap bcap rptr rsize rcap
+      b_2 a_2 an bn PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+      PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+      PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
 Qed.
 
 Lemma proof_of_mpz_abs_add_partial_solve_wit_8_pure_split_goal_1 : mpz_abs_add_partial_solve_wit_8_pure_split_goal_1.
@@ -2887,21 +2885,33 @@ Qed.
 Lemma proof_of_mpz_abs_add_partial_solve_wit_8_pure : mpz_abs_add_partial_solve_wit_8_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_abs_add_partial_solve_wit_8_pure_split_goal_1.
-  - Goal_apply proof_of_mpz_abs_add_partial_solve_wit_8_pure_split_goal_2.
+  - Goal_apply (@proof_of_mpz_abs_add_partial_solve_wit_8_pure_split_goal_1
+      n m l r a b n_new m_new aptr bptr asize bsize acap bcap rsize rcap
+      b_2 a_2 an bn r__mp_alloc r__mp_d rp
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31).
+  - Goal_apply (@proof_of_mpz_abs_add_partial_solve_wit_8_pure_split_goal_2
+      n m l r a b n_new m_new aptr bptr asize bsize acap bcap rsize rcap
+      b_2 a_2 an bn r__mp_alloc r__mp_d rp
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_entail_wit_1_split_goal_1 : mpz_abs_sub_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof (Z.abs_nonneg size_3).
+  all: pose proof (Z.abs_nonneg size).
   all: lia.
 Qed.
 
 Lemma proof_of_mpz_abs_sub_entail_wit_1 : mpz_abs_sub_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_abs_sub_entail_wit_1_split_goal_1 l m n size cap retval size_2 cap_2 retval_2 retval_3 size_3 cap_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11).
+  Goal_apply (@proof_of_mpz_abs_sub_entail_wit_1_split_goal_1
+    n m l size cap retval size_2 cap_2 retval_2 retval_3 size_3 cap_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_entail_wit_2 : mpz_abs_sub_entail_wit_2.
@@ -2909,22 +2919,22 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (Z.eq_dec an 0) as [Han0 | Han0].
   - rewrite Han0.
-    prop_apply_p (mpd_store_Z_compact_zero UINT_MOD a__mp_d_2 (Zabs n)).
+    prop_apply_p (mpd_store_Z_compact_zero UINT_MOD a__mp_d (Zabs n)).
     Intros_p Hzero.
     pose proof (Z.abs_nonneg m).
     exfalso. lia.
   - assert (Han : 0 < an) by
-      (rewrite PreH9; pose proof (Z.abs_nonneg a__mp_size_2); lia).
-    replace (Z.max (Z.max an 1) rcap_2) with (Z.max an rcap_2) by lia.
+      (rewrite PreH9; pose proof (Z.abs_nonneg a__mp_size); lia).
+    replace (Z.max (Z.max an 1) rcap) with (Z.max an rcap) by lia.
     sep_apply (mpd_store_Z_compact_undef_tail_to_undef_split
-      retval (Zabs l) (Zabs rsize_2) an (Z.max an rcap_2)); try lia.
+      retval (Zabs l) (Zabs rsize) an (Z.max an rcap)); try lia.
     Intros_p Hcompact.
-    Exists b__mp_d_2 a__mp_d_2 retval z__mp_alloc rcap_2 rsize_2.
-    Exists a__mp_alloc_2 a__mp_size_2 b__mp_alloc_2 b__mp_size_2.
+    Exists rsize rcap b__mp_size b__mp_alloc a__mp_size a__mp_alloc
+      z__mp_alloc retval a__mp_d b__mp_d.
     split_pure_spatial.
-    + replace (Z.max (Z.max an 1) rcap_2) with (Z.max an rcap_2) by lia.
+    + replace (Z.max (Z.max an 1) rcap) with (Z.max an rcap) by lia.
       cancel (UIntArray.undef_full retval an).
-      cancel (UIntArray.undef_seg retval an (Z.max an rcap_2)).
+      cancel (UIntArray.undef_seg retval an (Z.max an rcap)).
       repeat cancel.
     + split_pures; dump_pre_spatial;
         try assumption; try reflexivity; lia.
@@ -2933,14 +2943,16 @@ Qed.
 Lemma proof_of_mpz_abs_sub_entail_wit_3_split_goal_1 : mpz_abs_sub_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof (Z.abs_nonneg size_3).
+  all: pose proof (Z.abs_nonneg size).
   all: lia.
 Qed.
 
 Lemma proof_of_mpz_abs_sub_entail_wit_3 : mpz_abs_sub_entail_wit_3.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_abs_sub_entail_wit_3_split_goal_1 l m n size cap retval size_2 cap_2 retval_2 retval_3 size_3 cap_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12).
+  Goal_apply (@proof_of_mpz_abs_sub_entail_wit_3_split_goal_1
+    n m l size cap retval size_2 cap_2 retval_2 retval_3 size_3 cap_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_entail_wit_4 : mpz_abs_sub_entail_wit_4.
@@ -2948,22 +2960,22 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (Z.eq_dec bn 0) as [Hbn0 | Hbn0].
   - rewrite Hbn0.
-    prop_apply_p (mpd_store_Z_compact_zero UINT_MOD b__mp_d_2 (Zabs m)).
+    prop_apply_p (mpd_store_Z_compact_zero UINT_MOD b__mp_d (Zabs m)).
     Intros_p Hzero.
     pose proof (Z.abs_nonneg n).
     exfalso. lia.
   - assert (Hbn : 0 < bn) by
-      (rewrite PreH7; pose proof (Z.abs_nonneg b__mp_size_2); lia).
-    replace (Z.max (Z.max bn 1) rcap_2) with (Z.max bn rcap_2) by lia.
+      (rewrite PreH7; pose proof (Z.abs_nonneg b__mp_size); lia).
+    replace (Z.max (Z.max bn 1) rcap) with (Z.max bn rcap) by lia.
     sep_apply (mpd_store_Z_compact_undef_tail_to_undef_split
-      retval (Zabs l) (Zabs rsize_2) bn (Z.max bn rcap_2)); try lia.
+      retval (Zabs l) (Zabs rsize) bn (Z.max bn rcap)); try lia.
     Intros_p Hcompact.
-    Exists b__mp_d_2 a__mp_d_2 retval z__mp_alloc rcap_2 rsize_2.
-    Exists a__mp_alloc_2 a__mp_size_2 b__mp_alloc_2 b__mp_size_2.
+    Exists rsize rcap b__mp_size b__mp_alloc a__mp_size a__mp_alloc
+      z__mp_alloc retval a__mp_d b__mp_d.
     split_pure_spatial.
-    + replace (Z.max (Z.max bn 1) rcap_2) with (Z.max bn rcap_2) by lia.
+    + replace (Z.max (Z.max bn 1) rcap) with (Z.max bn rcap) by lia.
       cancel (UIntArray.undef_full retval bn).
-      cancel (UIntArray.undef_seg retval bn (Z.max bn rcap_2)).
+      cancel (UIntArray.undef_seg retval bn (Z.max bn rcap)).
       repeat cancel.
     + split_pures; dump_pre_spatial;
         try assumption; try reflexivity; lia.
@@ -2974,38 +2986,40 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   rewrite PreH8, PreH5.
   replace (Zabs n - Zabs m) with 0 by lia.
-  sep_apply (store_Z_to_store_Z_remain_size_zero r_pre l).
+  sep_apply (store_Z_to_store_Z_remain_size_zero r l).
   cancel.
 Qed.
 
 Lemma proof_of_mpz_abs_sub_return_wit_1 : mpz_abs_sub_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_abs_sub_return_wit_1_split_goal_spatial.
+  Goal_apply (@proof_of_mpz_abs_sub_return_wit_1_split_goal_spatial
+    n m l r ptr size cap retval ptr_2 size_2 cap_2 retval_2 retval_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_return_wit_2_split_goal_spatial : mpz_abs_sub_return_wit_2_split_goal_spatial.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(idtac).
   pose proof (is_compact_Z_mono_size (Zabs m) (Zabs n) bn an ltac:(lia) PreH8 PreH9)
     as Hbn_ge_an.
   pose proof (is_compact_Z_bounds UINT_MOD UINT_MOD_pos (Zabs n) an PreH9)
     as [Han_nonneg _].
   pose proof (mpn_sub_ret_0 b__mp_d a__mp_d rp
-    (Zabs m) (Zabs n) val_r_out bn an retval retval_2
+    (Zabs m) (Zabs n) val_r_out bn an retval_2 retval
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hsub_ret.
   prop_apply_p Hsub_ret.
   Intros_p Habs_return_4.
-  subst retval_2.
-  prop_apply_p (mpd_store_Z_to_is_compact_Z rp val_r_out retval).
+  subst retval.
+  prop_apply_p (mpd_store_Z_to_is_compact_Z rp val_r_out retval_2).
   Intros_p Habs_return_5.
-  assert (Hretval_pos : retval > 0).
-  { apply (is_compact_Z_positive_size val_r_out); try assumption; lia. }
+  assert (Hretval_pos : retval_2 > 0) by
+    (apply (is_compact_Z_positive_size val_r_out); try assumption; lia).
   unfold store_Z_remain_size.
   Exists rp; Exists rsize; Exists r__mp_alloc.
   replace (Zabs a__mp_size) with an by lia.
   replace (Zabs b__mp_size) with bn by lia.
-  replace (Zabs (- retval)) with retval by lia.
+  replace (Zabs (- retval_2)) with retval_2 by lia.
   assert (Habs_mn: Zabs (Zabs n - Zabs m) = Zabs m - Zabs n) by lia.
   rewrite Habs_mn.
   replace val_r_out with (Zabs m - Zabs n) by lia.
@@ -3023,26 +3037,31 @@ Qed.
 Lemma proof_of_mpz_abs_sub_return_wit_2 : mpz_abs_sub_return_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_abs_sub_return_wit_2_split_goal_spatial.
+  Goal_apply (@proof_of_mpz_abs_sub_return_wit_2_split_goal_spatial
+    n m l r rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc
+    r__mp_alloc r__mp_d rp a__mp_d b__mp_d retval val_r_out retval_2
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+    PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+    PreH22 PreH23 PreH24 PreH25 PreH26).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_return_wit_3_split_goal_spatial : mpz_abs_sub_return_wit_3_split_goal_spatial.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(idtac).
   pose proof (is_compact_Z_mono_size (Zabs n) (Zabs m) an bn ltac:(lia) PreH9 PreH8)
     as Han_ge_bn.
   pose proof (is_compact_Z_bounds UINT_MOD UINT_MOD_pos (Zabs m) bn PreH8)
     as [Hbn_nonneg _].
   pose proof (mpn_sub_ret_0 a__mp_d b__mp_d rp
-    (Zabs n) (Zabs m) val_r_out an bn retval retval_2
+    (Zabs n) (Zabs m) val_r_out an bn retval_2 retval
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hsub_ret.
   prop_apply_p Hsub_ret.
   Intros_p Habs_return_6.
-  subst retval_2.
-  prop_apply_p (mpd_store_Z_to_is_compact_Z rp val_r_out retval).
+  subst retval.
+  prop_apply_p (mpd_store_Z_to_is_compact_Z rp val_r_out retval_2).
   Intros_p Habs_return_7.
-  assert (Hretval_pos : retval > 0).
-  { apply (is_compact_Z_positive_size val_r_out); try assumption; lia. }
+  assert (Hretval_pos : retval_2 > 0) by
+    (apply (is_compact_Z_positive_size val_r_out); try assumption; lia).
   unfold store_Z_remain_size.
   Exists rp; Exists rsize; Exists r__mp_alloc.
   replace (Zabs a__mp_size) with an by lia.
@@ -3054,7 +3073,7 @@ Proof.
   sep_apply (mpd_store_Z_to_mpd_store_Z_compact a__mp_d (Zabs n) an PreH9).
   sep_apply (mpd_store_Z_to_mpd_store_Z_compact b__mp_d (Zabs m) bn PreH8).
   sep_apply UIntArray.undef_seg_merge_to_undef_seg; try lia.
-  replace (Zabs retval) with retval by lia.
+  replace (Zabs retval_2) with retval_2 by lia.
   split_pure_spatial.
   - cancel.
   - repeat split_pures; dump_pre_spatial;
@@ -3065,7 +3084,12 @@ Qed.
 Lemma proof_of_mpz_abs_sub_return_wit_3 : mpz_abs_sub_return_wit_3.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_abs_sub_return_wit_3_split_goal_spatial.
+  Goal_apply (@proof_of_mpz_abs_sub_return_wit_3_split_goal_spatial
+    n m l r rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc
+    r__mp_alloc r__mp_d rp a__mp_d b__mp_d retval val_r_out retval_2
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+    PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+    PreH22 PreH23 PreH24 PreH25).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_2_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_2_pure_split_goal_1.
@@ -3076,7 +3100,8 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_2_pure : mpz_abs_sub_partial_solve_wit_2_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_abs_sub_partial_solve_wit_2_pure_split_goal_1.
+  Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_2_pure_split_goal_1
+    n m l r a b ptr size cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_4_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_4_pure_split_goal_1.
@@ -3087,30 +3112,33 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_4_pure : mpz_abs_sub_partial_solve_wit_4_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_abs_sub_partial_solve_wit_4_pure_split_goal_1.
+  Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_4_pure_split_goal_1
+    n m l r a b ptr size cap retval ptr_2 size_2 cap_2
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_5_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_5_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: try dump_pre_spatial.
-  all: pose proof (Z.abs_nonneg size).
-  all: lia.
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_5_pure_split_goal_2 : mpz_abs_sub_partial_solve_wit_5_pure_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: try dump_pre_spatial.
-  all: pose proof (Z.abs_nonneg size_2).
-  all: lia.
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_5_pure : mpz_abs_sub_partial_solve_wit_5_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_abs_sub_partial_solve_wit_5_pure_split_goal_1.
-  - Goal_apply proof_of_mpz_abs_sub_partial_solve_wit_5_pure_split_goal_2.
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_5_pure_split_goal_1
+      n m l r a b ptr size cap retval ptr_2 size_2 cap_2 retval_2
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_5_pure_split_goal_2
+      n m l r a b ptr size cap retval ptr_2 size_2 cap_2 retval_2
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_6_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_6_pure_split_goal_1.
@@ -3121,7 +3149,12 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_6_pure : mpz_abs_sub_partial_solve_wit_6_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_6_pure_split_goal_1 l m n r_pre a_pre b_pre rptr rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc a__mp_d b__mp_d).
+  Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_6_pure_split_goal_1
+    n m l r a b rptr rsize rcap cmp bn b__mp_size b__mp_alloc an
+    a__mp_size a__mp_alloc a__mp_d b__mp_d
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_7_pure_split_goal_1.
@@ -3155,9 +3188,27 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_7_pure : mpz_abs_sub_partial_solve_wit_7_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_1 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d).
-  - Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_2 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d).
-  - Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_3 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_1
+      n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+      a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+      PreH31 PreH32 PreH33 PreH34).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_2
+      n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+      a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+      PreH31 PreH32 PreH33 PreH34).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_7_pure_split_goal_3
+      n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+      a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+      PreH31 PreH32 PreH33 PreH34).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_8_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_8_pure_split_goal_1.
@@ -3168,7 +3219,14 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_8_pure : mpz_abs_sub_partial_solve_wit_8_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_8_pure_split_goal_1 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d val_r_out retval).
+  Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_8_pure_split_goal_1
+    n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+    a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+    retval val_r_out
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+    PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_9_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_9_pure_split_goal_1.
@@ -3179,7 +3237,12 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_9_pure : mpz_abs_sub_partial_solve_wit_9_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_9_pure_split_goal_1 l m n r_pre a_pre b_pre rptr rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc a__mp_d b__mp_d).
+  Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_9_pure_split_goal_1
+    n m l r a b rptr rsize rcap cmp bn b__mp_size b__mp_alloc an
+    a__mp_size a__mp_alloc a__mp_d b__mp_d
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_10_pure_split_goal_1.
@@ -3213,9 +3276,27 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_10_pure : mpz_abs_sub_partial_solve_wit_10_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_1 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d).
-  - Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_2 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d).
-  - Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_3 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_1
+      n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+      a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+      PreH31 PreH32 PreH33 PreH34 PreH35).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_2
+      n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+      a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+      PreH31 PreH32 PreH33 PreH34 PreH35).
+  - Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_10_pure_split_goal_3
+      n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+      a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+      PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+      PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+      PreH31 PreH32 PreH33 PreH34 PreH35).
 Qed.
 
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_11_pure_split_goal_1 : mpz_abs_sub_partial_solve_wit_11_pure_split_goal_1.
@@ -3226,7 +3307,13 @@ Qed.
 Lemma proof_of_mpz_abs_sub_partial_solve_wit_11_pure : mpz_abs_sub_partial_solve_wit_11_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply (proof_of_mpz_abs_sub_partial_solve_wit_11_pure_split_goal_1 l m n r_pre a_pre b_pre rsize rcap cmp bn b__mp_size b__mp_alloc an a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d val_r_out retval).
+  Goal_apply (@proof_of_mpz_abs_sub_partial_solve_wit_11_pure_split_goal_1
+    n m l r a b rsize rcap cmp bn b__mp_size b__mp_alloc an
+    a__mp_size a__mp_alloc r__mp_alloc r__mp_d rp a__mp_d b__mp_d retval val_r_out
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+    PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38).
 Qed.
 
 Lemma proof_of_mpz_add_safety_wit_3_split_goal_1 : mpz_add_safety_wit_3_split_goal_1.
@@ -3235,7 +3322,7 @@ Proof.
   unfold store_Z_remain_size.
   Intros rp oldsz rcap.
 
-  prop_apply (store_int_range (&(r_pre # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
 
@@ -3248,7 +3335,9 @@ Qed.
 Lemma proof_of_mpz_add_safety_wit_3 : mpz_add_safety_wit_3.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_add_safety_wit_3_split_goal_1.
+  Goal_apply (@proof_of_mpz_add_safety_wit_3_split_goal_1
+    n m r a b size cap size_2 cap_2 retval ptr size_3 cap_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8).
 Qed.
 
 Lemma proof_of_mpz_add_safety_wit_5_split_goal_1 : mpz_add_safety_wit_5_split_goal_1.
@@ -3257,7 +3346,7 @@ Proof.
   unfold store_Z_remain_size.
   Intros rp oldsz rcap.
 
-  prop_apply (store_int_range (&(r_pre # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
 
@@ -3270,18 +3359,20 @@ Qed.
 Lemma proof_of_mpz_add_safety_wit_5 : mpz_add_safety_wit_5.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_add_safety_wit_5_split_goal_1.
+  Goal_apply (@proof_of_mpz_add_safety_wit_5_split_goal_1
+    n m r a b size cap size_2 cap_2 retval ptr size_3 cap_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8).
 Qed.
 
 Lemma proof_of_mpz_add_return_wit_1_split_goal_1 : mpz_add_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n + Z.abs m = n + m).
-  { assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
-    assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_eq n), (Z.abs_eq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n + Z.abs m = n + m) by
+    (assert (Hn : 0 <= n) by (unfold same_sign in *; lia);
+     assert (Hm : 0 <= m) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_eq n), (Z.abs_eq m) by lia;
+     lia).
   dump_pre_spatial.
   rewrite Hidentity in *.
   unfold same_sign in *.
@@ -3292,11 +3383,11 @@ Lemma proof_of_mpz_add_return_wit_1_split_goal_spatial : mpz_add_return_wit_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n + Z.abs m = n + m).
-  { assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
-    assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_eq n), (Z.abs_eq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n + Z.abs m = n + m) by
+    (assert (Hn : 0 <= n) by (unfold same_sign in *; lia);
+     assert (Hm : 0 <= m) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_eq n), (Z.abs_eq m) by lia;
+     lia).
   rewrite Hidentity.
   rewrite ?Z.abs_opp.
   cancel.
@@ -3305,8 +3396,12 @@ Qed.
 Lemma proof_of_mpz_add_return_wit_1 : mpz_add_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_add_return_wit_1_split_goal_spatial.
-  - Goal_apply proof_of_mpz_add_return_wit_1_split_goal_1.
+  - Goal_apply (@proof_of_mpz_add_return_wit_1_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_add_return_wit_1_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_add_return_wit_2_split_goal_1 : mpz_add_return_wit_2_split_goal_1.
@@ -3318,11 +3413,11 @@ Lemma proof_of_mpz_add_return_wit_2_split_goal_2 : mpz_add_return_wit_2_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n + Z.abs m = -(n + m)).
-  { assert (Hn : n < 0) by (unfold same_sign in *; lia).
-    assert (Hm : m < 0) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_neq n), (Z.abs_neq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n + Z.abs m = -(n + m)) by
+    (assert (Hn : n < 0) by (unfold same_sign in *; lia);
+     assert (Hm : m < 0) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_neq n), (Z.abs_neq m) by lia;
+     lia).
   rewrite Hidentity in *.
   destruct (Z.eq_dec retval 0) as [Hz|Hnz].
   - subst retval. simpl Z.abs.
@@ -3343,11 +3438,11 @@ Lemma proof_of_mpz_add_return_wit_2_split_goal_spatial : mpz_add_return_wit_2_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n + Z.abs m = -(n + m)).
-  { assert (Hn : n < 0) by (unfold same_sign in *; lia).
-    assert (Hm : m < 0) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_neq n), (Z.abs_neq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n + Z.abs m = -(n + m)) by
+    (assert (Hn : n < 0) by (unfold same_sign in *; lia);
+     assert (Hm : m < 0) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_neq n), (Z.abs_neq m) by lia;
+     lia).
   rewrite Hidentity.
   rewrite ?Z.abs_opp.
   cancel.
@@ -3356,20 +3451,26 @@ Qed.
 Lemma proof_of_mpz_add_return_wit_2 : mpz_add_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_add_return_wit_2_split_goal_spatial.
-  - Goal_apply proof_of_mpz_add_return_wit_2_split_goal_1.
-  - Goal_apply proof_of_mpz_add_return_wit_2_split_goal_2.
+  - Goal_apply (@proof_of_mpz_add_return_wit_2_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_add_return_wit_2_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_add_return_wit_2_split_goal_2
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_add_return_wit_3_split_goal_1 : mpz_add_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n - Z.abs m = n + m).
-  { assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
-    assert (Hm : m < 0) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_eq n), (Z.abs_neq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n - Z.abs m = n + m) by
+    (assert (Hn : 0 <= n) by (unfold same_sign in *; lia);
+     assert (Hm : m < 0) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_eq n), (Z.abs_neq m) by lia;
+     lia).
   dump_pre_spatial.
   rewrite Hidentity in *.
   unfold same_sign in *.
@@ -3380,11 +3481,11 @@ Lemma proof_of_mpz_add_return_wit_3_split_goal_spatial : mpz_add_return_wit_3_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n - Z.abs m = n + m).
-  { assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
-    assert (Hm : m < 0) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_eq n), (Z.abs_neq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n - Z.abs m = n + m) by
+    (assert (Hn : 0 <= n) by (unfold same_sign in *; lia);
+     assert (Hm : m < 0) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_eq n), (Z.abs_neq m) by lia;
+     lia).
   rewrite Hidentity.
   rewrite ?Z.abs_opp.
   cancel.
@@ -3393,8 +3494,12 @@ Qed.
 Lemma proof_of_mpz_add_return_wit_3 : mpz_add_return_wit_3.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_add_return_wit_3_split_goal_spatial.
-  - Goal_apply proof_of_mpz_add_return_wit_3_split_goal_1.
+  - Goal_apply (@proof_of_mpz_add_return_wit_3_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_add_return_wit_3_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_add_return_wit_4_split_goal_1 : mpz_add_return_wit_4_split_goal_1.
@@ -3406,11 +3511,11 @@ Lemma proof_of_mpz_add_return_wit_4_split_goal_2 : mpz_add_return_wit_4_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n - Z.abs m = -(n + m)).
-  { assert (Hn : n < 0) by (unfold same_sign in *; lia).
-    assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_neq n), (Z.abs_eq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n - Z.abs m = -(n + m)) by
+    (assert (Hn : n < 0) by (unfold same_sign in *; lia);
+     assert (Hm : 0 <= m) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_neq n), (Z.abs_eq m) by lia;
+     lia).
   rewrite Hidentity in *.
   destruct (Z.eq_dec retval 0) as [Hz|Hnz].
   - subst retval. simpl Z.abs.
@@ -3431,11 +3536,11 @@ Lemma proof_of_mpz_add_return_wit_4_split_goal_spatial : mpz_add_return_wit_4_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Z.lxor_nonneg size size_2) as Hxor.
-  assert (Hidentity : Z.abs n - Z.abs m = -(n + m)).
-  { assert (Hn : n < 0) by (unfold same_sign in *; lia).
-    assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-    rewrite (Z.abs_neq n), (Z.abs_eq m) by lia.
-    lia. }
+  assert (Hidentity : Z.abs n - Z.abs m = -(n + m)) by
+    (assert (Hn : n < 0) by (unfold same_sign in *; lia);
+     assert (Hm : 0 <= m) by (unfold same_sign in *; lia);
+     rewrite (Z.abs_neq n), (Z.abs_eq m) by lia;
+     lia).
   rewrite Hidentity.
   rewrite ?Z.abs_opp.
   cancel.
@@ -3444,9 +3549,15 @@ Qed.
 Lemma proof_of_mpz_add_return_wit_4 : mpz_add_return_wit_4.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpz_add_return_wit_4_split_goal_spatial.
-  - Goal_apply proof_of_mpz_add_return_wit_4_split_goal_1.
-  - Goal_apply proof_of_mpz_add_return_wit_4_split_goal_2.
+  - Goal_apply (@proof_of_mpz_add_return_wit_4_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_add_return_wit_4_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_add_return_wit_4_split_goal_2
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_sub_safety_wit_3_split_goal_1 : mpz_sub_safety_wit_3_split_goal_1.
@@ -3454,7 +3565,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_Z_remain_size.
   Intros rp old_size rcap.
-  prop_apply_p (store_int_range (&(r_pre # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply_p (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
   change (-2147483648 <= rcap <= 2147483647) in Hcap.
@@ -3464,7 +3575,9 @@ Qed.
 Lemma proof_of_mpz_sub_safety_wit_3 : mpz_sub_safety_wit_3.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_sub_safety_wit_3_split_goal_1.
+  Goal_apply (@proof_of_mpz_sub_safety_wit_3_split_goal_1
+    n m r a b size cap size_2 cap_2 retval ptr size_3 cap_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8).
 Qed.
 
 Lemma proof_of_mpz_sub_safety_wit_5_split_goal_1 : mpz_sub_safety_wit_5_split_goal_1.
@@ -3472,7 +3585,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_Z_remain_size.
   Intros rp old_size rcap.
-  prop_apply_p (store_int_range (&(r_pre # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply_p (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
   change (-2147483648 <= rcap <= 2147483647) in Hcap.
@@ -3482,17 +3595,23 @@ Qed.
 Lemma proof_of_mpz_sub_safety_wit_5 : mpz_sub_safety_wit_5.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpz_sub_safety_wit_5_split_goal_1.
+  Goal_apply (@proof_of_mpz_sub_safety_wit_5_split_goal_1
+    n m r a b size cap size_2 cap_2 retval ptr size_3 cap_3
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8).
 Qed.
 
 Lemma proof_of_mpz_sub_return_wit_1_split_goal_1 : mpz_sub_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 >= 0 |- _ => pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 >= 0 |- _ =>
+    pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor
+  end.
   assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
   assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n - Z.abs m) = n-m).
-  { rewrite (Z.abs_eq n) by lia. rewrite (Z.abs_eq m) by lia. lia. }
+  assert (Hmag : Z.abs n - Z.abs m = n - m) by
+    (rewrite (Z.abs_eq n) by lia;
+     rewrite (Z.abs_eq m) by lia;
+     lia).
   rewrite Hmag in *.
   dump_pre_spatial. assumption.
 Qed.
@@ -3500,11 +3619,15 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_1_split_goal_spatial : mpz_sub_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 >= 0 |- _ => pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 >= 0 |- _ =>
+    pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor
+  end.
   assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
   assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n - Z.abs m) = n-m).
-  { rewrite (Z.abs_eq n) by lia. rewrite (Z.abs_eq m) by lia. lia. }
+  assert (Hmag : Z.abs n - Z.abs m = n - m) by
+    (rewrite (Z.abs_eq n) by lia;
+     rewrite (Z.abs_eq m) by lia;
+     lia).
   rewrite Hmag.
   cancel.
 Qed.
@@ -3512,8 +3635,12 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_1 : mpz_sub_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_sub_return_wit_1_split_goal_spatial m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
-  - Goal_apply (proof_of_mpz_sub_return_wit_1_split_goal_1 m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_1_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_1_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_sub_return_wit_2_split_goal_1 : mpz_sub_return_wit_2_split_goal_1.
@@ -3525,26 +3652,34 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_2_split_goal_2 : mpz_sub_return_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 >= 0 |- _ => pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 >= 0 |- _ =>
+    pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor
+  end.
   assert (Hn : n < 0) by (unfold same_sign in *; lia).
   assert (Hm : m < 0) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n - Z.abs m) = -(n-m)).
-  { rewrite (Z.abs_neq n) by lia. rewrite (Z.abs_neq m) by lia. lia. }
+  assert (Hmag : Z.abs n - Z.abs m = -(n - m)) by
+    (rewrite (Z.abs_neq n) by lia;
+     rewrite (Z.abs_neq m) by lia;
+     lia).
   prop_apply_p (mpd_store_Z_to_is_compact_Z ptr_2 (Z.abs (Z.abs n - Z.abs m)) (Z.abs retval)).
   Intros_p Hcompact.
   dump_pre_spatial.
-  replace (n-m) with (-(Z.abs n - Z.abs m)) by lia.
+  replace (n - m) with (-(Z.abs n - Z.abs m)) by lia.
   apply same_sign_opp_compact_abs; assumption.
 Qed.
 
 Lemma proof_of_mpz_sub_return_wit_2_split_goal_spatial : mpz_sub_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 >= 0 |- _ => pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 >= 0 |- _ =>
+    pose proof (lxor_nonneg_implies_same_sign size size_2 H) as Hxor
+  end.
   assert (Hn : n < 0) by (unfold same_sign in *; lia).
   assert (Hm : m < 0) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n - Z.abs m) = -(n-m)).
-  { rewrite (Z.abs_neq n) by lia. rewrite (Z.abs_neq m) by lia. lia. }
+  assert (Hmag : Z.abs n - Z.abs m = -(n - m)) by
+    (rewrite (Z.abs_neq n) by lia;
+     rewrite (Z.abs_neq m) by lia;
+     lia).
   rewrite Hmag.
   rewrite !Z.abs_opp.
   cancel.
@@ -3553,19 +3688,29 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_2 : mpz_sub_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_sub_return_wit_2_split_goal_spatial m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
-  - Goal_apply (proof_of_mpz_sub_return_wit_2_split_goal_1 m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
-  - Goal_apply (proof_of_mpz_sub_return_wit_2_split_goal_2 m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_2_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_2_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_2_split_goal_2
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_sub_return_wit_3_split_goal_1 : mpz_sub_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 < 0 |- _ => pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 < 0 |- _ =>
+    pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor
+  end.
   assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
   assert (Hm : m < 0) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n + Z.abs m) = n-m).
-  { rewrite (Z.abs_eq n) by lia. rewrite (Z.abs_neq m) by lia. lia. }
+  assert (Hmag : Z.abs n + Z.abs m = n - m) by
+    (rewrite (Z.abs_eq n) by lia;
+     rewrite (Z.abs_neq m) by lia;
+     lia).
   rewrite Hmag in *.
   dump_pre_spatial. assumption.
 Qed.
@@ -3573,11 +3718,15 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_3_split_goal_spatial : mpz_sub_return_wit_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 < 0 |- _ => pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 < 0 |- _ =>
+    pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor
+  end.
   assert (Hn : 0 <= n) by (unfold same_sign in *; lia).
   assert (Hm : m < 0) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n + Z.abs m) = n-m).
-  { rewrite (Z.abs_eq n) by lia. rewrite (Z.abs_neq m) by lia. lia. }
+  assert (Hmag : Z.abs n + Z.abs m = n - m) by
+    (rewrite (Z.abs_eq n) by lia;
+     rewrite (Z.abs_neq m) by lia;
+     lia).
   rewrite Hmag.
   cancel.
 Qed.
@@ -3585,8 +3734,12 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_3 : mpz_sub_return_wit_3.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_sub_return_wit_3_split_goal_spatial m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
-  - Goal_apply (proof_of_mpz_sub_return_wit_3_split_goal_1 m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_3_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_3_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpz_sub_return_wit_4_split_goal_1 : mpz_sub_return_wit_4_split_goal_1.
@@ -3598,26 +3751,34 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_4_split_goal_2 : mpz_sub_return_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 < 0 |- _ => pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 < 0 |- _ =>
+    pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor
+  end.
   assert (Hn : n < 0) by (unfold same_sign in *; lia).
   assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n + Z.abs m) = -(n-m)).
-  { rewrite (Z.abs_neq n) by lia. rewrite (Z.abs_eq m) by lia. lia. }
+  assert (Hmag : Z.abs n + Z.abs m = -(n - m)) by
+    (rewrite (Z.abs_neq n) by lia;
+     rewrite (Z.abs_eq m) by lia;
+     lia).
   prop_apply_p (mpd_store_Z_to_is_compact_Z ptr_2 (Z.abs (Z.abs n + Z.abs m)) (Z.abs retval)).
   Intros_p Hcompact.
   dump_pre_spatial.
-  replace (n-m) with (-(Z.abs n + Z.abs m)) by lia.
+  replace (n - m) with (-(Z.abs n + Z.abs m)) by lia.
   apply same_sign_opp_compact_abs; assumption.
 Qed.
 
 Lemma proof_of_mpz_sub_return_wit_4_split_goal_spatial : mpz_sub_return_wit_4_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : Z.lxor size size_2 < 0 |- _ => pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor end.
+  match goal with H : Z.lxor size size_2 < 0 |- _ =>
+    pose proof (lxor_negative_implies_opposite_signs_simple size size_2 H) as Hxor
+  end.
   assert (Hn : n < 0) by (unfold same_sign in *; lia).
   assert (Hm : 0 <= m) by (unfold same_sign in *; lia).
-  assert (Hmag : (Z.abs n + Z.abs m) = -(n-m)).
-  { rewrite (Z.abs_neq n) by lia. rewrite (Z.abs_eq m) by lia. lia. }
+  assert (Hmag : Z.abs n + Z.abs m = -(n - m)) by
+    (rewrite (Z.abs_neq n) by lia;
+     rewrite (Z.abs_eq m) by lia;
+     lia).
   rewrite Hmag.
   rewrite !Z.abs_opp.
   cancel.
@@ -3626,9 +3787,15 @@ Qed.
 Lemma proof_of_mpz_sub_return_wit_4 : mpz_sub_return_wit_4.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_mpz_sub_return_wit_4_split_goal_spatial m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
-  - Goal_apply (proof_of_mpz_sub_return_wit_4_split_goal_1 m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
-  - Goal_apply (proof_of_mpz_sub_return_wit_4_split_goal_2 m n b_pre size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_4_split_goal_spatial
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_4_split_goal_1
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
+  - Goal_apply (@proof_of_mpz_sub_return_wit_4_split_goal_2
+      n m b size cap size_2 cap_2 retval ptr size_3 cap_3 ptr_2 cap_4
+      PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10).
 Qed.
 
 Lemma proof_of_mpn_sub_implementation_entail_default : mpn_sub_implementation_entail_default.
@@ -3670,9 +3837,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists val_a val_b.
   split_pure_spatial.
-  - cancel (mpd_store_Z UINT_MOD ap_pre val_a n_pre).
-    cancel (mpd_store_Z UINT_MOD bp_pre val_b n_pre).
-    cancel (UIntArray.undef_full rp_pre n_pre).
+  - cancel (mpd_store_Z UINT_MOD ap val_a n).
+    cancel (mpd_store_Z UINT_MOD bp val_b n).
+    cancel (UIntArray.undef_full rp n).
     Intros_r retval.
     apply_sepcon_adjoint.
     asrt_simpl.

@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib.Spec */
 /*
  * Codeforces 1201/C - Maximum Median  (rating 1400, BINARY SEARCH)
  *
@@ -11,6 +14,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P036-solver-support */
 /*@ Import Coq Require Import AUXLib.MonotonicList */
+/*@ Import Lean import AUXLib.MonotonicList */
+/*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib */
 /*@ Extern Coq
       (Permutation : list Z -> list Z -> Prop)

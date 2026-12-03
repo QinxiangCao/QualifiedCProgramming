@@ -83,10 +83,10 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   apply (bitwise_scan_final_implies_spec__final_result
-    n_pre input all_or all_and).
+    n input all_or all_and).
   - lia.
   - lia.
   - intros k Hk. apply PreH7. lia.

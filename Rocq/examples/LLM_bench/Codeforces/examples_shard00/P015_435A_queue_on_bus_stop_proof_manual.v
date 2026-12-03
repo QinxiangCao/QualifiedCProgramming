@@ -14,24 +14,19 @@ Proof.
   repeat split; reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH5 k H).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (greedy_prefix_state_overflow_step__greedy_transitions
-    groups_data capacity_pre buses used i).
+    groups_data capacity buses used i).
   - lia.
   - apply PreH7. lia.
   - lia.
@@ -48,7 +43,7 @@ Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (greedy_prefix_state_fit_step__greedy_transitions
-    groups_data capacity_pre buses used i).
+    groups_data capacity buses used i).
   - lia.
   - apply PreH7. lia.
   - lia.

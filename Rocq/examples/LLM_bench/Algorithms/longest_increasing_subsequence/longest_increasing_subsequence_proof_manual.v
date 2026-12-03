@@ -43,27 +43,27 @@ Qed.
 Lemma proof_of_lengthOfLIS_entail_wit_2_split_goal_1 : lengthOfLIS_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hp : LISDPTablePrefixFacts l d_2 i).
+  assert (Hp : LISDPTablePrefixFacts l d i).
   { apply lis_table_facts; try lia; assumption. }
-  pose proof (lis_inner_progress_init__inner_foundations l d_2 i Hp ltac:(lia)) as Hnext.
+  pose proof (lis_inner_progress_init__inner_foundations l d i Hp ltac:(lia)) as Hnext.
   apply lis_inner_pure; exact Hnext.
 Qed.
 
 Lemma proof_of_lengthOfLIS_entail_wit_2_split_goal_2 : lengthOfLIS_entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hp : LISDPTablePrefixFacts l d_2 i).
+  assert (Hp : LISDPTablePrefixFacts l d i).
   { apply lis_table_facts; try lia; assumption. }
-  pose proof (lis_inner_progress_init__inner_foundations l d_2 i Hp ltac:(lia)) as Hnext.
+  pose proof (lis_inner_progress_init__inner_foundations l d i Hp ltac:(lia)) as Hnext.
   apply (lis_inner_bounds _ _ _ _ Hnext); lia.
 Qed.
 
 Lemma proof_of_lengthOfLIS_entail_wit_2_split_goal_3 : lengthOfLIS_entail_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hp : LISDPTablePrefixFacts l d_2 i).
+  assert (Hp : LISDPTablePrefixFacts l d i).
   { apply lis_table_facts; try lia; assumption. }
-  pose proof (lis_inner_progress_init__inner_foundations l d_2 i Hp ltac:(lia)) as Hnext.
+  pose proof (lis_inner_progress_init__inner_foundations l d i Hp ltac:(lia)) as Hnext.
   rewrite Zlength_app, Zlength_cons, Zlength_nil; lia.
 Qed.
 
@@ -80,13 +80,13 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   replace (j - 0) with j in * by lia.
   replace (i - 0) with i in * by lia.
-  assert (Hp : LISInnerProgressFacts l d_2 i j).
+  assert (Hp : LISInnerProgressFacts l d i j).
   { apply lis_inner_facts; try lia; assumption. }
-  pose proof (lis_inner_progress_take_candidate__inner_transitions l d_2 i j Hp ltac:(lia) PreH2 ltac:(lia)) as Hnext.
-  Exists (replace_Znth i (Znth j d_2 0 + 1) d_2).
+  pose proof (lis_inner_progress_take_candidate__inner_transitions l d i j Hp ltac:(lia) PreH2 ltac:(lia)) as Hnext.
+  Exists (replace_Znth i (Znth j d 0 + 1) d).
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.full_to_seg (&( "dp" )) (i + 1) (replace_Znth i (Znth j d_2 0 + 1) d_2)).
-    entailer!.
+  - sep_apply_l_atomic (IntArray.full_to_seg (&( "dp" )) (i + 1) (replace_Znth i (Znth j d 0 + 1) d)).
+    LLM_pre_process ltac:(lia || nia || int_auto).
   - split_pures; dump_pre_spatial; try lia; try assumption.
     + destruct Hnext as [_ [_ [Hlen _]]]. exact Hlen.
     + exact (lis_inner_bounds _ _ _ _ Hnext).
@@ -134,17 +134,12 @@ Proof.
   apply lis_inner_facts; try lia; assumption.
 Qed.
 
-Lemma proof_of_lengthOfLIS_entail_wit_4_split_goal_2 : lengthOfLIS_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply PreH13; lia.
-Qed.
+
 
 Lemma proof_of_lengthOfLIS_entail_wit_4 : lengthOfLIS_entail_wit_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_lengthOfLIS_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_lengthOfLIS_entail_wit_4_split_goal_2.
 Qed.
 
 Lemma proof_of_lengthOfLIS_entail_wit_5_1_split_goal_1 : lengthOfLIS_entail_wit_5_1_split_goal_1.
@@ -156,24 +151,19 @@ Proof.
   unfold LISBestSoFar in PreH9.
   destruct PreH9 as [[Hzero Hans] | [Hpositive Hprefix]].
   - exfalso; lia.
-  - assert (Hnext : LISBestSoFarFacts l (i + 1) (Z.max ans (Znth i d_2 0))).
+  - assert (Hnext : LISBestSoFarFacts l (i + 1) (Z.max ans (Znth i d 0))).
     { eapply lis_best_so_far_step__outer_best_update; eauto; lia. }
     unfold LISBestSoFarFacts in Hnext.
-    unfold LISBestSoFar. replace (Znth i d_2 0) with (Z.max ans (Znth i d_2 0)) by lia.
+    unfold LISBestSoFar. replace (Znth i d 0) with (Z.max ans (Znth i d 0)) by lia.
     exact (proj2 Hnext).
 Qed.
 
-Lemma proof_of_lengthOfLIS_entail_wit_5_1_split_goal_2 : lengthOfLIS_entail_wit_5_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply PreH11; lia.
-Qed.
+
 
 Lemma proof_of_lengthOfLIS_entail_wit_5_1 : lengthOfLIS_entail_wit_5_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_lengthOfLIS_entail_wit_5_1_split_goal_1.
-  - Goal_apply proof_of_lengthOfLIS_entail_wit_5_1_split_goal_2.
 Qed.
 
 Lemma proof_of_lengthOfLIS_entail_wit_5_2_split_goal_1 : lengthOfLIS_entail_wit_5_2_split_goal_1.
@@ -185,39 +175,34 @@ Proof.
   unfold LISBestSoFar in PreH9.
   destruct PreH9 as [[Hzero Hans] | [Hpositive Hprefix]].
   - subst i ans.
-    assert (Hcur : Znth 0 d_2 0 = 1) by lia.
+    assert (Hcur : Znth 0 d 0 = 1) by lia.
     rewrite Hcur in Hending.
     pose proof (lis_best_so_far_step__outer_best_update l 0 0 1 ltac:(lia) (lis_prefix_empty__outer_best_update l) Hending) as Hnext.
     exact (proj2 Hnext).
-  - assert (Hnext : LISBestSoFarFacts l (i + 1) (Z.max ans (Znth i d_2 0))).
+  - assert (Hnext : LISBestSoFarFacts l (i + 1) (Z.max ans (Znth i d 0))).
     { eapply lis_best_so_far_step__outer_best_update; eauto; lia. }
     unfold LISBestSoFarFacts in Hnext.
-    unfold LISBestSoFar. replace ans with (Z.max ans (Znth i d_2 0)) by lia.
+    unfold LISBestSoFar. replace ans with (Z.max ans (Znth i d 0)) by lia.
     exact (proj2 Hnext).
 Qed.
 
-Lemma proof_of_lengthOfLIS_entail_wit_5_2_split_goal_2 : lengthOfLIS_entail_wit_5_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply PreH11; lia.
-Qed.
+
 
 Lemma proof_of_lengthOfLIS_entail_wit_5_2 : lengthOfLIS_entail_wit_5_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_lengthOfLIS_entail_wit_5_2_split_goal_1.
-  - Goal_apply proof_of_lengthOfLIS_entail_wit_5_2_split_goal_2.
 Qed.
 
 Lemma proof_of_lengthOfLIS_entail_wit_6 : lengthOfLIS_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  replace i with numsSize_pre in * by lia.
+  replace i with numsSize in * by lia.
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.seg_to_undef_seg (&( "dp" )) 0 (numsSize_pre) d).
-    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (numsSize_pre) 100000 ltac:(lia)).
+  - sep_apply_l_atomic (IntArray.seg_to_undef_seg (&( "dp" )) 0 (numsSize) d).
+    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (numsSize) 100000 ltac:(lia)).
     simpl. replace ((&( "dp" )) + 0) with (&( "dp" )) by lia.
-    entailer!.
+    LLM_pre_process ltac:(lia || nia || int_auto).
   - split_pures; dump_pre_spatial.
     unfold LISBestSoFar in PreH12.
     destruct PreH12 as [[Hz _] | [_ Hp]]; [lia |].

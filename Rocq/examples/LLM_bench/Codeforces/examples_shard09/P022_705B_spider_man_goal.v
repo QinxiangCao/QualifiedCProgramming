@@ -6,36 +6,36 @@ Local Open Scope sac.
 (*----- Function next_parity -----*)
 
 Definition next_parity_safety_wit_1 :=
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
-  ((( &( "par" ) )) # Int  |-> par_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
+  ((( &( "par" ) )) # Int  |-> par)
+  **  ((( &( "a" ) )) # Int64  |-> a)
 |--
-  “ ((par_pre + (a_pre - 1 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (par_pre + (a_pre - 1 ) )) ”
+  “ ((par + (a - 1 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (par + (a - 1 ) )) ”
 .
 
 Definition next_parity_safety_wit_2 :=
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
-  ((( &( "par" ) )) # Int  |-> par_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
+  ((( &( "par" ) )) # Int  |-> par)
+  **  ((( &( "a" ) )) # Int64  |-> a)
 |--
-  “ ((a_pre - 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (a_pre - 1 )) ”
+  “ ((a - 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (a - 1 )) ”
 .
 
 Definition next_parity_safety_wit_3 :=
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
-  ((( &( "par" ) )) # Int  |-> par_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
+  ((( &( "par" ) )) # Int  |-> par)
+  **  ((( &( "a" ) )) # Int64  |-> a)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition next_parity_safety_wit_4 :=
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
-  ((( &( "par" ) )) # Int  |-> par_pre)
-  **  ((( &( "a" ) )) # Int64  |-> a_pre)
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
+  ((( &( "par" ) )) # Int  |-> par)
+  **  ((( &( "a" ) )) # Int64  |-> a)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -43,92 +43,92 @@ forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1))
 
 Definition next_parity_return_wit_1 :=
 (
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
   TT && emp 
 |--
-  “ (NextParity par_pre a_pre (Z.land (par_pre + (a_pre - 1 ) ) 1) ) ”
+  “ (NextParity par a (Z.land (par + (a - 1 ) ) 1) ) ”
   &&  emp
 ) \/
 (
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
   TT && emp 
 |--
-  “ (NextParity par_pre a_pre (Z.land (par_pre + (a_pre - 1 ) ) 1) ) ”
+  “ (NextParity par a (Z.land (par + (a - 1 ) ) 1) ) ”
   &&  emp
 ).
 
 Definition next_parity_return_wit_1_split_goal_1 :=
-forall (par_pre: Z) (a_pre: Z) (PreH1 : (0 <= par_pre)) (PreH2 : (par_pre <= 1)) (PreH3 : (1 <= a_pre)) (PreH4 : (a_pre <= 1000000000)),
-  (NextParity par_pre a_pre (Z.land (par_pre + (a_pre - 1 ) ) 1) )
+forall (par: Z) (a: Z)  (PreH1 : (0 <= par)) (PreH2 : (par <= 1)) (PreH3 : (1 <= a)) (PreH4 : (a <= 1000000000)),
+  (NextParity par a (Z.land (par + (a - 1 ) ) 1) )
 .
 
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (added_values)))),
   ((( &( "par" ) )) # Int  |->_)
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full_shape out_pre n_pre )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (Int64Array.full added n added_values )
+  **  (IntArray.full_shape out n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (added_values)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "par" ) )) # Int  |-> 0)
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full_shape out_pre n_pre )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (Int64Array.full added n added_values )
+  **  (IntArray.full_shape out n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> retval)
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> retval)
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (IntArray.full out_pre (i + 1 ) (app (written) ((cons (1) ((@nil Z))))) )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> retval)
 |--
@@ -137,13 +137,13 @@ forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written
 .
 
 Definition solver_safety_wit_6 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (IntArray.full out_pre (i + 1 ) (app (written) ((cons (2) ((@nil Z))))) )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> retval)
 |--
@@ -153,284 +153,274 @@ forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written
 
 Definition solver_entail_wit_1 :=
 (
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
-  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full_shape out_pre n_pre )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (added_values)))),
+  (Int64Array.full added n added_values )
+  **  (IntArray.full_shape out n )
 |--
-  EX (written: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  EX (written: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) (0) (added_values)) written 0 ) ”
-  &&  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre 0 written )
-  **  (IntArray.undef_seg out_pre 0 n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) (0) (added_values)) written 0 ) ”
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full out 0 written )
+  **  (IntArray.undef_seg out 0 n )
 ) \/
 (
-forall (added_values: (@list Z)) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
-  (IntArray.full_shape out_pre n_pre )
+forall (added_values: (@list Z)) (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (added_values)))),
+  (IntArray.full_shape out n )
 |--
-  “ (SpiderPrefixState (sublist (0) (0) (added_values)) (@nil Z) 0 ) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
-  &&  (IntArray.undef_seg out_pre 0 n_pre )
+  “ (SpiderPrefixState ((@sublist Z) (0) (0) (added_values)) (@nil Z) 0 ) ”
+  &&  (IntArray.undef_seg out 0 n )
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (added_values: (@list Z)) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
-  (IntArray.full_shape out_pre n_pre )
+forall (added_values: (@list Z)) (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (added_values)))),
+  (IntArray.full_shape out n )
 |--
-  “ (SpiderPrefixState (sublist (0) (0) (added_values)) (@nil Z) 0 ) ”
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (added_values: (@list Z)) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
-  (IntArray.full_shape out_pre n_pre )
-|--
-  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  “ (SpiderPrefixState ((@sublist Z) (0) (0) (added_values)) (@nil Z) 0 ) ”
 .
 
 Definition solver_entail_wit_1_split_goal_spatial :=
-forall (added_values: (@list Z)) (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (added_values)))),
-  (IntArray.full_shape out_pre n_pre )
+forall (added_values: (@list Z)) (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (added_values)))),
+  (IntArray.full_shape out n )
 |--
-  (IntArray.undef_seg out_pre 0 n_pre )
+  (IntArray.undef_seg out 0 n )
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written_2: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written_2 par )),
-  (IntArray.full out_pre (i + 1 ) (app (written_2) ((cons (1) ((@nil Z))))) )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full added_pre n_pre added_values )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
 |--
-  EX (written: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  EX (written_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) ((i + 1 )) (added_values)) written retval ) ”
-  &&  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre (i + 1 ) written )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) ((i + 1 )) (added_values)) written_2 retval ) ”
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full out (i + 1 ) written_2 )
+  **  (IntArray.undef_seg out (i + 1 ) n )
 ) \/
 (
-forall (added_values: (@list Z)) (n_pre: Z) (written_2: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written_2 par )),
+forall (added_values: (@list Z)) (n: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
   TT && emp 
 |--
-  “ (SpiderPrefixState (sublist (0) ((i + 1 )) (added_values)) (app (written_2) ((cons (1) ((@nil Z))))) retval ) ”
+  “ (SpiderPrefixState ((@sublist Z) (0) ((i + 1 )) (added_values)) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) retval ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (added_values: (@list Z)) (n_pre: Z) (written_2: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written_2 par )),
-  (SpiderPrefixState (sublist (0) ((i + 1 )) (added_values)) (app (written_2) ((cons (1) ((@nil Z))))) retval )
+forall (added_values: (@list Z)) (n: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (SpiderPrefixState ((@sublist Z) (0) ((i + 1 )) (added_values)) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) retval )
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written_2: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written_2 par )),
-  (IntArray.full out_pre (i + 1 ) (app (written_2) ((cons (2) ((@nil Z))))) )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full added_pre n_pre added_values )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
 |--
-  EX (written: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  EX (written_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) ((i + 1 )) (added_values)) written retval ) ”
-  &&  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre (i + 1 ) written )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) ((i + 1 )) (added_values)) written_2 retval ) ”
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full out (i + 1 ) written_2 )
+  **  (IntArray.undef_seg out (i + 1 ) n )
 ) \/
 (
-forall (added_values: (@list Z)) (n_pre: Z) (written_2: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written_2 par )),
+forall (added_values: (@list Z)) (n: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
   TT && emp 
 |--
-  “ (SpiderPrefixState (sublist (0) ((i + 1 )) (added_values)) (app (written_2) ((cons (2) ((@nil Z))))) 0 ) ”
+  “ (SpiderPrefixState ((@sublist Z) (0) ((i + 1 )) (added_values)) ((@app Z) (written) (((@cons Z) (2) ((@nil Z))))) 0 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (added_values: (@list Z)) (n_pre: Z) (written_2: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written_2 par )),
-  (SpiderPrefixState (sublist (0) ((i + 1 )) (added_values)) (app (written_2) ((cons (2) ((@nil Z))))) 0 )
+forall (added_values: (@list Z)) (n: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (SpiderPrefixState ((@sublist Z) (0) ((i + 1 )) (added_values)) ((@app Z) (written) (((@cons Z) (2) ((@nil Z))))) 0 )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (added_values)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (added_values)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
-  EX (result: (@list Z)),
+  EX (result: (@list Z)) ,
   “ (Spec added_values result ) ”
-  &&  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre n_pre result )
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full out n result )
 ) \/
 (
-forall (added_values: (@list Z)) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (added_values)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (IntArray.full out_pre i written )
+forall (added_values: (@list Z)) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (added_values)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out i written )
 |--
-  EX (result: (@list Z)),
+  EX (result: (@list Z)) ,
   “ (Spec added_values result ) ”
-  &&  (IntArray.full out_pre n_pre result )
+  &&  (IntArray.full out n result )
 ).
 
 Definition solver_partial_solve_wit_1 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (added_values)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (added_values)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) (i) (added_values)) written par ) ”
-  &&  (((added_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i added_values 0))
-  **  (Int64Array.missing_i added_pre i 0 n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par ) ”
+  &&  (((added + (i * sizeof(INT64)))) # Int64  |-> (Znth i added_values 0))
+  **  (Int64Array.missing_i added i 0 n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 .
 
 Definition solver_partial_solve_wit_2_pure :=
 (
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (added_values)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (added_values)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> par)
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
-  “ (1 <= (Znth i added_values 0)) ”
-  &&  “ ((Znth i added_values 0) <= 1000000000) ”
-  &&  “ (par <= 1) ”
+  “ (par <= 1) ”
   &&  “ (0 <= par) ”
 ) \/
 (
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (par <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : (par >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (n_pre >= INT_MIN)) (PreH7 : (i < n_pre)) (PreH8 : (1 <= n_pre)) (PreH9 : (n_pre <= 100000)) (PreH10 : (n_pre = (Zlength (added_values)))) (PreH11 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (par <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (par >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (n = ((@Zlength Z) (added_values)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> par)
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (0 <= par) ”
   &&  “ (par <= 1) ”
 ).
 
 Definition solver_partial_solve_wit_2_pure_split_goal_1 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (par <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : (par >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (n_pre >= INT_MIN)) (PreH7 : (i < n_pre)) (PreH8 : (1 <= n_pre)) (PreH9 : (n_pre <= 100000)) (PreH10 : (n_pre = (Zlength (added_values)))) (PreH11 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (par <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (par >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (n = ((@Zlength Z) (added_values)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> par)
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (0 <= par) ”
 .
 
 Definition solver_partial_solve_wit_2_pure_split_goal_2 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (par <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : (par >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (n_pre >= INT_MIN)) (PreH7 : (i < n_pre)) (PreH8 : (1 <= n_pre)) (PreH9 : (n_pre <= 100000)) (PreH10 : (n_pre = (Zlength (added_values)))) (PreH11 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  ((( &( "added" ) )) # Ptr  |-> added_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (par <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (par >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (n = ((@Zlength Z) (added_values)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "par" ) )) # Int  |-> par)
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (par <= 1) ”
 .
 
 Definition solver_partial_solve_wit_2_aux :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (added_values)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (added_values)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
-  “ (1 <= (Znth i added_values 0)) ”
-  &&  “ ((Znth i added_values 0) <= 1000000000) ”
+  “ (0 <= par) ”
   &&  “ (par <= 1) ”
-  &&  “ (0 <= par) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  &&  “ (1 <= (Znth i added_values 0)) ”
+  &&  “ ((Znth i added_values 0) <= 1000000000) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) (i) (added_values)) written par ) ”
-  &&  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par ) ”
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 .
 
 Definition solver_partial_solve_wit_2 := solver_partial_solve_wit_2_pure -> solver_partial_solve_wit_2_aux.
 
 Definition solver_partial_solve_wit_3 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (retval <> 0) ”
   &&  “ (NextParity par (Znth i added_values 0) retval ) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) (i) (added_values)) written par ) ”
-  &&  (((out_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
+  &&  “ (i <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par ) ”
+  &&  (((out + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (added_values: (@list Z)) (added_pre: Z) (n_pre: Z) (out_pre: Z) (written: (@list Z)) (par: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : (n_pre = (Zlength (added_values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (SpiderPrefixState (sublist (0) (i) (added_values)) written par )),
-  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (retval = 0) ”
   &&  “ (NextParity par (Znth i added_values 0) retval ) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (added_values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (SpiderPrefixState (sublist (0) (i) (added_values)) written par ) ”
-  &&  (((out_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (Int64Array.full added_pre n_pre added_values )
-  **  (IntArray.full out_pre i written )
+  &&  “ (i <= n) ”
+  &&  “ (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par ) ”
+  &&  (((out + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
+  **  (IntArray.full out i written )
 .
 
 Module Type VC_Correct.

@@ -1,3 +1,5 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib */
 #include "verification_stdlib.h"
 #include "verification_list.h"
 #include "array2_def.h"

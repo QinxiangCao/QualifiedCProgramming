@@ -12,11 +12,11 @@ Ltac grab H pat :=
 Lemma proof_of_majorityElement_entail_wit_1 : majorityElement_entail_wit_1.
 Proof.
 	LLM_pre_process ltac:(int_auto).
-	Exists x_2.
+	Exists x.
 	Exists nil.
 	Exists l.
 	split_pure_spatial.
-	- cancel (IntArray.full nums_pre numsSize_pre l).
+	- cancel (IntArray.full nums numsSize l).
 	- split_pures.
 	  + dump_pre_spatial.
 	    rewrite app_nil_l.
@@ -48,19 +48,19 @@ Proof.
 	LLM_pre_process ltac:(int_auto).
 	prop_apply IntArray.full_Zlength.
 	Intros_p Hlen.
-	assert (Hlt : i < Zlength (l1_2 ++ l2_2)).
+	assert (Hlt : i < Zlength (l1 ++ l2)).
 	{ rewrite <- PreH3. rewrite Hlen. exact PreH2. }
-	destruct (app_Znth_suffix_cons l1_2 l2_2 i 0 PreH4 Hlt) as [a [rest [Hl2 Hz]]].
+	destruct (app_Znth_suffix_cons l1 l2 i 0 PreH4 Hlt) as [a [rest [Hl2 Hz]]].
 	assert (Hzl : Znth i l 0 = a).
 	{ rewrite PreH3. exact Hz. }
 	unfold MajorityOnReduced in PreH12.
 	pose proof PreH12 as Hmajor.
 	assert (Hvote : 0 <= vote) by lia.
-	Exists x_2.
-	Exists ((l1_2 ++ a :: nil)%list).
+	Exists x.
+	Exists ((l1 ++ a :: nil)%list).
 	Exists rest.
 	split_pure_spatial.
-	- cancel (IntArray.full nums_pre numsSize_pre l).
+	- cancel (IntArray.full nums numsSize l).
 	- split_pures.
 	  + dump_pre_spatial.
 	    rewrite PreH3.
@@ -90,7 +90,7 @@ Proof.
 	    rewrite PreH1.
 	    rewrite Hl2 in Hmajor.
 	    rewrite PreH1 in Hmajor.
-	    apply (majority_on_reduced_reset x_2 candidate a rest).
+	    apply (majority_on_reduced_reset x candidate a rest).
 	    exact Hmajor.
 Qed.
 
@@ -99,20 +99,20 @@ Proof.
 	LLM_pre_process ltac:(int_auto).
 	prop_apply IntArray.full_Zlength.
 	Intros_p Hlen.
-	assert (Hlt : i < Zlength (l1_2 ++ l2_2)).
+	assert (Hlt : i < Zlength (l1 ++ l2)).
 	{ rewrite <- PreH4. rewrite Hlen. exact PreH3. }
-	destruct (app_Znth_suffix_cons l1_2 l2_2 i 0 PreH5 Hlt) as [a [rest [Hl2 Hz]]].
+	destruct (app_Znth_suffix_cons l1 l2 i 0 PreH5 Hlt) as [a [rest [Hl2 Hz]]].
 	rewrite PreH4 in PreH1.
 	rewrite Hz in PreH1.
 	unfold MajorityOnReduced in PreH13.
 	pose proof PreH13 as Hmajor.
 	assert (Hvote : 0 <= vote) by lia.
 	assert (0 < vote) by lia.
-	Exists x_2.
-	Exists ((l1_2 ++ a :: nil)%list).
+	Exists x.
+	Exists ((l1 ++ a :: nil)%list).
 	Exists rest.
 	split_pure_spatial.
-	- cancel (IntArray.full nums_pre numsSize_pre l).
+	- cancel (IntArray.full nums numsSize l).
 	- split_pures.
 	  + dump_pre_spatial.
 	    rewrite PreH4.
@@ -148,19 +148,19 @@ Proof.
 	LLM_pre_process ltac:(int_auto).
 	prop_apply IntArray.full_Zlength.
 	Intros_p Hlen.
-	assert (Hlt : i < Zlength (l1_2 ++ l2_2)).
+	assert (Hlt : i < Zlength (l1 ++ l2)).
 	{ rewrite <- PreH4. rewrite Hlen. exact PreH3. }
-	destruct (app_Znth_suffix_cons l1_2 l2_2 i 0 PreH5 Hlt) as [a [rest [Hl2 Hz]]].
+	destruct (app_Znth_suffix_cons l1 l2 i 0 PreH5 Hlt) as [a [rest [Hl2 Hz]]].
 	assert (Hzl : Znth i l 0 = a).
 	{ rewrite PreH4. exact Hz. }
 	unfold MajorityOnReduced in PreH13.
 	pose proof PreH13 as Hmajor.
 	assert (Hvote : 0 <= vote) by lia.
-	Exists x_2.
-	Exists ((l1_2 ++ a :: nil)%list).
+	Exists x.
+	Exists ((l1 ++ a :: nil)%list).
 	Exists rest.
 	split_pure_spatial.
-	- cancel (IntArray.full nums_pre numsSize_pre l).
+	- cancel (IntArray.full nums numsSize l).
 	- split_pures.
 	  + dump_pre_spatial.
 	    rewrite PreH4.
@@ -197,13 +197,13 @@ Proof.
 	prop_apply IntArray.full_Zlength.
 	Intros_p Hlen.
 	split_pure_spatial.
-	- cancel (IntArray.full nums_pre numsSize_pre l).
+	- cancel (IntArray.full nums numsSize l).
 	- dump_pre_spatial.
 	  unfold MajorityOnReduced in PreH11.
 	  pose proof PreH11 as Hmajor.
 	  assert (Hvote : 0 <= vote) by lia.
-	  assert (Hi : i = numsSize_pre) by lia.
-	  assert (Hl1len : Zlength l1 = numsSize_pre) by lia.
+	  assert (Hi : i = numsSize) by lia.
+	  assert (Hl1len : Zlength l1 = numsSize) by lia.
 	  assert (Hl2len : Zlength l2 = 0).
 	  { rewrite PreH2 in Hlen.
 	    rewrite Zlength_app in Hlen.

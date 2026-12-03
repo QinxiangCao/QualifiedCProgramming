@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P056_630I_parking_lot_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P056_630I_parking_lot_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P056_630I_parking_lot_lib.Spec */
 /* Codeforces 630/I - Parking Lot */
 // #include <stdio.h>
 

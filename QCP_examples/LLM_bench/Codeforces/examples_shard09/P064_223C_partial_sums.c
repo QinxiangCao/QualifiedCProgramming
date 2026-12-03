@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_lib.Spec */
 /*
  * Codeforces 223/C - Partial Sums  (rating 1900, COMBINATORICS)
  *

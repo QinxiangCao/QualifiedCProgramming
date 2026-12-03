@@ -615,7 +615,7 @@ Tactic Notation "msat_order_unassigned_noop_return" :=
 
 Tactic Notation "msat_analyze_learnt_undef_frame" constr(words)
   constr(Spend) constr(Rres) constr(learnt) constr(Mdb) :=
-  Exists words Spend Rres learnt Mdb;
+  Exists Mdb Spend Rres learnt words Mdb AnalyzeInitial (@nil literal);
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]);
   apply store_ptr_undef_store_ptr.
 

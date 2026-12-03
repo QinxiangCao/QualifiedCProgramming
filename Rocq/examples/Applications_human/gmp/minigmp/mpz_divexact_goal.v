@@ -10,13 +10,13 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_divexact -----*)
 
 Definition mpz_divexact_safety_wit_1 :=
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "num" ) )) # Ptr  |-> num_pre)
-  **  ((( &( "den" ) )) # Ptr  |-> den_pre)
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre old )
+forall (old: Z) (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
+  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "num" ) )) # Ptr  |-> num)
+  **  ((( &( "den" ) )) # Ptr  |-> den)
+  **  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z q old )
   **  (optional_store_Z 0 0 )
 |--
   “ (0 <= INT_MAX) ”
@@ -24,13 +24,13 @@ forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q
 .
 
 Definition mpz_divexact_safety_wit_2 :=
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "num" ) )) # Ptr  |-> num_pre)
-  **  ((( &( "den" ) )) # Ptr  |-> den_pre)
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre old )
+forall (old: Z) (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
+  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "num" ) )) # Ptr  |-> num)
+  **  ((( &( "den" ) )) # Ptr  |-> den)
+  **  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z q old )
   **  (optional_store_Z 0 0 )
 |--
   “ (2 <= INT_MAX) ”
@@ -39,179 +39,158 @@ forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q
 
 Definition mpz_divexact_entail_wit_1 :=
 (
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z q_pre old )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+forall (old: Z) (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z q old )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
 |--
-  “ (q_pre <> 0) ”
+  “ (q <> 0) ”
   &&  “ (zd <> 0) ”
   &&  “ (zn = ((zn ÷ zd ) * zd )) ”
-  &&  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre old )
+  &&  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z q old )
   **  (optional_store_Z 0 0 )
 ) \/
 (
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z q_pre old )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+forall (old: Z) (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z q old )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
 |--
-  (store_Z q_pre old )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+  (store_Z q old )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
   **  (optional_store_Z 0 0 )
 ).
 
 Definition mpz_divexact_entail_wit_1_split_goal_spatial :=
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z q_pre old )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+forall (old: Z) (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z q old )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
 |--
-  (store_Z q_pre old )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+  (store_Z q old )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
   **  (optional_store_Z 0 0 )
 .
 
 Definition mpz_divexact_entail_wit_2 :=
 (
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv_2: Z) (rv_2: Z) (retval: Z) (PreH1 : (mpz_div_qr_math 2 zn zd qv_2 rv_2 )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv_2 )) (PreH5 : (q_pre <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre qv_2 )
-  **  (optional_store_Z 0 rv_2 )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (retval: Z) (qv: Z) (rv: Z)  (PreH1 : (mpz_div_qr_math 2 zn zd qv rv )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv )) (PreH5 : (q <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z q qv )
+  **  (optional_store_Z 0 rv )
 |--
-  EX (rv: Z) (qv: Z),
-  “ (q_pre <> 0) ”
+  EX (qv_2: Z)  (rv_2: Z) ,
+  “ (q <> 0) ”
   &&  “ (zd <> 0) ”
   &&  “ (zn = ((zn ÷ zd ) * zd )) ”
-  &&  “ (qv = (zn ÷ zd )) ”
-  &&  “ (rv = 0) ”
-  &&  “ (mpz_div_qr_math 2 zn zd qv rv ) ”
-  &&  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (store_Z q_pre qv )
-  **  (optional_store_Z 0 rv )
+  &&  “ (qv_2 = (zn ÷ zd )) ”
+  &&  “ (rv_2 = 0) ”
+  &&  “ (mpz_div_qr_math 2 zn zd qv_2 rv_2 ) ”
+  &&  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (store_Z q qv_2 )
+  **  (optional_store_Z 0 rv_2 )
 ) \/
 (
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv_2: Z) (rv_2: Z) (retval: Z) (PreH1 : (mpz_div_qr_math 2 zn zd qv_2 rv_2 )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv_2 )) (PreH5 : (q_pre <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z q_pre qv_2 )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z 0 rv_2 )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (retval: Z) (qv: Z) (rv: Z)  (PreH1 : (mpz_div_qr_math 2 zn zd qv rv )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv )) (PreH5 : (q <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z q qv )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z 0 rv )
 |--
   “ (mpz_div_qr_math 2 zn zd (zn ÷ zd ) 0 ) ”
-  &&  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (store_Z q_pre (zn ÷ zd ) )
+  &&  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (store_Z q (zn ÷ zd ) )
   **  (optional_store_Z 0 0 )
 ).
 
 Definition mpz_divexact_entail_wit_2_split_goal_1 :=
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv_2: Z) (rv_2: Z) (retval: Z) (PreH1 : (mpz_div_qr_math 2 zn zd qv_2 rv_2 )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv_2 )) (PreH5 : (q_pre <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z q_pre qv_2 )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z 0 rv_2 )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (retval: Z) (qv: Z) (rv: Z)  (PreH1 : (mpz_div_qr_math 2 zn zd qv rv )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv )) (PreH5 : (q <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z q qv )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z 0 rv )
 |--
   “ (mpz_div_qr_math 2 zn zd (zn ÷ zd ) 0 ) ”
 .
 
 Definition mpz_divexact_entail_wit_2_split_goal_spatial :=
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv_2: Z) (rv_2: Z) (retval: Z) (PreH1 : (mpz_div_qr_math 2 zn zd qv_2 rv_2 )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv_2 )) (PreH5 : (q_pre <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z q_pre qv_2 )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z 0 rv_2 )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (retval: Z) (qv: Z) (rv: Z)  (PreH1 : (mpz_div_qr_math 2 zn zd qv rv )) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval rv )) (PreH5 : (q <> 0)) (PreH6 : (zd <> 0)) (PreH7 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z q qv )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z 0 rv )
 |--
-  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (store_Z q_pre (zn ÷ zd ) )
+  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (store_Z q (zn ÷ zd ) )
   **  (optional_store_Z 0 0 )
 .
 
 Definition mpz_divexact_return_wit_1 :=
 (
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv: Z) (rv: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))) (PreH4 : (qv = (zn ÷ zd ))) (PreH5 : (rv = 0)) (PreH6 : (mpz_div_qr_math 2 zn zd qv rv )),
-  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (store_Z q_pre qv )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (qv: Z) (rv: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))) (PreH4 : (qv = (zn ÷ zd ))) (PreH5 : (rv = 0)) (PreH6 : (mpz_div_qr_math 2 zn zd qv rv )),
+  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (store_Z q qv )
   **  (optional_store_Z 0 rv )
 |--
-  (store_Z q_pre (zn ÷ zd ) )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+  (store_Z q (zn ÷ zd ) )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
 ) \/
 (
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv: Z) (rv: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))) (PreH4 : (qv = (zn ÷ zd ))) (PreH5 : (rv = 0)) (PreH6 : (mpz_div_qr_math 2 zn zd qv rv )),
-  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (store_Z q_pre qv )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (qv: Z) (rv: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))) (PreH4 : (qv = (zn ÷ zd ))) (PreH5 : (rv = 0)) (PreH6 : (mpz_div_qr_math 2 zn zd qv rv )),
+  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (store_Z q qv )
   **  (optional_store_Z 0 rv )
 |--
-  (store_Z q_pre (zn ÷ zd ) )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+  (store_Z q (zn ÷ zd ) )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
 ).
 
 Definition mpz_divexact_return_wit_1_split_goal_spatial :=
-forall (zd: Z) (zn: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (qv: Z) (rv: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))) (PreH4 : (qv = (zn ÷ zd ))) (PreH5 : (rv = 0)) (PreH6 : (mpz_div_qr_math 2 zn zd qv rv )),
-  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (store_Z q_pre qv )
+forall (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z) (qv: Z) (rv: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))) (PreH4 : (qv = (zn ÷ zd ))) (PreH5 : (rv = 0)) (PreH6 : (mpz_div_qr_math 2 zn zd qv rv )),
+  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (store_Z q qv )
   **  (optional_store_Z 0 rv )
 |--
-  (store_Z q_pre (zn ÷ zd ) )
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
+  (store_Z q (zn ÷ zd ) )
+  **  (store_Z num zn )
+  **  (store_Z den zd )
 .
 
-Definition mpz_divexact_partial_solve_wit_1_pure :=
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "num" ) )) # Ptr  |-> num_pre)
-  **  ((( &( "den" ) )) # Ptr  |-> den_pre)
-  **  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre old )
+Definition mpz_divexact_partial_solve_wit_1 :=
+forall (old: Z) (zn: Z) (zd: Z) (q: Z) (num: Z) (den: Z)  (PreH1 : (q <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
+  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z q old )
   **  (optional_store_Z 0 0 )
 |--
-  “ (q_pre = q_pre) ”
+  “ (q = q) ”
   &&  “ (0 = 0) ”
-  &&  “ (num_pre = num_pre) ”
-  &&  “ (den_pre = den_pre) ”
+  &&  “ (num = num) ”
+  &&  “ (den = den) ”
   &&  “ (2 = 2) ”
   &&  “ (zd <> 0) ”
   &&  “ (2 = 2) ”
-.
-
-Definition mpz_divexact_partial_solve_wit_1_aux :=
-forall (zd: Z) (zn: Z) (old: Z) (q_pre: Z) (num_pre: Z) (den_pre: Z) (PreH1 : (q_pre <> 0)) (PreH2 : (zd <> 0)) (PreH3 : (zn = ((zn ÷ zd ) * zd ))),
-  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre old )
-  **  (optional_store_Z 0 0 )
-|--
-  “ (q_pre = q_pre) ”
-  &&  “ (0 = 0) ”
-  &&  “ (num_pre = num_pre) ”
-  &&  “ (den_pre = den_pre) ”
-  &&  “ (2 = 2) ”
-  &&  “ (zd <> 0) ”
-  &&  “ (2 = 2) ”
-  &&  “ (q_pre <> 0) ”
+  &&  “ (q <> 0) ”
   &&  “ (zd <> 0) ”
   &&  “ (zn = ((zn ÷ zd ) * zd )) ”
-  &&  (store_Z num_pre zn )
-  **  (store_Z den_pre zd )
-  **  (optional_store_Z q_pre old )
+  &&  (store_Z num zn )
+  **  (store_Z den zd )
+  **  (optional_store_Z q old )
   **  (optional_store_Z 0 0 )
 .
-
-Definition mpz_divexact_partial_solve_wit_1 := mpz_divexact_partial_solve_wit_1_pure -> mpz_divexact_partial_solve_wit_1_aux.
 
 Module Type VC_Correct.
 
@@ -223,7 +202,6 @@ Axiom proof_of_mpz_divexact_safety_wit_2 : mpz_divexact_safety_wit_2.
 Axiom proof_of_mpz_divexact_entail_wit_1 : mpz_divexact_entail_wit_1.
 Axiom proof_of_mpz_divexact_entail_wit_2 : mpz_divexact_entail_wit_2.
 Axiom proof_of_mpz_divexact_return_wit_1 : mpz_divexact_return_wit_1.
-Axiom proof_of_mpz_divexact_partial_solve_wit_1_pure : mpz_divexact_partial_solve_wit_1_pure.
 Axiom proof_of_mpz_divexact_partial_solve_wit_1 : mpz_divexact_partial_solve_wit_1.
 
 End VC_Correct.

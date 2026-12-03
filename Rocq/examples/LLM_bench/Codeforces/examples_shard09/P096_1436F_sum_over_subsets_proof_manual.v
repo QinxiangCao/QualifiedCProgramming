@@ -8,14 +8,14 @@ Local Open Scope sac.
 Lemma proof_of_powmod_entail_wit_1_1_split_goal_1 : powmod_entail_wit_1_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_small_pos__powmod_modexp b_pre ltac:(lia) ltac:(lia)) as Hrs.
+  pose proof (rem_small_pos__powmod_modexp b ltac:(lia) ltac:(lia)) as Hrs.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_1_1_split_goal_2 : powmod_entail_wit_1_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_small_pos__powmod_modexp b_pre ltac:(lia) ltac:(lia)) as Hrs.
+  pose proof (rem_small_pos__powmod_modexp b ltac:(lia) ltac:(lia)) as Hrs.
   lia.
 Qed.
 
@@ -35,7 +35,7 @@ Qed.
 Lemma proof_of_powmod_entail_wit_1_2_split_goal_2 : powmod_entail_wit_1_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_small_pos__powmod_modexp b_pre ltac:(lia) ltac:(lia)) as Hrs.
+  pose proof (rem_small_pos__powmod_modexp b ltac:(lia) ltac:(lia)) as Hrs.
   lia.
 Qed.
 
@@ -55,42 +55,42 @@ Qed.
 Lemma proof_of_powmod_entail_wit_2_1_split_goal_2 : powmod_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_bound__powmod_modexp (r * b) ltac:(nia)) as Hrb.
+  pose proof (rem_bound__powmod_modexp (r * b_2) ltac:(nia)) as Hrb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_1_split_goal_3 : powmod_entail_wit_2_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_bound__powmod_modexp (r * b) ltac:(nia)) as Hrb.
+  pose proof (rem_bound__powmod_modexp (r * b_2) ltac:(nia)) as Hrb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_1_split_goal_4 : powmod_entail_wit_2_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_bound__powmod_modexp (b * b) ltac:(nia)) as Hrb.
+  pose proof (rem_bound__powmod_modexp (b_2 * b_2) ltac:(nia)) as Hrb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_1_split_goal_5 : powmod_entail_wit_2_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_bound__powmod_modexp (b * b) ltac:(nia)) as Hrb.
+  pose proof (rem_bound__powmod_modexp (b_2 * b_2) ltac:(nia)) as Hrb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_1_split_goal_6 : powmod_entail_wit_2_1_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (shiftr_bound__powmod_modexp e ltac:(lia)) as Hsb.
+  pose proof (shiftr_bound__powmod_modexp e_2 ltac:(lia)) as Hsb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_1_split_goal_7 : powmod_entail_wit_2_1_split_goal_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (shiftr_bound__powmod_modexp e ltac:(lia)) as Hsb.
+  pose proof (shiftr_bound__powmod_modexp e_2 ltac:(lia)) as Hsb.
   lia.
 Qed.
 
@@ -115,28 +115,28 @@ Qed.
 Lemma proof_of_powmod_entail_wit_2_2_split_goal_2 : powmod_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_bound__powmod_modexp (b * b) ltac:(nia)) as Hrb.
+  pose proof (rem_bound__powmod_modexp (b_2 * b_2) ltac:(nia)) as Hrb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_2_split_goal_3 : powmod_entail_wit_2_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (rem_bound__powmod_modexp (b * b) ltac:(nia)) as Hrb.
+  pose proof (rem_bound__powmod_modexp (b_2 * b_2) ltac:(nia)) as Hrb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_2_split_goal_4 : powmod_entail_wit_2_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (shiftr_bound__powmod_modexp e ltac:(lia)) as Hsb.
+  pose proof (shiftr_bound__powmod_modexp e_2 ltac:(lia)) as Hsb.
   lia.
 Qed.
 
 Lemma proof_of_powmod_entail_wit_2_2_split_goal_5 : powmod_entail_wit_2_2_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (shiftr_bound__powmod_modexp e ltac:(lia)) as Hsb.
+  pose proof (shiftr_bound__powmod_modexp e_2 ltac:(lia)) as Hsb.
   lia.
 Qed.
 
@@ -169,7 +169,7 @@ Lemma proof_of_pool_sum_safety_wit_4_split_goal_1 : pool_sum_safety_wit_4_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)) as Hb.
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)) as Hb.
   change (Z.abs 998244353) with 998244353 in Hb.
   apply Z.abs_lt in Hb.
   lia.
@@ -179,7 +179,7 @@ Lemma proof_of_pool_sum_safety_wit_4_split_goal_2 : pool_sum_safety_wit_4_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)) as Hb.
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)) as Hb.
   change (Z.abs 998244353) with 998244353 in Hb.
   apply Z.abs_lt in Hb.
   lia.
@@ -196,10 +196,10 @@ Lemma proof_of_pool_sum_safety_wit_15_split_goal_1 : pool_sum_safety_wit_15_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
-  assert (H2 : 0 <= S2_pre % 998244353 * retval) by nia.
-  pose proof (Z.rem_bound_pos (S2_pre % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
+  assert (H2 : 0 <= S2 % 998244353 * retval) by nia.
+  pose proof (Z.rem_bound_pos (S2 % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
   nia.
 Qed.
 
@@ -207,10 +207,10 @@ Lemma proof_of_pool_sum_safety_wit_15_split_goal_2 : pool_sum_safety_wit_15_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
-  assert (H2 : 0 <= S2_pre % 998244353 * retval) by nia.
-  pose proof (Z.rem_bound_pos (S2_pre % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
+  assert (H2 : 0 <= S2 % 998244353 * retval) by nia.
+  pose proof (Z.rem_bound_pos (S2 % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
   nia.
 Qed.
 
@@ -225,7 +225,7 @@ Lemma proof_of_pool_sum_safety_wit_19_split_goal_1 : pool_sum_safety_wit_19_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
   nia.
 Qed.
 
@@ -233,7 +233,7 @@ Lemma proof_of_pool_sum_safety_wit_19_split_goal_2 : pool_sum_safety_wit_19_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
   nia.
 Qed.
 
@@ -248,7 +248,7 @@ Lemma proof_of_pool_sum_safety_wit_28_split_goal_1 : pool_sum_safety_wit_28_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
   nia.
 Qed.
 
@@ -256,7 +256,7 @@ Lemma proof_of_pool_sum_safety_wit_28_split_goal_2 : pool_sum_safety_wit_28_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
   nia.
 Qed.
 
@@ -271,7 +271,7 @@ Lemma proof_of_pool_sum_safety_wit_29_split_goal_1 : pool_sum_safety_wit_29_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
   nia.
 Qed.
 
@@ -279,7 +279,7 @@ Lemma proof_of_pool_sum_safety_wit_29_split_goal_2 : pool_sum_safety_wit_29_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)) as H1.
   nia.
 Qed.
 
@@ -294,14 +294,14 @@ Lemma proof_of_pool_sum_safety_wit_39_split_goal_1 : pool_sum_safety_wit_39_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem S2_pre 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2_pre 998244353 * retval) 998244353 * Z.rem (k_pre - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k_pre - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem S2 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2 998244353 * retval) 998244353 * Z.rem (k - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -309,14 +309,14 @@ Lemma proof_of_pool_sum_safety_wit_39_split_goal_2 : pool_sum_safety_wit_39_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem S2_pre 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2_pre 998244353 * retval) 998244353 * Z.rem (k_pre - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k_pre - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem S2 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2 998244353 * retval) 998244353 * Z.rem (k - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -331,10 +331,10 @@ Lemma proof_of_pool_sum_safety_wit_40_split_goal_1 : pool_sum_safety_wit_40_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k_pre - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -342,10 +342,10 @@ Lemma proof_of_pool_sum_safety_wit_40_split_goal_2 : pool_sum_safety_wit_40_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k_pre - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (retval + retval_2 * Z.rem (k - 2) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -360,12 +360,12 @@ Lemma proof_of_pool_sum_safety_wit_43_split_goal_1 : pool_sum_safety_wit_43_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem S2_pre 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2_pre 998244353 * retval) 998244353 * Z.rem (k_pre - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem S2 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2 998244353 * retval) 998244353 * Z.rem (k - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -373,12 +373,12 @@ Lemma proof_of_pool_sum_safety_wit_43_split_goal_2 : pool_sum_safety_wit_43_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem S2_pre 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2_pre 998244353 * retval) 998244353 * Z.rem (k_pre - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem S2 998244353 * retval) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (Z.rem S2 998244353 * retval) 998244353 * Z.rem (k - 1) 998244353) 998244353 ltac:(nia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -393,8 +393,8 @@ Lemma proof_of_pool_sum_safety_wit_44_split_goal_1 : pool_sum_safety_wit_44_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -402,8 +402,8 @@ Lemma proof_of_pool_sum_safety_wit_44_split_goal_2 : pool_sum_safety_wit_44_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)).
-  pose proof (Z.rem_bound_pos (Z.rem (S_pre * S_pre - S2_pre) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)).
+  pose proof (Z.rem_bound_pos (Z.rem (S * S - S2) 998244353 + 998244353) 998244353 ltac:(lia) ltac:(lia)).
   nia.
 Qed.
 
@@ -417,40 +417,40 @@ Qed.
 Lemma proof_of_pool_sum_return_wit_1_split_goal_1 : pool_sum_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
-  assert (H2 : 0 <= S2_pre % 998244353 * retval) by nia.
-  pose proof (Z.rem_bound_pos (S2_pre % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
-  assert (H5 : 0 <= (S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) by nia.
-  pose proof (Z.rem_bound_pos ((S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)) as Hc.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
+  assert (H2 : 0 <= S2 % 998244353 * retval) by nia.
+  pose proof (Z.rem_bound_pos (S2 % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
+  assert (H5 : 0 <= (S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) by nia.
+  pose proof (Z.rem_bound_pos ((S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)) as Hc.
   change (Z.abs 998244353) with 998244353 in Hc.
   apply Z.abs_lt in Hc.
-  assert (Hc2 : 0 <= (S_pre * S_pre - S2_pre) % 998244353 + 998244353) by lia.
-  pose proof (Z.rem_bound_pos ((S_pre * S_pre - S2_pre) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)) as H7.
-  assert (H8 : 0 <= retval + retval_2 * ((k_pre - 2) % 998244353)) by nia.
-  pose proof (Z.rem_bound_pos (retval + retval_2 * ((k_pre - 2) % 998244353)) 998244353 H8 ltac:(lia)) as H9.
+  assert (Hc2 : 0 <= (S * S - S2) % 998244353 + 998244353) by lia.
+  pose proof (Z.rem_bound_pos ((S * S - S2) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)) as H7.
+  assert (H8 : 0 <= retval + retval_2 * ((k - 2) % 998244353)) by nia.
+  pose proof (Z.rem_bound_pos (retval + retval_2 * ((k - 2) % 998244353)) 998244353 H8 ltac:(lia)) as H9.
   apply rem_lt__pool_sum_closed_form; [ nia | lia ].
 Qed.
 
 Lemma proof_of_pool_sum_return_wit_1_split_goal_2 : pool_sum_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
-  assert (H2 : 0 <= S2_pre % 998244353 * retval) by nia.
-  pose proof (Z.rem_bound_pos (S2_pre % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
-  assert (H5 : 0 <= (S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) by nia.
-  pose proof (Z.rem_bound_pos ((S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)) as Hc.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
+  assert (H2 : 0 <= S2 % 998244353 * retval) by nia.
+  pose proof (Z.rem_bound_pos (S2 % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
+  assert (H5 : 0 <= (S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) by nia.
+  pose proof (Z.rem_bound_pos ((S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)) as Hc.
   change (Z.abs 998244353) with 998244353 in Hc.
   apply Z.abs_lt in Hc.
-  assert (Hc2 : 0 <= (S_pre * S_pre - S2_pre) % 998244353 + 998244353) by lia.
-  pose proof (Z.rem_bound_pos ((S_pre * S_pre - S2_pre) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
-  pose proof (Z.rem_bound_pos (k_pre - 2) 998244353 ltac:(lia) ltac:(lia)) as H7.
-  assert (H8 : 0 <= retval + retval_2 * ((k_pre - 2) % 998244353)) by nia.
-  pose proof (Z.rem_bound_pos (retval + retval_2 * ((k_pre - 2) % 998244353)) 998244353 H8 ltac:(lia)) as H9.
+  assert (Hc2 : 0 <= (S * S - S2) % 998244353 + 998244353) by lia.
+  pose proof (Z.rem_bound_pos ((S * S - S2) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
+  pose proof (Z.rem_bound_pos (k - 2) 998244353 ltac:(lia) ltac:(lia)) as H7.
+  assert (H8 : 0 <= retval + retval_2 * ((k - 2) % 998244353)) by nia.
+  pose proof (Z.rem_bound_pos (retval + retval_2 * ((k - 2) % 998244353)) 998244353 H8 ltac:(lia)) as H9.
   apply rem_ge__pool_sum_closed_form; [ nia | lia ].
 Qed.
 
@@ -471,34 +471,34 @@ Qed.
 Lemma proof_of_pool_sum_return_wit_2_split_goal_1 : pool_sum_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
-  assert (H2 : 0 <= S2_pre % 998244353 * retval) by nia.
-  pose proof (Z.rem_bound_pos (S2_pre % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
-  assert (H5 : 0 <= (S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) by nia.
-  pose proof (Z.rem_bound_pos ((S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)) as Hc.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
+  assert (H2 : 0 <= S2 % 998244353 * retval) by nia.
+  pose proof (Z.rem_bound_pos (S2 % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
+  assert (H5 : 0 <= (S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) by nia.
+  pose proof (Z.rem_bound_pos ((S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)) as Hc.
   change (Z.abs 998244353) with 998244353 in Hc.
   apply Z.abs_lt in Hc.
-  assert (Hc2 : 0 <= (S_pre * S_pre - S2_pre) % 998244353 + 998244353) by lia.
-  pose proof (Z.rem_bound_pos ((S_pre * S_pre - S2_pre) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
+  assert (Hc2 : 0 <= (S * S - S2) % 998244353 + 998244353) by lia.
+  pose proof (Z.rem_bound_pos ((S * S - S2) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
   apply rem_lt__pool_sum_closed_form; [ nia | lia ].
 Qed.
 
 Lemma proof_of_pool_sum_return_wit_2_split_goal_2 : pool_sum_return_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos S2_pre 998244353 ltac:(lia) ltac:(lia)) as H1.
-  assert (H2 : 0 <= S2_pre % 998244353 * retval) by nia.
-  pose proof (Z.rem_bound_pos (S2_pre % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
-  pose proof (Z.rem_bound_pos (k_pre - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
-  assert (H5 : 0 <= (S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) by nia.
-  pose proof (Z.rem_bound_pos ((S2_pre % 998244353 * retval) % 998244353 * ((k_pre - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
-  pose proof (Z.rem_bound_abs (S_pre * S_pre - S2_pre) 998244353 ltac:(lia)) as Hc.
+  pose proof (Z.rem_bound_pos S2 998244353 ltac:(lia) ltac:(lia)) as H1.
+  assert (H2 : 0 <= S2 % 998244353 * retval) by nia.
+  pose proof (Z.rem_bound_pos (S2 % 998244353 * retval) 998244353 H2 ltac:(lia)) as H3.
+  pose proof (Z.rem_bound_pos (k - 1) 998244353 ltac:(lia) ltac:(lia)) as H4.
+  assert (H5 : 0 <= (S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) by nia.
+  pose proof (Z.rem_bound_pos ((S2 % 998244353 * retval) % 998244353 * ((k - 1) % 998244353)) 998244353 H5 ltac:(lia)) as H6.
+  pose proof (Z.rem_bound_abs (S * S - S2) 998244353 ltac:(lia)) as Hc.
   change (Z.abs 998244353) with 998244353 in Hc.
   apply Z.abs_lt in Hc.
-  assert (Hc2 : 0 <= (S_pre * S_pre - S2_pre) % 998244353 + 998244353) by lia.
-  pose proof (Z.rem_bound_pos ((S_pre * S_pre - S2_pre) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
+  assert (Hc2 : 0 <= (S * S - S2) % 998244353 + 998244353) by lia.
+  pose proof (Z.rem_bound_pos ((S * S - S2) % 998244353 + 998244353) 998244353 Hc2 ltac:(lia)) as Hc3.
   apply rem_ge__pool_sum_closed_form; [ nia | lia ].
 Qed.
 
@@ -508,7 +508,7 @@ Proof.
   apply pool_closed_form_k2__pool_sum_closed_form.
   - lia.
   - rewrite PreH2. unfold pow_mod.
-    replace (k_pre - 2) with 0 by lia. reflexivity.
+    replace (k - 2) with 0 by lia. reflexivity.
   - lia.
   - lia.
 Qed.
@@ -617,18 +617,18 @@ Proof.
     apply Hshape_rec.
   }
   pose proof (maximum_value_bounds__solver_loop_plumbing vals PreH5) as Hmax.
-  sep_apply_l_atomic (Hshape_full ans_pre (maxv_pre + 1)).
+  sep_apply_l_atomic (Hshape_full ans (maxv + 1)).
   Intros anslist.
-  prop_apply_p (Int64Array.full_Zlength ans_pre (maxv_pre + 1) anslist).
+  prop_apply_p (Int64Array.full_Zlength ans (maxv + 1) anslist).
   Intros_p Hlen.
-  Exists anslist cnts_2 sums_2 squares_2.
+  Exists cnts sums squares anslist.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia;
       try (unfold AnsExactPrefix; intros w Hw; lia);
       try (intros w Hw;
            pose proof (aggregate_entry_bounds__solver_loop_plumbing
-                         vals freq cnts_2 sums_2 squares_2 maxv_pre w
+                         vals freq cnts sums squares maxv w
                          PreH4 PreH6 PreH8 Hw);
            lia).
 Qed.
@@ -636,17 +636,17 @@ Qed.
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists anslist_2 cnts_2 sums_2 squares_2 1.
+  Exists cnts sums squares anslist 1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     unfold PoolAggregate.
     replace (1 - 1) with 0 by lia.
-    destruct (multiple_prefix_sum_step__solver_loop_plumbing cnts_2 d 0)
+    destruct (multiple_prefix_sum_step__solver_loop_plumbing cnts d 0)
       as [Hc0 _].
-    destruct (multiple_prefix_sum_step__solver_loop_plumbing sums_2 d 0)
+    destruct (multiple_prefix_sum_step__solver_loop_plumbing sums d 0)
       as [Hs0 _].
-    destruct (multiple_prefix_sum_step__solver_loop_plumbing squares_2 d 0)
+    destruct (multiple_prefix_sum_step__solver_loop_plumbing squares d 0)
       as [Hq0 _].
     rewrite Hc0, Hs0, Hq0.
     rewrite Zmod_0_l.
@@ -656,38 +656,38 @@ Qed.
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : 0 <= v <= maxv_pre) by lia.
-  assert (Hcv : 0 <= Znth v cnts_2 0 <= 1000000000)
+  assert (Hv : 0 <= v <= maxv) by lia.
+  assert (Hcv : 0 <= Znth v cnts 0 <= 1000000000)
     by (pose proof (PreH27 v Hv); lia).
-  assert (Hsv : 0 <= Znth v sums_2 0) by (pose proof (PreH27 v Hv); lia).
-  assert (Hqv : 0 <= Znth v squares_2 0) by (pose proof (PreH27 v Hv); lia).
-  pose proof (Z.rem_bound_pos (S + Znth v sums_2 0) 998244353
+  assert (Hsv : 0 <= Znth v sums 0) by (pose proof (PreH27 v Hv); lia).
+  assert (Hqv : 0 <= Znth v squares 0) by (pose proof (PreH27 v Hv); lia).
+  pose proof (Z.rem_bound_pos (S + Znth v sums 0) 998244353
                 ltac:(lia) ltac:(lia)) as HremS.
-  pose proof (Z.rem_bound_pos (S2 + Znth v squares_2 0) 998244353
+  pose proof (Z.rem_bound_pos (S2 + Znth v squares 0) 998244353
                 ltac:(lia) ltac:(lia)) as HremS2.
   destruct PreH29 as [Hk [HS HS2]].
-  destruct (multiple_prefix_sum_step__solver_loop_plumbing cnts_2 d t_2)
+  destruct (multiple_prefix_sum_step__solver_loop_plumbing cnts d t)
     as [_ Hcstep].
-  destruct (multiple_prefix_sum_step__solver_loop_plumbing sums_2 d t_2)
+  destruct (multiple_prefix_sum_step__solver_loop_plumbing sums d t)
     as [_ Hsstep].
-  destruct (multiple_prefix_sum_step__solver_loop_plumbing squares_2 d t_2)
+  destruct (multiple_prefix_sum_step__solver_loop_plumbing squares d t)
     as [_ Hqstep].
   specialize (Hcstep ltac:(lia)).
   specialize (Hsstep ltac:(lia)).
   specialize (Hqstep ltac:(lia)).
   rewrite <- PreH14 in Hcstep, Hsstep, Hqstep.
-  Exists anslist_2 cnts_2 sums_2 squares_2 (t_2 + 1).
+  Exists cnts sums squares anslist (t + 1).
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia; try nia.
     unfold PoolAggregate.
-    replace (t_2 + 1 - 1) with t_2 by lia.
+    replace (t + 1 - 1) with t by lia.
     rewrite Hcstep, Hsstep, Hqstep.
     rewrite <- Hk.
     rewrite (rem_eq_mod_nonneg__solver_loop_plumbing
-               (S + Znth v sums_2 0) 998244353 ltac:(lia) ltac:(lia)).
+               (S + Znth v sums 0) 998244353 ltac:(lia) ltac:(lia)).
     rewrite (rem_eq_mod_nonneg__solver_loop_plumbing
-               (S2 + Znth v squares_2 0) 998244353 ltac:(lia) ltac:(lia)).
+               (S2 + Znth v squares 0) 998244353 ltac:(lia) ltac:(lia)).
     rewrite HS, HS2.
     rewrite !Zplus_mod_idemp_l.
     repeat split; reflexivity.
@@ -696,125 +696,88 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  exact (peel_state_init__sieve_math_core vals freq cnts_2 sums_2 squares_2 d t maxv_pre
+  exact (peel_state_init__sieve_math_core vals freq cnts sums squares d t maxv
            k S S2 retval v PreH5 PreH8 PreH9 PreH10 PreH11 PreH28 PreH14 PreH16 PreH17
            PreH4 PreH20 PreH32 PreH1).
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH31; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH30; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_4 : solver_entail_wit_4_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH10; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_5 : solver_entail_wit_4_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9; lia.
-Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_5.
 Qed.
 
-
-Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  Exists anslist_2 cnts_2 sums_2 squares_2 2.
-  split_pure_spatial.
-  - repeat cancel.
-  - split_pures; dump_pre_spatial; try assumption; try lia.
-Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hvlo : d < v) by nia.
-  assert (Hva : 0 <= Znth v anslist_2 0 < 998244353)
+  assert (Hva : 0 <= Znth v anslist 0 < 998244353)
     by (pose proof (PreH28 v ltac:(lia)); lia).
-  pose proof (Z.rem_bound_pos (Znth v anslist_2 0) 998244353
+  pose proof (Z.rem_bound_pos (Znth v anslist 0) 998244353
                 ltac:(lia) ltac:(lia)) as Hr.
-  assert (Hrem : Z.rem (Znth v anslist_2 0) 998244353
+  assert (Hrem : Z.rem (Znth v anslist 0) 998244353
                  = (exact_gcd_weight vals freq v) mod 998244353).
   { rewrite (rem_eq_mod_nonneg__solver_loop_plumbing
-               (Znth v anslist_2 0) 998244353 ltac:(lia) ltac:(lia)).
+               (Znth v anslist 0) 998244353 ltac:(lia) ltac:(lia)).
     rewrite (PreH30 v ltac:(lia)).
     rewrite Zmod_mod. reflexivity. }
   pose proof (Z.rem_bound_pos
-                (cur - Z.rem (Znth v anslist_2 0) 998244353 + 998244353)
+                (cur - Z.rem (Znth v anslist 0) 998244353 + 998244353)
                 998244353 ltac:(lia) ltac:(lia)) as Hnew.
-  Exists anslist_2 cnts_2 sums_2 squares_2 (t_2 + 1).
+  Exists cnts sums squares anslist (t + 1).
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia; try nia.
-    replace (t_2 + 1 - 1) with t_2 by lia.
+    replace (t + 1 - 1) with t by lia.
     rewrite (rem_eq_mod_nonneg__solver_loop_plumbing
-               (cur - Z.rem (Znth v anslist_2 0) 998244353 + 998244353)
+               (cur - Z.rem (Znth v anslist 0) 998244353 + 998244353)
                998244353 ltac:(lia) ltac:(lia)).
     rewrite Hrem.
-    apply (peel_state_step__solver_loop_plumbing vals freq d t_2 v cur);
+    apply (peel_state_step__solver_loop_plumbing vals freq d t v cur);
       [lia | exact PreH14 | exact PreH29].
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_1 : solver_entail_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  exact (ans_exact_prefix_step__sieve_math_core vals freq anslist_2 d t maxv_pre cur v
+  exact (ans_exact_prefix_step__sieve_math_core vals freq anslist d t maxv cur v
            PreH26
-           (vals_in_bounds__sieve_math_core vals maxv_pre PreH8 PreH6)
+           (vals_in_bounds__sieve_math_core vals maxv PreH8 PreH6)
            PreH11 PreH12 PreH13 PreH14 PreH1 PreH16 PreH29 PreH30).
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_2 : solver_entail_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z.eq_dec w_2 d) as [Heq | Hne].
-  - subst w_2. rewrite Znth_replace_Znth_Same by lia. lia.
+  destruct (Z.eq_dec w d) as [Heq | Hne].
+  - subst w. rewrite Znth_replace_Znth_Same by lia. lia.
   - rewrite Znth_replace_Znth_Diff by lia. apply PreH28; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_3 : solver_entail_wit_7_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH27; lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_7_split_goal_4 : solver_entail_wit_7_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_replace_Znth. exact PreH26.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_5 : solver_entail_wit_7_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_6 : solver_entail_wit_7_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6; lia.
-Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
@@ -822,9 +785,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_6.
 Qed.
 
 
@@ -832,14 +792,14 @@ Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  exact (solver_spec_final__sieve_math_core vals freq anslist maxv_pre d
+  exact (solver_spec_final__sieve_math_core vals freq anslist maxv d
            PreH2 PreH5 PreH7 PreH9 PreH1 PreH17).
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Int64Array.full_to_full_shape ans_pre (maxv_pre + 1) anslist).
+  sep_apply (Int64Array.full_to_full_shape ans (maxv + 1) anslist).
   cancel.
 Qed.
 

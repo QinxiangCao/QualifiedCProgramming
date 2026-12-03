@@ -1813,9 +1813,6 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_7_pure : solver_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7.
 Proof. Admitted.
 

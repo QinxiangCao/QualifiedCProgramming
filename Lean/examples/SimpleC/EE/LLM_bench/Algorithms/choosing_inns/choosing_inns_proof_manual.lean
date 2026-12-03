@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open choosing_inns_goal choosing_inns_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 -- Previously proved auxiliary statements retained for proof audits.
 private theorem forall_indexed (P : Int → Prop) (l : List Int) :
@@ -160,7 +160,7 @@ theorem proof_of_initCounts_entail_wit_1 : initCounts_entail_wit_1 := by
 theorem proof_of_initCounts_entail_wit_2 : initCounts_entail_wit_2 := by
   unfold initCounts_entail_wit_2
   right
-  intro k good seen i hi hk0 hk hi0 hik hslen hs hglen hg
+  intro k seen good i hi hk0 hk hi0 hik hslen hs hglen hg
   have hseen := forall_zero_snoc seen hs
   have hgood := forall_zero_snoc good hg
   split_pure_spatial
@@ -170,11 +170,11 @@ theorem proof_of_initCounts_entail_wit_2 : initCounts_entail_wit_2 := by
 
 theorem proof_of_initCounts_return_wit_1 : initCounts_return_wit_1 := by
   unfold initCounts_return_wit_1
-  intro seen_ptr good_ptr k good seen i hik hk0 hk hi0 hik' hslen hs hglen hg
+  intro seen_ptr good_ptr k seen good i hik hk0 hk hi0 hik' hslen hs hglen hg
   have hi : i = k := by omega
   subst i
-  Exists good
   Exists seen
+  Exists good
   split_pure_spatial
   · rw [hi]
     sep_apply (intArray.seg_to_full seen_ptr 0 k seen)
@@ -203,7 +203,7 @@ theorem aux_copyCounts_entail_wit_1_split_goal_1 : (forall (k_pre : Int) (good_o
 theorem proof_of_copyCounts_entail_wit_1 : copyCounts_entail_wit_1 := by
   unfold copyCounts_entail_wit_1
   right
-  intro good_old seen_l k_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8
+  intro seen_l good_old k_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8
   have PreH1 : (1 <= k_pre) := NewPreH1
   have PreH2 : (k_pre <= 50) := NewPreH2
   have PreH3 : (CountArraySafe seen_l k_pre 200000) := by
@@ -256,7 +256,7 @@ theorem aux_copyCounts_entail_wit_2_split_goal_2 : (forall (k_pre : Int) (good_o
 theorem proof_of_copyCounts_entail_wit_2 : copyCounts_entail_wit_2 := by
   unfold copyCounts_entail_wit_2
   right
-  intro good_old seen_l k_pre good_cur_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+  intro seen_l good_old k_pre good_cur_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
   have PreH1 : (i < k_pre) := NewPreH1
   have PreH2 : (1 <= k_pre) := NewPreH2
   have PreH3 : (k_pre <= 50) := NewPreH3
@@ -301,7 +301,7 @@ theorem proof_of_copyCounts_entail_wit_2 : copyCounts_entail_wit_2 := by
 
 theorem proof_of_copyCounts_return_wit_1_split_goal_1 : copyCounts_return_wit_1_split_goal_1 := by
   unfold copyCounts_return_wit_1_split_goal_1
-  intro good_old seen_l k_pre good_cur i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+  intro seen_l good_old k_pre good_cur i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
   first
   | assumption
   | omega
@@ -327,7 +327,7 @@ theorem proof_of_copyCounts_return_wit_1_split_goal_1 : copyCounts_return_wit_1_
 theorem proof_of_copyCounts_return_wit_1 : copyCounts_return_wit_1 := by
   unfold copyCounts_return_wit_1
   right
-  intro good_old seen_l k_pre good_cur i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+  intro seen_l good_old k_pre good_cur i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
   have PreH1 : (i >= k_pre) := NewPreH1
   have PreH2 : (1 <= k_pre) := NewPreH2
   have PreH3 : (k_pre <= 50) := NewPreH3
@@ -359,17 +359,17 @@ theorem proof_of_copyCounts_return_wit_1 : copyCounts_return_wit_1 := by
       | assumption
       | omega
       | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-      | exact proof_of_copyCounts_return_wit_1_split_goal_1 good_old seen_l k_pre good_cur i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+      | exact proof_of_copyCounts_return_wit_1_split_goal_1 seen_l good_old k_pre good_cur i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
 
 
 theorem proof_of_countChoosingInns_entail_wit_1 : countChoosingInns_entail_wit_1 := by
   unfold countChoosingInns_entail_wit_1
   right
-  intro costs_l colors_l n_pre k_pre p_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  sep_apply (naive_C_Rules.IntArray.undef_full_split_to_undef_seg (&("seen")) k_pre 50 (by omega))
-  sep_apply (naive_C_Rules.IntArray.undef_full_split_to_undef_seg (&("good")) k_pre 50 (by omega))
-  sep_apply (naive_C_Rules.IntArray.undef_seg_to_undef_full (&("seen")) 0 k_pre)
-  sep_apply (naive_C_Rules.IntArray.undef_seg_to_undef_full (&("good")) 0 k_pre)
+  intro colors_l costs_l n_pre k_pre p_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  sep_apply (intArray.undef_full_split_to_undef_seg (&("seen")) k_pre 50 (by omega))
+  sep_apply (intArray.undef_full_split_to_undef_seg (&("good")) k_pre 50 (by omega))
+  sep_apply (intArray.undef_seg_to_undef_full (&("seen")) 0 k_pre)
+  sep_apply (intArray.undef_seg_to_undef_full (&("good")) 0 k_pre)
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   cancel
 
@@ -377,7 +377,7 @@ theorem proof_of_countChoosingInns_entail_wit_1 : countChoosingInns_entail_wit_1
 theorem proof_of_countChoosingInns_entail_wit_2 : countChoosingInns_entail_wit_2 := by
   unfold countChoosingInns_entail_wit_2
   right
-  intro costs_l colors_l n_pre k_pre p_pre answer good_l_2 seen_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro colors_l costs_l n_pre k_pre p_pre answer seen_l_2 good_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hs := zero_from_annotation seen_l_2 k_pre PreH1 PreH2
   have hg := zero_from_annotation good_l_2 k_pre PreH3 PreH4
   have hp := CountsZeroFull_to_ChoosingPrefixState_zero colors_l costs_l k_pre p_pre seen_l_2 good_l_2 hs hg
@@ -386,7 +386,7 @@ theorem proof_of_countChoosingInns_entail_wit_2 : countChoosingInns_entail_wit_2
   have hb1 := count_safe_annotation _ _ _ hs0
   have hb2 := count_safe_annotation _ _ _ hg0
   subst answer
-  Exists good_l_2 seen_l_2
+  Exists seen_l_2 good_l_2
   simp only [Int.zero_mul, Int.add_zero]
   split_pure_spatial
   · cancel
@@ -396,7 +396,7 @@ theorem proof_of_countChoosingInns_entail_wit_2 : countChoosingInns_entail_wit_2
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_1 : countChoosingInns_entail_wit_3_split_goal_1 := by
   unfold countChoosingInns_entail_wit_3_split_goal_1
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -414,7 +414,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_1 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_2 : countChoosingInns_entail_wit_3_split_goal_2 := by
   unfold countChoosingInns_entail_wit_3_split_goal_2
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -431,7 +431,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_2 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_3 : countChoosingInns_entail_wit_3_split_goal_3 := by
   unfold countChoosingInns_entail_wit_3_split_goal_3
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -448,7 +448,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_3 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_4 : countChoosingInns_entail_wit_3_split_goal_4 := by
   unfold countChoosingInns_entail_wit_3_split_goal_4
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -464,7 +464,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_4 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_5 : countChoosingInns_entail_wit_3_split_goal_5 := by
   unfold countChoosingInns_entail_wit_3_split_goal_5
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -480,7 +480,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_5 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_6 : countChoosingInns_entail_wit_3_split_goal_6 := by
   unfold countChoosingInns_entail_wit_3_split_goal_6
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -496,7 +496,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_6 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_7 : countChoosingInns_entail_wit_3_split_goal_7 := by
   unfold countChoosingInns_entail_wit_3_split_goal_7
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -512,7 +512,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_7 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_8 : countChoosingInns_entail_wit_3_split_goal_8 := by
   unfold countChoosingInns_entail_wit_3_split_goal_8
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -527,7 +527,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_8 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_9 : countChoosingInns_entail_wit_3_split_goal_9 := by
   unfold countChoosingInns_entail_wit_3_split_goal_9
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -542,7 +542,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_9 : countChoosingInns
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_10 : countChoosingInns_entail_wit_3_split_goal_10 := by
   unfold countChoosingInns_entail_wit_3_split_goal_10
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -556,7 +556,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_10 : countChoosingInn
 
 theorem proof_of_countChoosingInns_entail_wit_3_split_goal_11 : countChoosingInns_entail_wit_3_split_goal_11 := by
   unfold countChoosingInns_entail_wit_3_split_goal_11
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   first
   | assumption
   | omega
@@ -571,7 +571,7 @@ theorem proof_of_countChoosingInns_entail_wit_3_split_goal_11 : countChoosingInn
 theorem proof_of_countChoosingInns_entail_wit_3 : countChoosingInns_entail_wit_3 := by
   unfold countChoosingInns_entail_wit_3
   right
-  intro costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   have PreH1 : (i < n_pre) := NewPreH1
   have PreH2 : (ChoosingInputSafe colors_l costs_l n_pre k_pre p_pre) := by inns_math
   have PreH3 : ((0 : Int) <= i) := NewPreH14
@@ -587,23 +587,23 @@ theorem proof_of_countChoosingInns_entail_wit_3 : countChoosingInns_entail_wit_3
       | assumption
       | omega
       | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_1 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_2 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_3 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_4 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_5 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_6 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_7 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_8 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_9 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_10 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
-      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_11 costs_l colors_l n_pre k_pre p_pre good_l_2 seen_l_2 answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_1 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_2 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_3 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_4 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_5 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_6 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_7 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_8 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_9 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_10 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+      | exact proof_of_countChoosingInns_entail_wit_3_split_goal_11 colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l_2 i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
 
 
 theorem proof_of_countChoosingInns_entail_wit_4 : countChoosingInns_entail_wit_4 := by
   unfold countChoosingInns_entail_wit_4
   right
-  intro costs_l colors_l n_pre k_pre p_pre seen_l good_l_2 c i cost answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40
+  intro colors_l costs_l n_pre k_pre p_pre seen_l good_l_2 c i cost answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40
   have PreH2 : (c = (Znth i colors_l (0 : Int))) := NewPreH2
   have PreH4 : (ChoosingInputSafe colors_l costs_l n_pre k_pre p_pre) := by inns_math
   have PreH5 : ((0 : Int) <= i) := NewPreH16
@@ -627,7 +627,7 @@ theorem proof_of_countChoosingInns_entail_wit_4 : countChoosingInns_entail_wit_4
   rcases count_safe_annotation _ _ _ hs200 with ⟨_, _, hsbound⟩
   rcases count_safe_annotation _ _ _ hg200 with ⟨_, _, hgbound⟩
   subst c
-  Exists good_l_2 seen_l
+  Exists seen_l good_l_2
   simp only [Int.zero_mul, Int.add_zero]
   split_pure_spatial
   · cancel
@@ -663,7 +663,7 @@ theorem aux_countChoosingInns_entail_wit_5_split_goal_2 : (forall (p_pre : Int) 
 theorem proof_of_countChoosingInns_entail_wit_5 : countChoosingInns_entail_wit_5 := by
   unfold countChoosingInns_entail_wit_5
   right
-  intro costs_l colors_l n_pre k_pre p_pre seen_next_2 seen_l good_l c i cost answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43 NewPreH44 NewPreH45 NewPreH46 NewPreH47 NewPreH48
+  intro colors_l costs_l n_pre k_pre p_pre seen_next_2 seen_l good_l c i cost answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43 NewPreH44 NewPreH45 NewPreH46 NewPreH47 NewPreH48
   have PreH1 : (CountArraySafe seen_next_2 k_pre 200000) := by inns_math
   have PreH2 : (c = (Znth i colors_l (0 : Int))) := NewPreH1
   have PreH3 : (cost = (Znth i costs_l (0 : Int))) := NewPreH2
@@ -695,7 +695,7 @@ theorem proof_of_countChoosingInns_entail_wit_5 : countChoosingInns_entail_wit_5
 theorem proof_of_countChoosingInns_entail_wit_6 : countChoosingInns_entail_wit_6 := by
   unfold countChoosingInns_entail_wit_6
   right
-  intro costs_l colors_l n_pre k_pre p_pre seen_l_2 good_l c i cost answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40
+  intro colors_l costs_l n_pre k_pre p_pre seen_l_2 good_l c i cost answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40
   have PreH2 : (c = (Znth i colors_l (0 : Int))) := NewPreH2
   have PreH4 : (ChoosingInputSafe colors_l costs_l n_pre k_pre p_pre) := by inns_math
   have PreH5 : ((0 : Int) <= i) := NewPreH16
@@ -715,8 +715,7 @@ theorem proof_of_countChoosingInns_entail_wit_6 : countChoosingInns_entail_wit_6
   rcases count_safe_annotation _ _ _ hdata.2.2.1 with ⟨hslen, hslo, hshi⟩
   rcases count_safe_annotation _ _ _ hdata.2.2.2 with ⟨hglen, hglo, hghi⟩
   subst c
-  rw [hlseen]
-  Exists seen_l_2
+  try rw [hlseen]
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -725,7 +724,7 @@ theorem proof_of_countChoosingInns_entail_wit_6 : countChoosingInns_entail_wit_6
 theorem proof_of_countChoosingInns_entail_wit_8 : countChoosingInns_entail_wit_8 := by
   unfold countChoosingInns_entail_wit_8
   right
-  intro costs_l colors_l n_pre k_pre p_pre good_l seen_l answer i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
+  intro colors_l costs_l n_pre k_pre p_pre seen_l good_l i answer NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27
   have PreH1 : (i >= n_pre) := NewPreH1
   have PreH2 : (ChoosingInputSafe colors_l costs_l n_pre k_pre p_pre) := by inns_math
   have PreH3 : ((0 : Int) <= i) := NewPreH14
@@ -736,12 +735,12 @@ theorem proof_of_countChoosingInns_entail_wit_8 : countChoosingInns_entail_wit_8
   have PreH8 : (ChoosingPrefixState colors_l costs_l i k_pre p_pre answer seen_l good_l) := by inns_math
   have he : i = n_pre := by omega
   have hp : InnsPairAnswer colors_l costs_l n_pre p_pre answer := by simpa only [he] using PreH8.1
-  sep_apply (naive_C_Rules.IntArray.full_to_undef_full (&("seen")) k_pre seen_l)
-  sep_apply (naive_C_Rules.IntArray.full_to_undef_full (&("good")) k_pre good_l)
-  sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("seen")) k_pre)
-  sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("good")) k_pre)
-  sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("seen")) 0 k_pre 50 (by omega))
-  sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("good")) 0 k_pre 50 (by omega))
+  sep_apply (intArray.full_to_undef_full (&("seen")) k_pre seen_l)
+  sep_apply (intArray.full_to_undef_full (&("good")) k_pre good_l)
+  sep_apply (intArray.undef_full_to_undef_seg (&("seen")) k_pre)
+  sep_apply (intArray.undef_full_to_undef_seg (&("good")) k_pre)
+  sep_apply (intArray.undef_seg_merge_to_undef_full (&("seen")) 0 k_pre 50 (by omega))
+  sep_apply (intArray.undef_seg_merge_to_undef_full (&("good")) 0 k_pre 50 (by omega))
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   split_pure_spatial
   · exact naive_C_Rules.toContext.derivable1_sepcon_comm _ _

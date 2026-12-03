@@ -13,165 +13,94 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (pre_rectangular_facts__initialization
-    photo n_pre m_pre __default__List_Z PreH5 PreH6).
+  eapply pre_rectangular_facts__initialization; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre * m_pre) by lia.
-  assert (Hnotcolor : ~ HasColor photo).
-  {
-    intros Hcolor.
-    apply (proj1 (has_color_concat_characterization__results photo)) in Hcolor.
-    destruct Hcolor as [c [Hc Hcolor]].
-    destruct (In_Znth_Zlength__results (concat photo) c 0 Hc)
-      as [k [[Hk0 Hklen] HZnth]].
-    specialize (PreH12 k ltac:(rewrite Hi, <- PreH9; lia)).
-    rewrite HZnth in PreH12.
-    destruct Hcolor as [-> | [-> | ->]]; tauto.
-  }
-  assert (Hspec : Spec photo false).
-  {
-    unfold Spec.
-    right.
-    split; [reflexivity | exact Hnotcolor].
-  }
-  assert (Hbridge : SolverReturnBridge false 0).
-  {
-    unfold SolverReturnBridge.
-    right.
-    auto.
-  }
   Exists false.
   split_pure_spatial.
-  - cancel (CharArray.full px_pre (n_pre * m_pre) (concat photo)).
-  - split_pures.
-    + dump_pre_spatial. exact Hspec.
-    + dump_pre_spatial. exact Hbridge.
+  - cancel.
+  - split_pures; dump_pre_spatial.
+    + unfold Spec. right. split; [reflexivity |].
+      intros Hcolor.
+      apply has_color_concat_characterization__results in Hcolor.
+      destruct Hcolor as [c [Hin Hcolor]].
+      destruct (In_Znth_Zlength__results (concat photo) c 0 Hin)
+        as [k [Hk Heq]].
+      specialize (PreH12 k ltac:(lia)).
+      rewrite Heq in PreH12.
+      tauto.
+    + unfold SolverReturnBridge. right. auto.
 Qed.
 
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hin : In (Znth i (concat photo) 0) (concat photo)).
-  {
-    apply Znth_In_range__results.
-    rewrite PreH11.
-    lia.
-  }
-  assert (Hcolor : HasColor photo).
-  {
-    apply (proj2 (has_color_concat_characterization__results photo)).
-    exists (Znth i (concat photo) 0).
-    split; [exact Hin | tauto].
-  }
-  assert (Hspec : Spec photo true).
-  {
-    unfold Spec.
-    left.
-    split; [reflexivity | exact Hcolor].
-  }
-  assert (Hbridge : SolverReturnBridge true 1).
-  {
-    unfold SolverReturnBridge.
-    left.
-    auto.
-  }
   Exists true.
   split_pure_spatial.
-  - cancel (CharArray.full px_pre (n_pre * m_pre) (concat photo)).
-  - split_pures.
-    + dump_pre_spatial. exact Hspec.
-    + dump_pre_spatial. exact Hbridge.
+  - cancel.
+  - split_pures; dump_pre_spatial.
+    + unfold Spec. left. split; [reflexivity |].
+      apply has_color_concat_characterization__results.
+      exists (Znth i (concat photo) 0). split.
+      * apply Znth_In_range__results. lia.
+      * right. left. exact PreH1.
+    + unfold SolverReturnBridge. left. auto.
 Qed.
 
 Lemma proof_of_solver_return_wit_3 : solver_return_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hin : In (Znth i (concat photo) 0) (concat photo)).
-  {
-    apply Znth_In_range__results.
-    rewrite PreH10.
-    lia.
-  }
-  assert (Hcolor : HasColor photo).
-  {
-    apply (proj2 (has_color_concat_characterization__results photo)).
-    exists (Znth i (concat photo) 0).
-    split; [exact Hin | tauto].
-  }
-  assert (Hspec : Spec photo true).
-  {
-    unfold Spec.
-    left.
-    split; [reflexivity | exact Hcolor].
-  }
-  assert (Hbridge : SolverReturnBridge true 1).
-  {
-    unfold SolverReturnBridge.
-    left.
-    auto.
-  }
   Exists true.
   split_pure_spatial.
-  - cancel (CharArray.full px_pre (n_pre * m_pre) (concat photo)).
-  - split_pures.
-    + dump_pre_spatial. exact Hspec.
-    + dump_pre_spatial. exact Hbridge.
+  - cancel.
+  - split_pures; dump_pre_spatial.
+    + unfold Spec. left. split; [reflexivity |].
+      apply has_color_concat_characterization__results.
+      exists (Znth i (concat photo) 0). split.
+      * apply Znth_In_range__results. lia.
+      * left. exact PreH1.
+    + unfold SolverReturnBridge. left. auto.
 Qed.
 
 Lemma proof_of_solver_return_wit_4 : solver_return_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hin : In (Znth i (concat photo) 0) (concat photo)).
-  {
-    apply Znth_In_range__results.
-    rewrite PreH12.
-    lia.
-  }
-  assert (Hcolor : HasColor photo).
-  {
-    apply (proj2 (has_color_concat_characterization__results photo)).
-    exists (Znth i (concat photo) 0).
-    split; [exact Hin | tauto].
-  }
-  assert (Hspec : Spec photo true).
-  {
-    unfold Spec.
-    left.
-    split; [reflexivity | exact Hcolor].
-  }
-  assert (Hbridge : SolverReturnBridge true 1).
-  {
-    unfold SolverReturnBridge.
-    left.
-    auto.
-  }
   Exists true.
   split_pure_spatial.
-  - cancel (CharArray.full px_pre (n_pre * m_pre) (concat photo)).
-  - split_pures.
-    + dump_pre_spatial. exact Hspec.
-    + dump_pre_spatial. exact Hbridge.
+  - cancel.
+  - split_pures; dump_pre_spatial.
+    + unfold Spec. left. split; [reflexivity |].
+      apply has_color_concat_characterization__results.
+      exists (Znth i (concat photo) 0). split.
+      * apply Znth_In_range__results. lia.
+      * right. right. exact PreH1.
+    + unfold SolverReturnBridge. left. auto.
+Qed.
+
+
+Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  intros k Hk.
+    destruct (Z.eq_dec k i) as [Heq | Hneq].
+  - subst k.
+      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
+      tauto.
+  - match goal with H : forall k : Z, 0 <= k < i -> _ |- _ => apply H; lia end.
 Qed.

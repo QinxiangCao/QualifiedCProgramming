@@ -26,16 +26,14 @@ git --version
 Then, clone the repository:
 
 ```bash
-git clone --recurse-submodules https://bitbucket.org/WxWyashen/qcp-binary-democases.git
-cd qcp-binary-democases
+git clone https://github.com/QinxiangCao/QualifiedCProgramming.git
+cd QualifiedCProgramming
 ```
 
-To update an existing checkout, run:
-
-```bash
-git submodule sync --recursive
-git submodule update --init --recursive
-```
+Starting with 2.2.0, GitHub no longer includes QCP binaries. Follow the
+[Linux download and SHA256 verification instructions](binaries.md#linux)
+to install the 2.2.0 tools under `bin/linux/`. Existing checkouts also need
+the matching binary update.
 
 ## Proof Backend Setup
 
@@ -77,7 +75,7 @@ Editor extensions are optional and are not required for command-line builds.
 Use Dune to build Rocq files with the opam setup above.
 
 ```bash
-dune build -j4
+dune build -j4 Rocq/
 ```
 
 Use a bounded job count. `-j4` means at most four concurrent jobs. Increase it
@@ -114,7 +112,13 @@ writes `.v` files under `Rocq/examples`:
 
 - `python3 scripts/generate.py`
 
-Lean-only users should run `run-example-lean-linux.sh` instead.
+Use Python 3.10 or later. Lean-only users can run:
+
+```bash
+bash run-example-lean-linux.sh
+```
+
+See [generation.md](generation.md) for generation options and case selection.
 
 For command-line options, preprocessing, CRules imports, and Rocq/Lean
 generation examples, see [qcp-cli.md](qcp-cli.md).

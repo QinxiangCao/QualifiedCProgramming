@@ -10,7 +10,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P027_459A_pashmak_and_garden_goal P027_459A_pashmak_and_garden_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem four_cells (out a b c d : Int) :
     ((out+3*sizeof(INT)) # Int |-> d) ** ((out+2*sizeof(INT)) # Int |-> c) **

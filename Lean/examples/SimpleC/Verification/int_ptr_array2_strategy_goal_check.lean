@@ -1,0 +1,9 @@
+import SimpleC.Verification.int_ptr_array2_strategy_proof
+
+namespace SimpleC.Verification.int_ptr_array2_strategy_goal_check
+
+def int_ptr_array2_Strategy_Correctness : SimpleC.Verification.int_ptr_array2_strategy_goal.int_ptr_array2_Strategy_Correct where
+  int_ptr_array2_strategy1_correctness := SimpleC.Verification.int_ptr_array2_strategy_proof.int_ptr_array2_strategy1_correctness
+  int_ptr_array2_strategy4_correctness := SimpleC.Verification.int_ptr_array2_strategy_proof.int_ptr_array2_strategy4_correctness
+
+end SimpleC.Verification.int_ptr_array2_strategy_goal_check

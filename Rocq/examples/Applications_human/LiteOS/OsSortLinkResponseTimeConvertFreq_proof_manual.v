@@ -14,7 +14,7 @@ Proof.
    unfold store_swtmr_sorted_dll. 
    Intros y. subst y.
    Exists Z.
-   Exists n_swmtrSpec (fun (p : addr) (swmtrID : SwtmrID) => “ p = &(((sg_swmtrSpec).(g_swtmrCBArray) # ("SWTMR_CTRL_S") + swmtrID % 5) ->ₛ "stSortList") ” && emp) l_swmtrSpec.
+   Exists n (fun (p : addr) (swmtrID : SwtmrID) => “ p = &(((sg).(g_swtmrCBArray) # ("SWTMR_CTRL_S") + swmtrID % 5) ->ₛ "stSortList") ” && emp) l.
    cancel.
    rewrite H0.
    unfold glob_vars_and_defs.SwtmrID.
@@ -26,10 +26,10 @@ Proof.
        (fun (p : addr) (swmtrID : Z) =>
         “ p =
           &(
-          ((sg_swmtrSpec).(g_swtmrCBArray) # ("SWTMR_CTRL_S") + swmtrID % 5)
+          ((sg).(g_swtmrCBArray) # ("SWTMR_CTRL_S") + swmtrID % 5)
           ->ₛ "stSortList") ” && emp)
-       &( &( "g_swtmrSortLink") ->ₛ "sortLink") l_swmtrSpec).
-     cancel (&( "g_sysClock") # UInt64 |-> n_swmtrSpec).
+       &( &( "g_swtmrSortLink") ->ₛ "sortLink") l).
+     cancel (&( "g_sysClock") # UInt64 |-> n).
      rewrite <- derivable1_wand_sepcon_adjoint.
      Exists (&( "g_swtmrSortLink")).
      csimpl.
@@ -47,9 +47,9 @@ Proof.
    unfold store_task_sorted_dll.
    Intros y. subst y.
    Exists Z.
-   Exists n_taskSpec (fun (p : addr) (taskID : glob_vars_and_defs.TaskID) =>
-    “ p = &( ((glob_vars_and_defs.g_taskCBArray sg_taskSpec) # "LosTaskCB" + taskID) ->ₛ "sortList") ” &&
-    emp) l_taskSpec.
+   Exists n (fun (p : addr) (taskID : glob_vars_and_defs.TaskID) =>
+    “ p = &( ((glob_vars_and_defs.g_taskCBArray sg) # "LosTaskCB" + taskID) ->ₛ "sortList") ” &&
+    emp) l.
    cancel.
    rewrite H0.
    unfold glob_vars_and_defs.TaskID.
@@ -58,10 +58,10 @@ Proof.
    - cancel (store_sorted_dll
        (fun (p : addr) (taskID : glob_vars_and_defs.TaskID) =>
         “ p = &(
-          ((glob_vars_and_defs.g_taskCBArray sg_taskSpec) # "LosTaskCB" + taskID)
+          ((glob_vars_and_defs.g_taskCBArray sg) # "LosTaskCB" + taskID)
           ->ₛ "sortList") ” && emp)
-       &( &( "g_taskSortLink") ->ₛ "sortLink") l_taskSpec).
-     cancel (&( "g_sysClock") # UInt64 |-> n_taskSpec).
+       &( &( "g_taskSortLink") ->ₛ "sortLink") l).
+     cancel (&( "g_sysClock") # UInt64 |-> n).
      rewrite <- derivable1_wand_sepcon_adjoint.
      Exists (&( "g_taskSortLink")).
      csimpl.

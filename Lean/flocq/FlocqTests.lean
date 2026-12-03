@@ -92,7 +92,7 @@ elab_rules : command
   Flocq.IEEE754.Bits.b32_of_bits, Flocq.IEEE754.Bits.b64_of_bits,
   Flocq.IEEE754.Bits.bits_of_b32, Flocq.IEEE754.Bits.bits_of_b64,
   Flocq.IEEE754.Bits.bits_of_binary_float_range
-] => 16455987168341103879
+] => 16884124442451504414
 
 -- These declarations implement the Lean `BitVec`/`Rat`/`Real` adaptation.
 -- They intentionally have no same-name Coq source-file ownership.

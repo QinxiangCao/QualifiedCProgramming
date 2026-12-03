@@ -1,0 +1,29 @@
+import SimpleC.Verification.BuiltIn.ptr_array_strategy_proof
+
+namespace SimpleC.Verification.BuiltIn.ptr_array_strategy_goal_check
+
+def ptr_array_Strategy_Correctness : SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_Strategy_Correct where
+  ptr_array_strategy101_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy101_correctness
+  ptr_array_strategy102_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy102_correctness
+  ptr_array_strategy103_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy103_correctness
+  ptr_array_strategy1_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy1_correctness
+  ptr_array_strategy4_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy4_correctness
+  ptr_array_strategy5_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy5_correctness
+  ptr_array_strategy6_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy6_correctness
+  ptr_array_strategy17_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy17_correctness
+  ptr_array_strategy7_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy7_correctness
+  ptr_array_strategy8_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy8_correctness
+  ptr_array_strategy9_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy9_correctness
+  ptr_array_strategy10_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy10_correctness
+  ptr_array_strategy13_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy13_correctness
+  ptr_array_strategy104_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy104_correctness
+  ptr_array_strategy2_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy2_correctness
+  ptr_array_strategy11_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy11_correctness
+  ptr_array_strategy31_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy31_correctness
+  ptr_array_strategy3_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy3_correctness
+  ptr_array_strategy12_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy12_correctness
+  ptr_array_strategy14_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy14_correctness
+  ptr_array_strategy15_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy15_correctness
+  ptr_array_strategy16_correctness := SimpleC.Verification.BuiltIn.ptr_array_strategy_proof.ptr_array_strategy16_correctness
+
+end SimpleC.Verification.BuiltIn.ptr_array_strategy_goal_check

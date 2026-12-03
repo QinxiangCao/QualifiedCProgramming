@@ -37,7 +37,7 @@ Proof.
   revert x lo hi width. induction rows as [|row rows IH]; intros x lo hi width Hlen Hw.
   - rewrite Zlength_nil in Hlen. cbn [store_array_rec concat].
     replace ((hi - lo) * width) with 0 by nia.
-    rewrite IntArray.full_empty. entailer!.
+    rewrite IntArray.full_empty. Intros; split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - rewrite Zlength_cons in Hlen. cbn [store_array_rec concat].
     unfold IntArray2.row_store, IntArray2.row_addr.
     sep_apply (IH x (lo + 1) hi width ltac:(lia) Hw).
@@ -68,7 +68,7 @@ Lemma decimal_rows_unflatten_at rows x lo width :
 Proof.
   intros Hrows Hw. revert x lo. induction Hrows as [|row rows Hrow Hrows IH]; intros x lo.
   - cbn [concat store_array_rec]. rewrite Zlength_nil.
-    replace (0 * width) with 0 by lia. rewrite IntArray.full_empty. entailer!.
+    replace (0 * width) with 0 by lia. rewrite IntArray.full_empty. Intros; split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
   - cbn [concat store_array_rec]. rewrite Zlength_cons.
     sep_apply (IntArray.full_split_to_full (x + lo * width * sizeof(INT)) width
       ((Zlength rows + 1) * width) (row ++ concat rows)
@@ -94,7 +94,7 @@ Proof.
     replace (lo + (Zlength rows + 1)) with (lo + 1 + Zlength rows) by lia.
     replace (lo + Z.succ (Zlength rows)) with (lo + 1 + Zlength rows) by lia.
     unfold IntArray2.row_store, IntArray2.row_addr. repeat cancel.
-    apply derivable1_refl.
+    reflexivity.
 Qed.
 
 Lemma decimal_rows_unflatten rows x count width :

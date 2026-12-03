@@ -157,9 +157,6 @@ Proof. Admitted.
 Lemma proof_of_pqdk_push_partial_solve_wit_3 : pqdk_push_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_pqdk_push_partial_solve_wit_4_pure : pqdk_push_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_pqdk_push_partial_solve_wit_4 : pqdk_push_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -170,9 +167,6 @@ Lemma proof_of_pqdk_decrease_key_partial_solve_wit_1 : pqdk_decrease_key_partial
 Proof. Admitted.
 
 Lemma proof_of_pqdk_decrease_key_partial_solve_wit_2 : pqdk_decrease_key_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_pqdk_decrease_key_partial_solve_wit_3_pure : pqdk_decrease_key_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_pqdk_decrease_key_partial_solve_wit_3 : pqdk_decrease_key_partial_solve_wit_3.
@@ -187,13 +181,7 @@ Proof. Admitted.
 Lemma proof_of_pqdk_update_or_push_partial_solve_wit_1 : pqdk_update_or_push_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_pqdk_update_or_push_partial_solve_wit_2_pure : pqdk_update_or_push_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_pqdk_update_or_push_partial_solve_wit_2 : pqdk_update_or_push_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_pqdk_update_or_push_partial_solve_wit_3_pure : pqdk_update_or_push_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_pqdk_update_or_push_partial_solve_wit_3 : pqdk_update_or_push_partial_solve_wit_3.
@@ -287,9 +275,6 @@ Lemma proof_of_pqdk_pop_partial_solve_wit_8 : pqdk_pop_partial_solve_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_pqdk_pop_partial_solve_wit_9 : pqdk_pop_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_pqdk_pop_partial_solve_wit_10_pure : pqdk_pop_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_pqdk_pop_partial_solve_wit_10 : pqdk_pop_partial_solve_wit_10.

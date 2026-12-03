@@ -356,9 +356,9 @@ Proof. LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple]. Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_3_split_goal_1 : multipleKnapsack_entail_wit_3_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Hj : j = capacity_pre + 1) by lia. subst j.
+assert (Hj : j = capacity + 1) by lia. subst j.
 unfold MKDPTableSemantics. intros cap Hcap.
-pose proof (proj1 (Forall_Znth (eq 0) 0 dp_l_2) PreH15 cap ltac:(lia)) as Hz.
+pose proof (proj1 (Forall_Znth (eq 0) 0 dp_l) PreH15 cap ltac:(lia)) as Hz.
 rewrite <- Hz. apply MultipleKnapsackPrefixAnswer_zero_items. lia.
 Qed.
 
@@ -393,11 +393,11 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_6_split_goal_2 : multipleKnapsack_entail_wit_6_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Htable : MKDPTable weights_l values_l counts_l i capacity_pre dp_l_2) by mk_table.
-assert (Hcopy : MKCopyPrefix dp_l_2 old_l_2 (capacity_pre + 1) capacity_pre).
-{ replace (capacity_pre + 1) with j by lia. mk_copy. }
-assert (Hbound : MKTransitionValueBound old_l_2 (Znth i weights_l 0)
-  (Znth i values_l 0) (Znth i counts_l 0) capacity_pre).
+assert (Htable : MKDPTable weights_l values_l counts_l i capacity dp_l) by mk_table.
+assert (Hcopy : MKCopyPrefix dp_l old_l (capacity + 1) capacity).
+{ replace (capacity + 1) with j by lia. mk_copy. }
+assert (Hbound : MKTransitionValueBound old_l (Znth i weights_l 0)
+  (Znth i values_l 0) (Znth i counts_l 0) capacity).
 { eapply MKDPTable_implies_MKTransitionValueBound_for_current_item;
     try eassumption; try lia; try reflexivity.
   all: try solve [mk_numeric | split; mk_numeric].
@@ -411,10 +411,10 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_6_split_goal_3 : multipleKnapsack_entail_wit_6_split_goal_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Htable : MKDPTable weights_l values_l counts_l i capacity_pre dp_l_2) by mk_table.
-assert (Hcopy : MKCopyPrefix dp_l_2 old_l_2 (capacity_pre + 1) capacity_pre).
-{ replace (capacity_pre + 1) with j by lia. mk_copy. }
-assert (Hbound : MKDPValueBound old_l_2 capacity_pre).
+assert (Htable : MKDPTable weights_l values_l counts_l i capacity dp_l) by mk_table.
+assert (Hcopy : MKCopyPrefix dp_l old_l (capacity + 1) capacity).
+{ replace (capacity + 1) with j by lia. mk_copy. }
+assert (Hbound : MKDPValueBound old_l capacity).
 { eapply MKDPTable_copy_implies_MKDPValueBound_under_global_item_bounds;
     try eassumption; try lia. mk_item_bounds. }
 unfold MKDPValueBound in Hbound. destruct Hbound as [_ Hbound].
@@ -425,10 +425,10 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_6_split_goal_4 : multipleKnapsack_entail_wit_6_split_goal_4.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Htable : MKDPTable weights_l values_l counts_l i capacity_pre dp_l_2) by mk_table.
-assert (Hcopy : MKCopyPrefix dp_l_2 old_l_2 (capacity_pre + 1) capacity_pre).
-{ replace (capacity_pre + 1) with j by lia. mk_copy. }
-assert (Hbound : MKDPValueBound old_l_2 capacity_pre).
+assert (Htable : MKDPTable weights_l values_l counts_l i capacity dp_l) by mk_table.
+assert (Hcopy : MKCopyPrefix dp_l old_l (capacity + 1) capacity).
+{ replace (capacity + 1) with j by lia. mk_copy. }
+assert (Hbound : MKDPValueBound old_l capacity).
 { eapply MKDPTable_copy_implies_MKDPValueBound_under_global_item_bounds;
     try eassumption; try lia. mk_item_bounds. }
 unfold MKDPValueBound in Hbound. destruct Hbound as [_ Hbound].
@@ -507,10 +507,13 @@ split; [intros; lia |]. intros pos Hp. split.
 - intros rem t Heq Hrem Ht Hcase. eapply Hsame; eauto. lia.
 Qed.
 
-Lemma proof_of_multipleKnapsack_entail_wit_7_split_goal_5 : multipleKnapsack_entail_wit_7_split_goal_5.
-Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
+
+
+
+
+
+
+
 
 Lemma proof_of_multipleKnapsack_entail_wit_8_split_goal_1 : multipleKnapsack_entail_wit_8_split_goal_1.
 Proof.
@@ -543,10 +546,15 @@ Proof.
 LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
 Qed.
 
-Lemma proof_of_multipleKnapsack_entail_wit_8_split_goal_6 : multipleKnapsack_entail_wit_8_split_goal_6.
-Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_multipleKnapsack_entail_wit_9_split_goal_1 : multipleKnapsack_entail_wit_9_split_goal_1.
 Proof.
@@ -561,9 +569,9 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_9_split_goal_3 : multipleKnapsack_entail_wit_9_split_goal_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_drop_state capacity_pre.
+mk_drop_state capacity.
 pose proof (MKQueueDropLoopState_pop_expired_preserves_predrop
- old_l_2 qidx_l_2 qval_l_2 head tail r w v cnt k capacity_pre ltac:(lia) ltac:(lia) Hdrop) as Hnext.
+ old_l qidx_l qval_l head tail r w v cnt k capacity ltac:(lia) ltac:(lia) Hdrop) as Hnext.
 unfold MKQueueDropLoopState, MKQueueDropSemantics in *. tauto.
 Qed.
 
@@ -593,15 +601,16 @@ repeat split; intros; try lia.
 left. apply Hcover; assumption.
 Qed.
 
-Lemma proof_of_multipleKnapsack_entail_wit_10_1_split_goal_4 : multipleKnapsack_entail_wit_10_1_split_goal_4.
-Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
+
+
+
+
+
 
 Lemma proof_of_multipleKnapsack_entail_wit_10_2_split_goal_1 : multipleKnapsack_entail_wit_10_2_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_after_drop capacity_pre current pos.
+mk_after_drop capacity current pos.
 unfold MKQueueAfterDrop in Hafter.
 destruct Hafter as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Hb).
 mk_read_bound Hb.
@@ -610,7 +619,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_10_2_split_goal_2 : multipleKnapsack_entail_wit_10_2_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_after_drop capacity_pre current pos.
+mk_after_drop capacity current pos.
 unfold MKQueueAfterDrop in Hafter.
 destruct Hafter as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Hb).
 mk_read_bound Hb.
@@ -619,17 +628,18 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_10_2_split_goal_3 : multipleKnapsack_entail_wit_10_2_split_goal_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_after_drop capacity_pre current pos.
+mk_after_drop capacity current pos.
 pose proof (MKQueueAfterDrop_to_MKQueuePendingState_current
- old_l_2 qidx_l_2 qval_l_2 head tail r w v cnt k capacity_pre current
+ old_l qidx_l qval_l head tail r w v cnt k capacity current
  Hafter ltac:(lia)) as Hp.
 unfold MKQueuePendingState, MKQueuePendingSemantics in *. tauto.
 Qed.
 
-Lemma proof_of_multipleKnapsack_entail_wit_10_2_split_goal_4 : multipleKnapsack_entail_wit_10_2_split_goal_4.
-Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
+
+
+
+
+
 
 Lemma proof_of_multipleKnapsack_entail_wit_11_split_goal_1 : multipleKnapsack_entail_wit_11_split_goal_1.
 Proof.
@@ -644,9 +654,9 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_11_split_goal_3 : multipleKnapsack_entail_wit_11_split_goal_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_pending_state capacity_pre.
+mk_pending_state capacity.
 pose proof (MKQueuePendingState_pop_dominated_tail_preserves
- old_l_2 qidx_l_2 qval_l_2 head tail r w v cnt k capacity_pre current
+ old_l qidx_l qval_l head tail r w v cnt k capacity current
  Hpending ltac:(lia) ltac:(lia)) as Hnext.
 unfold MKQueuePendingState, MKQueuePendingSemantics in *. tauto.
 Qed.
@@ -654,7 +664,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_1 : multipleKnapsack_entail_wit_12_1_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_push capacity_pre.
+mk_push capacity.
 unfold MKQueueState in Hresult.
 destruct Hresult as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Hb & _).
 mk_read_bound Hb.
@@ -663,7 +673,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_2 : multipleKnapsack_entail_wit_12_1_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_push capacity_pre.
+mk_push capacity.
 unfold MKQueueState in Hresult.
 destruct Hresult as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Hb & _).
 mk_read_bound Hb.
@@ -672,7 +682,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_3 : multipleKnapsack_entail_wit_12_1_split_goal_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_push capacity_pre.
+mk_push capacity.
 unfold MKQueueState, MKQueueResultSemantics, MKTransitionValue in *.
 intuition.
 Qed.
@@ -680,7 +690,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_4 : multipleKnapsack_entail_wit_12_1_split_goal_4.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Hqueue_bound : MKQueueResultValueBound qval_l_2 head tail v k) by
+assert (Hqueue_bound : MKQueueResultValueBound qval_l head tail v k) by
   (unfold MKQueueResultValueBound; intros idx Hidx;
    pose proof (proj1 (Forall_Znth _ 0 _) PreH47 (idx - head)
      ltac:(rewrite Zlength_sublist by lia; lia)) as Hlo;
@@ -691,11 +701,11 @@ assert (Hqueue_bound : MKQueueResultValueBound qval_l_2 head tail v k) by
    replace (idx - head + head) with idx in Hlo by lia;
    replace (idx - head + head) with idx in Hhi by lia;
    lia).
-assert (Hpending : MKQueuePendingState old_l_2 qidx_l_2 qval_l_2
-    head tail r w v cnt k capacity_pre current) by
+assert (Hpending : MKQueuePendingState old_l qidx_l qval_l
+    head tail r w v cnt k capacity current) by
   (unfold MKQueuePendingState, MKQueuePendingSemantics in *; intuition lia).
 pose proof (MKQueuePendingState_push_to_MKQueueState
-  old_l_2 qidx_l_2 qval_l_2 head tail r w v cnt k capacity_pre current
+  old_l qidx_l qval_l head tail r w v cnt k capacity current
   Hpending ltac:(rewrite <- PreH27; assumption) ltac:(lia) ltac:(lia)
   ltac:(lia) ltac:(intros; lia)) as Hresult.
 unfold MKQueueState in Hresult.
@@ -703,8 +713,8 @@ destruct Hresult as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Htrans)
 specialize (Htrans ltac:(lia)).
 unfold MKTransitionValue, MKTransitionSemantics in Htrans.
 replace (k + 1 - 1) with k in Htrans by lia.
-fold (MKTransitionSemantics old_l_2 w v cnt capacity_pre (r + k * w)
-  (Znth head (replace_Znth tail current qval_l_2) 0 + k * v)) in Htrans.
+fold (MKTransitionSemantics old_l w v cnt capacity (r + k * w)
+  (Znth head (replace_Znth tail current qval_l) 0 + k * v)) in Htrans.
 destruct Htrans as (_ & _ & _ & _ & Htrans).
 eapply MKItemResiduePrefixSemantics_after_dp_write__g09;
   [lia | lia | lia | reflexivity | lia | exact PreH9 | exact PreH45 | exact Htrans].
@@ -712,12 +722,12 @@ Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_5 : multipleKnapsack_entail_wit_12_1_split_goal_5.
 Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
+LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_6 : multipleKnapsack_entail_wit_12_1_split_goal_6.
 Proof.
-LLM_pre_process ltac:(lia || int_auto).
+LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_7 : multipleKnapsack_entail_wit_12_1_split_goal_7.
@@ -727,19 +737,30 @@ Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_8 : multipleKnapsack_entail_wit_12_1_split_goal_8.
 Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
-
-Lemma proof_of_multipleKnapsack_entail_wit_12_1_split_goal_9 : multipleKnapsack_entail_wit_12_1_split_goal_9.
-Proof.
 LLM_pre_process ltac:(lia || int_auto).
 rewrite Zlength_replace_Znth; assumption.
 Qed.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_1 : multipleKnapsack_entail_wit_12_2_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_push capacity_pre.
+mk_push capacity.
 unfold MKQueueState in Hresult.
 destruct Hresult as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Hb & _).
 mk_read_bound Hb.
@@ -748,7 +769,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_2 : multipleKnapsack_entail_wit_12_2_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_push capacity_pre.
+mk_push capacity.
 unfold MKQueueState in Hresult.
 destruct Hresult as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Hb & _).
 mk_read_bound Hb.
@@ -757,7 +778,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_3 : multipleKnapsack_entail_wit_12_2_split_goal_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-mk_push capacity_pre.
+mk_push capacity.
 unfold MKQueueState, MKQueueResultSemantics, MKTransitionValue in *.
 intuition.
 Qed.
@@ -765,7 +786,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_4 : multipleKnapsack_entail_wit_12_2_split_goal_4.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Hqueue_bound : MKQueueResultValueBound qval_l_2 head tail v k) by
+assert (Hqueue_bound : MKQueueResultValueBound qval_l head tail v k) by
   (unfold MKQueueResultValueBound; intros idx Hidx;
    pose proof (proj1 (Forall_Znth _ 0 _) PreH48 (idx - head)
      ltac:(rewrite Zlength_sublist by lia; lia)) as Hlo;
@@ -776,11 +797,11 @@ assert (Hqueue_bound : MKQueueResultValueBound qval_l_2 head tail v k) by
    replace (idx - head + head) with idx in Hlo by lia;
    replace (idx - head + head) with idx in Hhi by lia;
    lia).
-assert (Hpending : MKQueuePendingState old_l_2 qidx_l_2 qval_l_2
-    head tail r w v cnt k capacity_pre current) by
+assert (Hpending : MKQueuePendingState old_l qidx_l qval_l
+    head tail r w v cnt k capacity current) by
   (unfold MKQueuePendingState, MKQueuePendingSemantics in *; intuition lia).
 pose proof (MKQueuePendingState_push_to_MKQueueState
-  old_l_2 qidx_l_2 qval_l_2 head tail r w v cnt k capacity_pre current
+  old_l qidx_l qval_l head tail r w v cnt k capacity current
   Hpending ltac:(rewrite <- PreH28; assumption) ltac:(lia) ltac:(lia)
   ltac:(lia) ltac:(intros; lia)) as Hresult.
 unfold MKQueueState in Hresult.
@@ -788,8 +809,8 @@ destruct Hresult as (_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Htrans)
 specialize (Htrans ltac:(lia)).
 unfold MKTransitionValue, MKTransitionSemantics in Htrans.
 replace (k + 1 - 1) with k in Htrans by lia.
-fold (MKTransitionSemantics old_l_2 w v cnt capacity_pre (r + k * w)
-  (Znth head (replace_Znth tail current qval_l_2) 0 + k * v)) in Htrans.
+fold (MKTransitionSemantics old_l w v cnt capacity (r + k * w)
+  (Znth head (replace_Znth tail current qval_l) 0 + k * v)) in Htrans.
 destruct Htrans as (_ & _ & _ & _ & Htrans).
 eapply MKItemResiduePrefixSemantics_after_dp_write__g09;
   [lia | lia | lia | reflexivity | lia | exact PreH10 | exact PreH46 | exact Htrans].
@@ -797,12 +818,12 @@ Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_5 : multipleKnapsack_entail_wit_12_2_split_goal_5.
 Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
+LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_6 : multipleKnapsack_entail_wit_12_2_split_goal_6.
 Proof.
-LLM_pre_process ltac:(lia || int_auto).
+LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_7 : multipleKnapsack_entail_wit_12_2_split_goal_7.
@@ -812,14 +833,25 @@ Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_8 : multipleKnapsack_entail_wit_12_2_split_goal_8.
 Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
-
-Lemma proof_of_multipleKnapsack_entail_wit_12_2_split_goal_9 : multipleKnapsack_entail_wit_12_2_split_goal_9.
-Proof.
 LLM_pre_process ltac:(lia || int_auto).
 rewrite Zlength_replace_Znth; assumption.
 Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_multipleKnapsack_entail_wit_13_split_goal_1 : multipleKnapsack_entail_wit_13_split_goal_1.
 Proof.
@@ -827,20 +859,17 @@ LLM_pre_process ltac:(lia || int_auto).
 eapply MKItemResidueProgressSemantics_next_residue__g09; eauto; lia.
 Qed.
 
-Lemma proof_of_multipleKnapsack_entail_wit_13_split_goal_2 : multipleKnapsack_entail_wit_13_split_goal_2.
-Proof.
-LLM_pre_process ltac:(lia || int_auto). all: try solve [mk_simple].
-Qed.
+
 
 Lemma proof_of_multipleKnapsack_entail_wit_14_split_goal_1 : multipleKnapsack_entail_wit_14_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-assert (Htable : MKDPTable weights_l values_l counts_l i capacity_pre old_l_2) by mk_table.
-assert (Hprogress : MKItemResidueProgress old_l_2 dp_l_2 r w v cnt capacity_pre).
+assert (Htable : MKDPTable weights_l values_l counts_l i capacity old_l) by mk_table.
+assert (Hprogress : MKItemResidueProgress old_l dp_l r w v cnt capacity).
 { apply MKItemResidueProgress_from_safety_semantics__g10; [|assumption].
   unfold MKItemResidueProgressSafety. repeat split; lia. }
 pose proof (MKItemResidueProgress_complete_implies_MKDPTable_next_item
- weights_l values_l counts_l i capacity_pre old_l_2 dp_l_2 r w v cnt
+ weights_l values_l counts_l i capacity old_l dp_l r w v cnt
  ltac:(lia) ltac:(lia) ltac:(lia) ltac:(assumption) ltac:(assumption)
  ltac:(assumption) ltac:(mk_item_bounds) ltac:(lia) Htable Hprogress) as Hnext.
 unfold MKDPTable, MKDPTableSemantics in *. tauto.
@@ -856,7 +885,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24.
 Proof.
   unfold multipleKnapsack_safety_wit_24; left; intros.
-  mk_push capacity_pre.
+  mk_push capacity.
   pose proof (MKQueueState_head_bound _ _ _ _ _ _ _ _ _ _ _ Hresult ltac:(lia)) as Hb.
   replace (k + 1 - 1) with k in Hb by lia.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
@@ -865,7 +894,7 @@ Qed.
 Lemma proof_of_multipleKnapsack_safety_wit_26 : multipleKnapsack_safety_wit_26.
 Proof.
   unfold multipleKnapsack_safety_wit_26; left; intros.
-  mk_push capacity_pre.
+  mk_push capacity.
   pose proof (MKQueueState_head_bound _ _ _ _ _ _ _ _ _ _ _ Hresult ltac:(lia)) as Hb.
   replace (k + 1 - 1) with k in Hb by lia.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
@@ -934,7 +963,6 @@ Proof.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_7_split_goal_2.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_7_split_goal_3.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_7_split_goal_4.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_7_split_goal_5.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_8 : multipleKnapsack_entail_wit_8.
@@ -945,7 +973,6 @@ Proof.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_8_split_goal_3.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_8_split_goal_4.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_8_split_goal_5.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_8_split_goal_6.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_9 : multipleKnapsack_entail_wit_9.
@@ -962,7 +989,6 @@ Proof.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_10_1_split_goal_1.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_10_1_split_goal_2.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_10_1_split_goal_3.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_10_1_split_goal_4.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_10_2 : multipleKnapsack_entail_wit_10_2.
@@ -971,7 +997,6 @@ Proof.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_10_2_split_goal_1.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_10_2_split_goal_2.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_10_2_split_goal_3.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_10_2_split_goal_4.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_11 : multipleKnapsack_entail_wit_11.
@@ -993,7 +1018,6 @@ Proof.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_12_1_split_goal_6.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_12_1_split_goal_7.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_12_1_split_goal_8.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_12_1_split_goal_9.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_12_2 : multipleKnapsack_entail_wit_12_2.
@@ -1007,14 +1031,12 @@ Proof.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_12_2_split_goal_6.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_12_2_split_goal_7.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_12_2_split_goal_8.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_12_2_split_goal_9.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_13 : multipleKnapsack_entail_wit_13.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_multipleKnapsack_entail_wit_13_split_goal_1.
-  - Goal_apply proof_of_multipleKnapsack_entail_wit_13_split_goal_2.
 Qed.
 
 Lemma proof_of_multipleKnapsack_entail_wit_14 : multipleKnapsack_entail_wit_14.
@@ -1027,21 +1049,21 @@ Lemma proof_of_multipleKnapsack_entail_wit_15 : multipleKnapsack_entail_wit_15.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   split_pure_spatial.
-  - sep_apply (IntArray.full_to_undef_full (&( "dp" )) (capacity_pre + 1) dp_l).
-    sep_apply (IntArray.undef_full_to_undef_seg (&( "dp" )) (capacity_pre + 1)).
-    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (capacity_pre + 1) 1001 ltac:(lia)).
-    sep_apply (IntArray.full_to_undef_full (&( "old" )) (capacity_pre + 1) old_l).
-    sep_apply (IntArray.undef_full_to_undef_seg (&( "old" )) (capacity_pre + 1)).
-    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "old" )) 0 (capacity_pre + 1) 1001 ltac:(lia)).
-    sep_apply (IntArray.full_to_undef_full (&( "q_idx" )) (capacity_pre + 1) qidx_l).
-    sep_apply (IntArray.undef_full_to_undef_seg (&( "q_idx" )) (capacity_pre + 1)).
-    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "q_idx" )) 0 (capacity_pre + 1) 1001 ltac:(lia)).
-    sep_apply (IntArray.full_to_undef_full (&( "q_val" )) (capacity_pre + 1) qval_l).
-    sep_apply (IntArray.undef_full_to_undef_seg (&( "q_val" )) (capacity_pre + 1)).
-    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "q_val" )) 0 (capacity_pre + 1) 1001 ltac:(lia)).
+  - sep_apply (IntArray.full_to_undef_full (&( "dp" )) (capacity + 1) dp_l).
+    sep_apply (IntArray.undef_full_to_undef_seg (&( "dp" )) (capacity + 1)).
+    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (capacity + 1) 1001 ltac:(lia)).
+    sep_apply (IntArray.full_to_undef_full (&( "old" )) (capacity + 1) old_l).
+    sep_apply (IntArray.undef_full_to_undef_seg (&( "old" )) (capacity + 1)).
+    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "old" )) 0 (capacity + 1) 1001 ltac:(lia)).
+    sep_apply (IntArray.full_to_undef_full (&( "q_idx" )) (capacity + 1) qidx_l).
+    sep_apply (IntArray.undef_full_to_undef_seg (&( "q_idx" )) (capacity + 1)).
+    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "q_idx" )) 0 (capacity + 1) 1001 ltac:(lia)).
+    sep_apply (IntArray.full_to_undef_full (&( "q_val" )) (capacity + 1) qval_l).
+    sep_apply (IntArray.undef_full_to_undef_seg (&( "q_val" )) (capacity + 1)).
+    sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "q_val" )) 0 (capacity + 1) 1001 ltac:(lia)).
     simpl. rewrite !Z.add_0_r. cancel.
   - dump_pre_spatial.
-    assert (i = n_pre) by lia. subst i.
+    assert (i = n) by lia. subst i.
     eapply MKDPTable_final_capacity_implies_MultipleKnapsackAnswer;
       try eassumption; try lia; try mk_table.
 Qed.

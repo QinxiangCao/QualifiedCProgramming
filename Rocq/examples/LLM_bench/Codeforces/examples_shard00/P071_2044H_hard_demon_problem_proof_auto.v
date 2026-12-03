@@ -181,19 +181,10 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_56 : solver_safety_wit_56.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.

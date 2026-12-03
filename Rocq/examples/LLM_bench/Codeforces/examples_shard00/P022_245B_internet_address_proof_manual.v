@@ -286,8 +286,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n; subst p; subst ru; subst k.
   rewrite app_Znth1 in PreH1 by lia.
-  assert (i <> marker_2) by (intros Heq; subst marker_2; contradiction).
-  Exists marker_2.
+  assert (i <> marker) by (intros Heq; subst marker; contradiction).
+  Exists marker.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; (lia || assumption).
@@ -298,8 +298,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n; subst p; subst ru; subst k.
   rewrite app_Znth1 in PreH1 by lia.
-  assert (i <> marker_2) by (intros Heq; subst marker_2; contradiction).
-  Exists marker_2.
+  assert (i <> marker) by (intros Heq; subst marker; contradiction).
+  Exists marker.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; (lia || assumption).
@@ -310,8 +310,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n; subst p; subst ru; subst k.
   rewrite app_Znth1 in PreH1 by lia.
-  assert (i <> marker_2) by (intros Heq; subst marker_2; contradiction).
-  Exists marker_2.
+  assert (i <> marker) by (intros Heq; subst marker; contradiction).
+  Exists marker.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; (lia || assumption).
@@ -322,8 +322,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n; subst p; subst ru; subst k.
   rewrite app_Znth1 in PreH1 by lia.
-  assert (i <> marker_2) by (intros Heq; subst marker_2; contradiction).
-  Exists marker_2.
+  assert (i <> marker) by (intros Heq; subst marker; contradiction).
+  Exists marker.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; (lia || assumption).
@@ -788,18 +788,18 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists address_2.
+  Exists address.
   rewrite PreH1, PreH9.
   split_pure_spatial.
   - sep_apply_l_atomic
-      (CharArray.seg_to_full out_pre 0 (Zlength address_2 + 1)
-         (address_2 +:: 0)).
-    replace (out_pre + 0 * sizeof(CHAR)) with out_pre by lia.
-    replace (Zlength address_2 + 1 - 0) with (Zlength address_2 + 1) by lia.
-    cancel (CharArray.full s_pre (Zlength plain + 1) (plain +:: 0)).
-    cancel (CharArray.full out_pre (Zlength address_2 + 1)
-              (address_2 +:: 0)).
-    cancel (CharArray.undef_seg out_pre (Zlength address_2 + 1) 72).
+      (CharArray.seg_to_full out 0 (Zlength address + 1)
+         (address +:: 0)).
+    replace (out + 0 * sizeof(CHAR)) with out by lia.
+    replace (Zlength address + 1 - 0) with (Zlength address + 1) by lia.
+    cancel (CharArray.full s (Zlength plain + 1) (plain +:: 0)).
+    cancel (CharArray.full out (Zlength address + 1)
+              (address +:: 0)).
+    cancel (CharArray.undef_seg out (Zlength address + 1) 72).
   - dump_pre_spatial.
     exact PreH8.
 Qed.
@@ -807,18 +807,18 @@ Qed.
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists address_2.
+  Exists address.
   rewrite PreH1, PreH9.
   split_pure_spatial.
   - sep_apply_l_atomic
-      (CharArray.seg_to_full out_pre 0 (Zlength address_2 + 1)
-         (address_2 +:: 0)).
-    replace (out_pre + 0 * sizeof(CHAR)) with out_pre by lia.
-    replace (Zlength address_2 + 1 - 0) with (Zlength address_2 + 1) by lia.
-    cancel (CharArray.full s_pre (Zlength plain + 1) (plain +:: 0)).
-    cancel (CharArray.full out_pre (Zlength address_2 + 1)
-              (address_2 +:: 0)).
-    cancel (CharArray.undef_seg out_pre (Zlength address_2 + 1) 72).
+      (CharArray.seg_to_full out 0 (Zlength address + 1)
+         (address +:: 0)).
+    replace (out + 0 * sizeof(CHAR)) with out by lia.
+    replace (Zlength address + 1 - 0) with (Zlength address + 1) by lia.
+    cancel (CharArray.full s (Zlength plain + 1) (plain +:: 0)).
+    cancel (CharArray.full out (Zlength address + 1)
+              (address +:: 0)).
+    cancel (CharArray.undef_seg out (Zlength address + 1) 72).
   - dump_pre_spatial.
     exact PreH8.
 Qed.

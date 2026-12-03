@@ -16,7 +16,7 @@ Local Open Scope sac.
 Lemma proof_of_glibc_slist_clean_free_entail_wit_1 : glibc_slist_clean_free_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists l1_low_level_spec.
+  Exists l1.
   split_pure_spatial.
   - cancel.
   - split_pure_and_solve.
@@ -88,14 +88,14 @@ Qed.
 Lemma proof_of_glibc_slist_clean_free_low_level_spec_entail_high_level_spec : glibc_slist_clean_free_low_level_spec_entail_high_level_spec.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (MonadErr.nrm (glibc_slist_clean_free_M l1_high_level_spec) tt).
-  Exists l1_high_level_spec.
+  Exists (MonadErr.nrm (glibc_slist_clean_free_M l1) tt).
+  Exists l1.
   apply sepcon_cancel_end.
   - split_pure_spatial.
     + cancel.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
-      destruct (glibc_slist_clean_free_M_Hoare l1_high_level_spec) as [_ Herr].
+      destruct (glibc_slist_clean_free_M_Hoare l1) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact I | exact Herr0].
   - apply derivable1_wand_sepcon_adjoint.

@@ -25,5 +25,8 @@ struct tree {
                (delete_min: tree -> tree) */
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.bst_fp_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.bst_fp_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM.Bst */
 
 /*@ include strategies "bst_fp.strategies"*/

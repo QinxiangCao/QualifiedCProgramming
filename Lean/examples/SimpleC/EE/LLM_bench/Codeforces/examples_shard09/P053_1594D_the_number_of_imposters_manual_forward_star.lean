@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private def p053_hs (i u v : Int) (hs : List Int) := replace_Znth v (2*i+1) (replace_Znth u (2*i) hs)
 private def p053_ns (i u v : Int) (hs ns : List Int) := replace_Znth (2*i+1) (Znth v (replace_Znth u (2*i) hs) 0) (replace_Znth (2*i) (Znth u hs 0) ns)
@@ -172,7 +172,7 @@ private theorem p053_build_step (n cap i : Int) (comments : List Comment)
               exact (hmem e).mpr ⟨⟨by omega,by omega⟩,hs⟩
 
 theorem proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 hs_2 ns_2 ts_2 ws_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hm := PreH10 i ⟨PreH11,PreH1⟩
   obtain ⟨⟨⟨hb,hsmeta⟩,htmeta⟩,hwmeta⟩ := hm
   obtain ⟨⟨⟨⟨⟨hs1,hs2⟩,ht1⟩,ht2⟩,hne⟩,hw⟩ := hb
@@ -186,7 +186,7 @@ theorem proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_go
   exact hh.1
 
 theorem proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 hs_2 ns_2 ts_2 ws_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hm := PreH10 i ⟨PreH11,PreH1⟩
   obtain ⟨⟨⟨hb,hsmeta⟩,htmeta⟩,hwmeta⟩ := hm
   obtain ⟨⟨⟨⟨⟨hs1,hs2⟩,ht1⟩,ht2⟩,hne⟩,hw⟩ := hb
@@ -202,11 +202,11 @@ theorem proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_go
 theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
   unfold solver_entail_wit_4
   right
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 hs_2 ns_2 ts_2 ws_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_4_split_goal_1 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 hs_2 ns_2 ts_2 ws_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-    | exact proof_of_solver_entail_wit_4_split_goal_2 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 hs_2 ns_2 ts_2 ws_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+    | exact proof_of_solver_entail_wit_4_split_goal_1 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+    | exact proof_of_solver_entail_wit_4_split_goal_2 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 i __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_proof_manual

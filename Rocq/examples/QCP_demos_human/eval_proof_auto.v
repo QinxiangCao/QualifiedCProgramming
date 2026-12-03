@@ -79,22 +79,13 @@ Proof. Admitted.
 Lemma proof_of_eval_partial_solve_wit_1 : eval_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_eval_partial_solve_wit_2_pure : eval_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_eval_partial_solve_wit_2 : eval_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_eval_partial_solve_wit_3_pure : eval_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_eval_partial_solve_wit_3 : eval_partial_solve_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_eval_partial_solve_wit_4 : eval_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_eval_partial_solve_wit_5_pure : eval_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_eval_partial_solve_wit_5 : eval_partial_solve_wit_5.
@@ -116,9 +107,6 @@ Lemma proof_of_eval_partial_solve_wit_10 : eval_partial_solve_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_eval_partial_solve_wit_11 : eval_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_eval_partial_solve_wit_12_pure : eval_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_eval_partial_solve_wit_12 : eval_partial_solve_wit_12.

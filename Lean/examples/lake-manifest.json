@@ -5,6 +5,24 @@
   {
    "type": "path",
    "scope": "",
+   "name": "sumlib",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../sumlib",
+   "configFile": "lakefile.lean"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "graphlib",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../graphlib",
+   "configFile": "lakefile.lean"
+  },
+  {
+   "type": "path",
+   "scope": "",
    "name": "maxminlib",
    "manifestFile": "lake-manifest.json",
    "inherited": false,

@@ -13,231 +13,231 @@ From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_p
 (*----- Function row_elim_mod_gmp -----*)
 
 Definition row_elim_mod_gmp_safety_wit_1 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (PreH1 : (aug_pre <> 0)) (PreH2 : (p_pre <> 0)) (PreH3 : (factor_pre <> 0)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (zp_low_level_spec > 0)) (PreH7 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH8 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot_pre)) (PreH10 : (pivot_pre < n_pre)) (PreH11 : (0 <= target_pre)) (PreH12 : (target_pre < n_pre)) (PreH13 : (pivot_pre <> target_pre)) (PreH14 : (0 <= zfactor_low_level_spec)) (PreH15 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH16 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH17 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z)  (PreH1 : (aug <> 0)) (PreH2 : (p <> 0)) (PreH3 : (factor <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (zp > 0)) (PreH7 : (0 <= (n * (n + 1 ) ))) (PreH8 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot)) (PreH10 : (pivot < n)) (PreH11 : (0 <= target)) (PreH12 : (target < n)) (PreH13 : (pivot <> target)) (PreH14 : (0 <= zfactor)) (PreH15 : (zfactor < zp)) (PreH16 : (rep_matrix l n (n + 1 ) M )) (PreH17 : (mat_mod zp n (n + 1 ) M )),
   ((( &( "cols" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
-  “ ((n_pre + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre + 1 )) ”
+  “ ((n + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n + 1 )) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_2 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (PreH1 : (aug_pre <> 0)) (PreH2 : (p_pre <> 0)) (PreH3 : (factor_pre <> 0)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (zp_low_level_spec > 0)) (PreH7 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH8 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot_pre)) (PreH10 : (pivot_pre < n_pre)) (PreH11 : (0 <= target_pre)) (PreH12 : (target_pre < n_pre)) (PreH13 : (pivot_pre <> target_pre)) (PreH14 : (0 <= zfactor_low_level_spec)) (PreH15 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH16 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH17 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z)  (PreH1 : (aug <> 0)) (PreH2 : (p <> 0)) (PreH3 : (factor <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (zp > 0)) (PreH7 : (0 <= (n * (n + 1 ) ))) (PreH8 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot)) (PreH10 : (pivot < n)) (PreH11 : (0 <= target)) (PreH12 : (target < n)) (PreH13 : (pivot <> target)) (PreH14 : (0 <= zfactor)) (PreH15 : (zfactor < zp)) (PreH16 : (rep_matrix l n (n + 1 ) M )) (PreH17 : (mat_mod zp n (n + 1 ) M )),
   ((( &( "cols" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_3 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (PreH1 : (aug_pre <> 0)) (PreH2 : (p_pre <> 0)) (PreH3 : (factor_pre <> 0)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (zp_low_level_spec > 0)) (PreH7 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH8 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot_pre)) (PreH10 : (pivot_pre < n_pre)) (PreH11 : (0 <= target_pre)) (PreH12 : (target_pre < n_pre)) (PreH13 : (pivot_pre <> target_pre)) (PreH14 : (0 <= zfactor_low_level_spec)) (PreH15 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH16 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH17 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z)  (PreH1 : (aug <> 0)) (PreH2 : (p <> 0)) (PreH3 : (factor <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (zp > 0)) (PreH7 : (0 <= (n * (n + 1 ) ))) (PreH8 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot)) (PreH10 : (pivot < n)) (PreH11 : (0 <= target)) (PreH12 : (target < n)) (PreH13 : (pivot <> target)) (PreH14 : (0 <= zfactor)) (PreH15 : (zfactor < zp)) (PreH16 : (rep_matrix l n (n + 1 ) M )) (PreH17 : (mat_mod zp n (n + 1 ) M )),
   ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "cols" ) )) # Int  |-> (n_pre + 1 ))
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  ((( &( "cols" ) )) # Int  |-> (n + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_4 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ False ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_5 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ False ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_6 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ False ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_7 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((( &( "idx" ) )) # Int  |->_)
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((target_pre * cols ) + j )) ”
+  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((target * cols ) + j )) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_8 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((( &( "idx" ) )) # Int  |->_)
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (target_pre * cols )) ”
+  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (target * cols )) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_9 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((( &( "pidx" ) )) # Int  |->_)
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((pivot_pre * cols ) + j )) ”
+  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((pivot * cols ) + j )) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_10 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((( &( "pidx" ) )) # Int  |->_)
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (pivot_pre * cols )) ”
+  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (pivot * cols )) ”
 .
 
 Definition row_elim_mod_gmp_safety_wit_11 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (out: Z) (PreH1 : (mod_norm_spec zp_low_level_spec ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) out )) (PreH2 : (j < cols)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (prod <> 0)) (PreH7 : (v <> 0)) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (cols = (n_pre + 1 ))) (PreH10 : (0 <= n_pre)) (PreH11 : (n_pre <= 256)) (PreH12 : (zp_low_level_spec > 0)) (PreH13 : (0 <= (n_pre * cols ))) (PreH14 : ((n_pre * cols ) <= INT_MAX)) (PreH15 : (0 <= pivot_pre)) (PreH16 : (pivot_pre < n_pre)) (PreH17 : (0 <= target_pre)) (PreH18 : (target_pre < n_pre)) (PreH19 : (pivot_pre <> target_pre)) (PreH20 : (0 <= zfactor_low_level_spec)) (PreH21 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH22 : (0 <= j)) (PreH23 : (j <= cols)) (PreH24 : (0 <= ((target_pre * cols ) + j ))) (PreH25 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (0 <= ((pivot_pre * cols ) + j ))) (PreH27 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH28 : (INT_MIN <= (target_pre * cols ))) (PreH29 : ((target_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= (pivot_pre * cols ))) (PreH31 : ((pivot_pre * cols ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH33 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH35 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH36 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH38 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (mpz_array aug_pre (n_pre * cols ) (replace_Znth (((target_pre * cols ) + j )) (out) (lcur)) )
-  **  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (out: Z)  (PreH1 : (mod_norm_spec zp (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) out )) (PreH2 : (j < cols)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (prod_2 <> 0)) (PreH7 : (v <> 0)) (PreH8 : (cols = (n + 1 ))) (PreH9 : (cols = (n + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n <= 256)) (PreH12 : (zp > 0)) (PreH13 : (0 <= (n * cols ))) (PreH14 : ((n * cols ) <= INT_MAX)) (PreH15 : (0 <= pivot)) (PreH16 : (pivot < n)) (PreH17 : (0 <= target)) (PreH18 : (target < n)) (PreH19 : (pivot <> target)) (PreH20 : (0 <= zfactor)) (PreH21 : (zfactor < zp)) (PreH22 : (0 <= j)) (PreH23 : (j <= cols)) (PreH24 : (0 <= ((target * cols ) + j ))) (PreH25 : (((target * cols ) + j ) < (n * cols ))) (PreH26 : (0 <= ((pivot * cols ) + j ))) (PreH27 : (((pivot * cols ) + j ) < (n * cols ))) (PreH28 : (INT_MIN <= (target * cols ))) (PreH29 : ((target * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= (pivot * cols ))) (PreH31 : ((pivot * cols ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((target * cols ) + j ))) (PreH33 : (((target * cols ) + j ) <= INT_MAX)) (PreH34 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH35 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH36 : (rep_matrix l n cols M )) (PreH37 : (mat_mod zp n cols M )) (PreH38 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (mpz_array aug (n * cols ) ((@replace_Znth Z) (((target * cols ) + j )) (out) (lcur)) )
+  **  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z p zp )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
+  **  ((( &( "pidx" ) )) # Int  |-> ((pivot * cols ) + j ))
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
@@ -246,22 +246,22 @@ forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@l
 .
 
 Definition row_elim_mod_gmp_safety_wit_12 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (out: Z) (PreH1 : (mod_norm_spec zp_low_level_spec ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) out )) (PreH2 : (j < cols)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (prod <> 0)) (PreH7 : (v <> 0)) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (cols = (n_pre + 1 ))) (PreH10 : (0 <= n_pre)) (PreH11 : (n_pre <= 256)) (PreH12 : (zp_low_level_spec > 0)) (PreH13 : (0 <= (n_pre * cols ))) (PreH14 : ((n_pre * cols ) <= INT_MAX)) (PreH15 : (0 <= pivot_pre)) (PreH16 : (pivot_pre < n_pre)) (PreH17 : (0 <= target_pre)) (PreH18 : (target_pre < n_pre)) (PreH19 : (pivot_pre <> target_pre)) (PreH20 : (0 <= zfactor_low_level_spec)) (PreH21 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH22 : (0 <= j)) (PreH23 : (j <= cols)) (PreH24 : (0 <= ((target_pre * cols ) + j ))) (PreH25 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (0 <= ((pivot_pre * cols ) + j ))) (PreH27 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH28 : (INT_MIN <= (target_pre * cols ))) (PreH29 : ((target_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= (pivot_pre * cols ))) (PreH31 : ((pivot_pre * cols ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH33 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH35 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH36 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH38 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (mpz_array aug_pre (n_pre * cols ) (replace_Znth (((target_pre * cols ) + j )) (out) (lcur)) )
-  **  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (out: Z)  (PreH1 : (mod_norm_spec zp (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) out )) (PreH2 : (j < cols)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (prod_2 <> 0)) (PreH7 : (v <> 0)) (PreH8 : (cols = (n + 1 ))) (PreH9 : (cols = (n + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n <= 256)) (PreH12 : (zp > 0)) (PreH13 : (0 <= (n * cols ))) (PreH14 : ((n * cols ) <= INT_MAX)) (PreH15 : (0 <= pivot)) (PreH16 : (pivot < n)) (PreH17 : (0 <= target)) (PreH18 : (target < n)) (PreH19 : (pivot <> target)) (PreH20 : (0 <= zfactor)) (PreH21 : (zfactor < zp)) (PreH22 : (0 <= j)) (PreH23 : (j <= cols)) (PreH24 : (0 <= ((target * cols ) + j ))) (PreH25 : (((target * cols ) + j ) < (n * cols ))) (PreH26 : (0 <= ((pivot * cols ) + j ))) (PreH27 : (((pivot * cols ) + j ) < (n * cols ))) (PreH28 : (INT_MIN <= (target * cols ))) (PreH29 : ((target * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= (pivot * cols ))) (PreH31 : ((pivot * cols ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((target * cols ) + j ))) (PreH33 : (((target * cols ) + j ) <= INT_MAX)) (PreH34 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH35 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH36 : (rep_matrix l n cols M )) (PreH37 : (mat_mod zp n cols M )) (PreH38 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (mpz_array aug (n * cols ) ((@replace_Znth Z) (((target * cols ) + j )) (out) (lcur)) )
+  **  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z p zp )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
+  **  ((( &( "pidx" ) )) # Int  |-> ((pivot * cols ) + j ))
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
@@ -271,1669 +271,1617 @@ forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@l
 
 Definition row_elim_mod_gmp_entail_wit_1 :=
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 256)) (PreH8 : (zp_low_level_spec > 0)) (PreH9 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH10 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot_pre)) (PreH12 : (pivot_pre < n_pre)) (PreH13 : (0 <= target_pre)) (PreH14 : (target_pre < n_pre)) (PreH15 : (pivot_pre <> target_pre)) (PreH16 : (0 <= zfactor_low_level_spec)) (PreH17 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH18 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH19 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (0 <= n)) (PreH7 : (n <= 256)) (PreH8 : (zp > 0)) (PreH9 : (0 <= (n * (n + 1 ) ))) (PreH10 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot)) (PreH12 : (pivot < n)) (PreH13 : (0 <= target)) (PreH14 : (target < n)) (PreH15 : (pivot <> target)) (PreH16 : (0 <= zfactor)) (PreH17 : (zfactor < zp)) (PreH18 : (rep_matrix l n (n + 1 ) M )) (PreH19 : (mat_mod zp n (n + 1 ) M )),
   (store_Z retval_2 0 )
   **  (store_Z retval 0 )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
-  EX (zprod: Z) (zv: Z) (lcur: (@list Z)),
-  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
+  EX (lcur: (@list Z))  (zprod: Z)  (zv: Z) ,
+  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (retval_2 <> 0) ”
-  &&  “ ((n_pre + 1 ) = (n_pre + 1 )) ”
-  &&  “ ((n_pre + 1 ) = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * (n_pre + 1 ) )) ”
-  &&  “ ((n_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ ((n + 1 ) = (n + 1 )) ”
+  &&  “ ((n + 1 ) = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= (n_pre + 1 )) ”
-  &&  “ (0 <= ((target_pre * (n_pre + 1 ) ) + 0 )) ”
-  &&  “ (((target_pre * (n_pre + 1 ) ) + 0 ) < (n_pre * (n_pre + 1 ) )) ”
-  &&  “ (0 <= ((pivot_pre * (n_pre + 1 ) ) + 0 )) ”
-  &&  “ (((pivot_pre * (n_pre + 1 ) ) + 0 ) < (n_pre * (n_pre + 1 ) )) ”
-  &&  “ (INT_MIN <= (target_pre * (n_pre + 1 ) )) ”
-  &&  “ ((target_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * (n_pre + 1 ) )) ”
-  &&  “ ((pivot_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * (n_pre + 1 ) ) + 0 )) ”
-  &&  “ (((target_pre * (n_pre + 1 ) ) + 0 ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * (n_pre + 1 ) ) + 0 )) ”
-  &&  “ (((pivot_pre * (n_pre + 1 ) ) + 0 ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre (n_pre + 1 ) M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec 0 ) ”
+  &&  “ (0 <= (n + 1 )) ”
+  &&  “ (0 <= ((target * (n + 1 ) ) + 0 )) ”
+  &&  “ (((target * (n + 1 ) ) + 0 ) < (n * (n + 1 ) )) ”
+  &&  “ (0 <= ((pivot * (n + 1 ) ) + 0 )) ”
+  &&  “ (((pivot * (n + 1 ) ) + 0 ) < (n * (n + 1 ) )) ”
+  &&  “ (INT_MIN <= (target * (n + 1 ) )) ”
+  &&  “ ((target * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * (n + 1 ) )) ”
+  &&  “ ((pivot * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * (n + 1 ) ) + 0 )) ”
+  &&  “ (((target * (n + 1 ) ) + 0 ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * (n + 1 ) ) + 0 )) ”
+  &&  “ (((pivot * (n + 1 ) ) + 0 ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
+  &&  “ (row_elim_prefix lcur n (n + 1 ) M zp pivot target zfactor 0 ) ”
   &&  (store_Z retval_2 zv )
   **  (store_Z retval zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) lcur )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) lcur )
 ) \/
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 256)) (PreH8 : (zp_low_level_spec > 0)) (PreH9 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH10 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot_pre)) (PreH12 : (pivot_pre < n_pre)) (PreH13 : (0 <= target_pre)) (PreH14 : (target_pre < n_pre)) (PreH15 : (pivot_pre <> target_pre)) (PreH16 : (0 <= zfactor_low_level_spec)) (PreH17 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH18 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH19 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (0 <= n)) (PreH7 : (n <= 256)) (PreH8 : (zp > 0)) (PreH9 : (0 <= (n * (n + 1 ) ))) (PreH10 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot)) (PreH12 : (pivot < n)) (PreH13 : (0 <= target)) (PreH14 : (target < n)) (PreH15 : (pivot <> target)) (PreH16 : (0 <= zfactor)) (PreH17 : (zfactor < zp)) (PreH18 : (rep_matrix l n (n + 1 ) M )) (PreH19 : (mat_mod zp n (n + 1 ) M )),
   TT && emp 
 |--
-  “ (row_elim_prefix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec 0 ) ”
-  &&  “ (((pivot_pre * (n_pre + 1 ) ) + 0 ) < (n_pre * (n_pre + 1 ) )) ”
-  &&  “ (((target_pre * (n_pre + 1 ) ) + 0 ) < (n_pre * (n_pre + 1 ) )) ”
+  “ (row_elim_prefix l n (n + 1 ) M zp pivot target zfactor 0 ) ”
+  &&  “ (((pivot * (n + 1 ) ) + 0 ) < (n * (n + 1 ) )) ”
+  &&  “ (((target * (n + 1 ) ) + 0 ) < (n * (n + 1 ) )) ”
   &&  emp
 ).
 
 Definition row_elim_mod_gmp_entail_wit_1_split_goal_1 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 256)) (PreH8 : (zp_low_level_spec > 0)) (PreH9 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH10 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot_pre)) (PreH12 : (pivot_pre < n_pre)) (PreH13 : (0 <= target_pre)) (PreH14 : (target_pre < n_pre)) (PreH15 : (pivot_pre <> target_pre)) (PreH16 : (0 <= zfactor_low_level_spec)) (PreH17 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH18 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH19 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
-  (row_elim_prefix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec 0 )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (0 <= n)) (PreH7 : (n <= 256)) (PreH8 : (zp > 0)) (PreH9 : (0 <= (n * (n + 1 ) ))) (PreH10 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot)) (PreH12 : (pivot < n)) (PreH13 : (0 <= target)) (PreH14 : (target < n)) (PreH15 : (pivot <> target)) (PreH16 : (0 <= zfactor)) (PreH17 : (zfactor < zp)) (PreH18 : (rep_matrix l n (n + 1 ) M )) (PreH19 : (mat_mod zp n (n + 1 ) M )),
+  (row_elim_prefix l n (n + 1 ) M zp pivot target zfactor 0 )
 .
 
 Definition row_elim_mod_gmp_entail_wit_1_split_goal_2 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 256)) (PreH8 : (zp_low_level_spec > 0)) (PreH9 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH10 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot_pre)) (PreH12 : (pivot_pre < n_pre)) (PreH13 : (0 <= target_pre)) (PreH14 : (target_pre < n_pre)) (PreH15 : (pivot_pre <> target_pre)) (PreH16 : (0 <= zfactor_low_level_spec)) (PreH17 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH18 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH19 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
-  (((pivot_pre * (n_pre + 1 ) ) + 0 ) < (n_pre * (n_pre + 1 ) ))
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (0 <= n)) (PreH7 : (n <= 256)) (PreH8 : (zp > 0)) (PreH9 : (0 <= (n * (n + 1 ) ))) (PreH10 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot)) (PreH12 : (pivot < n)) (PreH13 : (0 <= target)) (PreH14 : (target < n)) (PreH15 : (pivot <> target)) (PreH16 : (0 <= zfactor)) (PreH17 : (zfactor < zp)) (PreH18 : (rep_matrix l n (n + 1 ) M )) (PreH19 : (mat_mod zp n (n + 1 ) M )),
+  (((pivot * (n + 1 ) ) + 0 ) < (n * (n + 1 ) ))
 .
 
 Definition row_elim_mod_gmp_entail_wit_1_split_goal_3 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 256)) (PreH8 : (zp_low_level_spec > 0)) (PreH9 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH10 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot_pre)) (PreH12 : (pivot_pre < n_pre)) (PreH13 : (0 <= target_pre)) (PreH14 : (target_pre < n_pre)) (PreH15 : (pivot_pre <> target_pre)) (PreH16 : (0 <= zfactor_low_level_spec)) (PreH17 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH18 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH19 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
-  (((target_pre * (n_pre + 1 ) ) + 0 ) < (n_pre * (n_pre + 1 ) ))
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (0 <= n)) (PreH7 : (n <= 256)) (PreH8 : (zp > 0)) (PreH9 : (0 <= (n * (n + 1 ) ))) (PreH10 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot)) (PreH12 : (pivot < n)) (PreH13 : (0 <= target)) (PreH14 : (target < n)) (PreH15 : (pivot <> target)) (PreH16 : (0 <= zfactor)) (PreH17 : (zfactor < zp)) (PreH18 : (rep_matrix l n (n + 1 ) M )) (PreH19 : (mat_mod zp n (n + 1 ) M )),
+  (((target * (n + 1 ) ) + 0 ) < (n * (n + 1 ) ))
 .
 
 Definition row_elim_mod_gmp_entail_wit_2 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur_2: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (out: Z) (PreH1 : (mod_norm_spec zp_low_level_spec ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur_2) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur_2) (0)) ) ) out )) (PreH2 : (j < cols)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (prod <> 0)) (PreH7 : (v <> 0)) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (cols = (n_pre + 1 ))) (PreH10 : (0 <= n_pre)) (PreH11 : (n_pre <= 256)) (PreH12 : (zp_low_level_spec > 0)) (PreH13 : (0 <= (n_pre * cols ))) (PreH14 : ((n_pre * cols ) <= INT_MAX)) (PreH15 : (0 <= pivot_pre)) (PreH16 : (pivot_pre < n_pre)) (PreH17 : (0 <= target_pre)) (PreH18 : (target_pre < n_pre)) (PreH19 : (pivot_pre <> target_pre)) (PreH20 : (0 <= zfactor_low_level_spec)) (PreH21 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH22 : (0 <= j)) (PreH23 : (j <= cols)) (PreH24 : (0 <= ((target_pre * cols ) + j ))) (PreH25 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (0 <= ((pivot_pre * cols ) + j ))) (PreH27 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH28 : (INT_MIN <= (target_pre * cols ))) (PreH29 : ((target_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= (pivot_pre * cols ))) (PreH31 : ((pivot_pre * cols ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH33 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH35 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH36 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH38 : (row_elim_prefix lcur_2 n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (mpz_array aug_pre (n_pre * cols ) (replace_Znth (((target_pre * cols ) + j )) (out) (lcur_2)) )
-  **  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur_2) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur_2) (0)) ) ) )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur_2) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (out: Z)  (PreH1 : (mod_norm_spec zp (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) out )) (PreH2 : (j < cols)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (prod_2 <> 0)) (PreH7 : (v <> 0)) (PreH8 : (cols = (n + 1 ))) (PreH9 : (cols = (n + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n <= 256)) (PreH12 : (zp > 0)) (PreH13 : (0 <= (n * cols ))) (PreH14 : ((n * cols ) <= INT_MAX)) (PreH15 : (0 <= pivot)) (PreH16 : (pivot < n)) (PreH17 : (0 <= target)) (PreH18 : (target < n)) (PreH19 : (pivot <> target)) (PreH20 : (0 <= zfactor)) (PreH21 : (zfactor < zp)) (PreH22 : (0 <= j)) (PreH23 : (j <= cols)) (PreH24 : (0 <= ((target * cols ) + j ))) (PreH25 : (((target * cols ) + j ) < (n * cols ))) (PreH26 : (0 <= ((pivot * cols ) + j ))) (PreH27 : (((pivot * cols ) + j ) < (n * cols ))) (PreH28 : (INT_MIN <= (target * cols ))) (PreH29 : ((target * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= (pivot * cols ))) (PreH31 : ((pivot * cols ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((target * cols ) + j ))) (PreH33 : (((target * cols ) + j ) <= INT_MAX)) (PreH34 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH35 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH36 : (rep_matrix l n cols M )) (PreH37 : (mat_mod zp n cols M )) (PreH38 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (mpz_array aug (n * cols ) ((@replace_Znth Z) (((target * cols ) + j )) (out) (lcur)) )
+  **  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z p zp )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
 |--
-  (EX (zprod: Z) (zv: Z) (lcur: (@list Z)),
-  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  (EX (lcur_2: (@list Z))  (zprod: Z)  (zv: Z) ,
+  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= (j + 1 )) ”
   &&  “ ((j + 1 ) <= cols) ”
   &&  “ ((j + 1 ) >= cols) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((pivot_pre * cols ) + (j + 1 ) ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((target_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((pivot_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec (j + 1 ) ) ”
+  &&  “ (0 <= ((pivot * cols ) + (j + 1 ) )) ”
+  &&  “ (((pivot * cols ) + (j + 1 ) ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + (j + 1 ) )) ”
+  &&  “ (((target * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + (j + 1 ) )) ”
+  &&  “ (((pivot * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur_2 n cols M zp pivot target zfactor (j + 1 ) ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur ))
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur_2 ))
   ||
-  (EX (zprod: Z) (zv: Z) (lcur: (@list Z)),
-  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  (EX (lcur_2: (@list Z))  (zprod: Z)  (zv: Z) ,
+  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= (j + 1 )) ”
   &&  “ ((j + 1 ) <= cols) ”
   &&  “ ((j + 1 ) >= cols) ”
   &&  “ ((j + 1 ) >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((target_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((pivot_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec (j + 1 ) ) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + (j + 1 ) )) ”
+  &&  “ (((target * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + (j + 1 ) )) ”
+  &&  “ (((pivot * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur_2 n cols M zp pivot target zfactor (j + 1 ) ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur ))
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur_2 ))
   ||
-  (EX (zprod: Z) (zv: Z) (lcur: (@list Z)),
-  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  (EX (lcur_2: (@list Z))  (zprod: Z)  (zv: Z) ,
+  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= (j + 1 )) ”
   &&  “ ((j + 1 ) <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((target_pre * cols ) + (j + 1 ) ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((pivot_pre * cols ) + (j + 1 ) ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((target_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((pivot_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec (j + 1 ) ) ”
+  &&  “ (0 <= ((target * cols ) + (j + 1 ) )) ”
+  &&  “ (((target * cols ) + (j + 1 ) ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + (j + 1 ) )) ”
+  &&  “ (((pivot * cols ) + (j + 1 ) ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + (j + 1 ) )) ”
+  &&  “ (((target * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + (j + 1 ) )) ”
+  &&  “ (((pivot * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur_2 n cols M zp pivot target zfactor (j + 1 ) ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur ))
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur_2 ))
   ||
-  (EX (zprod: Z) (zv: Z) (lcur: (@list Z)),
-  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  (EX (lcur_2: (@list Z))  (zprod: Z)  (zv: Z) ,
+  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= (j + 1 )) ”
   &&  “ ((j + 1 ) <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((target_pre * cols ) + (j + 1 ) ) < (n_pre * cols )) ”
+  &&  “ (0 <= ((target * cols ) + (j + 1 ) )) ”
+  &&  “ (((target * cols ) + (j + 1 ) ) < (n * cols )) ”
   &&  “ ((j + 1 ) >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((target_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + (j + 1 ) )) ”
-  &&  “ (((pivot_pre * cols ) + (j + 1 ) ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec (j + 1 ) ) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + (j + 1 ) )) ”
+  &&  “ (((target * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + (j + 1 ) )) ”
+  &&  “ (((pivot * cols ) + (j + 1 ) ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur_2 n cols M zp pivot target zfactor (j + 1 ) ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur ))
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur_2 ))
 .
 
 Definition row_elim_mod_gmp_return_wit_1 :=
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ) \/
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ).
 
 Definition row_elim_mod_gmp_return_wit_2 :=
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ) \/
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ).
 
 Definition row_elim_mod_gmp_return_wit_3 :=
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ) \/
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ).
 
 Definition row_elim_mod_gmp_return_wit_4 :=
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ) \/
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
-  EX (l2: (@list Z)),
-  “ (rep_matrix l2 n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) (matrix_row_elim_mod (zp_low_level_spec) (M_low_level_spec) (pivot_pre) (target_pre) (zfactor_low_level_spec)) ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l2 )
+  EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
 ).
 
 Definition row_elim_mod_gmp_partial_solve_wit_1 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (PreH1 : (aug_pre <> 0)) (PreH2 : (p_pre <> 0)) (PreH3 : (factor_pre <> 0)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 256)) (PreH6 : (zp_low_level_spec > 0)) (PreH7 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH8 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot_pre)) (PreH10 : (pivot_pre < n_pre)) (PreH11 : (0 <= target_pre)) (PreH12 : (target_pre < n_pre)) (PreH13 : (pivot_pre <> target_pre)) (PreH14 : (0 <= zfactor_low_level_spec)) (PreH15 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH16 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH17 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
-  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z)  (PreH1 : (aug <> 0)) (PreH2 : (p <> 0)) (PreH3 : (factor <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (zp > 0)) (PreH7 : (0 <= (n * (n + 1 ) ))) (PreH8 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH9 : (0 <= pivot)) (PreH10 : (pivot < n)) (PreH11 : (0 <= target)) (PreH12 : (target < n)) (PreH13 : (pivot <> target)) (PreH14 : (0 <= zfactor)) (PreH15 : (zfactor < zp)) (PreH16 : (rep_matrix l n (n + 1 ) M )) (PreH17 : (mat_mod zp n (n + 1 ) M )),
+  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
-  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * (n_pre + 1 ) )) ”
-  &&  “ ((n_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_2 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (zp_low_level_spec > 0)) (PreH8 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH9 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH10 : (0 <= pivot_pre)) (PreH11 : (pivot_pre < n_pre)) (PreH12 : (0 <= target_pre)) (PreH13 : (target_pre < n_pre)) (PreH14 : (pivot_pre <> target_pre)) (PreH15 : (0 <= zfactor_low_level_spec)) (PreH16 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH17 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH18 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (zp > 0)) (PreH8 : (0 <= (n * (n + 1 ) ))) (PreH9 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH10 : (0 <= pivot)) (PreH11 : (pivot < n)) (PreH12 : (0 <= target)) (PreH13 : (target < n)) (PreH14 : (pivot <> target)) (PreH15 : (0 <= zfactor)) (PreH16 : (zfactor < zp)) (PreH17 : (rep_matrix l n (n + 1 ) M )) (PreH18 : (mat_mod zp n (n + 1 ) M )),
   ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
   “ (retval <> 0) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * (n_pre + 1 ) )) ”
-  &&  “ ((n_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
   &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_3 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 256)) (PreH7 : (zp_low_level_spec > 0)) (PreH8 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH9 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH10 : (0 <= pivot_pre)) (PreH11 : (pivot_pre < n_pre)) (PreH12 : (0 <= target_pre)) (PreH13 : (target_pre < n_pre)) (PreH14 : (pivot_pre <> target_pre)) (PreH15 : (0 <= zfactor_low_level_spec)) (PreH16 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH17 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH18 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (0 <= n)) (PreH6 : (n <= 256)) (PreH7 : (zp > 0)) (PreH8 : (0 <= (n * (n + 1 ) ))) (PreH9 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH10 : (0 <= pivot)) (PreH11 : (pivot < n)) (PreH12 : (0 <= target)) (PreH13 : (target < n)) (PreH14 : (pivot <> target)) (PreH15 : (0 <= zfactor)) (PreH16 : (zfactor < zp)) (PreH17 : (rep_matrix l n (n + 1 ) M )) (PreH18 : (mat_mod zp n (n + 1 ) M )),
   (store_Z retval 0 )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
   “ (retval <> 0) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * (n_pre + 1 ) )) ”
-  &&  “ ((n_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
   &&  (store_Z retval 0 )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_4 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug_pre <> 0)) (PreH4 : (p_pre <> 0)) (PreH5 : (factor_pre <> 0)) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 256)) (PreH8 : (zp_low_level_spec > 0)) (PreH9 : (0 <= (n_pre * (n_pre + 1 ) ))) (PreH10 : ((n_pre * (n_pre + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot_pre)) (PreH12 : (pivot_pre < n_pre)) (PreH13 : (0 <= target_pre)) (PreH14 : (target_pre < n_pre)) (PreH15 : (pivot_pre <> target_pre)) (PreH16 : (0 <= zfactor_low_level_spec)) (PreH17 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH18 : (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )) (PreH19 : (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (p <> 0)) (PreH5 : (factor <> 0)) (PreH6 : (0 <= n)) (PreH7 : (n <= 256)) (PreH8 : (zp > 0)) (PreH9 : (0 <= (n * (n + 1 ) ))) (PreH10 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH11 : (0 <= pivot)) (PreH12 : (pivot < n)) (PreH13 : (0 <= target)) (PreH14 : (target < n)) (PreH15 : (pivot <> target)) (PreH16 : (0 <= zfactor)) (PreH17 : (zfactor < zp)) (PreH18 : (rep_matrix l n (n + 1 ) M )) (PreH19 : (mat_mod zp n (n + 1 ) M )),
   ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z retval 0 )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
   “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * (n_pre + 1 ) )) ”
-  &&  “ ((n_pre * (n_pre + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre (n_pre + 1 ) M_low_level_spec ) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
   &&  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z retval 0 )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * (n_pre + 1 ) ) l_low_level_spec )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_5 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j < cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z prod zprod )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (store_Z (aug_pre + (((pivot_pre * cols ) + j ) * sizeof( "__mpz_struct" ))) (Znth (((pivot_pre * cols ) + j )) (lcur) (0)) )
-  **  (mpz_missing_i aug_pre ((pivot_pre * cols ) + j ) 0 (n_pre * cols ) lcur )
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z prod_2 zprod )
+  **  (store_Z factor zfactor )
+  **  (store_Z (aug + (((pivot * cols ) + j ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((pivot * cols ) + j )) (lcur) (0)) )
+  **  (mpz_missing_i aug ((pivot * cols ) + j ) 0 (n * cols ) lcur )
   **  (store_Z v zv )
-  **  (store_Z p_pre zp_low_level_spec )
+  **  (store_Z p zp )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_6 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * cols ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * cols ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
   **  (store_Z v zv )
-  **  (store_Z p_pre zp_low_level_spec )
+  **  (store_Z p zp )
 |--
   “ (j < cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  (store_Z v zv )
-  **  (store_Z (aug_pre + (((target_pre * cols ) + j ) * sizeof( "__mpz_struct" ))) (Znth (((target_pre * cols ) + j )) (lcur) (0)) )
-  **  (mpz_missing_i aug_pre ((target_pre * cols ) + j ) 0 (n_pre * cols ) lcur )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * cols ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (store_Z p_pre zp_low_level_spec )
+  **  (store_Z (aug + (((target * cols ) + j ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((target * cols ) + j )) (lcur) (0)) )
+  **  (mpz_missing_i aug ((target * cols ) + j ) 0 (n * cols ) lcur )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * cols ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
+  **  (store_Z p zp )
 .
 
-Definition row_elim_mod_gmp_partial_solve_wit_7_pure :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z v (Znth (((target_pre * cols ) + j )) (lcur) (0)) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * cols ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  ((( &( "cols" ) )) # Int  |-> cols)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (store_Z p_pre zp_low_level_spec )
-|--
-  “ (v = v) ”
-.
-
-Definition row_elim_mod_gmp_partial_solve_wit_7_aux :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z v (Znth (((target_pre * cols ) + j )) (lcur) (0)) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * cols ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (store_Z p_pre zp_low_level_spec )
+Definition row_elim_mod_gmp_partial_solve_wit_7 :=
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z v ((@Znth Z) (((target * cols ) + j )) (lcur) (0)) )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * cols ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
+  **  (store_Z p zp )
 |--
   “ (v = v) ”
   &&  “ (j < cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z v (Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (store_Z p_pre zp_low_level_spec )
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z v ((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z factor zfactor )
+  **  (store_Z p zp )
 .
-
-Definition row_elim_mod_gmp_partial_solve_wit_7 := row_elim_mod_gmp_partial_solve_wit_7_pure -> row_elim_mod_gmp_partial_solve_wit_7_aux.
 
 Definition row_elim_mod_gmp_partial_solve_wit_8_pure :=
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z factor zfactor )
+  **  ((( &( "pidx" ) )) # Int  |-> ((pivot * cols ) + j ))
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (store_Z p_pre zp_low_level_spec )
+  **  (store_Z p zp )
 |--
-  “ ((aug_pre + (((target_pre * cols ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ ((aug_pre + (((target_pre * (n_pre + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
+  “ ((aug + (((target * (n + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
 ) \/
 (
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j <= INT_MAX)) (PreH2 : (cols <= INT_MAX)) (PreH3 : (target_pre <= INT_MAX)) (PreH4 : (pivot_pre <= INT_MAX)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (cols >= INT_MIN)) (PreH8 : (target_pre >= INT_MIN)) (PreH9 : (pivot_pre >= INT_MIN)) (PreH10 : (n_pre >= INT_MIN)) (PreH11 : (((target_pre * cols ) + j ) >= INT_MIN)) (PreH12 : (((pivot_pre * cols ) + j ) >= INT_MIN)) (PreH13 : (j < cols)) (PreH14 : (aug_pre <> 0)) (PreH15 : (p_pre <> 0)) (PreH16 : (factor_pre <> 0)) (PreH17 : (prod <> 0)) (PreH18 : (v <> 0)) (PreH19 : (cols = (n_pre + 1 ))) (PreH20 : (cols = (n_pre + 1 ))) (PreH21 : (0 <= n_pre)) (PreH22 : (n_pre <= 256)) (PreH23 : (zp_low_level_spec > 0)) (PreH24 : (0 <= (n_pre * cols ))) (PreH25 : ((n_pre * cols ) <= INT_MAX)) (PreH26 : (0 <= pivot_pre)) (PreH27 : (pivot_pre < n_pre)) (PreH28 : (0 <= target_pre)) (PreH29 : (target_pre < n_pre)) (PreH30 : (pivot_pre <> target_pre)) (PreH31 : (0 <= zfactor_low_level_spec)) (PreH32 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH33 : (0 <= j)) (PreH34 : (j <= cols)) (PreH35 : (0 <= ((target_pre * cols ) + j ))) (PreH36 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH37 : (0 <= ((pivot_pre * cols ) + j ))) (PreH38 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH39 : (INT_MIN <= (target_pre * cols ))) (PreH40 : ((target_pre * cols ) <= INT_MAX)) (PreH41 : (INT_MIN <= (pivot_pre * cols ))) (PreH42 : ((pivot_pre * cols ) <= INT_MAX)) (PreH43 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH44 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH45 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH46 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH47 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH48 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH49 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j <= INT_MAX)) (PreH2 : (cols <= INT_MAX)) (PreH3 : (target <= INT_MAX)) (PreH4 : (pivot <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (cols >= INT_MIN)) (PreH8 : (target >= INT_MIN)) (PreH9 : (pivot >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (((target * cols ) + j ) >= INT_MIN)) (PreH12 : (((pivot * cols ) + j ) >= INT_MIN)) (PreH13 : (j < cols)) (PreH14 : (aug <> 0)) (PreH15 : (p <> 0)) (PreH16 : (factor <> 0)) (PreH17 : (prod_2 <> 0)) (PreH18 : (v <> 0)) (PreH19 : (cols = (n + 1 ))) (PreH20 : (cols = (n + 1 ))) (PreH21 : (0 <= n)) (PreH22 : (n <= 256)) (PreH23 : (zp > 0)) (PreH24 : (0 <= (n * cols ))) (PreH25 : ((n * cols ) <= INT_MAX)) (PreH26 : (0 <= pivot)) (PreH27 : (pivot < n)) (PreH28 : (0 <= target)) (PreH29 : (target < n)) (PreH30 : (pivot <> target)) (PreH31 : (0 <= zfactor)) (PreH32 : (zfactor < zp)) (PreH33 : (0 <= j)) (PreH34 : (j <= cols)) (PreH35 : (0 <= ((target * cols ) + j ))) (PreH36 : (((target * cols ) + j ) < (n * cols ))) (PreH37 : (0 <= ((pivot * cols ) + j ))) (PreH38 : (((pivot * cols ) + j ) < (n * cols ))) (PreH39 : (INT_MIN <= (target * cols ))) (PreH40 : ((target * cols ) <= INT_MAX)) (PreH41 : (INT_MIN <= (pivot * cols ))) (PreH42 : ((pivot * cols ) <= INT_MAX)) (PreH43 : (INT_MIN <= ((target * cols ) + j ))) (PreH44 : (((target * cols ) + j ) <= INT_MAX)) (PreH45 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH46 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH47 : (rep_matrix l n cols M )) (PreH48 : (mat_mod zp n cols M )) (PreH49 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z factor zfactor )
+  **  ((( &( "pidx" ) )) # Int  |-> ((pivot * cols ) + j ))
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (store_Z p_pre zp_low_level_spec )
+  **  (store_Z p zp )
 |--
-  “ ((aug_pre + (((target_pre * (n_pre + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
-  &&  “ ((aug_pre + (((target_pre * (n_pre + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
+  “ ((aug + (((target * (n + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
 ).
 
 Definition row_elim_mod_gmp_partial_solve_wit_8_pure_split_goal_1 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j <= INT_MAX)) (PreH2 : (cols <= INT_MAX)) (PreH3 : (target_pre <= INT_MAX)) (PreH4 : (pivot_pre <= INT_MAX)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (cols >= INT_MIN)) (PreH8 : (target_pre >= INT_MIN)) (PreH9 : (pivot_pre >= INT_MIN)) (PreH10 : (n_pre >= INT_MIN)) (PreH11 : (((target_pre * cols ) + j ) >= INT_MIN)) (PreH12 : (((pivot_pre * cols ) + j ) >= INT_MIN)) (PreH13 : (j < cols)) (PreH14 : (aug_pre <> 0)) (PreH15 : (p_pre <> 0)) (PreH16 : (factor_pre <> 0)) (PreH17 : (prod <> 0)) (PreH18 : (v <> 0)) (PreH19 : (cols = (n_pre + 1 ))) (PreH20 : (cols = (n_pre + 1 ))) (PreH21 : (0 <= n_pre)) (PreH22 : (n_pre <= 256)) (PreH23 : (zp_low_level_spec > 0)) (PreH24 : (0 <= (n_pre * cols ))) (PreH25 : ((n_pre * cols ) <= INT_MAX)) (PreH26 : (0 <= pivot_pre)) (PreH27 : (pivot_pre < n_pre)) (PreH28 : (0 <= target_pre)) (PreH29 : (target_pre < n_pre)) (PreH30 : (pivot_pre <> target_pre)) (PreH31 : (0 <= zfactor_low_level_spec)) (PreH32 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH33 : (0 <= j)) (PreH34 : (j <= cols)) (PreH35 : (0 <= ((target_pre * cols ) + j ))) (PreH36 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH37 : (0 <= ((pivot_pre * cols ) + j ))) (PreH38 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH39 : (INT_MIN <= (target_pre * cols ))) (PreH40 : ((target_pre * cols ) <= INT_MAX)) (PreH41 : (INT_MIN <= (pivot_pre * cols ))) (PreH42 : ((pivot_pre * cols ) <= INT_MAX)) (PreH43 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH44 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH45 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH46 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH47 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH48 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH49 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j <= INT_MAX)) (PreH2 : (cols <= INT_MAX)) (PreH3 : (target <= INT_MAX)) (PreH4 : (pivot <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (cols >= INT_MIN)) (PreH8 : (target >= INT_MIN)) (PreH9 : (pivot >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (((target * cols ) + j ) >= INT_MIN)) (PreH12 : (((pivot * cols ) + j ) >= INT_MIN)) (PreH13 : (j < cols)) (PreH14 : (aug <> 0)) (PreH15 : (p <> 0)) (PreH16 : (factor <> 0)) (PreH17 : (prod_2 <> 0)) (PreH18 : (v <> 0)) (PreH19 : (cols = (n + 1 ))) (PreH20 : (cols = (n + 1 ))) (PreH21 : (0 <= n)) (PreH22 : (n <= 256)) (PreH23 : (zp > 0)) (PreH24 : (0 <= (n * cols ))) (PreH25 : ((n * cols ) <= INT_MAX)) (PreH26 : (0 <= pivot)) (PreH27 : (pivot < n)) (PreH28 : (0 <= target)) (PreH29 : (target < n)) (PreH30 : (pivot <> target)) (PreH31 : (0 <= zfactor)) (PreH32 : (zfactor < zp)) (PreH33 : (0 <= j)) (PreH34 : (j <= cols)) (PreH35 : (0 <= ((target * cols ) + j ))) (PreH36 : (((target * cols ) + j ) < (n * cols ))) (PreH37 : (0 <= ((pivot * cols ) + j ))) (PreH38 : (((pivot * cols ) + j ) < (n * cols ))) (PreH39 : (INT_MIN <= (target * cols ))) (PreH40 : ((target * cols ) <= INT_MAX)) (PreH41 : (INT_MIN <= (pivot * cols ))) (PreH42 : ((pivot * cols ) <= INT_MAX)) (PreH43 : (INT_MIN <= ((target * cols ) + j ))) (PreH44 : (((target * cols ) + j ) <= INT_MAX)) (PreH45 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH46 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH47 : (rep_matrix l n cols M )) (PreH48 : (mat_mod zp n cols M )) (PreH49 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z factor zfactor )
+  **  ((( &( "pidx" ) )) # Int  |-> ((pivot * cols ) + j ))
+  **  ((( &( "idx" ) )) # Int  |-> ((target * cols ) + j ))
+  **  ((( &( "aug" ) )) # Ptr  |-> aug)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "factor" ) )) # Ptr  |-> factor)
+  **  ((( &( "prod" ) )) # Ptr  |-> prod_2)
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "cols" ) )) # Int  |-> cols)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (store_Z p_pre zp_low_level_spec )
+  **  (store_Z p zp )
 |--
-  “ ((aug_pre + (((target_pre * (n_pre + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
-.
-
-Definition row_elim_mod_gmp_partial_solve_wit_8_pure_split_goal_2 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j <= INT_MAX)) (PreH2 : (cols <= INT_MAX)) (PreH3 : (target_pre <= INT_MAX)) (PreH4 : (pivot_pre <= INT_MAX)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (cols >= INT_MIN)) (PreH8 : (target_pre >= INT_MIN)) (PreH9 : (pivot_pre >= INT_MIN)) (PreH10 : (n_pre >= INT_MIN)) (PreH11 : (((target_pre * cols ) + j ) >= INT_MIN)) (PreH12 : (((pivot_pre * cols ) + j ) >= INT_MIN)) (PreH13 : (j < cols)) (PreH14 : (aug_pre <> 0)) (PreH15 : (p_pre <> 0)) (PreH16 : (factor_pre <> 0)) (PreH17 : (prod <> 0)) (PreH18 : (v <> 0)) (PreH19 : (cols = (n_pre + 1 ))) (PreH20 : (cols = (n_pre + 1 ))) (PreH21 : (0 <= n_pre)) (PreH22 : (n_pre <= 256)) (PreH23 : (zp_low_level_spec > 0)) (PreH24 : (0 <= (n_pre * cols ))) (PreH25 : ((n_pre * cols ) <= INT_MAX)) (PreH26 : (0 <= pivot_pre)) (PreH27 : (pivot_pre < n_pre)) (PreH28 : (0 <= target_pre)) (PreH29 : (target_pre < n_pre)) (PreH30 : (pivot_pre <> target_pre)) (PreH31 : (0 <= zfactor_low_level_spec)) (PreH32 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH33 : (0 <= j)) (PreH34 : (j <= cols)) (PreH35 : (0 <= ((target_pre * cols ) + j ))) (PreH36 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH37 : (0 <= ((pivot_pre * cols ) + j ))) (PreH38 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH39 : (INT_MIN <= (target_pre * cols ))) (PreH40 : ((target_pre * cols ) <= INT_MAX)) (PreH41 : (INT_MIN <= (pivot_pre * cols ))) (PreH42 : ((pivot_pre * cols ) <= INT_MAX)) (PreH43 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH44 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH45 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH46 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH47 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH48 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH49 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  ((( &( "pidx" ) )) # Int  |-> ((pivot_pre * cols ) + j ))
-  **  ((( &( "idx" ) )) # Int  |-> ((target_pre * cols ) + j ))
-  **  ((( &( "aug" ) )) # Ptr  |-> aug_pre)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "factor" ) )) # Ptr  |-> factor_pre)
-  **  ((( &( "prod" ) )) # Ptr  |-> prod)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  ((( &( "cols" ) )) # Int  |-> cols)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (store_Z p_pre zp_low_level_spec )
-|--
-  “ ((aug_pre + (((target_pre * (n_pre + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
+  “ ((aug + (((target * (n + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_8_aux :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j < cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (store_Z p_pre zp_low_level_spec )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j < cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (mpz_array aug (n * cols ) lcur )
+  **  (store_Z factor zfactor )
+  **  (store_Z p zp )
 |--
-  “ ((aug_pre + (((target_pre * cols ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ ((aug_pre + (((target_pre * (n_pre + 1 ) ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
+  “ ((aug + (((target * cols ) + j ) * sizeof( "__mpz_struct" ))) <> 0) ”
+  &&  “ (zp > 0) ”
   &&  “ (j < cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z (aug_pre + (((target_pre * cols ) + j ) * sizeof( "__mpz_struct" ))) (Znth (((target_pre * cols ) + j )) (lcur) (0)) )
-  **  (store_Z v ((Znth (((target_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) - (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) ) )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (mpz_missing_i aug_pre ((target_pre * cols ) + j ) 0 (n_pre * cols ) lcur )
-  **  (store_Z prod (zfactor_low_level_spec * (Znth (((pivot_pre * (n_pre + 1 ) ) + j )) (lcur) (0)) ) )
-  **  (store_Z factor_pre zfactor_low_level_spec )
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z (aug + (((target * cols ) + j ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((target * cols ) + j )) (lcur) (0)) )
+  **  (store_Z v (((@Znth Z) (((target * (n + 1 ) ) + j )) (lcur) (0)) - (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) ) )
+  **  (store_Z p zp )
+  **  (mpz_missing_i aug ((target * cols ) + j ) 0 (n * cols ) lcur )
+  **  (store_Z prod_2 (zfactor * ((@Znth Z) (((pivot * (n + 1 ) ) + j )) (lcur) (0)) ) )
+  **  (store_Z factor zfactor )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_8 := row_elim_mod_gmp_partial_solve_wit_8_pure -> row_elim_mod_gmp_partial_solve_wit_8_aux.
 
 Definition row_elim_mod_gmp_partial_solve_wit_9 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_10 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_11 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_12 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (zv: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (zv: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  (store_Z v zv )
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_13 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_14 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_15 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_16 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
   ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
   &&  ((&((v)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((v)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  **  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_17 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_18 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_19 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_20 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (zprod: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (zprod: Z) (prod_2: Z) (v: Z) (cols: Z) (j: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  (store_Z prod zprod )
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  (store_Z prod_2 zprod )
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_21 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot_pre * cols ) + j ))) (PreH25 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (0 <= ((pivot * cols ) + j ))) (PreH25 : (((pivot * cols ) + j ) < (n * cols ))) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_22 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target_pre * cols ))) (PreH26 : ((target_pre * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot_pre * cols ))) (PreH28 : ((pivot_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH30 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH32 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH34 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (j >= cols)) (PreH24 : (j >= cols)) (PreH25 : (INT_MIN <= (target * cols ))) (PreH26 : ((target * cols ) <= INT_MAX)) (PreH27 : (INT_MIN <= (pivot * cols ))) (PreH28 : ((pivot * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= ((target * cols ) + j ))) (PreH30 : (((target * cols ) + j ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH32 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH33 : (rep_matrix l n cols M )) (PreH34 : (mat_mod zp n cols M )) (PreH35 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
   &&  “ (j >= cols) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_23 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (0 <= ((pivot_pre * cols ) + j ))) (PreH26 : (((pivot_pre * cols ) + j ) < (n_pre * cols ))) (PreH27 : (INT_MIN <= (target_pre * cols ))) (PreH28 : ((target_pre * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot_pre * cols ))) (PreH30 : ((pivot_pre * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH32 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH34 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH37 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (0 <= ((pivot * cols ) + j ))) (PreH26 : (((pivot * cols ) + j ) < (n * cols ))) (PreH27 : (INT_MIN <= (target * cols ))) (PreH28 : ((target * cols ) <= INT_MAX)) (PreH29 : (INT_MIN <= (pivot * cols ))) (PreH30 : ((pivot * cols ) <= INT_MAX)) (PreH31 : (INT_MIN <= ((target * cols ) + j ))) (PreH32 : (((target * cols ) + j ) <= INT_MAX)) (PreH33 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH34 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH35 : (rep_matrix l n cols M )) (PreH36 : (mat_mod zp n cols M )) (PreH37 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (0 <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) < (n_pre * cols )) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
+  &&  “ (0 <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) < (n * cols )) ”
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition row_elim_mod_gmp_partial_solve_wit_24 :=
-forall (zfactor_low_level_spec: Z) (zp_low_level_spec: Z) (l_low_level_spec: (@list Z)) (M_low_level_spec: matrix) (n_pre: Z) (p_pre: Z) (aug_pre: Z) (pivot_pre: Z) (target_pre: Z) (factor_pre: Z) (lcur: (@list Z)) (j: Z) (cols: Z) (v: Z) (prod: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (j >= cols)) (PreH2 : (aug_pre <> 0)) (PreH3 : (p_pre <> 0)) (PreH4 : (factor_pre <> 0)) (PreH5 : (prod <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n_pre + 1 ))) (PreH8 : (cols = (n_pre + 1 ))) (PreH9 : (0 <= n_pre)) (PreH10 : (n_pre <= 256)) (PreH11 : (zp_low_level_spec > 0)) (PreH12 : (0 <= (n_pre * cols ))) (PreH13 : ((n_pre * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot_pre)) (PreH15 : (pivot_pre < n_pre)) (PreH16 : (0 <= target_pre)) (PreH17 : (target_pre < n_pre)) (PreH18 : (pivot_pre <> target_pre)) (PreH19 : (0 <= zfactor_low_level_spec)) (PreH20 : (zfactor_low_level_spec < zp_low_level_spec)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target_pre * cols ) + j ))) (PreH24 : (((target_pre * cols ) + j ) < (n_pre * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target_pre * cols ))) (PreH27 : ((target_pre * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot_pre * cols ))) (PreH29 : ((pivot_pre * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target_pre * cols ) + j ))) (PreH31 : (((target_pre * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot_pre * cols ) + j ))) (PreH33 : (((pivot_pre * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l_low_level_spec n_pre cols M_low_level_spec )) (PreH35 : (mat_mod zp_low_level_spec n_pre cols M_low_level_spec )) (PreH36 : (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j )),
-  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+forall (M: matrix) (l: (@list Z)) (zp: Z) (zfactor: Z) (n: Z) (p: Z) (aug: Z) (pivot: Z) (target: Z) (factor: Z) (lcur: (@list Z)) (prod_2: Z) (v: Z) (cols: Z) (j: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (j >= cols)) (PreH2 : (aug <> 0)) (PreH3 : (p <> 0)) (PreH4 : (factor <> 0)) (PreH5 : (prod_2 <> 0)) (PreH6 : (v <> 0)) (PreH7 : (cols = (n + 1 ))) (PreH8 : (cols = (n + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n <= 256)) (PreH11 : (zp > 0)) (PreH12 : (0 <= (n * cols ))) (PreH13 : ((n * cols ) <= INT_MAX)) (PreH14 : (0 <= pivot)) (PreH15 : (pivot < n)) (PreH16 : (0 <= target)) (PreH17 : (target < n)) (PreH18 : (pivot <> target)) (PreH19 : (0 <= zfactor)) (PreH20 : (zfactor < zp)) (PreH21 : (0 <= j)) (PreH22 : (j <= cols)) (PreH23 : (0 <= ((target * cols ) + j ))) (PreH24 : (((target * cols ) + j ) < (n * cols ))) (PreH25 : (j >= cols)) (PreH26 : (INT_MIN <= (target * cols ))) (PreH27 : ((target * cols ) <= INT_MAX)) (PreH28 : (INT_MIN <= (pivot * cols ))) (PreH29 : ((pivot * cols ) <= INT_MAX)) (PreH30 : (INT_MIN <= ((target * cols ) + j ))) (PreH31 : (((target * cols ) + j ) <= INT_MAX)) (PreH32 : (INT_MIN <= ((pivot * cols ) + j ))) (PreH33 : (((pivot * cols ) + j ) <= INT_MAX)) (PreH34 : (rep_matrix l n cols M )) (PreH35 : (mat_mod zp n cols M )) (PreH36 : (row_elim_prefix lcur n cols M zp pivot target zfactor j )),
+  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 |--
   “ (j >= cols) ”
-  &&  “ (aug_pre <> 0) ”
-  &&  “ (p_pre <> 0) ”
-  &&  “ (factor_pre <> 0) ”
-  &&  “ (prod <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (prod_2 <> 0) ”
   &&  “ (v <> 0) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (cols = (n_pre + 1 )) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 256) ”
-  &&  “ (zp_low_level_spec > 0) ”
-  &&  “ (0 <= (n_pre * cols )) ”
-  &&  “ ((n_pre * cols ) <= INT_MAX) ”
-  &&  “ (0 <= pivot_pre) ”
-  &&  “ (pivot_pre < n_pre) ”
-  &&  “ (0 <= target_pre) ”
-  &&  “ (target_pre < n_pre) ”
-  &&  “ (pivot_pre <> target_pre) ”
-  &&  “ (0 <= zfactor_low_level_spec) ”
-  &&  “ (zfactor_low_level_spec < zp_low_level_spec) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (cols = (n + 1 )) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * cols )) ”
+  &&  “ ((n * cols ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
   &&  “ (0 <= j) ”
   &&  “ (j <= cols) ”
-  &&  “ (0 <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) < (n_pre * cols )) ”
+  &&  “ (0 <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) < (n * cols )) ”
   &&  “ (j >= cols) ”
-  &&  “ (INT_MIN <= (target_pre * cols )) ”
-  &&  “ ((target_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= (pivot_pre * cols )) ”
-  &&  “ ((pivot_pre * cols ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((target_pre * cols ) + j )) ”
-  &&  “ (((target_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (INT_MIN <= ((pivot_pre * cols ) + j )) ”
-  &&  “ (((pivot_pre * cols ) + j ) <= INT_MAX) ”
-  &&  “ (rep_matrix l_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (mat_mod zp_low_level_spec n_pre cols M_low_level_spec ) ”
-  &&  “ (row_elim_prefix lcur n_pre cols M_low_level_spec zp_low_level_spec pivot_pre target_pre zfactor_low_level_spec j ) ”
-  &&  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((prod)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z p_pre zp_low_level_spec )
-  **  (store_Z factor_pre zfactor_low_level_spec )
-  **  (mpz_array aug_pre (n_pre * cols ) lcur )
+  &&  “ (INT_MIN <= (target * cols )) ”
+  &&  “ ((target * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= (pivot * cols )) ”
+  &&  “ ((pivot * cols ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((target * cols ) + j )) ”
+  &&  “ (((target * cols ) + j ) <= INT_MAX) ”
+  &&  “ (INT_MIN <= ((pivot * cols ) + j )) ”
+  &&  “ (((pivot * cols ) + j ) <= INT_MAX) ”
+  &&  “ (rep_matrix l n cols M ) ”
+  &&  “ (mat_mod zp n cols M ) ”
+  &&  “ (row_elim_prefix lcur n cols M zp pivot target zfactor j ) ”
+  &&  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((prod_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * cols ) lcur )
 .
 
 Module Type VC_Correct.
@@ -1966,7 +1914,6 @@ Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_3 : row_elim_mod_gmp_partial_s
 Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_4 : row_elim_mod_gmp_partial_solve_wit_4.
 Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_5 : row_elim_mod_gmp_partial_solve_wit_5.
 Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_6 : row_elim_mod_gmp_partial_solve_wit_6.
-Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_7_pure : row_elim_mod_gmp_partial_solve_wit_7_pure.
 Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_7 : row_elim_mod_gmp_partial_solve_wit_7.
 Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_8_pure : row_elim_mod_gmp_partial_solve_wit_8_pure.
 Axiom proof_of_row_elim_mod_gmp_partial_solve_wit_8 : row_elim_mod_gmp_partial_solve_wit_8.

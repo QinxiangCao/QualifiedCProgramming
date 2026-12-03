@@ -21,6 +21,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+Set Default Goal Selector "!".
 
 Lemma proof_of_row_scale_mod_gmp_entail_wit_1_split_goal_1 : row_scale_mod_gmp_entail_wit_1_split_goal_1.
 Proof.
@@ -44,15 +45,15 @@ Lemma proof_of_row_scale_mod_gmp_entail_wit_2 : row_scale_mod_gmp_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  set (l_next := replace_Znth (row_pre * cols + j) out lcur_2).
+  set (l_next := replace_Znth (row * cols + j) out lcur).
   assert (Hnorm_cols :
-    mod_norm_spec zp_low_level_spec
-      (Znth (row_pre * cols + j) lcur_2 0 * zinv_low_level_spec) out).
-  { replace (row_pre * cols + j) with (row_pre * (n_pre + 1) + j) by lia.
+    mod_norm_spec zp
+      (Znth (row * cols + j) lcur 0 * zinv) out).
+  { replace (row * cols + j) with (row * (n + 1) + j) by lia.
     exact PreH1. }
   assert (Hprefix_next :
-    row_scale_prefix l_next n_pre cols M_low_level_spec zp_low_level_spec
-      row_pre zinv_low_level_spec (j + 1)).
+    row_scale_prefix l_next n cols M0 zp
+      row zinv (j + 1)).
   { subst l_next.
     eapply row_scale_prefix_update.
     - exact PreH28.
@@ -61,32 +62,30 @@ Proof.
     - exact Hnorm_cols. }
   destruct (Z_lt_dec (j + 1) cols).
   - Left.
-    Exists (Znth (row_pre * (n_pre + 1) + j) lcur_2 0 * zinv_low_level_spec)
-      l_next.
-    pose proof (row_major_index_bound n_pre cols row_pre (j + 1)
+    Exists l_next (Znth (row * (n + 1) + j) lcur 0 * zinv).
+    pose proof (row_major_index_bound n cols row (j + 1)
       ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hnext_bound.
     unfold row_major_index in Hnext_bound.
     split_pure_spatial.
     + subst l_next.
       cancel (store_Z v
-        (Znth (row_pre * (n_pre + 1) + j) lcur_2 0 * zinv_low_level_spec)).
-      cancel (store_Z p_pre zp_low_level_spec).
-      cancel (store_Z inv_pre zinv_low_level_spec).
-      cancel (mpz_array aug_pre (n_pre * cols)
-        (replace_Znth (row_pre * cols + j) out lcur_2)).
+        (Znth (row * (n + 1) + j) lcur 0 * zinv)).
+      cancel (store_Z p zp).
+      cancel (store_Z inv zinv).
+      cancel (mpz_array aug (n * cols)
+        (replace_Znth (row * cols + j) out lcur)).
     + split_pures; dump_pre_spatial;
         try exact Hprefix_next; try assumption; try lia.
   - Right.
-    Exists (Znth (row_pre * (n_pre + 1) + j) lcur_2 0 * zinv_low_level_spec)
-      l_next.
+    Exists l_next (Znth (row * (n + 1) + j) lcur 0 * zinv).
     split_pure_spatial.
     + subst l_next.
       cancel (store_Z v
-        (Znth (row_pre * (n_pre + 1) + j) lcur_2 0 * zinv_low_level_spec)).
-      cancel (store_Z p_pre zp_low_level_spec).
-      cancel (store_Z inv_pre zinv_low_level_spec).
-      cancel (mpz_array aug_pre (n_pre * cols)
-        (replace_Znth (row_pre * cols + j) out lcur_2)).
+        (Znth (row * (n + 1) + j) lcur 0 * zinv)).
+      cancel (store_Z p zp).
+      cancel (store_Z inv zinv).
+      cancel (mpz_array aug (n * cols)
+        (replace_Znth (row * cols + j) out lcur)).
     + split_pures; dump_pre_spatial;
         try exact Hprefix_next; try assumption; try lia.
 Qed. 
@@ -96,23 +95,23 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hrep_scale :
-    rep_matrix lcur n_pre (n_pre + 1)
-      (matrix_row_scale_mod zp_low_level_spec M_low_level_spec row_pre
-        zinv_low_level_spec)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1)
+      (matrix_row_scale_mod zp M0 row
+        zinv)).
+  { replace (n + 1) with cols by lia.
     eapply row_scale_prefix_full_rep_matrix; eauto; lia. }
   assert (Hmat_scale :
-    mat_mod zp_low_level_spec n_pre (n_pre + 1)
-      (matrix_row_scale_mod zp_low_level_spec M_low_level_spec row_pre
-        zinv_low_level_spec)).
-  { replace (n_pre + 1) with cols by lia.
+    mat_mod zp n (n + 1)
+      (matrix_row_scale_mod zp M0 row
+        zinv)).
+  { replace (n + 1) with cols by lia.
     eapply matrix_row_scale_mod_mat_mod; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (store_Z inv_pre zinv_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * cols) lcur).
+  - cancel (store_Z p zp).
+    cancel (store_Z inv zinv).
+    cancel (mpz_array aug (n * cols) lcur).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed. 
 
@@ -121,43 +120,30 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hrep_scale :
-    rep_matrix lcur n_pre (n_pre + 1)
-      (matrix_row_scale_mod zp_low_level_spec M_low_level_spec row_pre
-        zinv_low_level_spec)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1)
+      (matrix_row_scale_mod zp M0 row
+        zinv)).
+  { replace (n + 1) with cols by lia.
     eapply row_scale_prefix_full_rep_matrix; eauto; lia. }
   assert (Hmat_scale :
-    mat_mod zp_low_level_spec n_pre (n_pre + 1)
-      (matrix_row_scale_mod zp_low_level_spec M_low_level_spec row_pre
-        zinv_low_level_spec)).
-  { replace (n_pre + 1) with cols by lia.
+    mat_mod zp n (n + 1)
+      (matrix_row_scale_mod zp M0 row
+        zinv)).
+  { replace (n + 1) with cols by lia.
     eapply matrix_row_scale_mod_mat_mod; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (store_Z inv_pre zinv_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * cols) lcur).
+  - cancel (store_Z p zp).
+    cancel (store_Z inv zinv).
+    cancel (mpz_array aug (n * cols) lcur).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed. 
 
 Lemma proof_of_row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_1 : row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (valid_store_ptr (&("aug")) aug_pre).
-  Intros.
-  destruct H as [_ Hvalid_aug].
-  unfold valid_ptr_value in Hvalid_aug.
-  dump_pre_spatial.
-  change (sizeof ("__mpz_struct")) with mpz_sizeof.
-  rewrite mpz_sizeof_eq_12.
-  lia.
-Qed.
-
-Lemma proof_of_row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_2 : row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply (valid_store_ptr (&("aug")) aug_pre).
+  prop_apply (valid_store_ptr (&("aug")) aug).
   Intros.
   destruct H as [_ Hvalid_aug].
   unfold valid_ptr_value in Hvalid_aug.
@@ -170,7 +156,12 @@ Qed.
 Lemma proof_of_row_scale_mod_gmp_partial_solve_wit_4_pure : row_scale_mod_gmp_partial_solve_wit_4_pure.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_1.
-  + Goal_apply proof_of_row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_2.
+  Goal_apply
+    (proof_of_row_scale_mod_gmp_partial_solve_wit_4_pure_split_goal_1
+      M0 l zp zinv n p aug row inv lcur v cols j PreH1 PreH2 PreH3 PreH4
+      PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+      PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+      PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+      PreH33 PreH34 PreH35 PreH36).
 Qed. 
 

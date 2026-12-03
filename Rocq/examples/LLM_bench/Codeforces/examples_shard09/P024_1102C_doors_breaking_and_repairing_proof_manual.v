@@ -10,17 +10,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH8 j H).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -55,13 +50,13 @@ Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold Spec.
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH9 in PreH15.
   rewrite weak_door_count_sublist_full__return_specs in PreH15.
   rewrite <- PreH15.
   rewrite Z.quot_div_nonneg by lia.
-  destruct (Z.ltb y_pre x_pre) eqn:Hlt.
+  destruct (Z.ltb y x) eqn:Hlt.
   - apply Z.ltb_lt in Hlt.
     lia.
   - reflexivity.
@@ -77,7 +72,7 @@ Lemma proof_of_solver_return_wit_2_split_goal_1 : solver_return_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold Spec.
-  destruct (Z.ltb y_pre x_pre) eqn:Hlt.
+  destruct (Z.ltb y x) eqn:Hlt.
   - lia.
   - apply Z.ltb_ge in Hlt.
     lia.

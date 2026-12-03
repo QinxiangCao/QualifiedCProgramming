@@ -26,7 +26,7 @@ Proof.
   (* Keep this proof independently timed from the previous-round byte cache. *)
   LLM_pre_process ltac:(
     unfold Zmin in *;
-    pose proof (Z.le_min_r n_pre 10);
+    pose proof (Z.le_min_r n 10);
     lia).
 Qed.
 
@@ -355,26 +355,26 @@ Proof.
   LLM_pre_process ltac:(lia).
   subst W.
   unfold P082SemanticColumns in PreH21.
-  pose proof (PreH21 k_pre n_pre ltac:(lia) ltac:(lia)) as Hcell1.
-  pose proof (PreH21 (k_pre - 1) (n_pre - 2) ltac:(lia) ltac:(lia)) as Hcell2.
-  pose proof (PreH21 k_pre (n_pre - 2) ltac:(lia) ltac:(lia)) as Hcell3.
+  pose proof (PreH21 k n ltac:(lia) ltac:(lia)) as Hcell1.
+  pose proof (PreH21 (k - 1) (n - 2) ltac:(lia) ltac:(lia)) as Hcell2.
+  pose proof (PreH21 k (n - 2) ltac:(lia) ltac:(lia)) as Hcell3.
   unfold P082SemanticCell in Hcell1, Hcell2, Hcell3.
   destruct Hcell1 as [Hcell1 _].
   destruct Hcell2 as [Hcell2 _].
   destruct Hcell3 as [Hcell3 _].
   unfold P082Index in Hcell1, Hcell2, Hcell3.
   pose proof (P082Norm_range
-    (if Z_lt_dec k_pre k_pre
-     then P082ExactCoreCount n_pre k_pre
-     else P082SaturatedCoreCount n_pre k_pre)) as Hr1.
+    (if Z_lt_dec k k
+     then P082ExactCoreCount n k
+     else P082SaturatedCoreCount n k)) as Hr1.
   pose proof (P082Norm_range
-    (if Z_lt_dec (k_pre - 1) k_pre
-     then P082ExactCoreCount (n_pre - 2) (k_pre - 1)
-     else P082SaturatedCoreCount (n_pre - 2) k_pre)) as Hr2.
+    (if Z_lt_dec (k - 1) k
+     then P082ExactCoreCount (n - 2) (k - 1)
+     else P082SaturatedCoreCount (n - 2) k)) as Hr2.
   pose proof (P082Norm_range
-    (if Z_lt_dec k_pre k_pre
-     then P082ExactCoreCount (n_pre - 2) k_pre
-     else P082SaturatedCoreCount (n_pre - 2) k_pre)) as Hr3.
+    (if Z_lt_dec k k
+     then P082ExactCoreCount (n - 2) k
+     else P082SaturatedCoreCount (n - 2) k)) as Hr3.
   rewrite <- Hcell1 in Hr1.
   rewrite <- Hcell2 in Hr2.
   rewrite <- Hcell3 in Hr3.
@@ -388,26 +388,26 @@ Proof.
   LLM_pre_process ltac:(lia).
   subst W.
   unfold P082SemanticColumns in PreH21.
-  pose proof (PreH21 k_pre n_pre ltac:(lia) ltac:(lia)) as Hcell1.
-  pose proof (PreH21 (k_pre - 1) (n_pre - 2) ltac:(lia) ltac:(lia)) as Hcell2.
-  pose proof (PreH21 k_pre (n_pre - 2) ltac:(lia) ltac:(lia)) as Hcell3.
+  pose proof (PreH21 k n ltac:(lia) ltac:(lia)) as Hcell1.
+  pose proof (PreH21 (k - 1) (n - 2) ltac:(lia) ltac:(lia)) as Hcell2.
+  pose proof (PreH21 k (n - 2) ltac:(lia) ltac:(lia)) as Hcell3.
   unfold P082SemanticCell in Hcell1, Hcell2, Hcell3.
   destruct Hcell1 as [Hcell1 _].
   destruct Hcell2 as [Hcell2 _].
   destruct Hcell3 as [Hcell3 _].
   unfold P082Index in Hcell1, Hcell2, Hcell3.
   pose proof (P082Norm_range
-    (if Z_lt_dec k_pre k_pre
-     then P082ExactCoreCount n_pre k_pre
-     else P082SaturatedCoreCount n_pre k_pre)) as Hr1.
+    (if Z_lt_dec k k
+     then P082ExactCoreCount n k
+     else P082SaturatedCoreCount n k)) as Hr1.
   pose proof (P082Norm_range
-    (if Z_lt_dec (k_pre - 1) k_pre
-     then P082ExactCoreCount (n_pre - 2) (k_pre - 1)
-     else P082SaturatedCoreCount (n_pre - 2) k_pre)) as Hr2.
+    (if Z_lt_dec (k - 1) k
+     then P082ExactCoreCount (n - 2) (k - 1)
+     else P082SaturatedCoreCount (n - 2) k)) as Hr2.
   pose proof (P082Norm_range
-    (if Z_lt_dec k_pre k_pre
-     then P082ExactCoreCount (n_pre - 2) k_pre
-     else P082SaturatedCoreCount (n_pre - 2) k_pre)) as Hr3.
+    (if Z_lt_dec k k
+     then P082ExactCoreCount (n - 2) k
+     else P082SaturatedCoreCount (n - 2) k)) as Hr3.
   rewrite <- Hcell1 in Hr1.
   rewrite <- Hcell2 in Hr2.
   rewrite <- Hcell3 in Hr3.
@@ -427,20 +427,20 @@ Proof.
   LLM_pre_process ltac:(lia).
   subst W.
   unfold P082SemanticColumns in PreH21.
-  pose proof (PreH21 k_pre n_pre ltac:(lia) ltac:(lia)) as Hcell1.
-  pose proof (PreH21 (k_pre - 1) (n_pre - 2) ltac:(lia) ltac:(lia)) as Hcell2.
+  pose proof (PreH21 k n ltac:(lia) ltac:(lia)) as Hcell1.
+  pose proof (PreH21 (k - 1) (n - 2) ltac:(lia) ltac:(lia)) as Hcell2.
   unfold P082SemanticCell in Hcell1, Hcell2.
   destruct Hcell1 as [Hcell1 _].
   destruct Hcell2 as [Hcell2 _].
   unfold P082Index in Hcell1, Hcell2.
   pose proof (P082Norm_range
-    (if Z_lt_dec k_pre k_pre
-     then P082ExactCoreCount n_pre k_pre
-     else P082SaturatedCoreCount n_pre k_pre)) as Hr1.
+    (if Z_lt_dec k k
+     then P082ExactCoreCount n k
+     else P082SaturatedCoreCount n k)) as Hr1.
   pose proof (P082Norm_range
-    (if Z_lt_dec (k_pre - 1) k_pre
-     then P082ExactCoreCount (n_pre - 2) (k_pre - 1)
-     else P082SaturatedCoreCount (n_pre - 2) k_pre)) as Hr2.
+    (if Z_lt_dec (k - 1) k
+     then P082ExactCoreCount (n - 2) (k - 1)
+     else P082SaturatedCoreCount (n - 2) k)) as Hr2.
   rewrite <- Hcell1 in Hr1.
   rewrite <- Hcell2 in Hr2.
   unfold P082Modulus in Hr1, Hr2.
@@ -453,20 +453,20 @@ Proof.
   LLM_pre_process ltac:(lia).
   subst W.
   unfold P082SemanticColumns in PreH21.
-  pose proof (PreH21 k_pre n_pre ltac:(lia) ltac:(lia)) as Hcell1.
-  pose proof (PreH21 (k_pre - 1) (n_pre - 2) ltac:(lia) ltac:(lia)) as Hcell2.
+  pose proof (PreH21 k n ltac:(lia) ltac:(lia)) as Hcell1.
+  pose proof (PreH21 (k - 1) (n - 2) ltac:(lia) ltac:(lia)) as Hcell2.
   unfold P082SemanticCell in Hcell1, Hcell2.
   destruct Hcell1 as [Hcell1 _].
   destruct Hcell2 as [Hcell2 _].
   unfold P082Index in Hcell1, Hcell2.
   pose proof (P082Norm_range
-    (if Z_lt_dec k_pre k_pre
-     then P082ExactCoreCount n_pre k_pre
-     else P082SaturatedCoreCount n_pre k_pre)) as Hr1.
+    (if Z_lt_dec k k
+     then P082ExactCoreCount n k
+     else P082SaturatedCoreCount n k)) as Hr1.
   pose proof (P082Norm_range
-    (if Z_lt_dec (k_pre - 1) k_pre
-     then P082ExactCoreCount (n_pre - 2) (k_pre - 1)
-     else P082SaturatedCoreCount (n_pre - 2) k_pre)) as Hr2.
+    (if Z_lt_dec (k - 1) k
+     then P082ExactCoreCount (n - 2) (k - 1)
+     else P082SaturatedCoreCount (n - 2) k)) as Hr2.
   rewrite <- Hcell1 in Hr1.
   rewrite <- Hcell2 in Hr2.
   dump_pre_spatial.

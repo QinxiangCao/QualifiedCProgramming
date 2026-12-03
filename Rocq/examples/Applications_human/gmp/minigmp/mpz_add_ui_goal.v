@@ -10,114 +10,83 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_add_ui -----*)
 
 Definition mpz_add_ui_return_wit_1 :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
-  (store_Z a_pre (za_r_eq_a + b0_r_eq_a ) )
+forall (za: Z) (b0: Z) (r: Z) (a: Z) (b: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (r = a)) (PreH3 : (b = b0)) (PreH4 : (0 <= b0)),
+  (store_Z a (za + b0 ) )
 |--
-  (store_Z a_pre (za_r_eq_a + b0_r_eq_a ) )
+  (store_Z a (za + b0 ) )
 .
 
 Definition mpz_add_ui_partial_solve_wit_1 :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (r_pre = a_pre)) (PreH2 : (b_pre = b0_r_eq_a)) (PreH3 : (0 <= b0_r_eq_a)),
-  (store_Z a_pre za_r_eq_a )
+forall (za: Z) (b0: Z) (r: Z) (a: Z) (b: Z)  (PreH1 : (r = a)) (PreH2 : (b = b0)) (PreH3 : (0 <= b0)),
+  (store_Z a za )
 |--
-  “ (r_pre = a_pre) ”
-  &&  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
-  &&  (store_Z a_pre za_r_eq_a )
+  “ (r = a) ”
+  &&  “ (b = b0) ”
+  &&  “ (0 <= b0) ”
+  &&  (store_Z a za )
 .
 
-Definition mpz_add_ui_partial_solve_wit_2_pure :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
+Definition mpz_add_ui_partial_solve_wit_2 :=
+forall (za: Z) (b0: Z) (r: Z) (a: Z) (b: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (r = a)) (PreH3 : (b = b0)) (PreH4 : (0 <= b0)),
   ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  ((( &( "bb" ) )) # Ptr  |-> retval)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # UInt  |-> b_pre)
-  **  (store_Z a_pre za_r_eq_a )
+  **  (store_Z a za )
 |--
-  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
-.
-
-Definition mpz_add_ui_partial_solve_wit_2_aux :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre za_r_eq_a )
-|--
-  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
+  “ (b = b0) ”
+  &&  “ (0 <= b0) ”
   &&  “ (retval <> 0) ”
-  &&  “ (r_pre = a_pre) ”
-  &&  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
+  &&  “ (r = a) ”
+  &&  “ (b = b0) ”
+  &&  “ (0 <= b0) ”
   &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre za_r_eq_a )
+  **  (store_Z a za )
 .
 
-Definition mpz_add_ui_partial_solve_wit_2 := mpz_add_ui_partial_solve_wit_2_pure -> mpz_add_ui_partial_solve_wit_2_aux.
-
-Definition mpz_add_ui_partial_solve_wit_3_pure :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
-  (store_Z retval b0_r_eq_a )
-  **  ((( &( "bb" ) )) # Ptr  |-> retval)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # UInt  |-> b_pre)
-  **  (store_Z a_pre za_r_eq_a )
+Definition mpz_add_ui_partial_solve_wit_3 :=
+forall (za: Z) (b0: Z) (r: Z) (a: Z) (b: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (r = a)) (PreH3 : (b = b0)) (PreH4 : (0 <= b0)),
+  (store_Z retval b0 )
+  **  (store_Z a za )
 |--
-  “ (r_pre = a_pre) ”
-.
-
-Definition mpz_add_ui_partial_solve_wit_3_aux :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
-  (store_Z retval b0_r_eq_a )
-  **  (store_Z a_pre za_r_eq_a )
-|--
-  “ (r_pre = a_pre) ”
+  “ (r = a) ”
   &&  “ (retval <> 0) ”
-  &&  “ (r_pre = a_pre) ”
-  &&  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
-  &&  (store_Z a_pre za_r_eq_a )
-  **  (store_Z retval b0_r_eq_a )
+  &&  “ (r = a) ”
+  &&  “ (b = b0) ”
+  &&  “ (0 <= b0) ”
+  &&  (store_Z a za )
+  **  (store_Z retval b0 )
 .
-
-Definition mpz_add_ui_partial_solve_wit_3 := mpz_add_ui_partial_solve_wit_3_pure -> mpz_add_ui_partial_solve_wit_3_aux.
 
 Definition mpz_add_ui_partial_solve_wit_4 :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
-  (store_Z a_pre (za_r_eq_a + b0_r_eq_a ) )
-  **  (store_Z retval b0_r_eq_a )
+forall (za: Z) (b0: Z) (r: Z) (a: Z) (b: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (r = a)) (PreH3 : (b = b0)) (PreH4 : (0 <= b0)),
+  (store_Z a (za + b0 ) )
+  **  (store_Z retval b0 )
 |--
   “ (retval <> 0) ”
-  &&  “ (r_pre = a_pre) ”
-  &&  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
-  &&  (store_Z retval b0_r_eq_a )
-  **  (store_Z a_pre (za_r_eq_a + b0_r_eq_a ) )
+  &&  “ (r = a) ”
+  &&  “ (b = b0) ”
+  &&  “ (0 <= b0) ”
+  &&  (store_Z retval b0 )
+  **  (store_Z a (za + b0 ) )
 .
 
 Definition mpz_add_ui_partial_solve_wit_5 :=
-forall (b0_r_eq_a: Z) (za_r_eq_a: Z) (r_pre: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval <> 0)) (PreH2 : (r_pre = a_pre)) (PreH3 : (b_pre = b0_r_eq_a)) (PreH4 : (0 <= b0_r_eq_a)),
+forall (za: Z) (b0: Z) (r: Z) (a: Z) (b: Z) (retval: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval <> 0)) (PreH2 : (r = a)) (PreH3 : (b = b0)) (PreH4 : (0 <= b0)),
   ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre (za_r_eq_a + b0_r_eq_a ) )
+  **  (store_Z a (za + b0 ) )
 |--
   “ (retval <> 0) ”
-  &&  “ (r_pre = a_pre) ”
-  &&  “ (b_pre = b0_r_eq_a) ”
-  &&  “ (0 <= b0_r_eq_a) ”
+  &&  “ (r = a) ”
+  &&  “ (b = b0) ”
+  &&  “ (0 <= b0) ”
   &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre (za_r_eq_a + b0_r_eq_a ) )
+  **  (store_Z a (za + b0 ) )
 .
 
 Module Type VC_Correct.
@@ -127,9 +96,7 @@ Include gmp_optional_Strategy_Correct.
 
 Axiom proof_of_mpz_add_ui_return_wit_1 : mpz_add_ui_return_wit_1.
 Axiom proof_of_mpz_add_ui_partial_solve_wit_1 : mpz_add_ui_partial_solve_wit_1.
-Axiom proof_of_mpz_add_ui_partial_solve_wit_2_pure : mpz_add_ui_partial_solve_wit_2_pure.
 Axiom proof_of_mpz_add_ui_partial_solve_wit_2 : mpz_add_ui_partial_solve_wit_2.
-Axiom proof_of_mpz_add_ui_partial_solve_wit_3_pure : mpz_add_ui_partial_solve_wit_3_pure.
 Axiom proof_of_mpz_add_ui_partial_solve_wit_3 : mpz_add_ui_partial_solve_wit_3.
 Axiom proof_of_mpz_add_ui_partial_solve_wit_4 : mpz_add_ui_partial_solve_wit_4.
 Axiom proof_of_mpz_add_ui_partial_solve_wit_5 : mpz_add_ui_partial_solve_wit_5.

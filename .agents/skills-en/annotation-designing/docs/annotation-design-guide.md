@@ -55,6 +55,8 @@ Search in this order:
 3. shared libraries;
 4. mathematical predicates already defined by the current case.
 
+Before reuse, check the formal definition, parameters, imports, and applicable conditions. Examples show patterns only; a reviewed interface with a pending proof is not a proved result. Check compilation and assumptions for existing proofs, and use trusted dependencies only within an explicitly approved scope. A file's existence or a `Qed` does not establish that it is usable, and proof difficulty does not authorize expanding the trusted boundary.
+
 Common interfaces:
 
 | Need | Reuse |
@@ -114,14 +116,17 @@ The final output property is the main definition. Helper contracts and Ensure re
 
 Do not expand or rename the same property separately in the specification, helper, and invariant.
 
+For a nontrivial or cross-function definition or lemma, place a comment next to it in the formal `.v` explaining logical parameters, corresponding objects, and applicable limits; explain which actual operation a lemma supports. Reports cite files and symbols without copying definitions. Complete case-library lemma proofs before the checks required by the current workflow; pending statements or placeholder proofs are not deliverables.
+
 Express spatial ownership separately with IntArray, string, list, or structure predicates. Result, helper, and progress pure predicates contain mathematics only, without input restrictions, capacities, or execution-safety conditions. State those conditions directly in Pre premises or the relevant C annotation, along with necessary array-read bindings and @pre bridges. Retain problem candidate sets, valid quantification domains, and answer intervals as mathematical meaning under [knowledge rules §0](spec-and-contract-knowledge.md#0-separate-mathematics-premise-ranges-and-spatial-resources).
 
 ## 5. Map to C Function Contracts
 
 - With introduces logical values corresponding to resources;
 - Require directly states input ranges, lengths, overflow conditions, and input resources;
-- the mathematical part of Ensure invokes only the required final output relation, returning spatial resources separately without copying input ranges, execution-safety conditions, or intermediate construction state;
+- the mathematical part of Ensure invokes only the required final output relation, returning or transferring resources as specified without copying input ranges, execution-safety conditions, or intermediate construction state;
 - the top-level function connects directly to the problem Spec;
+- if callers test return outcomes with distinct mathematical conclusions or resources, each top-level `||` branch of Ensure supplies its result test, conclusion and resources. Forwarding with identical resources may retain the overall relation. See [§6.8](spec-and-contract-knowledge.md#68-branches-selected-by-the-callers-return-value-test);
 - a helper exposes only the abstract result used by its caller.
 
 Expand input sizes, scalar ranges, element ranges, and execution-safety conditions directly. Do not introduce InputValid, InputValues, InputBound, or SizeSafe wrappers.

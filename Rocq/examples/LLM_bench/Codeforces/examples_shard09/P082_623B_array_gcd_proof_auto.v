@@ -52,9 +52,6 @@ Proof. Admitted.
 Lemma proof_of_add_factors_safety_wit_16 : add_factors_safety_wit_16.
 Proof. Admitted.
 
-Lemma proof_of_add_factors_partial_solve_wit_1_pure : add_factors_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_add_factors_partial_solve_wit_1 : add_factors_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -62,9 +59,6 @@ Lemma proof_of_add_factors_partial_solve_wit_2 : add_factors_partial_solve_wit_2
 Proof. Admitted.
 
 Lemma proof_of_add_factors_partial_solve_wit_3 : add_factors_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_add_factors_partial_solve_wit_4_pure : add_factors_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_add_factors_partial_solve_wit_4 : add_factors_partial_solve_wit_4.
@@ -265,6 +259,72 @@ Proof. Admitted.
 Lemma proof_of_cost_for_prime_safety_wit_64 : cost_for_prime_safety_wit_64.
 Proof. Admitted.
 
+Lemma proof_of_cost_for_prime_safety_wit_65 : cost_for_prime_safety_wit_65.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_66 : cost_for_prime_safety_wit_66.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_67 : cost_for_prime_safety_wit_67.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_68 : cost_for_prime_safety_wit_68.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_69 : cost_for_prime_safety_wit_69.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_70 : cost_for_prime_safety_wit_70.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_71 : cost_for_prime_safety_wit_71.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_72 : cost_for_prime_safety_wit_72.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_73 : cost_for_prime_safety_wit_73.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_74 : cost_for_prime_safety_wit_74.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_75 : cost_for_prime_safety_wit_75.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_77 : cost_for_prime_safety_wit_77.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_78 : cost_for_prime_safety_wit_78.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_79 : cost_for_prime_safety_wit_79.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_80 : cost_for_prime_safety_wit_80.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_81 : cost_for_prime_safety_wit_81.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_82 : cost_for_prime_safety_wit_82.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_83 : cost_for_prime_safety_wit_83.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_84 : cost_for_prime_safety_wit_84.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_85 : cost_for_prime_safety_wit_85.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_86 : cost_for_prime_safety_wit_86.
+Proof. Admitted.
+
+Lemma proof_of_cost_for_prime_safety_wit_87 : cost_for_prime_safety_wit_87.
+Proof. Admitted.
+
 Lemma proof_of_cost_for_prime_return_wit_1 : cost_for_prime_return_wit_1.
 Proof. Admitted.
 
@@ -334,9 +394,6 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -350,9 +407,6 @@ Lemma proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_7_pure : solver_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7.

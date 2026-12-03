@@ -266,9 +266,9 @@ abbrev store_int_range (self : SeparationLogicSig) :=
 abbrev store_int_undef_store_int (self : SeparationLogicSig) :=
   StoreLibSig.store_int_undef_store_int (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_char_range (self : SeparationLogicSig) :=
-  StoreLibSig.store_char_range (Arch := Arch32) self
+  StoreLibSig.store_char_range (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_char_undef_store_char (self : SeparationLogicSig) :=
-  StoreLibSig.store_char_undef_store_char (Arch := Arch32) self
+  StoreLibSig.store_char_undef_store_char (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_short_range (self : SeparationLogicSig) :=
   StoreLibSig.store_short_range (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_short_undef_store_short (self : SeparationLogicSig) :=
@@ -282,9 +282,9 @@ abbrev store_uint_range (self : SeparationLogicSig) :=
 abbrev store_uint_undef_store_uint (self : SeparationLogicSig) :=
   StoreLibSig.store_uint_undef_store_uint (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_uchar_range (self : SeparationLogicSig) :=
-  StoreLibSig.store_uchar_range (Arch := Arch32) self
+  StoreLibSig.store_uchar_range (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_uchar_undef_store_uchar (self : SeparationLogicSig) :=
-  StoreLibSig.store_uchar_undef_store_uchar (Arch := Arch32) self
+  StoreLibSig.store_uchar_undef_store_uchar (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_bool_undef_store_bool (self : SeparationLogicSig) :=
   StoreLibSig.store_bool_undef_store_bool (Arch := Arch32) self
 abbrev valid_store_bool (self : SeparationLogicSig) :=
@@ -342,9 +342,9 @@ abbrev dup_undef_store_ptr (self : SeparationLogicSig) :=
 abbrev dup_store_ptr (self : SeparationLogicSig) :=
   StoreLibSig.dup_store_ptr (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_char_cast (self : SeparationLogicSig) :=
-  StoreLibSig.store_char_cast (Arch := Arch32) self
+  StoreLibSig.store_char_cast (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_uchar_cast (self : SeparationLogicSig) :=
-  StoreLibSig.store_uchar_cast (Arch := Arch32) self
+  StoreLibSig.store_uchar_cast (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_short_cast (self : SeparationLogicSig) :=
   StoreLibSig.store_short_cast (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_ushort_cast (self : SeparationLogicSig) :=
@@ -366,9 +366,9 @@ abbrev undef_store_uint_undef_store_char (self : SeparationLogicSig) :=
 abbrev undef_store_int_undef_store_char (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_int_undef_store_char (Arch := Arch32) self
 abbrev valid_store_char (self : SeparationLogicSig) :=
-  StoreLibSig.valid_store_char (Arch := Arch32) self
+  StoreLibSig.valid_store_char (Arch := Arch32) (Endian := BigEndian) self
 abbrev valid_store_uchar (self : SeparationLogicSig) :=
-  StoreLibSig.valid_store_uchar (Arch := Arch32) self
+  StoreLibSig.valid_store_uchar (Arch := Arch32) (Endian := BigEndian) self
 abbrev valid_undef_store_char (self : SeparationLogicSig) :=
   StoreLibSig.valid_undef_store_char (Arch := Arch32) self
 abbrev valid_undef_store_uchar (self : SeparationLogicSig) :=
@@ -425,13 +425,13 @@ abbrev valid_undef_store_ptr (self : SeparationLogicSig) :=
 abbrev undef_store_char_align (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_char_align (Arch := Arch32) self
 abbrev store_char_align (self : SeparationLogicSig) :=
-  StoreLibSig.store_char_align (Arch := Arch32) self
+  StoreLibSig.store_char_align (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_byte_align1 (self : SeparationLogicSig) :=
   StoreLibSig.store_byte_align1 (Arch := Arch32) self
 abbrev undef_store_uchar_align (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_uchar_align (Arch := Arch32) self
 abbrev store_uchar_align (self : SeparationLogicSig) :=
-  StoreLibSig.store_uchar_align (Arch := Arch32) self
+  StoreLibSig.store_uchar_align (Arch := Arch32) (Endian := BigEndian) self
 abbrev undef_store_bool_align (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_bool_align (Arch := Arch32) self
 abbrev store_bool_align (self : SeparationLogicSig) :=
@@ -497,10 +497,10 @@ abbrev store_finite_long_double_align (self : SeparationLogicSig) :=
   StoreLibSig.store_finite_long_double_align
     (Arch := Arch32) (Endian := BigEndian) self
 abbrev undef_store_ptr_align4 (self : SeparationLogicSig) (x : Int) :=
-  StoreLibSig.undef_store_ptr_align4 (Arch := Arch32) self x rfl
+  StoreLibSig.undef_store_ptr_align4 (Arch := Arch32) self x rfl (by decide)
 abbrev store_ptr_align4 (self : SeparationLogicSig) (x v : Int) :=
   StoreLibSig.store_ptr_align4
-    (Arch := Arch32) (Endian := BigEndian) self x v rfl
+    (Arch := Arch32) (Endian := BigEndian) self x v rfl (by decide)
 abbrev store_align4_valid (self : SeparationLogicSig) :=
   StoreLibSig.store_align4_valid (Arch := Arch32) self
 abbrev store_align4_merge (self : SeparationLogicSig) :=
@@ -525,7 +525,7 @@ abbrev store_align4_to_store_align (self : SeparationLogicSig) :=
   StoreLibSig.store_align4_to_store_align (Arch := Arch32) self
 abbrev store_ptr_store_uint (self : SeparationLogicSig) (x v : Int) :=
   StoreLibSig.store_ptr_store_uint
-    (Arch := Arch32) (Endian := BigEndian) self x v rfl rfl
+    (Arch := Arch32) (Endian := BigEndian) self x v rfl (by decide)
 
 export SimpleC.SL.MapLib.MapLibSig (
   store_map
@@ -924,6 +924,10 @@ export SimpleC.SL.FloatLib (
   fp64_nan_payload fp64_nan_payload_valid
   fp128_nan_payload fp128_nan_payload_valid
   fp32_nan fp64_nan fp128_nan
+  fp32_to_fp64 fp64_to_fp32 fp32_to_fp128
+  fp64_to_fp128 fp128_to_fp32 fp128_to_fp64
+  fp32_to_fp64_exact fp64_to_fp32_round fp32_to_fp128_exact
+  fp64_to_fp128_exact fp128_to_fp32_round fp128_to_fp64_round
   fp32_unary_nan fp64_unary_nan fp128_unary_nan
   fp32_binary_nan fp64_binary_nan fp128_binary_nan
   fp32_add fp32_sub fp32_mul fp32_div fp32_neg
@@ -1078,7 +1082,7 @@ namespace naive_C_Rules32
 export SimpleC.SL.FunAssertion (
   ParamSig FuncSig RetType ParamTuple FunSem FunEnv
   Spec HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare
-  func_ptr_spec_mono func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
   HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
   HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
   frame_rule_sound HoareFun_exists safety_mono frame_property frame_properties
@@ -1143,7 +1147,7 @@ namespace naive_C_Rules64
 export SimpleC.SL.FunAssertion (
   ParamSig FuncSig RetType ParamTuple FunSem FunEnv
   Spec HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare
-  func_ptr_spec_mono func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
   HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
   HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
   frame_rule_sound HoareFun_exists safety_mono frame_property frame_properties
@@ -1208,7 +1212,7 @@ namespace Snaive_C_Rules32
 export SimpleC.SL.FunAssertion (
   ParamSig FuncSig RetType ParamTuple FunSem FunEnv
   Spec HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare
-  func_ptr_spec_mono func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
   HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
   HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
   frame_rule_sound HoareFun_exists safety_mono frame_property frame_properties
@@ -1217,13 +1221,13 @@ export SimpleC.SL.FunAssertion (
 )
 
 private abbrev baseRules : SeparationLogicSig := SimpleC.SL.FunAssertion.SL
-private abbrev dePredSig := DerivedPredSig.canonical Arch32 LittleEndian baseRules
+private abbrev dePredSig := DerivedPredSig.canonical Arch32 BigEndian baseRules
 private abbrev storeSig := StoreAux.StoreLibSig.canonical
-  Arch32 LittleEndian baseRules dePredSig
+  Arch32 BigEndian baseRules dePredSig
 private abbrev arraySig := ArrayLib.ArrayLibSig.canonical
-  Arch32 LittleEndian baseRules dePredSig storeSig
+  Arch32 BigEndian baseRules dePredSig storeSig
 private abbrev storeStringLit :=
-  StringLibSig.store_stringLit Arch32 LittleEndian baseRules dePredSig storeSig
+  StringLibSig.store_stringLit Arch32 BigEndian baseRules dePredSig storeSig
 
 abbrev front_end_type_value := DerivedPredSig.front_end_type_value
 
@@ -1257,7 +1261,7 @@ axiom GlobalStrings_split_existing : forall LitMap s,
       (GlobalStrings_missing LitMap [s]))
 
 def stringLibSig :
-    StringLibSig Arch32 LittleEndian baseRules dePredSig storeSig arraySig where
+    StringLibSig Arch32 BigEndian baseRules dePredSig storeSig arraySig where
   GlobalStrings := GlobalStrings
   GlobalStrings_missing := GlobalStrings_missing
   GlobalStrings_split := GlobalStrings_split
@@ -1273,7 +1277,7 @@ namespace Snaive_C_Rules64
 export SimpleC.SL.FunAssertion (
   ParamSig FuncSig RetType ParamTuple FunSem FunEnv
   Spec HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare
-  func_ptr_spec_mono func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
   HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
   HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
   frame_rule_sound HoareFun_exists safety_mono frame_property frame_properties
@@ -1282,13 +1286,13 @@ export SimpleC.SL.FunAssertion (
 )
 
 private abbrev baseRules : SeparationLogicSig := SimpleC.SL.FunAssertion.SL
-private abbrev dePredSig := DerivedPredSig.canonical Arch64 LittleEndian baseRules
+private abbrev dePredSig := DerivedPredSig.canonical Arch64 BigEndian baseRules
 private abbrev storeSig := StoreAux.StoreLibSig.canonical
-  Arch64 LittleEndian baseRules dePredSig
+  Arch64 BigEndian baseRules dePredSig
 private abbrev arraySig := ArrayLib.ArrayLibSig.canonical
-  Arch64 LittleEndian baseRules dePredSig storeSig
+  Arch64 BigEndian baseRules dePredSig storeSig
 private abbrev storeStringLit :=
-  StringLibSig.store_stringLit Arch64 LittleEndian baseRules dePredSig storeSig
+  StringLibSig.store_stringLit Arch64 BigEndian baseRules dePredSig storeSig
 
 abbrev front_end_type_value := DerivedPredSig.front_end_type_value
 
@@ -1322,7 +1326,7 @@ axiom GlobalStrings_split_existing : forall LitMap s,
       (GlobalStrings_missing LitMap [s]))
 
 def stringLibSig :
-    StringLibSig Arch64 LittleEndian baseRules dePredSig storeSig arraySig where
+    StringLibSig Arch64 BigEndian baseRules dePredSig storeSig arraySig where
   GlobalStrings := GlobalStrings
   GlobalStrings_missing := GlobalStrings_missing
   GlobalStrings_split := GlobalStrings_split
@@ -1343,7 +1347,7 @@ def CRules64 : AggregateRules :=
     Arch := Arch64
     Endian := BigEndian }
 
-/-- The former STS model remains available under Rocq's `naiver` name. -/
+/-- Concurrent rules with a shared function environment, matching Rocq's `naiver` modules. -/
 def naiver_C_Rules32 : AggregateRules :=
   { naive_CSL.toSeparationLogicSig with
     Arch := Arch32
@@ -1355,12 +1359,72 @@ def naiver_C_Rules64 : AggregateRules :=
     Endian := BigEndian }
 
 namespace naiver_C_Rules32
+
+-- Specialize the concurrent function-pointer API to the same STS as the
+-- aggregate rules. Its function semantics carry STS/token resources.
+export SimpleC.CoreLang.CTypes.SimpleCtypeNotations (
+  i8 i16 i32 i64 u8 u16 u32 u64 void cbool ptr array fn structType unionType enumType
+)
+
+abbrev ParamSig := @CSL.ParamSig STS_naive naive_CSL
+abbrev FuncSig := @CSL.FuncSig STS_naive naive_CSL
+abbrev RetType := @CSL.RetType STS_naive naive_CSL
+abbrev ParamTuple := @CSL.ParamTuple STS_naive naive_CSL
+abbrev resource := @CSL.resource STS_naive naive_CSL
+abbrev FunSem := @CSL.FunSem STS_naive naive_CSL
+abbrev FunEnv := @CSL.FunEnv STS_naive naive_CSL
+abbrev Spec := @CSL.Spec STS_naive naive_CSL
+abbrev HoareExpr_raw := @CSL.HoareExpr_raw STS_naive naive_CSL
+abbrev HoareExpr := @CSL.HoareExpr STS_naive naive_CSL
+abbrev HoareFun := @CSL.HoareFun STS_naive naive_CSL
+abbrev func_ptr_spec := @CSL.func_ptr_spec STS_naive naive_CSL
+abbrev func_ptr_hoare := @CSL.func_ptr_hoare STS_naive naive_CSL
+abbrev corable := @CSL.corable STS_naive naive_CSL
+abbrev Resource := naive_CSL.Resource
+abbrev func_ptr_spec_derivable1_Proper := @CSL.func_ptr_spec_derivable1_Proper STS_naive naive_CSL
+abbrev func_ptr_spec_mono := @CSL.func_ptr_spec_mono STS_naive naive_CSL
+abbrev func_ptr_spec_nonzero := @CSL.func_ptr_spec_nonzero STS_naive naive_CSL
+abbrev func_ptr_spec_nonzero' := @CSL.func_ptr_spec_nonzero' STS_naive naive_CSL
+abbrev HoareExpr_corable := @CSL.HoareExpr_corable STS_naive naive_CSL
+abbrev HoareFun_corable := @CSL.HoareFun_corable STS_naive naive_CSL
+abbrev func_ptr_spec_corable := @CSL.func_ptr_spec_corable STS_naive naive_CSL
+abbrev func_ptr_hoare_corable := @CSL.func_ptr_hoare_corable STS_naive naive_CSL
+abbrev HoareExpr_raw_mono := @CSL.HoareExpr_raw_mono STS_naive naive_CSL
+abbrev HoareExpr_mono := @CSL.HoareExpr_mono STS_naive naive_CSL
+abbrev HoareExpr_exists := @CSL.HoareExpr_exists STS_naive naive_CSL
+abbrev HoareExpr_forget_frame := @CSL.HoareExpr_forget_frame STS_naive naive_CSL
+abbrev frame_rule_sound := @CSL.frame_rule_sound STS_naive naive_CSL
+abbrev HoareFun_exists := @CSL.HoareFun_exists STS_naive naive_CSL
+abbrev resource_incl := @CSL.resource_incl STS_naive naive_CSL
+abbrev safety_mono := @CSL.safety_mono STS_naive naive_CSL
+abbrev frame_property := @CSL.frame_property STS_naive naive_CSL
+abbrev frame_properties := @CSL.frame_properties STS_naive naive_CSL
+abbrev funsem_frame_properties := @CSL.funsem_frame_properties STS_naive naive_CSL
+abbrev HoareExpr_raw_frame_rule := @CSL.HoareExpr_raw_frame_rule STS_naive naive_CSL
+abbrev HoareExpr_of_raw := @CSL.HoareExpr_of_raw STS_naive naive_CSL
+abbrev HoareFun_conseq := @CSL.HoareFun_conseq STS_naive naive_CSL
+abbrev HoareFun_ramification := @CSL.HoareFun_ramification STS_naive naive_CSL
+
 abbrev sts := STS_naive.sts
 abbrev at_states := naive_CSL.at_states
 abbrev has_tokens := naive_CSL.has_tokens
 end naiver_C_Rules32
 
 namespace naiver_C_Rules64
+-- Architecture only affects the aggregate data predicates, not this API.
+export naiver_C_Rules32 (
+  Resource
+  i8 i16 i32 i64 u8 u16 u32 u64 void cbool ptr array fn structType unionType enumType
+  ParamSig FuncSig RetType ParamTuple resource FunSem FunEnv Spec
+  HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare corable
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
+  HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
+  frame_rule_sound HoareFun_exists resource_incl safety_mono frame_property frame_properties
+  funsem_frame_properties HoareExpr_raw_frame_rule HoareExpr_of_raw
+  HoareFun_conseq HoareFun_ramification
+)
+
 abbrev sts := STS_naive.sts
 abbrev at_states := naive_CSL.at_states
 abbrev has_tokens := naive_CSL.has_tokens
@@ -1379,12 +1443,12 @@ def naive_C_Rules64 : AggregateRules :=
 def Snaive_C_Rules32 : AggregateRules :=
   { SimpleC.SL.FunAssertion.SL with
     Arch := Arch32
-    Endian := LittleEndian }
+    Endian := BigEndian }
 
 def Snaive_C_Rules64 : AggregateRules :=
   { SimpleC.SL.FunAssertion.SL with
     Arch := Arch64
-    Endian := LittleEndian }
+    Endian := BigEndian }
 
 namespace naive_C_Rules32
 abbrev sts := STS_naive.sts
@@ -1421,19 +1485,19 @@ theorem undef_store_ptr_align4_32 (x : Int) :
     CRules32.derivable1 (CRules32.undef_store_ptr x)
       (CRules32.store_align4_n 1) :=
   StoreAux.StoreLibSig.undef_store_ptr_align4
-    (Arch := Arch32) CRules32 x rfl
+    (Arch := Arch32) CRules32 x rfl (by decide)
 
 theorem store_ptr_align4_32 (x v : Int) :
     CRules32.derivable1 (CRules32.store_ptr x v)
       (CRules32.store_align4_n 1) :=
   StoreAux.StoreLibSig.store_ptr_align4
-    (Arch := Arch32) (Endian := CRules32.Endian) CRules32 x v rfl
+    (Arch := Arch32) (Endian := CRules32.Endian) CRules32 x v rfl (by decide)
 
 theorem store_ptr_store_uint_32 (x v : Int) :
     CRules32.derivable1 (CRules32.store_ptr x v)
       (CRules32.store_uint x v) :=
   StoreAux.StoreLibSig.store_ptr_store_uint
-    (Arch := Arch32) (Endian := CRules32.Endian) CRules32 x v rfl rfl
+    (Arch := Arch32) (Endian := CRules32.Endian) CRules32 x v rfl (by decide)
 
 end CRules32
 
@@ -1448,7 +1512,7 @@ theorem undef_store_ptr_undef_store_uint64_64 (x : Int) :
     CRules64.derivable1 (CRules64.undef_store_ptr x)
       (CRules64.undef_store_uint64 x) :=
   StoreAux.StoreLibSig.undef_store_ptr_undef_store_uint64
-    (Arch := Arch64) CRules64 x rfl
+    (Arch := Arch64) CRules64 x rfl (by decide)
 
 theorem undef_store_ptr_align4_64 (x : Int) :
     CRules64.derivable1 (CRules64.undef_store_ptr x)
@@ -1470,7 +1534,7 @@ theorem store_ptr_store_uint64_64 (x v : Int) :
     CRules64.derivable1 (CRules64.store_ptr x v)
       (CRules64.store_uint64 x v) :=
   StoreAux.StoreLibSig.store_ptr_store_uint64
-    (Arch := Arch64) (Endian := CRules64.Endian) CRules64 x v rfl rfl
+    (Arch := Arch64) (Endian := CRules64.Endian) CRules64 x v rfl (by decide)
 
 end CRules64
 
@@ -1485,19 +1549,19 @@ theorem undef_store_ptr_align4_32 (x : Int) :
     naive_C_Rules32.derivable1 (naive_C_Rules32.undef_store_ptr x)
       (naive_C_Rules32.store_align4_n 1) :=
   StoreAux.StoreLibSig.undef_store_ptr_align4
-    (Arch := Arch32) naive_C_Rules32 x rfl
+    (Arch := Arch32) naive_C_Rules32 x rfl (by decide)
 
 theorem store_ptr_align4_32 (x v : Int) :
     naive_C_Rules32.derivable1 (naive_C_Rules32.store_ptr x v)
       (naive_C_Rules32.store_align4_n 1) :=
   StoreAux.StoreLibSig.store_ptr_align4
-    (Arch := Arch32) (Endian := naive_C_Rules32.Endian) naive_C_Rules32 x v rfl
+    (Arch := Arch32) (Endian := naive_C_Rules32.Endian) naive_C_Rules32 x v rfl (by decide)
 
 theorem store_ptr_store_uint_32 (x v : Int) :
     naive_C_Rules32.derivable1 (naive_C_Rules32.store_ptr x v)
       (naive_C_Rules32.store_uint x v) :=
   StoreAux.StoreLibSig.store_ptr_store_uint
-    (Arch := Arch32) (Endian := naive_C_Rules32.Endian) naive_C_Rules32 x v rfl rfl
+    (Arch := Arch32) (Endian := naive_C_Rules32.Endian) naive_C_Rules32 x v rfl (by decide)
 
 end naive_C_Rules32
 
@@ -1512,7 +1576,7 @@ theorem undef_store_ptr_undef_store_uint64_64 (x : Int) :
     naive_C_Rules64.derivable1 (naive_C_Rules64.undef_store_ptr x)
       (naive_C_Rules64.undef_store_uint64 x) :=
   StoreAux.StoreLibSig.undef_store_ptr_undef_store_uint64
-    (Arch := Arch64) naive_C_Rules64 x rfl
+    (Arch := Arch64) naive_C_Rules64 x rfl (by decide)
 
 theorem undef_store_ptr_align4_64 (x : Int) :
     naive_C_Rules64.derivable1 (naive_C_Rules64.undef_store_ptr x)
@@ -1534,7 +1598,7 @@ theorem store_ptr_store_uint64_64 (x v : Int) :
     naive_C_Rules64.derivable1 (naive_C_Rules64.store_ptr x v)
       (naive_C_Rules64.store_uint64 x v) :=
   StoreAux.StoreLibSig.store_ptr_store_uint64
-    (Arch := Arch64) (Endian := naive_C_Rules64.Endian) naive_C_Rules64 x v rfl rfl
+    (Arch := Arch64) (Endian := naive_C_Rules64.Endian) naive_C_Rules64 x v rfl (by decide)
 
 end naive_C_Rules64
 
@@ -1549,19 +1613,19 @@ theorem undef_store_ptr_align4_32 (x : Int) :
     Snaive_C_Rules32.derivable1 (Snaive_C_Rules32.undef_store_ptr x)
       (Snaive_C_Rules32.store_align4_n 1) :=
   StoreAux.StoreLibSig.undef_store_ptr_align4
-    (Arch := Arch32) Snaive_C_Rules32 x rfl
+    (Arch := Arch32) Snaive_C_Rules32 x rfl (by decide)
 
 theorem store_ptr_align4_32 (x v : Int) :
     Snaive_C_Rules32.derivable1 (Snaive_C_Rules32.store_ptr x v)
       (Snaive_C_Rules32.store_align4_n 1) :=
   StoreAux.StoreLibSig.store_ptr_align4
-    (Arch := Arch32) (Endian := Snaive_C_Rules32.Endian) Snaive_C_Rules32 x v rfl
+    (Arch := Arch32) (Endian := Snaive_C_Rules32.Endian) Snaive_C_Rules32 x v rfl (by decide)
 
 theorem store_ptr_store_uint_32 (x v : Int) :
     Snaive_C_Rules32.derivable1 (Snaive_C_Rules32.store_ptr x v)
       (Snaive_C_Rules32.store_uint x v) :=
   StoreAux.StoreLibSig.store_ptr_store_uint
-    (Arch := Arch32) (Endian := Snaive_C_Rules32.Endian) Snaive_C_Rules32 x v rfl rfl
+    (Arch := Arch32) (Endian := Snaive_C_Rules32.Endian) Snaive_C_Rules32 x v rfl (by decide)
 
 end Snaive_C_Rules32
 
@@ -1576,7 +1640,7 @@ theorem undef_store_ptr_undef_store_uint64_64 (x : Int) :
     Snaive_C_Rules64.derivable1 (Snaive_C_Rules64.undef_store_ptr x)
       (Snaive_C_Rules64.undef_store_uint64 x) :=
   StoreAux.StoreLibSig.undef_store_ptr_undef_store_uint64
-    (Arch := Arch64) Snaive_C_Rules64 x rfl
+    (Arch := Arch64) Snaive_C_Rules64 x rfl (by decide)
 
 theorem undef_store_ptr_align4_64 (x : Int) :
     Snaive_C_Rules64.derivable1 (Snaive_C_Rules64.undef_store_ptr x)
@@ -1598,7 +1662,7 @@ theorem store_ptr_store_uint64_64 (x v : Int) :
     Snaive_C_Rules64.derivable1 (Snaive_C_Rules64.store_ptr x v)
       (Snaive_C_Rules64.store_uint64 x v) :=
   StoreAux.StoreLibSig.store_ptr_store_uint64
-    (Arch := Arch64) (Endian := Snaive_C_Rules64.Endian) Snaive_C_Rules64 x v rfl rfl
+    (Arch := Arch64) (Endian := Snaive_C_Rules64.Endian) Snaive_C_Rules64 x v rfl (by decide)
 
 end Snaive_C_Rules64
 
@@ -1629,7 +1693,7 @@ namespace naive_C_Rules
 export SimpleC.SL.FunAssertion (
   ParamSig FuncSig RetType ParamTuple FunSem FunEnv
   Spec HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare
-  func_ptr_spec_mono func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
   HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
   HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
   frame_rule_sound HoareFun_exists safety_mono frame_property frame_properties
@@ -1661,7 +1725,7 @@ namespace Snaive_C_Rules
 export SimpleC.SL.FunAssertion (
   ParamSig FuncSig RetType ParamTuple FunSem FunEnv
   Spec HoareExpr_raw HoareExpr HoareFun func_ptr_spec func_ptr_hoare
-  func_ptr_spec_mono func_ptr_spec_nonzero func_ptr_spec_nonzero'
+  func_ptr_spec_mono func_ptr_spec_derivable1_Proper func_ptr_spec_nonzero func_ptr_spec_nonzero'
   HoareExpr_corable HoareFun_corable func_ptr_spec_corable func_ptr_hoare_corable
   HoareExpr_raw_mono HoareExpr_mono HoareExpr_exists HoareExpr_forget_frame
   frame_rule_sound HoareFun_exists safety_mono frame_property frame_properties

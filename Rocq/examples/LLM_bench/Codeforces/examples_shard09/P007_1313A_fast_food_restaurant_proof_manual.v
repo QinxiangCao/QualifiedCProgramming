@@ -154,9 +154,9 @@ Proof.
       (fun k => SelectedByMask fam k) ltac:(lia)) as Hcard_bound.
     exact (proj2 Hcard_bound).
   }
-  Exists need_c_2 need_b_2 need_a_2.
+  Exists need_a need_b need_c.
   split_pure_spatial.
-  - cancel (IntArray.full (&("need")) 3 (need_a_2 :: need_b_2 :: need_c_2 :: nil)).
+  - cancel (IntArray.full (&("need")) 3 (need_a :: need_b :: need_c :: nil)).
   - split_pures; try (dump_pre_spatial; lia); try (dump_pre_spatial; assumption).
     dump_pre_spatial.
     apply family_to_selected_dish_zero_by_bits__dish_prefix_transitions.
@@ -186,11 +186,11 @@ Proof.
       destruct H as [-> | [-> | ->]]; reflexivity.
   }
   set (new := replace_Znth d
-    (Znth d (need_a_2 :: need_b_2 :: need_c_2 :: nil) 0 + 1)
-    (need_a_2 :: need_b_2 :: need_c_2 :: nil)).
-  Exists (Znth 2 new 0) (Znth 1 new 0) (Znth 0 new 0).
+    (Znth d (need_a :: need_b :: need_c :: nil) 0 + 1)
+    (need_a :: need_b :: need_c :: nil)).
+  Exists (Znth 0 new 0) (Znth 1 new 0) (Znth 2 new 0).
   assert (Hstep := selected_dish_step_true_by_bits__dish_prefix_transitions
-    fam s d cnt need_a_2 need_b_2 need_c_2 PreH13 ltac:(lia) PreH25 Hbit).
+    fam s d cnt need_a need_b need_c PreH13 ltac:(lia) PreH25 Hbit).
   fold new in Hstep.
   destruct (selected_dish_prefix_by_bits_bounds__dish_prefix_transitions
     fam s (d + 1) cnt (Znth 0 new 0) (Znth 1 new 0) (Znth 2 new 0)
@@ -212,9 +212,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists need_c_2 need_b_2 need_a_2.
+  Exists need_a need_b need_c.
   split_pure_spatial.
-  - cancel (IntArray.full (&("need")) 3 (need_a_2 :: need_b_2 :: need_c_2 :: nil)).
+  - cancel (IntArray.full (&("need")) 3 (need_a :: need_b :: need_c :: nil)).
   - split_pures; try (dump_pre_spatial; lia); try (dump_pre_spatial; assumption).
     dump_pre_spatial.
     apply selected_dish_step_false_by_bits__dish_prefix_transitions;
@@ -230,9 +230,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists need_c_2 need_b_2 need_a_2.
+  Exists need_a need_b need_c.
   split_pure_spatial.
-  - cancel (IntArray.full (&("need")) 3 (need_a_2 :: need_b_2 :: need_c_2 :: nil)).
+  - cancel (IntArray.full (&("need")) 3 (need_a :: need_b :: need_c :: nil)).
   - split_pures; try (dump_pre_spatial; lia); try (dump_pre_spatial; assumption).
     dump_pre_spatial.
     replace d with 3 in PreH25 by lia.
@@ -243,9 +243,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists need_c_2 need_b_2 need_a_2.
+  Exists need_a need_b need_c.
   split_pure_spatial.
-  - cancel (IntArray.full (&("need")) 3 (need_a_2 :: need_b_2 :: need_c_2 :: nil)).
+  - cancel (IntArray.full (&("need")) 3 (need_a :: need_b :: need_c :: nil)).
   - split_pures; try (dump_pre_spatial; lia); try (dump_pre_spatial; assumption).
     dump_pre_spatial.
     apply family_prefix_skip_unselected_by_bits__dish_prefix_transitions;
@@ -294,7 +294,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (s = 8) as Hs by lia.
   subst s.
-  change (need_c > c_pre) in PreH1.
+  change (need_c > c) in PreH1.
   unfold FamilyPrefixByBits in PreH26.
   destruct PreH26 as (_ & _ & _ & Hneed_c).
   eapply best_before_mask_by_bits_succ_keep_infeasible__best_before_mask_update.
@@ -317,7 +317,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (s = 8) as Hs by lia.
   subst s.
-  change (need_a > a_pre) in PreH1.
+  change (need_a > a) in PreH1.
   unfold FamilyPrefixByBits in PreH24.
   destruct PreH24 as (_ & Hneed_a & _ & _).
   eapply best_before_mask_by_bits_succ_keep_infeasible__best_before_mask_update.
@@ -340,7 +340,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (s = 8) as Hs by lia.
   subst s.
-  change (need_b > b_pre) in PreH1.
+  change (need_b > b) in PreH1.
   unfold FamilyPrefixByBits in PreH25.
   destruct PreH25 as (_ & _ & Hneed_b & _).
   eapply best_before_mask_by_bits_succ_keep_infeasible__best_before_mask_update.
@@ -387,7 +387,7 @@ Proof.
   assert (Hfam : fam = 128) by lia.
   rewrite Hfam in PreH12.
   apply (proj1 (best_before_mask_by_bits_128_spec__final_result
-    a_pre b_pre c_pre best PreH2 PreH4 PreH6)).
+    a b c best PreH2 PreH4 PreH6)).
   exact PreH12.
 Qed.
 

@@ -18,7 +18,7 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 (*----- Function glibc_slist_clean_free -----*)
 
 Definition glibc_slist_clean_free_safety_wit_1 :=
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH1 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   ((( &( "next" ) )) # Ptr  |->_)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (sll x l1 )
@@ -29,102 +29,102 @@ forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH
 
 Definition glibc_slist_clean_free_entail_wit_1 :=
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (unit -> (unit -> Prop))) (x_pre: Z) (PreH1 : (safeExec ATrue (glibc_slist_clean_free_M (l1_low_level_spec)) X_low_level_spec )),
-  (sll x_pre l1_low_level_spec )
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : ((@safeExec unit unit) (@ATrue unit) (glibc_slist_clean_free_M (l1)) X )),
+  (sll x l1 )
 |--
-  EX (l1: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec ) ”
-  &&  (sll x_pre l1 )
+  EX (l1_2: (@list Z)) ,
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1_2))) (glibc_slist_clean_free_M_loop_end)) X ) ”
+  &&  (sll x l1_2 )
 ) \/
 (
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (unit -> (unit -> Prop))) (PreH1 : (safeExec ATrue (glibc_slist_clean_free_M (l1_low_level_spec)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z))  (PreH1 : ((@safeExec unit unit) (@ATrue unit) (glibc_slist_clean_free_M (l1)) X )),
   TT && emp 
 |--
-  “ (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1_low_level_spec))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec ) ”
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_free_entail_wit_1_split_goal_1 :=
-forall (l1_low_level_spec: (@list Z)) (X_low_level_spec: (unit -> (unit -> Prop))) (PreH1 : (safeExec ATrue (glibc_slist_clean_free_M (l1_low_level_spec)) X_low_level_spec )),
-  (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1_low_level_spec))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z))  (PreH1 : ((@safeExec unit unit) (@ATrue unit) (glibc_slist_clean_free_M (l1)) X )),
+  ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )
 .
 
 Definition glibc_slist_clean_free_entail_wit_2 :=
 (
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1_2: (@list Z)) (x_2: Z) (l0: (@list Z)) (y: Z) (PreH1 : (l1_2 = (cons (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1_2))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (x_2: Z) (l0: (@list Z)) (y: Z)  (PreH1 : (l1 = ((@cons Z) (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   (sll y l0 )
   **  ((( &( "next" ) )) # Ptr  |-> y)
 |--
-  EX (l1: (@list Z)),
-  “ (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec ) ”
+  EX (l1_2: (@list Z)) ,
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1_2))) (glibc_slist_clean_free_M_loop_end)) X ) ”
   &&  ((( &( "next" ) )) # Ptr  |->_)
-  **  (sll y l1 )
+  **  (sll y l1_2 )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1_2: (@list Z)) (x_2: Z) (l0: (@list Z)) (PreH1 : (l1_2 = (cons (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1_2))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (x_2: Z) (l0: (@list Z))  (PreH1 : (l1 = ((@cons Z) (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   TT && emp 
 |--
-  “ (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l0))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec ) ”
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l0))) (glibc_slist_clean_free_M_loop_end)) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_free_entail_wit_2_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1_2: (@list Z)) (x_2: Z) (l0: (@list Z)) (PreH1 : (l1_2 = (cons (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1_2))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
-  (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l0))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (x_2: Z) (l0: (@list Z))  (PreH1 : (l1 = ((@cons Z) (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
+  ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l0))) (glibc_slist_clean_free_M_loop_end)) X )
 .
 
 Definition glibc_slist_clean_free_return_wit_1 :=
 (
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH1 : (x = 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (x = 0)) (PreH2 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   (sll x l1 )
 |--
-  “ (safeExec ATrue (return (tt)) X_low_level_spec ) ”
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ unit) (tt)) X ) ”
   &&  emp
 ) \/
 (
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH1 : (x = 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (x = 0)) (PreH2 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   (sll x l1 )
 |--
-  “ (safeExec ATrue (return (tt)) X_low_level_spec ) ”
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ unit) (tt)) X ) ”
   &&  emp
 ).
 
 Definition glibc_slist_clean_free_return_wit_1_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH1 : (x = 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (x = 0)) (PreH2 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   (sll x l1 )
 |--
-  “ (safeExec ATrue (return (tt)) X_low_level_spec ) ”
+  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ unit) (tt)) X ) ”
 .
 
 Definition glibc_slist_clean_free_return_wit_1_split_goal_spatial :=
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH1 : (x = 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (x = 0)) (PreH2 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   (sll x l1 )
 |--
   TT && emp 
 .
 
 Definition glibc_slist_clean_free_partial_solve_wit_1 :=
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (PreH1 : (x <> 0)) (PreH2 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z)  (PreH1 : (x <> 0)) (PreH2 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   (sll x l1 )
 |--
-  EX (x_2: Z) (l0: (@list Z)) (y: Z),
-  “ (l1 = (cons (x_2) (l0))) ”
+  EX (x_2: Z)  (l0: (@list Z))  (y: Z) ,
+  “ (l1 = ((@cons Z) (x_2) (l0))) ”
   &&  “ (x <> 0) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec ) ”
+  &&  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X ) ”
   &&  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y l0 )
   **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
 .
 
 Definition glibc_slist_clean_free_partial_solve_wit_2 :=
-forall (X_low_level_spec: (unit -> (unit -> Prop))) (x: Z) (l1: (@list Z)) (x_2: Z) (l0: (@list Z)) (y: Z) (PreH1 : (l1 = (cons (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec )),
+forall (X: (unit -> (unit -> Prop))) (l1: (@list Z)) (x: Z) (x_2: Z) (l0: (@list Z)) (y: Z)  (PreH1 : (l1 = ((@cons Z) (x_2) (l0)))) (PreH2 : (x <> 0)) (PreH3 : ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X )),
   ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y l0 )
   **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
 |--
-  “ (l1 = (cons (x_2) (l0))) ”
+  “ (l1 = ((@cons Z) (x_2) (l0))) ”
   &&  “ (x <> 0) ”
-  &&  “ (safeExec ATrue (bind ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X_low_level_spec ) ”
+  &&  “ ((@safeExec unit unit) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit unit) ((glibc_slist_clean_free_M_loop (l1))) (glibc_slist_clean_free_M_loop_end)) X ) ”
   &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (sll y l0 )
@@ -138,11 +138,11 @@ Definition glibc_slist_clean_free_low_level_spec : Spec glibc_slist_clean_free_s
 ALL (X: (unit -> (unit -> Prop))),
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"], void)%ctype
-  (fun x_pre =>
-  (“ (safeExec ATrue (glibc_slist_clean_free_M (l1)) X ) ”
-  &&  (sll x_pre l1 )))
-  (fun x_pre (_retval : unit) =>
-  (“ (safeExec ATrue (return (tt)) X ) ”
+  (fun x =>
+  (“ ((@safeExec unit unit) (@ATrue unit) (glibc_slist_clean_free_M (l1)) X ) ”
+  &&  (sll x l1 )))
+  (fun x (_ : unit) =>
+  (“ ((@safeExec unit unit) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ unit) (tt)) X ) ”
   &&  emp))
   F.
 
@@ -150,9 +150,9 @@ Definition glibc_slist_clean_free_high_level_spec : Spec glibc_slist_clean_free_
   fun F =>
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"], void)%ctype
-  (fun x_pre =>
-  ((sll x_pre l1 )))
-  (fun x_pre (_retval : unit) =>
+  (fun x =>
+  ((sll x l1 )))
+  (fun x (_ : unit) =>
   (TT && emp ))
   F.
 
@@ -163,23 +163,23 @@ ALL (cont: (unit -> (@ MonadErr.M  unit B))),
 ALL (X: (B -> (unit -> Prop))),
 ALL (l1: (@list Z)),
 HoareFun ([ * struct "list"], void)%ctype
-  (fun x_pre =>
-  (“ (safeExec ATrue (bind ((glibc_slist_clean_free_M (l1))) (cont)) X ) ”
-  &&  (sll x_pre l1 )))
-  (fun x_pre (_retval : unit) =>
-  (“ (safeExec ATrue (bind ((return (tt))) (cont)) X ) ”
+  (fun x =>
+  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit B) ((glibc_slist_clean_free_M (l1))) (cont)) X ) ”
+  &&  (sll x l1 )))
+  (fun x (_ : unit) =>
+  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ unit B) (((@Monad.ret ( MonadErr.M  unit) _ unit) (tt))) (cont)) X ) ”
   &&  emp))
   F.
 
 Definition glibc_slist_clean_free_low_level_spec_entail_high_level_spec :=
-forall (x_pre: Z) (l1_high_level_spec: (@list Z)),
-  ((sll x_pre l1_high_level_spec ))
+forall (l1: (@list Z)) (x: Z) ,
+  ((sll x l1 ))
 |--
-EX (X_low_level_spec: (unit -> (unit -> Prop)))(l1_low_level_spec: (@list Z)),
-  (“ (safeExec ATrue (glibc_slist_clean_free_M (l1_low_level_spec)) X_low_level_spec ) ”
-  &&  (sll x_pre l1_low_level_spec ))
+EX (X: (unit -> (unit -> Prop))) (l1_2: (@list Z)) ,
+  (“ ((@safeExec unit unit) (@ATrue unit) (glibc_slist_clean_free_M (l1_2)) X ) ”
+  &&  (sll x l1_2 ))
   **
-  (  (“ (safeExec ATrue (return (tt)) X_low_level_spec ) ”
+  (  (“ ((@safeExec unit unit) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ unit) (tt)) X ) ”
   &&  emp)
   -*
   (TT && emp ))

@@ -200,12 +200,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (triangle_prefix_step__prefix_transition
-      A_pre B_pre C_pre D_pre s total
+      A B C D s total
       ltac:(split; lia) ltac:(lia) ltac:(lia)
       ltac:(split; lia) PreH18) as Hstep.
   replace
-    (total + ((xhi - xlo + 1) * (zhi - C_pre + 1)))
-    with (total + TriangleContribution A_pre B_pre C_pre D_pre s).
+    (total + ((xhi - xlo + 1) * (zhi - C + 1)))
+    with (total + TriangleContribution A B C D s).
   - exact Hstep.
   - unfold TriangleContribution.
     rewrite <- PreH11, <- PreH12, <- PreH17.
@@ -239,22 +239,22 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (triangle_prefix_step__prefix_transition
-      A_pre B_pre C_pre D_pre s total
+      A B C D s total
       ltac:(split; lia) ltac:(lia) ltac:(lia)
       ltac:(split; lia) PreH18) as Hstep.
-  assert (Hslt : s - 1 < C_pre).
+  assert (Hslt : s - 1 < C).
   {
-    destruct (Z_le_gt_dec D_pre (s - 1)) as [Hle | Hgt].
+    destruct (Z_le_gt_dec D (s - 1)) as [Hle | Hgt].
     - rewrite Z.min_l in PreH17 by lia. lia.
     - rewrite Z.min_r in PreH17 by lia. lia.
   }
   replace total with
-    (total + TriangleContribution A_pre B_pre C_pre D_pre s).
+    (total + TriangleContribution A B C D s).
   - exact Hstep.
   - unfold TriangleContribution.
-    replace (Z.max 0 (Z.min D_pre (s - 1) - C_pre + 1)) with 0.
+    replace (Z.max 0 (Z.min D (s - 1) - C + 1)) with 0.
     2: { symmetry. apply Z.max_l.
-         pose proof (Z.le_min_r D_pre (s - 1)); lia. }
+         pose proof (Z.le_min_r D (s - 1)); lia. }
     ring.
 Qed.
 

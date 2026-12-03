@@ -692,7 +692,7 @@ theorem Ztestbits_signed_high_ge (x n m : Int)
         rw [Zbits.Ztestbit_neg_two_p n j h.1 (by omega)]
         simp [show j < n by omega]
 
-theorem Ztestbits_signed_high (x n m : Int) (h : 0 <= n ∧ n <= m) :
+theorem Ztestbits_signed_high_geb (x n m : Int) (h : 0 <= n ∧ n <= m) :
     Z.testbit (signed_last_nbits x n) m =
       decide (Z.pow 2 (n - 1) <= Z.modulo x (Z.pow 2 n)) := by
   by_cases hge : Z.pow 2 (n - 1) <= Z.modulo x (Z.pow 2 n)
@@ -700,6 +700,42 @@ theorem Ztestbits_signed_high (x n m : Int) (h : 0 <= n ∧ n <= m) :
     simp [hge]
   · rw [Ztestbits_signed_high_lt x n m h (by omega)]
     simp [hge]
+
+private theorem testbit_bounded_sign (v k : Int) (hk : 0 ≤ k)
+    (hv : 0 ≤ v ∧ v < 2 * Z.pow 2 k) :
+    Z.testbit v k = decide (Z.pow 2 k ≤ v) := by
+  cases k with
+  | negSucc k => omega
+  | ofNat k =>
+    cases v with
+    | negSucc v => omega
+    | ofNat v =>
+      simp only [Z.testbit, Z.pow] at *
+      have hp : (2 : Int) ^ k = Int.ofNat (2 ^ k) := (Int.natCast_pow 2 k).symm
+      simp only [hp] at hv ⊢
+      have hv' : v < 2 * 2 ^ k := Int.ofNat_lt.mp (by
+        simpa only [Int.natCast_mul] using hv.2)
+      simp only [Int.ofNat_eq_coe, Int.ofNat_le]
+      by_cases h : v < 2 ^ k
+      · rw [Nat.testBit_lt_two_pow h]
+        simp [Nat.not_le_of_lt h]
+      · have he : v = 2 ^ k + (v - 2 ^ k) := by omega
+        have hl : v - 2 ^ k < 2 ^ k := by omega
+        have hb : v.testBit k = true := calc
+          v.testBit k = (2 ^ k + (v - 2 ^ k)).testBit k := congrArg (fun a => a.testBit k) he
+          _ = true := by rw [Nat.testBit_two_pow_add_eq, Nat.testBit_lt_two_pow hl]; rfl
+        simp [hb, Nat.le_of_not_lt h]
+
+theorem Ztestbits_signed_high (x n m : Int) (h : 0 < n ∧ n ≤ m) :
+    Z.testbit (signed_last_nbits x n) m = Z.testbit x (n - 1) := by
+  rw [Ztestbits_signed_high_geb x n m ⟨by omega, h.2⟩]
+  rw [← Z.mod_pow2_bits_low x n (n - 1) (by omega)]
+  symm
+  apply testbit_bounded_sign _ _ (by omega)
+  have hr : 0 ≤ Z.modulo x (Z.pow 2 n) ∧ Z.modulo x (Z.pow 2 n) < Z.pow 2 n :=
+    ⟨Int.fmod_nonneg_of_pos x (pow_two_pos n (by omega)),
+     Int.fmod_lt_of_pos x (pow_two_pos n (by omega))⟩
+  exact ⟨hr.1, by simpa only [pow_two_pred n h.1] using hr.2⟩
 
 theorem unsigned_last_nbits_land_distr (x y n : Int) (hn : 0 <= n) :
     unsigned_last_nbits (Z.land x y) n =
@@ -756,6 +792,67 @@ theorem unsigned_last_nbits_lxor_distr (x y n : Int) (hn : 0 <= n) :
       Ztestbits_unsigned_high _ _ _ ⟨hn, by omega⟩,
       Ztestbits_unsigned_high _ _ _ ⟨hn, by omega⟩]
     simp
+
+theorem signed_last_nbits_land_distr (x y n : Int) (hn : 0 ≤ n) :
+    signed_last_nbits (Z.land x y) n =
+      Z.land (signed_last_nbits x n) (signed_last_nbits y n) := by
+  by_cases hz : n = 0
+  · subst n
+    simp [signed_last_nbits, Z.pow, Z.modulo, Z.land]
+    rfl
+  · have hn : 0 < n := by omega
+    apply Z.bits_inj'
+    intro i hi
+    rw [Z.land_spec]
+    by_cases hin : i < n
+    · rw [Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+        Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+        Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩, Z.land_spec]
+    · rw [Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+        Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+        Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩, Z.land_spec]
+
+theorem signed_last_nbits_lor_distr (x y n : Int) (hn : n > 0) :
+    signed_last_nbits (Z.lor x y) n =
+      Z.lor (signed_last_nbits x n) (signed_last_nbits y n) := by
+  apply Z.bits_inj'
+  intro i hi
+  rw [Z.lor_spec]
+  by_cases hin : i < n
+  · rw [Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+      Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+      Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩, Z.lor_spec]
+  · rw [Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+      Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+      Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩, Z.lor_spec]
+
+theorem signed_last_nbits_ldiff_distr (x y n : Int) (hn : n > 0) :
+    signed_last_nbits (Z.ldiff x y) n =
+      Z.ldiff (signed_last_nbits x n) (signed_last_nbits y n) := by
+  apply Z.bits_inj'
+  intro i hi
+  rw [Z.ldiff_spec]
+  by_cases hin : i < n
+  · rw [Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+      Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+      Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩, Z.ldiff_spec]
+  · rw [Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+      Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+      Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩, Z.ldiff_spec]
+
+theorem signed_last_nbits_lxor_distr (x y n : Int) (hn : n > 0) :
+    signed_last_nbits (Z.lxor x y) n =
+      Z.lxor (signed_last_nbits x n) (signed_last_nbits y n) := by
+  apply Z.bits_inj'
+  intro i hi
+  rw [Z.lxor_spec]
+  by_cases hin : i < n
+  · rw [Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+      Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩,
+      Ztestbits_signed_eq _ _ _ ⟨hi, hin⟩, Z.lxor_spec]
+  · rw [Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+      Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩,
+      Ztestbits_signed_high _ _ _ ⟨hn, by omega⟩, Z.lxor_spec]
 
 private theorem testbit_high_of_range {x n i : Int}
     (hn : 0 <= n) (hx : 0 <= x ∧ x < Z.pow 2 n) (hi : n <= i) :

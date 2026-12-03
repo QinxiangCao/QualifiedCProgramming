@@ -27,13 +27,7 @@ Proof. Admitted.
 Lemma proof_of_glibc_slist_clean_copy_partial_solve_wit_1 : glibc_slist_clean_copy_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_glibc_slist_clean_copy_partial_solve_wit_2_pure : glibc_slist_clean_copy_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_glibc_slist_clean_copy_partial_solve_wit_2 : glibc_slist_clean_copy_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_glibc_slist_clean_copy_partial_solve_wit_3_pure : glibc_slist_clean_copy_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_glibc_slist_clean_copy_partial_solve_wit_3 : glibc_slist_clean_copy_partial_solve_wit_3.

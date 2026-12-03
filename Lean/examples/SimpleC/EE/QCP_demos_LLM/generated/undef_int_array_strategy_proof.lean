@@ -17,13 +17,16 @@ open scoped SimpleC.SL.SAC
 
 local instance undef_int_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
+private noncomputable abbrev proofRules : AggregateRules :=
+  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+
 
 theorem undef_int_array_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy1 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy1
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_full_split_to_undef_missing_i p i n (by omega))
+  sep_apply (proofRules.IntArray.undef_full_split_to_undef_missing_i p i n (by omega))
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!; try exact fun _ h => h)
 
   all_goals (try exact fun _ h => h)
@@ -33,7 +36,7 @@ theorem undef_int_array_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pre_process_default
   pureIntros
   subst_vars
-  refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (naive_C_Rules.IntArray.undef_missing_i_merge_to_undef_full p i n (by omega))
+  refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (proofRules.IntArray.undef_missing_i_merge_to_undef_full p i n (by omega))
   entailer!
   all_goals (try assumption; try exact fun _ h => h)
 
@@ -42,8 +45,8 @@ theorem undef_int_array_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_seg_split_to_undef_missing_i p x x y (by omega))
-  sep_apply (naive_C_Rules.IntArray.undef_missing_i_to_undef_seg_head p x y (by omega))
+  sep_apply (proofRules.IntArray.undef_seg_split_to_undef_missing_i p x x y (by omega))
+  sep_apply (proofRules.IntArray.undef_missing_i_to_undef_seg_head p x y (by omega))
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!; try exact fun _ h => h)
 
   all_goals (try exact fun _ h => h)
@@ -53,7 +56,7 @@ theorem undef_int_array_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_seg_split_to_undef_missing_i p x i y (by omega))
+  sep_apply (proofRules.IntArray.undef_seg_split_to_undef_missing_i p x i y (by omega))
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem undef_int_array_strategy5_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy5 := by
@@ -61,7 +64,7 @@ theorem undef_int_array_strategy5_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pre_process_default
   pureIntros
   subst_vars
-  refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (naive_C_Rules.IntArray.undef_missing_i_merge_to_undef_seg p x i y (by omega))
+  refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (proofRules.IntArray.undef_missing_i_merge_to_undef_seg p x i y (by omega))
   entailer!
 
 theorem undef_int_array_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy6 := by
@@ -69,7 +72,7 @@ theorem undef_int_array_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_seg p x y z (by omega))
+  sep_apply (proofRules.IntArray.undef_seg_merge_to_undef_seg p x y z (by omega))
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!; try exact fun _ h => h)
 
   all_goals (try exact fun _ h => h)
@@ -79,7 +82,7 @@ theorem undef_int_array_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_seg_split_to_undef_seg p x y z (by omega))
+  sep_apply (proofRules.IntArray.undef_seg_split_to_undef_seg p x y z (by omega))
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!; try exact fun _ h => h)
 
   all_goals (try exact fun _ h => h)
@@ -90,14 +93,14 @@ theorem undef_int_array_strategy8_correctness : SimpleC.EE.QCP_demos_LLM.generat
   pureIntros
   subst_vars
   all_goals (try cancel; try entailer!)
-  exact (naive_C_Rules.IntArray.undef_seg_empty _ _).2
+  exact (proofRules.IntArray.undef_seg_empty _ _).2
 
 theorem undef_int_array_strategy9_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy9 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy9
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg p n)
+  sep_apply (proofRules.IntArray.undef_full_to_undef_seg p n)
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!; try exact fun _ h => h)
 
   all_goals (try exact fun _ h => h)
@@ -108,14 +111,14 @@ theorem undef_int_array_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.genera
   pureIntros
   subst_vars
   all_goals (try cancel; try entailer!)
-  all_goals exact (naive_C_Rules.IntArray.undef_full_empty _).2
+  all_goals exact (proofRules.IntArray.undef_full_empty _).2
 
 theorem undef_int_array_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy11 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy11
   pre_process_default
   pureIntros
   subst_vars
-  rel_rw [naive_C_Rules.IntArray.undef_seg_empty]
+  rel_rw [proofRules.IntArray.undef_seg_empty]
   all_goals (try cancel; wand_elim; pureIntros; subst_vars; try cancel; try entailer!; try exact fun _ h => h)
 
   all_goals (try exact fun _ h => h)
@@ -132,7 +135,7 @@ theorem undef_int_array_strategy13_correctness : SimpleC.EE.QCP_demos_LLM.genera
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_missing_i_to_undef_seg_head p x y (by omega))
+  sep_apply (proofRules.IntArray.undef_missing_i_to_undef_seg_head p x y (by omega))
   entailer!
 
 theorem undef_int_array_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy14 := by
@@ -141,7 +144,7 @@ theorem undef_int_array_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.genera
   pureIntros
   have hi : i = y - 1 := by omega
   subst i
-  sep_apply (naive_C_Rules.IntArray.undef_missing_i_to_undef_seg_tail p x y (by omega))
+  sep_apply (proofRules.IntArray.undef_missing_i_to_undef_seg_tail p x y (by omega))
   entailer!
 
 theorem undef_int_array_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy15 := by
@@ -149,13 +152,12 @@ theorem undef_int_array_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.genera
   pre_process_default
   pureIntros
   subst_vars
-  sep_apply (naive_C_Rules.IntArray.undef_full_split_to_undef_missing_i p 0 n (by omega))
-  sep_apply (naive_C_Rules.IntArray.undef_missing_i_to_undef_seg_head p 0 n (by omega))
+  sep_apply (proofRules.IntArray.undef_full_split_to_undef_missing_i p 0 n (by omega))
+  sep_apply (proofRules.IntArray.undef_missing_i_to_undef_seg_head p 0 n (by omega))
   simp only [Int.zero_mul, Int.add_zero, Int.zero_add]
   cancel
   wand_elim
   pureIntros
-  unfold store_4byte_noninit
   all_goals (try cancel; try entailer!; try exact fun _ h => ⟨by assumption, h⟩)
 
 theorem undef_int_array_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy16 := by

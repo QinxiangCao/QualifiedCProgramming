@@ -71,6 +71,23 @@ class FalseDefinition_Neg_True (L : Language.{u}) [TrueLanguage L]
   negp_truep2falsep :
     FF = (~~ TT)
 
+theorem IffDefinitionAndImp2IffDeduction {L : Language.{u}}
+    [MinimumLanguage L] [AndLanguage L] [IffLanguage L] [GammaD1 : Derivable1 L]
+    [IffDefinition_And_Imp L] [BasicDeduction L GammaD1]
+    [ImpAndAdjointDeduction L GammaD1] [AndDeduction L GammaD1] :
+    IffDeduction L GammaD1 := by
+  constructor
+  · intro x y
+    rw [IffDefinition_And_Imp.andp_impp2iffp]
+    exact (ImpAndAdjointDeduction.derivable1s_impp_andp_adjoint _ _ _).mpr
+      (derivable1_refl _)
+  · intro x y
+    rw [IffDefinition_And_Imp.andp_impp2iffp]
+    exact AndDeduction.derivable1_andp_elim1 _ _
+  · intro x y
+    rw [IffDefinition_And_Imp.andp_impp2iffp]
+    exact AndDeduction.derivable1_andp_elim2 _ _
+
 def OrNeg2And {L : Language.{u}} [OrLanguage L] [NegLanguage L] :
     AndLanguage L where
   andp := fun x y => ~~ ((~~ x) || (~~ y))

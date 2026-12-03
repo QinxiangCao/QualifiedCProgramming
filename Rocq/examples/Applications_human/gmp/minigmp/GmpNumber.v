@@ -75,7 +75,7 @@ Proof.
   change INT_MAX with 2147483647.
   normalize; try cancel; try dump_pre_spatial; try lia.
 Qed.
-  
+
 Lemma uint_array_full_align4 : forall ptr size data,
   UIntArray.full ptr size data |-- store_align4_n size.
 Proof.
@@ -89,7 +89,7 @@ Qed.
 Definition Prod2 {A B} (a : A) (b : B) := (a , b).
 
 Section Internal.
-  
+
 Variable Base : Z.
 Variable Base_pos: 0 < Base.
 
@@ -115,9 +115,9 @@ Definition mpd_store_Z_compact (ptr: addr) (n size: Z): Assertion :=
     “ list_to_Z data = n /\ last data 1 >= 1 /\ list_within_bound data ” && “ size = Zlength data ” && mpd_store_list ptr data.
 
 Definition is_compact_Z (n: Z) (size: Z) : Prop :=
-exists data, 
+exists data,
   list_to_Z data = n /\
-  Zlength data = size /\ 
+  Zlength data = size /\
   list_within_bound data /\
   last data 1 >= 1.
 
@@ -189,7 +189,7 @@ Proof.
   rewrite Hright.
   rewrite sum_Z_range_factor_l.
   ring.
-Qed. 
+Qed.
 
 Lemma list_to_Z_zeros : forall m,
   list_to_Z (zeros m) = 0.
@@ -290,7 +290,7 @@ Lemma list_within_bound_sublist : forall (l: list Z) (lo hi: Z),
   list_within_bound (sublist lo hi l).
 Proof.
   intros.
-  generalize dependent lo. 
+  generalize dependent lo.
   generalize dependent hi.
   revert H1.
   induction l; intros.
@@ -300,18 +300,18 @@ Proof.
   - destruct (Z.eq_dec hi lo).
     + subst. rewrite Zsublist_nil ; try lia.
       simpl. tauto.
-    + simpl in H1. 
+    + simpl in H1.
       destruct (Z.eq_dec lo 0).
-      * subst lo. 
+      * subst lo.
         rewrite sublist_cons1 ; try lia.
         rewrite Zlength_cons in H0.
-        split ; try tauto. 
+        split ; try tauto.
         apply IHl ; try tauto ; try lia.
       * rewrite sublist_cons2 ; try lia.
         rewrite Zlength_cons in H0.
-        apply IHl ; try tauto ; try lia.  
+        apply IHl ; try tauto ; try lia.
 Qed.
-    
+
 
 Lemma __list_within_bound_split_r: forall (l1: list Z) (a: Z),
   list_within_bound (l1 ++ [a]) ->
@@ -387,13 +387,13 @@ Proof.
     assert (list_to_Z l = 0) by nia.
     rewrite IHl at 1 ; try tauto.
     subst a.
-    rewrite Zlength_cons. 
+    rewrite Zlength_cons.
     unfold zeros.
-    pose proof (Zlength_nonneg l). 
+    pose proof (Zlength_nonneg l).
     replace (Z.to_nat (Z.succ (Zlength l))) with (S (Z.to_nat (Zlength l))) ; try lia.
     reflexivity.
 Qed.
-    
+
 
 Lemma list_to_Z_reverse_injection: forall l1 l2,
   list_to_Z l1 = list_to_Z l2 -> list_within_bound l1 ->
@@ -405,7 +405,7 @@ Proof.
   - rewrite list_to_Z_nil in H.
     symmetry in H.
     apply list_to_Z_zero in H ; try auto.
-    exists (Zlength l2), 0. 
+    exists (Zlength l2), 0.
     rewrite <- H.
     unfold zeros. simpl. rewrite app_nil_r.
     repeat split ; try lia.
@@ -421,7 +421,7 @@ Proof.
       apply list_to_Z_zero in H5 ; try auto.
       exists 0, (Zlength l1 + 1).
       subst.
-      pose proof (Zlength_nonneg l1). 
+      pose proof (Zlength_nonneg l1).
       repeat split ; try lia.
       unfold zeros.
       simpl.
@@ -429,7 +429,7 @@ Proof.
       replace (Z.to_nat (Zlength l1 + 1)) with (S (Z.to_nat (Zlength l1))) ; try lia.
       simpl. rewrite H5 at 1. unfold zeros. reflexivity.
     + rewrite list_to_Z_cons in H.
-      destruct H1. 
+      destruct H1.
       assert (a = z).
       {
         assert (Heq_canon : list_to_Z l1 * Base + a = list_to_Z l2 * Base + z) by nia.
@@ -447,10 +447,10 @@ Proof.
       assert (list_to_Z l1 = list_to_Z l2) by nia.
       specialize (IHl1 _ H6 H2 H4).
       destruct IHl1 as [n [m ?]].
-      exists n, m. 
-      subst a. simpl. 
+      exists n, m.
+      subst a. simpl.
       destruct H7 as [? [ ? ?]].
-      rewrite H8. 
+      rewrite H8.
       repeat split ; try lia.
 Qed.
 
@@ -650,7 +650,7 @@ Proof.
     pose proof (@app_removelast_last Z (z :: l1) 1 ltac:(congruence)).
     pose proof (list_to_Z_split (removelast (z :: l1)) ([last (z :: l1) 1])%list).
     rewrite Aux.Zlength_removelast in H3 ; try congruence.
-    rewrite Zlength_cons in *. 
+    rewrite Zlength_cons in *.
     replace (Z.succ (Zlength l1) - 1) with (Zlength l1) in * by lia.
     rewrite H2 in H.
     specialize (H3 H).
@@ -665,7 +665,7 @@ Proof.
 Qed.
 
 Lemma list_to_Z_nth: forall (l: list Z) (n: Z) (i: Z),
-  0 <= i < Zlength l -> list_within_bound l -> 
+  0 <= i < Zlength l -> list_within_bound l ->
   Znth i l 0 = (list_to_Z l / (Base ^ i)) mod Base.
 Proof.
   intros l n i Hi Hbound.
@@ -914,7 +914,7 @@ Proof.
       (* 现在目标是 Base ^ Z.of_nat size <= n *)
       (* 从 H0: Base ^ (Z.of_nat (S size) - 1) <= n *)
       replace (Z.of_nat (S size) - 1) with (Z.of_nat size) in H0 by lia.
-      exact H0. 
+      exact H0.
   }
   pose proof H1 Hcond1 Hcond2.
   destruct size.
@@ -930,7 +930,7 @@ Proof.
       }
       destruct (Z_to_list (n / Base) size').
       -- contradiction.
-      -- lia. 
+      -- lia.
 Qed.
 
 (* Simpler lemma: if we know the exact bounds, the compact representation exists *)
@@ -1119,7 +1119,7 @@ Record bigint_ent: Type := {
 
 Definition store_Z (x: addr) (n: Z): Assertion :=
   EX (ptr: addr) (size cap: Z),
-    “ Zabs size <= cap ” && 
+    “ Zabs size <= cap ” &&
     “ same_sign n size ” && mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs size) ** UIntArray.undef_seg ptr (Z.abs size) cap **
     &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
     &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
@@ -1168,7 +1168,7 @@ Definition store_Z_read0 (x: addr) (n: Z): Assertion :=
 
 Definition store_Z_remain_size (x: addr) (n: Z) (real_size: Z): Assertion :=
   EX (ptr: addr) (old_size cap: Z),
-    “ Zabs real_size <= cap ” && 
+    “ Zabs real_size <= cap ” &&
     “ same_sign n real_size ” && mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs real_size) ** UIntArray.undef_seg ptr (Z.abs real_size) cap **
     &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
     &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
@@ -1187,7 +1187,7 @@ Definition store_Z_with_old_size (x: addr) (old_n n real_size: Z): Assertion :=
     &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Lemma mpd_store_Z_bound: forall ptr n size,
-  mpd_store_Z UINT_MOD ptr n size |-- 
+  mpd_store_Z UINT_MOD ptr n size |--
   “ 0 <= n < UINT_MOD ^ size ”.
 Proof.
   intros.
@@ -1198,7 +1198,7 @@ Proof.
   pose proof H1 ltac:(lia) as H1.
   pose proof H1 data as H1. destruct H.
   pose proof H1 H2 as H1.
-  subst. 
+  subst.
   normalize; try cancel; try dump_pre_spatial; try lia.
   unfold UINT_MOD; exact H1.
 Qed.
@@ -1216,7 +1216,7 @@ Proof.
   pose proof H1 data as H1. destruct H.
   destruct H2.
   pose proof H1 H3 as H1.
-  subst. 
+  subst.
   normalize; try cancel; try dump_pre_spatial; try lia.
   unfold UINT_MOD; exact H1.
 Qed.
@@ -1236,7 +1236,7 @@ Proof.
   Intros.
   dump_pre_spatial.
   assert (UINT_MOD ^ an >= UINT_MOD ^ bn).
-  { unfold UINT_MOD in *. 
+  { unfold UINT_MOD in *.
   pose proof Z.pow_le_mono_r 4294967296 bn an as Hpow.
   pose proof Hpow ltac:(lia) ltac:(lia) as Hpow.
   lia. }
@@ -1256,18 +1256,18 @@ Proof.
   }
   assert (ret_val >=0).
   {
-      destruct (Z_lt_le_dec ret_val 0) as [Hneg | ?]; auto.
-      exfalso.
-      - assert (ret_val * UINT_MOD ^ an <= -1 * UINT_MOD ^ an).
-      {
+      destruct (Z_lt_le_dec ret_val 0) as [Hneg | Hnonneg].
+      - exfalso.
+        assert (ret_val * UINT_MOD ^ an <= -1 * UINT_MOD ^ an).
+        {
           pose proof Z.mul_le_mono_nonneg_r ret_val (-1) (UINT_MOD ^ an).
           unfold UINT_MOD in H4 at 1.
           pose proof H4 ltac:(lia) ltac:(lia) as H4.
           lia.
-      }
-      assert (val_r + ret_val * UINT_MOD ^ an < 0) by lia.
-      lia.
-      -lia.
+        }
+        assert (val_r + ret_val * UINT_MOD ^ an < 0) by lia.
+        lia.
+      - lia.
   }
   lia.
 Qed.
@@ -1313,7 +1313,7 @@ Proof.
 Qed.
 
 Lemma mpn_sub_ret_0: forall ap bp rp val_a val_b val_r an bn rn ret_val ,
-  val_r - ret_val * UINT_MOD ^ an = val_a - val_b -> 
+  val_r - ret_val * UINT_MOD ^ an = val_a - val_b ->
   an >= bn ->
   bn >= 0 ->
   val_a >= val_b ->
@@ -1331,7 +1331,7 @@ Proof.
   Intros.
   dump_pre_spatial.
   assert (UINT_MOD ^ an >= UINT_MOD ^ bn).
-  { unfold UINT_MOD in *. 
+  { unfold UINT_MOD in *.
   pose proof Z.pow_le_mono_r 4294967296 bn an as Hpow.
   pose proof Hpow ltac:(lia) ltac:(lia) as Hpow.
   lia. }
@@ -1340,7 +1340,7 @@ Proof.
   assert (0 <= val_a - val_b < UINT_MOD ^ an) by lia.
   assert (UINT_MOD ^ rn <= UINT_MOD ^ an).
   {
-    unfold UINT_MOD in *. 
+    unfold UINT_MOD in *.
     pose proof Z.pow_le_mono_r 4294967296 rn an as Hpow.
     pose proof Hpow ltac:(lia) ltac:(lia) as Hpow. lia.
   }
@@ -1357,20 +1357,20 @@ Proof.
   }
   assert (ret_val >= 0).
   {
-      destruct (Z_lt_le_dec ret_val 0) as [Hneg | ?]; auto.
-      exfalso.
-      - assert (-ret_val * UINT_MOD ^ an >=   UINT_MOD ^ an).
-      {
+      destruct (Z_lt_le_dec ret_val 0) as [Hneg | Hnonneg].
+      - exfalso.
+        assert (-ret_val * UINT_MOD ^ an >= UINT_MOD ^ an).
+        {
           pose proof Z.mul_le_mono_nonneg_r 1 (-ret_val) (UINT_MOD ^ an).
           unfold UINT_MOD in H6 at 1.
           pose proof H6 ltac:(lia) ltac:(lia) as H6.
           rewrite Z.mul_1_l in H6.
           pose proof Z.le_ge (UINT_MOD ^ an) (- ret_val * UINT_MOD ^ an).
           lia.
-      }
-      assert (val_r - ret_val * UINT_MOD ^ an > UINT_MOD ^ an) by lia.
-      lia.
-      -lia.
+        }
+        assert (val_r - ret_val * UINT_MOD ^ an > UINT_MOD ^ an) by lia.
+        lia.
+      - lia.
   }
   lia.
 Qed.
@@ -1477,7 +1477,7 @@ Proof.
   pose proof (is_compact_Z_bounds UINT_MOD UINT_MOD_pos m size2 H2) as [Hs2 Hm].
   apply (is_compact_Z_from_bounds UINT_MOD UINT_MOD_pos).
   - lia.
-  - 
+  -
   destruct Hn as [[Hn1 Hn2] | [Hn1 [Hn2 Hn3]]];
   destruct Hm as [[Hm1 Hm2] | [Hm1 [Hm2 Hm3]]].
   + (* size1 = 0, n = 0, size2 = 0, m = 0 *)
@@ -1487,7 +1487,7 @@ Proof.
     right. split.
     * rewrite Z.max_r; lia.
     * rewrite Z.max_r by lia.
-      split; unfold UINT_MOD in *; try lia. 
+      split; unfold UINT_MOD in *; try lia.
   + (* size1 > 0, size2 = 0, m = 0 *)
     subst m. rewrite Z.add_0_r.
     right. split.
@@ -1541,7 +1541,7 @@ Proof.
   rewrite H0. tauto.
 Qed.
 
-Lemma mpd_store_Z_compact_to_mpd_store_Z: 
+Lemma mpd_store_Z_compact_to_mpd_store_Z:
 forall (ptr: Z) (size: Z) (l: Z) ,
   mpd_store_Z_compact UINT_MOD ptr l size  |--
   mpd_store_Z UINT_MOD ptr l size .
@@ -1611,7 +1611,7 @@ Proof.
         split.
         * lia.
         * destruct (Z_lt_ge_dec y 0) as [Hy_neg | Hy_nonneg].
-        + 
+        +
         exfalso.
         assert (H: 0 <= Z.lxor x y).
         {
@@ -1619,14 +1619,14 @@ Proof.
             split; intro; lia.
         }
         lia.
-        + 
+        +
         exact Hy_nonneg.
     -   right.
         split; [lia| ].
         destruct (Z_lt_ge_dec y 0) as [Hy_neg | Hy_nonneg].
-        + 
+        +
         exact Hy_neg.
-        + 
+        +
         exfalso.
         assert (H: 0 <= Z.lxor x y).
         {
@@ -2625,10 +2625,10 @@ Proof.
   sep_apply (mpd_store_Z_compact_to_mpd_store_Z_compact_read0_nonzero
     ptr (Z.abs n) (Z.abs size) Habsn_nonzero).
   assert (Hsize_pos : 1 <= Z.abs size).
-  assert (Habs_nonzero : Z.abs size <> 0).
-  { intro Hzero. rewrite Hzero in H1. rewrite Z.pow_0_r in H1. lia. }
-  pose proof (Z.abs_nonneg size).
-  lia.
+  { assert (Habs_nonzero : Z.abs size <> 0).
+    { intro Hzero. rewrite Hzero in H1. rewrite Z.pow_0_r in H1. lia. }
+    pose proof (Z.abs_nonneg size).
+    lia. }
   unfold Zmax.
   replace (Z.max (Z.abs size) 1) with (Z.abs size) by lia.
   split_pure_spatial.

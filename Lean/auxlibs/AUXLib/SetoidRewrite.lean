@@ -184,7 +184,7 @@ private def liftArgument (f oldArg newArg : Expr) (child : Result) : MetaM Resul
         orientation := child.orientation.flip
     }
 
-private def liftFunction (child : Result) (arg : Expr) : MetaM Result := do
+private def liftFunctionRespectful (child : Result) (arg : Expr) : MetaM Result := do
   let fnType ← whnf (← inferType child.newExpr)
   let .forallE _ domain _ _ := fnType
     | throwError "rewritten function position is not a function"
@@ -207,6 +207,26 @@ private def liftFunction (child : Result) (arg : Expr) : MetaM Result := do
     orientation := child.orientation
     sideGoals := child.sideGoals
   }
+
+
+private def liftFunction (child : Result) (arg : Expr) : MetaM Result := do
+  let saved ← saveState
+  try
+    liftFunctionRespectful child arg
+  catch _ =>
+    restoreState saved
+    -- Pointwise/dependent function equality need not be a respectful relation.
+    -- Let the registered Proper instance justify evaluation at this argument.
+    let (_, lhs, rhs) ← relationParts child.proof
+    let oldFn := match child.orientation with
+      | .forward => lhs
+      | .backward => rhs
+    let fnType ← inferType child.newExpr
+    withLocalDeclD `f fnType fun f => do
+      let evalFn ← mkLambdaFVars #[f] (mkApp f arg)
+      let result ← liftArgument evalFn oldFn child.newExpr child
+      return { result with newExpr := mkApp child.newExpr arg }
+
 
 mutual
 

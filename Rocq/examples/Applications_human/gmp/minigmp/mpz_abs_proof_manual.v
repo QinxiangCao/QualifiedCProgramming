@@ -24,10 +24,10 @@ Local Open Scope sac.
 Lemma proof_of_mpz_abs_entail_wit_1_eq : mpz_abs_entail_wit_1_eq.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst rop_pre.
+  subst rop.
   unfold store_Z.
   Intros ptr size cap.
-  Exists ptr cap size.
+  Exists ptr size cap.
   split_pure_spatial.
   - normalize.
     repeat cancel.
@@ -38,20 +38,15 @@ Lemma proof_of_mpz_abs_return_wit_1_eq_split_goal_spatial :
   mpz_abs_return_wit_1_eq_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst rop_pre.
-  subst retval.
+  subst rop retval.
   unfold store_Z.
   Exists ptr (Zabs size) cap.
-  replace (Zabs (Zabs z_eq)) with (Zabs z_eq)
-    by (destruct (Z_lt_dec z_eq 0); rewrite ?Z.abs_neq, ?Z.abs_eq by lia; lia).
-  replace (Zabs (Zabs size)) with (Zabs size)
-    by (destruct (Z_lt_dec size 0); rewrite ?Z.abs_neq, ?Z.abs_eq by lia; lia).
+  repeat rewrite Z.abs_involutive.
   split_pure_spatial.
-  - normalize.
-    repeat cancel.
-  - repeat split_pures; dump_pre_spatial; try assumption.
-    unfold same_sign.
-    lia.
+  - normalize; repeat cancel.
+  - split_pures; dump_pre_spatial.
+    + exact PreH8.
+    + unfold same_sign; lia.
 Qed.
 
 Lemma proof_of_mpz_abs_return_wit_1_eq : mpz_abs_return_wit_1_eq.
@@ -73,10 +68,9 @@ Proof.
   subst retval.
   dump_pre_spatial.
   unfold same_sign.
-  apply or_introl.
-  apply conj.
-  - pose proof (Z.abs_nonneg z_neq); lia.
-  - pose proof (Z.abs_nonneg rsize); lia.
+  left; split;
+    [pose proof (Z.abs_nonneg z); lia
+    |pose proof (Z.abs_nonneg rsize); lia].
 Qed.
 
 Lemma proof_of_mpz_abs_return_wit_2_neq_split_goal_spatial :
@@ -84,10 +78,7 @@ Lemma proof_of_mpz_abs_return_wit_2_neq_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst retval.
-  replace (Zabs (Zabs z_neq)) with (Zabs z_neq)
-    by (destruct (Z_lt_dec z_neq 0); rewrite ?Z.abs_neq, ?Z.abs_eq by lia; lia).
-  replace (Zabs (Zabs rsize)) with (Zabs rsize)
-    by (destruct (Z_lt_dec rsize 0); rewrite ?Z.abs_neq, ?Z.abs_eq by lia; lia).
+  repeat rewrite Z.abs_involutive.
   cancel.
 Qed.
 

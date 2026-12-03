@@ -11,7 +11,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60))).
   { apply row_is_value__pull_frame with (ps := NodeSlice arr (mid + 1) hi).
     - exact PreH16.
@@ -31,7 +31,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60))).
   { apply row_is_value__pull_frame with (ps := NodeSlice arr (mid + 1) hi).
     - exact PreH16.
@@ -72,10 +72,10 @@ Proof.
   - Goal_apply proof_of_pull_entail_wit_1_split_goal_2.
 Qed.
 
-Lemma proof_of_pull_entail_wit_2 : pull_entail_wit_2.
+Lemma proof_of_pull_entail_wit_2_split_goal_1 : pull_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hcell : Znth r (Znth (2 * v_pre) cellsr __default__List__App_option_Z) None
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr lo mid) r)).
   { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
     - exact PreH12.
@@ -83,43 +83,243 @@ Proof.
     - exact PreH13.
     - lia. }
   assert (Hval : Array2.mixed_val
-                   (Znth (2 * v_pre) cellsr __default__List__App_option_Z) r
+                   (Znth (2 * v) cellsr inhabitant) r
                  = delta (NodeSlice arr lo mid) r)
     by (apply Array2.mixed_cell_val; exact Hcell).
   pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
   rewrite (node_slice_facts__pull_frame arr lo mid
              ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
   rewrite <- (Array2.mixed_def_val
-    (Znth (2 * v_pre) cellsr __default__List__App_option_Z) r
+    (Znth (2 * v) cellsr inhabitant) r
     (ex_intro _ _ Hcell)).
   rewrite Array2.replace_mixed_row_roundtrip.
-  Exists cellsr.
-  split_pure_spatial.
-  - cancel.
-  - assert (Hnn : 0 <= r + Array2.mixed_val
-                    (Znth (2 * v_pre) cellsr __default__List__App_option_Z) r).
-    { rewrite Hval. lia. }
-    pose proof (Z.rem_bound_pos
-      (r + Array2.mixed_val
-             (Znth (2 * v_pre) cellsr __default__List__App_option_Z) r)
-      60 Hnn ltac:(lia)) as Hrem.
-    split_pures; dump_pre_spatial; try assumption; try lia;
-      rewrite Hval; lia.
+  assumption.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_2 : pull_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite <- (Array2.mixed_def_val
+    (Znth (2 * v) cellsr inhabitant) r
+    (ex_intro _ _ Hcell)).
+  rewrite Array2.replace_mixed_row_roundtrip.
+  assumption.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_3 : pull_entail_wit_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite <- (Array2.mixed_def_val
+    (Znth (2 * v) cellsr inhabitant) r
+    (ex_intro _ _ Hcell)).
+  rewrite Array2.replace_mixed_row_roundtrip.
+  assumption.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_4 : pull_entail_wit_2_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite <- (Array2.mixed_def_val
+    (Znth (2 * v) cellsr inhabitant) r
+    (ex_intro _ _ Hcell)).
+  rewrite Array2.replace_mixed_row_roundtrip.
+  assumption.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_5 : pull_entail_wit_2_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite <- (Array2.mixed_def_val
+    (Znth (2 * v) cellsr inhabitant) r
+    (ex_intro _ _ Hcell)).
+  rewrite Array2.replace_mixed_row_roundtrip.
+  assumption.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_6 : pull_entail_wit_2_split_goal_6.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  pose proof (Z.rem_bound_pos (r + Array2.mixed_val (Znth (2 * v) cellsr inhabitant) r) 60 ltac:(rewrite Hval; lia) ltac:(lia)). lia.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_7 : pull_entail_wit_2_split_goal_7.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  pose proof (Z.rem_bound_pos (r + Array2.mixed_val (Znth (2 * v) cellsr inhabitant) r) 60 ltac:(rewrite Hval; lia) ltac:(lia)). lia.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_8 : pull_entail_wit_2_split_goal_8.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite Hval. lia.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_9 : pull_entail_wit_2_split_goal_9.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite Hval. lia.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2_split_goal_10 : pull_entail_wit_2_split_goal_10.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hcell : Znth r (Znth (2 * v) cellsr inhabitant) None
+                = Some (delta (NodeSlice arr lo mid) r)).
+  { apply row_is_value__pull_frame with (ps := NodeSlice arr lo mid).
+    - exact PreH12.
+    - lia.
+    - exact PreH13.
+    - lia. }
+  assert (Hval : Array2.mixed_val
+                   (Znth (2 * v) cellsr inhabitant) r
+                 = delta (NodeSlice arr lo mid) r)
+    by (apply Array2.mixed_cell_val; exact Hcell).
+  pose proof (delta_bounds__pull_frame (NodeSlice arr lo mid) r) as Hb.
+  rewrite (node_slice_facts__pull_frame arr lo mid
+             ltac:(lia) ltac:(lia) ltac:(lia)) in Hb.
+  rewrite Hval. lia.
+Qed.
+
+Lemma proof_of_pull_entail_wit_2 : pull_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_2.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_3.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_4.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_5.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_6.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_7.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_8.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_9.
+  - Goal_apply proof_of_pull_entail_wit_2_split_goal_10.
 Qed.
 
 Lemma proof_of_pull_entail_wit_3_split_goal_1 : pull_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hlen : Zlength cellsr_2 = 400020) by (destruct PreH16 as [H _]; exact H).
-  assert (Hd : Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z
-             = Znth (2 * v_pre + 1) cellsr_2 (@nil (option Z)))
+  assert (Hlen : Zlength cellsr = 400020) by (destruct PreH16 as [H _]; exact H).
+  assert (Hd : Znth (2 * v + 1) cellsr inhabitant
+             = Znth (2 * v + 1) cellsr (@nil (option Z)))
     by (apply Znth_indep; lia).
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60)))
     by (rewrite Hd; apply PreH18; lia).
   rewrite <- (Array2.mixed_def_val
-                (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z)
+                (Znth (2 * v + 1) cellsr inhabitant)
                 ((r + left) % 60) (ex_intro _ _ Hcell)).
   rewrite Array2.replace_mixed_row_roundtrip.
   unfold Array2.replace_mixed_row.
@@ -132,23 +332,23 @@ Qed.
 Lemma proof_of_pull_entail_wit_3_split_goal_2 : pull_entail_wit_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hlen : Zlength cellsr_2 = 400020) by (destruct PreH16 as [H _]; exact H).
-  assert (Hd : Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z
-             = Znth (2 * v_pre + 1) cellsr_2 (@nil (option Z)))
+  assert (Hlen : Zlength cellsr = 400020) by (destruct PreH16 as [H _]; exact H).
+  assert (Hd : Znth (2 * v + 1) cellsr inhabitant
+             = Znth (2 * v + 1) cellsr (@nil (option Z)))
     by (apply Znth_indep; lia).
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60)))
     by (rewrite Hd; apply PreH18; lia).
-  assert (Hrowlen : Zlength (Znth v_pre cellsr_2 (@nil (option Z))) = 60).
+  assert (Hrowlen : Zlength (Znth v cellsr (@nil (option Z))) = 60).
   { destruct PreH16 as [_ H]. apply H. lia. }
   rewrite <- (Array2.mixed_def_val
-                (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z)
+                (Znth (2 * v + 1) cellsr inhabitant)
                 ((r + left) % 60) (ex_intro _ _ Hcell)).
   rewrite Array2.replace_mixed_row_roundtrip.
   unfold Array2.replace_mixed_row.
   assert (Hval : Array2.mixed_val
-                   (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z)
+                   (Znth (2 * v + 1) cellsr inhabitant)
                    ((r + left) % 60)
                  = delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60))
     by (apply Array2.mixed_cell_val; exact Hcell).
@@ -165,7 +365,7 @@ Proof.
     - reflexivity.
     - apply periods_ok_sublist__pull_merge. exact PreH15. }
   rewrite Hdel.
-  rewrite (Znth_indep cellsr_2 v_pre __default__List__App_option_Z (@nil (option Z))) by lia.
+  rewrite (Znth_indep cellsr v inhabitant (@nil (option Z))) by lia.
   apply row_prefix_step__pull_merge.
   - lia.
   - rewrite Hrowlen. lia.
@@ -175,16 +375,16 @@ Qed.
 Lemma proof_of_pull_entail_wit_3_split_goal_3 : pull_entail_wit_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hlen : Zlength cellsr_2 = 400020) by (destruct PreH16 as [H _]; exact H).
-  assert (Hd : Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z
-             = Znth (2 * v_pre + 1) cellsr_2 (@nil (option Z)))
+  assert (Hlen : Zlength cellsr = 400020) by (destruct PreH16 as [H _]; exact H).
+  assert (Hd : Znth (2 * v + 1) cellsr inhabitant
+             = Znth (2 * v + 1) cellsr (@nil (option Z)))
     by (apply Znth_indep; lia).
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60)))
     by (rewrite Hd; apply PreH18; lia).
   rewrite <- (Array2.mixed_def_val
-                (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z)
+                (Znth (2 * v + 1) cellsr inhabitant)
                 ((r + left) % 60) (ex_intro _ _ Hcell)).
   rewrite Array2.replace_mixed_row_roundtrip.
   unfold Array2.replace_mixed_row.
@@ -197,16 +397,16 @@ Qed.
 Lemma proof_of_pull_entail_wit_3_split_goal_4 : pull_entail_wit_3_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hlen : Zlength cellsr_2 = 400020) by (destruct PreH16 as [H _]; exact H).
-  assert (Hd : Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z
-             = Znth (2 * v_pre + 1) cellsr_2 (@nil (option Z)))
+  assert (Hlen : Zlength cellsr = 400020) by (destruct PreH16 as [H _]; exact H).
+  assert (Hd : Znth (2 * v + 1) cellsr inhabitant
+             = Znth (2 * v + 1) cellsr (@nil (option Z)))
     by (apply Znth_indep; lia).
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60)))
     by (rewrite Hd; apply PreH18; lia).
   rewrite <- (Array2.mixed_def_val
-                (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z)
+                (Znth (2 * v + 1) cellsr inhabitant)
                 ((r + left) % 60) (ex_intro _ _ Hcell)).
   rewrite Array2.replace_mixed_row_roundtrip.
   unfold Array2.replace_mixed_row.
@@ -219,19 +419,19 @@ Qed.
 Lemma proof_of_pull_entail_wit_3_split_goal_5 : pull_entail_wit_3_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hlen : Zlength cellsr_2 = 400020) by (destruct PreH16 as [H _]; exact H).
-  assert (Hd : Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z
-             = Znth (2 * v_pre + 1) cellsr_2 (@nil (option Z)))
+  assert (Hlen : Zlength cellsr = 400020) by (destruct PreH16 as [H _]; exact H).
+  assert (Hd : Znth (2 * v + 1) cellsr inhabitant
+             = Znth (2 * v + 1) cellsr (@nil (option Z)))
     by (apply Znth_indep; lia).
   assert (Hcell : Znth ((r + left) % 60)
-                    (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z) None
+                    (Znth (2 * v + 1) cellsr inhabitant) None
                 = Some (delta (NodeSlice arr (mid + 1) hi) ((r + left) % 60)))
     by (rewrite Hd; apply PreH18; lia).
-  assert (Hrowlen : Zlength (Znth v_pre cellsr_2 __default__List__App_option_Z) = 60).
-  { rewrite (Znth_indep cellsr_2 v_pre __default__List__App_option_Z (@nil (option Z))) by lia.
+  assert (Hrowlen : Zlength (Znth v cellsr inhabitant) = 60).
+  { rewrite (Znth_indep cellsr v inhabitant (@nil (option Z))) by lia.
     destruct PreH16 as [_ H]. apply H. lia. }
   rewrite <- (Array2.mixed_def_val
-                (Znth (2 * v_pre + 1) cellsr_2 __default__List__App_option_Z)
+                (Znth (2 * v + 1) cellsr inhabitant)
                 ((r + left) % 60) (ex_intro _ _ Hcell)).
   rewrite Array2.replace_mixed_row_roundtrip.
   unfold Array2.replace_mixed_row.
@@ -250,7 +450,6 @@ Proof.
   - Goal_apply proof_of_pull_entail_wit_3_split_goal_4.
   - Goal_apply proof_of_pull_entail_wit_3_split_goal_5.
 Qed.
-
 
 Lemma proof_of_pull_return_wit_1_split_goal_1 : pull_return_wit_1_split_goal_1.
 Proof.
@@ -326,7 +525,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_build_safety_wit_10_split_goal_1.
   - Goal_apply proof_of_build_safety_wit_10_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_build_safety_wit_12_split_goal_1 : build_safety_wit_12_split_goal_1.
 Proof.
@@ -349,13 +548,13 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_build_safety_wit_12_split_goal_1.
   - Goal_apply proof_of_build_safety_wit_12_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_build_safety_wit_14_split_goal_1 : build_safety_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: destruct (quot2_bounds__node_safety (lo_pre + hi_pre)) as [Hq1 Hq2]; [lia |].
+  all: destruct (quot2_bounds__node_safety (lo + hi)) as [Hq1 Hq2]; [lia |].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -364,7 +563,7 @@ Lemma proof_of_build_safety_wit_14_split_goal_2 : build_safety_wit_14_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: destruct (quot2_bounds__node_safety (lo_pre + hi_pre)) as [Hq1 Hq2]; [lia |].
+  all: destruct (quot2_bounds__node_safety (lo + hi)) as [Hq1 Hq2]; [lia |].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -374,7 +573,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_build_safety_wit_14_split_goal_1.
   - Goal_apply proof_of_build_safety_wit_14_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_build_safety_wit_15_split_goal_1 : build_safety_wit_15_split_goal_1.
 Proof.
@@ -397,7 +596,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_build_safety_wit_15_split_goal_1.
   - Goal_apply proof_of_build_safety_wit_15_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_build_safety_wit_16_split_goal_1 : build_safety_wit_16_split_goal_1.
 Proof.
@@ -420,7 +619,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_build_safety_wit_16_split_goal_1.
   - Goal_apply proof_of_build_safety_wit_16_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_build_entail_wit_1_split_goal_1 : build_entail_wit_1_split_goal_1.
 Proof.
@@ -438,8 +637,8 @@ Lemma proof_of_build_entail_wit_1_split_goal_3 : build_entail_wit_1_split_goal_3
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (node_fits_bounds__leaf_loop _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  assert (Hj : 0 <= lo_pre - 1 < Zlength arr) by lia.
-  pose proof (periods_znth__leaf_loop arr (lo_pre - 1) PreH7 Hj) as Hp.
+  assert (Hj : 0 <= lo - 1 < Zlength arr) by lia.
+  pose proof (periods_znth__leaf_loop arr (lo - 1) PreH7 Hj) as Hp.
   lia.
 Qed.
 
@@ -447,8 +646,8 @@ Lemma proof_of_build_entail_wit_1_split_goal_4 : build_entail_wit_1_split_goal_4
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (node_fits_bounds__leaf_loop _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  assert (Hj : 0 <= lo_pre - 1 < Zlength arr) by lia.
-  pose proof (periods_znth__leaf_loop arr (lo_pre - 1) PreH7 Hj) as Hp.
+  assert (Hj : 0 <= lo - 1 < Zlength arr) by lia.
+  pose proof (periods_znth__leaf_loop arr (lo - 1) PreH7 Hj) as Hp.
   lia.
 Qed.
 
@@ -495,7 +694,7 @@ Qed.
 Lemma proof_of_build_entail_wit_2_1_split_goal_2 : build_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst lo_pre.
+  subst lo.
   destruct PreH18 as [Hlen Hrows].
   unfold Array2.replace_mixed_row.
   apply row_prefix_step__leaf_loop.
@@ -532,7 +731,7 @@ Qed.
 Lemma proof_of_build_entail_wit_2_2_split_goal_2 : build_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst lo_pre.
+  subst lo.
   destruct PreH18 as [Hlen Hrows].
   unfold Array2.replace_mixed_row.
   apply row_prefix_step__leaf_loop.
@@ -564,7 +763,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH8). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   apply cells_agree_outside_compose__tree_frame with (cellsa := cells1).
   - lia.
   - lia.
@@ -578,12 +777,12 @@ Proof.
   assert (Hfits := PreH8). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
   apply tree_ok_frame__tree_frame with (cells := cells1)
-    (w' := 2 * v_pre + 1) (lo' := (lo_pre + hi_pre) ÷ 2 + 1) (hi' := hi_pre).
+    (w' := 2 * v + 1) (lo' := (lo + hi) ÷ 2 + 1) (hi' := hi).
   - exact PreH5.
   - exact PreH3.
   - intros u Hin Hin2.
-    apply (child_subtrees_disjoint__tree_frame v_pre lo_pre ((lo_pre + hi_pre) ÷ 2)
-             ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre u); [lia | exact Hin | exact Hin2].
+    apply (child_subtrees_disjoint__tree_frame v lo ((lo + hi) ÷ 2)
+             ((lo + hi) ÷ 2 + 1) hi u); [lia | exact Hin | exact Hin2].
 Qed.
 
 Lemma proof_of_build_entail_wit_3_split_goal_3 : build_entail_wit_3_split_goal_3.
@@ -591,7 +790,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH8). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  apply (nodefits_child_lt__tree_frame v_pre lo_pre hi_pre PreH8 ltac:(lia)).
+  apply (nodefits_child_lt__tree_frame v lo hi PreH8 ltac:(lia)).
 Qed.
 
 Lemma proof_of_build_entail_wit_3_split_goal_4 : build_entail_wit_3_split_goal_4.
@@ -599,7 +798,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH8). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   lia.
 Qed.
 
@@ -608,7 +807,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH8). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   lia.
 Qed.
 
@@ -640,7 +839,7 @@ Qed.
 Lemma proof_of_build_return_wit_1_split_goal_2 : build_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst lo_pre.
+  subst lo.
   apply leaf_tree_ok__leaf_loop with (r := r); [lia | exact PreH18].
 Qed.
 
@@ -664,7 +863,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH4). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   apply tree_ok_compose__tree_frame with (cells2 := cells2).
   - lia.
   - lia.
@@ -686,8 +885,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH10 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
-  exact (proj1 (node_fits_child__tree_descent v_pre lo_pre hi_pre PreH10 Hlt)).
+  assert (Hlt : lo < hi) by lia.
+  exact (proj1 (node_fits_child__tree_descent v lo hi PreH10 Hlt)).
 Qed.
 
 Lemma proof_of_build_partial_solve_wit_4_pure_split_goal_2 : build_partial_solve_wit_4_pure_split_goal_2.
@@ -695,8 +894,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH10 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
-  destruct (mid_quot_div__tree_descent lo_pre hi_pre Hlo Hlt) as [_ [Hml Hmr]].
+  assert (Hlt : lo < hi) by lia.
+  destruct (mid_quot_div__tree_descent lo hi Hlo Hlt) as [_ [Hml Hmr]].
   lia.
 Qed.
 
@@ -712,8 +911,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH13 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
-  exact (proj2 (node_fits_child__tree_descent v_pre lo_pre hi_pre PreH13 Hlt)).
+  assert (Hlt : lo < hi) by lia.
+  exact (proj2 (node_fits_child__tree_descent v lo hi PreH13 Hlt)).
 Qed.
 
 Lemma proof_of_build_partial_solve_wit_5_pure : build_partial_solve_wit_5_pure.
@@ -746,30 +945,12 @@ Proof.
   apply PreH22. apply InSub_self.
 Qed.
 
-Lemma proof_of_build_partial_solve_wit_6_pure_split_goal_4 : build_partial_solve_wit_6_pure_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite <- PreH17.
-  apply PreH22. apply InSub_self.
-Qed.
-
-Lemma proof_of_build_partial_solve_wit_6_pure_split_goal_5 : build_partial_solve_wit_6_pure_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite <- PreH17.
-  apply PreH21. apply InSub_self.
-Qed.
-
 Lemma proof_of_build_partial_solve_wit_6_pure : build_partial_solve_wit_6_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_build_partial_solve_wit_6_pure_split_goal_1 _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23).
-  - Goal_apply (proof_of_build_partial_solve_wit_6_pure_split_goal_2 _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23).
-  - Goal_apply (proof_of_build_partial_solve_wit_6_pure_split_goal_3 _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23).
-  - Goal_apply (proof_of_build_partial_solve_wit_6_pure_split_goal_4 _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23).
-  - Goal_apply (proof_of_build_partial_solve_wit_6_pure_split_goal_5 _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23).
+  - Goal_apply proof_of_build_partial_solve_wit_6_pure_split_goal_1.
+  - Goal_apply proof_of_build_partial_solve_wit_6_pure_split_goal_2.
+  - Goal_apply proof_of_build_partial_solve_wit_6_pure_split_goal_3.
 Qed.
 
 Lemma proof_of_update_safety_wit_10_split_goal_1 : update_safety_wit_10_split_goal_1.
@@ -793,7 +974,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_update_safety_wit_10_split_goal_1.
   - Goal_apply proof_of_update_safety_wit_10_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_update_safety_wit_12_split_goal_1 : update_safety_wit_12_split_goal_1.
 Proof.
@@ -816,7 +997,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_update_safety_wit_12_split_goal_1.
   - Goal_apply proof_of_update_safety_wit_12_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_update_safety_wit_15_split_goal_1 : update_safety_wit_15_split_goal_1.
 Proof.
@@ -839,7 +1020,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_update_safety_wit_15_split_goal_1.
   - Goal_apply proof_of_update_safety_wit_15_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_update_safety_wit_16_split_goal_1 : update_safety_wit_16_split_goal_1.
 Proof.
@@ -862,7 +1043,7 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_update_safety_wit_16_split_goal_1.
   - Goal_apply proof_of_update_safety_wit_16_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_update_entail_wit_1_split_goal_1 : update_entail_wit_1_split_goal_1.
 Proof.
@@ -880,8 +1061,8 @@ Lemma proof_of_update_entail_wit_1_split_goal_3 : update_entail_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (node_fits_bounds__leaf_loop _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  assert (Hj : 0 <= lo_pre - 1 < Zlength arr) by lia.
-  pose proof (periods_znth__leaf_loop arr (lo_pre - 1) PreH9 Hj) as Hp.
+  assert (Hj : 0 <= lo - 1 < Zlength arr) by lia.
+  pose proof (periods_znth__leaf_loop arr (lo - 1) PreH9 Hj) as Hp.
   lia.
 Qed.
 
@@ -889,8 +1070,8 @@ Lemma proof_of_update_entail_wit_1_split_goal_4 : update_entail_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (node_fits_bounds__leaf_loop _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  assert (Hj : 0 <= lo_pre - 1 < Zlength arr) by lia.
-  pose proof (periods_znth__leaf_loop arr (lo_pre - 1) PreH9 Hj) as Hp.
+  assert (Hj : 0 <= lo - 1 < Zlength arr) by lia.
+  pose proof (periods_znth__leaf_loop arr (lo - 1) PreH9 Hj) as Hp.
   lia.
 Qed.
 
@@ -937,7 +1118,7 @@ Qed.
 Lemma proof_of_update_entail_wit_2_1_split_goal_2 : update_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst lo_pre.
+  subst lo.
   destruct PreH19 as [Hlen Hrows].
   unfold Array2.replace_mixed_row.
   apply row_prefix_step__leaf_loop.
@@ -974,7 +1155,7 @@ Qed.
 Lemma proof_of_update_entail_wit_2_2_split_goal_2 : update_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst lo_pre.
+  subst lo.
   destruct PreH19 as [Hlen Hrows].
   unfold Array2.replace_mixed_row.
   apply row_prefix_step__leaf_loop.
@@ -1006,7 +1187,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   apply cells_agree_outside_left__tree_frame.
   - lia.
   - rewrite <- Hq. exact PreH3.
@@ -1017,18 +1198,18 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   destruct PreH15 as [arr0 [Hae Htree]].
   assert (Hlen : Zlength arr0 = Zlength arr).
   { unfold AgreeExceptIdx in Hae. destruct Hae as [H1 _]. exact H1. }
   apply tree_ok_stale_frame__tree_frame with (cells := cells) (arr0 := arr0)
-    (k := pos_pre - 1) (w' := 2 * v_pre) (lo' := lo_pre)
-    (hi' := (lo_pre + hi_pre) ÷ 2).
+    (k := pos - 1) (w' := 2 * v) (lo' := lo)
+    (hi' := (lo + hi) ÷ 2).
   - rewrite Hq. apply tree_ok_right__tree_frame; [lia | exact Htree].
   - exact PreH3.
   - intros u Hin Hin2.
-    apply (child_subtrees_disjoint__tree_frame v_pre lo_pre ((lo_pre + hi_pre) ÷ 2)
-             ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre u); [lia | exact Hin2 | exact Hin].
+    apply (child_subtrees_disjoint__tree_frame v lo ((lo + hi) ÷ 2)
+             ((lo + hi) ÷ 2 + 1) hi u); [lia | exact Hin2 | exact Hin].
   - exact Hae.
   - lia.
   - lia.
@@ -1041,7 +1222,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  apply (nodefits_child_lt__tree_frame v_pre lo_pre hi_pre PreH6 ltac:(lia)).
+  apply (nodefits_child_lt__tree_frame v lo hi PreH6 ltac:(lia)).
 Qed.
 
 Lemma proof_of_update_entail_wit_3_1_split_goal_4 : update_entail_wit_3_1_split_goal_4.
@@ -1049,7 +1230,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   lia.
 Qed.
 
@@ -1076,7 +1257,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   apply cells_agree_outside_right__tree_frame.
   - lia.
   - rewrite <- Hq. exact PreH3.
@@ -1087,18 +1268,18 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   destruct PreH15 as [arr0 [Hae Htree]].
   assert (Hlen : Zlength arr0 = Zlength arr).
   { unfold AgreeExceptIdx in Hae. destruct Hae as [H1 _]. exact H1. }
   apply tree_ok_stale_frame__tree_frame with (cells := cells) (arr0 := arr0)
-    (k := pos_pre - 1) (w' := 2 * v_pre + 1)
-    (lo' := (lo_pre + hi_pre) ÷ 2 + 1) (hi' := hi_pre).
+    (k := pos - 1) (w' := 2 * v + 1)
+    (lo' := (lo + hi) ÷ 2 + 1) (hi' := hi).
   - rewrite Hq. apply tree_ok_left__tree_frame; [lia | exact Htree].
   - exact PreH3.
   - intros u Hin Hin2.
-    apply (child_subtrees_disjoint__tree_frame v_pre lo_pre ((lo_pre + hi_pre) ÷ 2)
-             ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre u); [lia | exact Hin | exact Hin2].
+    apply (child_subtrees_disjoint__tree_frame v lo ((lo + hi) ÷ 2)
+             ((lo + hi) ÷ 2 + 1) hi u); [lia | exact Hin | exact Hin2].
   - exact Hae.
   - lia.
   - lia.
@@ -1111,7 +1292,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  apply (nodefits_child_lt__tree_frame v_pre lo_pre hi_pre PreH6 ltac:(lia)).
+  apply (nodefits_child_lt__tree_frame v lo hi PreH6 ltac:(lia)).
 Qed.
 
 Lemma proof_of_update_entail_wit_3_2_split_goal_4 : update_entail_wit_3_2_split_goal_4.
@@ -1119,7 +1300,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH6). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   lia.
 Qed.
 
@@ -1150,7 +1331,7 @@ Qed.
 Lemma proof_of_update_return_wit_1_split_goal_2 : update_return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst lo_pre.
+  subst lo.
   apply leaf_tree_ok__leaf_loop with (r := r); [lia | exact PreH19].
 Qed.
 
@@ -1174,7 +1355,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hfits := PreH4). unfold NodeFits in Hfits.
   destruct Hfits as [Hv [Hlo [Hle Hkk]]].
-  destruct (mid_quot_div__tree_frame lo_pre hi_pre Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
+  destruct (mid_quot_div__tree_frame lo hi Hlo ltac:(lia)) as [Hq [Hm1 Hm2]].
   apply tree_ok_compose__tree_frame with (cells2 := cells2).
   - lia.
   - lia.
@@ -1196,8 +1377,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH13 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
-  exact (proj1 (node_fits_child__tree_descent v_pre lo_pre hi_pre PreH13 Hlt)).
+  assert (Hlt : lo < hi) by lia.
+  exact (proj1 (node_fits_child__tree_descent v lo hi PreH13 Hlt)).
 Qed.
 
 Lemma proof_of_update_partial_solve_wit_4_pure_split_goal_2 : update_partial_solve_wit_4_pure_split_goal_2.
@@ -1205,8 +1386,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH13 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
-  destruct (mid_quot_div__tree_descent lo_pre hi_pre Hlo Hlt) as [_ [Hml Hmr]].
+  assert (Hlt : lo < hi) by lia.
+  destruct (mid_quot_div__tree_descent lo hi Hlo Hlt) as [_ [Hml Hmr]].
   lia.
 Qed.
 
@@ -1215,7 +1396,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH13 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
+  assert (Hlt : lo < hi) by lia.
   exact (proj1 (stale_child_descend__tree_descent _ _ _ _ _ _ Hlo Hlt PreH22)).
 Qed.
 
@@ -1232,8 +1413,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH13 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
-  exact (proj2 (node_fits_child__tree_descent v_pre lo_pre hi_pre PreH13 Hlt)).
+  assert (Hlt : lo < hi) by lia.
+  exact (proj2 (node_fits_child__tree_descent v lo hi PreH13 Hlt)).
 Qed.
 
 Lemma proof_of_update_partial_solve_wit_5_pure_split_goal_2 : update_partial_solve_wit_5_pure_split_goal_2.
@@ -1241,7 +1422,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof PreH13 as HF. destruct HF as [Hv [Hlo [Hle Hk]]].
-  assert (Hlt : lo_pre < hi_pre) by lia.
+  assert (Hlt : lo < hi) by lia.
   exact (proj2 (stale_child_descend__tree_descent _ _ _ _ _ _ Hlo Hlt PreH22)).
 Qed.
 
@@ -1276,46 +1457,28 @@ Proof.
   apply PreH26. apply InSub_self.
 Qed.
 
-Lemma proof_of_update_partial_solve_wit_6_pure_split_goal_4 : update_partial_solve_wit_6_pure_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite <- PreH19.
-  apply PreH26. apply InSub_self.
-Qed.
-
-Lemma proof_of_update_partial_solve_wit_6_pure_split_goal_5 : update_partial_solve_wit_6_pure_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite <- PreH19.
-  apply PreH25. apply InSub_self.
-Qed.
-
 Lemma proof_of_update_partial_solve_wit_6_pure : update_partial_solve_wit_6_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply (proof_of_update_partial_solve_wit_6_pure_split_goal_1 _ _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
-  - Goal_apply (proof_of_update_partial_solve_wit_6_pure_split_goal_2 _ _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
-  - Goal_apply (proof_of_update_partial_solve_wit_6_pure_split_goal_3 _ _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
-  - Goal_apply (proof_of_update_partial_solve_wit_6_pure_split_goal_4 _ _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
-  - Goal_apply (proof_of_update_partial_solve_wit_6_pure_split_goal_5 _ _ _ _ _ _ _ _ _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27).
+  - Goal_apply proof_of_update_partial_solve_wit_6_pure_split_goal_1.
+  - Goal_apply proof_of_update_partial_solve_wit_6_pure_split_goal_2.
+  - Goal_apply proof_of_update_partial_solve_wit_6_pure_split_goal_3.
 Qed.
 
 Lemma proof_of_query_safety_wit_1_split_goal_1 : query_safety_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH22 as [Hc _]. lia. }
-  assert (Hcell : forall d, Znth (Z.rem t_pre 60) (Znth v_pre cells d) None
-                  = Some (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60))).
-  { intros d. apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre d
-      (Z.rem t_pre 60) Hv PreH23 ltac:(lia)). }
-  pose proof (node_slice_facts__query_node arr lo_pre hi_pre PreH6 PreH7
+  assert (Hcell : forall d, Znth (Z.rem t 60) (Znth v cells d) None
+                  = Some (delta (NodeSlice arr lo hi) (Z.rem t 60))).
+  { intros d. apply (root_row_cell__query_node cells arr v lo hi d
+      (Z.rem t 60) Hv PreH23 ltac:(lia)). }
+  pose proof (node_slice_facts__query_node arr lo hi PreH6 PreH7
     ltac:(lia) PreH21) as [Hlen Hpk].
-  pose proof (delta_bounds__query_node (NodeSlice arr lo_pre hi_pre)
-    (Z.rem t_pre 60)) as Hdb.
+  pose proof (delta_bounds__query_node (NodeSlice arr lo hi)
+    (Z.rem t 60)) as Hdb.
   unfold Array2.mixed_val. rewrite Hcell. cbv iota. lia.
 Qed.
 
@@ -1323,16 +1486,16 @@ Lemma proof_of_query_safety_wit_1_split_goal_2 : query_safety_wit_1_split_goal_2
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH22 as [Hc _]. lia. }
-  assert (Hcell : forall d, Znth (Z.rem t_pre 60) (Znth v_pre cells d) None
-                  = Some (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60))).
-  { intros d. apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre d
-      (Z.rem t_pre 60) Hv PreH23 ltac:(lia)). }
-  pose proof (node_slice_facts__query_node arr lo_pre hi_pre PreH6 PreH7
+  assert (Hcell : forall d, Znth (Z.rem t 60) (Znth v cells d) None
+                  = Some (delta (NodeSlice arr lo hi) (Z.rem t 60))).
+  { intros d. apply (root_row_cell__query_node cells arr v lo hi d
+      (Z.rem t 60) Hv PreH23 ltac:(lia)). }
+  pose proof (node_slice_facts__query_node arr lo hi PreH6 PreH7
     ltac:(lia) PreH21) as [Hlen Hpk].
-  pose proof (delta_bounds__query_node (NodeSlice arr lo_pre hi_pre)
-    (Z.rem t_pre 60)) as Hdb.
+  pose proof (delta_bounds__query_node (NodeSlice arr lo hi)
+    (Z.rem t 60)) as Hdb.
   unfold Array2.mixed_val. rewrite Hcell. cbv iota. lia.
 Qed.
 
@@ -1349,7 +1512,7 @@ Proof.
   unfold NodeFits in PreH1.
   destruct PreH1 as (HNv & HNlo & HNlohi & k & Hk0 & Hk1 & Hk2).
   pose proof (Z.pow_pos_nonneg 2 k ltac:(lia) Hk0) as Hpow.
-  pose proof (Z.rem_bound_pos t_pre 60 PreH11 ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos t 60 PreH11 ltac:(lia)) as Hrem.
   nia.
 Qed.
 
@@ -1359,7 +1522,7 @@ Proof.
   unfold NodeFits in PreH1.
   destruct PreH1 as (HNv & HNlo & HNlohi & k & Hk0 & Hk1 & Hk2).
   pose proof (Z.pow_pos_nonneg 2 k ltac:(lia) Hk0) as Hpow.
-  pose proof (Z.rem_bound_pos t_pre 60 PreH11 ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos t 60 PreH11 ltac:(lia)) as Hrem.
   nia.
 Qed.
 
@@ -1369,7 +1532,7 @@ Proof.
   unfold NodeFits in PreH1.
   destruct PreH1 as (HNv & HNlo & HNlohi & k & Hk0 & Hk1 & Hk2).
   pose proof (Z.pow_pos_nonneg 2 k ltac:(lia) Hk0) as Hpow.
-  pose proof (Z.rem_bound_pos t_pre 60 PreH11 ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos t 60 PreH11 ltac:(lia)) as Hrem.
   nia.
 Qed.
 
@@ -1379,7 +1542,7 @@ Proof.
   unfold NodeFits in PreH1.
   destruct PreH1 as (HNv & HNlo & HNlohi & k & Hk0 & Hk1 & Hk2).
   pose proof (Z.pow_pos_nonneg 2 k ltac:(lia) Hk0) as Hpow.
-  pose proof (Z.rem_bound_pos t_pre 60 PreH11 ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos t 60 PreH11 ltac:(lia)) as Hrem.
   nia.
 Qed.
 
@@ -1389,7 +1552,7 @@ Proof.
   unfold NodeFits in PreH1.
   destruct PreH1 as (HNv & HNlo & HNlohi & k & Hk0 & Hk1 & Hk2).
   pose proof (Z.pow_pos_nonneg 2 k ltac:(lia) Hk0) as Hpow.
-  pose proof (Z.rem_bound_pos t_pre 60 PreH11 ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos t 60 PreH11 ltac:(lia)) as Hrem.
   nia.
 Qed.
 
@@ -1399,7 +1562,7 @@ Proof.
   unfold NodeFits in PreH1.
   destruct PreH1 as (HNv & HNlo & HNlohi & k & Hk0 & Hk1 & Hk2).
   pose proof (Z.pow_pos_nonneg 2 k ltac:(lia) Hk0) as Hpow.
-  pose proof (Z.rem_bound_pos t_pre 60 PreH11 ltac:(lia)) as Hrem.
+  pose proof (Z.rem_bound_pos t 60 PreH11 ltac:(lia)) as Hrem.
   nia.
 Qed.
 
@@ -1427,8 +1590,8 @@ Qed.
 Lemma proof_of_query_return_wit_1_split_goal_3 : query_return_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  pose proof (query_slice_split__query_compose arr lo_pre hi_pre ql_pre qr_pre ((lo_pre + hi_pre) ÷ 2)) as Hs.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (query_slice_split__query_compose arr lo hi ql qr ((lo + hi) ÷ 2)) as Hs.
   specialize (Hs ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
   destruct Hs as [Hs1 [Hs2 Hs3]].
   rewrite Hs1 by lia.
@@ -1443,7 +1606,7 @@ Proof.
   - Goal_apply proof_of_query_return_wit_1_split_goal_1.
   - Goal_apply proof_of_query_return_wit_1_split_goal_2.
   - Goal_apply proof_of_query_return_wit_1_split_goal_3.
-Qed. 
+Qed.
 
 Lemma proof_of_query_return_wit_2_split_goal_1 : query_return_wit_2_split_goal_1.
 Proof.
@@ -1458,8 +1621,8 @@ Qed.
 Lemma proof_of_query_return_wit_2_split_goal_3 : query_return_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  pose proof (query_slice_split__query_compose arr lo_pre hi_pre ql_pre qr_pre ((lo_pre + hi_pre) ÷ 2)) as Hs.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (query_slice_split__query_compose arr lo hi ql qr ((lo + hi) ÷ 2)) as Hs.
   specialize (Hs ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
   destruct Hs as [Hs1 [Hs2 Hs3]].
   rewrite Hs1 by lia.
@@ -1474,20 +1637,20 @@ Proof.
   - Goal_apply proof_of_query_return_wit_2_split_goal_1.
   - Goal_apply proof_of_query_return_wit_2_split_goal_2.
   - Goal_apply proof_of_query_return_wit_2_split_goal_3.
-Qed. 
+Qed.
 
 Lemma proof_of_query_return_wit_3_split_goal_1 : query_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_query_return_wit_3_split_goal_2 : query_return_wit_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  pose proof (query_slice_split__query_compose arr lo_pre hi_pre ql_pre qr_pre ((lo_pre + hi_pre) ÷ 2)) as Hs.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (query_slice_split__query_compose arr lo hi ql qr ((lo + hi) ÷ 2)) as Hs.
   specialize (Hs ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
   destruct Hs as [Hs1 [Hs2 Hs3]].
   rewrite Hs2 by lia.
@@ -1499,20 +1662,20 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_query_return_wit_3_split_goal_1.
   - Goal_apply proof_of_query_return_wit_3_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_query_return_wit_4_split_goal_1 : query_return_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_query_return_wit_4_split_goal_2 : query_return_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  pose proof (query_slice_split__query_compose arr lo_pre hi_pre ql_pre qr_pre ((lo_pre + hi_pre) ÷ 2)) as Hs.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (query_slice_split__query_compose arr lo hi ql qr ((lo + hi) ÷ 2)) as Hs.
   specialize (Hs ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
   destruct Hs as [Hs1 [Hs2 Hs3]].
   rewrite Hs2 by lia.
@@ -1524,20 +1687,20 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_query_return_wit_4_split_goal_1.
   - Goal_apply proof_of_query_return_wit_4_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_query_return_wit_5_split_goal_1 : query_return_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_query_return_wit_5_split_goal_2 : query_return_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  pose proof (query_slice_split__query_compose arr lo_pre hi_pre ql_pre qr_pre ((lo_pre + hi_pre) ÷ 2)) as Hs.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (query_slice_split__query_compose arr lo hi ql qr ((lo + hi) ÷ 2)) as Hs.
   specialize (Hs ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
   destruct Hs as [Hs1 [Hs2 Hs3]].
   rewrite Hs3 by lia.
@@ -1549,20 +1712,20 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_query_return_wit_5_split_goal_1.
   - Goal_apply proof_of_query_return_wit_5_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_query_return_wit_6_split_goal_1 : query_return_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_query_return_wit_6_split_goal_2 : query_return_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_compose lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  pose proof (query_slice_split__query_compose arr lo_pre hi_pre ql_pre qr_pre ((lo_pre + hi_pre) ÷ 2)) as Hs.
+  pose proof (mid_quot_div__query_compose lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  pose proof (query_slice_split__query_compose arr lo hi ql qr ((lo + hi) ÷ 2)) as Hs.
   specialize (Hs ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
   destruct Hs as [Hs1 [Hs2 Hs3]].
   rewrite Hs3 by lia.
@@ -1574,22 +1737,22 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_query_return_wit_6_split_goal_1.
   - Goal_apply proof_of_query_return_wit_6_split_goal_2.
-Qed. 
+Qed.
 
 Lemma proof_of_query_return_wit_7_split_goal_1 : query_return_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH22 as [Hc _]. lia. }
-  assert (Hcell : forall d, Znth (Z.rem t_pre 60) (Znth v_pre cells d) None
-                  = Some (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60))).
-  { intros d. apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre d
-      (Z.rem t_pre 60) Hv PreH23 ltac:(lia)). }
-  pose proof (node_slice_facts__query_node arr lo_pre hi_pre PreH6 PreH7
+  assert (Hcell : forall d, Znth (Z.rem t 60) (Znth v cells d) None
+                  = Some (delta (NodeSlice arr lo hi) (Z.rem t 60))).
+  { intros d. apply (root_row_cell__query_node cells arr v lo hi d
+      (Z.rem t 60) Hv PreH23 ltac:(lia)). }
+  pose proof (node_slice_facts__query_node arr lo hi PreH6 PreH7
     ltac:(lia) PreH21) as [Hlen Hpk].
-  pose proof (delta_bounds__query_node (NodeSlice arr lo_pre hi_pre)
-    (Z.rem t_pre 60)) as Hdb.
+  pose proof (delta_bounds__query_node (NodeSlice arr lo hi)
+    (Z.rem t 60)) as Hdb.
   unfold Array2.mixed_val. rewrite Hcell. cbv iota. lia.
 Qed.
 
@@ -1597,16 +1760,16 @@ Lemma proof_of_query_return_wit_7_split_goal_2 : query_return_wit_7_split_goal_2
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH22 as [Hc _]. lia. }
-  assert (Hcell : forall d, Znth (Z.rem t_pre 60) (Znth v_pre cells d) None
-                  = Some (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60))).
-  { intros d. apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre d
-      (Z.rem t_pre 60) Hv PreH23 ltac:(lia)). }
-  pose proof (node_slice_facts__query_node arr lo_pre hi_pre PreH6 PreH7
+  assert (Hcell : forall d, Znth (Z.rem t 60) (Znth v cells d) None
+                  = Some (delta (NodeSlice arr lo hi) (Z.rem t 60))).
+  { intros d. apply (root_row_cell__query_node cells arr v lo hi d
+      (Z.rem t 60) Hv PreH23 ltac:(lia)). }
+  pose proof (node_slice_facts__query_node arr lo hi PreH6 PreH7
     ltac:(lia) PreH21) as [Hlen Hpk].
-  pose proof (delta_bounds__query_node (NodeSlice arr lo_pre hi_pre)
-    (Z.rem t_pre 60)) as Hdb.
+  pose proof (delta_bounds__query_node (NodeSlice arr lo hi)
+    (Z.rem t 60)) as Hdb.
   unfold Array2.mixed_val. rewrite Hcell. cbv iota. lia.
 Qed.
 
@@ -1614,35 +1777,35 @@ Lemma proof_of_query_return_wit_7_split_goal_3 : query_return_wit_7_split_goal_3
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH22 as [Hc _]. lia. }
-  assert (Hcell : forall d, Znth (Z.rem t_pre 60) (Znth v_pre cells d) None
-                  = Some (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60))).
-  { intros d. apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre d
-      (Z.rem t_pre 60) Hv PreH23 ltac:(lia)). }
-  pose proof (node_slice_facts__query_node arr lo_pre hi_pre PreH6 PreH7
+  assert (Hcell : forall d, Znth (Z.rem t 60) (Znth v cells d) None
+                  = Some (delta (NodeSlice arr lo hi) (Z.rem t 60))).
+  { intros d. apply (root_row_cell__query_node cells arr v lo hi d
+      (Z.rem t 60) Hv PreH23 ltac:(lia)). }
+  pose proof (node_slice_facts__query_node arr lo hi PreH6 PreH7
     ltac:(lia) PreH21) as [Hlen Hpk].
-  pose proof (delta_bounds__query_node (NodeSlice arr lo_pre hi_pre)
-    (Z.rem t_pre 60)) as Hdb.
-  rewrite (query_slice_full__query_node arr lo_pre hi_pre ql_pre qr_pre PreH2 PreH1).
-  rewrite (delta_mod60__query_node (NodeSlice arr lo_pre hi_pre) t_pre Hpk PreH17).
+  pose proof (delta_bounds__query_node (NodeSlice arr lo hi)
+    (Z.rem t 60)) as Hdb.
+  rewrite (query_slice_full__query_node arr lo hi ql qr PreH2 PreH1).
+  rewrite (delta_mod60__query_node (NodeSlice arr lo hi) t Hpk PreH17).
   unfold Array2.mixed_val. rewrite Hcell. cbv iota. reflexivity.
 Qed.
 
 Lemma proof_of_query_return_wit_7_split_goal_spatial : query_return_wit_7_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH22 as [Hc _]. lia. }
-  assert (Hsome : Znth (Z.rem t_pre 60)
-                    (Znth v_pre cells __default__List__App_option_Z) None
+  assert (Hsome : Znth (Z.rem t 60)
+                    (Znth v cells inhabitant) None
                   = Some (Array2.mixed_val
-                            (Znth v_pre cells __default__List__App_option_Z)
-                            (Z.rem t_pre 60))).
+                            (Znth v cells inhabitant)
+                            (Z.rem t 60))).
   { apply Array2.mixed_def_val.
-    exists (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60)).
-    apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre
-      __default__List__App_option_Z (Z.rem t_pre 60) Hv PreH23 ltac:(lia)). }
+    exists (delta (NodeSlice arr lo hi) (Z.rem t 60)).
+    apply (root_row_cell__query_node cells arr v lo hi
+      inhabitant (Z.rem t 60) Hv PreH23 ltac:(lia)). }
   rewrite <- Hsome.
   rewrite Array2.replace_mixed_row_roundtrip.
   cancel (IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells).
@@ -1661,12 +1824,12 @@ Lemma proof_of_query_partial_solve_wit_1_pure_split_goal_1 : query_partial_solve
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hv : 0 <= v_pre < Zlength cells).
+  assert (Hv : 0 <= v < Zlength cells).
   { destruct PreH34 as [Hc _]. lia. }
   unfold Array2.mixed_def.
-  exists (delta (NodeSlice arr lo_pre hi_pre) (Z.rem t_pre 60)).
-  apply (root_row_cell__query_node cells arr v_pre lo_pre hi_pre
-    __default__List__App_option_Z (Z.rem t_pre 60) Hv PreH35 ltac:(lia)).
+  exists (delta (NodeSlice arr lo hi) (Z.rem t 60)).
+  apply (root_row_cell__query_node cells arr v lo hi
+    inhabitant (Z.rem t 60) Hv PreH35 ltac:(lia)).
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_1_pure : query_partial_solve_wit_1_pure.
@@ -1677,222 +1840,249 @@ Qed.
 
 Lemma proof_of_query_partial_solve_wit_2_pure_split_goal_1 : query_partial_solve_wit_2_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_2_pure_split_goal_2 : query_partial_solve_wit_2_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_2_pure_split_goal_3 : query_partial_solve_wit_2_pure_split_goal_3.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_2_pure_split_goal_4 : query_partial_solve_wit_2_pure_split_goal_4.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_2_pure : query_partial_solve_wit_2_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply node_fits_left__query_descent; [lia | exact PreH3]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply tree_ok_left__query_descent; [lia | lia | exact PreH23]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_2_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_2_pure_split_goal_2.
+  - Goal_apply proof_of_query_partial_solve_wit_2_pure_split_goal_3.
+  - Goal_apply proof_of_query_partial_solve_wit_2_pure_split_goal_4.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_3_pure_split_goal_1 : query_partial_solve_wit_3_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_3_pure_split_goal_2 : query_partial_solve_wit_3_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_3_pure_split_goal_3 : query_partial_solve_wit_3_pure_split_goal_3.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_3_pure_split_goal_4 : query_partial_solve_wit_3_pure_split_goal_4.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_3_pure : query_partial_solve_wit_3_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply node_fits_left__query_descent; [lia | exact PreH4]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply tree_ok_left__query_descent; [lia | lia | exact PreH24]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_3_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_3_pure_split_goal_2.
+  - Goal_apply proof_of_query_partial_solve_wit_3_pure_split_goal_3.
+  - Goal_apply proof_of_query_partial_solve_wit_3_pure_split_goal_4.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_4_pure_split_goal_1 : query_partial_solve_wit_4_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply node_fits_right__query_descent; [lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_4_pure_split_goal_2 : query_partial_solve_wit_4_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  lia.
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_4_pure_split_goal_3 : query_partial_solve_wit_4_pure_split_goal_3.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply tree_ok_right__query_descent; [lia | lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_4_pure : query_partial_solve_wit_4_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply node_fits_right__query_descent; [lia | exact PreH4]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply tree_ok_right__query_descent; [lia | lia | exact PreH24]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_4_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_4_pure_split_goal_2.
+  - Goal_apply proof_of_query_partial_solve_wit_4_pure_split_goal_3.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_5_pure_split_goal_1 : query_partial_solve_wit_5_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply node_fits_right__query_descent; [lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_5_pure_split_goal_2 : query_partial_solve_wit_5_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  lia.
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_5_pure_split_goal_3 : query_partial_solve_wit_5_pure_split_goal_3.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply tree_ok_right__query_descent; [lia | lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_5_pure : query_partial_solve_wit_5_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply node_fits_right__query_descent; [lia | exact PreH5]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply tree_ok_right__query_descent; [lia | lia | exact PreH25]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_5_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_5_pure_split_goal_2.
+  - Goal_apply proof_of_query_partial_solve_wit_5_pure_split_goal_3.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_6_pure_split_goal_1 : query_partial_solve_wit_6_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_6_pure_split_goal_2 : query_partial_solve_wit_6_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_6_pure_split_goal_3 : query_partial_solve_wit_6_pure_split_goal_3.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_6_pure : query_partial_solve_wit_6_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply node_fits_left__query_descent; [lia | exact PreH4]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply tree_ok_left__query_descent; [lia | lia | exact PreH24]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_6_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_6_pure_split_goal_2.
+  - Goal_apply proof_of_query_partial_solve_wit_6_pure_split_goal_3.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_7_pure_split_goal_1 : query_partial_solve_wit_7_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_7_pure_split_goal_2 : query_partial_solve_wit_7_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: destruct (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  all: first [apply node_fits_left__query_descent; [lia | assumption] | apply tree_ok_left__query_descent; [lia | lia | assumption] | lia].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_7_pure : query_partial_solve_wit_7_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply node_fits_left__query_descent; [lia | exact PreH5]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre) lo_pre ((lo_pre + hi_pre) ÷ 2)).
-  { apply tree_ok_left__query_descent; [lia | lia | exact PreH25]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_7_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_7_pure_split_goal_2.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_8_pure_split_goal_1 : query_partial_solve_wit_8_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply node_fits_right__query_descent; [lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_8_pure_split_goal_2 : query_partial_solve_wit_8_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply tree_ok_right__query_descent; [lia | lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_8_pure : query_partial_solve_wit_8_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply node_fits_right__query_descent; [lia | exact PreH7]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply tree_ok_right__query_descent; [lia | lia | exact PreH27]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_8_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_8_pure_split_goal_2.
 Qed.
 
 Lemma proof_of_query_partial_solve_wit_9_pure_split_goal_1 : query_partial_solve_wit_9_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply node_fits_right__query_descent; [lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_9_pure_split_goal_2 : query_partial_solve_wit_9_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (mid_quot_div__query_descent lo hi ltac:(lia) ltac:(lia)) as [Hq Hr].
+  dump_pre_spatial.
+  apply tree_ok_right__query_descent; [lia | lia | assumption].
+Qed.
 
 Lemma proof_of_query_partial_solve_wit_9_pure : query_partial_solve_wit_9_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (mid_quot_div__query_descent lo_pre hi_pre ltac:(lia) ltac:(lia)) as Hmid.
-  destruct Hmid as [Hq Hr].
-  assert (Hnode : NodeFits (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply node_fits_right__query_descent; [lia | exact PreH8]. }
-  assert (Htree : TreeOK cells arr (2 * v_pre + 1)
-      ((lo_pre + hi_pre) ÷ 2 + 1) hi_pre).
-  { apply tree_ok_right__query_descent; [lia | lia | exact PreH28]. }
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_query_partial_solve_wit_9_pure_split_goal_1.
+  - Goal_apply proof_of_query_partial_solve_wit_9_pure_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -1917,7 +2107,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst copied_2.
+  subst copied.
   replace (i + 1 - 1) with i by lia.
   apply node_slice_prefix__solver_init; lia.
 Qed.
@@ -1931,14 +2121,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cells0_2.
-  assert (Hi : i = n_pre + 1) by lia. subst i.
-  replace (n_pre + 1 - 1) with n_pre in PreH17 by lia.
+  Exists cells0.
+  assert (Hi : i = n + 1) by lia. subst i.
+  replace (n + 1 - 1) with n in PreH17 by lia.
   rewrite <- PreH6 in PreH17.
   rewrite node_slice_all__solver_init in PreH17.
   subst copied.
   unfold IntArray.undef_seg.
-  replace (Z.to_nat (n_pre + 1 - (n_pre + 1))) with O by lia.
+  replace (Z.to_nat (n + 1 - (n + 1))) with O by lia.
   simpl.
   Intros_p Hemp.
   split_pure_spatial.
@@ -1949,10 +2139,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cells1 (@nil Z) periods (periods :: nil).
+  Exists periods (periods :: nil) (@nil Z) cells1.
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.undef_full_to_undef_seg out_pre q_pre).
-    rewrite (IntArray.full_empty out_pre 0).
+  - sep_apply_l_atomic (IntArray.undef_full_to_undef_seg out q).
+    rewrite (IntArray.full_empty out 0).
     cancel.
     split_pure_spatial.
     + cancel.
@@ -1977,9 +2167,7 @@ Proof.
       [ rewrite PreH4 in H65; discriminate | lia ]. }
   assert (Hne : let ' (d, _, _) := Znth i queries (0, 0, 0) in d <> 65).
   { rewrite Hq. cbn. discriminate. }
-  Exists cells1 answers_2
-    (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr_2)
-    (states_2 ++ (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr_2 :: nil)).
+  Exists (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr) (states ++ (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr :: nil)) answers cells1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial;
@@ -1987,15 +2175,15 @@ Proof.
       [ (rewrite (ask_count_step__solver_step queries i Hne); assumption)
       | (rewrite Zlength_replace_Znth; lia)
       | (apply periods_ok_replace__solver_step; [ assumption | lia | lia ])
-      | (rewrite (Zlength_app_cons states_2); lia)
-      | (rewrite (app_Znth1 (@nil Z) states_2 _ 0) by lia; assumption)
-      | (replace (i + 1) with (Zlength states_2) by lia;
-         rewrite (znth_app_last__solver_step (list Z) (@nil Z) states_2);
+      | (rewrite (Zlength_app_cons states); lia)
+      | (rewrite (app_Znth1 (@nil Z) states _ 0) by lia; assumption)
+      | (replace (i + 1) with (Zlength states) by lia;
+         rewrite (znth_app_last__solver_step (list Z) (@nil Z) states);
          reflexivity)
       | (rewrite PreH26; apply query_steps_step__solver_step;
          [ lia | lia | exact Hq | exact PreH32 ])
       | (rewrite PreH26;
-         apply (answers_step__solver_step queries states_2 answers_2 _ i
+         apply (answers_step__solver_step queries states answers _ i
                  (Znth i xs 0) (Znth i ys 0));
          [ lia | lia | exact Hq | exact PreH33 ])
       | assumption
@@ -2010,36 +2198,35 @@ Proof.
     [| exfalso; apply PreH4; exact H1].
   assert (Hq : Znth i queries (0, 0, 0) = (65, Znth i xs 0, Znth i ys 0)).
   { rewrite (PreH17 i ltac:(lia)). rewrite Hk65. reflexivity. }
-  assert (Hslice : QuerySlice arr_2 1 n_pre (Znth i xs 0) (Znth i ys 0 - 1)
-                   = sublist (Znth i xs 0 - 1) (Znth i ys 0 - 1) arr_2).
+  assert (Hslice : QuerySlice arr 1 n (Znth i xs 0) (Znth i ys 0 - 1)
+                   = sublist (Znth i xs 0 - 1) (Znth i ys 0 - 1) arr).
   { unfold QuerySlice, NodeSlice.
     replace (Z.max 1 (Znth i xs 0)) with (Znth i xs 0) by lia.
-    replace (Z.min n_pre (Znth i ys 0 - 1)) with (Znth i ys 0 - 1) by lia.
+    replace (Z.min n (Znth i ys 0 - 1)) with (Znth i ys 0 - 1) by lia.
     reflexivity. }
-  assert (Hride : RideTime (Znth i states_2 nil) (Znth i xs 0) (Znth i ys 0) retval).
+  assert (Hride : RideTime (Znth i states nil) (Znth i xs 0) (Znth i ys 0) retval).
   { rewrite <- PreH26. rewrite PreH1. rewrite Hslice.
     apply ride_time_cross__solver_final; try assumption; try lia. }
-  assert (HSL : Zlength (states_2 ++ (Znth i states_2 nil) :: nil) = i + 1 + 1)
+  assert (HSL : Zlength (states ++ (Znth i states nil) :: nil) = i + 1 + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
-  assert (H0S : Znth 0 (states_2 ++ (Znth i states_2 nil) :: nil) nil = periods)
+  assert (H0S : Znth 0 (states ++ (Znth i states nil) :: nil) nil = periods)
     by (rewrite app_Znth1 by lia; exact PreH25).
-  assert (HarrS : arr_2 = Znth (i + 1) (states_2 ++ (Znth i states_2 nil) :: nil) nil).
+  assert (HarrS : arr = Znth (i + 1) (states ++ (Znth i states nil) :: nil) nil).
   { rewrite app_Znth2 by lia.
-    replace (i + 1 - Zlength states_2) with 0 by lia. exact PreH26. }
-  assert (HAL : Zlength (answers_2 ++ retval :: nil) = nout + 1)
+    replace (i + 1 - Zlength states) with 0 by lia. exact PreH26. }
+  assert (HAL : Zlength (answers ++ retval :: nil) = nout + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
   assert (HAsk : nout + 1 = AskCount queries (i + 1)).
   { rewrite (ask_count_ask__solver_final queries i (Znth i xs 0) (Znth i ys 0)
               ltac:(lia) Hq). lia. }
-  assert (HQS : QueryStepsOK queries (states_2 ++ (Znth i states_2 nil) :: nil) (i + 1))
-    by (apply (query_steps_extend__solver_final queries states_2 i
+  assert (HQS : QueryStepsOK queries (states ++ (Znth i states nil) :: nil) (i + 1))
+    by (apply (query_steps_extend__solver_final queries states i
                  (Znth i xs 0) (Znth i ys 0)); try lia; assumption).
-  assert (HAns : AnswersOK queries (states_2 ++ (Znth i states_2 nil) :: nil)
-                   (answers_2 ++ retval :: nil) (i + 1))
-    by (apply (answers_extend__solver_final queries states_2 answers_2 i
+  assert (HAns : AnswersOK queries (states ++ (Znth i states nil) :: nil)
+                   (answers ++ retval :: nil) (i + 1))
+    by (apply (answers_extend__solver_final queries states answers i
                  (Znth i xs 0) (Znth i ys 0) retval); try lia; assumption).
-  Exists cells_2 (answers_2 ++ retval :: nil) arr_2
-         (states_2 ++ (Znth i states_2 nil) :: nil).
+  Exists arr (states ++ (Znth i states nil) :: nil) (answers ++ retval :: nil) cells.
   split_pure_spatial.
   - do 8 cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -2048,115 +2235,82 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cells_2 answers_2.
+  Exists answers cells.
   unfold CellsShaped in PreH26. destruct PreH26 as [Hc1 Hc2].
-  assert (Hi : i_2 = q_pre) by lia. subst i_2.
+  assert (Hi : i = q) by lia. subst i.
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.seg_to_seg_shape (&( "a_" )) 1 (n_pre + 1) arr).
+  - sep_apply_l_atomic (IntArray.seg_to_seg_shape (&( "a_" )) 1 (n + 1) arr).
     cancel.
   - split_pures; dump_pre_spatial; try lia; try exact Hc1; try exact Hc2.
     unfold Spec. exists states.
-    apply (traffic_trace_of_invariant__solver_final queries states answers_2 periods q_pre);
+    apply (traffic_trace_of_invariant__solver_final queries states answers periods q);
       try assumption; try lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_4_pure_split_goal_1 : solver_partial_solve_wit_4_pure_split_goal_1.
 Proof.
-Abort.
+ LLM_pre_process ltac:(lia || int_auto).
+ dump_pre_spatial.
+ apply node_fits_root__solver_init; lia.
+Qed.
 
 Lemma proof_of_solver_partial_solve_wit_4_pure : solver_partial_solve_wit_4_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: try (symmetry; assumption).
-  all: try lia.
-  apply node_fits_root__solver_init; lia.
+ aggressive_pre_process.
+ Goal_apply proof_of_solver_partial_solve_wit_4_pure_split_goal_1.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_1 : solver_partial_solve_wit_10_pure_split_goal_1.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  apply node_fits_root__solver_step; lia.
+Qed.
 
 Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_2 : solver_partial_solve_wit_10_pure_split_goal_2.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Zlength_replace_Znth; lia.
+Qed.
 
 Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_3 : solver_partial_solve_wit_10_pure_split_goal_3.
 Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  destruct (PreH23 i ltac:(lia)) as [[[[H65 Hx] Hxy] Hy] | [[[[H67 Hx] Hn] Hy] H6]]; [rewrite PreH9 in H65; discriminate | ].
+  apply periods_ok_replace__solver_step; [assumption | lia | lia].
+Qed.
 
 Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_4 : solver_partial_solve_wit_10_pure_split_goal_4.
 Proof.
-Abort.
-
-Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_5 : solver_partial_solve_wit_10_pure_split_goal_5.
-Proof.
-Abort.
-
-Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_6 : solver_partial_solve_wit_10_pure_split_goal_6.
-Proof.
-Abort.
-
-Lemma proof_of_solver_partial_solve_wit_10_pure_split_goal_7 : solver_partial_solve_wit_10_pure_split_goal_7.
-Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  destruct (PreH23 i ltac:(lia)) as [[[[H65 Hx] Hxy] Hy] | [[[[H67 Hx] Hn] Hy] H6]]; [rewrite PreH9 in H65; discriminate | ].
+  apply (stale_after_write__solver_step cells arr n (Znth i xs 0) (Znth i ys 0)); [assumption | lia | lia | assumption].
+Qed.
 
 Lemma proof_of_solver_partial_solve_wit_10_pure : solver_partial_solve_wit_10_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  assert (Hx : 1 <= Znth i xs 0 <= n_pre).
-  { destruct (PreH15 i ltac:(lia)) as [[[[H65 _] _] _] | [[[[_ H1] Hn] _] _]];
-      [ rewrite PreH1 in H65; discriminate | lia ]. }
-  assert (Hy : 2 <= Znth i ys 0 <= 6).
-  { destruct (PreH15 i ltac:(lia)) as [[[[H65 _] _] _] | [[[_ H2] H2b] H6]];
-      [ rewrite PreH1 in H65; discriminate | lia ]. }
-  assert (Hlen :
-      Zlength (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr) = n_pre)
-    by (rewrite Zlength_replace_Znth; assumption).
-  assert (Hperiod :
-      PeriodsOK (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr))
-    by (apply periods_ok_replace__solver_step; [ assumption | lia | lia ]).
-  assert (Hstale :
-      TreeStaleAt cells
-        (replace_Znth (Znth i xs 0 - 1) (Znth i ys 0) arr)
-        1 1 n_pre (Znth i xs 0))
-    by (apply (stale_after_write__solver_step cells arr n_pre
-          (Znth i xs 0) (Znth i ys 0));
-        [ assumption | lia | lia | assumption ]).
-  assert (Hnode : NodeFits 1 1 n_pre)
-    by (apply node_fits_root__solver_step; lia).
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: try (symmetry; assumption).
-  all: try lia.
-  all: rewrite PreH7; assumption.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_partial_solve_wit_10_pure_split_goal_1.
+  - Goal_apply proof_of_solver_partial_solve_wit_10_pure_split_goal_2.
+  - Goal_apply proof_of_solver_partial_solve_wit_10_pure_split_goal_3.
+  - Goal_apply proof_of_solver_partial_solve_wit_10_pure_split_goal_4.
 Qed.
+
 Lemma proof_of_solver_partial_solve_wit_13_pure_split_goal_1 : solver_partial_solve_wit_13_pure_split_goal_1.
 Proof.
-Abort.
-
-Lemma proof_of_solver_partial_solve_wit_13_pure_split_goal_2 : solver_partial_solve_wit_13_pure_split_goal_2.
-Proof.
-Abort.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial. apply node_fits_root__solver_init; lia.
+Qed.
 
 Lemma proof_of_solver_partial_solve_wit_13_pure : solver_partial_solve_wit_13_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (PreH15 i ltac:(lia)) as
-    [[[[H65 Hx] Hxy] Hy] | [[[[H67 Hx] Hxn] Hy2] Hy6]];
-    [| exfalso; apply PreH1; exact H67].
-  assert (Hnode : NodeFits 1 1 n_pre)
-    by (apply node_fits_root__solver_step; lia).
-  split_pures.
-  all: dump_pre_spatial.
-  all: try assumption.
-  all: try (symmetry; assumption).
-  all: try lia.
-  rewrite PreH7; assumption.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_partial_solve_wit_13_pure_split_goal_1.
 Qed.
+
 Lemma proof_of_solver_which_implies_wit_1 : solver_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -2166,4 +2320,5 @@ Proof.
   - split_pures; dump_pre_spatial.
     unfold Array2Convert.undef_rows.
     exact undef_cells__solver_init.
-Qed. 
+Qed.
+

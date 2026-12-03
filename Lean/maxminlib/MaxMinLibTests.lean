@@ -1,11 +1,14 @@
 import Lean.Elab.Tactic.Omega
 import MaxMinLib.Interface
+import MaxMinLibTests.Contracts
+import MaxMinLibTests.Universes
 
 open AUXLib
 open MaxMinLib
 open scoped MaxMinLib.MaxMinNotation
 
 #check TotalOrder
+#check Build_TotalOrder
 #check TotalOrder.le_refl
 #check TotalOrder.le_trans
 #check TotalOrder.le_antisym

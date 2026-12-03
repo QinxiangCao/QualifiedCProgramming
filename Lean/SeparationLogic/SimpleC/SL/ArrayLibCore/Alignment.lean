@@ -189,13 +189,7 @@ private theorem length_range_of_valid_align
         (0 <= count * ES.sizeA ∧
           count * ES.sizeA <= Arch.addr_max_unsigned + 1)) := by
   intro state hs
-  have hCount := hvalid state hs
-  have hAlign := halign state hs
-  have hUpper := store_align_n_valid (Arch := Arch)
-    CRules (count * ES.sizeA) state hAlign
-  constructor
-  · exact Int.mul_nonneg hCount (Int.le_of_lt ES.sizeA_valid.1)
-  · simpa using hUpper
+  exact store_align_n_range (Arch := Arch) CRules (count * ES.sizeA) state (halign state hs)
 
 theorem seg_length_range
     (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)

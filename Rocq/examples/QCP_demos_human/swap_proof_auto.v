@@ -27,9 +27,6 @@ Proof. Admitted.
 Lemma proof_of_swap_test2_return_wit_1 : swap_test2_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_swap_test2_partial_solve_wit_1_pure : swap_test2_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_swap_test2_partial_solve_wit_1 : swap_test2_partial_solve_wit_1.
 Proof. Admitted.
 

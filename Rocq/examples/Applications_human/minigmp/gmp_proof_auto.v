@@ -92,9 +92,6 @@ Proof. Admitted.
 Lemma proof_of_mpn_cmp4_safety_wit_3 : mpn_cmp4_safety_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_mpn_cmp4_partial_solve_wit_1_pure : mpn_cmp4_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_cmp4_partial_solve_wit_1 : mpn_cmp4_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -203,28 +200,16 @@ Proof. Admitted.
 Lemma proof_of_mpn_add_entail_wit_1 : mpn_add_entail_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_partial_solve_wit_1_pure : mpn_add_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_partial_solve_wit_1 : mpn_add_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_partial_solve_wit_2_pure : mpn_add_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_add_partial_solve_wit_2 : mpn_add_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_partial_solve_wit_3_pure : mpn_add_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_3 : mpn_add_partial_solve_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_4 : mpn_add_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_mpn_add_partial_solve_wit_5_pure : mpn_add_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_partial_solve_wit_5 : mpn_add_partial_solve_wit_5.
@@ -416,28 +401,16 @@ Proof. Admitted.
 Lemma proof_of_mpn_sub_entail_wit_2 : mpn_sub_entail_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_mpn_sub_partial_solve_wit_1_pure : mpn_sub_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_sub_partial_solve_wit_1 : mpn_sub_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpn_sub_partial_solve_wit_2_pure : mpn_sub_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_sub_partial_solve_wit_2 : mpn_sub_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_mpn_sub_partial_solve_wit_3_pure : mpn_sub_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_sub_partial_solve_wit_3 : mpn_sub_partial_solve_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_mpn_sub_partial_solve_wit_4 : mpn_sub_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_mpn_sub_partial_solve_wit_5_pure : mpn_sub_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_sub_partial_solve_wit_5 : mpn_sub_partial_solve_wit_5.
@@ -477,9 +450,6 @@ Lemma proof_of_mpz_realloc_partial_solve_wit_4 : mpz_realloc_partial_solve_wit_4
 Proof. Admitted.
 
 Lemma proof_of_mpz_realloc_partial_solve_wit_5 : mpz_realloc_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_mrz_realloc_if_partial_solve_wit_1_pure : mrz_realloc_if_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_mrz_realloc_if_partial_solve_wit_1 : mrz_realloc_if_partial_solve_wit_1.

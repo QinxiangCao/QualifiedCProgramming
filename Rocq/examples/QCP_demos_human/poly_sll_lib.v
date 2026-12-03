@@ -48,10 +48,11 @@ Lemma sll_zero: forall A (storeA: addr -> A -> Assertion) x l,
 Proof.
   intros.
   destruct l.
-  + entailer!.
+  + simpl. Intros.
+    split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
   + simpl.
     Intros x0 x1.
-    entailer!.
+    tauto.
 Qed.
 
 Lemma sll_not_zero: forall A (storeA: addr -> A -> Assertion) x l,
@@ -72,7 +73,7 @@ Proof.
   + simpl.
     Intros h y.
     Exists h y a l.
-    entailer!.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma sllseg_sll: forall A (storeA: addr -> A -> Assertion) x y l1 l2,
@@ -83,11 +84,11 @@ Proof.
   revert x; induction l1; simpl sllseg; simpl sll; intros.
   + Intros.
     subst y.
-    entailer!.
+    cancel.
   + Intros. Intros z0 q.
     Exists z0 q.
     sep_apply IHl1.
-    entailer!.
+    split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
 Definition sll_para {A: Type} (storeA: addr -> A -> Assertion): Prop := True.

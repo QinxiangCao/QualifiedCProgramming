@@ -17,3 +17,6 @@ import SimpleC.SL.StringLib
 import SimpleC.SL.CriticalSTS
 import SimpleC.SL.SeparationLogic
 import SimpleC.SL.NestedCriticalSTS
+import SimpleC.SL.MemDom
+import SimpleC.SL.RCMap
+import SimpleC.SL.GraphLib

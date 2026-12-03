@@ -11,8 +11,8 @@ open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.Separa
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 export SimpleC.SL.CArch.Arch32 (ptr_size ptr_size_Z addr_max_unsigned)
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
 
 def vec_alloc_ok (stride cap : Int) : Prop :=
   0 < stride ∧ 0 ≤ cap ∧ (0 ≤ cap * stride ∧ cap * stride ≤ Int.max_unsigned)

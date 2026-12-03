@@ -1,6 +1,20 @@
-
+#include "stddef.h"
 
 /*@ Import Coq Require Import SimpleC.StdLib.string_lib */
+/*@ Import Lean import SimpleC.stdlib.string_lib */
+/*@ Printing Lean Name store_string := SimpleC.stdlib.string_lib.store_string */
+/*@ Printing Lean Name valid_string := SimpleC.stdlib.string_lib.valid_string */
+/*@ Printing Lean Name all_ascii := SimpleC.stdlib.string_lib.all_ascii */
+/*@ Printing Lean Name no_inner_nul := SimpleC.stdlib.string_lib.no_inner_nul */
+/*@ Printing Lean Name c_string := SimpleC.stdlib.string_lib.c_string */
+/*@ Printing Lean Name string_length := SimpleC.stdlib.string_lib.string_length */
+/*@ Printing Lean Name memchr_result := SimpleC.stdlib.string_lib.memchr_result */
+/*@ Printing Lean Name strchr_result := SimpleC.stdlib.string_lib.strchr_result */
+/*@ Printing Lean Name strcmp_result := SimpleC.stdlib.string_lib.strcmp_result */
+/*@ Printing Lean Name strncmp_result := SimpleC.stdlib.string_lib.strncmp_result */
+/*@ Printing Lean Name strncpy_content := SimpleC.stdlib.string_lib.strncpy_content */
+/*@ Printing Lean Name strncat_result := SimpleC.stdlib.string_lib.strncat_result */
+/*@ Printing Lean Name memmove_content := SimpleC.stdlib.string_lib.memmove_content */
 
 /*@ Extern Coq (memmove_content : list Z -> Z -> Z -> Z -> list Z)
  (store_string : Z -> list Z -> Assertion)

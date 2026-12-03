@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_lib.Spec */
 /*
  * Codeforces 938/E - Max History  (rating 2300, COMBINATORICS)
  *
@@ -14,6 +17,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P083-solver-support */
 /*@ Import Coq Require Import AUXLib.MonotonicList */
+/*@ Import Lean import AUXLib.MonotonicList */
+/*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_lib */
 /*@ Extern Coq
       (Permutation : list Z -> list Z -> Prop)

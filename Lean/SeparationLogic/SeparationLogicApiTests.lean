@@ -264,6 +264,7 @@ elab_rules : command
   DerivedPredSig.sizeof_front_end_type,
   DerivedPredSig.sizeof_int,
   DerivedPredSig.sizeof_char,
+  DerivedPredSig.sizeof_bool,
   DerivedPredSig.sizeof_int64,
   DerivedPredSig.sizeof_short,
   DerivedPredSig.sizeof_uint,
@@ -299,13 +300,13 @@ elab_rules : command
   DerivedPredSig.vec2,
   DerivedPredSig.vec4,
   DerivedPredSig.vec8,
-  DerivedPredSig.ptr_size_32_or_64,
+  DerivedPredSig.ptr_align_power_two,
   DerivedPredSig.ptr_size_pos,
   DerivedPredSig.ptr_align_pos,
-  DerivedPredSig.ptr_aligned_aligned_4,
-  DerivedPredSig.addr_max_unsigned_ge_7,
-  DerivedPredSig.ptr_size_fits_addr,
-  DerivedPredSig.int_max_fits_addr,
+  DerivedPredSig.aligned_weaken,
+  DerivedPredSig.addr_max_unsigned_nonneg,
+  DerivedPredSig.addr_max_unsigned_fits_ptr,
+  DerivedPredSig.valid_ptr_value_range,
   DerivedPredSig.eqm_bytes_to_Z_eq,
   DerivedPredSig.Z_to_n_bytes_to_Z,
   DerivedPredSig.merge_n_bytes_self,
@@ -347,6 +348,8 @@ elab_rules : command
   DerivedPredSig.undef_store_char,
   DerivedPredSig.store_uchar,
   DerivedPredSig.undef_store_uchar,
+  DerivedPredSig.store_bool,
+  DerivedPredSig.undef_store_bool,
   DerivedPredSig.store_short,
   DerivedPredSig.undef_store_short,
   DerivedPredSig.store_ushort,
@@ -434,7 +437,7 @@ elab_rules : command
   DerivedPredSig._derivable1_andp_intros,
   DerivedPredSig.add_pure_split,
   DerivedPredSig.sepcon_cancel_lhs_emp
-] => 11114504180954724331
+] => 10017377910172988351
 
 #check_separation_logic_surface [
   CRules,
@@ -456,6 +459,18 @@ elab_rules : command
   CRules.undef_store_char,
   CRules.store_uchar,
   CRules.undef_store_uchar,
+  CRules.store_bool,
+  CRules.undef_store_bool,
+  CRules.sizeof_bool,
+  CRules.store_bool_undef_store_bool,
+  CRules.valid_store_bool,
+  CRules.store_bool_align,
+  CRules.undef_store_bool_align,
+  CRules.StoreBoolAsElement,
+  CRules.BoolArray,
+  CRules.BoolArray2,
+  CRules.BoolArray3,
+  CRules.BoolPtrArray2,
   CRules.store_short,
   CRules.undef_store_short,
   CRules.store_ushort,
@@ -859,6 +874,12 @@ elab_rules : command
   fp32_nan,
   fp64_nan,
   fp128_nan,
+  fp32_to_fp64,
+  fp64_to_fp32,
+  fp32_to_fp128,
+  fp64_to_fp128,
+  fp128_to_fp32,
+  fp128_to_fp64,
   fp32_unary_nan,
   fp64_unary_nan,
   fp128_unary_nan,
@@ -970,7 +991,7 @@ elab_rules : command
   LDBL_MIN,
   field_address,
   should_be_equal
-] => 7076479317335843779
+] => 15634758324961238765
 
 /--
 error: aggregate facade left an architecture/endian parameter unresolved
@@ -1065,5 +1086,53 @@ example {A : Type} (x y : A) : should_be_equal x y := by
 #print axioms SimpleC.SL.SeparationLogic.naive_C_Rules.GlobalStrings_split
 #print axioms SimpleC.SL.SeparationLogic.field_address
 #print axioms SimpleC.SL.SeparationLogic.should_be_equal
+
+#check_separation_logic_contract [
+  fp32_to_fp64_exact, fp64_to_fp32_round, fp32_to_fp128_exact,
+  fp64_to_fp128_exact, fp128_to_fp32_round, fp128_to_fp64_round
+] => 5158366893102102533
+
+-- Importing either concurrent rules namespace exposes C type abbreviations
+-- together with the function-pointer API specialized to its resource model.
+section ConcurrentRules32
+open naiver_C_Rules32
+
+def concurrentApplySig32 : FuncSig := ([ptr (fn [i32] i32), i32], i32)
+
+example (F : FunSem concurrentApplySig32) :
+    Int × Int → MonadLib.program
+      (SimpleC.SL.ConAssertion.Lstate SimpleC.SL.ConAssertion.naive_S) Int := F
+
+example (f : Int) (S : Spec concurrentApplySig32) :
+    naiver_C_Rules32.derivable1 (func_ptr_spec f S)
+      (naiver_C_Rules32.coq_prop (f ≠ 0)) := func_ptr_spec_nonzero f S
+
+example : fn [] void =
+    SimpleC.CoreLang.CTypes.CT_function
+      (SimpleC.CoreLang.CTypes.CT_basic SimpleC.Common.CTypes.CT_void) [] := rfl
+
+example : ptr (array i32 (some (2 * 3))) =
+    SimpleC.CoreLang.CTypes.CT_pointer
+      (SimpleC.CoreLang.CTypes.CT_array i32 (some 6)) := rfl
+end ConcurrentRules32
+
+section ConcurrentRules64
+open naiver_C_Rules64
+
+def concurrentApplySig64 : FuncSig := ([ptr (fn [i32] i32), i32], i32)
+
+example (f : Int) (S : Spec concurrentApplySig64) :
+    naiver_C_Rules64.derivable1 (func_ptr_spec f S)
+      (naiver_C_Rules64.coq_prop (f ≠ 0)) := func_ptr_spec_nonzero f S
+
+example (f : Int) (P : ParamTuple concurrentApplySig64.1 → naiver_C_Rules64.expr)
+    (Q : ParamTuple concurrentApplySig64.1 → RetType concurrentApplySig64.2 →
+      naiver_C_Rules64.expr) :
+    corable (func_ptr_hoare f concurrentApplySig64 P Q) := func_ptr_hoare_corable f P Q
+
+example : fn [array (structType "node") (some 8), ptr (unionType "value")] (enumType "tag") =
+    SimpleC.CoreLang.CTypes.CT_function (enumType "tag")
+      [array (structType "node") (some 8), ptr (unionType "value")] := rfl
+end ConcurrentRules64
 
 end SeparationLogicApiTests

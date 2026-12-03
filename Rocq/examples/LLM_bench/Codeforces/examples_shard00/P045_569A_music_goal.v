@@ -6,32 +6,32 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (PreH1 : (2 <= q_pre)) (PreH2 : (q_pre <= 10000)) (PreH3 : (1 <= s_pre)) (PreH4 : (s_pre < t_pre)) (PreH5 : (t_pre <= 100000)),
+forall (t: Z) (s: Z) (q: Z)  (PreH1 : (2 <= q)) (PreH2 : (q <= 10000)) (PreH3 : (1 <= s)) (PreH4 : (s < t)) (PreH5 : (t <= 100000)),
   ((( &( "starts" ) )) # Int  |->_)
-  **  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "s" ) )) # Int64  |-> s_pre)
-  **  ((( &( "q" ) )) # Int64  |-> q_pre)
+  **  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "s" ) )) # Int64  |-> s)
+  **  ((( &( "q" ) )) # Int64  |-> q)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
-  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "q" ) )) # Int64  |-> q_pre)
-  **  ((( &( "s" ) )) # Int64  |-> s)
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
+  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "q" ) )) # Int64  |-> q)
+  **  ((( &( "s" ) )) # Int64  |-> s_2)
   **  ((( &( "starts" ) )) # Int  |-> starts)
 |--
-  “ ((s * q_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (s * q_pre )) ”
+  “ ((s_2 * q ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (s_2 * q )) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
-  ((( &( "t" ) )) # Int64  |-> t_pre)
-  **  ((( &( "q" ) )) # Int64  |-> q_pre)
-  **  ((( &( "s" ) )) # Int64  |-> (s * q_pre ))
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
+  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "q" ) )) # Int64  |-> q)
+  **  ((( &( "s" ) )) # Int64  |-> (s_2 * q ))
   **  ((( &( "starts" ) )) # Int  |-> starts)
 |--
   “ ((starts + 1 ) <= INT_MAX) ”
@@ -40,89 +40,89 @@ forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre))
 
 Definition solver_entail_wit_1 :=
 (
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (PreH1 : (2 <= q_pre)) (PreH2 : (q_pre <= 10000)) (PreH3 : (1 <= s_pre)) (PreH4 : (s_pre < t_pre)) (PreH5 : (t_pre <= 100000)),
+forall (t: Z) (s: Z) (q: Z)  (PreH1 : (2 <= q)) (PreH2 : (q <= 10000)) (PreH3 : (1 <= s)) (PreH4 : (s < t)) (PreH5 : (t <= 100000)),
   TT && emp 
 |--
-  “ (2 <= q_pre) ”
-  &&  “ (q_pre <= 10000) ”
-  &&  “ (1 <= s_pre) ”
-  &&  “ (s_pre < t_pre) ”
-  &&  “ (t_pre <= 100000) ”
-  &&  “ (1 <= s_pre) ”
-  &&  “ (s_pre <= ((t_pre - 1 ) * q_pre )) ”
+  “ (2 <= q) ”
+  &&  “ (q <= 10000) ”
+  &&  “ (1 <= s) ”
+  &&  “ (s < t) ”
+  &&  “ (t <= 100000) ”
+  &&  “ (1 <= s) ”
+  &&  “ (s <= ((t - 1 ) * q )) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 < s_pre) ”
-  &&  “ (MusicLoopInvariant t_pre s_pre q_pre 0 s_pre ) ”
+  &&  “ (0 < s) ”
+  &&  “ (MusicLoopInvariant t s q 0 s ) ”
   &&  emp
 ) \/
 (
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (PreH1 : (2 <= q_pre)) (PreH2 : (q_pre <= 10000)) (PreH3 : (1 <= s_pre)) (PreH4 : (s_pre < t_pre)) (PreH5 : (t_pre <= 100000)),
+forall (t: Z) (s: Z) (q: Z)  (PreH1 : (2 <= q)) (PreH2 : (q <= 10000)) (PreH3 : (1 <= s)) (PreH4 : (s < t)) (PreH5 : (t <= 100000)),
   TT && emp 
 |--
-  “ (MusicLoopInvariant t_pre s_pre q_pre 0 s_pre ) ”
+  “ (MusicLoopInvariant t s q 0 s ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (PreH1 : (2 <= q_pre)) (PreH2 : (q_pre <= 10000)) (PreH3 : (1 <= s_pre)) (PreH4 : (s_pre < t_pre)) (PreH5 : (t_pre <= 100000)),
-  (MusicLoopInvariant t_pre s_pre q_pre 0 s_pre )
+forall (t: Z) (s: Z) (q: Z)  (PreH1 : (2 <= q)) (PreH2 : (q <= 10000)) (PreH3 : (1 <= s)) (PreH4 : (s < t)) (PreH5 : (t <= 100000)),
+  (MusicLoopInvariant t s q 0 s )
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
   TT && emp 
 |--
-  “ (2 <= q_pre) ”
-  &&  “ (q_pre <= 10000) ”
-  &&  “ (1 <= s_pre) ”
-  &&  “ (s_pre < t_pre) ”
-  &&  “ (t_pre <= 100000) ”
-  &&  “ (1 <= (s * q_pre )) ”
-  &&  “ ((s * q_pre ) <= ((t_pre - 1 ) * q_pre )) ”
+  “ (2 <= q) ”
+  &&  “ (q <= 10000) ”
+  &&  “ (1 <= s) ”
+  &&  “ (s < t) ”
+  &&  “ (t <= 100000) ”
+  &&  “ (1 <= (s_2 * q )) ”
+  &&  “ ((s_2 * q ) <= ((t - 1 ) * q )) ”
   &&  “ (0 <= (starts + 1 )) ”
-  &&  “ ((starts + 1 ) < (s * q_pre )) ”
-  &&  “ (MusicLoopInvariant t_pre s_pre q_pre (starts + 1 ) (s * q_pre ) ) ”
+  &&  “ ((starts + 1 ) < (s_2 * q )) ”
+  &&  “ (MusicLoopInvariant t s q (starts + 1 ) (s_2 * q ) ) ”
   &&  emp
 ) \/
 (
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
   TT && emp 
 |--
-  “ (MusicLoopInvariant t_pre s_pre q_pre (starts + 1 ) (s * q_pre ) ) ”
-  &&  “ ((s * q_pre ) <= ((t_pre - 1 ) * q_pre )) ”
+  “ (MusicLoopInvariant t s q (starts + 1 ) (s_2 * q ) ) ”
+  &&  “ ((s_2 * q ) <= ((t - 1 ) * q )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
-  (MusicLoopInvariant t_pre s_pre q_pre (starts + 1 ) (s * q_pre ) )
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
+  (MusicLoopInvariant t s q (starts + 1 ) (s_2 * q ) )
 .
 
 Definition solver_entail_wit_2_split_goal_2 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s < t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
-  ((s * q_pre ) <= ((t_pre - 1 ) * q_pre ))
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
+  ((s_2 * q ) <= ((t - 1 ) * q ))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s >= t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 >= t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
   TT && emp 
 |--
-  “ (Spec t_pre s_pre q_pre starts ) ”
+  “ (Spec t s q starts ) ”
   &&  emp
 ) \/
 (
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s >= t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 >= t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
   TT && emp 
 |--
-  “ (Spec t_pre s_pre q_pre starts ) ”
+  “ (Spec t s q starts ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (t_pre: Z) (s_pre: Z) (q_pre: Z) (starts: Z) (s: Z) (PreH1 : (s >= t_pre)) (PreH2 : (2 <= q_pre)) (PreH3 : (q_pre <= 10000)) (PreH4 : (1 <= s_pre)) (PreH5 : (s_pre < t_pre)) (PreH6 : (t_pre <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= ((t_pre - 1 ) * q_pre ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s)) (PreH11 : (MusicLoopInvariant t_pre s_pre q_pre starts s )),
-  (Spec t_pre s_pre q_pre starts )
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 >= t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
+  (Spec t s q starts )
 .
 
 Module Type VC_Correct.

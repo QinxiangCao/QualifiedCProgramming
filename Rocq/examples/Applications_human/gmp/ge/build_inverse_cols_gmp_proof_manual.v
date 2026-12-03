@@ -26,19 +26,19 @@ Lemma proof_of_build_inverse_cols_gmp_entail_wit_1 : build_inverse_cols_gmp_enta
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hpartial :
-    partial_rep_matrix_cols linv_low_level_spec n_pre 0 A_low_level_spec).
+    partial_rep_matrix_cols linv n 0 A).
   { apply partial_rep_matrix_cols_0_from_length; assumption. }
   assert (Hprefix :
-    inverse_cols_prefix_spec zp_low_level_spec n_pre A_low_level_spec
-      A_low_level_spec 0).
+    inverse_cols_prefix_spec zp n A
+      A 0).
   { apply inverse_cols_prefix_spec_init; assumption. }
-  Exists lx_low_level_spec laug_low_level_spec linv_low_level_spec A_low_level_spec.
+  Exists A linv laug lx.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array a_pre (n_pre * n_pre) la_low_level_spec).
-    cancel (mpz_array inv_pre (n_pre * n_pre) linv_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * (n_pre + 1)) laug_low_level_spec).
-    cancel (mpz_array x_pre n_pre lx_low_level_spec).
+  - cancel (store_Z p zp).
+    cancel (mpz_array a (n * n) la).
+    cancel (mpz_array inv (n * n) linv).
+    cancel (mpz_array aug (n * (n + 1)) laug).
+    cancel (mpz_array x n lx).
   - split_pures; dump_pre_spatial;
       try assumption; try lia; try exact Hpartial; try exact Hprefix.
 Qed.
@@ -56,19 +56,19 @@ Qed.
 Lemma proof_of_build_inverse_cols_gmp_entail_wit_3 : build_inverse_cols_gmp_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace col with n_pre in * by lia.
-  assert (Hrep : rep_matrix linv_cur n_pre n_pre Bcur).
+  replace col with n in * by lia.
+  assert (Hrep : rep_matrix linv_cur n n Bcur).
   { apply partial_rep_matrix_cols_full_rep_matrix; assumption. }
   assert (Hsuccess :
-    matrix_inverse_success zp_low_level_spec n_pre A_low_level_spec Bcur).
+    matrix_inverse_success zp n A Bcur).
   { apply matrix_inverse_success_from_cols; [lia | assumption]. }
-  Exists lx_cur_2 laug_cur_2 linv_cur Bcur.
+  Exists Bcur linv_cur laug_cur lx_cur.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array a_pre (n_pre * n_pre) la_low_level_spec).
-    cancel (mpz_array inv_pre (n_pre * n_pre) linv_cur).
-    cancel (mpz_array aug_pre (n_pre * (n_pre + 1)) laug_cur_2).
-    cancel (mpz_array x_pre n_pre lx_cur_2).
+  - cancel (store_Z p zp).
+    cancel (mpz_array a (n * n) la).
+    cancel (mpz_array inv (n * n) linv_cur).
+    cancel (mpz_array aug (n * (n + 1)) laug_cur).
+    cancel (mpz_array x n lx_cur).
   - split_pures; dump_pre_spatial;
       try assumption; try lia; try exact Hrep; try exact Hsuccess.
 Qed.
@@ -91,7 +91,7 @@ Lemma proof_of_build_inverse_cols_gmp_partial_solve_wit_1_pure_split_goal_1 :
   build_inverse_cols_gmp_partial_solve_wit_1_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (mpz_array_Zlength x_pre n_pre lx_cur).
+  prop_apply (mpz_array_Zlength x n lx_cur).
   Intros_p Hlen.
   dump_pre_spatial.
   exact Hlen.

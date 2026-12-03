@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib.Spec */
 /* Codeforces 1468/J - Road Reform */
 // #include <stdio.h>
 // #include <stdlib.h>

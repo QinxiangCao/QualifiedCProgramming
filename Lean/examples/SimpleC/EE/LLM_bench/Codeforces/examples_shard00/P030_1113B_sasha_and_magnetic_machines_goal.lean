@@ -1,7 +1,7 @@
 import SimpleC.SL.LeanPrinterPrelude
 
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_lib
-open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_lib
+
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
@@ -10,92 +10,122 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_lib
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance P030_1113B_sasha_and_magnetic_machines_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def solver_safety_wit_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
+  forall (values : (List Int)) (a : Int) (n : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
   ((( &( "sum" ) )) # Int |->_)
   ** ((( &( "mn" ) )) # Int |-> (101))
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full a_pre n_pre values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full a n values)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def solver_safety_wit_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
+  forall (values : (List Int)) (a : Int) (n : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
   ((( &( "mn" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full a_pre n_pre values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full a n values)
 |--
   “ (101 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 101) ”
 
 noncomputable def solver_safety_wit_3 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
+  forall (values : (List Int)) (a : Int) (n : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "sum" ) )) # Int |-> ((0 : Int)))
   ** ((( &( "mn" ) )) # Int |-> (101))
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full a_pre n_pre values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full a n values)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def solver_safety_wit_4 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "mn" ) )) # Int |-> (mn))
@@ -104,10 +134,11 @@ noncomputable def solver_safety_wit_4 : Prop :=
   “ ((INT_MIN) <= (sum + (Znth i values (0 : Int)))) ”
 
 noncomputable def solver_safety_wit_5 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth i values (0 : Int)))))
   ** ((( &( "mn" ) )) # Int |-> ((Znth i values (0 : Int))))
@@ -116,10 +147,11 @@ noncomputable def solver_safety_wit_5 : Prop :=
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_6 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth i values (0 : Int)))))
   ** ((( &( "mn" ) )) # Int |-> (mn))
@@ -128,37 +160,40 @@ noncomputable def solver_safety_wit_6 : Prop :=
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_7 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "answer" ) )) # Int |-> (sum))
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "mn" ) )) # Int |-> (mn))
-  ** (intArray.full a_pre n_pre values)
+  ** (intArray.full a n values)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def solver_safety_wit_8 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
   ((( &( "x" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** (intArray.full a_pre n_pre values)
+  ** (intArray.full a n values)
 |--
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
 noncomputable def solver_safety_wit_9 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -170,11 +205,12 @@ noncomputable def solver_safety_wit_9 : Prop :=
 
 noncomputable def solver_safety_wit_10 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -183,13 +219,14 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 |--
   “ (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x))) ”
-) \/
+) ∨
 (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -201,11 +238,12 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 )
 
 noncomputable def solver_safety_wit_10_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -215,11 +253,12 @@ noncomputable def solver_safety_wit_10_split_goal_1 : Prop :=
   “ (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) <= INT_MAX) ”
 
 noncomputable def solver_safety_wit_10_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -230,11 +269,12 @@ noncomputable def solver_safety_wit_10_split_goal_2 : Prop :=
 
 noncomputable def solver_safety_wit_11 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -243,13 +283,14 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 |--
   “ ((mn * x) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (mn * x)) ”
-) \/
+) ∨
 (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -261,11 +302,12 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 )
 
 noncomputable def solver_safety_wit_11_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -275,11 +317,12 @@ noncomputable def solver_safety_wit_11_split_goal_1 : Prop :=
   “ ((mn * x) <= INT_MAX) ”
 
 noncomputable def solver_safety_wit_11_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -290,11 +333,12 @@ noncomputable def solver_safety_wit_11_split_goal_2 : Prop :=
 
 noncomputable def solver_safety_wit_12 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -303,13 +347,14 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 |--
   “ ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x))) ”
-) \/
+) ∨
 (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -321,11 +366,12 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 )
 
 noncomputable def solver_safety_wit_12_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -335,11 +381,12 @@ noncomputable def solver_safety_wit_12_split_goal_1 : Prop :=
   “ ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) <= INT_MAX) ”
 
 noncomputable def solver_safety_wit_12_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -349,11 +396,12 @@ noncomputable def solver_safety_wit_12_split_goal_2 : Prop :=
   “ ((INT_MIN) <= (((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x))) ”
 
 noncomputable def solver_safety_wit_13 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -364,11 +412,12 @@ noncomputable def solver_safety_wit_13 : Prop :=
   “ (x ≠ (0 : Int)) ”
 
 noncomputable def solver_safety_wit_14 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -379,11 +428,12 @@ noncomputable def solver_safety_wit_14 : Prop :=
   “ ((INT_MIN) <= ((sum - (Znth i values (0 : Int))) - mn)) ”
 
 noncomputable def solver_safety_wit_15 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
   ** ((( &( "candidate" ) )) # Int |->_)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -395,10 +445,11 @@ noncomputable def solver_safety_wit_15 : Prop :=
 
 noncomputable def solver_safety_wit_16 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -407,12 +458,13 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 |--
   “ ((x + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (x + 1)) ”
-) \/
+) ∨
 (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -424,10 +476,11 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 )
 
 noncomputable def solver_safety_wit_16_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -437,10 +490,11 @@ noncomputable def solver_safety_wit_16_split_goal_1 : Prop :=
   “ ((x + 1) <= INT_MAX) ”
 
 noncomputable def solver_safety_wit_16_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -451,10 +505,11 @@ noncomputable def solver_safety_wit_16_split_goal_2 : Prop :=
 
 noncomputable def solver_safety_wit_17 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -463,12 +518,13 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 |--
   “ ((x + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (x + 1)) ”
-) \/
+) ∨
 (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -480,10 +536,11 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 )
 
 noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -493,10 +550,11 @@ noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
   “ ((x + 1) <= INT_MAX) ”
 
 noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -507,10 +565,11 @@ noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
 
 noncomputable def solver_safety_wit_18 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -519,12 +578,13 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 |--
   “ ((x + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (x + 1)) ”
-) \/
+) ∨
 (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -536,10 +596,11 @@ forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int
 )
 
 noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -549,10 +610,11 @@ noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
   “ ((x + 1) <= INT_MAX) ”
 
 noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -562,10 +624,11 @@ noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
   “ ((INT_MIN) <= (x + 1)) ”
 
 noncomputable def solver_safety_wit_19 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
-  (intArray.full a_pre n_pre values)
-  ** ((( &( "a" ) )) # Ptr |-> (a_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "mn" ) )) # Int |-> (mn))
   ** ((( &( "sum" ) )) # Int |-> (sum))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -576,59 +639,59 @@ noncomputable def solver_safety_wit_19 : Prop :=
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n_pre) ” &&
+  “ ((0 : Int) <= n) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
   “ ((0 : Int) <= (100 * (0 : Int))) ” &&
   “ (1 <= 101) ” &&
   “ (101 <= 101) ” &&
   “ (PrefixSummary values (0 : Int) (0 : Int) 101) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
+forall (values : (List Int)) (n : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
   TT && emp 
 |--
-  “ (PrefixSummary values (0 : Int) (0 : Int) 101) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ”
+  “ (PrefixSummary values (0 : Int) (0 : Int) 101) ”
   &&  emp
 )
 
 noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
+  forall (values : (List Int)) (n : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
   (PrefixSummary values (0 : Int) (0 : Int) 101)
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (i : Int) , ((((0 : Int) <= i) ∧ (i < (Zlength (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) ,
-  forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))
 
 noncomputable def solver_entail_wit_2_1 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
   “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= n_pre) ” &&
+  “ ((i + 1) <= n) ” &&
   “ ((0 : Int) <= (sum + (Znth i values (0 : Int)))) ” &&
   “ ((sum + (Znth i values (0 : Int))) <= (100 * (i + 1))) ” &&
   “ (1 <= (Znth i values (0 : Int))) ” &&
   “ ((Znth i values (0 : Int)) <= 101) ” &&
   “ (PrefixSummary values (i + 1) (sum + (Znth i values (0 : Int))) (Znth i values (0 : Int))) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
   TT && emp 
 |--
   “ (PrefixSummary values (i + 1) (sum + (Znth i values (0 : Int))) (Znth i values (0 : Int))) ”
@@ -636,29 +699,32 @@ forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (Pre
 )
 
 noncomputable def solver_entail_wit_2_1_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
   (PrefixSummary values (i + 1) (sum + (Znth i values (0 : Int))) (Znth i values (0 : Int)))
 
 noncomputable def solver_entail_wit_2_2 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
   “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= n_pre) ” &&
+  “ ((i + 1) <= n) ” &&
   “ ((0 : Int) <= (sum + (Znth i values (0 : Int)))) ” &&
   “ ((sum + (Znth i values (0 : Int))) <= (100 * (i + 1))) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 101) ” &&
   “ (PrefixSummary values (i + 1) (sum + (Znth i values (0 : Int))) mn) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
   TT && emp 
 |--
   “ (PrefixSummary values (i + 1) (sum + (Znth i values (0 : Int))) mn) ”
@@ -666,117 +732,108 @@ forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (Pre
 )
 
 noncomputable def solver_entail_wit_2_2_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) >= mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
   (PrefixSummary values (i + 1) (sum + (Znth i values (0 : Int))) mn)
 
 noncomputable def solver_entail_wit_3 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n_pre) ” &&
+  “ ((0 : Int) <= n) ” &&
   “ ((0 : Int) <= sum) ” &&
   “ (sum <= sum) ” &&
   “ (SearchMinimum values sum mn (0 : Int) 2 sum) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
   TT && emp 
 |--
   “ (SearchMinimum values sum mn (0 : Int) 2 sum) ” &&
   “ (mn <= 100) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ”
+  “ (PrefixSummary values n sum mn) ”
   &&  emp
 )
 
 noncomputable def solver_entail_wit_3_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
   (SearchMinimum values sum mn (0 : Int) 2 sum)
 
 noncomputable def solver_entail_wit_3_split_goal_2 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
   (mn <= 100)
 
 noncomputable def solver_entail_wit_3_split_goal_3 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
-  (PrefixSummary values n_pre sum mn)
-
-noncomputable def solver_entail_wit_3_split_goal_4 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
-  forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))
+  forall (values : (List Int)) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  (PrefixSummary values n sum mn)
 
 noncomputable def solver_entail_wit_4 : Prop :=
-  (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= 2) ” &&
   “ (2 <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i 2 answer) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
-(
-forall (values : (List Int)) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
-  TT && emp 
-|--
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ”
-  &&  emp
-)
-
-noncomputable def solver_entail_wit_4_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
-  forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))
+  &&  (intArray.full a n values)
 
 noncomputable def solver_entail_wit_5_1 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= (x + 1)) ” &&
   “ ((x + 1) <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x))) ” &&
   “ (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) <= sum) ” &&
   “ (SearchMinimum values sum mn i (x + 1) ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x))) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
   TT && emp 
 |--
   “ (SearchMinimum values sum mn i (x + 1) ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x))) ” &&
@@ -785,38 +842,42 @@ forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (s
 )
 
 noncomputable def solver_entail_wit_5_1_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
   (SearchMinimum values sum mn i (x + 1) ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)))
 
 noncomputable def solver_entail_wit_5_1_split_goal_2 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) < answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
   ((0 : Int) <= ((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)))
 
 noncomputable def solver_entail_wit_5_2 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= (x + 1)) ” &&
   “ ((x + 1) <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i (x + 1) answer) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
   TT && emp 
 |--
   “ (SearchMinimum values sum mn i (x + 1) answer) ”
@@ -824,34 +885,37 @@ forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (s
 )
 
 noncomputable def solver_entail_wit_5_2_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : (PrefixSummary values n_pre sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n_pre))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n_pre)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (((((sum - (Znth i values (0 : Int))) - mn) + (Z.quot (Znth i values (0 : Int)) x)) + (mn * x)) >= answer)) (PreH2 : (x <= (Znth i values (0 : Int)))) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (PrefixSummary values n sum mn)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * n))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer)) (PreH19 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
   (SearchMinimum values sum mn i (x + 1) answer)
 
 noncomputable def solver_entail_wit_5_3 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= (x + 1)) ” &&
   “ ((x + 1) <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i (x + 1) answer) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
   TT && emp 
 |--
   “ (SearchMinimum values sum mn i (x + 1) answer) ”
@@ -859,57 +923,58 @@ forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (s
 )
 
 noncomputable def solver_entail_wit_5_3_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
+  forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) ≠ (0 : Int))) ,
   (SearchMinimum values sum mn i (x + 1) answer)
 
 noncomputable def solver_entail_wit_6 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= n_pre) ” &&
+  “ ((i + 1) <= n) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn (i + 1) 2 answer) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
+forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
   TT && emp 
 |--
-  “ (SearchMinimum values sum mn (i + 1) 2 answer) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ”
+  “ (SearchMinimum values sum mn (i + 1) 2 answer) ”
   &&  emp
 )
 
 noncomputable def solver_entail_wit_6_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
+  forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
   (SearchMinimum values sum mn (i + 1) 2 answer)
-
-noncomputable def solver_entail_wit_6_split_goal_2 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x > (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k_2 : Int) , ((((0 : Int) <= k_2) ∧ (k_2 < (Zlength (values)))) -> ((1 <= (Znth k_2 values (0 : Int))) ∧ ((Znth k_2 values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
-  forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))
 
 noncomputable def solver_return_wit_1 : Prop :=
   (
-forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
-  (intArray.full a_pre n_pre values)
+forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
+  (intArray.full a n values)
 |--
   “ (Spec values answer) ”
-  &&  (intArray.full a_pre n_pre values)
-) \/
+  &&  (intArray.full a n values)
+) ∨
 (
-forall (values : (List Int)) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
+forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
   TT && emp 
 |--
   “ (Spec values answer) ”
@@ -917,163 +982,171 @@ forall (values : (List Int)) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) 
 )
 
 noncomputable def solver_return_wit_1_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n_pre : Int) (answer : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (i >= n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n_pre)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
+  forall (values : (List Int)) (n : Int) (mn : Int) (sum : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer)) ,
   (Spec values answer)
 
 noncomputable def solver_partial_solve_wit_1 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
 |--
-  “ (i < n_pre) ” &&
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
+  “ (i < n) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((0 : Int) <= sum) ” &&
   “ (sum <= (100 * i)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 101) ” &&
   “ (PrefixSummary values i sum mn) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 noncomputable def solver_partial_solve_wit_2 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= sum)) (PreH9 : (sum <= (100 * i))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
 |--
-  “ (i < n_pre) ” &&
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
+  “ (i < n) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((0 : Int) <= sum) ” &&
   “ (sum <= (100 * i)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 101) ” &&
   “ (PrefixSummary values i sum mn) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 noncomputable def solver_partial_solve_wit_3 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (mn : Int) (sum : Int) (i : Int) (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n_pre)) (PreH3 : (2 <= (Zlength (values)))) (PreH4 : ((Zlength (values)) <= 50000)) (PreH5 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum : Int) (mn : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 50000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= sum)) (PreH10 : (sum <= (100 * i))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn)) ,
+  (intArray.full a n values)
 |--
   “ ((Znth i values (0 : Int)) < mn) ” &&
-  “ (i < n_pre) ” &&
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
+  “ (i < n) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((0 : Int) <= sum) ” &&
   “ (sum <= (100 * i)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 101) ” &&
   “ (PrefixSummary values i sum mn) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 noncomputable def solver_partial_solve_wit_4 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (2 <= (Zlength (values)))) (PreH2 : ((Zlength (values)) <= 50000)) (PreH3 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH4 : (n_pre = (Zlength (values)))) (PreH5 : (PrefixSummary values n_pre sum mn)) (PreH6 : ((0 : Int) <= sum)) (PreH7 : (sum <= (100 * n_pre))) (PreH8 : (1 <= mn)) (PreH9 : (mn <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n_pre)) (PreH12 : (2 <= x)) (PreH13 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= sum)) (PreH16 : (SearchMinimum values sum mn i x answer)) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (PrefixSummary values n sum mn)) (PreH6 : ((0 : Int) <= sum)) (PreH7 : (sum <= (100 * n))) (PreH8 : (1 <= mn)) (PreH9 : (mn <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (2 <= x)) (PreH13 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= sum)) (PreH16 : (SearchMinimum values sum mn i x answer)) ,
+  (intArray.full a n values)
 |--
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= x) ” &&
   “ (x <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i x answer) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 noncomputable def solver_partial_solve_wit_5 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) ,
+  (intArray.full a n values)
 |--
   “ (x <= (Znth i values (0 : Int))) ” &&
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= x) ” &&
   “ (x <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i x answer) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 noncomputable def solver_partial_solve_wit_6 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
 |--
   “ (x <= (Znth i values (0 : Int))) ” &&
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= x) ” &&
   “ (x <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i x answer) ” &&
   “ ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int)) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 noncomputable def solver_partial_solve_wit_7 : Prop :=
-  forall (values : (List Int)) (a_pre : Int) (n_pre : Int) (answer : Int) (x : Int) (i : Int) (sum : Int) (mn : Int) (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= (Zlength (values)))) (PreH3 : ((Zlength (values)) <= 50000)) (PreH4 : forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n_pre = (Zlength (values)))) (PreH6 : (PrefixSummary values n_pre sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n_pre))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n_pre)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
-  (intArray.full a_pre n_pre values)
+  forall (values : (List Int)) (a : Int) (n : Int) (mn : Int) (sum : Int) (i : Int) (x : Int) (answer : Int) ,
+forall (PreH1 : (x <= (Znth i values (0 : Int)))) (PreH2 : (2 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 50000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (PrefixSummary values n sum mn)) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (100 * n))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values (0 : Int)) + 1))) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer)) (PreH18 : ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int))) ,
+  (intArray.full a n values)
 |--
   “ (x <= (Znth i values (0 : Int))) ” &&
-  “ (2 <= (Zlength (values))) ” &&
-  “ ((Zlength (values)) <= 50000) ” &&
-  “ forall (k : Int) , ((((0 : Int) <= k) ∧ (k < (Zlength (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
-  “ (n_pre = (Zlength (values))) ” &&
-  “ (PrefixSummary values n_pre sum mn) ” &&
+  “ (2 <= ((@Zlength Int) (values))) ” &&
+  “ (((@Zlength Int) (values)) <= 50000) ” &&
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100))) ” &&
+  “ (n = ((@Zlength Int) (values))) ” &&
+  “ (PrefixSummary values n sum mn) ” &&
   “ ((0 : Int) <= sum) ” &&
-  “ (sum <= (100 * n_pre)) ” &&
+  “ (sum <= (100 * n)) ” &&
   “ (1 <= mn) ” &&
   “ (mn <= 100) ” &&
   “ ((0 : Int) <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (2 <= x) ” &&
   “ (x <= ((Znth i values (0 : Int)) + 1)) ” &&
   “ ((0 : Int) <= answer) ” &&
   “ (answer <= sum) ” &&
   “ (SearchMinimum values sum mn i x answer) ” &&
   “ ((Z.rem (Znth i values (0 : Int)) x) = (0 : Int)) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
-  ** (intArray.missing_i a_pre i (0 : Int) n_pre values)
+  &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i values (0 : Int))))
+  ** (intArray.missing_i a i (0 : Int) n values)
 
 
 structure VC_Correct : Type where
@@ -1090,6 +1163,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1107,7 +1181,6 @@ structure VC_Correct : Type where
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1
   proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
-  proof_of_solver_entail_wit_4 : solver_entail_wit_4
   proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1
   proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2
   proof_of_solver_entail_wit_5_3 : solver_entail_wit_5_3

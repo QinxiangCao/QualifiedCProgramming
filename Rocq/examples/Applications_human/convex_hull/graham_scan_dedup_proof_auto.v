@@ -260,13 +260,7 @@ Proof. Admitted.
 Lemma proof_of_partition_polar_points_partial_solve_wit_5 : partition_polar_points_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_partition_polar_points_partial_solve_wit_6_pure : partition_polar_points_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_polar_points_partial_solve_wit_6 : partition_polar_points_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_partition_polar_points_partial_solve_wit_7_pure : partition_polar_points_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_polar_points_partial_solve_wit_7 : partition_polar_points_partial_solve_wit_7.
@@ -291,9 +285,6 @@ Lemma proof_of_quicksort_polar_points_safety_wit_6 : quicksort_polar_points_safe
 Proof. Admitted.
 
 Lemma proof_of_quicksort_polar_points_safety_wit_7 : quicksort_polar_points_safety_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_polar_points_partial_solve_wit_1_pure : quicksort_polar_points_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_polar_points_partial_solve_wit_1 : quicksort_polar_points_partial_solve_wit_1.
@@ -383,9 +374,6 @@ Proof. Admitted.
 Lemma proof_of_dedup_points_and_find_leftmost_partial_solve_wit_4 : dedup_points_and_find_leftmost_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_dedup_points_and_find_leftmost_partial_solve_wit_5_pure : dedup_points_and_find_leftmost_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_dedup_points_and_find_leftmost_partial_solve_wit_5 : dedup_points_and_find_leftmost_partial_solve_wit_5.
 Proof. Admitted.
 
@@ -452,13 +440,7 @@ Proof. Admitted.
 Lemma proof_of_graham_scan_dedup_return_wit_1 : graham_scan_dedup_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_graham_scan_dedup_partial_solve_wit_1_pure : graham_scan_dedup_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_graham_scan_dedup_partial_solve_wit_1 : graham_scan_dedup_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_graham_scan_dedup_partial_solve_wit_2_pure : graham_scan_dedup_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_graham_scan_dedup_partial_solve_wit_2 : graham_scan_dedup_partial_solve_wit_2.
@@ -476,13 +458,7 @@ Proof. Admitted.
 Lemma proof_of_graham_scan_dedup_partial_solve_wit_6 : graham_scan_dedup_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_graham_scan_dedup_partial_solve_wit_7_pure : graham_scan_dedup_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_graham_scan_dedup_partial_solve_wit_7 : graham_scan_dedup_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_graham_scan_dedup_partial_solve_wit_8_pure : graham_scan_dedup_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_graham_scan_dedup_partial_solve_wit_8 : graham_scan_dedup_partial_solve_wit_8.

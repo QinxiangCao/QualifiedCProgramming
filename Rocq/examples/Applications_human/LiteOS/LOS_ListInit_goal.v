@@ -13,26 +13,26 @@ From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
 Definition LOS_ListInit_return_wit_1 :=
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_pre)
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_pre)
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_2: Z) ,
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_2)
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_2)
 |--
-  (store_dll storeA list_pre (@nil (@DL_Node A)) )
+  ((@store_dll A) storeA list_2 (@nil (@DL_Node A)) )
 ) \/
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_pre)
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_pre)
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_2: Z) ,
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_2)
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_2)
 |--
-  (store_dll storeA list_pre (@nil (@DL_Node A)) )
+  ((@store_dll A) storeA list_2 (@nil (@DL_Node A)) )
 ).
 
 Definition LOS_ListInit_return_wit_1_split_goal_spatial :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_pre)
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_pre)
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_2: Z) ,
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_2)
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_2)
 |--
-  (store_dll storeA list_pre (@nil (@DL_Node A)) )
+  ((@store_dll A) storeA list_2 (@nil (@DL_Node A)) )
 .
 
 Module Type VC_Correct.

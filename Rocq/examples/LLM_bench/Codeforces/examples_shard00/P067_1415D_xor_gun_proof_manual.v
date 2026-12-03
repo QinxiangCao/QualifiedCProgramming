@@ -14,7 +14,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   apply PreH4.
   exact H.
 Qed.
@@ -22,7 +22,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   apply PreH3.
   exact H.
 Qed.
@@ -40,24 +40,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_3 : solver_entail_wit_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  exact H.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
@@ -71,7 +61,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vx_2 x bx PreH15 PreH24 PreH1 PreH21 (conj PreH22 PreH23))
+       vx x bx PreH15 PreH24 PreH1 PreH21 (conj PreH22 PreH23))
     as Hbounds.
   tauto.
 Qed.
@@ -81,7 +71,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vx_2 x bx PreH15 PreH24 PreH1 PreH21 (conj PreH22 PreH23))
+       vx x bx PreH15 PreH24 PreH1 PreH21 (conj PreH22 PreH23))
     as Hbounds.
   tauto.
 Qed.
@@ -91,7 +81,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vx_2 x bx PreH15 PreH24 PreH1 PreH21 (conj PreH22 PreH23))
+       vx x bx PreH15 PreH24 PreH1 PreH21 (conj PreH22 PreH23))
     as Hbounds.
   tauto.
 Qed.
@@ -110,24 +100,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  exact H.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
@@ -141,7 +121,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vy_2 y by_count PreH17 PreH27 PreH1 PreH24 (conj PreH25 PreH26))
+       vy y by_count PreH17 PreH27 PreH1 PreH24 (conj PreH25 PreH26))
     as Hbounds.
   tauto.
 Qed.
@@ -151,7 +131,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vy_2 y by_count PreH17 PreH27 PreH1 PreH24 (conj PreH25 PreH26))
+       vy y by_count PreH17 PreH27 PreH1 PreH24 (conj PreH25 PreH26))
     as Hbounds.
   tauto.
 Qed.
@@ -161,7 +141,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vy_2 y by_count PreH17 PreH27 PreH1 PreH24 (conj PreH25 PreH26))
+       vy y by_count PreH17 PreH27 PreH1 PreH24 (conj PreH25 PreH26))
     as Hbounds.
   tauto.
 Qed.
@@ -180,24 +160,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_3 : solver_entail_wit_6_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  exact H.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_1 : solver_entail_wit_7_split_goal_1.
@@ -211,7 +181,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vz_2 z bz PreH19 PreH30 PreH1 PreH27 (conj PreH28 PreH29))
+       vz z bz PreH19 PreH30 PreH1 PreH27 (conj PreH28 PreH29))
     as Hbounds.
   tauto.
 Qed.
@@ -221,7 +191,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vz_2 z bz PreH19 PreH30 PreH1 PreH27 (conj PreH28 PreH29))
+       vz z bz PreH19 PreH30 PreH1 PreH27 (conj PreH28 PreH29))
     as Hbounds.
   tauto.
 Qed.
@@ -231,7 +201,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (bitscan_positive_step_bounds__bit_shift_loops
-       vz_2 z bz PreH19 PreH30 PreH1 PreH27 (conj PreH28 PreH29))
+       vz z bz PreH19 PreH30 PreH1 PreH27 (conj PreH28 PreH29))
     as Hbounds.
   tauto.
 Qed.
@@ -266,23 +236,14 @@ Proof.
     exact Hequal_xy.
 Qed.
 
-Lemma proof_of_solver_entail_wit_8_1_split_goal_2 : solver_entail_wit_8_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_8_1_split_goal_3 : solver_entail_wit_8_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_8_1 : solver_entail_wit_8_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_8_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_8_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_8_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_2_split_goal_1 : solver_entail_wit_8_2_split_goal_1.
@@ -306,23 +267,14 @@ Proof.
     exact Hequal_yz.
 Qed.
 
-Lemma proof_of_solver_entail_wit_8_2_split_goal_2 : solver_entail_wit_8_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_8_2_split_goal_3 : solver_entail_wit_8_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eauto.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_8_2 : solver_entail_wit_8_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_8_2_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_8_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_8_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_split_goal_1 : solver_entail_wit_9_split_goal_1.
@@ -331,24 +283,14 @@ Proof.
   apply prefix_xor_table_zero__prefix_table.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_split_goal_2 : solver_entail_wit_9_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_9_split_goal_3 : solver_entail_wit_9_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  lia.
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_9_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_9_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_split_goal_1 : solver_entail_wit_10_split_goal_1.
@@ -359,15 +301,15 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply (IntArray.full_Zlength (&("pre")) 64
     (replace_Znth (i + 1)
-      (Z.lxor (Znth i prefixes_2 0) (Znth i values 0)) prefixes_2)).
+      (Z.lxor (Znth i prefixes 0) (Znth i values 0)) prefixes)).
   Intros.
   Exists (replace_Znth (i + 1)
-    (Z.lxor (Znth i prefixes_2 0) (Znth i values 0)) prefixes_2).
+    (Z.lxor (Znth i prefixes 0) (Znth i values 0)) prefixes).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.full (&("pre")) 64
       (replace_Znth (i + 1)
-        (Z.lxor (Znth i prefixes_2 0) (Znth i values 0)) prefixes_2)).
+        (Z.lxor (Znth i prefixes 0) (Znth i values 0)) prefixes)).
   - split_pures; dump_pre_spatial; try lia; try assumption.
     eapply prefix_xor_table_replace_step__prefix_table.
     + exact PreH9.
@@ -385,66 +327,26 @@ Qed.
 Lemma proof_of_solver_entail_wit_11_split_goal_2 : solver_entail_wit_11_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace n_pre with i by lia.
+  replace n with i by lia.
   assumption.
 Qed.
 
-Lemma proof_of_solver_entail_wit_11_split_goal_3 : solver_entail_wit_11_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_11_split_goal_4 : solver_entail_wit_11_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  lia.
-Qed.
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_11 : solver_entail_wit_11.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_11_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_11_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_11_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_11_split_goal_4.
 Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_1 : solver_entail_wit_12_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_12_split_goal_2 : solver_entail_wit_12_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH5 k H).
-Qed.
 
-Lemma proof_of_solver_entail_wit_12 : solver_entail_wit_12.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_entail_wit_12_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_12_split_goal_2.
-Qed.
 
-Lemma proof_of_solver_entail_wit_13_split_goal_1 : solver_entail_wit_13_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_entail_wit_13_split_goal_2 : solver_entail_wit_13_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH5 k H).
-Qed.
-
-Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_entail_wit_13_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_13_split_goal_2.
-Qed.
 
 Lemma proof_of_solver_entail_wit_14_split_goal_1 : solver_entail_wit_14_split_goal_1.
 Proof.
@@ -452,23 +354,14 @@ Proof.
   eapply brute_search_state_next_l__brute_search_cursor; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_split_goal_2 : solver_entail_wit_14_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_14_split_goal_3 : solver_entail_wit_14_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH5 k H).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_14 : solver_entail_wit_14.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_14_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_14_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_14_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_15_split_goal_1 : solver_entail_wit_15_split_goal_1.
@@ -477,30 +370,21 @@ Proof.
   eapply brute_search_state_next_mid__brute_search_cursor; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_15_split_goal_2 : solver_entail_wit_15_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_15_split_goal_3 : solver_entail_wit_15_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH5 k H).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_15 : solver_entail_wit_15.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_15_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_15_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_15_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_1_split_goal_1 : solver_entail_wit_16_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (prefix_table_destructive_window__brute_search_window
-    values prefixes_2 n_pre l mid r PreH16 ltac:(lia) ltac:(lia)
+    values prefixes n l mid r PreH16 ltac:(lia) ltac:(lia)
     ltac:(lia) PreH2) as Hwindow.
   pose proof (brute_search_state_consume__brute_search_window
     values l mid r ans PreH17) as Hconsume.
@@ -542,7 +426,7 @@ Lemma proof_of_solver_entail_wit_16_3_split_goal_1 : solver_entail_wit_16_3_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (prefix_table_destructive_window__brute_search_window
-    values prefixes_2 n_pre l mid r PreH16 ltac:(lia) ltac:(lia)
+    values prefixes n l mid r PreH16 ltac:(lia) ltac:(lia)
     ltac:(lia) PreH2) as Hwindow.
   pose proof (brute_search_state_consume__brute_search_window
     values l mid r ans PreH17) as Hconsume.
@@ -562,11 +446,11 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (finished_window_search_spec_none__final_search_result values n_pre).
+  apply (finished_window_search_spec_none__final_search_result values n).
   - lia.
   - exact PreH3.
   - subst ans.
-    replace l with n_pre in PreH13 by lia.
+    replace l with n in PreH13 by lia.
     exact PreH13.
 Qed.
 
@@ -580,11 +464,11 @@ Lemma proof_of_solver_return_wit_2_split_goal_1 : solver_return_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (finished_window_search_spec_min__final_search_result
-    values n_pre ans).
+    values n ans).
   - lia.
   - exact PreH3.
   - exact PreH1.
-  - replace l with n_pre in PreH13 by lia.
+  - replace l with n in PreH13 by lia.
     exact PreH13.
 Qed.
 
@@ -600,7 +484,7 @@ Proof.
   exfalso.
   pose proof
     (sorted_no_equal_bit_triples_length_bound__large_input_final
-      values n_pre i PreH3 PreH4 PreH6 PreH7 PreH8 PreH9 PreH2 PreH10)
+      values n i PreH3 PreH4 PreH6 PreH7 PreH8 PreH9 PreH2 PreH10)
     as Hlength_bound.
   lia.
 Qed.
@@ -636,7 +520,7 @@ Proof.
   { rewrite <- Hby, <- Hbz.
     exact PreH1. }
   eapply equal_adjacent_bits_spec_one__equal_bit_boundary
-    with (n := n_pre) (i := i) (vx := vx) (vy := vy) (vz := vz);
+    with (n := n) (i := i) (vx := vx) (vy := vy) (vz := vz);
     eauto; try lia.
 Qed.
 

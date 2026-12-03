@@ -56,56 +56,40 @@ theorem common_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.common
        cancel)
 
 theorem common_strategy19_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy19 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy19
-  try simp only [should_be_equal, DerivedPredSig.dup_data_at_error_prop]
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!; try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
-  all_goals (wand_elim; pureIntros; subst_vars; try cancel; try (unfold dup_data_at_error; entailer!); try entailer!)
-  all_goals first
-    | exact fun _ h => False.elim h
-    | exact (unsigned_Lastnbits_range _ _ (by assumption)).1
-    | (have hpq : p = q := by omega
-       subst q
-       cancel)
+  have h : valid_object naive_C_Rules.Arch p (Int.ofNat 4) 4 ∧ valid_signed_value 4 x := by assumption
+  have hv : (-2147483648 : Int) ≤ x ∧ x < 2147483648 := h.2
+  have hr : INT_MIN ≤ x ∧ x ≤ INT_MAX := by
+    change (-2147483648 : Int) ≤ x ∧ x ≤ 2147483647
+    omega
+  entailer!
 
 theorem common_strategy20_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy20 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy20
-  try simp only [should_be_equal, DerivedPredSig.dup_data_at_error_prop]
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!; try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
-  all_goals (wand_elim; pureIntros; subst_vars; try cancel; try (unfold dup_data_at_error; entailer!); try entailer!)
-  all_goals first
-    | exact fun _ h => False.elim h
-    | exact (unsigned_Lastnbits_range _ _ (by assumption)).1
-    | (have hpq : p = q := by omega
-       subst q
-       cancel)
+  have h : valid_object naive_C_Rules.Arch p (Int.ofNat 4) 4 ∧ valid_signed_value 4 x := by assumption
+  have hv : (-2147483648 : Int) ≤ x ∧ x < 2147483648 := h.2
+  have hr : INT_MIN ≤ x ∧ x ≤ INT_MAX := by
+    change (-2147483648 : Int) ≤ x ∧ x ≤ 2147483647
+    omega
+  entailer!
 
 theorem common_strategy21_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy21 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy21
-  try simp only [should_be_equal, DerivedPredSig.dup_data_at_error_prop]
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!; try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
-  all_goals (wand_elim; pureIntros; subst_vars; try cancel; try (unfold dup_data_at_error; entailer!); try entailer!)
-  all_goals first
-    | exact fun _ h => False.elim h
-    | exact (unsigned_Lastnbits_range _ _ (by assumption)).1
-    | (have hpq : p = q := by omega
-       subst q
-       cancel)
+  have h : valid_object naive_C_Rules.Arch p (Int.ofNat 4) 4 ∧ valid_unsigned_value 4 x := by assumption
+  have hv : (0 : Int) ≤ x ∧ x < 4294967296 := h.2
+  have hr : 0 ≤ x ∧ x ≤ UINT_MAX := by
+    change (0 : Int) ≤ x ∧ x ≤ 4294967295
+    omega
+  entailer!
 
 theorem common_strategy22_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy22 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy22
-  try simp only [should_be_equal, DerivedPredSig.dup_data_at_error_prop]
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!; try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
-  all_goals (wand_elim; pureIntros; subst_vars; try cancel; try (unfold dup_data_at_error; entailer!); try entailer!)
-  all_goals first
-    | exact fun _ h => False.elim h
-    | exact (unsigned_Lastnbits_range _ _ (by assumption)).1
-    | (have hpq : p = q := by omega
-       subst q
-       cancel)
+  have h : valid_object naive_C_Rules.Arch p (Int.ofNat 4) 4 ∧ valid_unsigned_value 4 x := by assumption
+  have hv : (0 : Int) ≤ x ∧ x < 4294967296 := h.2
+  have hr : 0 ≤ x ∧ x ≤ UINT_MAX := by
+    change (0 : Int) ≤ x ∧ x ≤ 4294967295
+    omega
+  entailer!
 
 theorem common_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy3 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy3

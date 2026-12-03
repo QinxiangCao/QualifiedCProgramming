@@ -1,4 +1,5 @@
 import SimpleC.CoreLang.CTypes
+import SimpleC.SL.CValueType
 import SimpleC.SL.Assertion
 import MonadLib.MonadErr.MonadErrHoare
 
@@ -7,6 +8,7 @@ separating conjunction. HoareExpr quantifies over every disjoint frame, as in
 the Rocq FunAssertion module. -/
 namespace SimpleC.SL.FunAssertion
 
+open AUXLib
 open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
 open SimpleC.SL.Mem SimpleC.SL.CommonAssertion
 open Unifysl.LogicGenerator.demo932 MonadLib
@@ -14,14 +16,8 @@ open Unifysl.LogicGenerator.demo932 MonadLib
 abbrev ParamSig := List SimpleCtype
 abbrev FuncSig := ParamSig × SimpleCtype
 
-def RetType : SimpleCtype → Type
-  | .CT_basic .CT_void => Unit
-  | _ => Int
-
-def ParamTuple : ParamSig → Type
-  | [] => Unit
-  | [_] => Int
-  | _ :: t :: ts => Int × ParamTuple (t :: ts)
+abbrev RetType := CValueType.ValueType
+abbrev ParamTuple := CValueType.ParamTuple
 
 abbrev FunSem (s : FuncSig) := ParamTuple s.1 → program mem (RetType s.2)
 abbrev FunEnv := (s : FuncSig) → Int → Option (FunSem s)
@@ -183,7 +179,7 @@ theorem allp_corable (P : α → Assertion) (h : ∀ a, corable (P a)) :
   exact ⟨fun hp a => (h a l r st hj).mp (hp a),
     fun hp a => (h a l r st hj).mpr (hp a)⟩
 
-theorem HoareExpr_raw_mono {R : Type} {P1 P2 : Assertion}
+theorem HoareExpr_raw_monotone {R : Type} {P1 P2 : Assertion}
     {c : program mem R} {Q1 Q2 : R → Assertion}
     (hP : derivable1 P2 P1) (hQ : ∀ r, derivable1 (Q1 r) (Q2 r)) :
     derivable1 (HoareExpr_raw P1 c Q1) (HoareExpr_raw P2 c Q2) := by
@@ -191,23 +187,46 @@ theorem HoareExpr_raw_mono {R : Type} {P1 P2 : Assertion}
   exact ⟨fun a m1 m2 hp hc => hQ a _ (h.1 a m1 m2 (hP _ hp) hc),
     fun m hp => h.2 m (hP _ hp)⟩
 
-theorem HoareExpr_mono {R : Type} {P1 P2 : Assertion}
+theorem HoareExpr_monotone {R : Type} {P1 P2 : Assertion}
     {c : program mem R} {Q1 Q2 : R → Assertion}
     (hP : derivable1 P2 P1) (hQ : ∀ r, derivable1 (Q1 r) (Q2 r)) :
     derivable1 (HoareExpr P1 c Q1) (HoareExpr P2 c Q2) := by
   intro st h frame
-  apply HoareExpr_raw_mono (P1 := sepcon P1 frame) (Q1 := fun r => sepcon (Q1 r) frame) _ _ st (h frame)
+  apply HoareExpr_raw_monotone (P1 := sepcon P1 frame) (Q1 := fun r => sepcon (Q1 r) frame) _ _ st (h frame)
   · rintro s ⟨l, r, hj, hp, hf⟩
     exact ⟨l, r, hj, hP l hp, hf⟩
   · rintro a s ⟨l, r, hj, hq, hf⟩
     exact ⟨l, r, hj, hQ a l hq, hf⟩
+
+instance func_ptr_spec_derivable1_Proper {s : FuncSig} :
+    Proper (respectful Eq (respectful (pointwise_relation (FunSem s) derivable1)
+      derivable1)) (@func_ptr_spec s) where
+  proper := by
+    rintro f _ rfl S T h
+    exact func_ptr_spec_mono f S T h
+
+instance HoareExpr_raw_mono {R : Type} :
+    Proper (respectful (flipRel derivable1) (respectful Eq
+      (respectful (pointwise_relation R derivable1) derivable1)))
+      (@HoareExpr_raw R) where
+  proper := by
+    rintro P1 P2 hp c _ rfl Q1 Q2 hq
+    exact HoareExpr_raw_monotone hp hq
+
+instance HoareExpr_mono {R : Type} :
+    Proper (respectful (flipRel derivable1) (respectful Eq
+      (respectful (pointwise_relation R derivable1) derivable1)))
+      (@HoareExpr R) where
+  proper := by
+    rintro P1 P2 hp c _ rfl Q1 Q2 hq
+    exact HoareExpr_monotone hp hq
 
 theorem HoareExpr_exists {A R : Type} (P : A → Assertion)
     (c : program mem R) (Q : R → Assertion) :
     logic_equiv (HoareExpr (exp P) c Q) (allp (fun a => HoareExpr (P a) c Q)) := by
   constructor
   · intro st h x
-    apply HoareExpr_mono (P1 := exp P) (Q1 := Q) _ (fun _ _ hq => hq) st h
+    apply HoareExpr_monotone (P1 := exp P) (Q1 := Q) _ (fun _ _ hq => hq) st h
     intro s hp
     exact ⟨x, hp⟩
   · intro st h frame
@@ -221,7 +240,7 @@ theorem HoareExpr_forget_frame {A : Type} (P : Assertion)
     (c : program mem A) (Q : A → Assertion) :
     derivable1 (HoareExpr P c Q) (HoareExpr_raw P c Q) := by
   intro st h
-  exact HoareExpr_raw_mono (Context.derivable1_sepcon_emp_r P)
+  exact HoareExpr_raw_monotone (Context.derivable1_sepcon_emp_r P)
     (fun a => Context.derivable1_sepcon_emp_l (Q a)) st (h emp)
 
 theorem frame_rule_sound {A : Type} (c : program mem A)
@@ -229,7 +248,7 @@ theorem frame_rule_sound {A : Type} (c : program mem A)
     derivable1 (HoareExpr P c Q)
       (HoareExpr (sepcon P R) c (fun a => sepcon (Q a) R)) := by
   intro st h frame
-  exact HoareExpr_raw_mono ((Context.logic_equiv_sepcon_assoc P R frame).2)
+  exact HoareExpr_raw_monotone ((Context.logic_equiv_sepcon_assoc P R frame).2)
     (fun a => Context.derivable1_sepcon_assoc1 (Q a) R frame) st (h (sepcon R frame))
 
 theorem HoareFun_exists {A : Type} {s : FuncSig}
@@ -286,7 +305,7 @@ theorem HoareFun_conseq {s : FuncSig} (Pbase Pderived : ParamTuple s.1 → Asser
     (hq : ∀ θ r, derivable1 (Qbase θ r) (Qderived θ r)) (F : FunSem s) :
     derivable1 (HoareFun s Pbase Qbase F) (HoareFun s Pderived Qderived F) := by
   intro st h θ
-  exact HoareExpr_mono (hp θ) (hq θ) st (h θ)
+  exact HoareExpr_monotone (hp θ) (hq θ) st (h θ)
 
 theorem HoareFun_ramification {s : FuncSig}
     (Pbase Pderived : ParamTuple s.1 → Assertion)
@@ -301,7 +320,7 @@ theorem HoareFun_ramification {s : FuncSig}
       (Qderived θ r) := by
     rintro r st ⟨l, rr, hj, hq, hw⟩
     exact hw r l st (PrimitiveRules.join_comm _ _ _ hj) hq
-  exact HoareExpr_mono (hram θ) hpost st
+  exact HoareExpr_monotone (hram θ) hpost st
     (frame_rule_sound (F θ) (Pbase θ) (Qbase θ) _ st (h θ))
 
 end SimpleC.SL.FunAssertion

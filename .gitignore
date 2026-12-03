@@ -1,6 +1,9 @@
 # config file
 CONFIGURE
 
+# QCP binaries are downloaded separately from qua.codes starting with 2.2.0.
+/bin/
+
 # Object files, in general
 *.glob
 *.vo

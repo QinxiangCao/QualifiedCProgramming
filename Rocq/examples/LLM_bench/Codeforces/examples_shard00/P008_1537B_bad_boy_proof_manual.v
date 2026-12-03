@@ -8,7 +8,7 @@ Local Open Scope sac.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (1, 1) (n_pre, m_pre).
+  Exists (1, 1) (n, m).
   split_pure_spatial.
   - unfold zpair_fst, zpair_snd.
     simpl.

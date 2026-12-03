@@ -3,8 +3,6 @@
      Corable.corable,
      Corable_withAxiomatization.corable_preserved',
      Corable_withAxiomatization.corable_andp_sepcon1,
-     MinimumCorable.corable_impp,
-     SepconCorable.corable_sepcon,
      CoqPropCorable.corable_coq_prop.
    - Lemmas:
      corable_sepcon_andp2, corable_sepcon_andp1,
@@ -43,24 +41,6 @@ class Corable_withAxiomatization (L : Language.{u})
 
 export Corable_withAxiomatization (corable_preserved' corable_andp_sepcon1)
 
-class MinimumCorable (L : Language.{u}) [MinimumLanguage L]
-    (Cor : Corable L) : Prop where
-  corable_impp :
-    forall x y : @Language.expr L,
-      @Corable.corable L Cor x ->
-        @Corable.corable L Cor y -> @Corable.corable L Cor (x ⟶ y)
-
-export MinimumCorable (corable_impp)
-
-class SepconCorable (L : Language.{u}) [SepconLanguage L]
-    (Cor : Corable L) : Prop where
-  corable_sepcon :
-    forall x y : @Language.expr L,
-      @Corable.corable L Cor x ->
-        @Corable.corable L Cor y -> @Corable.corable L Cor (x * y)
-
-export SepconCorable (corable_sepcon)
-
 class CoqPropCorable (L : Language.{u}) [CoqPropLanguage L]
     (Cor : Corable L) : Prop where
   corable_coq_prop :
@@ -77,6 +57,7 @@ variable [MinimumAxiomatization L Gamma] [AndAxiomatization L Gamma]
 variable [IffAxiomatization L Gamma] [SepconAxiomatization L Gamma]
 variable [Cor : Corable L] [CorAX : Corable_withAxiomatization L Gamma Cor]
 
+omit [AndAxiomatization L Gamma] [SepconAxiomatization L Gamma] in
 private theorem iffp_elim1_local :
     forall x y : @Language.expr L,
       @Provable.provable L Gamma (x ⟷ y) ->
@@ -85,6 +66,7 @@ private theorem iffp_elim1_local :
   exact MinimumAxiomatization.modus_ponens
     (Gamma := Gamma) (x ⟷ y) (x ⟶ y) (IffAxiomatization.provable_iffp_elim1 x y) h
 
+omit [AndAxiomatization L Gamma] [SepconAxiomatization L Gamma] in
 private theorem iffp_elim2_local :
     forall x y : @Language.expr L,
       @Provable.provable L Gamma (x ⟷ y) ->
@@ -200,6 +182,42 @@ theorem corable_andp_sepcon2 :
     Corable_withAxiomatization.corable_andp_sepcon1
       (GammaP := Gamma) (Cor := Cor) P Q R hP
   exact corable_iffp_trans ((Q && P) * R) ((P && Q) * R) (P && (Q * R)) h1 h2
+
+section CorableLogicEquiv
+
+variable [GammaD1 : Derivable1 L] [GammaE : LogicEquiv L]
+variable [Derivable1FromProvable L Gamma GammaD1] [EquivDerivable1 L GammaD1 GammaE]
+
+omit [AndAxiomatization L Gamma] [SepconAxiomatization L Gamma] in
+theorem logic_equiv_corable_andp_sepcon1 (P Q R : @Language.expr L) (h : corable P) :
+    logic_equiv ((P && Q) * R) (P && (Q * R)) := by
+  have hp := corable_andp_sepcon1 (GammaP := Gamma) P Q R h
+  exact (__logic_equiv_derivable1 _ _).mpr
+    ⟨(__derivable1_provable _ _).mpr (iffp_elim1_local _ _ hp),
+      (__derivable1_provable _ _).mpr (iffp_elim2_local _ _ hp)⟩
+
+theorem logic_equiv_corable_sepcon_andp2 (P Q R : @Language.expr L) (h : corable P) :
+    logic_equiv (Q * (R && P)) (P && (Q * R)) := by
+  have hp := corable_sepcon_andp2 (Gamma := Gamma) P Q R h
+  exact (__logic_equiv_derivable1 _ _).mpr
+    ⟨(__derivable1_provable _ _).mpr (iffp_elim1_local _ _ hp),
+      (__derivable1_provable _ _).mpr (iffp_elim2_local _ _ hp)⟩
+
+theorem logic_equiv_corable_sepcon_andp1 (P Q R : @Language.expr L) (h : corable P) :
+    logic_equiv (Q * (P && R)) (P && (Q * R)) := by
+  have hp := corable_sepcon_andp1 (Gamma := Gamma) P Q R h
+  exact (__logic_equiv_derivable1 _ _).mpr
+    ⟨(__derivable1_provable _ _).mpr (iffp_elim1_local _ _ hp),
+      (__derivable1_provable _ _).mpr (iffp_elim2_local _ _ hp)⟩
+
+theorem logic_equiv_corable_andp_sepcon2 (P Q R : @Language.expr L) (h : corable P) :
+    logic_equiv ((Q && P) * R) (P && (Q * R)) := by
+  have hp := corable_andp_sepcon2 (Gamma := Gamma) P Q R h
+  exact (__logic_equiv_derivable1 _ _).mpr
+    ⟨(__derivable1_provable _ _).mpr (iffp_elim1_local _ _ hp),
+      (__derivable1_provable _ _).mpr (iffp_elim2_local _ _ hp)⟩
+
+end CorableLogicEquiv
 
 variable [CoqPropLanguage L] [CoqPropAxiomatization L Gamma]
 variable [CoqPropCorable L Cor]

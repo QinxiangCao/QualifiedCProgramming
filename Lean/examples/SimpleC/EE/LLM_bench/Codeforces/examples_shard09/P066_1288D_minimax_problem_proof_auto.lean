@@ -97,6 +97,9 @@ theorem proof_of_feasible_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_feasible_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_34 := by
   sorry
 
+theorem proof_of_feasible_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_entail_wit_8 := by
+  sorry
+
 theorem proof_of_feasible_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_partial_solve_wit_1 := by
   sorry
 

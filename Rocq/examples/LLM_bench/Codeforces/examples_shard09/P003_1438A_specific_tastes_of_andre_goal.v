@@ -6,22 +6,22 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)),
+forall (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (IntArray.undef_full out_pre n_pre )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (IntArray.undef_full out n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (n_pre: Z) (out_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
-  (IntArray.seg out_pre 0 (i + 1 ) (app (written) ((cons (1) ((@nil Z))))) )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (IntArray.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -29,12 +29,12 @@ forall (n_pre: Z) (out_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i < n_pre))
 .
 
 Definition solver_safety_wit_3 :=
-forall (n_pre: Z) (out_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
-  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg out_pre 0 i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+  **  (IntArray.seg out 0 i written )
+  **  (IntArray.undef_seg out i n )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -42,105 +42,111 @@ forall (n_pre: Z) (out_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i < n_pre))
 
 Definition solver_entail_wit_1 :=
 (
-forall (n_pre: Z) (out_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)),
-  (IntArray.undef_full out_pre n_pre )
+forall (n: Z) (out: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)),
+  (IntArray.undef_full out n )
 |--
-  EX (written: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  EX (written: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ ((Zlength (written)) = 0) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((Znth k written 0) = 1)) ”
-  &&  (IntArray.seg out_pre 0 0 written )
-  **  (IntArray.undef_seg out_pre 0 n_pre )
+  &&  “ (0 <= n) ”
+  &&  “ (((@Zlength Z) (written)) = 0) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((Znth k written 0) = 1)) ”
+  &&  (IntArray.seg out 0 0 written )
+  **  (IntArray.undef_seg out 0 n )
 ) \/
 (
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)),
   TT && emp 
 |--
-  “ forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((Znth k (@nil Z) 0) = 1)) ”
-  &&  “ ((Zlength ((@nil Z))) = 0) ”
+  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((Znth k (@nil Z) 0) = 1)) ”
+  &&  “ (((@Zlength Z) ((@nil Z))) = 0) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)),
-  forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((Znth k (@nil Z) 0) = 1))
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)),
+  forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((Znth k (@nil Z) 0) = 1))
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)),
-  ((Zlength ((@nil Z))) = 0)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)),
+  (((@Zlength Z) ((@nil Z))) = 0)
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (n_pre: Z) (out_pre: Z) (written_2: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written_2)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written_2 0) = 1))),
-  (IntArray.seg out_pre 0 (i + 1 ) (app (written_2) ((cons (1) ((@nil Z))))) )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
+forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (IntArray.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
 |--
-  EX (written: (@list Z)),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  EX (written_2: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((Zlength (written)) = (i + 1 )) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k written 0) = 1)) ”
-  &&  (IntArray.seg out_pre 0 (i + 1 ) written )
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (((@Zlength Z) (written_2)) = (i + 1 )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k written_2 0) = 1)) ”
+  &&  (IntArray.seg out 0 (i + 1 ) written_2 )
+  **  (IntArray.undef_seg out (i + 1 ) n )
 ) \/
 (
-forall (n_pre: Z) (written_2: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written_2)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written_2 0) = 1))),
+forall (n: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
   TT && emp 
 |--
-  “ ((Zlength ((app (written_2) ((cons (1) ((@nil Z))))))) = (i + 1 )) ”
+  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) 0) = 1)) ”
+  &&  “ (((@Zlength Z) (((@app Z) (written) (((@cons Z) (1) ((@nil Z))))))) = (i + 1 )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (n_pre: Z) (written_2: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written_2)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written_2 0) = 1))),
-  ((Zlength ((app (written_2) ((cons (1) ((@nil Z))))))) = (i + 1 ))
+forall (n: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) 0) = 1))
+.
+
+Definition solver_entail_wit_2_split_goal_2 :=
+forall (n: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (((@Zlength Z) (((@app Z) (written) (((@cons Z) (1) ((@nil Z))))))) = (i + 1 ))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (n_pre: Z) (out_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
-  (IntArray.seg out_pre 0 i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (IntArray.seg out 0 i written )
+  **  (IntArray.undef_seg out i n )
 |--
-  EX (out_spec: (@list Z)),
-  “ (Spec n_pre out_spec ) ”
-  &&  (IntArray.full out_pre n_pre out_spec )
+  EX (out_spec: (@list Z)) ,
+  “ (Spec n out_spec ) ”
+  &&  (IntArray.full out n out_spec )
 ) \/
 (
-forall (n_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+forall (n: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
   TT && emp 
 |--
-  “ (Spec n_pre written ) ”
+  “ (Spec n written ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
-  (Spec n_pre written )
+forall (n: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (Spec n written )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (n_pre: Z) (out_pre: Z) (written: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (written)) = i)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
-  (IntArray.seg out_pre 0 i written )
-  **  (IntArray.undef_seg out_pre i n_pre )
+forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (IntArray.seg out 0 i written )
+  **  (IntArray.undef_seg out i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ ((Zlength (written)) = i) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1)) ”
-  &&  (((out_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg out_pre (i + 1 ) n_pre )
-  **  (IntArray.seg out_pre 0 i written )
+  &&  “ (i <= n) ”
+  &&  “ (((@Zlength Z) (written)) = i) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1)) ”
+  &&  (((out + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (IntArray.seg out 0 i written )
 .
 
 Module Type VC_Correct.

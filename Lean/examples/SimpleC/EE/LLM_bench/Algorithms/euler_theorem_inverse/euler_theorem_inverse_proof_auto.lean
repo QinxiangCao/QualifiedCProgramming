@@ -112,13 +112,7 @@ theorem proof_of_euler_theorem_inverse_safety_wit_1 : SimpleC.EE.LLM_bench.Algor
 theorem proof_of_euler_theorem_inverse_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_theorem_inverse_safety_wit_2 := by
   sorry
 
-theorem proof_of_euler_theorem_inverse_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_theorem_inverse_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_euler_theorem_inverse_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_theorem_inverse_partial_solve_wit_1 := by
-  sorry
-
-theorem proof_of_euler_theorem_inverse_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_theorem_inverse_partial_solve_wit_2_pure := by
   sorry
 
 theorem proof_of_euler_theorem_inverse_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_theorem_inverse_partial_solve_wit_2 := by

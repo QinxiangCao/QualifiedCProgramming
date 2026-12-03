@@ -10,7 +10,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   Exists val_r_out.
-  sep_apply_l_atomic (UIntArray.undef_seg_to_undef_full rp_pre bn_pre an_pre).
+  sep_apply_l_atomic (UIntArray.undef_seg_to_undef_full rp bn an).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; assumption.
@@ -19,7 +19,7 @@ Qed.
 Lemma proof_of_mpn_add_return_wit_1_non_alias : mpn_add_return_wit_1_non_alias.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (val_r_low + val' * UINT_MOD ^ bn_pre).
+  Exists (val_r_low + val' * UINT_MOD ^ bn).
   unfold mpd_store_Z , mpd_store_list.
   Intros la' lr' la lb l_r.
   destruct H as [Hla'_val Hla'_bound].
@@ -29,26 +29,26 @@ Proof.
   destruct H7 as [Hr_val Hr_bound].
   Exists (la ++ la') lb (l_r ++ lr').
   rewrite <- H8, <- H6, <- H4, <- H2, <- H0.
-  sep_apply (UIntArray.full_merge_to_full rp_pre) ; try lia.
-  sep_apply (UIntArray.full_merge_to_full ap_pre) ; try lia.
+  sep_apply (UIntArray.full_merge_to_full rp) ; try lia.
+  sep_apply (UIntArray.full_merge_to_full ap) ; try lia.
   repeat rewrite Zlength_app.
   try rewrite <- H8.
   try rewrite <- H6; try rewrite <- H4; try rewrite <- H2; try rewrite <- H0.
-  replace (bn_pre + (an_pre - bn_pre)) with an_pre by lia.
+  replace (bn + (an - bn)) with an by lia.
   split_pure_spatial.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try reflexivity; try assumption; try lia.
     all : try apply list_within_bound_concat ; try tauto.
     all : unfold UINT_MOD in *.
-  + replace (an_pre) with (bn_pre + (an_pre - bn_pre)) by lia.
+  + replace (an) with (bn + (an - bn)) by lia.
     rewrite Z.pow_add_r by lia.
-    replace (val_r_low + val' * 4294967296 ^ bn_pre +
-      retval * (4294967296 ^ bn_pre * 4294967296 ^ (an_pre - bn_pre)))
-      with (val_r_low + (val' + retval * 4294967296 ^ (an_pre - bn_pre)) *
-        4294967296 ^ bn_pre) by ring.
+    replace (val_r_low + val' * 4294967296 ^ bn +
+      retval * (4294967296 ^ bn * 4294967296 ^ (an - bn)))
+      with (val_r_low + (val' + retval * 4294967296 ^ (an - bn)) *
+        4294967296 ^ bn) by ring.
     rewrite PreH15.
-    replace (val_a_low + val_a_high * 4294967296 ^ bn_pre + val_b_non_alias)
-      with ((val_a_low + val_b_non_alias) + val_a_high * 4294967296 ^ bn_pre) by ring.
+    replace (val_a_low + val_a_high * 4294967296 ^ bn + val_b)
+      with ((val_a_low + val_b) + val_a_high * 4294967296 ^ bn) by ring.
     rewrite <- PreH14.
     rewrite PreH7.
     ring.
@@ -70,23 +70,23 @@ Lemma proof_of_mpn_add_return_wit_2_rp_eq_ap : mpn_add_return_wit_2_rp_eq_ap.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  Exists (val_r_low + val' * Z.pow UINT_MOD bn_pre).
+  Exists (val_r_low + val' * Z.pow UINT_MOD bn).
   unfold mpd_store_Z, mpd_store_list.
   Intros data_rh data_rl data_b.
   Exists (data_rl ++ data_rh).
-  replace (rp_pre + bn_pre * sizeof(UINT))
-    with (rp_pre + Zlength data_rl * sizeof(UINT)) by lia.
+  replace (rp + bn * sizeof(UINT))
+    with (rp + Zlength data_rl * sizeof(UINT)) by lia.
   replace (Zlength data_rh)
     with (Zlength data_rl + Zlength data_rh - Zlength data_rl) by lia.
   sep_apply_l_atomic
-    (UIntArray.full_merge_to_full rp_pre (Zlength data_rl)
+    (UIntArray.full_merge_to_full rp (Zlength data_rl)
        (Zlength data_rl + Zlength data_rh) data_rl data_rh).
   { dump_pre_spatial.
     pose proof (Zlength_nonneg data_rl).
     pose proof (Zlength_nonneg data_rh).
     lia. }
   rewrite !Zlength_app.
-  replace ap_pre with rp_pre by lia.
+  replace ap with rp by lia.
   repeat match goal with
   | H : _ /\ _ |- _ => destruct H
   end.
@@ -101,22 +101,22 @@ Proof.
     all: try lia.
     all: try (rewrite list_to_Z_app by exact UINT_MOD_pos).
     all: try (rewrite H1, H, <- H2; lia).
-    + assert (Hpow : UINT_MOD ^ (an_pre - bn_pre) * UINT_MOD ^ bn_pre =
-                   UINT_MOD ^ an_pre).
-      { replace (UINT_MOD ^ an_pre)
-        with (UINT_MOD ^ ((an_pre - bn_pre) + bn_pre)) by (f_equal; lia).
+    + assert (Hpow : UINT_MOD ^ (an - bn) * UINT_MOD ^ bn =
+                   UINT_MOD ^ an).
+      { replace (UINT_MOD ^ an)
+        with (UINT_MOD ^ ((an - bn) + bn)) by (f_equal; lia).
         rewrite Z.pow_add_r; try (unfold UINT_MOD; lia). }
-      replace (retval * UINT_MOD ^ an_pre)
-      with (retval * UINT_MOD ^ (an_pre - bn_pre) * UINT_MOD ^ bn_pre)
+      replace (retval * UINT_MOD ^ an)
+      with (retval * UINT_MOD ^ (an - bn) * UINT_MOD ^ bn)
       by (rewrite <- Hpow; ring).
-      replace (val_r_low + val' * UINT_MOD ^ bn_pre +
-               retval * UINT_MOD ^ (an_pre - bn_pre) * UINT_MOD ^ bn_pre)
-      with (val_r_low + (val' + retval * UINT_MOD ^ (an_pre - bn_pre)) *
-               UINT_MOD ^ bn_pre) by ring.
+      replace (val_r_low + val' * UINT_MOD ^ bn +
+               retval * UINT_MOD ^ (an - bn) * UINT_MOD ^ bn)
+      with (val_r_low + (val' + retval * UINT_MOD ^ (an - bn)) *
+               UINT_MOD ^ bn) by ring.
       rewrite PreH7.
-      replace (val_r_low + (val_a_high + cy) * UINT_MOD ^ bn_pre)
-      with ((val_r_low + cy * UINT_MOD ^ bn_pre) +
-            val_a_high * UINT_MOD ^ bn_pre) by ring.
+      replace (val_r_low + (val_a_high + cy) * UINT_MOD ^ bn)
+      with ((val_r_low + cy * UINT_MOD ^ bn) +
+            val_a_high * UINT_MOD ^ bn) by ring.
       rewrite PreH16.
       rewrite PreH17.
       ring.
@@ -133,28 +133,28 @@ Lemma proof_of_mpn_add_return_wit_3_rp_eq_bp : mpn_add_return_wit_3_rp_eq_bp.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  Exists (val_r_low + val' * Z.pow UINT_MOD bn_pre).
+  Exists (val_r_low + val' * Z.pow UINT_MOD bn).
   unfold mpd_store_Z, mpd_store_list.
   Intros data_ah data_rh data_al data_rl.
   Exists (data_al ++ data_ah).
   Exists (data_rl ++ data_rh).
-  replace (ap_pre + bn_pre * sizeof(UINT))
-    with (ap_pre + Zlength data_al * sizeof(UINT)) by lia.
-  replace (rp_pre + bn_pre * sizeof(UINT))
-    with (rp_pre + Zlength data_rl * sizeof(UINT)) by lia.
+  replace (ap + bn * sizeof(UINT))
+    with (ap + Zlength data_al * sizeof(UINT)) by lia.
+  replace (rp + bn * sizeof(UINT))
+    with (rp + Zlength data_rl * sizeof(UINT)) by lia.
   replace (Zlength data_ah)
     with (Zlength data_al + Zlength data_ah - Zlength data_al) by lia.
   replace (Zlength data_rh)
     with (Zlength data_rl + Zlength data_rh - Zlength data_rl) by lia.
   sep_apply_l_atomic
-    (UIntArray.full_merge_to_full ap_pre (Zlength data_al)
+    (UIntArray.full_merge_to_full ap (Zlength data_al)
        (Zlength data_al + Zlength data_ah) data_al data_ah).
   { dump_pre_spatial.
     pose proof (Zlength_nonneg data_al).
     pose proof (Zlength_nonneg data_ah).
     lia. }
   sep_apply_l_atomic
-    (UIntArray.full_merge_to_full rp_pre (Zlength data_rl)
+    (UIntArray.full_merge_to_full rp (Zlength data_rl)
        (Zlength data_rl + Zlength data_rh) data_rl data_rh).
   { dump_pre_spatial.
     pose proof (Zlength_nonneg data_rl).
@@ -175,24 +175,24 @@ Proof.
     all: try (rewrite list_to_Z_app by exact UINT_MOD_pos).
     all: try (rewrite H5, H1, <- H6; lia).
     all: try (rewrite H3, H, <- H4; lia).
-    + assert (Hpow : UINT_MOD ^ (an_pre - bn_pre) * UINT_MOD ^ bn_pre =
-                   UINT_MOD ^ an_pre).
-      { replace (UINT_MOD ^ an_pre)
-        with (UINT_MOD ^ ((an_pre - bn_pre) + bn_pre)) by (f_equal; lia).
+    + assert (Hpow : UINT_MOD ^ (an - bn) * UINT_MOD ^ bn =
+                   UINT_MOD ^ an).
+      { replace (UINT_MOD ^ an)
+        with (UINT_MOD ^ ((an - bn) + bn)) by (f_equal; lia).
         rewrite Z.pow_add_r; try (unfold UINT_MOD; lia). }
       rewrite PreH16.
-      replace (val_a_low + val_a_high * UINT_MOD ^ bn_pre + val_b_rp_eq_bp)
-      with ((val_a_low + val_b_rp_eq_bp) + val_a_high * UINT_MOD ^ bn_pre)
+      replace (val_a_low + val_a_high * UINT_MOD ^ bn + val_b)
+      with ((val_a_low + val_b) + val_a_high * UINT_MOD ^ bn)
       by ring.
       rewrite <- PreH15.
-      replace (val_r_low + cy * UINT_MOD ^ bn_pre +
-               val_a_high * UINT_MOD ^ bn_pre)
-      with (val_r_low + (val_a_high + cy) * UINT_MOD ^ bn_pre) by ring.
+      replace (val_r_low + cy * UINT_MOD ^ bn +
+               val_a_high * UINT_MOD ^ bn)
+      with (val_r_low + (val_a_high + cy) * UINT_MOD ^ bn) by ring.
       replace (val_a_high + cy)
-      with (val' + retval * UINT_MOD ^ (an_pre - bn_pre)) by lia.
+      with (val' + retval * UINT_MOD ^ (an - bn)) by lia.
       rewrite Z.mul_add_distr_r.
-      replace (retval * UINT_MOD ^ (an_pre - bn_pre) * UINT_MOD ^ bn_pre)
-      with (retval * UINT_MOD ^ an_pre) by (rewrite <- Hpow; ring).
+      replace (retval * UINT_MOD ^ (an - bn) * UINT_MOD ^ bn)
+      with (retval * UINT_MOD ^ an) by (rewrite <- Hpow; ring).
       ring.
     + split.
       * rewrite H3, H, <- H4.
@@ -205,9 +205,9 @@ Proof.
 Qed.
 
 Lemma proof_of_mpn_add_return_wit_4_non_alias : mpn_add_return_wit_4_non_alias.
-Proof. 
+Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (an_pre = bn_pre) by lia. subst an_pre.
+  assert (an = bn) by lia. subst an.
   Exists val_r_low.
   unfold mpd_store_Z , mpd_store_list.
   Intros la lb l_r lr.
@@ -216,14 +216,14 @@ Proof.
   destruct H3 as [Hr_val Hr_bound].
   destruct H5 as [Hlr_val Hlr_bound].
   Exists la lb l_r.
-  replace (bn_pre - bn_pre) with 0 in * by lia.
+  replace (bn - bn) with 0 in * by lia.
   symmetry in H6.
   apply Zlength_nil_inv in H6.
   subst lr. simpl in Hlr_val.
   subst val_a_high.
   simpl in PreH8.
-  replace (val_a_low + 0 * UINT_MOD ^ bn_pre) with val_a_low in PreH8 by lia.
-  subst val_a_non_alias.
+  replace (val_a_low + 0 * UINT_MOD ^ bn) with val_a_low in PreH8 by lia.
+  subst val_a.
   rewrite UIntArray.full_empty.
   rewrite Zlength_nil.
   rewrite UIntArray.undef_full_empty.
@@ -253,7 +253,7 @@ Proof.
   destruct H as [Hrl_val Hrl_bound].
   destruct H1 as [Hb_val Hb_bound].
   destruct H3 as [Hah_val Hah_bound].
-  assert (Han : an_pre = bn_pre) by lia.
+  assert (Han : an = bn) by lia.
   assert (Hah_len0 : Zlength data_ah = 0) by lia.
   apply Zlength_nil_inv in Hah_len0.
   subst data_ah.
@@ -262,17 +262,17 @@ Proof.
   subst val_a_high.
   Exists data_rl.
   Exists data_b.
-  rewrite (UIntArray.full_empty (ap_pre + bn_pre * sizeof(UINT)) 0).
-  replace ap_pre with rp_pre by lia.
+  rewrite (UIntArray.full_empty (ap + bn * sizeof(UINT)) 0).
+  replace ap with rp by lia.
   split_pure_spatial.
   - cancel.
     Intros.
     cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
-    rewrite Han.
-    rewrite PreH9.
-    rewrite Z.mul_0_l, Z.add_0_r.
-    exact PreH8.
+    + rewrite Han.
+      rewrite PreH9.
+      rewrite Z.mul_0_l, Z.add_0_r.
+      exact PreH8.
     + split.
       * exact Hrl_val.
       * exact Hrl_bound.
@@ -291,7 +291,7 @@ Proof.
   destruct H as [Hal_val Hal_bound].
   destruct H1 as [Hrl_val Hrl_bound].
   destruct H3 as [Hah_val Hah_bound].
-  assert (Han : an_pre = bn_pre) by lia.
+  assert (Han : an = bn) by lia.
   assert (Hah_len0 : Zlength data_ah = 0) by lia.
   apply Zlength_nil_inv in Hah_len0.
   subst data_ah.
@@ -300,18 +300,18 @@ Proof.
   subst val_a_high.
   Exists data_al.
   Exists data_rl.
-  rewrite (UIntArray.full_empty (ap_pre + bn_pre * sizeof(UINT)) 0).
-  replace (an_pre - bn_pre) with 0 by lia.
-  rewrite (UIntArray.undef_full_empty (rp_pre + bn_pre * sizeof(UINT))).
+  rewrite (UIntArray.full_empty (ap + bn * sizeof(UINT)) 0).
+  replace (an - bn) with 0 by lia.
+  rewrite (UIntArray.undef_full_empty (rp + bn * sizeof(UINT))).
   split_pure_spatial.
   - cancel.
     Intros.
     cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
-    rewrite Han.
-    rewrite PreH9.
-    rewrite Z.mul_0_l, Z.add_0_r.
-    exact PreH8.
+    + rewrite Han.
+      rewrite PreH9.
+      rewrite Z.mul_0_l, Z.add_0_r.
+      exact PreH8.
     + split.
       * rewrite Hal_val, PreH9.
         ring.
@@ -326,10 +326,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z, mpd_store_list.
   Intros data_a_low data_b_low data_r_low data_a_high.
-  replace (an_pre - bn_pre) with (Zlength data_a_high) by lia.
+  replace (an - bn) with (Zlength data_a_high) by lia.
   prop_apply_p (UIntArray_undef_full_full_base_neq
-    (rp_pre + bn_pre * sizeof(UINT))
-    (ap_pre + bn_pre * sizeof(UINT))
+    (rp + bn * sizeof(UINT))
+    (ap + bn * sizeof(UINT))
     (Zlength data_a_high) data_a_high ltac:(lia) ltac:(reflexivity)).
   Intros_p Hbase_neq.
   dump_pre_spatial.
@@ -347,10 +347,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpd_store_Z, mpd_store_list.
   Intros data_a_low data_r_low data_a_high.
-  replace (an_pre - bn_pre) with (Zlength data_a_high) by lia.
+  replace (an - bn) with (Zlength data_a_high) by lia.
   prop_apply_p (UIntArray_undef_full_full_base_neq
-    (rp_pre + bn_pre * sizeof(UINT))
-    (ap_pre + bn_pre * sizeof(UINT))
+    (rp + bn * sizeof(UINT))
+    (ap + bn * sizeof(UINT))
     (Zlength data_a_high) data_a_high ltac:(lia) ltac:(reflexivity)).
   Intros_p Hbase_neq.
   dump_pre_spatial.
@@ -370,8 +370,7 @@ Proof.
   unfold mpd_store_Z, mpd_store_list.
   Intros data.
   destruct H as [Hval Hbound].
-  Exists (list_to_Z UINT_MOD (sublist bn an data)).
-  Exists (list_to_Z UINT_MOD (sublist 0 bn data)).
+  Exists (list_to_Z UINT_MOD (sublist 0 bn data)) (list_to_Z UINT_MOD (sublist bn an data)).
   sep_apply_l_atomic (UIntArray.full_split_to_full ap bn (Zlength data) data).
   - dump_pre_spatial.
     rewrite <- H0.
@@ -421,8 +420,7 @@ Proof.
   unfold mpd_store_Z, mpd_store_list.
   Intros data.
   destruct H as [Hval Hbound].
-  Exists (list_to_Z UINT_MOD (sublist bn an data)).
-  Exists (list_to_Z UINT_MOD (sublist 0 bn data)).
+  Exists (list_to_Z UINT_MOD (sublist 0 bn data)) (list_to_Z UINT_MOD (sublist bn an data)).
   sep_apply_l_atomic (UIntArray.full_split_to_full ap bn (Zlength data) data).
   - dump_pre_spatial.
     rewrite <- H0.
@@ -472,7 +470,7 @@ Proof.
   Intros l.
   destruct H as [Hval Hbound].
   pose proof H0 as Hlen.
-  Exists (list_to_Z UINT_MOD (sublist bn an l)) (list_to_Z UINT_MOD (sublist 0 bn l)) .
+  Exists (list_to_Z UINT_MOD (sublist 0 bn l)) (list_to_Z UINT_MOD (sublist bn an l)).
   Exists (sublist 0 bn l) (sublist bn an l).
   rewrite Zlength_sublist ; try lia.
   sep_apply (UIntArray.full_split_to_full ap bn) ; try lia.
@@ -483,16 +481,15 @@ Proof.
   - cancel.
   - repeat split_pures; dump_pre_spatial; try reflexivity; try assumption; try lia.
     all : try apply list_within_bound_sublist ; try lia ; try tauto.
-    rewrite <- Hval.
-    rewrite <- (sublist_self l an) at 1; try lia.
-    rewrite (sublist_split 0 an bn) ; try lia.
-    unfold UINT_MOD in *.
-    rewrite list_to_Z_concat ; try lia.
-    rewrite Zlength_sublist ; try lia.
-    replace (bn - 0) with bn by lia.
-    lia.
-    + apply list_within_bound_sublist; try lia; try tauto.
-    + apply list_within_bound_sublist; try lia; try tauto.
+    + rewrite <- Hval.
+      rewrite <- (sublist_self l an) at 1; try lia.
+      rewrite (sublist_split 0 an bn) ; try lia.
+      unfold UINT_MOD in *.
+      rewrite list_to_Z_concat ; try lia;
+        try (apply list_within_bound_sublist; try lia; try tauto).
+      rewrite Zlength_sublist ; try lia.
+      replace (bn - 0) with bn by lia.
+      lia.
     + split; [reflexivity |].
       apply list_within_bound_sublist; try lia; try tauto.
     + split; [reflexivity |].
@@ -510,4 +507,3 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_mpn_add_which_implies_wit_4_split_goal_spatial.
 Qed.
-

@@ -17,7 +17,7 @@ Proof.
     (apply Z.div_le_upper_bound; nia).
   pose proof
     (prefix_summary_total_dominates_source_and_least__arithmetic_safety
-       values n_pre sum mn i PreH2 PreH5
+       values n sum mn i PreH2 PreH5
        (fun k Hk => proj1 (PreH4 k Hk)) PreH6 ltac:(lia)) as Htotal.
   assert (Hsum_upper : sum <= 5000000) by nia.
   assert (Hproduct_upper : mn * x <= 10000) by nia.
@@ -34,7 +34,7 @@ Proof.
     (apply Z.div_pos; lia).
   pose proof
     (prefix_summary_total_dominates_source_and_least__arithmetic_safety
-       values n_pre sum mn i PreH2 PreH5
+       values n sum mn i PreH2 PreH5
        (fun k Hk => proj1 (PreH4 k Hk)) PreH6 ltac:(lia)) as Htotal.
   assert (Hproduct_nonnegative : 0 <= mn * x) by nia.
   lia.
@@ -74,7 +74,7 @@ Proof.
     (apply Z.div_le_upper_bound; nia).
   pose proof
     (prefix_summary_total_dominates_source_and_least__arithmetic_safety
-       values n_pre sum mn i PreH2 PreH5
+       values n sum mn i PreH2 PreH5
        (fun k Hk => proj1 (PreH4 k Hk)) PreH6 ltac:(lia)) as Htotal.
   assert (Hsum_upper : sum <= 5000000) by nia.
   lia.
@@ -90,7 +90,7 @@ Proof.
     (apply Z.div_pos; lia).
   pose proof
     (prefix_summary_total_dominates_source_and_least__arithmetic_safety
-       values n_pre sum mn i PreH2 PreH5
+       values n sum mn i PreH2 PreH5
        (fun k Hk => proj1 (PreH4 k Hk)) PreH6 ltac:(lia)) as Htotal.
   lia.
 Qed.
@@ -163,18 +163,12 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH3.
-  assumption.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -235,7 +229,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   unfold PrefixSummary in PreH12.
   destruct PreH12 as [_ [_ [[Hempty _] |
@@ -249,17 +243,16 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   exact PreH12.
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_4 : solver_entail_wit_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH4.
-  assumption.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
@@ -267,21 +260,9 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_4.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH4.
-  assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-Qed.
 
 Lemma proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_goal_1.
 Proof.
@@ -300,10 +281,10 @@ Proof.
   apply enumerated_candidate_nonnegative__search_transitions
     with (a := values) (i := i) (x := x).
   - exact PreH3.
-  - subst n_pre. lia.
+  - subst n. lia.
   - exact PreH14.
   - intros k Hk. specialize (PreH5 k Hk). lia.
-  - subst n_pre. exact PreH7.
+  - subst n. exact PreH7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1.
@@ -346,24 +327,18 @@ Proof.
   apply search_minimum_advance_source__search_transitions with (x := x); auto; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH4.
-  assumption.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   assert (Hi : i = Zlength values) by lia.
   subst i.
   unfold PrefixSummary in PreH6.

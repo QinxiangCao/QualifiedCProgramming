@@ -1,4 +1,12 @@
 import AUXLib.OrdersDecFact
+import AUXLib.BinaryTree.Interface
+import AUXLib.BinaryTree.Key
+import AUXLib.BinaryTree.Abstraction
+import AUXLib.BinaryTree.Lookup
+import AUXLib.BinaryTree.Insert
+import AUXLib.BinaryTree.Delete
+import AUXLib.BinaryTree.Notation
+import AUXLib.BinaryTree.Automation
 import Lean.Elab.Tactic.Omega
 import Std.Tactic
 

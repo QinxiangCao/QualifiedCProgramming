@@ -1,548 +1,1431 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_goal.
+From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib.
 Local Open Scope sac.
 
-Require Import AUXLib.MonotonicList.
-Ltac street_shape_term t n :=
-  first [assumption |
-    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
-    match t with
-    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
-      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
-    end |
-    match goal with
-    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
-    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
-    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
-    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
-    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
-    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
-    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
-    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
-    end].
-Ltac street_pack :=
-  repeat match goal with
-  | H : StreetlightPrefixProgress ?w ?p ?d |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact H]); clear H; rename F into H
-  | H : StreetlightInfRows ?t ?n ?r |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightInfRowsFacts t n r) by
-      (apply (proj2 (streetlight_inf_rows_equiv t n r ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
-  | H : StreetlightInfProgress ?t ?n ?r ?c |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightInfProgressFacts t n r c) by
-      (apply (proj2 (streetlight_inf_progress_equiv t n r c ltac:(lia) ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
-  | H : StreetlightLengthsDone ?p ?w ?lt ?rt ?n ?s ?k |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightLengthsDoneFacts p w lt rt n s k) by
-      (apply (proj2 (streetlight_lengths_equiv p w lt rt n s k ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
-  | H : StreetlightLeftProgress ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightLeftProgressFacts p w lt rt n s k l) by
-      (apply (proj2 (streetlight_left_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
-  | H : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n s k l) by
-      (apply (proj2 (streetlight_ready_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
-  | H : StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b |- _ =>
-    let F := fresh "HF" in assert (F : StreetlightFinalCandidatesFacts p w lt rt s a b) by
-      (apply (proj2 (streetlight_final_equiv p w lt rt s a b ltac:(lia))); exact H); clear H; rename F into H
-  end.
-Ltac street_public_goal :=
-  try match goal with
-  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
-  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
-  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
-  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
-  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
-  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
-  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
-  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
-      apply (streetlight_interval_minimum_is_global p w s a);
-      [lia | lia |
-       intros k Hk; match goal with
-       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
-       end |
-       assumption | assumption |]
-  end.
-Ltac street_shape_goal :=
-  first [assumption |
-    match goal with
-    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
-      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
-    | |- Zlength ?t = ?n =>
-      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
-        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
-    end].
-Ltac street_read_bounds :=
-  repeat multimatch goal with
-  | H : Forall ?P ?l |- context[Znth ?k ?l 0] =>
-      let T := constr:(P (Znth k l 0)) in
-      tryif (match goal with _ : T |- _ => idtac end)
-      then fail 0
-      else let Hval := fresh "Hread" in
-        assert (Hval : T) by (apply (proj1 (Forall_Znth P 0 l) H); lia)
-  end.
-
-Lemma streetlight_machine_candidate : forall (v x y remaining span : Z),
-  0 <= v <= (span - 2) * 40000000 ->
-  0 <= x <= 8000 -> 0 <= y <= 8000 ->
-  1 <= remaining <= 5000 -> 2 <= span <= 50 ->
-  (-2147483648) <= v + (x - y) * remaining <= 2147483647.
-Proof. intros v x y remaining span Hv Hx Hy Hr Hspan; split; nia. Qed.
-Ltac street_safety_arith :=
-  first [lia |
-    match goal with
-    | |- ?v + (?x - ?y) * ?r <= _ =>
-      match goal with span : Z |- _ =>
-        let H := fresh "Hmachine" in
-        pose proof (streetlight_machine_candidate v x y r span ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as H; exact (proj2 H)
-      end
-    | |- _ <= ?v + (?x - ?y) * ?r =>
-      match goal with span : Z |- _ =>
-        let H := fresh "Hmachine" in
-        pose proof (streetlight_machine_candidate v x y r span ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as H; exact (proj1 H)
-      end
-    | |- (?x - ?y) * ?r <= _ =>
-      let H := fresh "Hmachine" in
-      pose proof (streetlight_machine_candidate 0 x y r 2 ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as H; cbn in H; exact (proj2 H)
-    | |- _ <= (?x - ?y) * ?r =>
-      let H := fresh "Hmachine" in
-      pose proof (streetlight_machine_candidate 0 x y r 2 ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as H; cbn in H; exact (proj1 H)
-    end].
-
-Local Opaque IntArray.full IntArray.seg IntArray.undef_full IntArray.undef_seg .
-Lemma scratch_flat_to_rows_rec : forall (k : nat) x lo m l,
-  0 <= m ->
-  IntArray.seg x (lo * m) ((lo + Z.of_nat k) * m) l |--
-  EX rows, “ Zlength rows = Z.of_nat k /\ Forall (fun row => Zlength row = m) rows ” &&
-    store_array_rec (IntArray2.row_store m) x lo (lo + Z.of_nat k) rows.
+Lemma proof_of_solve_safety_wit_14_split_goal_1 : solve_safety_wit_14_split_goal_1.
 Proof.
-  induction k as [|k IH]; intros x lo m l Hm.
-  - simpl. replace (lo + 0) with lo by lia.
-    prop_apply (IntArray.seg_Zlength x (lo*m) (lo*m) l). Intros.
-    assert (l = nil) by (apply Zlength_nil_inv; lia). subst l.
-    rewrite IntArray.seg_empty.
-    Exists (@nil (list Z)). simpl. entailer!.
-  - rewrite Nat2Z.inj_succ.
-    replace (lo + Z.succ (Z.of_nat k)) with ((lo + 1) + Z.of_nat k) by lia.
-    sep_apply (IntArray.seg_split_to_seg x (lo*m) ((lo+1)*m)
-      (((lo+1)+Z.of_nat k)*m) l); [|nia].
-    sep_apply (IH x (lo+1) m (sublist ((lo+1)*m-lo*m)
-      (((lo+1)+Z.of_nat k)*m-lo*m) l) Hm).
-    Intros rows.
-    sep_apply (IntArray.seg_to_full x (lo*m) ((lo+1)*m)
-      (sublist 0 ((lo+1)*m-lo*m) l)).
-    replace ((lo+1)*m-lo*m) with m by ring.
-    prop_apply IntArray.full_Zlength. Intros.
-    Exists ((sublist 0 m l) :: rows).
-    rewrite Zlength_cons. simpl store_array_rec.
-    unfold IntArray2.row_store, IntArray2.row_addr.
-    entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH15 i ltac:(lia)).
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH16 i ltac:(lia)).
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH17 i ltac:(lia)).
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH18 i ltac:(lia)).
+  rewrite Z.sub_0_r. int_auto.
 Qed.
 
-Lemma scratch_flat_to_rows : forall x n m l,
-  0 <= n -> 0 <= m ->
-  IntArray.full x (n*m) l |--
-  EX rows, “ Zlength rows = n /\ Forall (fun row => Zlength row = m) rows ” &&
-    IntArray2.full x n m rows.
+Lemma proof_of_solve_safety_wit_14_split_goal_2 : solve_safety_wit_14_split_goal_2.
 Proof.
-  intros x n m l Hn Hm.
-  sep_apply IntArray.full_to_seg.
-  replace 0 with (0*m) at 1 by ring.
-  replace (n*m) with ((0+Z.of_nat (Z.to_nat n))*m) by (rewrite Z2Nat.id by lia; ring).
-  sep_apply (scratch_flat_to_rows_rec (Z.to_nat n) x 0 m l Hm).
-  Intros rows. Exists rows.
-  unfold IntArray2.full, store_array.
-  rewrite Z2Nat.id by lia. replace (0+n) with n by lia.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH15 i ltac:(lia)).
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH16 i ltac:(lia)).
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH17 i ltac:(lia)).
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH18 i ltac:(lia)).
+  rewrite Z.sub_0_r. int_auto.
 Qed.
-
-Lemma scratch_row_to_undef_seg : forall x lo m row,
-  IntArray2.row_store m x lo row |--
-  IntArray.undef_seg x (lo*m) ((lo+1)*m).
-Proof.
-  intros. unfold IntArray2.row_store, IntArray2.row_addr.
-  change (IntArray.full (x+lo*m*sizeof(INT)) m row |-- IntArray.undef_seg x (lo*m) ((lo+1)*m)).
-  sep_apply IntArray.full_to_undef_full.
-  sep_apply IntArray.undef_full_to_undef_seg.
-  rewrite <- IntArray.undef_seg_shift.
-  replace (lo*m+0) with (lo*m) by ring.
-  replace (lo*m+m) with ((lo+1)*m) by ring.
-  entailer!.
-Qed.
-
-Lemma scratch_rows_rec_to_undef_seg : forall rows x lo hi m,
-  0 <= m ->
-  store_array_rec (IntArray2.row_store m) x lo hi rows |--
-  IntArray.undef_seg x (lo*m) (hi*m).
-Proof.
-  induction rows as [|row rows IH]; intros x lo hi m Hm.
-  - simpl. Intros. subst hi. rewrite IntArray.undef_seg_empty. entailer!.
-  - simpl store_array_rec.
-    prop_apply (store_array_rec_valid (list Z) (IntArray2.row_store m) x (lo+1) hi rows).
-    Intros.
-    sep_apply (IH x (lo+1) hi m Hm).
-    sep_apply (scratch_row_to_undef_seg x lo m row).
-    sep_apply (IntArray.undef_seg_merge_to_undef_seg x (lo*m) ((lo+1)*m) (hi*m)); [|nia].
-    entailer!.
-Qed.
-
-Lemma scratch_rows_to_flat_undef : forall x n m rows,
-  0 <= m ->
-  IntArray2.full x n m rows |-- IntArray.undef_full x (n*m).
-Proof.
-  intros x n m rows Hm. unfold IntArray2.full, store_array.
-  sep_apply (scratch_rows_rec_to_undef_seg rows x 0 n m Hm).
-  replace (0*m) with 0 by ring.
-  sep_apply IntArray.undef_seg_to_undef_full.
-  replace (x+0*sizeof(INT)) with x by lia.
-  replace (n*m-0) with (n*m) by ring.
-  entailer!.
-Qed.
-
-Ltac street_extrema_bounds :=
-  try match goal with H : ?v = Z.max ?a ?b |- _ =>
-    let Hl := fresh "Hmaxl" in let Hr := fresh "Hmaxr" in
-    pose proof (Z.le_max_l a b) as Hl; pose proof (Z.le_max_r a b) as Hr;
-    rewrite <- H in Hl, Hr end;
-  try match goal with H : ?v = Z.min ?a ?b |- _ =>
-    let Hl := fresh "Hminl" in let Hr := fresh "Hminr" in
-    pose proof (Z.le_min_l a b) as Hl; pose proof (Z.le_min_r a b) as Hr;
-    rewrite <- H in Hl, Hr end.
-Lemma scratch_row_shape : forall n (rows:list(list Z)),
-  Forall (fun row => Zlength row = n) rows ->
-  Forall (eq n) (map StreetlightRowLength rows).
-Proof. intros. unfold StreetlightRowLength. apply Forall_map. eapply Forall_impl; [|eassumption]. intros; simpl in *; lia. Qed.
-Ltac scratch_cancel :=
-  elim_emp; sepcon_right_assoc;
-  repeat match goal with
-  | |- ?P ** _ |-- _ => progress (cancel P)
-  | |- ?P |-- ?P => apply derivable1_refl
-  end; try cancel.
-Ltac street_extrema_solve :=
-  repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
-                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia.
-
-Lemma scratch_full_tail_undef : forall x k cap l,
-  0 <= k <= cap ->
-  IntArray.full x k l ** IntArray.undef_seg x k cap |-- IntArray.undef_full x cap.
-Proof.
-  intros x k cap l Hk.
-  sep_apply (IntArray.full_to_undef_full x k l).
-  sep_apply (IntArray.undef_full_to_undef_seg x k).
-  sep_apply (IntArray.undef_seg_merge_to_undef_full x 0 k cap Hk).
-  replace (x + 0 * sizeof (INT)) with x by lia.
-  replace (cap - 0) with cap by lia. entailer!.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-Lemma scratch_rows_tail_undef : forall x n cap rows,
-  0 <= n -> n*n <= cap ->
-  IntArray2.full x n n rows ** IntArray.undef_seg x (n*n) cap |-- IntArray.undef_full x cap.
-Proof.
-  intros x n cap rows Hn Hcap.
-  sep_apply (scratch_rows_to_flat_undef x n n rows Hn).
-  sep_apply (IntArray.undef_full_to_undef_seg x (n*n)).
-  sep_apply (IntArray.undef_seg_merge_to_undef_full x 0 (n*n) cap ltac:(nia)).
-  replace (x+0*sizeof(INT)) with x by lia. rewrite Z.sub_0_r. entailer!.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-Ltac street_resource_apply H :=
-  let h := constr:(H) in
-  lazymatch type of h with
-  | ?P |-- ?Q =>
-    let L := (sepconlistasrts P) in
-    sepcon_right_assoc; sep_lift_L L; try rewrite !derivable1_sepcon_assoc1;
-    rewrite h; sepcon_right_assoc
-  end.
-
-
-
-
-(* Recover the remaining-power bounds from the unchanged prefix invariant. *)
-Ltac street_cleanup_remaining :=
-  match goal with
-  | Hprefix : StreetlightPrefixProgress ?powers ?prefix ?n,
-    Htotal : ?total = Znth ?n ?prefix 0,
-    Hlo : Forall (Z.le 1) ?powers,
-    Hhi : Forall (Z.ge 100) ?powers
-    |- context [?total - (Znth ?r ?prefix 0 - Znth ?l ?prefix 0)] =>
-    let Hpow := fresh "Hcleanup_powers" in
-    assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k powers 0 <= 100) by
-      (intros k Hk;
-       pose proof (proj1 (Forall_Znth _ 0 _) Hlo k ltac:(lia));
-       pose proof (proj1 (Forall_Znth _ 0 _) Hhi k ltac:(lia)); lia);
-    let Hfacts := fresh "Hcleanup_prefix" in
-    assert (Hfacts : StreetlightPrefixProgressFacts powers prefix n) by
-      (split; [lia | exact Hprefix]);
-    first [
-      let Hbounds := fresh "Hcleanup_remaining" in
-      pose proof (streetlight_remaining_bounds__left_remain powers prefix n total (l - 1) (r - 1)
-        ltac:(assumption) Hpow Hfacts Htotal ltac:(lia) ltac:(lia) ltac:(lia)) as Hbounds;
-      replace (r - 1 + 1) with r in Hbounds by lia;
-      replace (l - 1 + 1) with l in Hbounds by lia; lia
-    | let Hbounds := fresh "Hcleanup_remaining" in
-      pose proof (streetlight_prefix_remaining_bounds__right_first powers prefix n l r total
-        ltac:(assumption) Hpow Hfacts Htotal ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hbounds;
-      lia ]
-  end.
-
 
 Lemma proof_of_solve_safety_wit_14 : solve_safety_wit_14.
-Proof. unfold solve_safety_wit_14; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_14_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_40_split_goal_1 : solve_safety_wit_40_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_solve_safety_wit_40_split_goal_2 : solve_safety_wit_40_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_solve_safety_wit_40 : solve_safety_wit_40.
-Proof. unfold solve_safety_wit_40; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_40_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_40_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_41_split_goal_1 : solve_safety_wit_41_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_solve_safety_wit_41_split_goal_2 : solve_safety_wit_41_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_solve_safety_wit_41 : solve_safety_wit_41.
-Proof. unfold solve_safety_wit_41; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_41_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_41_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_43_split_goal_1 : solve_safety_wit_43_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_43_split_goal_2 : solve_safety_wit_43_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_43 : solve_safety_wit_43.
-Proof. unfold solve_safety_wit_43; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_43_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_43_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_44_split_goal_1 : solve_safety_wit_44_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_44_split_goal_2 : solve_safety_wit_44_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_44 : solve_safety_wit_44.
-Proof. unfold solve_safety_wit_44; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_44_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_44_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_53_split_goal_1 : solve_safety_wit_53_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound left ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound left ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_53_split_goal_2 : solve_safety_wit_53_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound left ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound left ltac:(lia)) end.
+  nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_53 : solve_safety_wit_53.
-Proof. unfold solve_safety_wit_53; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_53_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_53_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_54_split_goal_1 : solve_safety_wit_54_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound left ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound left ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_54_split_goal_2 : solve_safety_wit_54_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound left ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound left ltac:(lia)) end.
+  nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_54 : solve_safety_wit_54.
-Proof. unfold solve_safety_wit_54; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_54_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_54_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_55_split_goal_1 : solve_safety_wit_55_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound left ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound left ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_55_split_goal_2 : solve_safety_wit_55_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hbound left ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 8000) pos_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hbound left ltac:(lia)) end.
+  nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_55 : solve_safety_wit_55.
-Proof. unfold solve_safety_wit_55; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_55_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_55_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_66_split_goal_1 : solve_safety_wit_66_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_66_split_goal_2 : solve_safety_wit_66_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_66 : solve_safety_wit_66.
-Proof. unfold solve_safety_wit_66; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_66_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_66_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_67_split_goal_1 : solve_safety_wit_67_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_67_split_goal_2 : solve_safety_wit_67_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_67 : solve_safety_wit_67.
-Proof. unfold solve_safety_wit_67; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_67_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_67_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_68_split_goal_1 : solve_safety_wit_68_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_68_split_goal_2 : solve_safety_wit_68_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_68 : solve_safety_wit_68.
-Proof. unfold solve_safety_wit_68; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_68_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_68_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_69_split_goal_1 : solve_safety_wit_69_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_69_split_goal_2 : solve_safety_wit_69_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_69 : solve_safety_wit_69.
-Proof. unfold solve_safety_wit_69; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_69_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_69_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_70_split_goal_1 : solve_safety_wit_70_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_70_split_goal_2 : solve_safety_wit_70_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_70 : solve_safety_wit_70.
-Proof. unfold solve_safety_wit_70; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_70_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_70_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_71_split_goal_1 : solve_safety_wit_71_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_71_split_goal_2 : solve_safety_wit_71_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_71 : solve_safety_wit_71.
-Proof. unfold solve_safety_wit_71; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_71_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_71_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_83_split_goal_1 : solve_safety_wit_83_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_83_split_goal_2 : solve_safety_wit_83_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_83 : solve_safety_wit_83.
-Proof. unfold solve_safety_wit_83; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_83_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_83_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_84_split_goal_1 : solve_safety_wit_84_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_84_split_goal_2 : solve_safety_wit_84_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_84 : solve_safety_wit_84.
-Proof. unfold solve_safety_wit_84; first [left | idtac]; intros; street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_84_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_84_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_89_split_goal_1 : solve_safety_wit_89_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_89_split_goal_2 : solve_safety_wit_89_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_89 : solve_safety_wit_89.
-Proof. unfold solve_safety_wit_89; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_89_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_89_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_90_split_goal_1 : solve_safety_wit_90_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  clear -Hpr Hpl Hxr Hxl PreH21 PreH22.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_90_split_goal_2 : solve_safety_wit_90_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_90 : solve_safety_wit_90.
-Proof. unfold solve_safety_wit_90; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_90_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_90_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_91_split_goal_1 : solve_safety_wit_91_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_91_split_goal_2 : solve_safety_wit_91_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_91 : solve_safety_wit_91.
-Proof. unfold solve_safety_wit_91; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_91_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_91_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_100_split_goal_1 : solve_safety_wit_100_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_100_split_goal_2 : solve_safety_wit_100_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  int_auto; nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_100 : solve_safety_wit_100.
-Proof. unfold solve_safety_wit_100; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_100_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_100_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_101_split_goal_1 : solve_safety_wit_101_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_101_split_goal_2 : solve_safety_wit_101_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
+  int_auto; nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_101 : solve_safety_wit_101.
-Proof. unfold solve_safety_wit_101; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_101_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_101_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_102_split_goal_1 : solve_safety_wit_102_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  clear - Hright Hprevious.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_102_split_goal_2 : solve_safety_wit_102_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  clear - Hright Hprevious.
+  int_auto; nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_102 : solve_safety_wit_102.
-Proof. unfold solve_safety_wit_102; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_102_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_102_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_105_split_goal_1 : solve_safety_wit_105_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_105_split_goal_2 : solve_safety_wit_105_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  int_auto; nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_105 : solve_safety_wit_105.
-Proof. unfold solve_safety_wit_105; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_105_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_105_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_106_split_goal_1 : solve_safety_wit_106_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_106_split_goal_2 : solve_safety_wit_106_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
+  int_auto; nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_106 : solve_safety_wit_106.
-Proof. unfold solve_safety_wit_106; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_106_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_106_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_107_split_goal_1 : solve_safety_wit_107_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  clear - Hright Hprevious.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_107_split_goal_2 : solve_safety_wit_107_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  clear - Hright Hprevious.
+  int_auto; nia.
+Qed.
 
 Lemma proof_of_solve_safety_wit_107 : solve_safety_wit_107.
-Proof. unfold solve_safety_wit_107; first [left | idtac]; intros.
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
- street_extrema_bounds; street_read_bounds; split_pures; dump_pre_spatial; street_safety_arith. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_107_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_107_split_goal_2.
+Qed.
 
-Lemma proof_of_solve_entail_wit_1 : solve_entail_wit_1.
-Proof. unfold solve_entail_wit_1; right; intros. entailer!. all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+
 
 Lemma proof_of_solve_entail_wit_3 : solve_entail_wit_3.
 Proof.
-  unfold solve_entail_wit_3; left; intros.
-  assert (k_2 = n_pre*n_pre) by lia. subst k_2.
-  sep_apply (IntArray.seg_to_full (&("dp_l")) 0 (n_pre*n_pre) dp_l_flat).
-  sep_apply (IntArray.seg_to_full (&("dp_r")) 0 (n_pre*n_pre) dp_r_flat).
-  replace ((&("dp_l")) + 0*sizeof(INT)) with (&("dp_l")) by lia.
-  replace ((&("dp_r")) + 0*sizeof(INT)) with (&("dp_r")) by lia.
-  rewrite Z.sub_0_r.
-  sep_apply (scratch_flat_to_rows (&("dp_l")) n_pre n_pre dp_l_flat ltac:(lia) ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat_rec : forall (count : nat) x lo m l,
+    0 <= m ->
+    IntArray.seg x (lo*m) ((lo+Z.of_nat count)*m) l |--
+    EX rows, “ Zlength rows = Z.of_nat count /\ Forall (fun row => Zlength row = m) rows ” &&
+      store_array_rec (IntArray2.row_store m) x lo (lo+Z.of_nat count) rows).
+  {
+    induction count as [|count IH]; intros x lo m l Hm.
+    - simpl. replace (lo+0) with lo by lia.
+      prop_apply_p (IntArray.seg_Zlength x (lo*m) (lo*m) l). Intros_p Hlen.
+      assert (l=nil) by (apply Zlength_nil_inv; lia). subst l.
+      rewrite IntArray.seg_empty. Intros.
+      Exists (@nil (list Z)). simpl.
+      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; repeat constructor].
+
+    - rewrite Nat2Z.inj_succ.
+      replace (lo+Z.succ (Z.of_nat count)) with ((lo+1)+Z.of_nat count) by lia.
+      sep_apply_l_atomic (IntArray.seg_split_to_seg x (lo*m) ((lo+1)*m)
+        (((lo+1)+Z.of_nat count)*m) l ltac:(split; nia)).
+      sep_apply_l_atomic (IH x (lo+1) m (sublist ((lo+1)*m-lo*m)
+        (((lo+1)+Z.of_nat count)*m-lo*m) l) Hm).
+      Intros rows. match goal with H : Zlength rows = _ /\ _ |- _ => rename H into Hrows end.
+      sep_apply_l_atomic (IntArray.seg_to_full x (lo*m) ((lo+1)*m)
+        (sublist 0 ((lo+1)*m-lo*m) l)).
+      replace ((lo+1)*m-lo*m) with m by ring.
+      prop_apply_p (IntArray.full_Zlength (x+lo*m*sizeof(INT)) m (sublist 0 m l)).
+      Intros_p Hlen.
+      Exists ((sublist 0 m l)::rows).
+      rewrite Zlength_cons. simpl store_array_rec.
+      unfold IntArray2.row_store, IntArray2.row_addr.
+      split_pure_spatial; [unfold IntArray2.ElemArray.full, IntArray.full; cancel |].
+      split_pures; dump_pre_spatial; destruct Hrows as [Hrowslen Hrowsforall].
+      split; [lia | constructor; assumption].
+  }
+  assert (Hflat : forall x local_n m l, 0<=local_n -> 0<=m ->
+    IntArray.full x (local_n*m) l |-- EX rows,
+      “ Zlength rows=local_n /\ Forall (fun row => Zlength row=m) rows ” && IntArray2.full x local_n m rows).
+  {
+    intros x local_n m l Hn Hm.
+    sep_apply_l_atomic (IntArray.full_to_seg x (local_n*m) l).
+    replace 0 with (0*m) at 1 by ring.
+    replace (local_n*m) with ((0+Z.of_nat (Z.to_nat local_n))*m) by (rewrite Z2Nat.id by lia; ring).
+    sep_apply_l_atomic (Hflat_rec (Z.to_nat local_n) x 0 m l Hm).
+    Intros rows. match goal with H : Zlength rows = _ /\ _ |- _ => rename H into Hrows end. Exists rows.
+    unfold IntArray2.full, store_array.
+    rewrite Z2Nat.id in * by lia. replace (0+local_n) with local_n by lia.
+    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; tauto].
+  }
+  assert (k=n*n) by lia. subst k.
+  sep_apply_l_atomic (IntArray.seg_to_full (&("dp_l")) 0 (n*n) dp_l_flat).
+  sep_apply_l_atomic (IntArray.seg_to_full (&("dp_r")) 0 (n*n) dp_r_flat).
+  rewrite !Z.mul_0_l, !Z.add_0_r, !Z.sub_0_r.
+  sep_apply_l_atomic (Hflat (&("dp_l")) n n dp_l_flat ltac:(lia) ltac:(lia)).
   Intros lrows.
-  sep_apply (scratch_flat_to_rows (&("dp_r")) n_pre n_pre dp_r_flat ltac:(lia) ltac:(lia)).
+  sep_apply_l_atomic (Hflat (&("dp_r")) n n dp_r_flat ltac:(lia) ltac:(lia)).
   Intros rrows.
-  repeat match goal with H : _ /\ _ |- _ => destruct H end.
-  assert (Hpos_lower : Forall (Z.le 0) pos_l).
-  { eapply Forall_impl; [|exact PreH10]. intros v Hv. lia. }
-  assert (Hpos_upper : Forall (Z.ge 8000) pos_l).
-  { eapply Forall_impl; [|exact PreH11]. intros v Hv. apply Z.ge_le in Hv. apply Z.le_ge. lia. }
-  Exists rrows lrows (0 :: nil).
-  sep_apply (IntArray.undef_seg_split_to_undef_seg (&("pre")) 1 (n_pre+1) 51 ltac:(lia)).
+  assert (Hposlo : Forall (Z.le 0) pos_l).
+  { eapply Forall_impl; [|exact PreH10]. intros x Hx. lia. }
+  assert (Hposhi : Forall (Z.ge 8000) pos_l).
+  { eapply Forall_impl; [|exact PreH11]. intros x Hx. lia. }
+  Exists (0 :: nil) lrows rrows.
+  sep_apply_l_atomic (IntArray.undef_seg_split_to_undef_seg (&("pre")) 1 (n+1) 51 ltac:(lia)).
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    sep_apply (IntArray.seg_single (&("pre")) 0 0).
-    replace (0 + 1) with 1 by lia.
-    cancel (IntArray.full pos_pre n_pre pos_l).
-    cancel (IntArray.full power_pre n_pre power_l).
-    cancel (IntArray.seg (&("pre")) 0 1 (0 :: nil)).
-    cancel (IntArray.undef_seg (&("pre")) 1 (n_pre + 1)).
-    cancel (IntArray2.full (&("dp_l")) n_pre n_pre lrows).
-    cancel (IntArray2.full (&("dp_r")) n_pre n_pre rrows).
-  - split_pures.
-    all: try (dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; try lia;
-              try (simpl; reflexivity)).
+  - sep_apply_r_atomic (IntArray.seg_single (&("pre")) 0 0).
+    rewrite ?Z.mul_0_l, ?Z.add_0_r.
+    cancel (IntArray.full pos n pos_l).
+    cancel (IntArray.full power n power_l).
+    cancel ((&("pre")) # Int |-> 0).
+    cancel (IntArray.undef_seg (&("pre")) 1 (n+1)).
+    cancel (IntArray2.full (&("dp_l")) n n lrows).
+    cancel (IntArray2.full (&("dp_r")) n n rrows).
+    cancel (IntArray.undef_seg (&("pre")) (n+1) 51).
+    cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500).
+    cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+  - split_pures; dump_pre_spatial; try assumption; try lia; try reflexivity.
     + constructor; [lia | constructor].
     + constructor; [lia | constructor].
-    + apply streetlight_prefix_zero_progress__prefix_setup.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+    + apply streetlight_prefix_public. apply streetlight_prefix_zero_progress__prefix_setup.
+Qed.
 
 Lemma proof_of_solve_entail_wit_4_split_goal_1 : solve_entail_wit_4_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  rewrite Zlength_app, Zlength_cons, Zlength_nil; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_4_split_goal_2 : solve_entail_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH12 as LegacyPreH12.
-  all: pose proof PreH13 as LegacyPreH13.
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-
-  all: street_pack.
-  all: assert (Hrange_PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH12 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH13 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH14 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH15 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH16 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH15 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= i)) -> ((0 <= (Znth k_4 prefix_l_2 0)) /\ ((Znth k_4 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  replace (i - 0) with i by lia.
-  eapply streetlight_prefix_extend__prefix_setup; eauto; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  rewrite Z.sub_0_r.
+  pose proof (streetlight_prefix_extend__prefix_setup power_l prefix_l i
+    ltac:(lia) ltac:(lia) (proj2 (streetlight_prefix_equiv _ _ _) (conj PreH20 PreH19))) as Hext.
+  apply streetlight_prefix_equiv in Hext.
+  destruct Hext as [Hlen Hprefix].
+exact Hprefix.
+Qed.
 
 Lemma proof_of_solve_entail_wit_4_split_goal_3 : solve_entail_wit_4_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-
-  replace (i - 0) with i by lia.
-  pose proof (streetlight_prefix_extend__prefix_setup power_l prefix_l_2 i ltac:(lia) ltac:(lia) (conj LegacyPreH20 LegacyPreH19)) as Hnext.
-  pose proof (streetlight_prefix_Forall_bounds power_l
-    (prefix_l_2 ++ (Znth i prefix_l_2 0 + Znth i power_l 0) :: nil) (i + 1)
-    ltac:(lia) ltac:(lia) LegacyPreH15 LegacyPreH16 (proj1 Hnext) (proj2 Hnext)) as Hb.
-  exact (proj2 Hb).
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite Z.sub_0_r.
+  pose proof (streetlight_prefix_extend__prefix_setup power_l prefix_l i
+    ltac:(lia) ltac:(lia) (proj2 (streetlight_prefix_equiv _ _ _) (conj PreH20 PreH19))) as Hext.
+  apply streetlight_prefix_equiv in Hext.
+  destruct Hext as [Hlen Hprefix].
+  pose proof (streetlight_prefix_Forall_bounds power_l _ (i+1)
+    ltac:(lia) ltac:(lia) PreH15 PreH16 Hlen Hprefix) as Hb.
+  tauto.
+Qed.
 
 Lemma proof_of_solve_entail_wit_4_split_goal_4 : solve_entail_wit_4_split_goal_4.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-
-  replace (i - 0) with i by lia.
-  pose proof (streetlight_prefix_extend__prefix_setup power_l prefix_l_2 i ltac:(lia) ltac:(lia) (conj LegacyPreH20 LegacyPreH19)) as Hnext.
-  pose proof (streetlight_prefix_Forall_bounds power_l
-    (prefix_l_2 ++ (Znth i prefix_l_2 0 + Znth i power_l 0) :: nil) (i + 1)
-    ltac:(lia) ltac:(lia) LegacyPreH15 LegacyPreH16 (proj1 Hnext) (proj2 Hnext)) as Hb.
-  exact (proj1 Hb).
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite Z.sub_0_r.
+  pose proof (streetlight_prefix_extend__prefix_setup power_l prefix_l i
+    ltac:(lia) ltac:(lia) (proj2 (streetlight_prefix_equiv _ _ _) (conj PreH20 PreH19))) as Hext.
+  apply streetlight_prefix_equiv in Hext.
+  destruct Hext as [Hlen Hprefix].
+  pose proof (streetlight_prefix_Forall_bounds power_l _ (i+1)
+    ltac:(lia) ltac:(lia) PreH15 PreH16 Hlen Hprefix) as Hb.
+  tauto.
+Qed.
 
 Lemma proof_of_solve_entail_wit_4 : solve_entail_wit_4.
 Proof.
@@ -553,564 +1436,340 @@ Proof.
   - Goal_apply proof_of_solve_entail_wit_4_split_goal_4.
 Qed.
 
+Lemma proof_of_solve_entail_wit_5_split_goal_1 : solve_entail_wit_5_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_2 : solve_entail_wit_5_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_3 : solve_entail_wit_5_split_goal_3.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_4 : solve_entail_wit_5_split_goal_4.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_5 : solve_entail_wit_5_split_goal_5.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_6 : solve_entail_wit_5_split_goal_6.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_7 : solve_entail_wit_5_split_goal_7.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_8 : solve_entail_wit_5_split_goal_8.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_9 : solve_entail_wit_5_split_goal_9.
+Proof. Abort.
+
+Lemma proof_of_solve_entail_wit_5_split_goal_10 : solve_entail_wit_5_split_goal_10.
+Proof. Abort.
+
+
+
 Lemma proof_of_solve_entail_wit_5 : solve_entail_wit_5.
 Proof.
-
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH4 as LegacyPreH4.
-  all: pose proof PreH11 as LegacyPreH11.
-  all: pose proof PreH12 as LegacyPreH12.
-  all: pose proof PreH13 as LegacyPreH13.
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH19 as LegacyPreH19.
-
-  all: street_pack.
-  all: assert (Hrange_PreH12 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH12 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH13 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH14 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH15 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH16 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH15 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= i)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  assert (i = n_pre) as Hi by lia.
-  subst i.
-  assert (Htable_shape :
-    forall base table,
-      IntArray2.full base n_pre n_pre table |--
-        “ StreetlightTableShape table n_pre ”).
+  assert (i = n) by lia. subst i.
+  assert (Htable_shape : forall base table,
+    IntArray2.full base n n table |-- “ StreetlightTableShape table n ”).
   {
     intros base table.
-    unfold derivable1, coq_prop.
-    intros state Hfull.
+    unfold derivable1, coq_prop. intros state Hfull.
     apply streetlight_table_shape_from_full__prefix_setup.
-    - exact
-        (derivable1_imp
-          (IntArray2.full base n_pre n_pre table)
-          (“ Zlength table = n_pre ”)
-          state
-          (IntArray2.full_Zlength base n_pre n_pre table)
-          Hfull).
+    - exact (derivable1_imp _ _ state
+        (IntArray2.full_Zlength base n n table) Hfull).
     - intros row Hrow.
-      pose proof
-        (derivable1_imp
-          (IntArray2.full base n_pre n_pre table)
-          (IntArray2.ElemArray.full
-             (IntArray2.row_addr base n_pre row)
-             n_pre (Znth row table nil) **
-           IntArray2.missing_i base row 0 n_pre n_pre table)
-          state
-          (IntArray2.full_split_to_missing_i
-             base row n_pre n_pre table Hrow)
-          Hfull) as Hsplit.
+      pose proof (derivable1_imp _ _ state
+        (IntArray2.full_split_to_missing_i base row n n table Hrow) Hfull) as Hsplit.
       unfold sepcon in Hsplit.
-      destruct Hsplit as
-        (row_state & rest_state & Hjoin & Hrowfull & Hrest).
-      exact
-        (derivable1_imp
-          (IntArray2.ElemArray.full
-             (IntArray2.row_addr base n_pre row)
-             n_pre (Znth row table nil))
-          (“ Zlength (Znth row table nil) = n_pre ”)
-          row_state
-          (IntArray2.ElemArray.full_Zlength
-             (IntArray2.row_addr base n_pre row)
-             n_pre (Znth row table nil))
-          Hrowfull).
+      destruct Hsplit as (row_state & rest_state & Hjoin & Hrowfull & Hrest).
+      exact (derivable1_imp _ _ row_state
+        (IntArray2.ElemArray.full_Zlength (IntArray2.row_addr base n row)
+          n (Znth row table nil)) Hrowfull).
   }
-  prop_apply (Htable_shape (&("dp_l")) dp_l_init).
-  Intros_p Hleft_shape.
-  prop_apply (Htable_shape (&("dp_r")) dp_r_init).
-  Intros_p Hright_shape.
-  assert (Hprefix_positive : 1 <= Znth n_pre prefix_l 0).
-  {
-    eapply streetlight_prefix_total_positive__prefix_setup.
-    - exact LegacyPreH4.
-    - exact LegacyPreH11.
-    - intros k Hk.
-      specialize (Hrange_PreH14 k Hk).
-      lia.
-    - exact LegacyPreH19.
-  }
-  assert (Hprefix_bounds : 0 <= Znth n_pre prefix_l 0 <= 5000).
-  {
-    apply Hrange_PreH15.
-    lia.
-  }
-  replace (n_pre - 0) with n_pre by lia.
-  Exists dp_r_init dp_l_init prefix_l.
+  prop_apply_p (Htable_shape (&("dp_l")) dp_l_init). Intros_p Hl.
+  prop_apply_p (Htable_shape (&("dp_r")) dp_r_init). Intros_p Hr.
+  pose proof (proj1 (streetlight_shape_Forall _ _) Hl) as [Hll Hlf].
+  pose proof (proj1 (streetlight_shape_Forall _ _) Hr) as [Hrl Hrf].
+  assert (Hpositive : 1 <= Znth n prefix_l 0).
+  { eapply streetlight_prefix_total_positive__prefix_setup; [lia | eassumption | |].
+    - intros k Hk. apply (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH15). lia.
+    - apply streetlight_prefix_equiv. auto. }
+  pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) PreH18 n ltac:(lia)) as Hupper.
+  rewrite Z.sub_0_r.
+  Exists prefix_l dp_l_init dp_r_init.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    sep_apply_l_atomic
-      (IntArray.seg_to_full (&("pre")) 0 (n_pre + 1) prefix_l).
-    replace ((&("pre")) + 0 * sizeof (INT)) with (&("pre")) by lia.
-    replace (n_pre + 1 - 0) with (n_pre + 1) by lia.
-    cancel (IntArray.full pos_pre n_pre pos_l).
-    cancel (IntArray.full power_pre n_pre power_l).
-    cancel (IntArray.full (&("pre")) (n_pre + 1) prefix_l).
-    cancel (IntArray2.full (&("dp_l")) n_pre n_pre dp_l_init).
-    cancel (IntArray2.full (&("dp_r")) n_pre n_pre dp_r_init).
-  - split_pures.
-    all: try (dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; try lia;
-              try (simpl; reflexivity)).
-    + apply streetlight_inf_rows_zero__prefix_setup.
-      exact Hleft_shape.
-    + apply streetlight_inf_rows_zero__prefix_setup.
-      exact Hright_shape.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - sep_apply_l_atomic (IntArray.seg_to_full (&("pre")) 0 (n+1) prefix_l).
+    rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r.
+    cancel (IntArray.full pos n pos_l).
+    cancel (IntArray.full power n power_l).
+    cancel (IntArray.full (&("pre")) (n+1) prefix_l).
+    cancel (IntArray2.full (&("dp_l")) n n dp_l_init).
+    cancel (IntArray2.full (&("dp_r")) n n dp_r_init).
+    cancel (IntArray.undef_seg (&("pre")) (n+1) 51).
+    cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500).
+    cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    + apply streetlight_inf_rows_public; [lia |].
+      apply streetlight_inf_rows_zero__prefix_setup. exact Hl.
+    + apply streetlight_inf_rows_public; [lia |].
+      apply streetlight_inf_rows_zero__prefix_setup. exact Hr.
+Qed.
 
 Lemma proof_of_solve_entail_wit_6_split_goal_1 : solve_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH27 as LegacyPreH27.
-
-  all: street_pack.
-  all: assert (Hrange_PreH15 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH15 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH16 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH17 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH18 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  unfold StreetlightInfProgressFacts.
-  split.
-  - exact LegacyPreH27.
-  - intros col Hcol.
-    lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  unfold StreetlightInfProgress. split; [assumption |].
+  change (Forall (eq 2147483647) nil); constructor.
+Qed.
 
 Lemma proof_of_solve_entail_wit_6_split_goal_2 : solve_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH24 as LegacyPreH24.
+  unfold StreetlightInfProgress. split; [assumption |].
+  change (Forall (eq 2147483647) nil); constructor.
+Qed.
 
-  all: street_pack.
-  all: assert (Hrange_PreH15 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH15 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH16 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH17 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH18 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: street_public_goal.
 
-  unfold StreetlightInfProgressFacts.
-  split.
-  - exact LegacyPreH24.
-  - intros col Hcol.
-    lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
 
-Lemma proof_of_solve_entail_wit_6_split_goal_3 : solve_entail_wit_6_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
 
-  all: street_pack.
-  all: assert (Hrange_PreH15 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH15 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH16 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH17 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH18 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
 
 Lemma proof_of_solve_entail_wit_6 : solve_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solve_entail_wit_6_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_6_split_goal_2.
-  - Goal_apply proof_of_solve_entail_wit_6_split_goal_3.
 Qed.
 
 Lemma proof_of_solve_entail_wit_7 : solve_entail_wit_7.
 Proof.
-
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-
-  all: street_pack.
-  all: assert (Hrange_PreH17 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH19 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH20 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l_2 0)) /\ ((Znth k_4 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: street_public_goal.
-
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply streetlight_shape_Forall; split; assumption).
+  assert (Hleft_inf : StreetlightInfProgressFacts left_table n row col) by
+    (apply (proj2 (streetlight_inf_progress_equiv left_table n row col ltac:(lia) ltac:(lia) Hleft_shape)); assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply streetlight_shape_Forall; split; assumption).
+  assert (Hright_inf : StreetlightInfProgressFacts right_table n row col) by
+    (apply (proj2 (streetlight_inf_progress_equiv right_table n row col ltac:(lia) ltac:(lia) Hright_shape)); assumption).
   subst inf.
-  Exists
-    (replace_Znth row
-      (replace_Znth col 2147483647
-        (Znth row right_table_2 __default__List_Z))
-      right_table_2)
-    (replace_Znth row
-      (replace_Znth col 2147483647
-        (Znth row left_table_2 __default__List_Z))
-      left_table_2)
-    prefix_l_2.
+  pose proof (streetlight_shape_update left_table n row col 2147483647 inhabitant Hleft_shape ltac:(lia)) as Hleft_nextshape.
+  pose proof (proj1 (streetlight_shape_Forall _ _) Hleft_nextshape) as [Hleft_nextlen Hleft_nextrows].
+  pose proof (streetlight_inf_progress_store__inf_tables left_table n row col inhabitant ltac:(lia) ltac:(lia) Hleft_inf) as Hleft_nextfacts.
+  pose proof (streetlight_inf_progress_public _ n row (col + 1) ltac:(lia) ltac:(lia) Hleft_nextfacts) as Hleft_next.
+  pose proof (streetlight_shape_update right_table n row col 2147483647 inhabitant Hright_shape ltac:(lia)) as Hright_nextshape.
+  pose proof (proj1 (streetlight_shape_Forall _ _) Hright_nextshape) as [Hright_nextlen Hright_nextrows].
+  pose proof (streetlight_inf_progress_store__inf_tables right_table n row col inhabitant ltac:(lia) ltac:(lia) Hright_inf) as Hright_nextfacts.
+  pose proof (streetlight_inf_progress_public _ n row (col + 1) ltac:(lia) ltac:(lia) Hright_nextfacts) as Hright_next.
+  Exists prefix_l (replace_Znth row (replace_Znth col 2147483647 (Znth row left_table inhabitant)) left_table) (replace_Znth row (replace_Znth col 2147483647 (Znth row right_table inhabitant)) right_table).
   repeat (split_pure_spatial || split_pures).
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia].
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; assumption].
-  all: try solve [
-    dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-    eapply streetlight_inf_progress_store__inf_tables;
-    eauto;
-    lia
-  ].
+  all: try solve [dump_pre_spatial; assumption].
+  all: try solve [dump_pre_spatial; lia].
   pose proof (IntArray.missing_i_merge_to_full
-    ((&("dp_r")) + row * n_pre * sizeof (INT)) col n_pre 2147483647
-    (Znth row right_table_2 __default__List_Z) ltac:(lia))
+    ((&("dp_r")) + row * n * sizeof (INT)) col n 2147483647
+    (Znth row right_table inhabitant) ltac:(lia))
     as Hright_row_merge.
   simpl in Hright_row_merge.
   assert (Hright_addr :
-    (&("dp_r")) + row * n_pre * sizeof (INT) + col * sizeof (INT) =
-    (&("dp_r")) + (row * n_pre + col) * sizeof (INT)) by lia.
+    (&("dp_r")) + row * n * sizeof (INT) + col * sizeof (INT) =
+    (&("dp_r")) + (row * n + col) * sizeof (INT)) by lia.
   rewrite <- Hright_addr.
-  sep_apply Hright_row_merge.
+  sep_apply_l_atomic Hright_row_merge.
   pose proof (IntArray2.missing_i_merge_to_full
-    (&("dp_r")) row n_pre n_pre right_table_2
+    (&("dp_r")) row n n right_table
     (replace_Znth col 2147483647
-      (Znth row right_table_2 __default__List_Z)) ltac:(lia))
+      (Znth row right_table inhabitant)) ltac:(lia))
     as Hright_table_merge.
   change
     (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_r")) n_pre row) n_pre
+      (IntArray2.row_addr (&("dp_r")) n row) n
       (replace_Znth col 2147483647
-        (Znth row right_table_2 __default__List_Z)))
+        (Znth row right_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_r")) + row * n_pre * 4) n_pre
+      ((&("dp_r")) + row * n * 4) n
       (replace_Znth col 2147483647
-        (Znth row right_table_2 __default__List_Z)))
+        (Znth row right_table inhabitant)))
     in Hright_table_merge.
   rewrite sizeof_int.
-  sep_apply Hright_table_merge.
+  sep_apply_l_atomic Hright_table_merge.
   pose proof (IntArray.missing_i_merge_to_full
-    ((&("dp_l")) + row * n_pre * sizeof (INT)) col n_pre 2147483647
-    (Znth row left_table_2 __default__List_Z) ltac:(lia))
+    ((&("dp_l")) + row * n * sizeof (INT)) col n 2147483647
+    (Znth row left_table inhabitant) ltac:(lia))
     as Hleft_row_merge.
   simpl in Hleft_row_merge.
   rewrite sizeof_int in Hleft_row_merge.
   assert (Hleft_addr :
-    (&("dp_l")) + row * n_pre * 4 + col * 4 =
-    (&("dp_l")) + (row * n_pre + col) * 4) by lia.
+    (&("dp_l")) + row * n * 4 + col * 4 =
+    (&("dp_l")) + (row * n + col) * 4) by lia.
   rewrite <- Hleft_addr.
-  sep_apply Hleft_row_merge.
+  sep_apply_l_atomic Hleft_row_merge.
   pose proof (IntArray2.missing_i_merge_to_full
-    (&("dp_l")) row n_pre n_pre left_table_2
+    (&("dp_l")) row n n left_table
     (replace_Znth col 2147483647
-      (Znth row left_table_2 __default__List_Z)) ltac:(lia))
+      (Znth row left_table inhabitant)) ltac:(lia))
     as Hleft_table_merge.
   change
     (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_l")) n_pre row) n_pre
+      (IntArray2.row_addr (&("dp_l")) n row) n
       (replace_Znth col 2147483647
-        (Znth row left_table_2 __default__List_Z)))
+        (Znth row left_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_l")) + row * n_pre * 4) n_pre
+      ((&("dp_l")) + row * n * 4) n
       (replace_Znth col 2147483647
-        (Znth row left_table_2 __default__List_Z)))
+        (Znth row left_table inhabitant)))
     in Hleft_table_merge.
-  sep_apply Hleft_table_merge.
+  sep_apply_l_atomic Hleft_table_merge.
+  repeat match goal with |- ?P ** _ |-- _ => progress (cancel P) end.
   cancel.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Qed.
 
 Lemma proof_of_solve_entail_wit_8_split_goal_1 : solve_entail_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH29 as LegacyPreH29.
-
-  all: street_pack.
-  all: assert (Hrange_PreH17 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH19 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH20 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  apply (streetlight_inf_progress_close_row__inf_tables
-    right_table_2 n_pre row col).
-  - lia.
-  - exact LegacyPreH29.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  assert (Hshape : StreetlightTableShape right_table n) by
+    (apply streetlight_shape_Forall; split; assumption).
+  apply streetlight_inf_rows_public; [lia |].
+  apply (streetlight_inf_progress_close_row__inf_tables right_table n row col); [lia |].
+  apply (proj2 (streetlight_inf_progress_equiv right_table n row col ltac:(lia) ltac:(lia) Hshape)); assumption.
+Qed.
 
 Lemma proof_of_solve_entail_wit_8_split_goal_2 : solve_entail_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH26 as LegacyPreH26.
+  assert (Hshape : StreetlightTableShape left_table n) by
+    (apply streetlight_shape_Forall; split; assumption).
+  apply streetlight_inf_rows_public; [lia |].
+  apply (streetlight_inf_progress_close_row__inf_tables left_table n row col); [lia |].
+  apply (proj2 (streetlight_inf_progress_equiv left_table n row col ltac:(lia) ltac:(lia) Hshape)); assumption.
+Qed.
 
-  all: street_pack.
-  all: assert (Hrange_PreH17 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH19 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH20 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: street_public_goal.
 
-  apply (streetlight_inf_progress_close_row__inf_tables
-    left_table_2 n_pre row col).
-  - lia.
-  - exact LegacyPreH26.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
 
-Lemma proof_of_solve_entail_wit_8_split_goal_3 : solve_entail_wit_8_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
 
-  all: street_pack.
-  all: assert (Hrange_PreH17 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH19 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH20 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
 
 Lemma proof_of_solve_entail_wit_8 : solve_entail_wit_8.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solve_entail_wit_8_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_8_split_goal_2.
-  - Goal_apply proof_of_solve_entail_wit_8_split_goal_3.
 Qed.
 
 Lemma proof_of_solve_entail_wit_9 : solve_entail_wit_9.
 Proof.
-
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH27 as LegacyPreH27.
-
-  all: street_pack.
-  all: assert (Hrange_PreH15 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH15 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH16 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH17 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH18 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  assert (Hrow : row = n_pre) by lia.
-  subst row.
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply streetlight_shape_Forall; split; assumption).
+  assert (Hleft_inf : StreetlightInfRowsFacts left_table n row) by
+    (apply (proj2 (streetlight_inf_rows_equiv left_table n row ltac:(lia) Hleft_shape)); assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply streetlight_shape_Forall; split; assumption).
+  assert (Hright_inf : StreetlightInfRowsFacts right_table n row) by
+    (apply (proj2 (streetlight_inf_rows_equiv right_table n row ltac:(lia) Hright_shape)); assumption).
+  assert (Hrow : row = n) by lia. subst row.
+  pose proof (streetlight_diagonal_base__diagonal_base pos_l power_l left_table right_table n start inhabitant ltac:(lia) Hleft_inf Hright_inf) as [Hlengths [Hpending_right Hpending_left]].
+  pose proof (streetlight_lengths_public pos_l power_l _ _ n start 2 ltac:(lia) Hlengths) as Hlengths_public.
   subst inf.
-  pose proof
-    (streetlight_diagonal_base__diagonal_base
-      pos_l power_l left_table_2 right_table_2 n_pre start
-      __default__List_Z ltac:(lia) LegacyPreH24 LegacyPreH27)
-    as [Hlengths [Hpending_right Hpending_left]].
-  Exists
-    (replace_Znth start
-      (replace_Znth start 0
-        (Znth start right_table_2 __default__List_Z))
-      right_table_2)
-    (replace_Znth start
-      (replace_Znth start 0
-        (Znth start left_table_2 __default__List_Z))
-      left_table_2)
-    prefix_l_2.
+  pose proof (streetlight_shape_update left_table n start start 0 inhabitant Hleft_shape ltac:(lia)) as Hleft_nextshape.
+  pose proof (proj1 (streetlight_shape_Forall _ _) Hleft_nextshape) as [Hleft_nextlen Hleft_nextrows].
+  pose proof (streetlight_shape_update right_table n start start 0 inhabitant Hright_shape ltac:(lia)) as Hright_nextshape.
+  pose proof (proj1 (streetlight_shape_Forall _ _) Hright_nextshape) as [Hright_nextlen Hright_nextrows].
+  Exists prefix_l (replace_Znth start (replace_Znth start 0 (Znth start left_table inhabitant)) left_table) (replace_Znth start (replace_Znth start 0 (Znth start right_table inhabitant)) right_table).
   repeat (split_pure_spatial || split_pures).
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia].
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; assumption].
-  all: try solve [
-    dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-    intros pending Hpending;
-    apply Hpending_right;
-    lia
-  ].
-  all: try solve [
-    dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-    intros pending Hpending;
-    apply Hpending_left;
-    lia
-  ].
+  all: try solve [dump_pre_spatial; assumption].
+  all: try solve [dump_pre_spatial; lia].
+  all: try solve [dump_pre_spatial; intros pending Hpending; apply Hpending_right; lia].
+  all: try solve [dump_pre_spatial; intros pending Hpending; apply Hpending_left; lia].
   pose proof (IntArray.missing_i_merge_to_full
-    ((&("dp_r")) + start * n_pre * sizeof (INT)) start n_pre 0
-    (Znth start right_table_2 __default__List_Z) ltac:(lia))
+    ((&("dp_r")) + start * n * sizeof (INT)) start n 0
+    (Znth start right_table inhabitant) ltac:(lia))
     as Hright_row_merge.
   simpl in Hright_row_merge.
   assert (Hright_addr :
-    (&("dp_r")) + start * n_pre * sizeof (INT) + start * sizeof (INT) =
-    (&("dp_r")) + (start * n_pre + start) * sizeof (INT)) by lia.
+    (&("dp_r")) + start * n * sizeof (INT) + start * sizeof (INT) =
+    (&("dp_r")) + (start * n + start) * sizeof (INT)) by lia.
   rewrite <- Hright_addr.
-  sep_apply Hright_row_merge.
+  sep_apply_l_atomic Hright_row_merge.
   pose proof (IntArray2.missing_i_merge_to_full
-    (&("dp_r")) start n_pre n_pre right_table_2
+    (&("dp_r")) start n n right_table
     (replace_Znth start 0
-      (Znth start right_table_2 __default__List_Z)) ltac:(lia))
+      (Znth start right_table inhabitant)) ltac:(lia))
     as Hright_table_merge.
   change
     (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_r")) n_pre start) n_pre
+      (IntArray2.row_addr (&("dp_r")) n start) n
       (replace_Znth start 0
-        (Znth start right_table_2 __default__List_Z)))
+        (Znth start right_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_r")) + start * n_pre * 4) n_pre
+      ((&("dp_r")) + start * n * 4) n
       (replace_Znth start 0
-        (Znth start right_table_2 __default__List_Z)))
+        (Znth start right_table inhabitant)))
     in Hright_table_merge.
   rewrite sizeof_int.
-  sep_apply Hright_table_merge.
+  sep_apply_l_atomic Hright_table_merge.
   pose proof (IntArray.missing_i_merge_to_full
-    ((&("dp_l")) + start * n_pre * sizeof (INT)) start n_pre 0
-    (Znth start left_table_2 __default__List_Z) ltac:(lia))
+    ((&("dp_l")) + start * n * sizeof (INT)) start n 0
+    (Znth start left_table inhabitant) ltac:(lia))
     as Hleft_row_merge.
   simpl in Hleft_row_merge.
   rewrite sizeof_int in Hleft_row_merge.
   assert (Hleft_addr :
-    (&("dp_l")) + start * n_pre * 4 + start * 4 =
-    (&("dp_l")) + (start * n_pre + start) * 4) by lia.
+    (&("dp_l")) + start * n * 4 + start * 4 =
+    (&("dp_l")) + (start * n + start) * 4) by lia.
   rewrite <- Hleft_addr.
-  sep_apply Hleft_row_merge.
+  sep_apply_l_atomic Hleft_row_merge.
   pose proof (IntArray2.missing_i_merge_to_full
-    (&("dp_l")) start n_pre n_pre left_table_2
+    (&("dp_l")) start n n left_table
     (replace_Znth start 0
-      (Znth start left_table_2 __default__List_Z)) ltac:(lia))
+      (Znth start left_table inhabitant)) ltac:(lia))
     as Hleft_table_merge.
   change
     (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_l")) n_pre start) n_pre
+      (IntArray2.row_addr (&("dp_l")) n start) n
       (replace_Znth start 0
-        (Znth start left_table_2 __default__List_Z)))
+        (Znth start left_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_l")) + start * n_pre * 4) n_pre
+      ((&("dp_l")) + start * n * 4) n
       (replace_Znth start 0
-        (Znth start left_table_2 __default__List_Z)))
+        (Znth start left_table inhabitant)))
     in Hleft_table_merge.
-  sep_apply Hleft_table_merge.
+  sep_apply_l_atomic Hleft_table_merge.
+  repeat match goal with |- ?P ** _ |-- _ => progress (cancel P) end.
   cancel.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_1_split_goal_1 : solve_entail_wit_10_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all: 
-    first [solve [eauto using streetlight_left_progress_zero__length_entry] |
-      replace (c_pre - 1) with start by lia;
-      apply streetlight_left_progress_initial__length_entry; assumption].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: subst; unfold StreetlightLeftProgress; split; [assumption | intros; lia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_1_split_goal_2 : solve_entail_wit_10_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH27 as LegacyPreH27.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH27.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_1_split_goal_3 : solve_entail_wit_10_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH26 as LegacyPreH26.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH26.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_1_split_goal_4 : solve_entail_wit_10_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_1_split_goal_5 : solve_entail_wit_10_1_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  all: lia.
 Qed.
 
-Lemma proof_of_solve_entail_wit_10_1_split_goal_6 : solve_entail_wit_10_1_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_10_1 : solve_entail_wit_10_1.
 Proof.
@@ -1118,101 +1777,35 @@ Proof.
   - Goal_apply proof_of_solve_entail_wit_10_1_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_10_1_split_goal_2.
   - Goal_apply proof_of_solve_entail_wit_10_1_split_goal_3.
-  - Goal_apply proof_of_solve_entail_wit_10_1_split_goal_4.
-  - Goal_apply proof_of_solve_entail_wit_10_1_split_goal_5.
-  - Goal_apply proof_of_solve_entail_wit_10_1_split_goal_6.
 Qed.
 
 Lemma proof_of_solve_entail_wit_10_2_split_goal_1 : solve_entail_wit_10_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all: 
-    first [solve [eauto using streetlight_left_progress_zero__length_entry] |
-      replace (c_pre - 1) with start by lia;
-      apply streetlight_left_progress_initial__length_entry; assumption].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: subst; unfold StreetlightLeftProgress; split; [assumption | intros; lia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_2_split_goal_2 : solve_entail_wit_10_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH27 as LegacyPreH27.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH27.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_2_split_goal_3 : solve_entail_wit_10_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH26 as LegacyPreH26.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH26.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_2_split_goal_4 : solve_entail_wit_10_2_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_2_split_goal_5 : solve_entail_wit_10_2_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  all: lia.
 Qed.
 
-Lemma proof_of_solve_entail_wit_10_2_split_goal_6 : solve_entail_wit_10_2_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_10_2 : solve_entail_wit_10_2.
 Proof.
@@ -1220,101 +1813,35 @@ Proof.
   - Goal_apply proof_of_solve_entail_wit_10_2_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_10_2_split_goal_2.
   - Goal_apply proof_of_solve_entail_wit_10_2_split_goal_3.
-  - Goal_apply proof_of_solve_entail_wit_10_2_split_goal_4.
-  - Goal_apply proof_of_solve_entail_wit_10_2_split_goal_5.
-  - Goal_apply proof_of_solve_entail_wit_10_2_split_goal_6.
 Qed.
 
 Lemma proof_of_solve_entail_wit_10_3_split_goal_1 : solve_entail_wit_10_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all: 
-    first [solve [eauto using streetlight_left_progress_zero__length_entry] |
-      replace (c_pre - 1) with start by lia;
-      apply streetlight_left_progress_initial__length_entry; assumption].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: subst; unfold StreetlightLeftProgress; split; [assumption | intros; lia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_3_split_goal_2 : solve_entail_wit_10_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH27 as LegacyPreH27.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH27.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_3_split_goal_3 : solve_entail_wit_10_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH26 as LegacyPreH26.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH26.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_3_split_goal_4 : solve_entail_wit_10_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_3_split_goal_5 : solve_entail_wit_10_3_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  all: lia.
 Qed.
 
-Lemma proof_of_solve_entail_wit_10_3_split_goal_6 : solve_entail_wit_10_3_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_10_3 : solve_entail_wit_10_3.
 Proof.
@@ -1322,101 +1849,35 @@ Proof.
   - Goal_apply proof_of_solve_entail_wit_10_3_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_10_3_split_goal_2.
   - Goal_apply proof_of_solve_entail_wit_10_3_split_goal_3.
-  - Goal_apply proof_of_solve_entail_wit_10_3_split_goal_4.
-  - Goal_apply proof_of_solve_entail_wit_10_3_split_goal_5.
-  - Goal_apply proof_of_solve_entail_wit_10_3_split_goal_6.
 Qed.
 
 Lemma proof_of_solve_entail_wit_10_4_split_goal_1 : solve_entail_wit_10_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all: 
-    first [solve [eauto using streetlight_left_progress_zero__length_entry] |
-      replace (c_pre - 1) with start by lia;
-      apply streetlight_left_progress_initial__length_entry; assumption].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: subst; unfold StreetlightLeftProgress; split; [assumption | intros; lia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_4_split_goal_2 : solve_entail_wit_10_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH27 as LegacyPreH27.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH27.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  all: lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_10_4_split_goal_3 : solve_entail_wit_10_4_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-  all: pose proof PreH26 as LegacyPreH26.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-  all:  exact LegacyPreH26.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_4_split_goal_4 : solve_entail_wit_10_4_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH24 as LegacyPreH24.
-  all: pose proof PreH25 as LegacyPreH25.
-
-  all: street_pack.
-  all: assert (Hrange_PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH19 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH21 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH22 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH24 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
-
-Lemma proof_of_solve_entail_wit_10_4_split_goal_5 : solve_entail_wit_10_4_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  all: lia.
 Qed.
 
-Lemma proof_of_solve_entail_wit_10_4_split_goal_6 : solve_entail_wit_10_4_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_10_4 : solve_entail_wit_10_4.
 Proof.
@@ -1424,777 +1885,719 @@ Proof.
   - Goal_apply proof_of_solve_entail_wit_10_4_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_10_4_split_goal_2.
   - Goal_apply proof_of_solve_entail_wit_10_4_split_goal_3.
-  - Goal_apply proof_of_solve_entail_wit_10_4_split_goal_4.
-  - Goal_apply proof_of_solve_entail_wit_10_4_split_goal_5.
-  - Goal_apply proof_of_solve_entail_wit_10_4_split_goal_6.
+Qed.
+
+Lemma proof_of_solve_entail_wit_11_split_goal_1 : solve_entail_wit_11_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: lia.
+Qed.
+
+Lemma proof_of_solve_entail_wit_11_split_goal_2 : solve_entail_wit_11_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: lia.
+Qed.
+
+Lemma proof_of_solve_entail_wit_11_split_goal_3 : solve_entail_wit_11_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: lia.
 Qed.
 
 Lemma proof_of_solve_entail_wit_11 : solve_entail_wit_11.
 Proof.
-  unfold solve_entail_wit_11; right; intros.
-  street_extrema_bounds. entailer!.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_11_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_11_split_goal_2.
+  - Goal_apply proof_of_solve_entail_wit_11_split_goal_3.
+Qed.
+
+Lemma proof_of_solve_entail_wit_12_split_goal_1 : solve_entail_wit_12_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH41 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH42 k ltac:(lia)). lia. }
+  assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH44 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH45 k ltac:(lia)). lia. }
+  assert (Hlshape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hrshape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv. auto. }
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hlshape Hrshape)). exact PreH52. }
+  pose proof (streetlight_previous_left_entry_bounds__left_predecessor
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n total start len left inf
+    PreH39 PreH40 PreH22 PreH32 Hpos PreH43 Hpow
+    PreH3 PreH2 PreH5 PreH6 PreH29 PreH20 Hprefix Hprogress PreH1) as Hb.
+  lia.
+Qed.
+
+Lemma proof_of_solve_entail_wit_12_split_goal_2 : solve_entail_wit_12_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH41 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH42 k ltac:(lia)). lia. }
+  assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH44 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH45 k ltac:(lia)). lia. }
+  assert (Hlshape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hrshape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv. auto. }
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hlshape Hrshape)). exact PreH52. }
+  pose proof (streetlight_previous_left_entry_bounds__left_predecessor
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n total start len left inf
+    PreH39 PreH40 PreH22 PreH32 Hpos PreH43 Hpow
+    PreH3 PreH2 PreH5 PreH6 PreH29 PreH20 Hprefix Hprogress PreH1) as Hb.
+  lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_12 : solve_entail_wit_12.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_12_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_12_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_13_split_goal_1 : solve_entail_wit_13_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH2 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH3 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  pose proof (streetlight_candidate_bounds__left_candidates power_l pos_l prefix_l
+    n total left len (left+1)
+    (Znth (left+len-1) (Znth (left+1) left_table inhabitant) 0)) as Hbounds.
+  assert (Hresult : 0 <= Znth (left+len-1) (Znth (left+1) left_table inhabitant) 0 +
+    (Znth (left+1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) /\
+    Znth (left+len-1) (Znth (left+1) left_table inhabitant) 0 +
+    (Znth (left+1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) <=
+    (len-1)*40000000) by (apply Hbounds; try assumption; lia).
+  exact (proj2 Hresult).
+Qed.
 
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH2 as LegacyPreH4.
-  all: pose proof PreH3 as LegacyPreH5.
-  all: pose proof PreH5 as LegacyPreH7.
-  all: pose proof PreH6 as LegacyPreH8.
-  all: pose proof PreH20 as LegacyPreH22.
-  all: pose proof PreH22 as LegacyPreH24.
-  all: pose proof PreH29 as LegacyPreH31.
-  all: pose proof PreH32 as LegacyPreH34.
-  all: pose proof PreH39 as LegacyPreH43.
-  all: pose proof PreH40 as LegacyPreH44.
-  all: pose proof PreH41 as LegacyPreH45.
-  all: pose proof PreH42 as LegacyPreH46.
-  all: pose proof PreH43 as LegacyPreH47.
-  all: pose proof PreH44 as LegacyPreH48.
-  all: pose proof PreH45 as LegacyPreH49.
-  all: pose proof PreH46 as LegacyPreH50.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH50 as LegacyPreH54.
-  all: pose proof PreH52 as LegacyPreH56.
-
-  all: street_pack.
-  all: assert (Hrange_PreH45 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH45 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH46 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH47 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH48 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH49 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH48 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH50 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof
-    (streetlight_previous_left_entry_bounds__left_predecessor
-       pos_l power_l prefix_l left_table right_table __default__List_Z
-       n_pre total start len left inf
-       LegacyPreH43 LegacyPreH44 LegacyPreH24 LegacyPreH34 Hrange_PreH45 LegacyPreH47 Hrange_PreH47
-       LegacyPreH5 LegacyPreH4 LegacyPreH7 LegacyPreH8 LegacyPreH31 LegacyPreH22 LegacyPreH54 LegacyPreH56 LegacyPreH1)
-    as Hprevious_bounds.
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto; try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_13_split_goal_2 : solve_entail_wit_13_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (streetlight_candidate_bounds__left_candidates power_l pos_l prefix_l
+    n total left len (left+1)
+    (Znth (left+len-1) (Znth (left+1) left_table inhabitant) 0)) as Hbounds.
+  assert (Hresult : 0 <= Znth (left+len-1) (Znth (left+1) left_table inhabitant) 0 +
+    (Znth (left+1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) /\
+    Znth (left+len-1) (Znth (left+1) left_table inhabitant) 0 +
+    (Znth (left+1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) <=
+    (len-1)*40000000) by (apply Hbounds; try assumption; lia).
+  exact (proj1 Hresult).
+Qed.
 
 Lemma proof_of_solve_entail_wit_13 : solve_entail_wit_13.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_13_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_13_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_14_1_split_goal_1 : solve_entail_wit_14_1_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH46 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH47 k ltac:(lia)). lia. }
+  assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH49 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH50 k ltac:(lia)). lia. }
+  assert (Hlshape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hrshape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv. auto. }
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hlshape Hrshape)). exact PreH57. }
+  pose proof (streetlight_right_predecessor_bounds__left_best_a
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start len left total inf
+    PreH44 PreH45 Hpos PreH48 Hpow
+    PreH27 PreH37 Hprefix Hprogress
+    PreH8 PreH7 PreH10 PreH11 PreH25 PreH1) as Hb.
+  lia.
+Qed.
 
-  all: pose proof PreH43 as LegacyPreH47.
-  all: pose proof PreH44 as LegacyPreH48.
-  all: pose proof PreH45 as LegacyPreH49.
-  all: pose proof PreH46 as LegacyPreH50.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH49 as LegacyPreH53.
-
-  all: street_pack.
-  all: assert (Hrange_PreH47 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH47 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH48 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH49 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH50 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH50 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH52 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH53 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  assert (Hpos_left : 0 <= Znth left pos_l 0 <= 8000) by
-    (apply Hrange_PreH47; lia).
-  assert (Hpos_next : 0 <= Znth (left + 1) pos_l 0 <= 8000) by
-    (apply Hrange_PreH47; lia).
-  assert (Hpos_step : Znth left pos_l 0 < Znth (left + 1) pos_l 0) by
-    (apply LegacyPreH49; lia).
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures;
-      dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-      first [assumption | nia].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_14_1_split_goal_2 : solve_entail_wit_14_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH46 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH47 k ltac:(lia)). lia. }
+  assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH49 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH50 k ltac:(lia)). lia. }
+  assert (Hlshape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hrshape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv. auto. }
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hlshape Hrshape)). exact PreH57. }
+  pose proof (streetlight_right_predecessor_bounds__left_best_a
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start len left total inf
+    PreH44 PreH45 Hpos PreH48 Hpow
+    PreH27 PreH37 Hprefix Hprogress
+    PreH8 PreH7 PreH10 PreH11 PreH25 PreH1) as Hb.
+  lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_14_1 : solve_entail_wit_14_1.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_14_1_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_14_1_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_14_2_split_goal_1 : solve_entail_wit_14_2_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH7 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH8 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH42 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH43 k ltac:(lia)). lia. }
+  assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH45 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH46 k ltac:(lia)). lia. }
+  assert (Hlshape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hrshape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv. auto. }
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hlshape Hrshape)). exact PreH53. }
+  pose proof (streetlight_right_predecessor_bounds__left_best_a
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start len left total inf
+    PreH40 PreH41 Hpos PreH44 Hpow
+    PreH23 PreH33 Hprefix Hprogress
+    PreH4 PreH3 PreH6 PreH7 PreH21 PreH1) as Hb.
+  lia.
+Qed.
 
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH7 as LegacyPreH9.
-  all: pose proof PreH8 as LegacyPreH10.
-  all: pose proof PreH10 as LegacyPreH12.
-  all: pose proof PreH11 as LegacyPreH13.
-  all: pose proof PreH25 as LegacyPreH27.
-  all: pose proof PreH27 as LegacyPreH29.
-  all: pose proof PreH37 as LegacyPreH39.
-  all: pose proof PreH44 as LegacyPreH48.
-  all: pose proof PreH45 as LegacyPreH49.
-  all: pose proof PreH46 as LegacyPreH50.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH49 as LegacyPreH53.
-  all: pose proof PreH50 as LegacyPreH54.
-  all: pose proof PreH51 as LegacyPreH55.
-  all: pose proof PreH52 as LegacyPreH56.
-  all: pose proof PreH55 as LegacyPreH59.
-  all: pose proof PreH57 as LegacyPreH61.
-
-  all: street_pack.
-  all: assert (Hrange_PreH50 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH50 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH52 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH53 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH54 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH53 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH55 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH56 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof
-    (streetlight_right_predecessor_bounds__left_best_a
-       pos_l power_l prefix_l left_table right_table __default__List_Z
-       n_pre start len left total inf
-       LegacyPreH48 LegacyPreH49 Hrange_PreH50 LegacyPreH52 Hrange_PreH52
-       LegacyPreH29 LegacyPreH39 LegacyPreH59 LegacyPreH61
-       LegacyPreH10 LegacyPreH9 LegacyPreH12 LegacyPreH13 LegacyPreH27 LegacyPreH1)
-    as Hrightbounds.
-  destruct Hrightbounds as [Hrightnonneg Hrightupper].
-  
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_14_2_split_goal_2 : solve_entail_wit_14_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH42 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH43 k ltac:(lia)). lia. }
+  assert (Hpow : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH45 k ltac:(lia)).
+     pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH46 k ltac:(lia)). lia. }
+  assert (Hlshape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hrshape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall. auto. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv. auto. }
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hlshape Hrshape)). exact PreH53. }
+  pose proof (streetlight_right_predecessor_bounds__left_best_a
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start len left total inf
+    PreH40 PreH41 Hpos PreH44 Hpow
+    PreH23 PreH33 Hprefix Hprogress
+    PreH4 PreH3 PreH6 PreH7 PreH21 PreH1) as Hb.
+  lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_14_2 : solve_entail_wit_14_2.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_14_2_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_14_2_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_15_1_split_goal_1 : solve_entail_wit_15_1_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH3 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH4 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  pose proof (streetlight_candidate_bounds__left_candidates power_l pos_l prefix_l
+    n total left len (left+len-1)
+    (Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0)) as Hbounds.
+  assert (Hresult : 0 <= Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) /\
+    Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) <=
+    (len-1)*40000000) by (apply Hbounds; try assumption; lia).
+  exact (proj2 Hresult).
+Qed.
 
-  all: pose proof PreH3 as LegacyPreH5.
-  all: pose proof PreH4 as LegacyPreH6.
-  all: pose proof PreH6 as LegacyPreH8.
-  all: pose proof PreH7 as LegacyPreH9.
-  all: pose proof PreH25 as LegacyPreH27.
-  all: pose proof PreH30 as LegacyPreH32.
-  all: pose proof PreH40 as LegacyPreH44.
-  all: pose proof PreH41 as LegacyPreH45.
-  all: pose proof PreH42 as LegacyPreH46.
-  all: pose proof PreH43 as LegacyPreH47.
-  all: pose proof PreH44 as LegacyPreH48.
-  all: pose proof PreH45 as LegacyPreH49.
-  all: pose proof PreH46 as LegacyPreH50.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH53 as LegacyPreH57.
-
-  all: street_pack.
-  all: assert (Hrange_PreH46 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH46 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH47 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH48 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH49 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH50 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH49 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH52 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof
-    (StreetlightLeftProgress_predecessor_right_bounds__left_best_b
-      pos_l power_l left_table right_table n_pre start len left
-      __default__List_Z LegacyPreH44 LegacyPreH45 LegacyPreH27 LegacyPreH32 LegacyPreH6 LegacyPreH5
-      LegacyPreH8 LegacyPreH9 Hrange_PreH46 LegacyPreH48 Hrange_PreH48 LegacyPreH57 ltac:(lia))
-    as Hprev_bounds.
-  
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures.
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: try assumption.
-    all: try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_15_1_split_goal_2 : solve_entail_wit_15_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (streetlight_candidate_bounds__left_candidates power_l pos_l prefix_l
+    n total left len (left+len-1)
+    (Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0)) as Hbounds.
+  assert (Hresult : 0 <= Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) /\
+    Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) <=
+    (len-1)*40000000) by (apply Hbounds; try assumption; lia).
+  exact (proj1 Hresult).
+Qed.
 
 Lemma proof_of_solve_entail_wit_15_1 : solve_entail_wit_15_1.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_15_1_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_15_1_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_15_2_split_goal_1 : solve_entail_wit_15_2_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  pose proof (streetlight_candidate_bounds__left_candidates power_l pos_l prefix_l
+    n total left len (left+len-1)
+    (Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0)) as Hbounds.
+  assert (Hresult : 0 <= Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) /\
+    Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) <=
+    (len-1)*40000000) by (apply Hbounds; try assumption; lia).
+  exact (proj2 Hresult).
+Qed.
 
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH2 as LegacyPreH2.
-  all: pose proof Cleanup_PreH9 as LegacyPreH9.
-  all: pose proof Cleanup_PreH10 as LegacyPreH10.
-  all: pose proof PreH10 as LegacyPreH12.
-  all: pose proof PreH13 as LegacyPreH15.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH49 as LegacyPreH53.
-  all: pose proof PreH50 as LegacyPreH54.
-  all: pose proof PreH51 as LegacyPreH55.
-  all: pose proof PreH52 as LegacyPreH56.
-  all: pose proof PreH53 as LegacyPreH57.
-  all: pose proof PreH54 as LegacyPreH58.
-
-  all: street_pack.
-  all: assert (Hrange_PreH52 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH52 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH53 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH54 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH55 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH56 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH55 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH57 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH58 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof (Hrange_PreH52 left ltac:(lia)) as Hpos_left.
-  pose proof (Hrange_PreH52 (left + len - 1) ltac:(lia)) as Hpos_right.
-  pose proof
-    (streetlight_adjacent_positions_strict__left_compare_a
-       pos_l n_pre LegacyPreH54 left (left + len - 1)
-       LegacyPreH12 ltac:(lia) LegacyPreH15) as Hpos_order.
-  assert (Hcandidate_bounds :
-    0 <=
-      Znth (left + len - 1) (Znth (left + 1) right_table __default__List_Z) 0 +
-      (Znth (left + len - 1) pos_l 0 - Znth left pos_l 0) *
-      (total - (Znth (left + len - 1 + 1) prefix_l 0 - Znth (left + 1) prefix_l 0)) /\
-    Znth (left + len - 1) (Znth (left + 1) right_table __default__List_Z) 0 +
-      (Znth (left + len - 1) pos_l 0 - Znth left pos_l 0) *
-      (total - (Znth (left + len - 1 + 1) prefix_l 0 - Znth (left + 1) prefix_l 0)) <=
-      (len - 1) * 40000000).
-  {
-    eapply streetlight_left_candidate_bounds__left_compare_a.
-    - exact LegacyPreH1.
-    - exact LegacyPreH2.
-    - lia.
-    - exact (proj1 Hpos_left).
-    - exact (proj2 Hpos_right).
-    - exact LegacyPreH9.
-    - exact LegacyPreH10.
-  }
-  destruct Hcandidate_bounds as [Hcandidate_lower Hcandidate_upper].
-  
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto; try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_15_2_split_goal_2 : solve_entail_wit_15_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (streetlight_candidate_bounds__left_candidates power_l pos_l prefix_l
+    n total left len (left+len-1)
+    (Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0)) as Hbounds.
+  assert (Hresult : 0 <= Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) /\
+    Znth (left+len-1) (Znth (left+1) right_table inhabitant) 0 +
+    (Znth (left+len-1) pos_l 0 - Znth left pos_l 0) *
+    (total - (Znth (left+len-1+1) prefix_l 0 - Znth (left+1) prefix_l 0)) <=
+    (len-1)*40000000) by (apply Hbounds; try assumption; lia).
+  exact (proj1 Hresult).
+Qed.
 
 Lemma proof_of_solve_entail_wit_15_2 : solve_entail_wit_15_2.
 Proof.
-
-  LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH44 as LegacyPreH48.
-  all: pose proof PreH45 as LegacyPreH49.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH49 as LegacyPreH53.
-  all: pose proof PreH50 as LegacyPreH54.
-
-  all: street_pack.
-  all: assert (Hrange_PreH48 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH48 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH49 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH50 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH52 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH51 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH53 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH54 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  assert (Hposition_order :
-    Znth left pos_l 0 < Znth (left + len - 1) pos_l 0).
-  { eapply streetlight_strict_positions_between__left_compare_b;
-      eauto; lia. }
-  pose proof (Hrange_PreH48 left ltac:(lia)) as Hposition_left.
-  pose proof (Hrange_PreH48 (left + len - 1) ltac:(lia)) as Hposition_right.
-  
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures;
-      dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-      try nia;
-      assumption.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_15_2_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_15_2_split_goal_2.
+Qed.
 
 Lemma proof_of_solve_entail_wit_16_1 : solve_entail_wit_16_1.
 Proof.
 
-  LLM_pre_process ltac:(assumption).
-  all: assert (Cleanup_PreH12 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH13 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
 
-  all: pose proof PreH51 as LegacyPreH55.
-  all: pose proof PreH52 as LegacyPreH56.
-  all: pose proof PreH54 as LegacyPreH58.
-  all: pose proof PreH55 as LegacyPreH59.
-  all: pose proof PreH56 as LegacyPreH60.
-  all: pose proof PreH57 as LegacyPreH61.
-  all: pose proof PreH62 as LegacyPreH66.
-
-  all: street_pack.
-  all: assert (Hrange_PreH55 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH55 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH56 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH57 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH58 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH59 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH58 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH60 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH61 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof LegacyPreH66 as Hshape.
-  unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
-    StreetlightTableShape in Hshape.
-  destruct Hshape as
-    [[[Hleft_table_len Hleft_row_len]
-      [[Hright_table_len Hright_row_len] Hdone]] Hprogress].
-  assert (Hrow_bounds : 0 <= left + 1 < n_pre) by lia.
-  pose proof (Hleft_row_len (left + 1) Hrow_bounds) as Hleft_len.
-  pose proof (Hright_row_len (left + 1) Hrow_bounds) as Hright_len.
-  Right. 
-  Exists left_table_2 right_table prefix_l.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk; match goal with
+    | Hl : Forall (Z.le 1) power_l, Hu : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)); lia end. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n) by
+    (split; [lia | assumption]).
+  pose proof (streetlight_remaining_bounds__left_remain power_l prefix_l n total left (left+len-1)
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremain.
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
+  destruct Hright_shape as [Hright_table_len Hright_row_len].
+  pose proof (Hleft_row_len (left+1) ltac:(lia)) as Hleft_len.
+  pose proof (Hright_row_len (left+1) ltac:(lia)) as Hright_len.
+  rewrite (Znth_indep left_table (left+1) nil inhabitant) in Hleft_len by lia.
+  rewrite (Znth_indep right_table (left+1) nil inhabitant) in Hright_len by lia.
+  Right.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT))
-      (left + len - 1) n_pre
+      ((&("dp_r")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
       (Znth (left + len - 1)
-        (Znth (left + 1) right_table __default__List_Z) 0)
-      (Znth (left + 1) right_table __default__List_Z)) as Hright_row_merge.
+        (Znth (left + 1) right_table inhabitant) 0)
+      (Znth (left + 1) right_table inhabitant)) as Hright_row_merge.
     assert (Hright_addr :
-      (&("dp_r")) + (left + 1) * n_pre * sizeof (INT) +
+      (&("dp_r")) + (left + 1) * n * sizeof (INT) +
         (left + len - 1) * sizeof (INT) =
-      (&("dp_r")) + ((left + 1) * n_pre + (left + len - 1)) *
+      (&("dp_r")) + ((left + 1) * n + (left + len - 1)) *
         sizeof (INT)) by lia.
     rewrite <- Hright_addr.
     sep_apply Hright_row_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hright_len; lia).
     pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_r")) (left + 1) n_pre n_pre right_table
-      (Znth (left + 1) right_table __default__List_Z))
+      (&("dp_r")) (left + 1) n n right_table
+      (Znth (left + 1) right_table inhabitant))
       as Hright_table_merge.
     change (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_r")) n_pre (left + 1)) n_pre
-      (Znth (left + 1) right_table __default__List_Z)) with
+      (IntArray2.row_addr (&("dp_r")) n (left + 1)) n
+      (Znth (left + 1) right_table inhabitant)) with
       (IntArray.full
-        ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-        (Znth (left + 1) right_table __default__List_Z))
+        ((&("dp_r")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) right_table inhabitant))
       in Hright_table_merge.
     sep_apply Hright_table_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hright_table_len; lia).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT))
-      (left + len - 1) n_pre
+      ((&("dp_l")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
       (Znth (left + len - 1)
-        (Znth (left + 1) left_table_2 __default__List_Z) 0)
-      (Znth (left + 1) left_table_2 __default__List_Z)) as Hleft_row_merge.
+        (Znth (left + 1) left_table inhabitant) 0)
+      (Znth (left + 1) left_table inhabitant)) as Hleft_row_merge.
     assert (Hleft_addr :
-      (&("dp_l")) + (left + 1) * n_pre * sizeof (INT) +
+      (&("dp_l")) + (left + 1) * n * sizeof (INT) +
         (left + len - 1) * sizeof (INT) =
-      (&("dp_l")) + ((left + 1) * n_pre + (left + len - 1)) *
+      (&("dp_l")) + ((left + 1) * n + (left + len - 1)) *
         sizeof (INT)) by lia.
     rewrite <- Hleft_addr.
     sep_apply Hleft_row_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hleft_len; lia).
     pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_l")) (left + 1) n_pre n_pre left_table_2
-      (Znth (left + 1) left_table_2 __default__List_Z))
+      (&("dp_l")) (left + 1) n n left_table
+      (Znth (left + 1) left_table inhabitant))
       as Hleft_table_merge.
     change (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_l")) n_pre (left + 1)) n_pre
-      (Znth (left + 1) left_table_2 __default__List_Z)) with
+      (IntArray2.row_addr (&("dp_l")) n (left + 1)) n
+      (Znth (left + 1) left_table inhabitant)) with
       (IntArray.full
-        ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-        (Znth (left + 1) left_table_2 __default__List_Z))
+        ((&("dp_l")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) left_table inhabitant))
       in Hleft_table_merge.
     sep_apply Hleft_table_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hleft_table_len; lia).
     cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; first [assumption | reflexivity | lia | nia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_16_2 : solve_entail_wit_16_2.
 Proof.
 
-  LLM_pre_process ltac:(assumption).
-  all: assert (Cleanup_PreH8 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH9 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
 
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH50 as LegacyPreH54.
-  all: pose proof PreH51 as LegacyPreH55.
-  all: pose proof PreH52 as LegacyPreH56.
-  all: pose proof PreH53 as LegacyPreH57.
-  all: pose proof PreH58 as LegacyPreH62.
-
-  all: street_pack.
-  all: assert (Hrange_PreH51 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH52 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH53 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH54 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH55 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH54 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH56 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH57 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof LegacyPreH62 as Hshape.
-  unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
-    StreetlightTableShape in Hshape.
-  destruct Hshape as
-    [[[Hleft_table_len Hleft_row_len]
-      [[Hright_table_len Hright_row_len] Hdone]] Hprogress].
-  assert (Hrow_bounds : 0 <= left + 1 < n_pre) by lia.
-  pose proof (Hleft_row_len (left + 1) Hrow_bounds) as Hleft_len.
-  pose proof (Hright_row_len (left + 1) Hrow_bounds) as Hright_len.
-  Left. Right.   
-  Exists left_table_2 right_table prefix_l.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk; match goal with
+    | Hl : Forall (Z.le 1) power_l, Hu : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)); lia end. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n) by
+    (split; [lia | assumption]).
+  pose proof (streetlight_remaining_bounds__left_remain power_l prefix_l n total left (left+len-1)
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremain.
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
+  destruct Hright_shape as [Hright_table_len Hright_row_len].
+  pose proof (Hleft_row_len (left+1) ltac:(lia)) as Hleft_len.
+  pose proof (Hright_row_len (left+1) ltac:(lia)) as Hright_len.
+  rewrite (Znth_indep left_table (left+1) nil inhabitant) in Hleft_len by lia.
+  rewrite (Znth_indep right_table (left+1) nil inhabitant) in Hright_len by lia.
+  Left. Right.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT))
-      (left + len - 1) n_pre
+      ((&("dp_r")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
       (Znth (left + len - 1)
-        (Znth (left + 1) right_table __default__List_Z) 0)
-      (Znth (left + 1) right_table __default__List_Z)) as Hright_row_merge.
+        (Znth (left + 1) right_table inhabitant) 0)
+      (Znth (left + 1) right_table inhabitant)) as Hright_row_merge.
     assert (Hright_addr :
-      (&("dp_r")) + (left + 1) * n_pre * sizeof (INT) +
+      (&("dp_r")) + (left + 1) * n * sizeof (INT) +
         (left + len - 1) * sizeof (INT) =
-      (&("dp_r")) + ((left + 1) * n_pre + (left + len - 1)) *
+      (&("dp_r")) + ((left + 1) * n + (left + len - 1)) *
         sizeof (INT)) by lia.
     rewrite <- Hright_addr.
     sep_apply Hright_row_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hright_len; lia).
     pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_r")) (left + 1) n_pre n_pre right_table
-      (Znth (left + 1) right_table __default__List_Z))
+      (&("dp_r")) (left + 1) n n right_table
+      (Znth (left + 1) right_table inhabitant))
       as Hright_table_merge.
     change (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_r")) n_pre (left + 1)) n_pre
-      (Znth (left + 1) right_table __default__List_Z)) with
+      (IntArray2.row_addr (&("dp_r")) n (left + 1)) n
+      (Znth (left + 1) right_table inhabitant)) with
       (IntArray.full
-        ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-        (Znth (left + 1) right_table __default__List_Z))
+        ((&("dp_r")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) right_table inhabitant))
       in Hright_table_merge.
     sep_apply Hright_table_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hright_table_len; lia).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT))
-      (left + len - 1) n_pre
+      ((&("dp_l")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
       (Znth (left + len - 1)
-        (Znth (left + 1) left_table_2 __default__List_Z) 0)
-      (Znth (left + 1) left_table_2 __default__List_Z)) as Hleft_row_merge.
+        (Znth (left + 1) left_table inhabitant) 0)
+      (Znth (left + 1) left_table inhabitant)) as Hleft_row_merge.
     assert (Hleft_addr :
-      (&("dp_l")) + (left + 1) * n_pre * sizeof (INT) +
+      (&("dp_l")) + (left + 1) * n * sizeof (INT) +
         (left + len - 1) * sizeof (INT) =
-      (&("dp_l")) + ((left + 1) * n_pre + (left + len - 1)) *
+      (&("dp_l")) + ((left + 1) * n + (left + len - 1)) *
         sizeof (INT)) by lia.
     rewrite <- Hleft_addr.
     sep_apply Hleft_row_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hleft_len; lia).
     pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_l")) (left + 1) n_pre n_pre left_table_2
-      (Znth (left + 1) left_table_2 __default__List_Z))
+      (&("dp_l")) (left + 1) n n left_table
+      (Znth (left + 1) left_table inhabitant))
       as Hleft_table_merge.
     change (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_l")) n_pre (left + 1)) n_pre
-      (Znth (left + 1) left_table_2 __default__List_Z)) with
+      (IntArray2.row_addr (&("dp_l")) n (left + 1)) n
+      (Znth (left + 1) left_table inhabitant)) with
       (IntArray.full
-        ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-        (Znth (left + 1) left_table_2 __default__List_Z))
+        ((&("dp_l")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) left_table inhabitant))
       in Hleft_table_merge.
     sep_apply Hleft_table_merge; try lia.
     rewrite replace_Znth_Znth by (rewrite Hleft_table_len; lia).
     cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; first [assumption | reflexivity | lia | nia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_16_3 : solve_entail_wit_16_3.
 Proof.
 
+
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH12 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH13 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH51 as LegacyPreH55.
-  all: pose proof PreH52 as LegacyPreH56.
-  all: pose proof PreH53 as LegacyPreH57.
-  all: pose proof PreH54 as LegacyPreH58.
-  all: pose proof PreH55 as LegacyPreH59.
-  all: pose proof PreH56 as LegacyPreH60.
-  all: pose proof PreH57 as LegacyPreH61.
-
-  all: street_pack.
-  all: assert (Hrange_PreH55 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH55 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH56 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH57 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH58 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH59 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH58 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH60 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH61 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  assert (Hposstep :
-    Znth left pos_l 0 < Znth (left + 1) pos_l 0).
-  { apply LegacyPreH57. lia. }
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk; match goal with
+    | Hl : Forall (Z.le 1) power_l, Hu : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)); lia end. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n) by
+    (split; [lia | assumption]).
+  pose proof (streetlight_remaining_bounds__left_remain power_l prefix_l n total left (left+len-1)
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremain.
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
+  destruct Hright_shape as [Hright_table_len Hright_row_len].
+  pose proof (Hleft_row_len (left+1) ltac:(lia)) as Hleft_len.
+  pose proof (Hright_row_len (left+1) ltac:(lia)) as Hright_len.
+  rewrite (Znth_indep left_table (left+1) nil inhabitant) in Hleft_len by lia.
+  rewrite (Znth_indep right_table (left+1) nil inhabitant) in Hright_len by lia.
   Left. Left.
-  Exists left_table right_table prefix_l.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_r")) (left + 1) n_pre n_pre right_table
-      (Znth (left + 1) right_table __default__List_Z)) as Hrtablemerge.
-    change (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_r")) n_pre (left + 1)) n_pre
-      (Znth (left + 1) right_table __default__List_Z)) with
-      (IntArray.full ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT))
-        n_pre (Znth (left + 1) right_table __default__List_Z))
-      in Hrtablemerge.
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT))
-      ((left + len) - 1) n_pre
-      (Znth ((left + len) - 1)
-        (Znth (left + 1) right_table __default__List_Z) 0)
-      (Znth (left + 1) right_table __default__List_Z)) as Hrrowmerge.
-    assert (Hraddr :
-      (&("dp_r")) + (left + 1) * n_pre * sizeof (INT) +
-        ((left + len) - 1) * sizeof (INT) =
-      (&("dp_r")) + (((left + 1) * n_pre + ((left + len) - 1)) *
-        sizeof (INT))) by lia.
-    rewrite <- Hraddr.
-    sep_apply Hrrowmerge; try lia.
-    rewrite replace_Znth_Znth.
-    sep_apply Hrtablemerge; try lia.
-    rewrite replace_Znth_Znth.
+      ((&("dp_r")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
+      (Znth (left + len - 1)
+        (Znth (left + 1) right_table inhabitant) 0)
+      (Znth (left + 1) right_table inhabitant)) as Hright_row_merge.
+    assert (Hright_addr :
+      (&("dp_r")) + (left + 1) * n * sizeof (INT) +
+        (left + len - 1) * sizeof (INT) =
+      (&("dp_r")) + ((left + 1) * n + (left + len - 1)) *
+        sizeof (INT)) by lia.
+    rewrite <- Hright_addr.
+    sep_apply Hright_row_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hright_len; lia).
     pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_l")) (left + 1) n_pre n_pre left_table
-      (Znth (left + 1) left_table __default__List_Z)) as Hltablemerge.
+      (&("dp_r")) (left + 1) n n right_table
+      (Znth (left + 1) right_table inhabitant))
+      as Hright_table_merge.
     change (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_l")) n_pre (left + 1)) n_pre
-      (Znth (left + 1) left_table __default__List_Z)) with
-      (IntArray.full ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT))
-        n_pre (Znth (left + 1) left_table __default__List_Z))
-      in Hltablemerge.
+      (IntArray2.row_addr (&("dp_r")) n (left + 1)) n
+      (Znth (left + 1) right_table inhabitant)) with
+      (IntArray.full
+        ((&("dp_r")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) right_table inhabitant))
+      in Hright_table_merge.
+    sep_apply Hright_table_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hright_table_len; lia).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT))
-      ((left + len) - 1) n_pre
-      (Znth ((left + len) - 1)
-        (Znth (left + 1) left_table __default__List_Z) 0)
-      (Znth (left + 1) left_table __default__List_Z)) as Hlrowmerge.
-    assert (Hladdr :
-      (&("dp_l")) + (left + 1) * n_pre * sizeof (INT) +
-        ((left + len) - 1) * sizeof (INT) =
-      (&("dp_l")) + (((left + 1) * n_pre + ((left + len) - 1)) *
-        sizeof (INT))) by lia.
-    rewrite <- Hladdr.
-    sep_apply Hlrowmerge; try lia.
-    rewrite replace_Znth_Znth.
-    sep_apply Hltablemerge; try lia.
-    rewrite replace_Znth_Znth.
+      ((&("dp_l")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
+      (Znth (left + len - 1)
+        (Znth (left + 1) left_table inhabitant) 0)
+      (Znth (left + 1) left_table inhabitant)) as Hleft_row_merge.
+    assert (Hleft_addr :
+      (&("dp_l")) + (left + 1) * n * sizeof (INT) +
+        (left + len - 1) * sizeof (INT) =
+      (&("dp_l")) + ((left + 1) * n + (left + len - 1)) *
+        sizeof (INT)) by lia.
+    rewrite <- Hleft_addr.
+    sep_apply Hleft_row_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hleft_len; lia).
+    pose proof (IntArray2.missing_i_merge_to_full
+      (&("dp_l")) (left + 1) n n left_table
+      (Znth (left + 1) left_table inhabitant))
+      as Hleft_table_merge.
+    change (IntArray2.ElemArray.full
+      (IntArray2.row_addr (&("dp_l")) n (left + 1)) n
+      (Znth (left + 1) left_table inhabitant)) with
+      (IntArray.full
+        ((&("dp_l")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) left_table inhabitant))
+      in Hleft_table_merge.
+    sep_apply Hleft_table_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hleft_table_len; lia).
     cancel.
-  - split_pures.
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: first [assumption | reflexivity | lia | nia].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; first [assumption | reflexivity | lia | nia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_16_4 : solve_entail_wit_16_4.
 Proof.
 
+
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH7 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH8 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH46 as LegacyPreH50.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH49 as LegacyPreH53.
-  all: pose proof PreH50 as LegacyPreH54.
-  all: pose proof PreH51 as LegacyPreH55.
-  all: pose proof PreH52 as LegacyPreH56.
-
-  all: street_pack.
-  all: assert (Hrange_PreH50 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH50 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH52 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH53 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH54 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH53 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH55 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH56 z ltac:(lia)); lia).
-  all: street_public_goal.
-
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk; match goal with
+    | Hl : Forall (Z.le 1) power_l, Hu : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)); lia end. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n) by
+    (split; [lia | assumption]).
+  pose proof (streetlight_remaining_bounds__left_remain power_l prefix_l n total left (left+len-1)
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremain.
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
+  destruct Hright_shape as [Hright_table_len Hright_row_len].
+  pose proof (Hleft_row_len (left+1) ltac:(lia)) as Hleft_len.
+  pose proof (Hright_row_len (left+1) ltac:(lia)) as Hright_len.
+  rewrite (Znth_indep left_table (left+1) nil inhabitant) in Hleft_len by lia.
+  rewrite (Znth_indep right_table (left+1) nil inhabitant) in Hright_len by lia.
   Left.
-  
-  
-  Exists left_table right_table prefix_l.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    replace
-      ((&("dp_r")) + (((left + 1) * n_pre + (left + len - 1)) * sizeof (INT)))
-      with
-      (((&("dp_r")) + (left + 1) * n_pre * sizeof (INT)) +
-       (left + len - 1) * sizeof (INT))
-      by (rewrite sizeof_int; lia).
-    sep_apply_l_atomic
-      (IntArray.missing_i_merge_to_full
-        ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT))
-        (left + len - 1) n_pre
-        (Znth (left + len - 1)
-          (Znth (left + 1) right_table __default__List_Z) 0)
-        (Znth (left + 1) right_table __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-    + rewrite replace_Znth_Znth by lia.
-      pose proof
-        (IntArray2.missing_i_merge_to_full
-          (&("dp_r")) (left + 1) n_pre n_pre right_table
-          (Znth (left + 1) right_table __default__List_Z))
-        as Hmerge_right.
-      change
-        (IntArray2.ElemArray.full
-          (IntArray2.row_addr (&("dp_r")) n_pre (left + 1)) n_pre
-          (Znth (left + 1) right_table __default__List_Z))
-        with
-        (IntArray.full
-          ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-          (Znth (left + 1) right_table __default__List_Z))
-        in Hmerge_right.
-      sep_apply_l_atomic Hmerge_right.
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-      * rewrite replace_Znth_Znth by lia.
-        replace
-          ((&("dp_l")) + (((left + 1) * n_pre + (left + len - 1)) * sizeof (INT)))
-          with
-          (((&("dp_l")) + (left + 1) * n_pre * sizeof (INT)) +
-           (left + len - 1) * sizeof (INT))
-          by (rewrite sizeof_int; lia).
-        sep_apply_l_atomic
-          (IntArray.missing_i_merge_to_full
-            ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT))
-            (left + len - 1) n_pre
-            (Znth (left + len - 1)
-              (Znth (left + 1) left_table __default__List_Z) 0)
-            (Znth (left + 1) left_table __default__List_Z)).
-        -- dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-        -- rewrite replace_Znth_Znth by lia.
-           pose proof
-             (IntArray2.missing_i_merge_to_full
-               (&("dp_l")) (left + 1) n_pre n_pre left_table
-               (Znth (left + 1) left_table __default__List_Z))
-             as Hmerge_left.
-           change
-             (IntArray2.ElemArray.full
-               (IntArray2.row_addr (&("dp_l")) n_pre (left + 1)) n_pre
-               (Znth (left + 1) left_table __default__List_Z))
-             with
-             (IntArray.full
-               ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-               (Znth (left + 1) left_table __default__List_Z))
-             in Hmerge_left.
-           sep_apply_l_atomic Hmerge_left.
-           ++ dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-           ++ rewrite replace_Znth_Znth by lia.
-              cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+    pose proof (IntArray.missing_i_merge_to_full
+      ((&("dp_r")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
+      (Znth (left + len - 1)
+        (Znth (left + 1) right_table inhabitant) 0)
+      (Znth (left + 1) right_table inhabitant)) as Hright_row_merge.
+    assert (Hright_addr :
+      (&("dp_r")) + (left + 1) * n * sizeof (INT) +
+        (left + len - 1) * sizeof (INT) =
+      (&("dp_r")) + ((left + 1) * n + (left + len - 1)) *
+        sizeof (INT)) by lia.
+    rewrite <- Hright_addr.
+    sep_apply Hright_row_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hright_len; lia).
+    pose proof (IntArray2.missing_i_merge_to_full
+      (&("dp_r")) (left + 1) n n right_table
+      (Znth (left + 1) right_table inhabitant))
+      as Hright_table_merge.
+    change (IntArray2.ElemArray.full
+      (IntArray2.row_addr (&("dp_r")) n (left + 1)) n
+      (Znth (left + 1) right_table inhabitant)) with
+      (IntArray.full
+        ((&("dp_r")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) right_table inhabitant))
+      in Hright_table_merge.
+    sep_apply Hright_table_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hright_table_len; lia).
+    pose proof (IntArray.missing_i_merge_to_full
+      ((&("dp_l")) + (left + 1) * n * sizeof (INT))
+      (left + len - 1) n
+      (Znth (left + len - 1)
+        (Znth (left + 1) left_table inhabitant) 0)
+      (Znth (left + 1) left_table inhabitant)) as Hleft_row_merge.
+    assert (Hleft_addr :
+      (&("dp_l")) + (left + 1) * n * sizeof (INT) +
+        (left + len - 1) * sizeof (INT) =
+      (&("dp_l")) + ((left + 1) * n + (left + len - 1)) *
+        sizeof (INT)) by lia.
+    rewrite <- Hleft_addr.
+    sep_apply Hleft_row_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hleft_len; lia).
+    pose proof (IntArray2.missing_i_merge_to_full
+      (&("dp_l")) (left + 1) n n left_table
+      (Znth (left + 1) left_table inhabitant))
+      as Hleft_table_merge.
+    change (IntArray2.ElemArray.full
+      (IntArray2.row_addr (&("dp_l")) n (left + 1)) n
+      (Znth (left + 1) left_table inhabitant)) with
+      (IntArray.full
+        ((&("dp_l")) + (left + 1) * n * sizeof (INT)) n
+        (Znth (left + 1) left_table inhabitant))
+      in Hleft_table_merge.
+    sep_apply Hleft_table_merge; try lia.
+    rewrite replace_Znth_Znth by (rewrite Hleft_table_len; lia).
+    cancel.
+  - split_pures; dump_pre_spatial; first [assumption | reflexivity | lia | nia].
+Qed.
 
 Lemma proof_of_solve_entail_wit_16_5 : solve_entail_wit_16_5.
 Proof.
 
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH3 : (1 <= (total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH4 : ((total - ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth (left + 1 ) prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH42 as LegacyPreH46.
-  all: pose proof PreH43 as LegacyPreH47.
-  all: pose proof PreH45 as LegacyPreH49.
-  all: pose proof PreH46 as LegacyPreH50.
-  all: pose proof PreH47 as LegacyPreH51.
-  all: pose proof PreH48 as LegacyPreH52.
-  all: pose proof PreH53 as LegacyPreH57.
-
-  all: street_pack.
-  all: assert (Hrange_PreH46 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH46 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH47 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH48 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH49 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH50 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH49 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH51 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH52 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  prop_apply_p
-    (store_int_range
-       ((&("dp_r")) + ((left + 1) * n_pre + (left + len - 1)) * sizeof (INT))
-       (Znth (left + len - 1)
-          (Znth (left + 1) right_table __default__List_Z) 0)).
-  Intros_p Hright_range.
-  prop_apply_p
-    (store_int_range
-       ((&("dp_l")) + ((left + 1) * n_pre + (left + len - 1)) * sizeof (INT))
-       (Znth (left + len - 1)
-          (Znth (left + 1) left_table_2 __default__List_Z) 0)).
-  Intros_p Hleft_range.
-  change Int.max_signed with 2147483647 in Hright_range, Hleft_range.
-  pose proof LegacyPreH57 as Hshape.
-  unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
-    StreetlightTableShape in Hshape.
-  destruct Hshape as [Hlengths Hpartial].
-  destruct Hlengths as [Hleft_shape Hrest].
-  destruct Hrest as [Hright_shape Hdone].
-  destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
-  destruct Hright_shape as [Hright_table_len Hright_row_len].
-  
-  Exists left_table_2 right_table prefix_l.
-  split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    replace
-      ((&("dp_r")) + ((left + 1) * n_pre + (left + len - 1)) * sizeof (INT))
-      with
-      ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT) +
-       (left + len - 1) * sizeof (INT)) by lia.
-    sep_apply_l_atomic
-      (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT))
-         (left + len - 1) n_pre
-         (Znth (left + len - 1)
-            (Znth (left + 1) right_table __default__List_Z) 0)
-         (Znth (left + 1) right_table __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-    + rewrite replace_Znth_Znth by
-        (pose proof (Hright_row_len (left + 1) ltac:(lia)); lia).
-      change
-        (IntArray.full
-           ((&("dp_r")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-           (Znth (left + 1) right_table __default__List_Z))
-        with
-        (IntArray2.ElemArray.full
-           (IntArray2.row_addr (&("dp_r")) n_pre (left + 1)) n_pre
-           (Znth (left + 1) right_table __default__List_Z)).
-      sep_apply_l_atomic
-        (IntArray2.missing_i_merge_to_full
-           (&("dp_r")) (left + 1) n_pre n_pre right_table
-           (Znth (left + 1) right_table __default__List_Z)).
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-      * rewrite replace_Znth_Znth by lia.
-        replace
-          ((&("dp_l")) +
-           ((left + 1) * n_pre + (left + len - 1)) * sizeof (INT))
-          with
-          ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT) +
-           (left + len - 1) * sizeof (INT)) by lia.
-        sep_apply_l_atomic
-          (IntArray.missing_i_merge_to_full
-             ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT))
-             (left + len - 1) n_pre
-             (Znth (left + len - 1)
-                (Znth (left + 1) left_table_2 __default__List_Z) 0)
-             (Znth (left + 1) left_table_2 __default__List_Z)).
-        -- dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-        -- rewrite replace_Znth_Znth by
-             (pose proof (Hleft_row_len (left + 1) ltac:(lia)); lia).
-           change
-             (IntArray.full
-                ((&("dp_l")) + (left + 1) * n_pre * sizeof (INT)) n_pre
-                (Znth (left + 1) left_table_2 __default__List_Z))
-             with
-             (IntArray2.ElemArray.full
-                (IntArray2.row_addr (&("dp_l")) n_pre (left + 1)) n_pre
-                (Znth (left + 1) left_table_2 __default__List_Z)).
-           sep_apply_l_atomic
-             (IntArray2.missing_i_merge_to_full
-                (&("dp_l")) (left + 1) n_pre n_pre left_table_2
-                (Znth (left + 1) left_table_2 __default__List_Z)).
-           ++ dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-           ++ rewrite replace_Znth_Znth by lia.
-              cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk; match goal with
+    | Hl : Forall (Z.le 1) power_l, Hu : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)); lia end. }
+  assert (Hpositions : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk; match goal with
+    | Hl : Forall (Z.le 0) pos_l, Hu : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)); lia end. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n) by
+    (split; [lia | assumption]).
+  assert (Hleft_shape : StreetlightTableShape left_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  assert (Hright_shape : StreetlightTableShape right_table n) by
+    (apply (proj2 (streetlight_shape_Forall _ _)); split; assumption).
+  assert (Hprogress : StreetlightLeftProgressFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left
+      ltac:(lia) Hleft_shape Hright_shape)); assumption. }
+  pose proof (StreetlightPrefixProgress_total_sum__right_remain_a power_l prefix_l n total
+    ltac:(assumption) Hprefix ltac:(assumption)) as Hsum.
+  pose proof (StreetlightLeftProgress_predecessor_finite__right_remain_a
+    pos_l power_l left_table right_table n start len left (left+len-1) inhabitant
+    ltac:(assumption) ltac:(assumption) Hpositions ltac:(assumption) Hpower ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) Hprogress) as Hfinite.
+  destruct Hfinite as [Hfinite | Hfinite]; exfalso; lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_17_1 : solve_entail_wit_17_1.
 Proof.
 
   LLM_pre_process ltac:(lia || int_auto).
+
   all: pose proof PreH3 as LegacyPreH3.
   all: pose proof PreH5 as LegacyPreH5.
   all: pose proof PreH10 as LegacyPreH10.
@@ -2215,33 +2618,86 @@ Proof.
   all: pose proof PreH43 as LegacyPreH45.
   all: pose proof PreH45 as LegacyPreH47.
 
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: (let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in repeat match goal with
+  | H : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact H]); clear H; rename F into H
+  | H : StreetlightInfRows ?t ?n ?r |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfRowsFacts t n r) by
+      (apply (proj2 (streetlight_inf_rows_equiv t n r ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightInfProgress ?t ?n ?r ?c |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfProgressFacts t n r c) by
+      (apply (proj2 (streetlight_inf_progress_equiv t n r c ltac:(lia) ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightLengthsDone ?p ?w ?lt ?rt ?n ?s ?k |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLengthsDoneFacts p w lt rt n s k) by
+      (apply (proj2 (streetlight_lengths_equiv p w lt rt n s k ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftProgress ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftProgressFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_left_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightFinalCandidatesFacts p w lt rt s a b) by
+      (apply (proj2 (streetlight_final_equiv p w lt rt s a b ltac:(lia))); exact H); clear H; rename F into H
+  end).
+  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
+  all: (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   pose proof
     (StreetlightPrefixProgress_total_sum__right_remain_a
-       power_l prefix_l_2 n_pre total LegacyPreH35 LegacyPreH45 LegacyPreH3)
+       power_l prefix_l n total LegacyPreH35 LegacyPreH45 LegacyPreH3)
     as Htotal_sum.
   pose proof
     (StreetlightLeftProgress_predecessor_finite__right_remain_a
-       pos_l power_l left_table_2 right_table_2 n_pre start len left right
-       __default__List_Z
+       pos_l power_l left_table right_table n start len left right
+       inhabitant
        LegacyPreH34 LegacyPreH35 Hrange_PreH36 LegacyPreH38 Hrange_PreH38 ltac:(lia) LegacyPreH5 LegacyPreH10
        LegacyPreH12 LegacyPreH13 LegacyPreH14 LegacyPreH15 LegacyPreH16 LegacyPreH47)
     as Hfinite.
   destruct Hfinite as [Hfinite | Hfinite].
   - lia.
   - lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => (elim_emp; sepcon_right_assoc; repeat match goal with | |- ?P ** _ |-- _ => progress (cancel P) | |- ?P |-- ?P => cancel end; try cancel) end end).
+all: try solve [(repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
 
 Lemma proof_of_solve_entail_wit_17_2 : solve_entail_wit_17_2.
 Proof.
 
   LLM_pre_process ltac:(lia || int_auto).
+
   all: pose proof PreH36 as LegacyPreH38.
   all: pose proof PreH37 as LegacyPreH39.
   all: pose proof PreH39 as LegacyPreH41.
@@ -2252,32 +2708,83 @@ Proof.
   all: pose proof PreH44 as LegacyPreH46.
   all: pose proof PreH47 as LegacyPreH49.
 
-  all: street_pack.
-  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: (let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in repeat match goal with
+  | H : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact H]); clear H; rename F into H
+  | H : StreetlightInfRows ?t ?n ?r |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfRowsFacts t n r) by
+      (apply (proj2 (streetlight_inf_rows_equiv t n r ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightInfProgress ?t ?n ?r ?c |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfProgressFacts t n r c) by
+      (apply (proj2 (streetlight_inf_progress_equiv t n r c ltac:(lia) ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightLengthsDone ?p ?w ?lt ?rt ?n ?s ?k |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLengthsDoneFacts p w lt rt n s k) by
+      (apply (proj2 (streetlight_lengths_equiv p w lt rt n s k ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftProgress ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftProgressFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_left_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightFinalCandidatesFacts p w lt rt s a b) by
+      (apply (proj2 (streetlight_final_equiv p w lt rt s a b ltac:(lia))); exact H); clear H; rename F into H
+  end).
+  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
+  all: (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   subst inf.
   set (updated_row :=
-    replace_Znth right best (Znth left left_table_2 __default__List_Z)).
-  set (updated_table := replace_Znth left updated_row left_table_2).
+    replace_Znth right best (Znth left left_table inhabitant)).
+  set (updated_table := replace_Znth left updated_row left_table).
   assert (Hremaining :
       remain = sum power_l - sum (sublist (left + 1) (right + 1) power_l)).
   { eapply StreetlightPrefixProgress_remaining__right_remain_b; eauto; lia. }
   assert (Hselected :
-      (Znth right (Znth (left + 1) left_table_2 __default__List_Z) 0 <
+      (Znth right (Znth (left + 1) left_table inhabitant) 0 <
          2147483647 /\
-       best = Znth right (Znth (left + 1) left_table_2 __default__List_Z) 0 +
+       best = Znth right (Znth (left + 1) left_table inhabitant) 0 +
          (Znth (left + 1) pos_l 0 - Znth left pos_l 0) * remain) \/
-      (Znth right (Znth (left + 1) right_table_2 __default__List_Z) 0 <
+      (Znth right (Znth (left + 1) right_table inhabitant) 0 <
          2147483647 /\
-       best = Znth right (Znth (left + 1) right_table_2 __default__List_Z) 0 +
+       best = Znth right (Znth (left + 1) right_table inhabitant) 0 +
          (Znth right pos_l 0 - Znth left pos_l 0) * remain)).
   { left. split; assumption. }
   assert (Hready :
-      StreetlightLeftEndpointReadyFacts pos_l power_l updated_table right_table_2
-        n_pre start len left).
+      StreetlightLeftEndpointReadyFacts pos_l power_l updated_table right_table
+        n start len left).
   { unfold updated_table, updated_row.
     eapply StreetlightLeftEndpointReady_after_best__right_remain_b;
       eauto; lia. }
@@ -2288,9 +2795,9 @@ Proof.
   destruct Hlengths as [Hshape_left [_ _]].
   assert (Hpending_right :
       forall pending_right,
-        start + len - 1 <= pending_right < n_pre ->
+        start + len - 1 <= pending_right < n ->
         Znth pending_right
-          (Znth start updated_table __default__List_Z) 0 = 2147483647).
+          (Znth start updated_table inhabitant) 0 = 2147483647).
   { intros pending_right Hpending.
     unfold updated_table.
     rewrite Znth_replace_Znth_Diff.
@@ -2300,46 +2807,85 @@ Proof.
     - lia. }
   assert (Hleft_start :
       left = start ->
-      Znth right (Znth left updated_table __default__List_Z) 0 = 2147483647).
+      Znth right (Znth left updated_table inhabitant) 0 = 2147483647).
   { intros Hcontra. lia. }
   assert (Hright_start :
       right = start ->
-      Znth right (Znth left right_table_2 __default__List_Z) 0 = 2147483647).
+      Znth right (Znth left right_table inhabitant) 0 = 2147483647).
   { intros Hright_start.
     rewrite Hright_start.
     apply LegacyPreH46. lia. }
   
-  Exists right_table_2 updated_table prefix_l_2.
+  Exists prefix_l updated_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     pose proof (IntArray.missing_i_merge_to_full
-      ((&("dp_l")) + left * n_pre * sizeof (INT)) right n_pre best
-      (Znth left left_table_2 __default__List_Z)) as Hrow_merge.
+      ((&("dp_l")) + left * n * sizeof (INT)) right n best
+      (Znth left left_table inhabitant)) as Hrow_merge.
     assert (Haddr :
-      (&("dp_l")) + left * n_pre * sizeof (INT) + right * sizeof (INT) =
-      (&("dp_l")) + (left * n_pre + right) * sizeof (INT)) by lia.
+      (&("dp_l")) + left * n * sizeof (INT) + right * sizeof (INT) =
+      (&("dp_l")) + (left * n + right) * sizeof (INT)) by lia.
     rewrite <- Haddr.
     sep_apply Hrow_merge; try lia.
     fold updated_row.
     pose proof (IntArray2.missing_i_merge_to_full
-      (&("dp_l")) left n_pre n_pre left_table_2 updated_row) as Htable_merge.
+      (&("dp_l")) left n n left_table updated_row) as Htable_merge.
     change
       (IntArray2.ElemArray.full
-        (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre updated_row)
+        (IntArray2.row_addr (&("dp_l")) n left) n updated_row)
       with
       (IntArray.full
-        ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre updated_row)
+        ((&("dp_l")) + left * n * sizeof (INT)) n updated_row)
       in Htable_merge.
     sep_apply Htable_merge; try lia.
     fold updated_table. cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; try assumption; lia.
+all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => (elim_emp; sepcon_right_assoc; repeat match goal with | |- ?P ** _ |-- _ => progress (cancel P) | |- ?P |-- ?P => cancel end; try cancel) end end).
+all: try solve [(repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
 
 Lemma proof_of_solve_entail_wit_17_3 : solve_entail_wit_17_3.
 Proof.
 
   LLM_pre_process ltac:(lia || int_auto).
+
   all: pose proof PreH3 as LegacyPreH3.
   all: pose proof PreH5 as LegacyPreH5.
   all: pose proof PreH12 as LegacyPreH12.
@@ -2365,18 +2911,69 @@ Proof.
   all: pose proof PreH45 as LegacyPreH47.
   all: pose proof PreH47 as LegacyPreH49.
 
-  all: street_pack.
-  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: (let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in repeat match goal with
+  | H : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact H]); clear H; rename F into H
+  | H : StreetlightInfRows ?t ?n ?r |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfRowsFacts t n r) by
+      (apply (proj2 (streetlight_inf_rows_equiv t n r ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightInfProgress ?t ?n ?r ?c |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfProgressFacts t n r c) by
+      (apply (proj2 (streetlight_inf_progress_equiv t n r c ltac:(lia) ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightLengthsDone ?p ?w ?lt ?rt ?n ?s ?k |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLengthsDoneFacts p w lt rt n s k) by
+      (apply (proj2 (streetlight_lengths_equiv p w lt rt n s k ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftProgress ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftProgressFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_left_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightFinalCandidatesFacts p w lt rt s a b) by
+      (apply (proj2 (streetlight_final_equiv p w lt rt s a b ltac:(lia))); exact H); clear H; rename F into H
+  end).
+  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
+  all: (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   pose proof
     (StreetlightPrefixProgress_remaining__right_remain_c
-      power_l prefix_l_2 n_pre total left right remain
+      power_l prefix_l n total left right remain
       LegacyPreH37 LegacyPreH12 ltac:(lia) LegacyPreH16 LegacyPreH3 LegacyPreH21 LegacyPreH47)
     as Hremain_sum.
-  assert (Hleft_table_len : Zlength left_table_2 = n_pre).
+  assert (Hleft_table_len : Zlength left_table = n).
   {
     pose proof LegacyPreH49 as Hshape.
     unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
@@ -2384,11 +2981,11 @@ Proof.
     tauto.
   }
   set (updated_row :=
-    replace_Znth right best (Znth left left_table_2 __default__List_Z)).
-  set (updated_table := replace_Znth left updated_row left_table_2).
+    replace_Znth right best (Znth left left_table inhabitant)).
+  set (updated_table := replace_Znth left updated_row left_table).
   assert (Hready :
-    StreetlightLeftEndpointReadyFacts pos_l power_l updated_table right_table_2
-      n_pre start len left).
+    StreetlightLeftEndpointReadyFacts pos_l power_l updated_table right_table
+      n start len left).
   {
     unfold updated_table, updated_row.
     eapply streetlight_left_endpoint_minimum_extend__right_remain_c;
@@ -2400,60 +2997,247 @@ Proof.
       | left; split; [lia | exact LegacyPreH27] ].
   }
   
-  Exists right_table_2 updated_table prefix_l_2.
+  Exists prefix_l updated_table right_table.
   repeat (split_pure_spatial || split_pures).
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia].
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; assumption].
+  all: try solve [dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia].
+  all: try solve [dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; assumption].
   all: try solve [
-    dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
+    dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])];
     intros pending_right Hpending;
     unfold updated_table;
-    rewrite (Znth_replace_Znth_Diff __default__List_Z left_table_2 left
+    rewrite (Znth_replace_Znth_Diff inhabitant left_table left
       start updated_row) by (try rewrite Hleft_table_len; lia);
     apply LegacyPreH45;
     exact Hpending
   ].
   all: try solve [
-    dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
+    dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])];
     intros Hright_start;
     rewrite Hright_start;
     apply LegacyPreH46;
     lia
   ].
-  all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; exact Hready].
+  all: try solve [dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; exact Hready].
   pose proof (IntArray.missing_i_merge_to_full
-    ((&("dp_l")) + left * n_pre * sizeof (INT)) right n_pre best
-    (Znth left left_table_2 __default__List_Z)) as Hrow_merge.
+    ((&("dp_l")) + left * n * sizeof (INT)) right n best
+    (Znth left left_table inhabitant)) as Hrow_merge.
   simpl in Hrow_merge.
   assert (Haddr :
-    (&("dp_l")) + left * n_pre * sizeof (INT) + right * sizeof (INT) =
-    (&("dp_l")) + (left * n_pre + right) * sizeof (INT)) by lia.
+    (&("dp_l")) + left * n * sizeof (INT) + right * sizeof (INT) =
+    (&("dp_l")) + (left * n + right) * sizeof (INT)) by lia.
   rewrite <- Haddr.
   sep_apply Hrow_merge; try lia.
   pose proof (IntArray2.missing_i_merge_to_full
-    (&("dp_l")) left n_pre n_pre left_table_2 updated_row) as Htable_merge.
+    (&("dp_l")) left n n left_table updated_row) as Htable_merge.
   change
     (IntArray2.ElemArray.full
-      (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre updated_row)
+      (IntArray2.row_addr (&("dp_l")) n left) n updated_row)
     with
     (IntArray.full
-      ((&("dp_l")) + left * n_pre * 4) n_pre updated_row)
+      ((&("dp_l")) + left * n * 4) n updated_row)
     in Htable_merge.
   fold updated_row.
   rewrite sizeof_int.
   sep_apply Htable_merge; try lia.
-  cancel (IntArray.full pos_pre n_pre pos_l).
-  cancel (IntArray.full power_pre n_pre power_l).
-  cancel (IntArray.full (&("pre")) (n_pre + 1) prefix_l_2).
-  cancel (IntArray2.full (&("dp_l")) n_pre n_pre updated_table).
-  cancel (IntArray2.full (&("dp_r")) n_pre n_pre right_table_2).
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  cancel (IntArray.full pos n pos_l).
+  cancel (IntArray.full power n power_l).
+  cancel (IntArray.full (&("pre")) (n + 1) prefix_l).
+  cancel (IntArray2.full (&("dp_l")) n n updated_table).
+  cancel (IntArray2.full (&("dp_r")) n n right_table).
+all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => (elim_emp; sepcon_right_assoc; repeat match goal with | |- ?P ** _ |-- _ => progress (cancel P) | |- ?P |-- ?P => cancel end; try cancel) end end).
+all: try solve [(repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
 
 Lemma proof_of_solve_entail_wit_17_4 : solve_entail_wit_17_4.
 Proof.
 
   LLM_pre_process ltac:(lia || int_auto).
+
   all: pose proof PreH1 as LegacyPreH1.
   all: pose proof PreH3 as LegacyPreH3.
   all: pose proof PreH14 as LegacyPreH14.
@@ -2476,22 +3260,73 @@ Proof.
   all: pose proof PreH45 as LegacyPreH47.
   all: pose proof PreH47 as LegacyPreH49.
 
-  all: street_pack.
-  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: (let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in repeat match goal with
+  | H : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact H]); clear H; rename F into H
+  | H : StreetlightInfRows ?t ?n ?r |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfRowsFacts t n r) by
+      (apply (proj2 (streetlight_inf_rows_equiv t n r ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightInfProgress ?t ?n ?r ?c |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfProgressFacts t n r c) by
+      (apply (proj2 (streetlight_inf_progress_equiv t n r c ltac:(lia) ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightLengthsDone ?p ?w ?lt ?rt ?n ?s ?k |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLengthsDoneFacts p w lt rt n s k) by
+      (apply (proj2 (streetlight_lengths_equiv p w lt rt n s k ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftProgress ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftProgressFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_left_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightFinalCandidatesFacts p w lt rt s a b) by
+      (apply (proj2 (streetlight_final_equiv p w lt rt s a b ltac:(lia))); exact H); clear H; rename F into H
+  end).
+  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
+  all: (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   set (row' := replace_Znth right best
-    (Znth left left_table_2 __default__List_Z)).
-  set (left_table := replace_Znth left row' left_table_2).
+    (Znth left left_table inhabitant)).
+  set (left_table_after := replace_Znth left row' left_table).
   assert (Hentry :
     StreetlightLeftEntryCorrectFacts pos_l power_l start left right best).
   {
     eapply (streetlight_right_candidate_left_entry__right_remain_d
-      pos_l power_l prefix_l_2 left_table_2 right_table_2
-      n_pre start len left right total remain best inf
-      __default__List_Z).
+      pos_l power_l prefix_l left_table right_table
+      n start len left right total remain best inf
+      inhabitant).
     - exact LegacyPreH1.
     - exact LegacyPreH36.
     - exact LegacyPreH37.
@@ -2513,15 +3348,15 @@ Proof.
   }
   assert (Hready :
     StreetlightLeftEndpointReadyFacts
-      pos_l power_l left_table right_table_2 n_pre start len left).
+      pos_l power_l left_table_after right_table n start len left).
   {
-    unfold left_table, row'.
+    unfold left_table_after, row'.
     eapply (streetlight_right_candidate_left_store__right_remain_d
-      pos_l power_l left_table_2 right_table_2 n_pre start len left right
-      best __default__List_Z);
+      pos_l power_l left_table right_table n start len left right
+      best inhabitant);
       try eassumption; lia.
   }
-  assert (Hleft_table_len : Zlength left_table_2 = n_pre).
+  assert (Hleft_table_len : Zlength left_table = n).
   {
     unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
       StreetlightTableShape in LegacyPreH49.
@@ -2529,12 +3364,12 @@ Proof.
   }
   assert (Hpending_right :
     forall pending_right,
-      (start + len - 1 <= pending_right /\ pending_right < n_pre) ->
+      (start + len - 1 <= pending_right /\ pending_right < n) ->
       Znth pending_right
-        (Znth start left_table __default__List_Z) 0 = inf).
+        (Znth start left_table_after inhabitant) 0 = inf).
   {
     intros pending_right Hpending.
-    unfold left_table.
+    unfold left_table_after.
     rewrite Znth_replace_Znth_Diff.
     - apply LegacyPreH45. lia.
     - rewrite Hleft_table_len. lia.
@@ -2543,46 +3378,159 @@ Proof.
   }
   assert (Hright_sentinel :
     right = start ->
-    Znth right (Znth left right_table_2 __default__List_Z) 0 = inf).
+    Znth right (Znth left right_table inhabitant) 0 = inf).
   {
     intros Hright_start.
     rewrite Hright_start.
     apply LegacyPreH46. lia.
   }
   
-  Exists right_table_2 left_table prefix_l_2.
+  Exists prefix_l left_table_after right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    replace ((&("dp_l")) + (left * n_pre + right) * sizeof (INT))
-      with ((&("dp_l")) + left * n_pre * sizeof (INT) + right * sizeof (INT))
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+    replace ((&("dp_l")) + (left * n + right) * sizeof (INT))
+      with ((&("dp_l")) + left * n * sizeof (INT) + right * sizeof (INT))
       by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-        ((&("dp_l")) + left * n_pre * sizeof (INT)) right n_pre best
-        (Znth left left_table_2 __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+        ((&("dp_l")) + left * n * sizeof (INT)) right n best
+        (Znth left left_table inhabitant)).
+    + dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia.
     + fold row'.
       change
         (IntArray.full
-          ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre row')
+          ((&("dp_l")) + left * n * sizeof (INT)) n row')
         with
         (IntArray2.ElemArray.full
-          (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre row').
+          (IntArray2.row_addr (&("dp_l")) n left) n row').
       sep_apply_l_atomic
         (IntArray2.missing_i_merge_to_full
-          (&("dp_l")) left n_pre n_pre left_table_2 row').
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
-      * fold left_table. cancel.
+          (&("dp_l")) left n n left_table row').
+      * dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia.
+      * fold left_table_after. cancel.
   - split_pures.
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
+    all: dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])].
     all: try assumption; try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => (elim_emp; sepcon_right_assoc; repeat match goal with | |- ?P ** _ |-- _ => progress (cancel P) | |- ?P |-- ?P => cancel end; try cancel) end end).
+all: try solve [(repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
 
 Lemma proof_of_solve_entail_wit_17_5 : solve_entail_wit_17_5.
 Proof.
 
   LLM_pre_process ltac:(lia || int_auto).
+
   all: pose proof PreH1 as LegacyPreH1.
   all: pose proof PreH3 as LegacyPreH3.
   all: pose proof PreH10 as LegacyPreH10.
@@ -2604,50 +3552,321 @@ Proof.
   all: pose proof PreH45 as LegacyPreH47.
   all: pose proof PreH47 as LegacyPreH49.
 
-  all: street_pack.
-  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: (let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in repeat match goal with
+  | H : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact H]); clear H; rename F into H
+  | H : StreetlightInfRows ?t ?n ?r |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfRowsFacts t n r) by
+      (apply (proj2 (streetlight_inf_rows_equiv t n r ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightInfProgress ?t ?n ?r ?c |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightInfProgressFacts t n r c) by
+      (apply (proj2 (streetlight_inf_progress_equiv t n r c ltac:(lia) ltac:(lia) ltac:(street_shape_term t n))); exact H); clear H; rename F into H
+  | H : StreetlightLengthsDone ?p ?w ?lt ?rt ?n ?s ?k |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLengthsDoneFacts p w lt rt n s k) by
+      (apply (proj2 (streetlight_lengths_equiv p w lt rt n s k ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftProgress ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftProgressFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_left_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?s ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n s k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n s k l ltac:(lia) ltac:(street_shape_term lt n) ltac:(street_shape_term rt n))); exact H); clear H; rename F into H
+  | H : StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightFinalCandidatesFacts p w lt rt s a b) by
+      (apply (proj2 (streetlight_final_equiv p w lt rt s a b ltac:(lia))); exact H); clear H; rename F into H
+  end).
+  all: assert (Hrange_PreH38 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH40 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH41 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
+  all: (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   
-  Exists right_table_2
-    (replace_Znth left
+  Exists prefix_l (replace_Znth left
       (replace_Znth right best
-        (Znth left left_table_2 __default__List_Z))
-      left_table_2)
-    prefix_l_2.
+        (Znth left left_table inhabitant))
+      left_table) right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    replace ((&("dp_l")) + (left * n_pre + right) * sizeof (INT)) with
-      ((&("dp_l")) + left * n_pre * sizeof (INT) + right * sizeof (INT)) by lia.
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+    replace ((&("dp_l")) + (left * n + right) * sizeof (INT)) with
+      ((&("dp_l")) + left * n * sizeof (INT) + right * sizeof (INT)) by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-        ((&("dp_l")) + left * n_pre * sizeof (INT)) right n_pre best
-        (Znth left left_table_2 __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+        ((&("dp_l")) + left * n * sizeof (INT)) right n best
+        (Znth left left_table inhabitant)).
+    + dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia.
     + change (IntArray.full
-        ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre
+        ((&("dp_l")) + left * n * sizeof (INT)) n
         (replace_Znth right best
-          (Znth left left_table_2 __default__List_Z))) with
+          (Znth left left_table inhabitant))) with
         (IntArray2.ElemArray.full
-          (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre
+          (IntArray2.row_addr (&("dp_l")) n left) n
           (replace_Znth right best
-            (Znth left left_table_2 __default__List_Z))).
+            (Znth left left_table inhabitant))).
       sep_apply_l_atomic
         (IntArray2.missing_i_merge_to_full
-          (&("dp_l")) left n_pre n_pre left_table_2
+          (&("dp_l")) left n n left_table
           (replace_Znth right best
-            (Znth left left_table_2 __default__List_Z))).
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+            (Znth left left_table inhabitant))).
+      * dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia.
       * cancel.
   - split_pures.
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto].
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia].
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; intros Hright; rewrite Hright;
+    all: try solve [dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; auto].
+    all: try solve [dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia].
+    all: try solve [dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; intros Hright; rewrite Hright;
                     exact (LegacyPreH46 left ltac:(lia))].
     all: try solve [
-      dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
+      dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])];
       intros pending_right Hpending;
       pose proof LegacyPreH49 as Hshape_pending;
       unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
@@ -2656,22 +3875,59 @@ Proof.
       rewrite Znth_replace_Znth_Diff by lia;
       apply LegacyPreH45; lia
     ].
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
+    all: dump_pre_spatial; (try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])].
     assert (Hprogress_updated :
       StreetlightLeftProgressFacts pos_l power_l
         (replace_Znth left
           (replace_Znth right best
-            (Znth left left_table_2 __default__List_Z))
-          left_table_2)
-        right_table_2 n_pre start len left).
+            (Znth left left_table inhabitant))
+          left_table)
+        right_table n start len left).
     { exact (StreetlightLeftProgress_replace_current__right_remain_e
-        pos_l power_l left_table_2 right_table_2 n_pre start len left
-        right best __default__List_Z ltac:(lia) ltac:(lia) LegacyPreH14 LegacyPreH49). }
+        pos_l power_l left_table right_table n start len left
+        right best inhabitant ltac:(lia) ltac:(lia) LegacyPreH14 LegacyPreH49). }
     assert (Hentry :
       StreetlightLeftEntryCorrectFacts pos_l power_l start left right best).
     { exact (StreetlightLeftEntryCorrect_right_choice__right_remain_e
-        pos_l power_l prefix_l_2 left_table_2 right_table_2 n_pre start
-        len left right total remain best __default__List_Z LegacyPreH36 LegacyPreH37
+        pos_l power_l prefix_l left_table right_table n start
+        len left right total remain best inhabitant LegacyPreH36 LegacyPreH37
         ltac:(lia) LegacyPreH14 ltac:(lia) LegacyPreH10 LegacyPreH3 LegacyPreH21
         ltac:(rewrite <- LegacyPreH1; exact LegacyPreH23) LegacyPreH24 LegacyPreH27 LegacyPreH47 LegacyPreH49). }
     pose proof LegacyPreH49 as Hshape.
@@ -2685,846 +3941,831 @@ Proof.
       rewrite Znth_replace_Znth_Same by lia.
       rewrite Znth_replace_Znth_Same.
       * exact Hentry.
-      * rewrite (Znth_indep left_table_2 left __default__List_Z nil) by lia.
+      * rewrite (Znth_indep left_table left inhabitant nil) by lia.
         rewrite Hrow_len by lia.
         lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => (elim_emp; sepcon_right_assoc; repeat match goal with | |- ?P ** _ |-- _ => progress (cancel P) | |- ?P |-- ?P => cancel end; try cancel) end end).
+all: try solve [(repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
+
+Lemma proof_of_solve_entail_wit_17_6_split_goal_1 : solve_entail_wit_17_6_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- PreH20.
+  unfold StreetlightLeftEndpointReady. split.
+  - exact PreH51.
+  - unfold StreetlightLeftEntryCorrect. right. right.
+    repeat split; try lia.
+    assert (Hleft : left = start) by lia.
+    rewrite Hleft.
+    rewrite (Znth_indep left_table start nil inhabitant) by lia.
+    rewrite <- PreH19. apply PreH47. lia.
+Qed.
+
+Lemma proof_of_solve_entail_wit_17_6_split_goal_2 : solve_entail_wit_17_6_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: intros; assert (Hleft : left = start) by lia;
+    rewrite Hleft; rewrite <- PreH19; apply PreH47; lia.
+Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_17_6 : solve_entail_wit_17_6.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_17_6_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_17_6_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_18_split_goal_1 : solve_entail_wit_18_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH41 as LegacyPreH43.
-  all: pose proof PreH42 as LegacyPreH44.
-  all: pose proof PreH44 as LegacyPreH46.
-  all: pose proof PreH45 as LegacyPreH47.
-  all: pose proof PreH46 as LegacyPreH48.
-  all: pose proof PreH47 as LegacyPreH49.
-  all: pose proof PreH48 as LegacyPreH50.
-  all: pose proof PreH52 as LegacyPreH54.
+  assert (HshapeL : StreetlightTableShape left_table n).
+  { apply (proj2 (streetlight_shape_Forall left_table n)); split; assumption. }
+  assert (HshapeR : StreetlightTableShape right_table n).
+  { apply (proj2 (streetlight_shape_Forall right_table n)); split; assumption. }
+  assert (HprefixF : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply (proj2 (streetlight_prefix_equiv power_l prefix_l n)); split; assumption. }
+  assert (HreadyF : StreetlightLeftEndpointReadyFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_ready_equiv pos_l power_l left_table right_table n start len left ltac:(lia) HshapeL HshapeR)); assumption. }
+  assert (HposB : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 0) pos_l) by assumption.
+    assert (Hu : Forall (Z.ge 8000) pos_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  assert (HpowerB : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 1) power_l) by assumption.
+    assert (Hu : Forall (Z.ge 100) power_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  pose proof (streetlight_right_predecessor_bounds__right_second
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start len left right total inf
+    ltac:(assumption) ltac:(assumption) HposB ltac:(assumption) HpowerB
+    HprefixF ltac:(assumption) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+    HreadyF ltac:(subst; assumption)) as Hbound.
+  replace (left + len - 1 - 1) with (right - 1) by lia.
+  lia.
+Qed.
 
-  all: street_pack.
-  all: assert (Hrange_PreH43 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH45 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH46 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH47 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH46 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH48 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH49 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  
-  Exists right_table_2 left_table_2 prefix_l_2.
-  split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    scratch_cancel.
-  - split_pures.
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto].
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia].
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; intros; apply LegacyPreH50; lia].
-    all: try solve [dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; intros Hleft; rewrite Hleft;
-                    exact (LegacyPreH50 (start + len - 1) ltac:(lia))].
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    pose proof LegacyPreH54 as Hshape.
-    unfold StreetlightLeftProgressFacts, StreetlightLengthsDoneFacts,
-      StreetlightTableShape in Hshape.
-    destruct Hshape as [[Hleft_shape _] _].
-    destruct Hleft_shape as [Htable_len _].
-    unfold StreetlightLeftEndpointReadyFacts.
-    split.
-    + exact LegacyPreH54.
-    + unfold StreetlightLeftEntryCorrectFacts.
-      right; right.
-      repeat split; try lia.
-      replace left with start by lia.
-      rewrite (Znth_indep left_table_2 start nil __default__List_Z) by lia.
-      rewrite <- LegacyPreH20.
-      apply LegacyPreH50; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_18_split_goal_2 : solve_entail_wit_18_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (HshapeL : StreetlightTableShape left_table n).
+  { apply (proj2 (streetlight_shape_Forall left_table n)); split; assumption. }
+  assert (HshapeR : StreetlightTableShape right_table n).
+  { apply (proj2 (streetlight_shape_Forall right_table n)); split; assumption. }
+  assert (HprefixF : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply (proj2 (streetlight_prefix_equiv power_l prefix_l n)); split; assumption. }
+  assert (HreadyF : StreetlightLeftEndpointReadyFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_ready_equiv pos_l power_l left_table right_table n start len left ltac:(lia) HshapeL HshapeR)); assumption. }
+  assert (HposB : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 0) pos_l) by assumption.
+    assert (Hu : Forall (Z.ge 8000) pos_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  assert (HpowerB : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 1) power_l) by assumption.
+    assert (Hu : Forall (Z.ge 100) power_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  pose proof (streetlight_right_predecessor_bounds__right_second
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start len left right total inf
+    ltac:(assumption) ltac:(assumption) HposB ltac:(assumption) HpowerB
+    HprefixF ltac:(assumption) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+    HreadyF ltac:(subst; assumption)) as Hbound.
+  replace (left + len - 1 - 1) with (right - 1) by lia.
+  lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_18 : solve_entail_wit_18.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_18_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_18_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_19_split_goal_1 : solve_entail_wit_19_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH2 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH3 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  subst right.
+  match goal with
+  | |- context [Znth ?j (Znth ?i ?table ?default) 0] =>
+  pose proof (streetlight_candidate_bound__right_candidates power_l pos_l prefix_l
+    n total left (left + len - 1) left
+    (Znth j (Znth i table default) 0) len
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(congruence || lia)
+    ltac:(congruence || lia)) as Hbound
+  end.
+  tauto.
+Qed.
 
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH2 as LegacyPreH4.
-  all: pose proof PreH3 as LegacyPreH5.
-  all: pose proof PreH5 as LegacyPreH7.
-  all: pose proof PreH12 as LegacyPreH14.
-  all: pose proof PreH14 as LegacyPreH16.
-  all: pose proof PreH15 as LegacyPreH17.
-  all: pose proof PreH16 as LegacyPreH18.
-  all: pose proof PreH18 as LegacyPreH20.
-  all: pose proof PreH25 as LegacyPreH29.
-  all: pose proof PreH26 as LegacyPreH30.
-  all: pose proof PreH27 as LegacyPreH31.
-  all: pose proof PreH28 as LegacyPreH32.
-  all: pose proof PreH29 as LegacyPreH33.
-  all: pose proof PreH30 as LegacyPreH34.
-  all: pose proof PreH31 as LegacyPreH35.
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH38 as LegacyPreH42.
-  all: pose proof PreH40 as LegacyPreH44.
-
-  all: street_pack.
-  all: assert (Hrange_PreH31 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH31 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH32 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH33 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH34 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH35 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH34 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof
-    (streetlight_right_predecessor_bounds__right_second
-       pos_l power_l prefix_l left_table right_table __default__List_Z
-       n_pre start len left right total inf
-       LegacyPreH29 LegacyPreH30 Hrange_PreH31 LegacyPreH33 Hrange_PreH33 LegacyPreH42 LegacyPreH7
-       ltac:(lia) LegacyPreH5 LegacyPreH14 LegacyPreH16 LegacyPreH17 LegacyPreH18 LegacyPreH4 LegacyPreH20
-       LegacyPreH44 LegacyPreH1) as Hpredecessor_bounds.
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_19_split_goal_2 : solve_entail_wit_19_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst right.
+  match goal with
+  | |- context [Znth ?j (Znth ?i ?table ?default) 0] =>
+  pose proof (streetlight_candidate_bound__right_candidates power_l pos_l prefix_l
+    n total left (left + len - 1) left
+    (Znth j (Znth i table default) 0) len
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(congruence || lia)
+    ltac:(congruence || lia)) as Hbound
+  end.
+  tauto.
+Qed.
 
 Lemma proof_of_solve_entail_wit_19 : solve_entail_wit_19.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_19_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_19_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_20_1_split_goal_1 : solve_entail_wit_20_1_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH4 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH5 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  assert (HshapeL : StreetlightTableShape left_table n).
+  { apply (proj2 (streetlight_shape_Forall left_table n)); split; assumption. }
+  assert (HshapeR : StreetlightTableShape right_table n).
+  { apply (proj2 (streetlight_shape_Forall right_table n)); split; assumption. }
+  assert (HprefixF : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply (proj2 (streetlight_prefix_equiv power_l prefix_l n)); split; assumption. }
+  assert (HreadyF : StreetlightLeftEndpointReadyFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_ready_equiv pos_l power_l left_table right_table n start len left ltac:(lia) HshapeL HshapeR)); assumption. }
+  assert (HposB : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 0) pos_l) by assumption.
+    assert (Hu : Forall (Z.ge 8000) pos_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  assert (HpowerB : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 1) power_l) by assumption.
+    assert (Hu : Forall (Z.ge 100) power_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  pose proof (streetlight_right_predecessor_bounds__right_bounds_b
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start total len left right inf
+    ltac:(assumption) ltac:(assumption) HposB ltac:(assumption) HpowerB
+    ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) HprefixF
+    ltac:(lia) ltac:(subst; assumption) HreadyF) as Hbound.
+  replace (left + len - 1 - 1) with (right - 1) by lia.
+  lia.
+Qed.
 
-  all: pose proof PreH29 as LegacyPreH33.
-  all: pose proof PreH30 as LegacyPreH34.
-  all: pose proof PreH31 as LegacyPreH35.
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH34 as LegacyPreH38.
-  all: pose proof PreH35 as LegacyPreH39.
-
-  all: street_pack.
-  all: assert (Hrange_PreH33 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH33 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH34 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH35 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH36 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof (Hrange_PreH33 left ltac:(lia)) as Hleft_bounds.
-  pose proof (Hrange_PreH33 right ltac:(lia)) as Hright_bounds.
-  pose proof
-    (streetlight_strict_positions__right_choose
-       pos_l n_pre left right LegacyPreH35 ltac:(lia) ltac:(lia) ltac:(lia))
-    as Hpositions_ordered.
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures;
-      dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-      try assumption;
-      nia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_20_1_split_goal_2 : solve_entail_wit_20_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (HshapeL : StreetlightTableShape left_table n).
+  { apply (proj2 (streetlight_shape_Forall left_table n)); split; assumption. }
+  assert (HshapeR : StreetlightTableShape right_table n).
+  { apply (proj2 (streetlight_shape_Forall right_table n)); split; assumption. }
+  assert (HprefixF : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply (proj2 (streetlight_prefix_equiv power_l prefix_l n)); split; assumption. }
+  assert (HreadyF : StreetlightLeftEndpointReadyFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_ready_equiv pos_l power_l left_table right_table n start len left ltac:(lia) HshapeL HshapeR)); assumption. }
+  assert (HposB : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 0) pos_l) by assumption.
+    assert (Hu : Forall (Z.ge 8000) pos_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  assert (HpowerB : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 1) power_l) by assumption.
+    assert (Hu : Forall (Z.ge 100) power_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  pose proof (streetlight_right_predecessor_bounds__right_bounds_b
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start total len left right inf
+    ltac:(assumption) ltac:(assumption) HposB ltac:(assumption) HpowerB
+    ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) HprefixF
+    ltac:(lia) ltac:(subst; assumption) HreadyF) as Hbound.
+  replace (left + len - 1 - 1) with (right - 1) by lia.
+  lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_20_1 : solve_entail_wit_20_1.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_20_1_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_20_1_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_20_2_split_goal_1 : solve_entail_wit_20_2_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH7 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH8 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH34 as LegacyPreH38.
-  all: pose proof PreH35 as LegacyPreH39.
-  all: pose proof PreH36 as LegacyPreH40.
-  all: pose proof PreH37 as LegacyPreH41.
-  all: pose proof PreH38 as LegacyPreH42.
-  all: pose proof PreH43 as LegacyPreH47.
-  all: pose proof PreH45 as LegacyPreH49.
-
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof LegacyPreH47 as Hprefix_progress.
-  unfold StreetlightPrefixProgressFacts in Hprefix_progress.
-  destruct Hprefix_progress as [Hprefix_length Hprefix_values].
-  assert (Hpower_sum : sum power_l = total).
-  { specialize (Hprefix_values n_pre ltac:(lia)).
-    rewrite (sublist_self power_l n_pre ltac:(lia)) in Hprefix_values.
-    lia. }
-  assert (Hposition_adjacent :
-    forall k, 0 <= k -> k + 1 < Zlength pos_l ->
-      Znth k pos_l 0 < Znth (k + 1) pos_l 0).
-  { intros k Hk Hnext.
-    apply LegacyPreH38.
-    lia. }
-  assert (Hposition_bounds :
-    forall k, 0 <= k < Zlength pos_l ->
-      0 <= Znth k pos_l 0 <= 8000).
+  assert (HshapeL : StreetlightTableShape left_table n).
+  { apply (proj2 (streetlight_shape_Forall left_table n)); split; assumption. }
+  assert (HshapeR : StreetlightTableShape right_table n).
+  { apply (proj2 (streetlight_shape_Forall right_table n)); split; assumption. }
+  assert (HprefixF : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply (proj2 (streetlight_prefix_equiv power_l prefix_l n)); split; assumption. }
+  assert (HreadyF : StreetlightLeftEndpointReadyFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_ready_equiv pos_l power_l left_table right_table n start len left ltac:(lia) HshapeL HshapeR)); assumption. }
+  assert (HposB : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
   { intros k Hk.
-    apply Hrange_PreH36.
+    assert (Hl : Forall (Z.le 0) pos_l) by assumption.
+    assert (Hu : Forall (Z.ge 8000) pos_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
     lia. }
-  assert (Hpower_nonnegative :
-    forall k, 0 <= k < Zlength power_l -> 0 <= Znth k power_l 0).
+  assert (HpowerB : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
   { intros k Hk.
-    specialize (Hrange_PreH38 k ltac:(lia)).
+    assert (Hl : Forall (Z.le 1) power_l) by assumption.
+    assert (Hu : Forall (Z.ge 100) power_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
     lia. }
-  assert (Hright_bounds :
-    0 <= Znth (right - 1) (Znth left right_table __default__List_Z) 0 <=
-      (len - 2) * 40000000).
-  { pose proof LegacyPreH49 as Hready.
-    unfold StreetlightLeftEndpointReadyFacts in Hready.
-    destruct Hready as [Hleft_progress Hleft_entry].
-    unfold StreetlightLeftProgressFacts in Hleft_progress.
-    destruct Hleft_progress as [Hlengths_done Hfinished_lefts].
-    unfold StreetlightLengthsDoneFacts in Hlengths_done.
-    destruct Hlengths_done as [Hleft_shape [Hright_shape Hdone]].
-    unfold StreetlightTableShape in Hright_shape.
-    destruct Hright_shape as [Hright_length Hright_rows].
-    assert (Hright_row_default :
-      Znth left right_table __default__List_Z =
-      Znth left right_table nil).
-    { apply Znth_indep.
-      lia. }
-    pose proof LegacyPreH1 as Hright_finite.
-    rewrite Hright_row_default in Hright_finite.
-    rewrite Hright_row_default.
-    specialize
-      (Hdone (len - 1) left (right - 1)
-         ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
-    unfold StreetlightIntervalCorrectFacts in Hdone.
-    destruct Hdone as [Hleft_previous Hright_previous].
-    unfold StreetlightRightEntryCorrectFacts in Hright_previous.
-    destruct Hright_previous as [Hbase | [Hminimum | Hsentinel]].
-    - destruct Hbase as [Hleft_start [Hright_start Hvalue]].
-      lia.
-    - destruct Hminimum as [Hstart_before Hminimum].
-      unfold StreetlightEndpointMinimumFacts,
-        MaxMinLib.MaxMin.min_value_of_subset,
-        MaxMinLib.MaxMin.min_object_of_subset in Hminimum.
-      destruct Hminimum as [cost [[Hplan Hleast] ->]].
-      pose proof
-        (StreetlightPlan_cost_bounds__right_bounds_a
-           pos_l power_l start left (right - 1) (right - 1)
-           (Znth (right - 1) (Znth left right_table nil) 0)
-           Hplan
-           Hposition_adjacent Hposition_bounds ltac:(lia)
-           Hpower_nonnegative ltac:(lia))
-        as Hcost_bounds.
-      lia.
-    - destruct Hsentinel as [Hleft_before [Hright_start Hvalue]].
-      lia.
-  }
-  destruct Hright_bounds as [Hright_nonnegative Hright_upper].
-  
-  entailer_with ltac:(lia || int_auto).
-  all: street_public_goal; assumption.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  pose proof (streetlight_right_predecessor_bounds__right_bounds_b
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start total len left right inf
+    ltac:(assumption) ltac:(assumption) HposB ltac:(assumption) HpowerB
+    ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) HprefixF
+    ltac:(lia) ltac:(subst; assumption) HreadyF) as Hbound.
+  replace (left + len - 1 - 1) with (right - 1) by lia.
+  lia.
+Qed.
+
+Lemma proof_of_solve_entail_wit_20_2_split_goal_2 : solve_entail_wit_20_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (HshapeL : StreetlightTableShape left_table n).
+  { apply (proj2 (streetlight_shape_Forall left_table n)); split; assumption. }
+  assert (HshapeR : StreetlightTableShape right_table n).
+  { apply (proj2 (streetlight_shape_Forall right_table n)); split; assumption. }
+  assert (HprefixF : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply (proj2 (streetlight_prefix_equiv power_l prefix_l n)); split; assumption. }
+  assert (HreadyF : StreetlightLeftEndpointReadyFacts pos_l power_l left_table right_table n start len left).
+  { apply (proj2 (streetlight_ready_equiv pos_l power_l left_table right_table n start len left ltac:(lia) HshapeL HshapeR)); assumption. }
+  assert (HposB : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 0) pos_l) by assumption.
+    assert (Hu : Forall (Z.ge 8000) pos_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  assert (HpowerB : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    assert (Hl : Forall (Z.le 1) power_l) by assumption.
+    assert (Hu : Forall (Z.ge 100) power_l) by assumption.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hl k ltac:(lia)) as Hb1.
+    pose proof (proj1 (MonotonicList.Forall_Znth _ 0 _) Hu k ltac:(lia)) as Hb2.
+    lia. }
+  pose proof (streetlight_right_predecessor_bounds__right_bounds_b
+    pos_l power_l prefix_l left_table right_table inhabitant
+    n start total len left right inf
+    ltac:(assumption) ltac:(assumption) HposB ltac:(assumption) HpowerB
+    ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) HprefixF
+    ltac:(lia) ltac:(subst; assumption) HreadyF) as Hbound.
+  replace (left + len - 1 - 1) with (right - 1) by lia.
+  lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_20_2 : solve_entail_wit_20_2.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_20_2_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_20_2_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_21_1_split_goal_1 : solve_entail_wit_21_1_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH3 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH4 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  subst right.
+  match goal with
+  | |- context [Znth ?j (Znth ?i ?table ?default) 0] =>
+  pose proof (streetlight_candidate_bound__right_candidates power_l pos_l prefix_l
+    n total left (left + len - 1) (left + len - 1 - 1)
+    (Znth j (Znth i table default) 0) len
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(congruence || lia)
+    ltac:(congruence || lia)) as Hbound
+  end.
+  tauto.
+Qed.
 
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH4 as LegacyPreH6.
-  all: pose proof PreH6 as LegacyPreH8.
-  all: pose proof PreH13 as LegacyPreH15.
-  all: pose proof PreH15 as LegacyPreH17.
-  all: pose proof PreH16 as LegacyPreH18.
-  all: pose proof PreH17 as LegacyPreH19.
-  all: pose proof PreH19 as LegacyPreH21.
-  all: pose proof PreH26 as LegacyPreH30.
-  all: pose proof PreH27 as LegacyPreH31.
-  all: pose proof PreH28 as LegacyPreH32.
-  all: pose proof PreH29 as LegacyPreH33.
-  all: pose proof PreH30 as LegacyPreH34.
-  all: pose proof PreH31 as LegacyPreH35.
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH34 as LegacyPreH38.
-  all: pose proof PreH39 as LegacyPreH43.
-  all: pose proof PreH41 as LegacyPreH45.
-
-  all: street_pack.
-  all: assert (Hrange_PreH32 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH32 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH33 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH34 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH35 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH35 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof
-    (streetlight_right_predecessor_bounds__right_bounds_b
-       pos_l power_l prefix_l left_table right_table __default__List_Z
-       n_pre start total len left right inf
-       LegacyPreH30 LegacyPreH31 Hrange_PreH32 LegacyPreH34 Hrange_PreH34 LegacyPreH8
-       ltac:(lia) LegacyPreH15 LegacyPreH17 LegacyPreH18 LegacyPreH19 ltac:(lia) LegacyPreH21
-       LegacyPreH43 LegacyPreH6 LegacyPreH1 LegacyPreH45) as Hprev_bounds.
-  
-  repeat (split_pure_spatial || split_pures);
-    try solve [cancel | dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto | dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia].
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_21_1_split_goal_2 : solve_entail_wit_21_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst right.
+  match goal with
+  | |- context [Znth ?j (Znth ?i ?table ?default) 0] =>
+  pose proof (streetlight_candidate_bound__right_candidates power_l pos_l prefix_l
+    n total left (left + len - 1) (left + len - 1 - 1)
+    (Znth j (Znth i table default) 0) len
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(congruence || lia)
+    ltac:(congruence || lia)) as Hbound
+  end.
+  tauto.
+Qed.
 
 Lemma proof_of_solve_entail_wit_21_1 : solve_entail_wit_21_1.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_21_1_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_21_1_split_goal_2.
+Qed.
 
+Lemma proof_of_solve_entail_wit_21_2_split_goal_1 : solve_entail_wit_21_2_split_goal_1.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH9 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH10 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
+  subst right.
+  match goal with
+  | |- context [Znth ?j (Znth ?i ?table ?default) 0] =>
+  pose proof (streetlight_candidate_bound__right_candidates power_l pos_l prefix_l
+    n total left (left + len - 1) (left + len - 1 - 1)
+    (Znth j (Znth i table default) 0) len
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(congruence || lia)
+    ltac:(congruence || lia)) as Hbound
+  end.
+  tauto.
+Qed.
 
-  all: pose proof Cleanup_PreH10 as LegacyPreH10.
-  all: pose proof PreH34 as LegacyPreH38.
-  all: pose proof PreH35 as LegacyPreH39.
-  all: pose proof PreH36 as LegacyPreH40.
-  all: pose proof PreH37 as LegacyPreH41.
-  all: pose proof PreH38 as LegacyPreH42.
-  all: pose proof PreH39 as LegacyPreH43.
-  all: pose proof PreH40 as LegacyPreH44.
-
-  all: street_pack.
-  all: assert (Hrange_PreH38 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH41 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH44 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof (Hrange_PreH38 right ltac:(lia)) as Hpos_right.
-  pose proof (Hrange_PreH38 (right - 1) ltac:(lia)) as Hpos_prev.
-  pose proof (LegacyPreH40 (right - 1) ltac:(lia)) as Hpos_step.
-  replace (right - 1 + 1) with right in Hpos_step by lia.
-  assert (Hdiff_nonneg :
-    0 <= Znth right pos_l 0 - Znth (right - 1) pos_l 0) by lia.
-  assert (Hdiff_le :
-    Znth right pos_l 0 - Znth (right - 1) pos_l 0 <= 8000) by lia.
-  assert (Hremain_nonneg :
-    0 <= total - (Znth right prefix_l 0 - Znth left prefix_l 0)) by lia.
-  pose proof (Z.mul_le_mono_nonneg
-    (Znth right pos_l 0 - Znth (right - 1) pos_l 0) 8000
-    (total - (Znth right prefix_l 0 - Znth left prefix_l 0)) 5000
-    Hdiff_nonneg Hdiff_le Hremain_nonneg LegacyPreH10) as Hproduct_le.
-  pose proof (Z.mul_nonneg_nonneg
-    (Znth right pos_l 0 - Znth (right - 1) pos_l 0)
-    (total - (Znth right prefix_l 0 - Znth left prefix_l 0))
-    Hdiff_nonneg Hremain_nonneg) as Hproduct_nonneg.
-  assert (Hcandidate_nonneg :
-    0 <= Znth (right - 1) (Znth left right_table __default__List_Z) 0 +
-      (Znth right pos_l 0 - Znth (right - 1) pos_l 0) *
-      (total - (Znth right prefix_l 0 - Znth left prefix_l 0))) by lia.
-  assert (Hcandidate_le :
-    Znth (right - 1) (Znth left right_table __default__List_Z) 0 +
-      (Znth right pos_l 0 - Znth (right - 1) pos_l 0) *
-      (total - (Znth right prefix_l 0 - Znth left prefix_l 0)) <=
-    (len - 1) * 40000000) by lia.
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures.
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: assumption.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+Lemma proof_of_solve_entail_wit_21_2_split_goal_2 : solve_entail_wit_21_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst right.
+  match goal with
+  | |- context [Znth ?j (Znth ?i ?table ?default) 0] =>
+  pose proof (streetlight_candidate_bound__right_candidates power_l pos_l prefix_l
+    n total left (left + len - 1) (left + len - 1 - 1)
+    (Znth j (Znth i table default) 0) len
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(congruence || lia)
+    ltac:(congruence || lia)) as Hbound
+  end.
+  tauto.
+Qed.
 
 Lemma proof_of_solve_entail_wit_21_2 : solve_entail_wit_21_2.
 Proof.
-
-  LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH5 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH6 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH30 as LegacyPreH34.
-  all: pose proof PreH31 as LegacyPreH35.
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH34 as LegacyPreH38.
-  all: pose proof PreH35 as LegacyPreH39.
-  all: pose proof PreH36 as LegacyPreH40.
-
-  all: street_pack.
-  all: assert (Hrange_PreH34 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH34 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH35 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH36 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH37 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l 0)) /\ ((Znth k_4 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof (Hrange_PreH34 right ltac:(lia)) as Hpos_right.
-  pose proof (Hrange_PreH34 (right - 1) ltac:(lia)) as Hpos_prev.
-  pose proof (LegacyPreH36 (right - 1) ltac:(lia)) as Hpos_step.
-  replace (right - 1 + 1) with right in Hpos_step by lia.
-  
-  split_pure_spatial.
-  - scratch_cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
-      try assumption; try reflexivity; try lia; try nia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_21_2_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_21_2_split_goal_2.
+Qed.
 
 Lemma proof_of_solve_entail_wit_22_1 : solve_entail_wit_22_1.
 Proof.
-
-  LLM_pre_process ltac:(lia).
-  all: assert (Cleanup_PreH12 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH13 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH37 as LegacyPreH36.
-  all: pose proof PreH38 as LegacyPreH37.
-  all: pose proof PreH40 as LegacyPreH39.
-  all: pose proof PreH41 as LegacyPreH40.
-  all: pose proof PreH42 as LegacyPreH41.
-  all: pose proof PreH43 as LegacyPreH42.
-  all: pose proof PreH50 as LegacyPreH49.
-
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  Right.
-  pose proof LegacyPreH49 as Hready_shape.
-  unfold StreetlightLeftEndpointReadyFacts in Hready_shape.
-  destruct Hready_shape as [Hleft_progress _].
-  unfold StreetlightLeftProgressFacts in Hleft_progress.
-  destruct Hleft_progress as [Hlengths_done _].
-  unfold StreetlightLengthsDoneFacts in Hlengths_done.
-  destruct Hlengths_done as [Hleft_shape [Hright_shape _]].
-  unfold StreetlightTableShape in Hleft_shape, Hright_shape.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    match goal with H : Forall (Z.le 1) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    match goal with H : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    lia. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv; split; assumption. }
+  pose proof (streetlight_prefix_remaining_bounds__right_first power_l prefix_l n left right total
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremaining.
+  assert (Hleft_shape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
+  assert (Hright_shape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
   destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
   destruct Hright_shape as [Hright_table_len Hright_row_len].
-  Exists left_table_2 right_table prefix_l.
+  assert (Hleftlen : Zlength (Znth left left_table inhabitant) = n).
+  { rewrite (Znth_indep left_table left inhabitant (@nil Z)) by lia.
+    apply Hleft_row_len; lia. }
+  assert (Hrightlen : Zlength (Znth left right_table inhabitant) = n).
+  { rewrite (Znth_indep right_table left inhabitant (@nil Z)) by lia.
+    apply Hright_row_len; lia. }
+  Right.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     replace
-      ((&("dp_r")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-      ((&("dp_r")) + left * n_pre * sizeof (INT) + (right - 1) * sizeof (INT))
+      ((&("dp_r")) + (left * n + (right - 1)) * sizeof (INT)) with
+      ((&("dp_r")) + left * n * sizeof (INT) + (right - 1) * sizeof (INT))
       by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-         (Znth (right - 1) (Znth left right_table __default__List_Z) 0)
-         (Znth left right_table __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+         ((&("dp_r")) + left * n * sizeof (INT)) (right - 1) n
+         (Znth (right - 1) (Znth left right_table inhabitant) 0)
+         (Znth left right_table inhabitant)).
+    + dump_pre_spatial; lia.
     + rewrite replace_Znth_Znth by
-          (pose proof (Hright_row_len left ltac:(lia)); lia).
+          lia.
       change
-        (IntArray.full ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre
-           (Znth left right_table __default__List_Z)) with
+        (IntArray.full ((&("dp_r")) + left * n * sizeof (INT)) n
+           (Znth left right_table inhabitant)) with
         (IntArray2.ElemArray.full
-           (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre
-           (Znth left right_table __default__List_Z)).
+           (IntArray2.row_addr (&("dp_r")) n left) n
+           (Znth left right_table inhabitant)).
       sep_apply_l_atomic
         (IntArray2.missing_i_merge_to_full
-           (&("dp_r")) left n_pre n_pre right_table
-           (Znth left right_table __default__List_Z)).
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+           (&("dp_r")) left n n right_table
+           (Znth left right_table inhabitant)).
+      * dump_pre_spatial; lia.
       * rewrite replace_Znth_Znth by lia.
         replace
-          ((&("dp_l")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-          ((&("dp_l")) + left * n_pre * sizeof (INT) +
+          ((&("dp_l")) + (left * n + (right - 1)) * sizeof (INT)) with
+          ((&("dp_l")) + left * n * sizeof (INT) +
              (right - 1) * sizeof (INT)) by lia.
         sep_apply_l_atomic
           (IntArray.missing_i_merge_to_full
-             ((&("dp_l")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-             (Znth (right - 1) (Znth left left_table_2 __default__List_Z) 0)
-             (Znth left left_table_2 __default__List_Z)).
-        -- dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+             ((&("dp_l")) + left * n * sizeof (INT)) (right - 1) n
+             (Znth (right - 1) (Znth left left_table inhabitant) 0)
+             (Znth left left_table inhabitant)).
+        -- dump_pre_spatial; lia.
         -- rewrite replace_Znth_Znth by
-             (pose proof (Hleft_row_len left ltac:(lia)); lia).
+             lia.
            change
-             (IntArray.full ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre
-                (Znth left left_table_2 __default__List_Z)) with
+             (IntArray.full ((&("dp_l")) + left * n * sizeof (INT)) n
+                (Znth left left_table inhabitant)) with
              (IntArray2.ElemArray.full
-                (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre
-                (Znth left left_table_2 __default__List_Z)).
+                (IntArray2.row_addr (&("dp_l")) n left) n
+                (Znth left left_table inhabitant)).
            sep_apply_l_atomic
              (IntArray2.missing_i_merge_to_full
-                (&("dp_l")) left n_pre n_pre left_table_2
-                (Znth left left_table_2 __default__List_Z)).
-           ++ dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+                (&("dp_l")) left n n left_table
+                (Znth left left_table inhabitant)).
+           ++ dump_pre_spatial; lia.
            ++ rewrite replace_Znth_Znth by lia.
               cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: try assumption.
-    all: try solve [auto].
-    all: try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; try solve [auto]; try lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_22_2 : solve_entail_wit_22_2.
 Proof.
-
-  LLM_pre_process ltac:(lia).
-  all: assert (Cleanup_PreH8 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH9 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH33 as LegacyPreH36.
-  all: pose proof PreH34 as LegacyPreH37.
-  all: pose proof PreH36 as LegacyPreH39.
-  all: pose proof PreH37 as LegacyPreH40.
-  all: pose proof PreH38 as LegacyPreH41.
-  all: pose proof PreH39 as LegacyPreH42.
-  all: pose proof PreH46 as LegacyPreH49.
-
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  Right.
-  pose proof LegacyPreH49 as Hready_shape.
-  unfold StreetlightLeftEndpointReadyFacts in Hready_shape.
-  destruct Hready_shape as [Hleft_progress _].
-  unfold StreetlightLeftProgressFacts in Hleft_progress.
-  destruct Hleft_progress as [Hlengths_done _].
-  unfold StreetlightLengthsDoneFacts in Hlengths_done.
-  destruct Hlengths_done as [Hleft_shape [Hright_shape _]].
-  unfold StreetlightTableShape in Hleft_shape, Hright_shape.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    match goal with H : Forall (Z.le 1) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    match goal with H : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    lia. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv; split; assumption. }
+  pose proof (streetlight_prefix_remaining_bounds__right_first power_l prefix_l n left right total
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremaining.
+  assert (Hleft_shape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
+  assert (Hright_shape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
   destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
   destruct Hright_shape as [Hright_table_len Hright_row_len].
-  Exists left_table_2 right_table prefix_l.
+  assert (Hleftlen : Zlength (Znth left left_table inhabitant) = n).
+  { rewrite (Znth_indep left_table left inhabitant (@nil Z)) by lia.
+    apply Hleft_row_len; lia. }
+  assert (Hrightlen : Zlength (Znth left right_table inhabitant) = n).
+  { rewrite (Znth_indep right_table left inhabitant (@nil Z)) by lia.
+    apply Hright_row_len; lia. }
+  Right.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     replace
-      ((&("dp_r")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-      ((&("dp_r")) + left * n_pre * sizeof (INT) + (right - 1) * sizeof (INT))
+      ((&("dp_r")) + (left * n + (right - 1)) * sizeof (INT)) with
+      ((&("dp_r")) + left * n * sizeof (INT) + (right - 1) * sizeof (INT))
       by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-         (Znth (right - 1) (Znth left right_table __default__List_Z) 0)
-         (Znth left right_table __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+         ((&("dp_r")) + left * n * sizeof (INT)) (right - 1) n
+         (Znth (right - 1) (Znth left right_table inhabitant) 0)
+         (Znth left right_table inhabitant)).
+    + dump_pre_spatial; lia.
     + rewrite replace_Znth_Znth by
-          (pose proof (Hright_row_len left ltac:(lia)); lia).
+          lia.
       change
-        (IntArray.full ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre
-           (Znth left right_table __default__List_Z)) with
+        (IntArray.full ((&("dp_r")) + left * n * sizeof (INT)) n
+           (Znth left right_table inhabitant)) with
         (IntArray2.ElemArray.full
-           (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre
-           (Znth left right_table __default__List_Z)).
+           (IntArray2.row_addr (&("dp_r")) n left) n
+           (Znth left right_table inhabitant)).
       sep_apply_l_atomic
         (IntArray2.missing_i_merge_to_full
-           (&("dp_r")) left n_pre n_pre right_table
-           (Znth left right_table __default__List_Z)).
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+           (&("dp_r")) left n n right_table
+           (Znth left right_table inhabitant)).
+      * dump_pre_spatial; lia.
       * rewrite replace_Znth_Znth by lia.
         replace
-          ((&("dp_l")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-          ((&("dp_l")) + left * n_pre * sizeof (INT) +
+          ((&("dp_l")) + (left * n + (right - 1)) * sizeof (INT)) with
+          ((&("dp_l")) + left * n * sizeof (INT) +
              (right - 1) * sizeof (INT)) by lia.
         sep_apply_l_atomic
           (IntArray.missing_i_merge_to_full
-             ((&("dp_l")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-             (Znth (right - 1) (Znth left left_table_2 __default__List_Z) 0)
-             (Znth left left_table_2 __default__List_Z)).
-        -- dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+             ((&("dp_l")) + left * n * sizeof (INT)) (right - 1) n
+             (Znth (right - 1) (Znth left left_table inhabitant) 0)
+             (Znth left left_table inhabitant)).
+        -- dump_pre_spatial; lia.
         -- rewrite replace_Znth_Znth by
-             (pose proof (Hleft_row_len left ltac:(lia)); lia).
+             lia.
            change
-             (IntArray.full ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre
-                (Znth left left_table_2 __default__List_Z)) with
+             (IntArray.full ((&("dp_l")) + left * n * sizeof (INT)) n
+                (Znth left left_table inhabitant)) with
              (IntArray2.ElemArray.full
-                (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre
-                (Znth left left_table_2 __default__List_Z)).
+                (IntArray2.row_addr (&("dp_l")) n left) n
+                (Znth left left_table inhabitant)).
            sep_apply_l_atomic
              (IntArray2.missing_i_merge_to_full
-                (&("dp_l")) left n_pre n_pre left_table_2
-                (Znth left left_table_2 __default__List_Z)).
-           ++ dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+                (&("dp_l")) left n n left_table
+                (Znth left left_table inhabitant)).
+           ++ dump_pre_spatial; lia.
            ++ rewrite replace_Znth_Znth by lia.
               cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: try assumption.
-    all: try solve [auto].
-    all: try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; try solve [auto]; try lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_22_3 : solve_entail_wit_22_3.
 Proof.
-
-  LLM_pre_process ltac:(lia).
-  all: assert (Cleanup_PreH12 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH13 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH37 as LegacyPreH36.
-  all: pose proof PreH38 as LegacyPreH37.
-  all: pose proof PreH40 as LegacyPreH39.
-  all: pose proof PreH41 as LegacyPreH40.
-  all: pose proof PreH42 as LegacyPreH41.
-  all: pose proof PreH43 as LegacyPreH42.
-  all: pose proof PreH50 as LegacyPreH49.
-
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  Left.
-  pose proof LegacyPreH49 as Hready_shape.
-  unfold StreetlightLeftEndpointReadyFacts in Hready_shape.
-  destruct Hready_shape as [Hleft_progress _].
-  unfold StreetlightLeftProgressFacts in Hleft_progress.
-  destruct Hleft_progress as [Hlengths_done _].
-  unfold StreetlightLengthsDoneFacts in Hlengths_done.
-  destruct Hlengths_done as [Hleft_shape [Hright_shape _]].
-  unfold StreetlightTableShape in Hleft_shape, Hright_shape.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    match goal with H : Forall (Z.le 1) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    match goal with H : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    lia. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv; split; assumption. }
+  pose proof (streetlight_prefix_remaining_bounds__right_first power_l prefix_l n left right total
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremaining.
+  assert (Hleft_shape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
+  assert (Hright_shape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
   destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
   destruct Hright_shape as [Hright_table_len Hright_row_len].
-  Exists left_table right_table prefix_l.
+  assert (Hleftlen : Zlength (Znth left left_table inhabitant) = n).
+  { rewrite (Znth_indep left_table left inhabitant (@nil Z)) by lia.
+    apply Hleft_row_len; lia. }
+  assert (Hrightlen : Zlength (Znth left right_table inhabitant) = n).
+  { rewrite (Znth_indep right_table left inhabitant (@nil Z)) by lia.
+    apply Hright_row_len; lia. }
+  Left.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     replace
-      ((&("dp_r")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-      ((&("dp_r")) + left * n_pre * sizeof (INT) + (right - 1) * sizeof (INT))
+      ((&("dp_r")) + (left * n + (right - 1)) * sizeof (INT)) with
+      ((&("dp_r")) + left * n * sizeof (INT) + (right - 1) * sizeof (INT))
       by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-         (Znth (right - 1) (Znth left right_table __default__List_Z) 0)
-         (Znth left right_table __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+         ((&("dp_r")) + left * n * sizeof (INT)) (right - 1) n
+         (Znth (right - 1) (Znth left right_table inhabitant) 0)
+         (Znth left right_table inhabitant)).
+    + dump_pre_spatial; lia.
     + rewrite replace_Znth_Znth by
-          (pose proof (Hright_row_len left ltac:(lia)); lia).
+          lia.
       change
-        (IntArray.full ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre
-           (Znth left right_table __default__List_Z)) with
+        (IntArray.full ((&("dp_r")) + left * n * sizeof (INT)) n
+           (Znth left right_table inhabitant)) with
         (IntArray2.ElemArray.full
-           (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre
-           (Znth left right_table __default__List_Z)).
+           (IntArray2.row_addr (&("dp_r")) n left) n
+           (Znth left right_table inhabitant)).
       sep_apply_l_atomic
         (IntArray2.missing_i_merge_to_full
-           (&("dp_r")) left n_pre n_pre right_table
-           (Znth left right_table __default__List_Z)).
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+           (&("dp_r")) left n n right_table
+           (Znth left right_table inhabitant)).
+      * dump_pre_spatial; lia.
       * rewrite replace_Znth_Znth by lia.
         replace
-          ((&("dp_l")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-          ((&("dp_l")) + left * n_pre * sizeof (INT) +
+          ((&("dp_l")) + (left * n + (right - 1)) * sizeof (INT)) with
+          ((&("dp_l")) + left * n * sizeof (INT) +
              (right - 1) * sizeof (INT)) by lia.
         sep_apply_l_atomic
           (IntArray.missing_i_merge_to_full
-             ((&("dp_l")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-             (Znth (right - 1) (Znth left left_table __default__List_Z) 0)
-             (Znth left left_table __default__List_Z)).
-        -- dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+             ((&("dp_l")) + left * n * sizeof (INT)) (right - 1) n
+             (Znth (right - 1) (Znth left left_table inhabitant) 0)
+             (Znth left left_table inhabitant)).
+        -- dump_pre_spatial; lia.
         -- rewrite replace_Znth_Znth by
-             (pose proof (Hleft_row_len left ltac:(lia)); lia).
+             lia.
            change
-             (IntArray.full ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre
-                (Znth left left_table __default__List_Z)) with
+             (IntArray.full ((&("dp_l")) + left * n * sizeof (INT)) n
+                (Znth left left_table inhabitant)) with
              (IntArray2.ElemArray.full
-                (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre
-                (Znth left left_table __default__List_Z)).
+                (IntArray2.row_addr (&("dp_l")) n left) n
+                (Znth left left_table inhabitant)).
            sep_apply_l_atomic
              (IntArray2.missing_i_merge_to_full
-                (&("dp_l")) left n_pre n_pre left_table
-                (Znth left left_table __default__List_Z)).
-           ++ dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+                (&("dp_l")) left n n left_table
+                (Znth left left_table inhabitant)).
+           ++ dump_pre_spatial; lia.
            ++ rewrite replace_Znth_Znth by lia.
               cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: try assumption.
-    all: try solve [auto].
-    all: try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; try solve [auto]; try lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_22_4 : solve_entail_wit_22_4.
 Proof.
-
-  LLM_pre_process ltac:(lia).
-  all: assert (Cleanup_PreH7 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH8 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH35 as LegacyPreH39.
-  all: pose proof PreH36 as LegacyPreH40.
-  all: pose proof PreH37 as LegacyPreH41.
-  all: pose proof PreH38 as LegacyPreH42.
-  all: pose proof PreH45 as LegacyPreH49.
-
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  
-  pose proof LegacyPreH49 as Hready_shape.
-  unfold StreetlightLeftEndpointReadyFacts in Hready_shape.
-  destruct Hready_shape as [Hleft_progress _].
-  unfold StreetlightLeftProgressFacts in Hleft_progress.
-  destruct Hleft_progress as [Hlengths_done _].
-  unfold StreetlightLengthsDoneFacts in Hlengths_done.
-  destruct Hlengths_done as [Hleft_shape [Hright_shape _]].
-  unfold StreetlightTableShape in Hleft_shape, Hright_shape.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    match goal with H : Forall (Z.le 1) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    match goal with H : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    lia. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv; split; assumption. }
+  pose proof (streetlight_prefix_remaining_bounds__right_first power_l prefix_l n left right total
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremaining.
+  assert (Hleft_shape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
+  assert (Hright_shape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
   destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
   destruct Hright_shape as [Hright_table_len Hright_row_len].
-  Exists left_table right_table prefix_l.
+  assert (Hleftlen : Zlength (Znth left left_table inhabitant) = n).
+  { rewrite (Znth_indep left_table left inhabitant (@nil Z)) by lia.
+    apply Hleft_row_len; lia. }
+  assert (Hrightlen : Zlength (Znth left right_table inhabitant) = n).
+  { rewrite (Znth_indep right_table left inhabitant (@nil Z)) by lia.
+    apply Hright_row_len; lia. }
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     replace
-      ((&("dp_r")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-      ((&("dp_r")) + left * n_pre * sizeof (INT) + (right - 1) * sizeof (INT))
+      ((&("dp_r")) + (left * n + (right - 1)) * sizeof (INT)) with
+      ((&("dp_r")) + left * n * sizeof (INT) + (right - 1) * sizeof (INT))
       by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-         (Znth (right - 1) (Znth left right_table __default__List_Z) 0)
-         (Znth left right_table __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+         ((&("dp_r")) + left * n * sizeof (INT)) (right - 1) n
+         (Znth (right - 1) (Znth left right_table inhabitant) 0)
+         (Znth left right_table inhabitant)).
+    + dump_pre_spatial; lia.
     + rewrite replace_Znth_Znth by
-          (pose proof (Hright_row_len left ltac:(lia)); lia).
+          lia.
       change
-        (IntArray.full ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre
-           (Znth left right_table __default__List_Z)) with
+        (IntArray.full ((&("dp_r")) + left * n * sizeof (INT)) n
+           (Znth left right_table inhabitant)) with
         (IntArray2.ElemArray.full
-           (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre
-           (Znth left right_table __default__List_Z)).
+           (IntArray2.row_addr (&("dp_r")) n left) n
+           (Znth left right_table inhabitant)).
       sep_apply_l_atomic
         (IntArray2.missing_i_merge_to_full
-           (&("dp_r")) left n_pre n_pre right_table
-           (Znth left right_table __default__List_Z)).
-      * dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+           (&("dp_r")) left n n right_table
+           (Znth left right_table inhabitant)).
+      * dump_pre_spatial; lia.
       * rewrite replace_Znth_Znth by lia.
         replace
-          ((&("dp_l")) + (left * n_pre + (right - 1)) * sizeof (INT)) with
-          ((&("dp_l")) + left * n_pre * sizeof (INT) +
+          ((&("dp_l")) + (left * n + (right - 1)) * sizeof (INT)) with
+          ((&("dp_l")) + left * n * sizeof (INT) +
              (right - 1) * sizeof (INT)) by lia.
         sep_apply_l_atomic
           (IntArray.missing_i_merge_to_full
-             ((&("dp_l")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-             (Znth (right - 1) (Znth left left_table __default__List_Z) 0)
-             (Znth left left_table __default__List_Z)).
-        -- dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+             ((&("dp_l")) + left * n * sizeof (INT)) (right - 1) n
+             (Znth (right - 1) (Znth left left_table inhabitant) 0)
+             (Znth left left_table inhabitant)).
+        -- dump_pre_spatial; lia.
         -- rewrite replace_Znth_Znth by
-             (pose proof (Hleft_row_len left ltac:(lia)); lia).
+             lia.
            change
-             (IntArray.full ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre
-                (Znth left left_table __default__List_Z)) with
+             (IntArray.full ((&("dp_l")) + left * n * sizeof (INT)) n
+                (Znth left left_table inhabitant)) with
              (IntArray2.ElemArray.full
-                (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre
-                (Znth left left_table __default__List_Z)).
+                (IntArray2.row_addr (&("dp_l")) n left) n
+                (Znth left left_table inhabitant)).
            sep_apply_l_atomic
              (IntArray2.missing_i_merge_to_full
-                (&("dp_l")) left n_pre n_pre left_table
-                (Znth left left_table __default__List_Z)).
-           ++ dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+                (&("dp_l")) left n n left_table
+                (Znth left left_table inhabitant)).
+           ++ dump_pre_spatial; lia.
            ++ rewrite replace_Znth_Znth by lia.
               cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
-    all: try assumption.
-    all: try solve [auto].
-    all: try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; try solve [auto]; try lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_22_5 : solve_entail_wit_22_5.
 Proof.
-
   LLM_pre_process ltac:(lia || int_auto).
-  all: assert (Cleanup_PreH3 : (1 <= (total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ))) by street_cleanup_remaining.
-  all: assert (Cleanup_PreH4 : ((total - ((Znth right prefix_l 0) - (Znth left prefix_l 0) ) ) <= 5000)) by street_cleanup_remaining.
-
-  all: pose proof PreH28 as LegacyPreH32.
-  all: pose proof PreH29 as LegacyPreH33.
-  all: pose proof PreH31 as LegacyPreH35.
-  all: pose proof PreH32 as LegacyPreH36.
-  all: pose proof PreH33 as LegacyPreH37.
-  all: pose proof PreH34 as LegacyPreH38.
-
-  all: street_pack.
-  all: assert (Hrange_PreH32 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH32 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH33 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH34 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH35 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH35 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  prop_apply_p
-    (store_int_range
-       ((&("dp_r")) + (left * n_pre + (right - 1)) * sizeof (INT))
-       (Znth (right - 1) (Znth left right_table __default__List_Z) 0)).
-  prop_apply_p
-    (store_int_range
-       ((&("dp_l")) + (left * n_pre + (right - 1)) * sizeof (INT))
-       (Znth (right - 1) (Znth left left_table_2 __default__List_Z) 0)).
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k power_l 0 <= 100).
+  { intros k Hk.
+    match goal with H : Forall (Z.le 1) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    match goal with H : Forall (Z.ge 100) power_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) H k ltac:(lia)) end.
+    lia. }
+  assert (Hprefix : StreetlightPrefixProgressFacts power_l prefix_l n).
+  { apply streetlight_prefix_equiv; split; assumption. }
+  pose proof (streetlight_prefix_remaining_bounds__right_first power_l prefix_l n left right total
+    ltac:(assumption) Hpower Hprefix ltac:(assumption) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) as Hremaining.
+  assert (Hleft_shape : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
+  assert (Hright_shape : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; split; assumption. }
+  destruct Hleft_shape as [Hleft_table_len Hleft_row_len].
+  destruct Hright_shape as [Hright_table_len Hright_row_len].
+  assert (Hleftlen : Zlength (Znth left left_table inhabitant) = n).
+  { rewrite (Znth_indep left_table left inhabitant (@nil Z)) by lia.
+    apply Hleft_row_len; lia. }
+  assert (Hrightlen : Zlength (Znth left right_table inhabitant) = n).
+  { rewrite (Znth_indep right_table left inhabitant (@nil Z)) by lia.
+    apply Hright_row_len; lia. }
+  prop_apply_p (store_int_range
+    ((&("dp_r")) + (left * n + (right - 1)) * sizeof (INT))
+    (Znth (right - 1) (Znth left right_table inhabitant) 0)).
+  prop_apply_p (store_int_range
+    ((&("dp_l")) + (left * n + (right - 1)) * sizeof (INT))
+    (Znth (right - 1) (Znth left left_table inhabitant) 0)).
   Intros_p Hright_range.
   Intros_p Hleft_range.
   change Int.max_signed with 2147483647 in Hright_range, Hleft_range.
-  assert (Hright_inf :
-    Znth (right - 1) (Znth left right_table __default__List_Z) 0 = inf)
-    by lia.
-  assert (Hleft_inf :
-    Znth (right - 1) (Znth left left_table_2 __default__List_Z) 0 = inf)
-    by lia.
-  
-  Exists left_table_2 right_table prefix_l.
+  Exists prefix_l left_table right_table.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     replace
-      ((&("dp_r")) + (left * n_pre + (right - 1)) * sizeof (INT))
-      with
-      ((&("dp_r")) + left * n_pre * sizeof (INT) +
-       (right - 1) * sizeof (INT)) by lia.
+      ((&("dp_r")) + (left * n + (right - 1)) * sizeof (INT)) with
+      ((&("dp_r")) + left * n * sizeof (INT) + (right - 1) * sizeof (INT))
+      by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-         (Znth (right - 1) (Znth left right_table __default__List_Z) 0)
-         (Znth left right_table __default__List_Z)).
-    { dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia. }
-    rewrite replace_Znth_Znth.
-    change
-      (IntArray.full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre
-         (Znth left right_table __default__List_Z))
-      with
-      (IntArray2.ElemArray.full
-         (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre
-         (Znth left right_table __default__List_Z)).
-    sep_apply_l_atomic
-      (IntArray2.missing_i_merge_to_full
-         (&("dp_r")) left n_pre n_pre right_table
-         (Znth left right_table __default__List_Z)).
-    { dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia. }
-    rewrite replace_Znth_Znth.
-    replace
-      ((&("dp_l")) + (left * n_pre + (right - 1)) * sizeof (INT))
-      with
-      ((&("dp_l")) + left * n_pre * sizeof (INT) +
-       (right - 1) * sizeof (INT)) by lia.
-    sep_apply_l_atomic
-      (IntArray.missing_i_merge_to_full
-         ((&("dp_l")) + left * n_pre * sizeof (INT)) (right - 1) n_pre
-         (Znth (right - 1) (Znth left left_table_2 __default__List_Z) 0)
-         (Znth left left_table_2 __default__List_Z)).
-    { dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia. }
-    rewrite replace_Znth_Znth.
-    change
-      (IntArray.full
-         ((&("dp_l")) + left * n_pre * sizeof (INT)) n_pre
-         (Znth left left_table_2 __default__List_Z))
-      with
-      (IntArray2.ElemArray.full
-         (IntArray2.row_addr (&("dp_l")) n_pre left) n_pre
-         (Znth left left_table_2 __default__List_Z)).
-    sep_apply_l_atomic
-      (IntArray2.missing_i_merge_to_full
-         (&("dp_l")) left n_pre n_pre left_table_2
-         (Znth left left_table_2 __default__List_Z)).
-    { dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia. }
-    rewrite replace_Znth_Znth.
-    cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; auto; lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+         ((&("dp_r")) + left * n * sizeof (INT)) (right - 1) n
+         (Znth (right - 1) (Znth left right_table inhabitant) 0)
+         (Znth left right_table inhabitant)).
+    + dump_pre_spatial; lia.
+    + rewrite replace_Znth_Znth by
+          lia.
+      change
+        (IntArray.full ((&("dp_r")) + left * n * sizeof (INT)) n
+           (Znth left right_table inhabitant)) with
+        (IntArray2.ElemArray.full
+           (IntArray2.row_addr (&("dp_r")) n left) n
+           (Znth left right_table inhabitant)).
+      sep_apply_l_atomic
+        (IntArray2.missing_i_merge_to_full
+           (&("dp_r")) left n n right_table
+           (Znth left right_table inhabitant)).
+      * dump_pre_spatial; lia.
+      * rewrite replace_Znth_Znth by lia.
+        replace
+          ((&("dp_l")) + (left * n + (right - 1)) * sizeof (INT)) with
+          ((&("dp_l")) + left * n * sizeof (INT) +
+             (right - 1) * sizeof (INT)) by lia.
+        sep_apply_l_atomic
+          (IntArray.missing_i_merge_to_full
+             ((&("dp_l")) + left * n * sizeof (INT)) (right - 1) n
+             (Znth (right - 1) (Znth left left_table inhabitant) 0)
+             (Znth left left_table inhabitant)).
+        -- dump_pre_spatial; lia.
+        -- rewrite replace_Znth_Znth by
+             lia.
+           change
+             (IntArray.full ((&("dp_l")) + left * n * sizeof (INT)) n
+                (Znth left left_table inhabitant)) with
+             (IntArray2.ElemArray.full
+                (IntArray2.row_addr (&("dp_l")) n left) n
+                (Znth left left_table inhabitant)).
+           sep_apply_l_atomic
+             (IntArray2.missing_i_merge_to_full
+                (&("dp_l")) left n n left_table
+                (Znth left left_table inhabitant)).
+           ++ dump_pre_spatial; lia.
+           ++ rewrite replace_Znth_Znth by lia.
+              cancel.
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; try solve [auto]; try lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_23_1 : solve_entail_wit_23_1.
 Proof.
@@ -3551,23 +4792,45 @@ Proof.
   all: pose proof PreH43 as LegacyPreH45.
   all: pose proof PreH45 as LegacyPreH47.
 
-  all: street_pack.
-  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: repeat match goal with
+  | HP : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact HP]); clear HP; rename F into HP
+  | HR : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?st ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n st k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n st k l ltac:(lia) ltac:(apply (proj2 (streetlight_shape_Forall lt n)); split; assumption) ltac:(apply (proj2 (streetlight_shape_Forall rt n)); split; assumption))); exact HR); clear HR; rename F into HR
+  end.
+  all: assert (Hrange_PreH36 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH36 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH38 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH39 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH39 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); lia).
+  all: (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   pose proof
     (streetlight_positions_order__right_close_a
-      pos_l n_pre LegacyPreH34 LegacyPreH38) as Hmono.
+      pos_l n LegacyPreH34 LegacyPreH38) as Hmono.
   pose proof LegacyPreH45 as Hprefix.
   unfold StreetlightPrefixProgressFacts in Hprefix.
   destruct Hprefix as [Hprefix_length Hprefix_values].
-  pose proof (Hprefix_values n_pre ltac:(lia)) as Htotal_sum.
-  rewrite (sublist_self power_l n_pre ltac:(lia)) in Htotal_sum.
+  pose proof (Hprefix_values n ltac:(lia)) as Htotal_sum.
+  rewrite (sublist_self power_l n ltac:(lia)) in Htotal_sum.
   assert (Hsum : sum power_l <= 5000) by lia.
   assert (Hsub : forall lo hi,
-    0 <= lo <= hi -> hi <= n_pre ->
+    0 <= lo <= hi -> hi <= n ->
     0 <= sum (sublist lo hi power_l)).
   {
     intros lo hi Hlohi Hhi.
@@ -3575,13 +4838,14 @@ Proof.
   }
   pose proof
     (streetlight_close_interval_right__right_close_a
-      pos_l power_l left_table_2 right_table_2 n_pre start len left right
-      inf __default__List_Z LegacyPreH34 LegacyPreH5 Hrange_PreH36 Hmono Hsum Hsub LegacyPreH10
+      pos_l power_l left_table right_table n start len left right
+      inf inhabitant LegacyPreH34 LegacyPreH5 Hrange_PreH36 Hmono Hsum Hsub LegacyPreH10
       LegacyPreH12 LegacyPreH13 LegacyPreH14 LegacyPreH15 LegacyPreH16 LegacyPreH1 LegacyPreH23 LegacyPreH24 LegacyPreH47)
     as Hfalse.
   contradiction.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+all: try solve [(
+  repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
 
 Lemma proof_of_solve_entail_wit_23_2 : solve_entail_wit_23_2.
 Proof.
@@ -3620,24 +4884,46 @@ Proof.
   all: pose proof PreH44 as LegacyPreH46.
   all: pose proof PreH46 as LegacyPreH48.
 
-  all: street_pack.
-  all: assert (Hrange_PreH37 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: repeat match goal with
+  | HP : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact HP]); clear HP; rename F into HP
+  | HR : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?st ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n st k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n st k l ltac:(lia) ltac:(apply (proj2 (streetlight_shape_Forall lt n)); split; assumption) ltac:(apply (proj2 (streetlight_shape_Forall rt n)); split; assumption))); exact HR); clear HR; rename F into HR
+  end.
+  all: assert (Hrange_PreH37 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH39 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH40 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); lia).
+  all: (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   
   set (right_row :=
     replace_Znth right best
-      (Znth left right_table_2 __default__List_Z)).
-  set (right_table := replace_Znth left right_row right_table_2).
+      (Znth left right_table inhabitant)).
+  set (right_table_after := replace_Znth left right_row right_table).
   assert (Hminimum :
     StreetlightEndpointMinimumFacts pos_l power_l start left right right best).
   {
     eapply
       (streetlight_right_endpoint_minimum__right_close_b
-        pos_l power_l prefix_l_2 left_table_2 right_table_2
-        n_pre start len left right remain best inf __default__List_Z).
+        pos_l power_l prefix_l left_table right_table
+        n start len left right remain best inf inhabitant).
     - exact LegacyPreH1.
     - exact LegacyPreH4.
     - exact LegacyPreH5.
@@ -3664,10 +4950,10 @@ Proof.
     - exact LegacyPreH28.
   }
   assert (Hnext :
-    StreetlightLeftProgressFacts pos_l power_l left_table_2 right_table
-      n_pre start len (left + 1)).
+    StreetlightLeftProgressFacts pos_l power_l left_table right_table_after
+      n start len (left + 1)).
   {
-    unfold right_table, right_row.
+    unfold right_table_after, right_row.
     eapply streetlight_close_interval_and_advance__right_close_b.
     - exact LegacyPreH10.
     - exact LegacyPreH12.
@@ -3686,22 +4972,22 @@ Proof.
   destruct Hdone_shape as [_ [Hright_shape _]].
   unfold StreetlightTableShape in Hright_shape.
   destruct Hright_shape as [Htable_length Hrow_length].
-  assert (Hleft_index : 0 <= left < Zlength right_table_2) by lia.
+  assert (Hleft_index : 0 <= left < Zlength right_table) by lia.
   assert (Hrow_length_default :
-    Zlength (Znth left right_table_2 __default__List_Z) = n_pre).
+    Zlength (Znth left right_table inhabitant) = n).
   {
     rewrite
-      (Znth_indep right_table_2 left __default__List_Z (@nil Z)
+      (Znth_indep right_table left inhabitant (@nil Z)
         Hleft_index).
     apply Hrow_length; lia.
   }
   assert (Hpending :
     forall pending_left,
       0 <= pending_left <= start - len + 1 ->
-      Znth start (Znth pending_left right_table __default__List_Z) 0 = inf).
+      Znth start (Znth pending_left right_table_after inhabitant) 0 = inf).
   {
     intros pending_left Hpending_left.
-    unfold right_table, right_row.
+    unfold right_table_after, right_row.
     destruct (Z.eq_dec pending_left left) as [Heq | Hneq].
     - subst pending_left.
       rewrite Znth_replace_Znth_Same by exact Hleft_index.
@@ -3712,38 +4998,119 @@ Proof.
         (try rewrite Htable_length; try lia; exact Hneq).
       apply LegacyPreH45; exact Hpending_left.
   }
-  Exists right_table left_table_2 prefix_l_2.
+  Exists prefix_l left_table right_table_after.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    replace ((&("dp_r")) + (left * n_pre + right) * sizeof (INT))
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+    replace ((&("dp_r")) + (left * n + right) * sizeof (INT))
       with
-      ((&("dp_r")) + left * n_pre * sizeof (INT) + right * sizeof (INT))
+      ((&("dp_r")) + left * n * sizeof (INT) + right * sizeof (INT))
       by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-        ((&("dp_r")) + left * n_pre * sizeof (INT)) right n_pre best
-        (Znth left right_table_2 __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+        ((&("dp_r")) + left * n * sizeof (INT)) right n best
+        (Znth left right_table inhabitant)).
+    + dump_pre_spatial; (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := 
+  first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in 
+  first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia.
     + fold right_row.
       pose proof
         (IntArray2.missing_i_merge_to_full
-          (&("dp_r")) left n_pre n_pre right_table_2 right_row ltac:(lia))
+          (&("dp_r")) left n n right_table right_row ltac:(lia))
         as Hmerge.
       change
         (IntArray2.ElemArray.full
-          (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre right_row)
+          (IntArray2.row_addr (&("dp_r")) n left) n right_row)
         with
         (IntArray.full
-          ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre right_row)
+          ((&("dp_r")) + left * n * sizeof (INT)) n right_row)
         in Hmerge.
       sep_apply_l_atomic Hmerge.
-      fold right_table.
+      fold right_table_after.
       cancel.
   - split_pures.
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal].
+    all: dump_pre_spatial; (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := 
+  first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in 
+  first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])].
     all: try assumption; try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+all: try solve [(
+  repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
 
 Lemma proof_of_solve_entail_wit_23_3 : solve_entail_wit_23_3.
 Proof.
@@ -3772,11 +5139,33 @@ Proof.
   all: pose proof PreH44 as LegacyPreH46.
   all: pose proof PreH46 as LegacyPreH48.
 
-  all: street_pack.
-  all: assert (Hrange_PreH37 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH39 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH40 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); lia).
-  all: street_public_goal.
+  all: repeat match goal with
+  | HP : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact HP]); clear HP; rename F into HP
+  | HR : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?st ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n st k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n st k l ltac:(lia) ltac:(apply (proj2 (streetlight_shape_Forall lt n)); split; assumption) ltac:(apply (proj2 (streetlight_shape_Forall rt n)); split; assumption))); exact HR); clear HR; rename F into HR
+  end.
+  all: assert (Hrange_PreH37 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH37 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH38 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH39 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH40 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH41 z ltac:(lia)); lia).
+  all: assert (Hrange_PreH40 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n)) -> ((0 <= (Znth k_8 prefix_l 0)) /\ ((Znth k_8 prefix_l 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH42 z ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) LegacyPreH43 z ltac:(lia)); lia).
+  all: (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end).
 
   
   pose proof LegacyPreH48 as Hready_shape.
@@ -3791,23 +5180,23 @@ Proof.
   unfold StreetlightTableShape in Hleft_shape, Hright_shape.
   destruct Hleft_shape as [Hleft_table_length Hleft_row_length].
   destruct Hright_shape as [Hright_table_length Hright_row_length].
-  assert (Hleft_index_left : 0 <= left < Zlength left_table_2) by
+  assert (Hleft_index_left : 0 <= left < Zlength left_table) by
     (rewrite Hleft_table_length; lia).
-  assert (Hleft_index_right : 0 <= left < Zlength right_table_2) by
+  assert (Hleft_index_right : 0 <= left < Zlength right_table) by
     (rewrite Hright_table_length; lia).
   assert (Hright_index :
-    0 <= right < Zlength (Znth left right_table_2 __default__List_Z)).
+    0 <= right < Zlength (Znth left right_table inhabitant)).
   {
-    rewrite (Znth_indep right_table_2 left __default__List_Z (@nil Z)
+    rewrite (Znth_indep right_table left inhabitant (@nil Z)
                Hleft_index_right).
     rewrite Hright_row_length by lia.
     lia.
   }
   pose proof
-    (Znth_indep left_table_2 left __default__List_Z (@nil Z)
+    (Znth_indep left_table left inhabitant (@nil Z)
        Hleft_index_left) as Hleft_default.
   pose proof
-    (Znth_indep right_table_2 left __default__List_Z (@nil Z)
+    (Znth_indep right_table left inhabitant (@nil Z)
        Hleft_index_right) as Hright_default.
   pose proof LegacyPreH46 as Hprefix_progress.
   unfold StreetlightPrefixProgressFacts in Hprefix_progress.
@@ -3816,11 +5205,11 @@ Proof.
   {
     rewrite LegacyPreH3.
     rewrite Hprefix_value by lia.
-    rewrite (sublist_self power_l n_pre) by lia.
+    rewrite (sublist_self power_l n) by lia.
     reflexivity.
   }
   assert (Hinterval_sum :
-    Znth right prefix_l_2 0 - Znth left prefix_l_2 0 =
+    Znth right prefix_l 0 - Znth left prefix_l 0 =
       sum (sublist left right power_l)).
   {
     rewrite Hprefix_value by lia.
@@ -3837,7 +5226,7 @@ Proof.
   {
     eapply
       (streetlight_close_endpoint_right__right_close_c
-         pos_l power_l left_table_2 right_table_2 n_pre start len left right
+         pos_l power_l left_table right_table n start len left right
          inf remain best).
     - exact LegacyPreH1.
     - exact LegacyPreH5.
@@ -3858,16 +5247,16 @@ Proof.
     - rewrite <- Hright_default. exact LegacyPreH28.
     - exact LegacyPreH48.
   }
-  set (right_table :=
+  set (right_table_after :=
     replace_Znth left
       (replace_Znth right best
-         (Znth left right_table_2 __default__List_Z))
-      right_table_2).
+         (Znth left right_table inhabitant))
+      right_table).
   assert (Hnext :
     StreetlightLeftProgressFacts
-      pos_l power_l left_table_2 right_table n_pre start len (left + 1)).
+      pos_l power_l left_table right_table_after n start len (left + 1)).
   {
-    unfold right_table.
+    unfold right_table_after.
     rewrite Hright_default.
     eapply streetlight_close_interval_right__right_close_c;
       eauto; lia.
@@ -3875,10 +5264,10 @@ Proof.
   assert (Hpending_left :
     forall pending_left,
       0 <= pending_left <= start - len + 1 ->
-      Znth start (Znth pending_left right_table __default__List_Z) 0 = inf).
+      Znth start (Znth pending_left right_table_after inhabitant) 0 = inf).
   {
     intros pending_left Hpending.
-    unfold right_table.
+    unfold right_table_after.
     destruct (Z.eq_dec pending_left left) as [Hsame | Hdiff].
     - subst pending_left.
       rewrite Znth_replace_Znth_Same by exact Hleft_index_right.
@@ -3889,123 +5278,189 @@ Proof.
         (try rewrite Hright_table_length; try lia; exact Hdiff).
       apply LegacyPreH45. exact Hpending.
   }
-  Exists right_table left_table_2 prefix_l_2.
+  Exists prefix_l left_table right_table_after.
   split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    replace ((&("dp_r")) + (left * n_pre + right) * sizeof (INT))
-      with ((&("dp_r")) + left * n_pre * sizeof (INT) + right * sizeof (INT))
+  - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
+    replace ((&("dp_r")) + (left * n + right) * sizeof (INT))
+      with ((&("dp_r")) + left * n * sizeof (INT) + right * sizeof (INT))
       by (rewrite sizeof_int; lia).
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
-         ((&("dp_r")) + left * n_pre * sizeof (INT)) right n_pre best
-         (Znth left right_table_2 __default__List_Z)).
-    + dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; lia.
+         ((&("dp_r")) + left * n * sizeof (INT)) right n best
+         (Znth left right_table inhabitant)).
+    + dump_pre_spatial; (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := 
+  first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in 
+  first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; lia.
     + pose proof
         (IntArray2.missing_i_merge_to_full
-           (&("dp_r")) left n_pre n_pre right_table_2
+           (&("dp_r")) left n n right_table
            (replace_Znth right best
-              (Znth left right_table_2 __default__List_Z))
+              (Znth left right_table inhabitant))
            ltac:(lia)) as Hmerge.
       change
         (IntArray2.ElemArray.full
-           (IntArray2.row_addr (&("dp_r")) n_pre left) n_pre
+           (IntArray2.row_addr (&("dp_r")) n left) n
            (replace_Znth right best
-              (Znth left right_table_2 __default__List_Z)))
+              (Znth left right_table inhabitant)))
         with
-        (IntArray.full ((&("dp_r")) + left * n_pre * sizeof (INT)) n_pre
+        (IntArray.full ((&("dp_r")) + left * n * sizeof (INT)) n
            (replace_Znth right best
-              (Znth left right_table_2 __default__List_Z)))
+              (Znth left right_table inhabitant)))
         in Hmerge.
       sep_apply_l_atomic Hmerge.
-      unfold right_table.
+      unfold right_table_after.
       cancel.
   - split_pures.
-    all: dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try assumption; try lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+    all: dump_pre_spatial; (
+  try match goal with
+  | |- StreetlightPrefixProgress _ _ _ => apply streetlight_prefix_public
+  | |- StreetlightInfRows _ _ _ => apply streetlight_inf_rows_public; [lia |]
+  | |- StreetlightInfProgress _ _ _ _ => apply streetlight_inf_progress_public; [lia |lia|]
+  | |- StreetlightLengthsDone _ _ _ _ _ _ _ => apply streetlight_lengths_public; [lia |]
+  | |- StreetlightLeftProgress _ _ _ _ _ _ _ _ => apply streetlight_left_public; [lia |]
+  | |- StreetlightLeftEndpointReady _ _ _ _ _ _ _ _ => apply streetlight_ready_public; [lia |]
+  | |- StreetlightFinalCandidates ?p ?w ?lt ?rt ?s ?a ?b => apply (proj1 (streetlight_final_equiv p w lt rt s a b ltac:(lia)))
+  | |- StreetlightTourMinimumEnergy ?p ?w ?s ?a =>
+      apply (streetlight_interval_minimum_is_global p w s a);
+      [lia | lia |
+       intros k Hk; match goal with
+       | H : forall j : Z, _ -> Znth j p 0 < Znth (j + 1) p 0 |- _ => apply H; lia
+       end |
+       assumption | assumption |]
+  end); try solve [(let rec street_shape_term t n := 
+  first [assumption |
+    apply (proj2 (streetlight_shape_Forall t n)); split; assumption |
+    match t with
+    | replace_Znth ?r (replace_Znth ?c ?v (Znth ?r ?old ?d)) ?old =>
+      apply (streetlight_shape_update old n r c v d); [street_shape_term old n | lia]
+    end |
+    match goal with
+    | H : StreetlightInfRowsFacts t n _ |- _ => exact (proj1 H)
+    | H : StreetlightInfProgressFacts t n _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLengthsDoneFacts _ _ t _ n _ _ |- _ => exact (proj1 H)
+    | H : StreetlightLengthsDoneFacts _ _ _ t n _ _ |- _ => exact (proj1 (proj2 H))
+    | H : StreetlightLeftProgressFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 H))
+    | H : StreetlightLeftProgressFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ t _ n _ _ _ |- _ => exact (proj1 (proj1 (proj1 H)))
+    | H : StreetlightLeftEndpointReadyFacts _ _ _ t n _ _ _ |- _ => exact (proj1 (proj2 (proj1 (proj1 H))))
+    end] in 
+  first [assumption |
+    match goal with
+    | |- Forall (eq ?n) (map StreetlightRowLength ?t) =>
+      apply (proj2 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n)))
+    | |- Zlength ?t = ?n =>
+      first [apply (proj1 (proj1 (streetlight_shape_Forall t n) ltac:(street_shape_term t n))) |
+        rewrite !Zlength_app, !Zlength_cons, ?Zlength_nil, ?Zlength_replace_Znth; lia]
+    end])]; try assumption; try lia.
+all: try solve [(
+  repeat first [progress (rewrite Z.max_l by lia) | progress (rewrite Z.max_r by lia) |
+                progress (rewrite Z.min_l by lia) | progress (rewrite Z.min_r by lia)]; lia)]. Qed.
+
+Lemma proof_of_solve_entail_wit_23_4_split_goal_1 : solve_entail_wit_23_4_split_goal_1.
+Proof.
+ LLM_pre_process ltac:(lia || int_auto).
+ repeat match goal with
+  | HP : StreetlightPrefixProgress ?w ?p ?d |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightPrefixProgressFacts w p d) by (split; [lia | exact HP]); clear HP; rename F into HP
+  | HR : StreetlightLeftEndpointReady ?p ?w ?lt ?rt ?n ?st ?k ?l |- _ =>
+    let F := fresh "HF" in assert (F : StreetlightLeftEndpointReadyFacts p w lt rt n st k l) by
+      (apply (proj2 (streetlight_ready_equiv p w lt rt n st k l ltac:(lia) ltac:(apply (proj2 (streetlight_shape_Forall lt n)); split; assumption) ltac:(apply (proj2 (streetlight_shape_Forall rt n)); split; assumption))); exact HR); clear HR; rename F into HR
+  end.
+ rewrite <- PreH3.
+ apply streetlight_left_public; [lia |].
+ eapply (streetlight_close_interval_right__right_close_d pos_l power_l left_table right_table inhabitant n start len left right inf); eauto.
+Qed.
+
+Lemma proof_of_solve_entail_wit_23_4_split_goal_2 : solve_entail_wit_23_4_split_goal_2.
+Proof.
+ LLM_pre_process ltac:(lia || int_auto).
+ all: rewrite PreH20; apply Z.le_max_l.
+Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_23_4 : solve_entail_wit_23_4.
 Proof.
-
-  LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH1 as LegacyPreH1.
-  all: pose proof PreH2 as LegacyPreH2.
-  all: pose proof PreH11 as LegacyPreH11.
-  all: pose proof PreH13 as LegacyPreH13.
-  all: pose proof PreH14 as LegacyPreH14.
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH26 as LegacyPreH28.
-  all: pose proof PreH27 as LegacyPreH29.
-  all: pose proof PreH29 as LegacyPreH31.
-  all: pose proof PreH30 as LegacyPreH32.
-  all: pose proof PreH31 as LegacyPreH33.
-  all: pose proof PreH32 as LegacyPreH34.
-  all: pose proof PreH36 as LegacyPreH38.
-  all: pose proof PreH39 as LegacyPreH41.
-
-  all: street_pack.
-  all: assert (Hrange_PreH28 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH28 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH29 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH30 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH31 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH32 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH31 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH33 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH34 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  pose proof
-    (streetlight_close_interval_right__right_close_d
-      pos_l power_l left_table_2 right_table_2 __default__List_Z
-      n_pre start len left right inf LegacyPreH2 LegacyPreH11 LegacyPreH13 LegacyPreH14 LegacyPreH15
-      LegacyPreH16 LegacyPreH1 LegacyPreH17 LegacyPreH38 LegacyPreH41)
-    as Hprogress.
-  
-  Exists right_table_2 left_table_2 prefix_l_2.
-  split_pure_spatial.
-  - try cancel (IntArray.undef_seg (&("pre")) (n_pre+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n_pre*n_pre) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n_pre*n_pre) 2500).
-    scratch_cancel.
-  - split_pures; dump_pre_spatial; street_public_goal; try solve [street_shape_goal]; try lia; try assumption.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_23_4_split_goal_1.
+  - Goal_apply proof_of_solve_entail_wit_23_4_split_goal_2.
+Qed.
 
 Lemma proof_of_solve_entail_wit_24_split_goal_1 : solve_entail_wit_24_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH3 as LegacyPreH3.
-  all: pose proof PreH23 as LegacyPreH25.
-  all: pose proof PreH24 as LegacyPreH26.
-  all: pose proof PreH26 as LegacyPreH28.
-  all: pose proof PreH27 as LegacyPreH29.
-  all: pose proof PreH28 as LegacyPreH30.
-  all: pose proof PreH29 as LegacyPreH31.
-  all: pose proof PreH34 as LegacyPreH36.
-
-  all: street_pack.
-  all: assert (Hrange_PreH25 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < n_pre)) -> ((0 <= (Znth k_5 pos_l 0)) /\ ((Znth k_5 pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH25 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH26 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH27 : forall (k_7: Z) , (((0 <= k_7) /\ (k_7 < n_pre)) -> ((1 <= (Znth k_7 power_l 0)) /\ ((Znth k_7 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH28 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH29 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH28 : forall (k_8: Z) , (((0 <= k_8) /\ (k_8 <= n_pre)) -> ((0 <= (Znth k_8 prefix_l_2 0)) /\ ((Znth k_8 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH30 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH31 z ltac:(lia)); lia).
-  all: street_public_goal.
-
-  rewrite <- LegacyPreH3.
+  assert (Hl : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; auto. }
+  assert (Hr : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; auto. }
+  apply (proj1 (streetlight_lengths_equiv pos_l power_l left_table right_table n (c - 1) (len + 1) ltac:(lia) Hl Hr)).
+  rewrite <- PreH3.
   eapply streetlight_lengths_done_succ__length_close_b.
-  - exact LegacyPreH36.
-  - intros query_left Hquery_left Hquery_right Hquery_contains.
-    lia.
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+  - apply (proj2 (streetlight_left_equiv pos_l power_l left_table right_table n start len left ltac:(lia) Hl Hr)); exact PreH34.
+  - intros query_left Hquery_left Hquery_right Hquery_contains. lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_24_split_goal_2 : solve_entail_wit_24_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply PreH31; lia. Qed.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply PreH31; lia.
+Qed.
 
 Lemma proof_of_solve_entail_wit_24_split_goal_3 : solve_entail_wit_24_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply PreH30; lia. Qed.
-
-Lemma proof_of_solve_entail_wit_24_split_goal_4 : solve_entail_wit_24_split_goal_4.
-Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  apply PreH30; lia.
 Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solve_entail_wit_24 : solve_entail_wit_24.
 Proof.
@@ -4013,36 +5468,26 @@ Proof.
   - Goal_apply proof_of_solve_entail_wit_24_split_goal_1.
   - Goal_apply proof_of_solve_entail_wit_24_split_goal_2.
   - Goal_apply proof_of_solve_entail_wit_24_split_goal_3.
-  - Goal_apply proof_of_solve_entail_wit_24_split_goal_4.
 Qed.
 
 Lemma proof_of_solve_entail_wit_25 : solve_entail_wit_25.
 Proof.
-
   LLM_pre_process ltac:(lia || int_auto).
-  all: pose proof PreH15 as LegacyPreH15.
-  all: pose proof PreH16 as LegacyPreH16.
-  all: pose proof PreH17 as LegacyPreH17.
-  all: pose proof PreH18 as LegacyPreH18.
-  all: pose proof PreH19 as LegacyPreH19.
-  all: pose proof PreH20 as LegacyPreH20.
-  all: pose proof PreH21 as LegacyPreH21.
-  all: pose proof PreH22 as LegacyPreH22.
-  all: pose proof PreH23 as LegacyPreH23.
-  all: pose proof PreH26 as LegacyPreH26.
-  all: pose proof PreH28 as LegacyPreH28.
-
-  all: street_pack.
-  all: assert (Hrange_PreH17 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k pos_l 0)) /\ ((Znth k pos_l 0) <= 8000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH17 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH18 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH19 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((1 <= (Znth k_3 power_l 0)) /\ ((Znth k_3 power_l 0) <= 100)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH20 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH21 z ltac:(lia)); lia).
-  all: assert (Hrange_PreH20 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 <= n_pre)) -> ((0 <= (Znth k_4 prefix_l_2 0)) /\ ((Znth k_4 prefix_l_2 0) <= 5000)))) by (intros z Hz; pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH22 z ltac:(lia)); pose proof (proj1 (Forall_Znth _ 0 _) LegacyPreH23 z ltac:(lia)); lia).
-  all: street_public_goal.
-
+  assert (Hl : StreetlightTableShape left_table n).
+  { apply streetlight_shape_Forall; auto. }
+  assert (Hr : StreetlightTableShape right_table n).
+  { apply streetlight_shape_Forall; auto. }
+  pose proof (proj2 (streetlight_prefix_equiv _ _ _) (conj PreH27 PreH26)) as LegacyPreH26.
+  pose proof (proj2 (streetlight_lengths_equiv pos_l power_l left_table right_table n start len ltac:(lia) Hl Hr) PreH28) as LegacyPreH28.
+  assert (Hrange_PreH17 : forall i, 0 <= i < n -> 0 <= Znth i pos_l 0 <= 8000).
+  { intros i Hi; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH17 i ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH18 i ltac:(lia)); lia. }
+  assert (Hrange_PreH19 : forall i, 0 <= i < n -> 1 <= Znth i power_l 0 <= 100).
+  { intros i Hi; pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH20 i ltac:(lia)); pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH21 i ltac:(lia)); lia. }
   assert (Hpower_sum : sum power_l <= 5000).
   { unfold StreetlightPrefixProgressFacts in LegacyPreH26.
     destruct LegacyPreH26 as [Hprefix_length Hprefix_values].
-    specialize (Hprefix_values n_pre ltac:(lia)).
-    rewrite (sublist_self power_l n_pre ltac:(lia)) in Hprefix_values.
+    specialize (Hprefix_values n ltac:(lia)).
+    rewrite (sublist_self power_l n ltac:(lia)) in Hprefix_values.
     lia. }
   unfold StreetlightLengthsDoneFacts in LegacyPreH28.
   destruct LegacyPreH28 as [Hleft_shape [Hright_shape Hlengths_done]].
@@ -4050,81 +5495,82 @@ Proof.
   destruct Hleft_shape as [Hleft_table_length Hleft_row_lengths].
   destruct Hright_shape as [Hright_table_length Hright_row_lengths].
   pose proof
-    (Hlengths_done n_pre 0 (n_pre - 1)
+    (Hlengths_done n 0 (n - 1)
       ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia))
     as Hfull_interval.
   unfold StreetlightIntervalCorrectFacts in Hfull_interval.
   destruct Hfull_interval as [Hleft_entry Hright_entry].
   assert (Hleft_default :
-    Znth 0 left_table __default__List_Z = Znth 0 left_table nil).
+    Znth 0 left_table inhabitant = Znth 0 left_table nil).
   { apply Znth_indep.
     lia. }
   assert (Hright_default :
-    Znth 0 right_table __default__List_Z = Znth 0 right_table nil).
+    Znth 0 right_table inhabitant = Znth 0 right_table nil).
   { apply Znth_indep.
     lia. }
   rewrite <- Hleft_default in Hleft_entry.
   rewrite <- Hright_default in Hright_entry.
   pose proof
     (streetlight_final_candidates_cases__final_state
-      pos_l power_l left_table right_table n_pre start
-      (Znth (n_pre - 1) (Znth 0 left_table __default__List_Z) 0)
-      (Znth (n_pre - 1) (Znth 0 right_table __default__List_Z) 0)
-      LegacyPreH15 LegacyPreH16 ltac:(lia) ltac:(lia)
-      Hrange_PreH17 LegacyPreH19 Hrange_PreH19 Hpower_sum Hleft_entry Hright_entry)
+      pos_l power_l left_table right_table n start
+      (Znth (n - 1) (Znth 0 left_table inhabitant) 0)
+      (Znth (n - 1) (Znth 0 right_table inhabitant) 0)
+      PreH15 PreH16 ltac:(lia) ltac:(lia)
+      Hrange_PreH17 PreH19 Hrange_PreH19 Hpower_sum Hleft_entry Hright_entry)
     as [Hfinal_candidates Hfinal_case].
+  apply (proj1 (streetlight_final_equiv pos_l power_l left_table right_table start _ _ ltac:(lia))) in Hfinal_candidates.
   replace
-    ((&("dp_r")) + (0 * n_pre + (n_pre - 1)) * sizeof(INT))
+    ((&("dp_r")) + (0 * n + (n - 1)) * sizeof(INT))
     with
-    (((&("dp_r")) + 0 * n_pre * sizeof(INT)) +
-      (n_pre - 1) * sizeof(INT)) by ring.
+    (((&("dp_r")) + 0 * n * sizeof(INT)) +
+      (n - 1) * sizeof(INT)) by ring.
   sep_apply_l_atomic
     (IntArray.missing_i_merge_to_full
-      ((&("dp_r")) + 0 * n_pre * sizeof(INT)) (n_pre - 1) n_pre
-      (Znth (n_pre - 1) (Znth 0 right_table __default__List_Z) 0)
-      (Znth 0 right_table __default__List_Z) ltac:(lia)).
+      ((&("dp_r")) + 0 * n * sizeof(INT)) (n - 1) n
+      (Znth (n - 1) (Znth 0 right_table inhabitant) 0)
+      (Znth 0 right_table inhabitant) ltac:(lia)).
   rewrite replace_Znth_Znth.
   match goal with
   | |- IntArray.full _ _ _ ** ?R |-- ?Q =>
       change
-        (IntArray2.ElemArray.full (IntArray2.row_addr (&("dp_r")) n_pre 0)
-          n_pre (Znth 0 right_table __default__List_Z) ** R |-- Q)
+        (IntArray2.ElemArray.full (IntArray2.row_addr (&("dp_r")) n 0)
+          n (Znth 0 right_table inhabitant) ** R |-- Q)
   end.
   sep_apply_l_atomic
     (IntArray2.missing_i_merge_to_full
-      (&("dp_r")) 0 n_pre n_pre right_table
-      (Znth 0 right_table __default__List_Z) ltac:(lia)).
+      (&("dp_r")) 0 n n right_table
+      (Znth 0 right_table inhabitant) ltac:(lia)).
   rewrite replace_Znth_Znth.
   replace
-    ((&("dp_l")) + (0 * n_pre + (n_pre - 1)) * sizeof(INT))
+    ((&("dp_l")) + (0 * n + (n - 1)) * sizeof(INT))
     with
-    (((&("dp_l")) + 0 * n_pre * sizeof(INT)) +
-      (n_pre - 1) * sizeof(INT)) by ring.
+    (((&("dp_l")) + 0 * n * sizeof(INT)) +
+      (n - 1) * sizeof(INT)) by ring.
   sep_apply_l_atomic
     (IntArray.missing_i_merge_to_full
-      ((&("dp_l")) + 0 * n_pre * sizeof(INT)) (n_pre - 1) n_pre
-      (Znth (n_pre - 1) (Znth 0 left_table __default__List_Z) 0)
-      (Znth 0 left_table __default__List_Z) ltac:(lia)).
+      ((&("dp_l")) + 0 * n * sizeof(INT)) (n - 1) n
+      (Znth (n - 1) (Znth 0 left_table inhabitant) 0)
+      (Znth 0 left_table inhabitant) ltac:(lia)).
   rewrite replace_Znth_Znth.
   match goal with
   | |- IntArray.full _ _ _ ** ?R |-- ?Q =>
       change
-        (IntArray2.ElemArray.full (IntArray2.row_addr (&("dp_l")) n_pre 0)
-          n_pre (Znth 0 left_table __default__List_Z) ** R |-- Q)
+        (IntArray2.ElemArray.full (IntArray2.row_addr (&("dp_l")) n 0)
+          n (Znth 0 left_table inhabitant) ** R |-- Q)
   end.
   sep_apply_l_atomic
     (IntArray2.missing_i_merge_to_full
-      (&("dp_l")) 0 n_pre n_pre left_table
-      (Znth 0 left_table __default__List_Z) ltac:(lia)).
+      (&("dp_l")) 0 n n left_table
+      (Znth 0 left_table inhabitant) ltac:(lia)).
   rewrite replace_Znth_Znth.
-  Ltac finish_final_case
+  Ltac finish_final_case__length_final_state
       right_table_arg left_table_arg prefix_arg
       pos_addr_arg n_arg positions_arg
       power_addr_arg powers_arg prefix_addr_arg
       left_addr_arg right_addr_arg :=
-    Exists right_table_arg;
-    Exists left_table_arg;
     Exists prefix_arg;
+    Exists left_table_arg;
+    Exists right_table_arg;
     split_pure_spatial;
     [ cancel (IntArray.full pos_addr_arg n_arg positions_arg);
       cancel (IntArray.full power_addr_arg n_arg powers_arg);
@@ -4135,15 +5581,15 @@ Proof.
       cancel (IntArray.undef_seg left_addr_arg (n_arg * n_arg) 2500);
       cancel (IntArray.undef_seg right_addr_arg (n_arg * n_arg) 2500)
     | split_pures;
-      dump_pre_spatial; street_public_goal; try solve [street_shape_goal];
+      dump_pre_spatial; 
       first [assumption | lia] ].
-  Ltac choose_final_case
+  Ltac choose_final_case__length_final_state
       right_table_arg left_table_arg prefix_arg
       pos_addr_arg n_arg positions_arg
       power_addr_arg powers_arg prefix_addr_arg
       left_addr_arg right_addr_arg :=
     let rec choose := first
-      [ solve [finish_final_case right_table_arg left_table_arg prefix_arg
+      [ solve [finish_final_case__length_final_state right_table_arg left_table_arg prefix_arg
           pos_addr_arg n_arg positions_arg power_addr_arg powers_arg prefix_addr_arg
           left_addr_arg right_addr_arg]
       | solve [Left; choose]
@@ -4152,153 +5598,423 @@ Proof.
     [Hcase | [Hcase | [Hcase | Hcase]]].
   - destruct Hcase as
       [Hright_inf [Hleft_nonnegative [Hleft_bounded Hleft_finite]]].
-    choose_final_case
-      right_table left_table prefix_l_2
-      pos_pre n_pre pos_l power_pre power_l (&("pre")) (&("dp_l")) (&("dp_r")).
+    choose_final_case__length_final_state
+      right_table left_table prefix_l
+      pos n pos_l power power_l (&("pre")) (&("dp_l")) (&("dp_r")).
   - destruct Hcase as
       [Hleft_nonnegative
         [Hleft_bounded
           [Hright_nonnegative [Hright_bounded Hright_finite]]]].
-    choose_final_case
-      right_table left_table prefix_l_2
-      pos_pre n_pre pos_l power_pre power_l (&("pre")) (&("dp_l")) (&("dp_r")).
+    choose_final_case__length_final_state
+      right_table left_table prefix_l
+      pos n pos_l power power_l (&("pre")) (&("dp_l")) (&("dp_r")).
   - destruct Hcase as
       [Hleft_nonnegative
         [Hleft_bounded
           [Hright_nonnegative [Hright_bounded Hleft_finite]]]].
-    choose_final_case
-      right_table left_table prefix_l_2
-      pos_pre n_pre pos_l power_pre power_l (&("pre")) (&("dp_l")) (&("dp_r")).
+    choose_final_case__length_final_state
+      right_table left_table prefix_l
+      pos n pos_l power power_l (&("pre")) (&("dp_l")) (&("dp_r")).
   - destruct Hcase as
       [Hleft_inf [Hright_nonnegative [Hright_bounded Hright_finite]]].
-    choose_final_case
-      right_table left_table prefix_l_2
-      pos_pre n_pre pos_l power_pre power_l (&("pre")) (&("dp_l")) (&("dp_r")).
-all: try (lazymatch goal with |- _ |-- ?R => lazymatch R with context [IntArray.undef_seg _ _ _] => scratch_cancel end end).
-all: try solve [street_extrema_solve]. Qed.
+    choose_final_case__length_final_state
+      right_table left_table prefix_l
+      pos n pos_l power power_l (&("pre")) (&("dp_l")) (&("dp_r")).
+Qed.
+
+Lemma proof_of_solve_entail_wit_26_1_split_goal_1 : solve_entail_wit_26_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj2 (streetlight_final_equiv pos_l power_l left_table right_table start ans_l ans_r ltac:(lia)) ltac:(assumption)) as Hfinal.
+  destruct Hfinal as [_ [_ Hmin]].
+  rewrite Z.min_l in Hmin by lia.
+  rewrite <- PreH3.
+  eapply streetlight_interval_minimum_is_global; eauto; try lia.
+  intros k Hk. match goal with Hs : forall k : Z, _ |- _ => apply Hs; lia end.
+Qed.
+
+Lemma proof_of_solve_entail_wit_26_1_split_goal_spatial : solve_entail_wit_26_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
+    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
+    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
+  { induction k as [|k IH]; intros x lo hi m Hm.
+    - cbn [store_undef_array_rec Z.of_nat].
+      rewrite Z.mul_0_l, IntArray.undef_full_empty.
+      Intros_p Heq. cancel.
+    - cbn [store_undef_array_rec].
+      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
+      unfold IntArray2.undef_row_store, IntArray2.row_addr.
+      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
+        IntArray.undef_full (x + lo*m*4) m |--
+        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
+      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
+      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
+      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
+      change (sizeof(INT)) with 4.
+      cancel (IntArray.undef_full (x+lo*m*4) m).
+      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
+  }
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
+  unfold IntArray2.undef_full, store_undef_array.
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
+  rewrite Z2Nat.id by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_r")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("pre")) 0 (n+1) 51 ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_l")) 0 (n*n) 2500 ltac:(nia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_r")) 0 (n*n) 2500 ltac:(nia)).
+  replace (51-0) with 51 by lia.
+  replace (2500-0) with 2500 by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  set (prefix_buffer := IntArray.undef_full (&("pre")) 51).
+  set (left_buffer := IntArray.undef_full (&("dp_l")) 2500).
+  set (right_buffer := IntArray.undef_full (&("dp_r")) 2500).
+  clearbody prefix_buffer left_buffer right_buffer.
+  repeat cancel.
+Qed.
 
 Lemma proof_of_solve_entail_wit_26_1 : solve_entail_wit_26_1.
 Proof.
-  unfold solve_entail_wit_26_1; left; intros.
-  street_pack.
-  assert (Hresult : StreetlightTourMinimumEnergy pos_l power_l (c_pre-1) ans_l).
-  { street_public_goal.
-    match goal with H : StreetlightFinalCandidatesFacts _ _ _ _ _ _ _ |- _ =>
-      destruct H as [_ [_ Hminimum]] end.
-    lazymatch type of Hminimum with
-    | StreetlightMinimumEnergyFacts ?p ?w ?s (Z.min ?a ?b) =>
-      replace (c_pre-1) with s by lia;
-      replace ans_l with (Z.min a b) by lia;
-      exact Hminimum
-    end. }
-  street_resource_apply (scratch_full_tail_undef (&("pre")) (n_pre+1) 51 prefix_l ltac:(lia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_l")) n_pre 2500 left_table ltac:(lia) ltac:(nia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_r")) n_pre 2500 right_table ltac:(lia) ltac:(nia)).
-  entailer!.
-all: try scratch_cancel.
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_26_1_split_goal_spatial.
+  - Goal_apply proof_of_solve_entail_wit_26_1_split_goal_1.
+Qed.
+
+Lemma proof_of_solve_entail_wit_26_2_split_goal_1 : solve_entail_wit_26_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj2 (streetlight_final_equiv pos_l power_l left_table right_table start ans_l ans_r ltac:(lia)) ltac:(assumption)) as Hfinal.
+  destruct Hfinal as [_ [_ Hmin]].
+  rewrite Z.min_l in Hmin by lia.
+  rewrite <- PreH3.
+  eapply streetlight_interval_minimum_is_global; eauto; try lia.
+  intros k Hk. match goal with Hs : forall k : Z, _ |- _ => apply Hs; lia end.
+Qed.
+
+Lemma proof_of_solve_entail_wit_26_2_split_goal_spatial : solve_entail_wit_26_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
+    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
+    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
+  { induction k as [|k IH]; intros x lo hi m Hm.
+    - cbn [store_undef_array_rec Z.of_nat].
+      rewrite Z.mul_0_l, IntArray.undef_full_empty.
+      Intros_p Heq. cancel.
+    - cbn [store_undef_array_rec].
+      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
+      unfold IntArray2.undef_row_store, IntArray2.row_addr.
+      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
+        IntArray.undef_full (x + lo*m*4) m |--
+        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
+      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
+      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
+      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
+      change (sizeof(INT)) with 4.
+      cancel (IntArray.undef_full (x+lo*m*4) m).
+      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
+  }
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
+  unfold IntArray2.undef_full, store_undef_array.
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
+  rewrite Z2Nat.id by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_r")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("pre")) 0 (n+1) 51 ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_l")) 0 (n*n) 2500 ltac:(nia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_r")) 0 (n*n) 2500 ltac:(nia)).
+  replace (51-0) with 51 by lia.
+  replace (2500-0) with 2500 by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  set (prefix_buffer := IntArray.undef_full (&("pre")) 51).
+  set (left_buffer := IntArray.undef_full (&("dp_l")) 2500).
+  set (right_buffer := IntArray.undef_full (&("dp_r")) 2500).
+  clearbody prefix_buffer left_buffer right_buffer.
+  repeat cancel.
+Qed.
 
 Lemma proof_of_solve_entail_wit_26_2 : solve_entail_wit_26_2.
 Proof.
-  unfold solve_entail_wit_26_2; left; intros.
-  street_pack.
-  assert (Hresult : StreetlightTourMinimumEnergy pos_l power_l (c_pre-1) ans_l).
-  { street_public_goal.
-    match goal with H : StreetlightFinalCandidatesFacts _ _ _ _ _ _ _ |- _ =>
-      destruct H as [_ [_ Hminimum]] end.
-    lazymatch type of Hminimum with
-    | StreetlightMinimumEnergyFacts ?p ?w ?s (Z.min ?a ?b) =>
-      replace (c_pre-1) with s by lia;
-      replace ans_l with (Z.min a b) by lia;
-      exact Hminimum
-    end. }
-  street_resource_apply (scratch_full_tail_undef (&("pre")) (n_pre+1) 51 prefix_l ltac:(lia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_l")) n_pre 2500 left_table ltac:(lia) ltac:(nia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_r")) n_pre 2500 right_table ltac:(lia) ltac:(nia)).
-  entailer!.
-all: try scratch_cancel.
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_26_2_split_goal_spatial.
+  - Goal_apply proof_of_solve_entail_wit_26_2_split_goal_1.
+Qed.
+
+Lemma proof_of_solve_entail_wit_26_3_split_goal_1 : solve_entail_wit_26_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj2 (streetlight_final_equiv pos_l power_l left_table right_table start ans_l ans_r ltac:(lia)) ltac:(assumption)) as Hfinal.
+  destruct Hfinal as [_ [_ Hmin]].
+  rewrite Z.min_l in Hmin by lia.
+  rewrite <- PreH3.
+  eapply streetlight_interval_minimum_is_global; eauto; try lia.
+  intros k Hk. match goal with Hs : forall k : Z, _ |- _ => apply Hs; lia end.
+Qed.
+
+Lemma proof_of_solve_entail_wit_26_3_split_goal_spatial : solve_entail_wit_26_3_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
+    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
+    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
+  { induction k as [|k IH]; intros x lo hi m Hm.
+    - cbn [store_undef_array_rec Z.of_nat].
+      rewrite Z.mul_0_l, IntArray.undef_full_empty.
+      Intros_p Heq. cancel.
+    - cbn [store_undef_array_rec].
+      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
+      unfold IntArray2.undef_row_store, IntArray2.row_addr.
+      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
+        IntArray.undef_full (x + lo*m*4) m |--
+        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
+      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
+      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
+      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
+      change (sizeof(INT)) with 4.
+      cancel (IntArray.undef_full (x+lo*m*4) m).
+      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
+  }
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
+  unfold IntArray2.undef_full, store_undef_array.
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
+  rewrite Z2Nat.id by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_r")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("pre")) 0 (n+1) 51 ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_l")) 0 (n*n) 2500 ltac:(nia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_r")) 0 (n*n) 2500 ltac:(nia)).
+  replace (51-0) with 51 by lia.
+  replace (2500-0) with 2500 by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  set (prefix_buffer := IntArray.undef_full (&("pre")) 51).
+  set (left_buffer := IntArray.undef_full (&("dp_l")) 2500).
+  set (right_buffer := IntArray.undef_full (&("dp_r")) 2500).
+  clearbody prefix_buffer left_buffer right_buffer.
+  repeat cancel.
+Qed.
 
 Lemma proof_of_solve_entail_wit_26_3 : solve_entail_wit_26_3.
 Proof.
-  unfold solve_entail_wit_26_3; left; intros.
-  street_pack.
-  assert (Hresult : StreetlightTourMinimumEnergy pos_l power_l (c_pre-1) ans_l).
-  { street_public_goal.
-    match goal with H : StreetlightFinalCandidatesFacts _ _ _ _ _ _ _ |- _ =>
-      destruct H as [_ [_ Hminimum]] end.
-    lazymatch type of Hminimum with
-    | StreetlightMinimumEnergyFacts ?p ?w ?s (Z.min ?a ?b) =>
-      replace (c_pre-1) with s by lia;
-      replace ans_l with (Z.min a b) by lia;
-      exact Hminimum
-    end. }
-  street_resource_apply (scratch_full_tail_undef (&("pre")) (n_pre+1) 51 prefix_l ltac:(lia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_l")) n_pre 2500 left_table ltac:(lia) ltac:(nia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_r")) n_pre 2500 right_table ltac:(lia) ltac:(nia)).
-  entailer!.
-all: try scratch_cancel.
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_26_3_split_goal_spatial.
+  - Goal_apply proof_of_solve_entail_wit_26_3_split_goal_1.
+Qed.
+
+Lemma proof_of_solve_entail_wit_27_1_split_goal_1 : solve_entail_wit_27_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj2 (streetlight_final_equiv pos_l power_l left_table right_table start ans_l ans_r ltac:(lia)) ltac:(assumption)) as Hfinal.
+  destruct Hfinal as [_ [_ Hmin]].
+  rewrite Z.min_r in Hmin by lia.
+  rewrite <- PreH3.
+  eapply streetlight_interval_minimum_is_global; eauto; try lia.
+  intros k Hk. match goal with Hs : forall k : Z, _ |- _ => apply Hs; lia end.
+Qed.
+
+Lemma proof_of_solve_entail_wit_27_1_split_goal_spatial : solve_entail_wit_27_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
+    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
+    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
+  { induction k as [|k IH]; intros x lo hi m Hm.
+    - cbn [store_undef_array_rec Z.of_nat].
+      rewrite Z.mul_0_l, IntArray.undef_full_empty.
+      Intros_p Heq. cancel.
+    - cbn [store_undef_array_rec].
+      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
+      unfold IntArray2.undef_row_store, IntArray2.row_addr.
+      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
+        IntArray.undef_full (x + lo*m*4) m |--
+        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
+      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
+      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
+      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
+      change (sizeof(INT)) with 4.
+      cancel (IntArray.undef_full (x+lo*m*4) m).
+      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
+  }
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
+  unfold IntArray2.undef_full, store_undef_array.
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
+  rewrite Z2Nat.id by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_r")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("pre")) 0 (n+1) 51 ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_l")) 0 (n*n) 2500 ltac:(nia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_r")) 0 (n*n) 2500 ltac:(nia)).
+  replace (51-0) with 51 by lia.
+  replace (2500-0) with 2500 by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  set (prefix_buffer := IntArray.undef_full (&("pre")) 51).
+  set (left_buffer := IntArray.undef_full (&("dp_l")) 2500).
+  set (right_buffer := IntArray.undef_full (&("dp_r")) 2500).
+  clearbody prefix_buffer left_buffer right_buffer.
+  repeat cancel.
+Qed.
 
 Lemma proof_of_solve_entail_wit_27_1 : solve_entail_wit_27_1.
 Proof.
-  unfold solve_entail_wit_27_1; left; intros.
-  street_pack.
-  assert (Hresult : StreetlightTourMinimumEnergy pos_l power_l (c_pre-1) ans_r).
-  { street_public_goal.
-    match goal with H : StreetlightFinalCandidatesFacts _ _ _ _ _ _ _ |- _ =>
-      destruct H as [_ [_ Hminimum]] end.
-    lazymatch type of Hminimum with
-    | StreetlightMinimumEnergyFacts ?p ?w ?s (Z.min ?a ?b) =>
-      replace (c_pre-1) with s by lia;
-      replace ans_r with (Z.min a b) by lia;
-      exact Hminimum
-    end. }
-  street_resource_apply (scratch_full_tail_undef (&("pre")) (n_pre+1) 51 prefix_l ltac:(lia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_l")) n_pre 2500 left_table ltac:(lia) ltac:(nia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_r")) n_pre 2500 right_table ltac:(lia) ltac:(nia)).
-  entailer!.
-all: try scratch_cancel.
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_27_1_split_goal_spatial.
+  - Goal_apply proof_of_solve_entail_wit_27_1_split_goal_1.
+Qed.
+
+Lemma proof_of_solve_entail_wit_27_2_split_goal_1 : solve_entail_wit_27_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj2 (streetlight_final_equiv pos_l power_l left_table right_table start ans_l ans_r ltac:(lia)) ltac:(assumption)) as Hfinal.
+  destruct Hfinal as [_ [_ Hmin]].
+  rewrite Z.min_r in Hmin by lia.
+  rewrite <- PreH3.
+  eapply streetlight_interval_minimum_is_global; eauto; try lia.
+  intros k Hk. match goal with Hs : forall k : Z, _ |- _ => apply Hs; lia end.
+Qed.
+
+Lemma proof_of_solve_entail_wit_27_2_split_goal_spatial : solve_entail_wit_27_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
+    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
+    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
+  { induction k as [|k IH]; intros x lo hi m Hm.
+    - cbn [store_undef_array_rec Z.of_nat].
+      rewrite Z.mul_0_l, IntArray.undef_full_empty.
+      Intros_p Heq. cancel.
+    - cbn [store_undef_array_rec].
+      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
+      unfold IntArray2.undef_row_store, IntArray2.row_addr.
+      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
+        IntArray.undef_full (x + lo*m*4) m |--
+        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
+      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
+      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
+      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
+      change (sizeof(INT)) with 4.
+      cancel (IntArray.undef_full (x+lo*m*4) m).
+      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
+  }
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
+  unfold IntArray2.undef_full, store_undef_array.
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
+  rewrite Z2Nat.id by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_r")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("pre")) 0 (n+1) 51 ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_l")) 0 (n*n) 2500 ltac:(nia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_r")) 0 (n*n) 2500 ltac:(nia)).
+  replace (51-0) with 51 by lia.
+  replace (2500-0) with 2500 by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  set (prefix_buffer := IntArray.undef_full (&("pre")) 51).
+  set (left_buffer := IntArray.undef_full (&("dp_l")) 2500).
+  set (right_buffer := IntArray.undef_full (&("dp_r")) 2500).
+  clearbody prefix_buffer left_buffer right_buffer.
+  repeat cancel.
+Qed.
 
 Lemma proof_of_solve_entail_wit_27_2 : solve_entail_wit_27_2.
 Proof.
-  unfold solve_entail_wit_27_2; left; intros.
-  street_pack.
-  assert (Hresult : StreetlightTourMinimumEnergy pos_l power_l (c_pre-1) ans_r).
-  { street_public_goal.
-    match goal with H : StreetlightFinalCandidatesFacts _ _ _ _ _ _ _ |- _ =>
-      destruct H as [_ [_ Hminimum]] end.
-    lazymatch type of Hminimum with
-    | StreetlightMinimumEnergyFacts ?p ?w ?s (Z.min ?a ?b) =>
-      replace (c_pre-1) with s by lia;
-      replace ans_r with (Z.min a b) by lia;
-      exact Hminimum
-    end. }
-  street_resource_apply (scratch_full_tail_undef (&("pre")) (n_pre+1) 51 prefix_l ltac:(lia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_l")) n_pre 2500 left_table ltac:(lia) ltac:(nia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_r")) n_pre 2500 right_table ltac:(lia) ltac:(nia)).
-  entailer!.
-all: try scratch_cancel.
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_27_2_split_goal_spatial.
+  - Goal_apply proof_of_solve_entail_wit_27_2_split_goal_1.
+Qed.
+
+Lemma proof_of_solve_entail_wit_27_3_split_goal_1 : solve_entail_wit_27_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (proj2 (streetlight_final_equiv pos_l power_l left_table right_table start ans_l ans_r ltac:(lia)) ltac:(assumption)) as Hfinal.
+  destruct Hfinal as [_ [_ Hmin]].
+  rewrite Z.min_r in Hmin by lia.
+  rewrite <- PreH3.
+  eapply streetlight_interval_minimum_is_global; eauto; try lia.
+  intros k Hk. match goal with Hs : forall k : Z, _ |- _ => apply Hs; lia end.
+Qed.
+
+Lemma proof_of_solve_entail_wit_27_3_split_goal_spatial : solve_entail_wit_27_3_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
+    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
+    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
+  { induction k as [|k IH]; intros x lo hi m Hm.
+    - cbn [store_undef_array_rec Z.of_nat].
+      rewrite Z.mul_0_l, IntArray.undef_full_empty.
+      Intros_p Heq. cancel.
+    - cbn [store_undef_array_rec].
+      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
+      unfold IntArray2.undef_row_store, IntArray2.row_addr.
+      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
+        IntArray.undef_full (x + lo*m*4) m |--
+        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
+      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
+      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
+      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
+      change (sizeof(INT)) with 4.
+      cancel (IntArray.undef_full (x+lo*m*4) m).
+      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
+  }
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
+  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
+  unfold IntArray2.undef_full, store_undef_array.
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
+  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
+  rewrite Z2Nat.id by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_r")) (n*n)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("pre")) 0 (n+1) 51 ltac:(lia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_l")) 0 (n*n) 2500 ltac:(nia)).
+  sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&("dp_r")) 0 (n*n) 2500 ltac:(nia)).
+  replace (51-0) with 51 by lia.
+  replace (2500-0) with 2500 by lia.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  set (prefix_buffer := IntArray.undef_full (&("pre")) 51).
+  set (left_buffer := IntArray.undef_full (&("dp_l")) 2500).
+  set (right_buffer := IntArray.undef_full (&("dp_r")) 2500).
+  clearbody prefix_buffer left_buffer right_buffer.
+  repeat cancel.
+Qed.
 
 Lemma proof_of_solve_entail_wit_27_3 : solve_entail_wit_27_3.
 Proof.
-  unfold solve_entail_wit_27_3; left; intros.
-  street_pack.
-  assert (Hresult : StreetlightTourMinimumEnergy pos_l power_l (c_pre-1) ans_r).
-  { street_public_goal.
-    match goal with H : StreetlightFinalCandidatesFacts _ _ _ _ _ _ _ |- _ =>
-      destruct H as [_ [_ Hminimum]] end.
-    lazymatch type of Hminimum with
-    | StreetlightMinimumEnergyFacts ?p ?w ?s (Z.min ?a ?b) =>
-      replace (c_pre-1) with s by lia;
-      replace ans_r with (Z.min a b) by lia;
-      exact Hminimum
-    end. }
-  street_resource_apply (scratch_full_tail_undef (&("pre")) (n_pre+1) 51 prefix_l ltac:(lia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_l")) n_pre 2500 left_table ltac:(lia) ltac:(nia)).
-  street_resource_apply (scratch_rows_tail_undef (&("dp_r")) n_pre 2500 right_table ltac:(lia) ltac:(nia)).
-  entailer!.
-all: try scratch_cancel.
-all: try solve [street_extrema_solve]. Qed.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_entail_wit_27_3_split_goal_spatial.
+  - Goal_apply proof_of_solve_entail_wit_27_3_split_goal_1.
+Qed.
+

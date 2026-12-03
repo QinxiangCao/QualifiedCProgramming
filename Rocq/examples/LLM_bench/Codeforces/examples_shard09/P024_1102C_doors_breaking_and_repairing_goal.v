@@ -6,39 +6,39 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <= y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z)  (PreH1 : (x <= y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
   ((( &( "cnt" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
-  **  (IntArray.full a_pre n_pre durability )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
+  **  (IntArray.full a n durability )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <= y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z)  (PreH1 : (x <= y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "cnt" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
-  **  (IntArray.full a_pre n_pre durability )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
+  **  (IntArray.full a n durability )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) <= x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
 |--
@@ -47,64 +47,64 @@ forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt:
 .
 
 Definition solver_safety_wit_4 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  (IntArray.full a_pre n_pre durability )
+  **  (IntArray.full a n durability )
 |--
   “ (((cnt + 1 ) <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  (IntArray.full a_pre n_pre durability )
+  **  (IntArray.full a n durability )
 |--
   “ ((cnt + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cnt + 1 )) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  (IntArray.full a_pre n_pre durability )
+  **  (IntArray.full a n durability )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  (IntArray.full a_pre n_pre durability )
+  **  (IntArray.full a n durability )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) <= x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
 |--
@@ -113,12 +113,12 @@ forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt:
 .
 
 Definition solver_safety_wit_9 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) > x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) > x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
 |--
@@ -128,175 +128,169 @@ forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt:
 
 Definition solver_entail_wit_1 :=
 (
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <= y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
-  (IntArray.full a_pre n_pre durability )
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z)  (PreH1 : (x <= y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
+  (IntArray.full a n durability )
 |--
-  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
-  &&  “ (n_pre = (Zlength (durability))) ”
-  &&  “ (x_pre <= y_pre) ”
+  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
+  &&  “ (n = ((@Zlength Z) (durability))) ”
+  &&  “ (x <= y) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
+  &&  “ (0 <= n) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 = (WeakDoorCount (x_pre) ((sublist (0) (0) (durability))))) ”
-  &&  (IntArray.full a_pre n_pre durability )
+  &&  “ (0 = (WeakDoorCount (x) (((@sublist Z) (0) (0) (durability))))) ”
+  &&  (IntArray.full a n durability )
 ) \/
 (
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <= y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z)  (PreH1 : (x <= y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
   TT && emp 
 |--
-  “ (0 = (WeakDoorCount (x_pre) ((sublist (0) (0) (durability))))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
+  “ (0 = (WeakDoorCount (x) (((@sublist Z) (0) (0) (durability))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <= y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
-  (0 = (WeakDoorCount (x_pre) ((sublist (0) (0) (durability)))))
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <= y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z)  (PreH1 : (x <= y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
+  (0 = (WeakDoorCount (x) (((@sublist Z) (0) (0) (durability)))))
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) <= x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
 |--
-  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
-  &&  “ (n_pre = (Zlength (durability))) ”
-  &&  “ (x_pre <= y_pre) ”
+  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
+  &&  “ (n = ((@Zlength Z) (durability))) ”
+  &&  “ (x <= y) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (0 <= (cnt + 1 )) ”
   &&  “ ((cnt + 1 ) <= (i + 1 )) ”
-  &&  “ ((cnt + 1 ) = (WeakDoorCount (x_pre) ((sublist (0) ((i + 1 )) (durability))))) ”
-  &&  (IntArray.full a_pre n_pre durability )
+  &&  “ ((cnt + 1 ) = (WeakDoorCount (x) (((@sublist Z) (0) ((i + 1 )) (durability))))) ”
+  &&  (IntArray.full a n durability )
 ) \/
 (
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) <= x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
   TT && emp 
 |--
-  “ ((cnt + 1 ) = (WeakDoorCount (x_pre) ((sublist (0) ((i + 1 )) (durability))))) ”
+  “ ((cnt + 1 ) = (WeakDoorCount (x) (((@sublist Z) (0) ((i + 1 )) (durability))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) <= x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  ((cnt + 1 ) = (WeakDoorCount (x_pre) ((sublist (0) ((i + 1 )) (durability)))))
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  ((cnt + 1 ) = (WeakDoorCount (x) (((@sublist Z) (0) ((i + 1 )) (durability)))))
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) > x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) > x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
 |--
-  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
-  &&  “ (n_pre = (Zlength (durability))) ”
-  &&  “ (x_pre <= y_pre) ”
+  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
+  &&  “ (n = ((@Zlength Z) (durability))) ”
+  &&  “ (x <= y) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= (i + 1 )) ”
-  &&  “ (cnt = (WeakDoorCount (x_pre) ((sublist (0) ((i + 1 )) (durability))))) ”
-  &&  (IntArray.full a_pre n_pre durability )
+  &&  “ (cnt = (WeakDoorCount (x) (((@sublist Z) (0) ((i + 1 )) (durability))))) ”
+  &&  (IntArray.full a n durability )
 ) \/
 (
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) > x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) > x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
   TT && emp 
 |--
-  “ (cnt = (WeakDoorCount (x_pre) ((sublist (0) ((i + 1 )) (durability))))) ”
+  “ (cnt = (WeakDoorCount (x) (((@sublist Z) (0) ((i + 1 )) (durability))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : ((Znth i durability 0) > x_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 100000)) (PreH5 : (1 <= y_pre)) (PreH6 : (y_pre <= 100000)) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 100)) (PreH9 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n_pre = (Zlength (durability)))) (PreH11 : (x_pre <= y_pre)) (PreH12 : (0 <= i)) (PreH13 : (i <= n_pre)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (cnt = (WeakDoorCount (x_pre) ((sublist (0) ((i + 1 )) (durability)))))
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : ((Znth i durability 0) > x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH10 : (n = ((@Zlength Z) (durability)))) (PreH11 : (x <= y)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (cnt = (WeakDoorCount (x) (((@sublist Z) (0) ((i + 1 )) (durability)))))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
 |--
-  “ (Spec x_pre y_pre durability ((cnt + 1 ) ÷ 2 ) ) ”
-  &&  (IntArray.full a_pre n_pre durability )
+  “ (Spec x y durability ((cnt + 1 ) ÷ 2 ) ) ”
+  &&  (IntArray.full a n durability )
 ) \/
 (
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
   TT && emp 
 |--
-  “ (Spec x_pre y_pre durability ((cnt + 1 ) ÷ 2 ) ) ”
+  “ (Spec x y durability ((cnt + 1 ) ÷ 2 ) ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (Spec x_pre y_pre durability ((cnt + 1 ) ÷ 2 ) )
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (Spec x y durability ((cnt + 1 ) ÷ 2 ) )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre > y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
-  (IntArray.full a_pre n_pre durability )
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z)  (PreH1 : (x > y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
+  (IntArray.full a n durability )
 |--
-  “ (Spec x_pre y_pre durability n_pre ) ”
-  &&  (IntArray.full a_pre n_pre durability )
+  “ (Spec x y durability n ) ”
+  &&  (IntArray.full a n durability )
 ) \/
 (
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre > y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z)  (PreH1 : (x > y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
   TT && emp 
 |--
-  “ (Spec x_pre y_pre durability n_pre ) ”
+  “ (Spec x y durability n ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (durability: (@list Z)) (n_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre > y_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))),
-  (Spec x_pre y_pre durability n_pre )
+forall (durability: (@list Z)) (n: Z) (x: Z) (y: Z)  (PreH1 : (x > y)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i durability 0)) /\ ((Znth i durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))),
+  (Spec x y durability n )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (durability: (@list Z)) (a_pre: Z) (n_pre: Z) (x_pre: Z) (y_pre: Z) (cnt: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 100000)) (PreH4 : (1 <= y_pre)) (PreH5 : (y_pre <= 100000)) (PreH6 : (1 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n_pre = (Zlength (durability)))) (PreH10 : (x_pre <= y_pre)) (PreH11 : (0 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability)))))),
-  (IntArray.full a_pre n_pre durability )
+forall (durability: (@list Z)) (a: Z) (n: Z) (x: Z) (y: Z) (i: Z) (cnt: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000)))) (PreH9 : (n = ((@Zlength Z) (durability)))) (PreH10 : (x <= y)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability)))))),
+  (IntArray.full a n durability )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
-  &&  “ (n_pre = (Zlength (durability))) ”
-  &&  “ (x_pre <= y_pre) ”
+  “ (i < n) ”
+  &&  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j durability 0)) /\ ((Znth j durability 0) <= 100000))) ”
+  &&  “ (n = ((@Zlength Z) (durability))) ”
+  &&  “ (x <= y) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= i) ”
-  &&  “ (cnt = (WeakDoorCount (x_pre) ((sublist (0) (i) (durability))))) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i durability 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre durability )
+  &&  “ (cnt = (WeakDoorCount (x) (((@sublist Z) (0) (i) (durability))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i durability 0))
+  **  (IntArray.missing_i a i 0 n durability )
 .
 
 Module Type VC_Correct.

@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P017_887A_div_64_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P017_887A_div_64_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P017_887A_div_64_lib.Spec */
 /* Codeforces 887/A - Div. 64 */
 // #include <stdio.h>
 

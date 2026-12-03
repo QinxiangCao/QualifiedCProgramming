@@ -1,0 +1,40 @@
+import SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof
+
+namespace SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_goal_check
+
+def array2_ext_Strategy_Correctness : SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_goal.array2_ext_Strategy_Correct where
+  array2_ext_strategy1_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy1_correctness
+  array2_ext_strategy2_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy2_correctness
+  array2_ext_strategy3_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy3_correctness
+  array2_ext_strategy4_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy4_correctness
+  array2_ext_strategy5_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy5_correctness
+  array2_ext_strategy6_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy6_correctness
+  array2_ext_strategy13_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy13_correctness
+  array2_ext_strategy14_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy14_correctness
+  array2_ext_strategy15_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy15_correctness
+  array2_ext_strategy19_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy19_correctness
+  array2_ext_strategy20_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy20_correctness
+  array2_ext_strategy21_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy21_correctness
+  array2_ext_strategy22_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy22_correctness
+  array2_ext_strategy23_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy23_correctness
+  array2_ext_strategy24_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy24_correctness
+  array2_ext_strategy31_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy31_correctness
+  array2_ext_strategy32_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy32_correctness
+  array2_ext_strategy33_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy33_correctness
+  array2_ext_strategy7_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy7_correctness
+  array2_ext_strategy8_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy8_correctness
+  array2_ext_strategy9_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy9_correctness
+  array2_ext_strategy25_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy25_correctness
+  array2_ext_strategy26_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy26_correctness
+  array2_ext_strategy27_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy27_correctness
+  array2_ext_strategy10_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy10_correctness
+  array2_ext_strategy11_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy11_correctness
+  array2_ext_strategy12_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy12_correctness
+  array2_ext_strategy28_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy28_correctness
+  array2_ext_strategy29_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy29_correctness
+  array2_ext_strategy30_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy30_correctness
+  array2_ext_strategy16_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy16_correctness
+  array2_ext_strategy17_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy17_correctness
+  array2_ext_strategy18_correctness := SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_proof.array2_ext_strategy18_correctness
+
+end SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_goal_check

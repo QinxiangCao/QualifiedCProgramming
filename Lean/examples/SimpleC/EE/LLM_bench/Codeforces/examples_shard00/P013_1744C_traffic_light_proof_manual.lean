@@ -78,14 +78,14 @@ theorem proof_of_solver_entail_wit_2_yellow : solver_entail_wit_2_yellow := by
 
 theorem proof_of_solver_entail_wit_3_red_split_goal_1 : solver_entail_wit_3_red_split_goal_1 := by
   unfold solver_entail_wit_3_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := AUXLib.rem_nonneg_bounds i n (by omega) (by omega)
   exact hr.2
 
 theorem proof_of_solver_entail_wit_3_red_split_goal_2 : solver_entail_wit_3_red_split_goal_2 := by
   unfold solver_entail_wit_3_red_split_goal_2
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := AUXLib.rem_nonneg_bounds i n (by omega) (by omega)
   exact hr.1
@@ -93,25 +93,25 @@ theorem proof_of_solver_entail_wit_3_red_split_goal_2 : solver_entail_wit_3_red_
 theorem proof_of_solver_entail_wit_3_red : solver_entail_wit_3_red := by
   unfold solver_entail_wit_3_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_3_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
-      | exact (proof_of_solver_entail_wit_3_red_split_goal_2 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_3_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_3_red_split_goal_2 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
 
 theorem proof_of_solver_entail_wit_4_yellow_split_goal_1 : solver_entail_wit_4_yellow_split_goal_1 := by
   unfold solver_entail_wit_4_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := AUXLib.rem_nonneg_bounds i n (by omega) (by omega)
   exact hr.2
 
 theorem proof_of_solver_entail_wit_4_yellow_split_goal_2 : solver_entail_wit_4_yellow_split_goal_2 := by
   unfold solver_entail_wit_4_yellow_split_goal_2
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := AUXLib.rem_nonneg_bounds i n (by omega) (by omega)
   exact hr.1
@@ -119,18 +119,18 @@ theorem proof_of_solver_entail_wit_4_yellow_split_goal_2 : solver_entail_wit_4_y
 theorem proof_of_solver_entail_wit_4_yellow : solver_entail_wit_4_yellow := by
   unfold solver_entail_wit_4_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_4_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
-      | exact (proof_of_solver_entail_wit_4_yellow_split_goal_2 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_4_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_4_yellow_split_goal_2 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
 
 theorem proof_of_solver_entail_wit_5_1_red_split_goal_1 : solver_entail_wit_5_1_red_split_goal_1 := by
   unfold solver_entail_wit_5_1_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH15]; exact PreH24
@@ -142,7 +142,7 @@ theorem proof_of_solver_entail_wit_5_1_red_split_goal_1 : solver_entail_wit_5_1_
 
 theorem proof_of_solver_entail_wit_5_1_red_split_goal_2 : solver_entail_wit_5_1_red_split_goal_2 := by
   unfold solver_entail_wit_5_1_red_split_goal_2
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH15]; exact PreH24
@@ -155,18 +155,18 @@ theorem proof_of_solver_entail_wit_5_1_red_split_goal_2 : solver_entail_wit_5_1_
 theorem proof_of_solver_entail_wit_5_1_red : solver_entail_wit_5_1_red := by
   unfold solver_entail_wit_5_1_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_5_1_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
-      | exact (proof_of_solver_entail_wit_5_1_red_split_goal_2 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
+      | exact (proof_of_solver_entail_wit_5_1_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
+      | exact (proof_of_solver_entail_wit_5_1_red_split_goal_2 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
 
 theorem proof_of_solver_entail_wit_5_2_red_split_goal_1 : solver_entail_wit_5_2_red_split_goal_1 := by
   unfold solver_entail_wit_5_2_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH14]; exact PreH23
@@ -179,17 +179,17 @@ theorem proof_of_solver_entail_wit_5_2_red_split_goal_1 : solver_entail_wit_5_2_
 theorem proof_of_solver_entail_wit_5_2_red : solver_entail_wit_5_2_red := by
   unfold solver_entail_wit_5_2_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_5_2_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
+      | exact (proof_of_solver_entail_wit_5_2_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
 
 theorem proof_of_solver_entail_wit_5_3_red_split_goal_1 : solver_entail_wit_5_3_red_split_goal_1 := by
   unfold solver_entail_wit_5_3_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH14]; exact PreH23
@@ -202,17 +202,17 @@ theorem proof_of_solver_entail_wit_5_3_red_split_goal_1 : solver_entail_wit_5_3_
 theorem proof_of_solver_entail_wit_5_3_red : solver_entail_wit_5_3_red := by
   unfold solver_entail_wit_5_3_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_5_3_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
+      | exact (proof_of_solver_entail_wit_5_3_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
 
 theorem proof_of_solver_entail_wit_5_4_red_split_goal_1 : solver_entail_wit_5_4_red_split_goal_1 := by
   unfold solver_entail_wit_5_4_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH13]; exact PreH22
@@ -222,17 +222,17 @@ theorem proof_of_solver_entail_wit_5_4_red_split_goal_1 : solver_entail_wit_5_4_
 theorem proof_of_solver_entail_wit_5_4_red : solver_entail_wit_5_4_red := by
   unfold solver_entail_wit_5_4_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_5_4_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_5_4_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
 
 theorem proof_of_solver_entail_wit_5_5_red_split_goal_1 : solver_entail_wit_5_5_red_split_goal_1 := by
   unfold solver_entail_wit_5_5_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH13]; exact PreH22
@@ -242,17 +242,17 @@ theorem proof_of_solver_entail_wit_5_5_red_split_goal_1 : solver_entail_wit_5_5_
 theorem proof_of_solver_entail_wit_5_5_red : solver_entail_wit_5_5_red := by
   unfold solver_entail_wit_5_5_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_5_5_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_5_5_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
 
 theorem proof_of_solver_entail_wit_5_6_red_split_goal_1 : solver_entail_wit_5_6_red_split_goal_1 := by
   unfold solver_entail_wit_5_6_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 114 lights i ans next_green := by rw [← PreH15]; exact PreH24
@@ -262,17 +262,17 @@ theorem proof_of_solver_entail_wit_5_6_red_split_goal_1 : solver_entail_wit_5_6_
 theorem proof_of_solver_entail_wit_5_6_red : solver_entail_wit_5_6_red := by
   unfold solver_entail_wit_5_6_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_5_6_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
+      | exact (proof_of_solver_entail_wit_5_6_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
 
 theorem proof_of_solver_entail_wit_6_1_yellow_split_goal_1 : solver_entail_wit_6_1_yellow_split_goal_1 := by
   unfold solver_entail_wit_6_1_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH15]; exact PreH24
@@ -284,7 +284,7 @@ theorem proof_of_solver_entail_wit_6_1_yellow_split_goal_1 : solver_entail_wit_6
 
 theorem proof_of_solver_entail_wit_6_1_yellow_split_goal_2 : solver_entail_wit_6_1_yellow_split_goal_2 := by
   unfold solver_entail_wit_6_1_yellow_split_goal_2
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH15]; exact PreH24
@@ -297,18 +297,18 @@ theorem proof_of_solver_entail_wit_6_1_yellow_split_goal_2 : solver_entail_wit_6
 theorem proof_of_solver_entail_wit_6_1_yellow : solver_entail_wit_6_1_yellow := by
   unfold solver_entail_wit_6_1_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_6_1_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
-      | exact (proof_of_solver_entail_wit_6_1_yellow_split_goal_2 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
+      | exact (proof_of_solver_entail_wit_6_1_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
+      | exact (proof_of_solver_entail_wit_6_1_yellow_split_goal_2 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
 
 theorem proof_of_solver_entail_wit_6_2_yellow_split_goal_1 : solver_entail_wit_6_2_yellow_split_goal_1 := by
   unfold solver_entail_wit_6_2_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH14]; exact PreH23
@@ -321,17 +321,17 @@ theorem proof_of_solver_entail_wit_6_2_yellow_split_goal_1 : solver_entail_wit_6
 theorem proof_of_solver_entail_wit_6_2_yellow : solver_entail_wit_6_2_yellow := by
   unfold solver_entail_wit_6_2_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_6_2_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
+      | exact (proof_of_solver_entail_wit_6_2_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
 
 theorem proof_of_solver_entail_wit_6_3_yellow_split_goal_1 : solver_entail_wit_6_3_yellow_split_goal_1 := by
   unfold solver_entail_wit_6_3_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH14]; exact PreH23
@@ -344,17 +344,17 @@ theorem proof_of_solver_entail_wit_6_3_yellow_split_goal_1 : solver_entail_wit_6
 theorem proof_of_solver_entail_wit_6_3_yellow : solver_entail_wit_6_3_yellow := by
   unfold solver_entail_wit_6_3_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   have previous_PreH24 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_6_3_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
+      | exact (proof_of_solver_entail_wit_6_3_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30)
 
 theorem proof_of_solver_entail_wit_6_4_yellow_split_goal_1 : solver_entail_wit_6_4_yellow_split_goal_1 := by
   unfold solver_entail_wit_6_4_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH13]; exact PreH22
@@ -364,17 +364,17 @@ theorem proof_of_solver_entail_wit_6_4_yellow_split_goal_1 : solver_entail_wit_6
 theorem proof_of_solver_entail_wit_6_4_yellow : solver_entail_wit_6_4_yellow := by
   unfold solver_entail_wit_6_4_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_6_4_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_6_4_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
 
 theorem proof_of_solver_entail_wit_6_5_yellow_split_goal_1 : solver_entail_wit_6_5_yellow_split_goal_1 := by
   unfold solver_entail_wit_6_5_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH13]; exact PreH22
@@ -384,17 +384,17 @@ theorem proof_of_solver_entail_wit_6_5_yellow_split_goal_1 : solver_entail_wit_6
 theorem proof_of_solver_entail_wit_6_5_yellow : solver_entail_wit_6_5_yellow := by
   unfold solver_entail_wit_6_5_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have previous_PreH23 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_6_5_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
+      | exact (proof_of_solver_entail_wit_6_5_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29)
 
 theorem proof_of_solver_entail_wit_6_6_yellow_split_goal_1 : solver_entail_wit_6_6_yellow_split_goal_1 := by
   unfold solver_entail_wit_6_6_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   have hr := cyclic_read lights i n (by omega) (by omega) (by omega)
   have hs : TrafficScanState 121 lights i ans next_green := by rw [← PreH15]; exact PreH24
@@ -404,17 +404,17 @@ theorem proof_of_solver_entail_wit_6_6_yellow_split_goal_1 : solver_entail_wit_6
 theorem proof_of_solver_entail_wit_6_6_yellow : solver_entail_wit_6_6_yellow := by
   unfold solver_entail_wit_6_6_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have previous_PreH25 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_entail_wit_6_6_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
+      | exact (proof_of_solver_entail_wit_6_6_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31)
 
 theorem proof_of_solver_return_wit_1_red_split_goal_1 : solver_return_wit_1_red_split_goal_1 := by
   unfold solver_return_wit_1_red_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have previous_PreH15 : ((0:Int)<=(n_pre+1)) := by omega
   have hc : c=114 := by assumption
   have hp : Pre 114 lights := by rw [← hc]; exact PreH7
@@ -424,17 +424,17 @@ theorem proof_of_solver_return_wit_1_red_split_goal_1 : solver_return_wit_1_red_
 theorem proof_of_solver_return_wit_1_red : solver_return_wit_1_red := by
   unfold solver_return_wit_1_red
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have previous_PreH15 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_return_wit_1_red_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21)
+      | exact (proof_of_solver_return_wit_1_red_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21)
 
 theorem proof_of_solver_return_wit_2_yellow_split_goal_1 : solver_return_wit_2_yellow_split_goal_1 := by
   unfold solver_return_wit_2_yellow_split_goal_1
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have previous_PreH15 : ((0:Int)<=(n_pre+1)) := by omega
   have hc : c=121 := by assumption
   have hp : Pre 121 lights := by rw [← hc]; exact PreH7
@@ -444,13 +444,13 @@ theorem proof_of_solver_return_wit_2_yellow_split_goal_1 : solver_return_wit_2_y
 theorem proof_of_solver_return_wit_2_yellow : solver_return_wit_2_yellow := by
   unfold solver_return_wit_2_yellow
   right
-  intro lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have previous_PreH15 : ((0:Int)<=(n_pre+1)) := by omega
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact (proof_of_solver_return_wit_2_yellow_split_goal_1 lights n_pre c_pre next_green ans i c n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21)
+      | exact (proof_of_solver_return_wit_2_yellow_split_goal_1 lights n_pre c_pre n c i ans next_green PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21)
 
 theorem proof_of_solver_return_wit_3_green_split_goal_1 : solver_return_wit_3_green_split_goal_1 := by
   unfold solver_return_wit_3_green_split_goal_1

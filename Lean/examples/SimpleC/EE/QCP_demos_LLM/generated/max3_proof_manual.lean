@@ -1,5 +1,4 @@
 import SimpleC.EE.QCP_demos_LLM.generated.max3_goal
-import SimpleC.EE.QCP_demos_LLM.generated.max3_proof_auto
 
 set_option linter.unusedVariables false
 

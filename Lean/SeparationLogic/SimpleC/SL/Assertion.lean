@@ -85,4 +85,13 @@ def SL : SeparationLogicSig where
   mstore_eqm := mstore_eqm
   dup_mstore_noninit := dup_mstore_noninit
 
+namespace SL
+abbrev iter_sepcon_remove_nth := SeparationLogicSig.iter_sepcon_remove_nth SL
+abbrev iter_sepcon_replace_nth := SeparationLogicSig.iter_sepcon_replace_nth SL
+abbrev iter_sepcon_split_remove_nth := SeparationLogicSig.iter_sepcon_split_remove_nth SL
+abbrev iter_sepcon_merge_remove_nth := SeparationLogicSig.iter_sepcon_merge_remove_nth SL
+abbrev iter_sepcon_split_remove_Znth := SeparationLogicSig.iter_sepcon_split_remove_Znth SL
+abbrev iter_sepcon_merge_remove_Znth := SeparationLogicSig.iter_sepcon_merge_remove_Znth SL
+end SL
+
 end SimpleC.SL.Assertion

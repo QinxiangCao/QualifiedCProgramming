@@ -9,7 +9,7 @@ Lemma proof_of_mpn_sub_entail_wit_4_rp_eq_bp : mpn_sub_entail_wit_4_rp_eq_bp.
 Proof.
   LLM_pre_process ltac:(int_auto).
   Exists val_r.
-  sep_apply_l_atomic (UIntArray.undef_seg_to_undef_full rp_pre bn_pre an_pre).
+  sep_apply_l_atomic (UIntArray.undef_seg_to_undef_full rp bn an).
   split_pure_spatial.
   - repeat progress cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -45,14 +45,14 @@ Proof.
       * apply list_within_bound_concat; tauto.
     + lia.
   }
-  Exists (val_r_low + val' * UINT_MOD ^ bn_pre).
-  sep_apply_l_atomic (mpd_join__recombine ap_pre val_a_low val_a_high bn_pre an_pre ltac:(lia)).
-  sep_apply_l_atomic (mpd_join__recombine rp_pre val_r_low val' bn_pre an_pre ltac:(lia)).
+  Exists (val_r_low + val' * UINT_MOD ^ bn).
+  sep_apply_l_atomic (mpd_join__recombine ap val_a_low val_a_high bn an ltac:(lia)).
+  sep_apply_l_atomic (mpd_join__recombine rp val_r_low val' bn an ltac:(lia)).
   rewrite <- PreH16.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia.
-    assert (Hpow : UINT_MOD ^ an_pre = UINT_MOD ^ bn_pre * UINT_MOD ^ (an_pre - bn_pre)).
+    assert (Hpow : UINT_MOD ^ an = UINT_MOD ^ bn * UINT_MOD ^ (an - bn)).
     { rewrite <- Z.pow_add_r by lia. f_equal; lia. }
     rewrite Hpow.
     nia.
@@ -61,12 +61,12 @@ Qed.
 Lemma proof_of_mpn_sub_entail_wit_12_2_rp_eq_bp : mpn_sub_entail_wit_12_2_rp_eq_bp.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Heq : an_pre = bn_pre) by lia.
-  subst an_pre.
-  replace (bn_pre - bn_pre) with 0 by lia.
-  sep_apply (mpd_store_Z_zero_to_emp (ap_pre + bn_pre * sizeof(UINT)) val_a_high).
+  assert (Heq : an = bn) by lia.
+  subst an.
+  replace (bn - bn) with 0 by lia.
+  sep_apply (mpd_store_Z_zero_to_emp (ap + bn * sizeof(UINT)) val_a_high).
   Intros.
-  assert (Hval : val_a_rp_eq_bp = val_a_low) by nia.
+  assert (Hval : val_a = val_a_low) by nia.
   rewrite Hval.
   rewrite UIntArray.undef_full_empty.
   Exists val_r_low.
@@ -105,12 +105,12 @@ Proof.
       * apply list_within_bound_concat; tauto.
     + lia.
   }
-  Exists (val_r_low + val' * UINT_MOD ^ bn_pre).
-  sep_apply_l_atomic (mpd_join__recombine rp_pre val_r_low val' bn_pre an_pre ltac:(lia)).
+  Exists (val_r_low + val' * UINT_MOD ^ bn).
+  sep_apply_l_atomic (mpd_join__recombine rp val_r_low val' bn an ltac:(lia)).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia.
-    assert (Hpow : UINT_MOD ^ an_pre = UINT_MOD ^ bn_pre * UINT_MOD ^ (an_pre - bn_pre)).
+    assert (Hpow : UINT_MOD ^ an = UINT_MOD ^ bn * UINT_MOD ^ (an - bn)).
     { rewrite <- Z.pow_add_r by lia. f_equal; lia. }
     rewrite Hpow.
     nia.
@@ -119,12 +119,12 @@ Qed.
 Lemma proof_of_mpn_sub_entail_wit_13_2_rp_eq_ap : mpn_sub_entail_wit_13_2_rp_eq_ap.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Heq : an_pre = bn_pre) by lia.
-  subst an_pre.
-  replace (bn_pre - bn_pre) with 0 by lia.
-  sep_apply (mpd_store_Z_zero_to_emp (ap_pre + bn_pre * sizeof(UINT)) val_a_high).
+  assert (Heq : an = bn) by lia.
+  subst an.
+  replace (bn - bn) with 0 by lia.
+  sep_apply (mpd_store_Z_zero_to_emp (ap + bn * sizeof(UINT)) val_a_high).
   Intros.
-  assert (Hval : val_a_rp_eq_ap = val_a_low) by nia.
+  assert (Hval : val_a = val_a_low) by nia.
   rewrite Hval.
   Exists val_r_low.
   split_pure_spatial.
@@ -162,14 +162,14 @@ Proof.
       * apply list_within_bound_concat; tauto.
     + lia.
   }
-  Exists (val_r_low + val' * UINT_MOD ^ bn_pre).
-  sep_apply_l_atomic (mpd_join__recombine ap_pre val_a_low val_a_high bn_pre an_pre ltac:(lia)).
-  sep_apply_l_atomic (mpd_join__recombine rp_pre val_r_low val' bn_pre an_pre ltac:(lia)).
+  Exists (val_r_low + val' * UINT_MOD ^ bn).
+  sep_apply_l_atomic (mpd_join__recombine ap val_a_low val_a_high bn an ltac:(lia)).
+  sep_apply_l_atomic (mpd_join__recombine rp val_r_low val' bn an ltac:(lia)).
   rewrite <- PreH15.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia.
-    assert (Hpow : UINT_MOD ^ an_pre = UINT_MOD ^ bn_pre * UINT_MOD ^ (an_pre - bn_pre)).
+    assert (Hpow : UINT_MOD ^ an = UINT_MOD ^ bn * UINT_MOD ^ (an - bn)).
     { rewrite <- Z.pow_add_r by lia. f_equal; lia. }
     rewrite Hpow.
     nia.
@@ -178,8 +178,8 @@ Qed.
 Lemma proof_of_mpn_sub_return_wit_2_rp_eq_ap : mpn_sub_return_wit_2_rp_eq_ap.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists val_r_out_2.
-  replace ap_pre with rp_pre by lia.
+  Exists val_r_out.
+  replace ap with rp by lia.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; tauto.
@@ -188,12 +188,12 @@ Qed.
 Lemma proof_of_mpn_sub_return_wit_4_non_alias : mpn_sub_return_wit_4_non_alias.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Heq : an_pre = bn_pre) by lia.
-  subst an_pre.
-  replace (bn_pre - bn_pre) with 0 by lia.
-  sep_apply (mpd_store_Z_zero_to_emp (ap_pre + bn_pre * sizeof(UINT)) val_a_high).
+  assert (Heq : an = bn) by lia.
+  subst an.
+  replace (bn - bn) with 0 by lia.
+  sep_apply (mpd_store_Z_zero_to_emp (ap + bn * sizeof(UINT)) val_a_high).
   Intros.
-  assert (Hval : val_a_non_alias = val_a_low) by nia.
+  assert (Hval : val_a = val_a_low) by nia.
   rewrite Hval.
   rewrite UIntArray.undef_full_empty.
   Exists val_r_low.
@@ -206,20 +206,20 @@ Qed.
 Lemma proof_of_mpn_sub_partial_solve_wit_8_non_alias_pure_split_goal_1 : mpn_sub_partial_solve_wit_8_non_alias_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (mpd_store_Z_to_undef_full (ap_pre + bn_pre * sizeof(UINT))
-    val_a_high (an_pre - bn_pre)).
+  sep_apply (mpd_store_Z_to_undef_full (ap + bn * sizeof(UINT))
+    val_a_high (an - bn)).
   sep_apply (UIntArray.undef_full_split_to_undef_missing_i
-    (ap_pre + bn_pre * sizeof(UINT)) 0 (an_pre - bn_pre) ltac:(lia)).
+    (ap + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
   sep_apply (UIntArray.undef_full_split_to_undef_missing_i
-    (rp_pre + bn_pre * sizeof(UINT)) 0 (an_pre - bn_pre) ltac:(lia)).
+    (rp + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
   unfold StoreUIntAsElement.undefstoreA.
   rewrite !Z.mul_0_l, !Z.add_0_r.
-  destruct (Z.eq_dec (rp_pre + bn_pre * sizeof(UINT))
-    (ap_pre + bn_pre * sizeof(UINT))) as [Heq | Hneq].
+  destruct (Z.eq_dec (rp + bn * sizeof(UINT))
+    (ap + bn * sizeof(UINT))) as [Heq | Hneq].
   - rewrite Heq.
     assert (Hdup : forall p, (p # UInt |->_) ** (p # UInt |->_) |-- “ False ”).
     { intro p. apply dup_undef_store_int. }
-    sep_apply (Hdup (ap_pre + bn_pre * sizeof(UINT))).
+    sep_apply (Hdup (ap + bn * sizeof(UINT))).
     Intros_p Hfalse. contradiction.
   - dump_pre_spatial. exact Hneq.
 Qed.
@@ -233,20 +233,20 @@ Qed.
 Lemma proof_of_mpn_sub_partial_solve_wit_10_rp_eq_bp_pure_split_goal_1 : mpn_sub_partial_solve_wit_10_rp_eq_bp_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (mpd_store_Z_to_undef_full (ap_pre + bn_pre * sizeof(UINT))
-    val_a_high (an_pre - bn_pre)).
+  sep_apply (mpd_store_Z_to_undef_full (ap + bn * sizeof(UINT))
+    val_a_high (an - bn)).
   sep_apply (UIntArray.undef_full_split_to_undef_missing_i
-    (ap_pre + bn_pre * sizeof(UINT)) 0 (an_pre - bn_pre) ltac:(lia)).
+    (ap + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
   sep_apply (UIntArray.undef_full_split_to_undef_missing_i
-    (rp_pre + bn_pre * sizeof(UINT)) 0 (an_pre - bn_pre) ltac:(lia)).
+    (rp + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
   unfold StoreUIntAsElement.undefstoreA.
   rewrite !Z.mul_0_l, !Z.add_0_r.
-  destruct (Z.eq_dec (rp_pre + bn_pre * sizeof(UINT))
-    (ap_pre + bn_pre * sizeof(UINT))) as [Heq | Hneq].
+  destruct (Z.eq_dec (rp + bn * sizeof(UINT))
+    (ap + bn * sizeof(UINT))) as [Heq | Hneq].
   - rewrite Heq.
     assert (Hdup : forall p, (p # UInt |->_) ** (p # UInt |->_) |-- “ False ”).
     { intro p. apply dup_undef_store_int. }
-    sep_apply (Hdup (ap_pre + bn_pre * sizeof(UINT))).
+    sep_apply (Hdup (ap + bn * sizeof(UINT))).
     Intros_p Hfalse. contradiction.
   - dump_pre_spatial. exact Hneq.
 Qed.
@@ -261,21 +261,24 @@ Lemma proof_of_mpn_sub_which_implies_wit_1 : mpn_sub_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_sub_lib.
-  apply mpn_sub_lib.mpd_partition__partition. lia.
+  sep_apply (mpn_sub_lib.mpd_partition__partition ap val_a bn an ltac:(lia)).
+  Intros hi lo. Exists lo hi. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_mpn_sub_which_implies_wit_2 : mpn_sub_which_implies_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_sub_lib.
-  apply mpn_sub_lib.mpd_partition__partition. lia.
+  sep_apply (mpn_sub_lib.mpd_partition__partition ap val_a bn an ltac:(lia)).
+  Intros hi lo. Exists lo hi. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_mpn_sub_which_implies_wit_3 : mpn_sub_which_implies_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_sub_lib.
-  apply mpn_sub_lib.mpd_partition__partition. lia.
+  sep_apply (mpn_sub_lib.mpd_partition__partition ap val_a bn an ltac:(lia)).
+  Intros hi lo. Exists lo hi. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
 Lemma proof_of_mpn_sub_which_implies_wit_4_split_goal_spatial : mpn_sub_which_implies_wit_4_split_goal_spatial.
@@ -289,4 +292,3 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_mpn_sub_which_implies_wit_4_split_goal_spatial.
 Qed.
-

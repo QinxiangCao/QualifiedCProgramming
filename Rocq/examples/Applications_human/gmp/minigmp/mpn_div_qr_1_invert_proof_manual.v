@@ -36,15 +36,15 @@ Lemma proof_of_mpn_div_qr_1_invert_return_wit_1_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hbits:
-    unsigned_last_nbits (Z.shiftl d_pre shift) 32 =
-    d_pre * Z.pow 2 shift).
+    unsigned_last_nbits (Z.shiftl d shift) 32 =
+    d * Z.pow 2 shift).
   {
     rewrite Z.shiftl_mul_pow2 by lia.
     apply unsigned_last_nbits_eq.
     lia.
   }
   unfold store_div_inverse, div_inverse_store.
-  Exists shift (unsigned_last_nbits (Z.shiftl d_pre shift) 32) 0 retval.
+  Exists shift (unsigned_last_nbits (Z.shiftl d shift) 32) 0 retval.
   destruct (Z.eq_dec 1 1) as [_|Hneq]; [|congruence].
   split_pure_spatial.
   - cancel.
@@ -73,16 +73,16 @@ Proof.
     + exact PreH15.
     + left. split; [reflexivity|reflexivity].
     + exact PreH14.
-    + replace ((retval + 2 ^ 32) * (2 ^ 32 * (d_pre * 2 ^ shift))) with
-        ((retval + UINT_MOD) * (UINT_MOD * (d_pre * 2 ^ shift) + 0))
+    + replace ((retval + 2 ^ 32) * (2 ^ 32 * (d * 2 ^ shift))) with
+        ((retval + UINT_MOD) * (UINT_MOD * (d * 2 ^ shift) + 0))
         by (unfold UINT_MOD; ring).
       replace ((2 ^ 32) ^ 3 - 1) with (UINT_MOD ^ 3 - 1)
         by (unfold UINT_MOD; reflexivity).
       exact PreH8.
     + replace ((2 ^ 32) ^ 3 - 1) with (UINT_MOD ^ 3 - 1)
         by (unfold UINT_MOD; reflexivity).
-      replace ((retval + 2 ^ 32 + 1) * (2 ^ 32 * (d_pre * 2 ^ shift))) with
-        ((retval + UINT_MOD + 1) * (UINT_MOD * (d_pre * 2 ^ shift) + 0))
+      replace ((retval + 2 ^ 32 + 1) * (2 ^ 32 * (d * 2 ^ shift))) with
+        ((retval + UINT_MOD + 1) * (UINT_MOD * (d * 2 ^ shift) + 0))
         by (unfold UINT_MOD; ring).
       exact PreH9.
 Qed.
@@ -98,8 +98,8 @@ Lemma proof_of_mpn_div_qr_1_invert_partial_solve_wit_2_pure_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hbits:
-    unsigned_last_nbits (Z.shiftl d_pre shift) 32 =
-    d_pre * Z.pow 2 shift).
+    unsigned_last_nbits (Z.shiftl d shift) 32 =
+    d * Z.pow 2 shift).
   {
     rewrite Z.shiftl_mul_pow2 by lia.
     apply unsigned_last_nbits_eq.

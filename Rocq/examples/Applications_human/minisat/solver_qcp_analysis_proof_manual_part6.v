@@ -11,13 +11,15 @@ Require Export SimpleC.EE.Applications_human.minisat.solver_qcp_proof_common.
 
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_analysis_goal.
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_proof_automation.
+Set Default Goal Selector "!".
 Lemma proof_of_solver_analyze_entail_wit_7_2 : solver_analyze_entail_wit_7_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto). unfold solver_analyze_open_at in *.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold solver_analyze_open_at in *.
   bind_fact ( Znth retval_5 (ms_tags Mcur) 0 <> 0 ) as H_Znth.
   bind_fact ( retval_5 = lit_var_c (tag_lit c) ) as H_retval_5.
   msat_analyze_e7_semantic_facts anz_n anz_F anz_A_arr K Mcur
-    anz_focus c x Ccur phase_2 words_2 cnt ind p S0 R2 learnt0.
+    anz_focus c x Ccur phase words cnt ind p S0 R2 learnt0.
   bind_fact ( 0 < cnt ) as H_cnt_2.
   pose proof H_loop_inv as Hloop.
   rewrite H_phase in Hloop.
@@ -26,7 +28,7 @@ Proof.
     as (Htrailwf & Hstable & Htrailimpl & Hrootunit).
   destruct (msat_analyze_e7_select_bridge
     anz_n anz_F anz_A_arr K Mcur anz_focus c ind cnt p x Ccur
-    words_2 S0 R2 learnt0 Hloop H_reason_target H_is_tag H_x_in_S0 H_cnt_len
+    words S0 R2 learnt0 Hloop H_reason_target H_is_tag H_x_in_S0 H_cnt_len
     H_analyze_inv H_tagged_perm H_shape Htrailwf Hstable
     Hrootunit) as
     (HCshapeX & Horder0 & Hrank_sel & HvalidA & HentA & HCndA & HinvNew &
@@ -56,8 +58,8 @@ Proof.
     analyze_tagged_step (ms_size Mcur) anz_F anz_A_arr K Mcur Mcur
       anz_focus (Znth x (ms_reason_words Mcur) 0)
       (tag_lit (Znth x (ms_reason_words Mcur) 0)) Ccur
-      S0 R2 (lits_denote (tl words_2)) x
-      (zremove x S0) (x :: R2) learnt0 words_2 cnt).
+      S0 R2 (lits_denote (tl words)) x
+      (zremove x S0) (x :: R2) learnt0 words cnt).
   {
     rewrite H_size, <- H_reason_word, H_learnt_eq.
     unfold analyze_tagged_step.
@@ -86,7 +88,7 @@ Proof.
   }
   assert (Hback_target :
     analyze_backward_scan_inv (ms_size Mcur) anz_F anz_A_arr K Mcur
-      anz_focus words_2 cnt ind (zremove x S0) (x :: R2) learnt0).
+      anz_focus words cnt ind (zremove x S0) (x :: R2) learnt0).
   {
     rewrite H_size.
     unfold analyze_backward_scan_inv.
@@ -122,10 +124,7 @@ Proof.
       with (lit_var_c (Znth ind (mt_trail (ms_core Mcur)) 0)) by lia.
     exact Hzero.
   }
-  Exists (zremove x S0) (x :: R2) learnt0 words_2
-    (ms_tags Mcur) (ms_tagged Mcur)
-    (ms_activity Mcur) (ms_orderpos Mcur) (ms_order Mcur) (ms_var_inc Mcur)
-    Mcur.
+  Exists words (ms_activity Mcur) (ms_orderpos Mcur) (ms_order Mcur) (ms_tags Mcur) (ms_tagged Mcur) (ms_var_inc Mcur) Mcur (zremove x S0) (x :: R2) learnt0.
   rewrite analyze_tag_step_msolver_id.
   rewrite H_size in Htagged_target, Hback_target, Hupper_target.
   sep_apply (CharArray.full_to_seg tags_loop anz_n (ms_tags Mcur)).
@@ -155,14 +154,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold solver_analyze_open_at.
   intros.
-  bind_fact ( Znth (retval_4 - 0) (ms_tags Mscan_2) 0 <> 0 ) as H_Znth.
+  bind_fact ( Znth (retval_4 - 0) (ms_tags Mscan) 0 <> 0 ) as H_Znth.
   bind_fact ( retval_4 = lit_var_c (Znth (j - 0) clause_words2 0) ) as H_retval_4.
   bind_fact ( 0 <= j ) as H_j.
   bind_fact ( j < Zlength clause_words2 ) as H_j_2.
   bind_fact ( 0 <= lit_var_c (Znth (j - 0) clause_words2 0) ) as H_lit_var_c.
   bind_fact ( lit_var_c (Znth (j - 0) clause_words2 0) < anz_n ) as H_lit_var_c_2.
-  bind_fact ( analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan_2 anz_focus phase Ccur j ind S0_2 R0_2
-      learnt0_2 x_2 Sscan_2 Rscan_2 learnt_scan_2 words_scan_2 cnt ) as H_analyze_clause_scan_inv.
+  bind_fact ( analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R2
+      learnt0 x Sscan Rscan learnt_scan words_scan cnt ) as H_analyze_clause_scan_inv.
   bind_fact ( phase = AnalyzeSelected ) as H_phase.
   bind_fact ( Ccur = lits_denote clause_words2 ) as H_Ccur.
   Right.
@@ -177,14 +176,14 @@ Proof.
   assert (HndC : NoDup (map literal_var Ccur)) by (msat_analyze_scan_inv_part H_analyze_clause_scan_inv).
   assert (Hv : 0 <= v < anz_n).
   { unfold v, q. replace (j - 0) with j in H_lit_var_c, H_lit_var_c_2 by lia. lia. }
-  assert (Hseen : In v (ms_tagged Mscan_2)).
+  assert (Hseen : In v (ms_tagged Mscan)).
   { eapply analysis_tags_exact_nonzero_in__lit_removable;
       [exact Htags | exact Hv |].
     intro Hzero. apply H_Znth.
     rewrite H_retval_4, !Z.sub_0_r. exact Hzero. }
   pose proof (Permutation_in v Hperm Hseen) as HinCur.
   assert (HcurSplit :
-      In v (analyze_tags S0_2 R0_2 learnt0_2) \/
+      In v (analyze_tags S0 R2 learnt0) \/
       In v (map literal_var (sublist 1 j Ccur))).
   { unfold analyze_tags in HinCur |- *.
     rewrite !in_app_iff in HinCur |- *.
@@ -231,10 +230,10 @@ Proof.
        rewrite Eqv in HndSub.
        pose proof (NoDup_app_disjoint _ _ v HndSub HinPrefix) as Hdis.
        exfalso. apply Hdis. simpl. tauto. }
-  assert (Hmem : zmem v (analyze_tags S0_2 R0_2 learnt0_2) = true).
+  assert (Hmem : zmem v (analyze_tags S0 R2 learnt0) = true).
   { apply zmem_true_iff. exact HinInitial. }
-  assert (HSnext : Sscan_2 = resolve_S (msolver_view anz_n Mact) x_2
-      (sublist 1 (j + 1) Ccur) S0_2 R0_2 learnt0_2).
+  assert (HSnext : Sscan = resolve_S (msolver_view anz_n Mact) x
+      (sublist 1 (j + 1) Ccur) S0 R2 learnt0).
   { unfold resolve_S, resolve_new_S in *.
     rewrite Hprefix, filter_app, map_app, filter_app.
     cbn [filter map].
@@ -243,8 +242,8 @@ Proof.
     - rewrite Eqv, Hmem. cbn [negb filter map].
       rewrite HSold. rewrite !app_nil_r. reflexivity.
     - rewrite HSold. rewrite !app_nil_r. reflexivity. }
-  assert (HLnext : learnt_scan_2 = resolve_learnt (msolver_view anz_n Mact)
-      (sublist 1 (j + 1) Ccur) S0_2 R0_2 learnt0_2).
+  assert (HLnext : learnt_scan = resolve_learnt (msolver_view anz_n Mact)
+      (sublist 1 (j + 1) Ccur) S0 R2 learnt0).
   { unfold resolve_learnt, resolve_new_lits in *.
     rewrite Hprefix, filter_app. cbn [filter].
     destruct (below_current_b (msolver_view anz_n Mact) (lit_denote q))
@@ -252,13 +251,11 @@ Proof.
     - rewrite Eqv, Hmem. cbn [negb andb filter].
       rewrite HLold. rewrite !app_nil_r. reflexivity.
     - rewrite HLold. rewrite !app_nil_r. reflexivity. }
-  assert (Hinv : analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan_2 anz_focus phase
-      Ccur (j + 1) ind S0_2 R0_2 learnt0_2 x_2 Sscan_2 Rscan_2
-      learnt_scan_2 words_scan_2 cnt).
+  assert (Hinv : analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase
+      Ccur (j + 1) ind S0 R2 learnt0 x Sscan Rscan
+      learnt_scan words_scan cnt).
   { msat_analyze_scan_unchanged_close phase H_Ccur HSnext HLnext. }
-  Exists activity_ptr_scan_2 orderpos_ptr_scan_2
-    S0_2 R0_2 learnt0_2 x_2 Sscan_2 Rscan_2 learnt_scan_2
-    words_scan_2 Mscan_2.
+  Exists Mscan S0 R2 learnt0 x Sscan Rscan learnt_scan words_scan activity_ptr_scan orderpos_ptr_scan.
   msat_manual_entailer_with ltac:(lia).
 Qed.
 
@@ -328,10 +325,9 @@ Qed.
 Lemma proof_of_solver_lit_removable_entail_wit_6_1 : solver_lit_removable_entail_wit_6_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  subst retval.
   bind_fact ( top = Zlength (ms_tagged M0) ) as H_top.
   bind_fact ( analysis_tags_exact lrm_n tags_now tagged_now ) as H_analysis_tags_exact.
-  replace (retval_5 - 1) with (Zlength stack_now - 1) in * by lia.
+  replace (retval_3 - 1) with (Zlength stack_now - 1) in * by lia.
   subst stack_after.
   assert (Hrollback : removable_rollback_inv lrm_n top top (ms_tagged M0)
     (ms_tags M0) tags_now tagged_now tags_now).
@@ -339,7 +335,7 @@ Proof.
   assert (Htop0 : 0 <= top).
   { rewrite H_top. apply Zlength_nonneg. }
   assert (Hlocals :
-    ((( &( "v" ) )) # Int |-> retval_8) **
+    ((( &( "v" ) )) # Int |-> retval_6) **
     ((( &( "c" ) )) # Ptr |->
       (Znth (Znth (Zlength stack_now - 1) stack_now 0) (ms_reason_words M0) 0)) **
     ((( &( "v" ) )) # Int |-> (Znth (Zlength stack_now - 1) stack_now 0)) **
@@ -348,7 +344,7 @@ Proof.
     ((( &( "v" ) )) # Int |->_) ** ((( &( "c" ) )) # Ptr |->_) **
     ((( &( "v" ) )) # Int |->_) ** ((( &( "reasons" ) )) # Ptr |->_) **
     ((( &( "levels" ) )) # Ptr |->_)).
-  { sep_apply_l_atomic (store_int_undef_store_int (&( "v")) retval_8).
+  { sep_apply_l_atomic (store_int_undef_store_int (&( "v")) retval_6).
     sep_apply_l_atomic (store_ptr_undef_store_ptr (&( "c"))
       (Znth (Znth (Zlength stack_now - 1) stack_now 0)
         (ms_reason_words M0) 0)).
@@ -362,28 +358,29 @@ Proof.
   sep_apply_l_atomic Hlocals.
   prop_apply_p
     (ptrarray_missing_i_index_range__lit_removable
-      reasons_ptr retval_8 0 lrm_n (ms_reason_words M0)).
+      reasons_ptr retval_6 0 lrm_n (ms_reason_words M0)).
   Intros_p Hidx. destruct Hidx as [Hidx0 Hidxn].
   msat_restore_array_read PtrArray.missing_i_merge_to_seg
-    reasons_ptr retval_8 lrm_n (ms_reason_words M0).
+    reasons_ptr retval_6 lrm_n (ms_reason_words M0).
   msat_restore_array_read IntArray.missing_i_merge_to_seg
-    levels_ptr retval_8 lrm_n (mt_levels (ms_core M0)).
+    levels_ptr retval_6 lrm_n (mt_levels (ms_core M0)).
   msat_restore_array_read CharArray.missing_i_merge_to_seg
-    tags_ptr retval_8 lrm_n tags_now.
+    tags_ptr retval_6 lrm_n tags_now.
   destruct (Z_lt_ge_dec top (Zlength tagged_now)) as [Hlt | Hge].
   - assert (Htagvar : 0 <= Znth top tagged_now 0 < lrm_n).
     { unfold analysis_tags_exact in H_analysis_tags_exact.
       destruct H_analysis_tags_exact as [_ [_ [Hbounds _]]].
       eapply Forall_Znth_elim; [exact Hbounds | lia]. }
     Left. Exists tags_now.
-    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s_pre # "solver_t" ->ₛ "stack")) p
+    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s # "solver_t" ->ₛ "stack")) p
       (sublist 0 (Zlength stack_now - 1) stack_now)).
     msat_manual_entailer_with ltac:(lia).
   - assert (Htople : top <= Zlength tagged_now).
     { unfold removable_rollback_inv in Hrollback. tauto. }
-    assert (Htopeq : top = Zlength tagged_now) by lia.
+    assert (Htopeq : top = Zlength tagged_now).
+    { lia. }
     Right. Exists tags_now.
-    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s_pre # "solver_t" ->ₛ "stack")) p
+    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s # "solver_t" ->ₛ "stack")) p
       (sublist 0 (Zlength stack_now - 1) stack_now)).
     msat_manual_entailer_with ltac:(lia).
 Qed.
@@ -393,11 +390,11 @@ Qed.
 Lemma proof_of_solver_lit_removable_entail_wit_12_2 : solver_lit_removable_entail_wit_12_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  bind_fact ( Znth (retval_2 - 0) tags_scan_2 0 <> 0 ) as H_Znth.
+  bind_fact ( Znth (retval_2 - 0) tags_scan 0 <> 0 ) as H_Znth.
   bind_fact ( retval_2 = lit_var_c (Znth (i - 0) clause_words 0) ) as H_retval_2.
   bind_fact ( analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M0 lrm_focus ) as H_analysis_cancel_ready.
-  bind_fact ( removable_reason_scan_inv lrm_n M0 l_pre minl_pre (ms_tagged M0) done_scan_2 stack_scan_2 tags_scan_2
-      tagged_scan_2 Cnext v c i ) as H_removable_reason_scan_inv.
+  bind_fact ( removable_reason_scan_inv lrm_n M0 l minl (ms_tagged M0) done_scan stack_scan tags_scan
+      tagged_scan Cnext v c i ) as H_removable_reason_scan_inv.
   bind_fact ( Cnext = lits_denote clause_words ) as H_Cnext.
   replace (i - 0) with i in * by lia.
   replace (retval_2 - 0) with retval_2 in * by lia.
@@ -409,15 +406,15 @@ Proof.
   { eapply removable_reason_scan_side_neq__lit_removable;
       [exact H_analysis_cancel_ready | exact H_removable_reason_scan_inv |].
     rewrite H_Cnext, lits_denote_length. lia. }
-  assert (Hscan : removable_reason_scan_inv lrm_n M0 l_pre minl_pre
-    (ms_tagged M0) done_scan_2 stack_scan_2 tags_scan_2 tagged_scan_2
+  assert (Hscan : removable_reason_scan_inv lrm_n M0 l minl
+    (ms_tagged M0) done_scan stack_scan tags_scan tagged_scan
     Cnext v c (i + 1)).
   { eapply removable_reason_scan_advance_seen__lit_removable.
     - exact H_removable_reason_scan_inv.
     - rewrite H_Cnext, lits_denote_length. lia.
     - exact Hneq.
     - rewrite <- Hxdef. exact H_Znth. }
-  Exists done_scan_2 stack_scan_2 tags_scan_2 tagged_scan_2.
+  Exists tags_scan tagged_scan stack_scan done_scan.
   msat_manual_entailer_with ltac:(lia).
 Qed.
 
@@ -442,7 +439,7 @@ Proof.
   bind_fact ( analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M0 lrm_focus ) as H_analysis_cancel_ready.
   sep_apply
     (solver_removable_frame_lengths_keep__lit_removable
-      s_pre M0 trail_ptr lrm_wl);
+      s M0 trail_ptr lrm_wl);
     Intros_p Hframe_lengths;
     destruct Hframe_lengths as
       (Hactivity_len & Horder_len & Hstats_len).
@@ -474,7 +471,7 @@ Proof.
     Htags_shape Hstats_shape) as Hshape.
   subst lrm_n.
   sep_apply (solver_removable_scratch_refold_residual__lit_removable
-    s_pre M0 reasons_ptr levels_ptr trail_ptr tags_ptr tagged
+    s M0 reasons_ptr levels_ptr trail_ptr tags_ptr tagged
     tagged_cap_rb stack_scan lrm_wl Hshape).
   bind_fact (msolver_seed_shadow M0) as Hseed.
   msat_removable_scratch_carry
@@ -509,15 +506,15 @@ Qed.
 Lemma proof_of_solver_lit_removable_which_implies_wit_9 : solver_lit_removable_which_implies_wit_9.
 Proof.
 aggressive_pre_process.
-Goal_apply (proof_of_solver_lit_removable_which_implies_wit_9_split_goal_1 M0 lrm_n v PreH1 PreH2).
+pose proof (@proof_of_solver_lit_removable_which_implies_wit_9_split_goal_1 lrm_n lrm_F lrm_K M0 Cnext v PreH1 PreH2) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 
 Lemma proof_of_solver_analyze_entail_wit_13_2_learnt : solver_analyze_entail_wit_13_2_learnt.
 Proof.
   LLM_pre_process ltac:(lia).
-  bind_fact ( analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan_2 anz_focus phase Ccur j ind S0_2 R0_2
-      learnt0_2 x_2 Sscan_2 Rscan_2 learnt_scan_2 words_scan_2 cnt ) as H_analyze_clause_scan_inv.
+  bind_fact ( analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R2
+      learnt0 x Sscan Rscan learnt_scan words_scan cnt ) as H_analyze_clause_scan_inv.
   bind_fact ( Ccur = lits_denote clause_words2 ) as H_Ccur.
   pose proof H_analyze_clause_scan_inv as Hscan_original.
   unfold analyze_clause_scan_inv in H_analyze_clause_scan_inv.
@@ -529,9 +526,9 @@ Proof.
   destruct Hinitial as
     [HS0 [HR0 [Hlearnt0 [Hx0 [Hqtail_initial
     [Hconflict [HS [HR Hlearnt]]]]]]]].
-  destruct (msat_analysis_ready_scan_facts anz_n anz_F anz_A_arr K Mscan_2
+  destruct (msat_analysis_ready_scan_facts anz_n anz_F anz_A_arr K Mscan
     anz_focus Hready) as (Hwf & Hstable & Htrailimpl & Hqtrail & Hlevel0).
-  destruct (msat_analysis_equiv_transport anz_n Mact Mscan_2 Hequiv_scan)
+  destruct (msat_analysis_equiv_transport anz_n Mact Mscan Hequiv_scan)
     as (_ & _ & Hview).
   destruct Hconflict as
     [Hent [Hfalse_raw [Hconf_wf [Hconf_nd [l [HlC Hllevel]]]]]].
@@ -565,21 +562,21 @@ Proof.
   unfold analyze_start_S, analyze_start_learnt in Hainv.
   rewrite <- HS, <- HR, <- Hlearnt in Hainv.
   rewrite Hview in Hainv.
-  assert (Hqtailind : ms_qtail Mscan_2 = ind + 1).
+  assert (Hqtailind : ms_qtail Mscan = ind + 1).
   { pose proof Hequiv_scan as Hequiv_qtail.
     unfold analysis_core_equiv in Hequiv_qtail.
     destruct Hequiv_qtail as [_ [_ [Eqtail _]]]. lia. }
-  assert (HinS : In (literal_var l) Sscan_2).
+  assert (HinS : In (literal_var l) Sscan).
   { rewrite HS. unfold analyze_start_S.
     apply in_map. apply filter_In. split; [exact HlC|].
     apply at_current_level_b_true_iff.
     rewrite msolver_view_current_level. exact Hllevel. }
   assert (Hcntpos : 0 < cnt).
-  { rewrite Hcnt. destruct Sscan_2 as [|s ss].
+  { rewrite Hcnt. destruct Sscan as [|scan_head scan_tail].
     - contradiction.
-    - rewrite Zlength_cons. pose proof (Zlength_nonneg ss). lia. }
-  assert (HSrank : forall v, In v Sscan_2 -> exists r,
-    assignment_rank (msolver_view anz_n Mscan_2) v = Some r /\
+    - rewrite Zlength_cons. pose proof (Zlength_nonneg scan_tail). lia. }
+  assert (HSrank : forall v, In v Sscan -> exists r,
+    assignment_rank (msolver_view anz_n Mscan) v = Some r /\
     Z.of_nat r <= ind).
   { pose proof Hainv as Hainv_fields.
     unfold analyze_inv in Hainv_fields.
@@ -594,8 +591,8 @@ Proof.
     rewrite <- Hqtrail, Hqtailind in Hbound. lia. }
   destruct (HSrank (literal_var l) HinS) as
     [rl [Hlrank Hlrankle]].
-  assert (Hbackward : analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mscan_2
-    anz_focus words_scan_2 cnt ind Sscan_2 Rscan_2 learnt_scan_2).
+  assert (Hbackward : analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mscan
+    anz_focus words_scan cnt ind Sscan Rscan learnt_scan).
   { unfold analyze_backward_scan_inv.
     split; [exact Hready|].
     split; [exact Hainv|].
@@ -612,23 +609,23 @@ Proof.
     - intros v Hv. rewrite HR in Hv. contradiction.
     - exists (literal_var l), rl. split; [ | split ]; assumption. }
   assert (Hindex : 0 <= ind <
-    Zlength (mt_trail (ms_core Mscan_2))) by
+    Zlength (mt_trail (ms_core Mscan))) by
     (rewrite <- Hqtrail; exact Hind_scan).
-  pose proof (msat_trail_lit_var_range anz_n Mscan_2 ind Hwf Hindex)
+  pose proof (msat_trail_lit_var_range anz_n Mscan ind Hwf Hindex)
     as Hvarrange.
   assert (Htagzero :
-    Znth (lit_var_c (Znth ind (mt_trail (ms_core Mscan_2)) 0))
-      (ms_tags Mscan_2) 0 = 0 -> 0 < ind).
+    Znth (lit_var_c (Znth ind (mt_trail (ms_core Mscan)) 0))
+      (ms_tags Mscan) 0 = 0 -> 0 < ind).
   { intro Hzero. destruct (Z.eq_dec ind 0) as [Hind0|]; [|lia].
     subst ind. assert (rl = 0%nat) by lia. subst rl.
     cbn [msolver_view view_of assignment_rank] in Hlrank.
     pose proof (trail_pos_var _ _ _ Hlrank) as Hlvar.
-    change (lit_var_c (Znth 0 (mt_trail (ms_core Mscan_2)) 0) =
+    change (lit_var_c (Znth 0 (mt_trail (ms_core Mscan)) 0) =
       literal_var l) in Hlvar.
     assert (HlAnalyze : In (literal_var l)
-      (analyze_tags Sscan_2 Rscan_2 learnt_scan_2)).
+      (analyze_tags Sscan Rscan learnt_scan)).
     { unfold analyze_tags. apply in_or_app. left. exact HinS. }
-    assert (HlTagged : In (literal_var l) (ms_tagged Mscan_2)).
+    assert (HlTagged : In (literal_var l) (ms_tagged Mscan)).
     { eapply Permutation_in; [apply Permutation_sym; exact Hperm|exact HlAnalyze]. }
     pose proof Htags as Htags_copy.
     destruct Htags_copy as [_ [_ [_ [_ Htagiff]]]].
@@ -637,27 +634,19 @@ Proof.
     pose proof (proj2 (Htagiff (literal_var l) Hlrange) HlTagged) as Htagone.
     rewrite <- Hlvar in Htagone. congruence. }
   assert (Hscan_box : unit -> analyze_clause_scan_inv anz_n anz_F anz_A_arr K
-    Mact Mscan_2 anz_focus AnalyzeInitial Ccur j ind S0_2 R0_2 learnt0_2 x_2
-    Sscan_2 Rscan_2 learnt_scan_2 words_scan_2 cnt).
+    Mact Mscan anz_focus AnalyzeInitial Ccur j ind S0 R2 learnt0 x
+    Sscan Rscan learnt_scan words_scan cnt).
   { intro. exact Hscan_original. }
   destruct Hvarrange as [Hvarlo Hvarhi].
   Left. Left.
-  Exists activity_ptr_scan orderpos_ptr_scan
-    words_scan_2 Sscan_2 Rscan_2 learnt_scan_2 Mscan_2.
+  Exists Mscan Sscan Rscan learnt_scan activity_ptr_scan orderpos_ptr_scan words_scan.
   split_pure_spatial.
-  - cancel (Veci.rep learnt_pre words_scan_2).
+  - cancel (Veci.rep learnt words_scan).
     cancel.
   - split_pures; dump_pre_spatial; try solve [auto | lia].
     + rewrite Z.sub_0_r. exact Hvarlo.
     + rewrite Z.sub_0_r. exact Hvarhi.
     + rewrite !Z.sub_0_r. exact Htagzero.
-Qed.
-
-
-Lemma proof_of_solver_analyze_entail_wit_14_5_learnt : solver_analyze_entail_wit_14_5_learnt.
-Proof.
-  LLM_pre_process ltac:(lia).
-  msat_analyze_learnt_undef_frame words_done Sdone Rdone learnt_done Mdone.
 Qed.
 
 
@@ -699,20 +688,14 @@ Proof.
     activity_ptr_scan 0 anz_n (ms_activity Mscan)).
   Intros_p Hactivity.
   replace (anz_n - 0) with anz_n in Hactivity by lia.
-  split_pures.
-  - dump_pre_spatial. exact Hheap.
-  - dump_pre_spatial. lia.
-  - dump_pre_spatial. lia.
-  - dump_pre_spatial. exact Hactivity.
-  - dump_pre_spatial. exact H_lit_var_c_2.
-  - dump_pre_spatial. exact H_lit_var_c.
-  - dump_pre_spatial. exact Hheap.
+  split_pures; dump_pre_spatial; first [assumption | exact Hheap | lia].
 Qed.
 
 
 Lemma proof_of_solver_analyze_partial_solve_wit_134_pure : solver_analyze_partial_solve_wit_134_pure.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
   match goal with
   | Hscan : analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus
       words_resolved cnt ind Sresolved Rresolved learnt_resolved |- _ =>
@@ -757,9 +740,9 @@ Proof.
       H_level_of.
   pose proof H_analysis_cancel_ready as H_analysis_cancel_ready_folded.
   pose proof H_level_of as H_level_of_folded.
-  destruct H_analysis_cancel_ready as [M0 [Hready [Hequiv Hrest]]].
+  destruct H_analysis_cancel_ready as [Mbase [Hready [Hequiv Hrest]]].
   destruct Hready as [[Hpending Hweak] Hready].
-  assert (Hwf0 : mtrail_wf anz_n (ms_core M0)).
+  assert (Hwf0 : mtrail_wf anz_n (ms_core Mbase)).
   { destruct K as [A_inst | A_proc]; cbn in Hweak.
     - exact (msw_trail_wf Hweak).
     - exact (msa_trail_wf Hweak). }
@@ -797,7 +780,7 @@ Proof.
   pose proof Hexit as Hexit_copy.
   unfold analyze_resolution_exit in Hexit_copy.
   destruct Hexit_copy as (_ & Hlen & _).
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 
@@ -825,7 +808,7 @@ Qed.
 Lemma proof_of_solver_lit_removable_entail_wit_2_split_goal_1 : solver_lit_removable_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (retval_3 - 1 - 0) with (retval_3 - 1) by lia.
+  replace (retval_2 - 1 - 0) with (retval_2 - 1) by lia.
   reflexivity.
 Qed.
 
@@ -833,7 +816,12 @@ Qed.
 Lemma proof_of_solver_lit_removable_entail_wit_2 : solver_lit_removable_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_lit_removable_entail_wit_2_split_goal_1.
+  Goal_apply (proof_of_solver_lit_removable_entail_wit_2_split_goal_1
+    lrm_n lrm_F lrm_A_arr lrm_K M0 lrm_focus l minl
+    tags_now tagged_now stack_now done top p retval retval_2 cap
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30).
 Qed.
 
 
@@ -841,14 +829,14 @@ Qed.
 Lemma proof_of_solver_lit_removable_partial_solve_wit_3_pure : solver_lit_removable_partial_solve_wit_3_pure.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  msat_lit_var_parity_bounds l_pre.
+  msat_lit_var_parity_bounds l.
 Qed.
 
 
 Lemma proof_of_solver_lit_removable_partial_solve_wit_25_pure : solver_lit_removable_partial_solve_wit_25_pure.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( retval = Zlength stack_now ) as H_retval.
+  bind_fact ( retval_3 = Zlength stack_now ) as H_retval.
   bind_fact ( analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M0 lrm_focus ) as H_analysis_cancel_ready.
   bind_fact ( removable_reason_focus lrm_n M0 (Znth (Zlength stack_now - 1) stack_now 0) (Znth (Znth (Zlength
       stack_now - 1) stack_now 0) (ms_reason_words M0) 0) Cnext ) as H_removable_reason_focus.
@@ -897,14 +885,14 @@ Abort.
 Lemma proof_of_solver_lit_removable_which_implies_wit_4 : solver_lit_removable_which_implies_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact (removable_dfs_loop_inv lrm_n M0 l_pre minl_pre
+  bind_fact (removable_dfs_loop_inv lrm_n M0 l minl
     (ms_tagged M0) tags_now tagged_now stack_now done) as Hinv.
   bind_fact (0 < Zlength stack_now) as Hlen.
   bind_fact (v = Znth (Zlength stack_now - 1) stack_now 0) as Hv.
   pose proof (list_last_sublist__lit_removable
     stack_now v Hlen Hv) as Hlast.
   Exists (sublist 0 (Zlength stack_now - 1) stack_now).
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 

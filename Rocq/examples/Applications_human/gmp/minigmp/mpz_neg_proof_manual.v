@@ -26,7 +26,7 @@ Lemma proof_of_mpz_neg_safety_wit_1_eq_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  prop_apply (mpd_store_Z_compact_range UINT_MOD ptr (Zabs z_eq) (Zabs size)).
+  prop_apply (mpd_store_Z_compact_range UINT_MOD ptr (Zabs z) (Zabs size)).
   Intros.
   dump_pre_spatial.
   match goal with
@@ -49,7 +49,7 @@ Lemma proof_of_mpz_neg_safety_wit_2_neq_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  prop_apply (mpd_store_Z_compact_range UINT_MOD rptr (Zabs z_neq) (Zabs rsize)).
+  prop_apply (mpd_store_Z_compact_range UINT_MOD rptr (Zabs z) (Zabs rsize)).
   Intros.
   dump_pre_spatial.
   match goal with
@@ -70,10 +70,10 @@ Qed.
 Lemma proof_of_mpz_neg_entail_wit_1_eq : mpz_neg_entail_wit_1_eq.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst rop_pre.
+  subst rop.
   unfold store_Z.
   Intros ptr size cap.
-  Exists ptr cap size.
+  Exists ptr size cap.
   split_pure_spatial.
   - normalize.
     repeat cancel.
@@ -85,8 +85,8 @@ Lemma proof_of_mpz_neg_return_wit_1_eq_split_goal_spatial :
   mpz_neg_return_wit_1_eq_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst rop_pre.
-  prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z_eq) (Zabs size)).
+  subst rop.
+  prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z) (Zabs size)).
   Intros.
   unfold store_Z.
   Exists ptr (- size) cap.
@@ -115,7 +115,7 @@ Lemma proof_of_mpz_neg_return_wit_2_neq_split_goal_2 :
   mpz_neg_return_wit_2_neq_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (mpd_store_Z_to_is_compact_Z rptr (Zabs z_neq) (Zabs rsize)).
+  prop_apply (mpd_store_Z_to_is_compact_Z rptr (Zabs z) (Zabs rsize)).
   Intros.
   dump_pre_spatial.
   apply same_sign_opp_compact_abs; assumption.

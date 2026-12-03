@@ -26,11 +26,11 @@ Proof.
     p i n n rows).
   - dump_pre_spatial.
     lia.
-  - rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+  - rewrite (Znth_indep rows i nil inhabitant) by lia.
     sep_apply_l_atomic
       (IntArray.full_split_to_missing_i
         (p + i * n * sizeof_front_end_type FET_int)
-        j n (Znth i rows __default_app1_Z) 0).
+        j n (Znth i rows inhabitant) 0).
     + dump_pre_spatial.
       lia.
     + split_pure_spatial.
@@ -47,7 +47,7 @@ Proof.
         by (rewrite sizeof_int; lia).
       cancel (IntArray.missing_i
         (p + i * n * sizeof_front_end_type FET_int)
-        j 0 n (Znth i rows __default_app1_Z)).
+        j 0 n (Znth i rows inhabitant)).
       Intros_r v.
       apply_sepcon_adjoint.
       Intros_p Hval.
@@ -79,15 +79,15 @@ Proof.
   sep_apply (IntArray2.full_split_to_missing_i p i size size rows);
     try lia.
   cancel (IntArray2.missing_i p i 0 size size rows).
-  replace (Znth i rows nil) with (Znth i rows __default_app1_Z)
+  replace (Znth i rows nil) with (Znth i rows inhabitant)
     by (apply Znth_indep; try lia).
   change (IntArray2.ElemArray.full (IntArray2.row_addr p size i)
-    size (Znth i rows __default_app1_Z)) with
+    size (Znth i rows inhabitant)) with
     (IntArray.full (p + i * size * sizeof (INT))
-      size (Znth i rows __default_app1_Z)).
+      size (Znth i rows inhabitant)).
   sep_apply (IntArray.full_split_to_missing_i
     (p + i * size * sizeof (INT)) j size
-    (Znth i rows __default_app1_Z) 0); try lia.
+    (Znth i rows inhabitant) 0); try lia.
   split_pure_spatial.
   2: {
     dump_pre_spatial.
@@ -96,7 +96,7 @@ Proof.
   rewrite !Z.mul_assoc.
   cancel (IntArray.missing_i
     (p + i * size * sizeof (INT))
-    j 0 size (Znth i rows __default_app1_Z)).
+    j 0 size (Znth i rows inhabitant)).
   cancel (IntArray2.missing_i p i 0 size size rows).
   Intros_r v.
   apply_sepcon_adjoint.
@@ -129,19 +129,19 @@ Proof.
     lia.
   - Intros row_ptr.
     Exists row_ptr.
-    rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+    rewrite (Znth_indep rows i nil inhabitant) by lia.
     unfold StorePtrAsElement.storeA.
     change (IntPtrArray2.ElemArray.full row_ptr
-      (Zlength (Znth i rows __default_app1_Z))
-      (Znth i rows __default_app1_Z)) with
-      (IntArray.full row_ptr (Zlength (Znth i rows __default_app1_Z))
-        (Znth i rows __default_app1_Z)).
+      (Zlength (Znth i rows inhabitant))
+      (Znth i rows inhabitant)) with
+      (IntArray.full row_ptr (Zlength (Znth i rows inhabitant))
+        (Znth i rows inhabitant)).
     normalize.
     split_pure_spatial.
     + cancel (IntPtrArray2.missing_i p size i row_ptr rows).
       cancel (IntArray.full row_ptr
-        (Zlength (Znth i rows __default_app1_Z))
-        (Znth i rows __default_app1_Z)).
+        (Zlength (Znth i rows inhabitant))
+        (Znth i rows inhabitant)).
       Intros_r v.
       apply_sepcon_adjoint.
       Intros_p Hval.
@@ -160,18 +160,18 @@ Proof.
   Intros_p Hmodel.
   prop_apply (GraphMatrixPtr.missing_i_rows_Zlength p size i row_ptr rows).
   Intros.
-  rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   sep_apply_l_atomic
     (IntArray.full_split_to_missing_i row_ptr j
-      (Zlength (Znth i rows __default_app1_Z))
-      (Znth i rows __default_app1_Z) 0).
+      (Zlength (Znth i rows inhabitant))
+      (Znth i rows inhabitant) 0).
   - dump_pre_spatial.
     lia.
   - normalize.
     split_pure_spatial.
     + cancel (IntArray.missing_i row_ptr j 0
-        (Zlength (Znth i rows __default_app1_Z))
-        (Znth i rows __default_app1_Z)).
+        (Zlength (Znth i rows inhabitant))
+        (Znth i rows inhabitant)).
       cancel (IntPtrArray2.missing_i p size i row_ptr rows).
       cancel.
       Intros_r v.
@@ -191,12 +191,12 @@ Proof.
   Intros_p Hmodel.
   prop_apply (GraphMatrixPtr.missing_i_rows_Zlength p size i row_ptr rows).
   Intros.
-  rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   normalize.
   split_pure_spatial.
   + cancel (IntArray.full row_ptr
-      (Zlength (Znth i rows __default_app1_Z))
-      (Znth i rows __default_app1_Z)).
+      (Zlength (Znth i rows inhabitant))
+      (Znth i rows inhabitant)).
     cancel (IntPtrArray2.missing_i p size i row_ptr rows).
     Intros_r v.
     apply_sepcon_adjoint.
@@ -215,16 +215,16 @@ Proof.
     p size i row_ptr rows).
   Intros.
   unfold GraphMatrixPtr.row_rep.
-  rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   normalize.
   split_pure_spatial.
   + cancel (IntArray.full row_ptr
-      (Zlength (Znth i rows __default_app1_Z))
-      (Znth i rows __default_app1_Z)).
+      (Zlength (Znth i rows inhabitant))
+      (Znth i rows inhabitant)).
     cancel (IntPtrArray2.missing_i p size i row_ptr rows).
     cancel.
   + dump_pre_spatial.
-    exact H.
+    assumption.
 Qed.
 
 Lemma graph_matrix_strategy11_correctness : graph_matrix_strategy11.

@@ -71,10 +71,13 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
+Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
+Lemma proof_of_solver_entail_wit_11 : solver_entail_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.

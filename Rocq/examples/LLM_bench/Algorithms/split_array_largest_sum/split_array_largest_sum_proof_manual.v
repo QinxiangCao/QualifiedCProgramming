@@ -8,7 +8,7 @@ Local Open Scope sac.
 Lemma proof_of_check_entail_wit_1_split_goal_1 : check_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  change (SplitProgress (@nil Z) cap_pre 1 0). apply split_progress_empty.
+  change (SplitProgress (@nil Z) cap 1 0). apply split_progress_empty.
 Qed.
 
 Lemma proof_of_check_entail_wit_1 : check_entail_wit_1.
@@ -89,7 +89,7 @@ Qed.
 Lemma proof_of_check_return_wit_3_split_goal_1 : check_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (proj2 (SplitInfeasible_legacy l m_pre cap_pre ltac:(lia) ltac:(lia) PreH10)).
+  apply (proj2 (SplitInfeasible_legacy l m cap ltac:(lia) ltac:(lia) PreH10)).
   unfold CannotSplit. intros cnt' cur' Hstate.
   pose proof (PrefixSplitState_items_bound _ _ _ _ _ Hstate i ltac:(lia)). lia.
 Qed.
@@ -164,12 +164,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hq0 : 0 <= (right-left) ÷ 2) by (apply Z.quot_pos; lia).
   assert (Hqlt : (right-left) ÷ 2 < right-left) by (apply Z.quot_lt; lia).
-  assert (Hbound : res_2 <= left + (right-left) ÷ 2).
+  assert (Hbound : res <= left + (right-left) ÷ 2).
   { match goal with H : _ -> SplitFeasible _ _ _ |- _ =>
       specialize (H ltac:(lia)); destruct H as [v [Hp Hv]] end.
     match goal with H : MinimizedMaxSegmentSum _ _ _ |- _ =>
       pose proof (minimized_lower_bound _ _ _ _ H Hp) end. lia. }
-  Exists res_2. split_pure_spatial.
+  Exists res. split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.
@@ -179,13 +179,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hq0 : 0 <= (right-left) ÷ 2) by (apply Z.quot_pos; lia).
   assert (Hqlt : (right-left) ÷ 2 < right-left) by (apply Z.quot_lt; lia).
-  assert (Hbound : left + (right-left) ÷ 2 < res_2).
-  { destruct (Z_lt_ge_dec (left + (right-left) ÷ 2) res_2); [assumption |].
+  assert (Hbound : left + (right-left) ÷ 2 < res).
+  { destruct (Z_lt_ge_dec (left + (right-left) ÷ 2) res); [assumption |].
     exfalso. match goal with H : _ -> SplitInfeasible _ _ _ |- _ =>
       specialize (H ltac:(lia)); apply H end.
-    exists res_2. split; [|lia].
+    exists res. split; [|lia].
     eapply minimized_partition_witness; eassumption. }
-  Exists res_2. split_pure_spatial.
+  Exists res. split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.

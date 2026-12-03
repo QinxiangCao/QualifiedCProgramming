@@ -7,6 +7,7 @@ open SimpleC.SL.CArch
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.FloatLib
+open SimpleC.SL.CNotation
 open Unifysl.LogicGenerator.demo932
 open scoped SimpleC.SL.SAC
 
@@ -18,9 +19,9 @@ local notation "store_2byte" => DerivedPredSig.store_2byte Endian
 local notation "store_4byte" => DerivedPredSig.store_4byte Endian
 local notation "store_8byte" => DerivedPredSig.store_8byte Endian
 local notation "store_16byte" => DerivedPredSig.store_16byte Endian
-local notation "store_char" => DerivedPredSig.store_char Arch
+local notation "store_char" => DerivedPredSig.store_char Arch Endian
 local notation "undef_store_char" => DerivedPredSig.undef_store_char Arch
-local notation "store_uchar" => DerivedPredSig.store_uchar Arch
+local notation "store_uchar" => DerivedPredSig.store_uchar Arch Endian
 local notation "undef_store_uchar" => DerivedPredSig.undef_store_uchar Arch
 local notation "store_bool" => DerivedPredSig.store_bool Arch
 local notation "undef_store_bool" => DerivedPredSig.undef_store_bool Arch
@@ -70,99 +71,99 @@ local notation "valid_ptr_value" => DerivedPredSig.valid_ptr_value Arch
 theorem valid_store_char (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_char CRules x v)
       (CRules.coq_prop
-        ((Byte.min_signed <= v ∧ v <= Byte.max_signed) ∧ isvalidptr_char x)) := by
-  intro _ h
-  exact ⟨⟨h.1.2.2, h.1.2.1⟩, h.1.1⟩
+        ((Byte.min_signed <= v ∧ v <= Byte.max_signed) ∧ valid_object Arch x 1 1)) := by
+  intro state h
+  exact ⟨store_char_range CRules x v state h, h.1.1⟩
 
 theorem valid_store_uchar (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_uchar CRules x v)
-      (CRules.coq_prop ((0 <= v ∧ v <= Byte.max_unsigned) ∧ isvalidptr_char x)) := by
-  intro _ h
-  exact ⟨h.1.2, h.1.1⟩
+      (CRules.coq_prop ((0 <= v ∧ v <= Byte.max_unsigned) ∧ valid_object Arch x 1 1)) := by
+  intro state h
+  exact ⟨store_uchar_range CRules x v state h, h.1.1⟩
 
 theorem valid_undef_store_char (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_char CRules x)
-      (CRules.coq_prop (isvalidptr_char x)) := by
+      (CRules.coq_prop (valid_object Arch x 1 1)) := by
   intro _ h
   exact h.1
 
 theorem valid_undef_store_uchar (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_uchar CRules x)
-      (CRules.coq_prop (isvalidptr_char x)) := by
+      (CRules.coq_prop (valid_object Arch x 1 1)) := by
   intro _ h
   exact h.1
 
 theorem valid_store_short (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_short CRules x v)
-      (CRules.coq_prop ((-32768 <= v ∧ v <= 32767) ∧ isvalidptr_short x)) := by
-  intro _ h
-  exact ⟨⟨h.1.2.2, h.1.2.1⟩, h.1.1⟩
+      (CRules.coq_prop ((-32768 <= v ∧ v <= 32767) ∧ valid_object Arch x 2 2)) := by
+  intro state h
+  exact ⟨store_short_range CRules x v state h, h.1.1⟩
 
 theorem valid_store_ushort (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_ushort CRules x v)
-      (CRules.coq_prop ((0 <= v ∧ v <= 65535) ∧ isvalidptr_short x)) := by
-  intro _ h
-  exact ⟨h.1.2, h.1.1⟩
+      (CRules.coq_prop ((0 <= v ∧ v <= 65535) ∧ valid_object Arch x 2 2)) := by
+  intro state h
+  exact ⟨store_ushort_range CRules x v state h, h.1.1⟩
 
 theorem valid_undef_store_short (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_short CRules x)
-      (CRules.coq_prop (isvalidptr_short x)) := by
+      (CRules.coq_prop (valid_object Arch x 2 2)) := by
   intro _ h
   exact h.1
 
 theorem valid_undef_store_ushort (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_ushort CRules x)
-      (CRules.coq_prop (isvalidptr_short x)) := by
+      (CRules.coq_prop (valid_object Arch x 2 2)) := by
   intro _ h
   exact h.1
 
 theorem valid_store_int (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_int CRules x v)
       (CRules.coq_prop
-        ((Int.min_signed <= v ∧ v <= Int.max_signed) ∧ isvalidptr_int x)) := by
-  intro _ h
-  exact ⟨⟨h.1.2.2, h.1.2.1⟩, h.1.1⟩
+        ((Int.min_signed <= v ∧ v <= Int.max_signed) ∧ valid_object Arch x 4 4)) := by
+  intro state h
+  exact ⟨store_int_range CRules x v state h, h.1.1⟩
 
 theorem valid_store_uint (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_uint CRules x v)
-      (CRules.coq_prop ((0 <= v ∧ v <= Int.max_unsigned) ∧ isvalidptr_int x)) := by
-  intro _ h
-  exact ⟨h.1.2, h.1.1⟩
+      (CRules.coq_prop ((0 <= v ∧ v <= Int.max_unsigned) ∧ valid_object Arch x 4 4)) := by
+  intro state h
+  exact ⟨store_uint_range CRules x v state h, h.1.1⟩
 
 theorem valid_undef_store_int (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_int CRules x)
-      (CRules.coq_prop (isvalidptr_int x)) := by
+      (CRules.coq_prop (valid_object Arch x 4 4)) := by
   intro _ h
   exact h.1
 
 theorem valid_undef_store_uint (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_uint CRules x)
-      (CRules.coq_prop (isvalidptr_int x)) := by
+      (CRules.coq_prop (valid_object Arch x 4 4)) := by
   intro _ h
   exact h.1
 
 theorem valid_store_int64 (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_int64 CRules x v)
       (CRules.coq_prop
-        ((Int64.min_signed <= v ∧ v <= Int64.max_signed) ∧ isvalidptr_int64 x)) := by
-  intro _ h
-  exact ⟨⟨h.1.2.2, h.1.2.1⟩, h.1.1⟩
+        ((Int64.min_signed <= v ∧ v <= Int64.max_signed) ∧ valid_object Arch x 8 4)) := by
+  intro state h
+  exact ⟨store_int64_range CRules x v state h, h.1.1⟩
 
 theorem valid_store_uint64 (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_uint64 CRules x v)
-      (CRules.coq_prop ((0 <= v ∧ v <= Int64.max_unsigned) ∧ isvalidptr_int64 x)) := by
-  intro _ h
-  exact ⟨h.1.2, h.1.1⟩
+      (CRules.coq_prop ((0 <= v ∧ v <= Int64.max_unsigned) ∧ valid_object Arch x 8 4)) := by
+  intro state h
+  exact ⟨store_uint64_range CRules x v state h, h.1.1⟩
 
 theorem valid_undef_store_int64 (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_int64 CRules x)
-      (CRules.coq_prop (isvalidptr_int64 x)) := by
+      (CRules.coq_prop (valid_object Arch x 8 4)) := by
   intro _ h
   exact h.1
 
 theorem valid_undef_store_uint64 (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_uint64 CRules x)
-      (CRules.coq_prop (isvalidptr_int64 x)) := by
+      (CRules.coq_prop (valid_object Arch x 8 4)) := by
   intro _ h
   exact h.1
 
@@ -170,87 +171,87 @@ theorem valid_store_int128 (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_int128 CRules x v)
       (CRules.coq_prop
         ((SimpleC.SL.IntLib.Int128.min_signed <= v ∧
-            v <= SimpleC.SL.IntLib.Int128.max_signed) ∧ isvalidptr_int128 x)) := by
-  intro _ h
-  exact ⟨⟨h.1.2.2, h.1.2.1⟩, h.1.1⟩
+            v <= SimpleC.SL.IntLib.Int128.max_signed) ∧ valid_object Arch x 16 4)) := by
+  intro state h
+  exact ⟨store_int128_range CRules x v state h, h.1.1⟩
 
 theorem valid_store_uint128 (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_uint128 CRules x v)
       (CRules.coq_prop
         ((0 <= v ∧ v <= SimpleC.SL.IntLib.Int128.max_unsigned) ∧
-          isvalidptr_int128 x)) := by
-  intro _ h
-  exact ⟨h.1.2, h.1.1⟩
+          valid_object Arch x 16 4)) := by
+  intro state h
+  exact ⟨store_uint128_range CRules x v state h, h.1.1⟩
 
 theorem valid_undef_store_int128 (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_int128 CRules x)
-      (CRules.coq_prop (isvalidptr_int128 x)) := by
+      (CRules.coq_prop (valid_object Arch x 16 4)) := by
   intro _ h
   exact h.1
 
 theorem valid_undef_store_uint128 (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_uint128 CRules x)
-      (CRules.coq_prop (isvalidptr_int128 x)) := by
+      (CRules.coq_prop (valid_object Arch x 16 4)) := by
   intro _ h
   exact h.1
 
 theorem valid_store_float (CRules : SeparationLogicSig) (x : Int) (v : fp32) :
     CRules.derivable1 (store_float CRules x v)
-      (CRules.coq_prop (isvalidptr_float x)) := by
+      (CRules.coq_prop (valid_object Arch x 4 4)) := by
   intro _ h
   exact h.1.1
 
 theorem valid_store_double (CRules : SeparationLogicSig) (x : Int) (v : fp64) :
     CRules.derivable1 (store_double CRules x v)
-      (CRules.coq_prop (isvalidptr_double x)) := by
+      (CRules.coq_prop (valid_object Arch x 8 8)) := by
   intro _ h
   exact h.1.1
 
 theorem valid_store_long_double
     (CRules : SeparationLogicSig) (x : Int) (v : fp128) :
     CRules.derivable1 (store_long_double CRules x v)
-      (CRules.coq_prop (isvalidptr_long_double x)) := by
+      (CRules.coq_prop (valid_object Arch x 16 8)) := by
   intro _ h
   exact h.1.1
 
 theorem valid_store_finite_float
     (CRules : SeparationLogicSig) (x : Int) (v : fp32) :
     CRules.derivable1 (store_finite_float CRules x v)
-      (CRules.coq_prop (fp32_isFinite v ∧ isvalidptr_float x)) := by
+      (CRules.coq_prop (fp32_isFinite v ∧ valid_object Arch x 4 4)) := by
   intro _ h
   exact ⟨h.1, h.2.1.1⟩
 
 theorem valid_store_finite_double
     (CRules : SeparationLogicSig) (x : Int) (v : fp64) :
     CRules.derivable1 (store_finite_double CRules x v)
-      (CRules.coq_prop (fp64_isFinite v ∧ isvalidptr_double x)) := by
+      (CRules.coq_prop (fp64_isFinite v ∧ valid_object Arch x 8 8)) := by
   intro _ h
   exact ⟨h.1, h.2.1.1⟩
 
 theorem valid_store_finite_long_double
     (CRules : SeparationLogicSig) (x : Int) (v : fp128) :
     CRules.derivable1 (store_finite_long_double CRules x v)
-      (CRules.coq_prop (fp128_isFinite v ∧ isvalidptr_long_double x)) := by
+      (CRules.coq_prop (fp128_isFinite v ∧ valid_object Arch x 16 8)) := by
   intro _ h
   exact ⟨h.1, h.2.1.1⟩
 
 theorem valid_store_ptr (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_ptr CRules x v)
-      (CRules.coq_prop (isvalidptr x ∧ valid_ptr_value v)) := by
-  intro _ h
-  exact ⟨h.1.1, h.1.2⟩
-
-theorem valid_undef_store_ptr (CRules : SeparationLogicSig) (x : Int) :
-    CRules.derivable1 (undef_store_ptr CRules x)
-      (CRules.coq_prop (isvalidptr x)) := by
+      (CRules.coq_prop (valid_object Arch x (DerivedPredSig.sizeof_front_end_type Arch FET_ptr) Arch.ptr_align ∧ valid_ptr_value v)) := by
   intro _ h
   exact h.1
 
-private theorem singleton_interval0 (x : Int) (h : isvalidptr_char x) :
+theorem valid_undef_store_ptr (CRules : SeparationLogicSig) (x : Int) :
+    CRules.derivable1 (undef_store_ptr CRules x)
+      (CRules.coq_prop (valid_object Arch x (DerivedPredSig.sizeof_front_end_type Arch FET_ptr) Arch.ptr_align)) := by
+  intro _ h
+  exact h.1
+
+private theorem singleton_interval0 (x : Int) (h : valid_object Arch x 1 1) :
     Zlength ([x] : List Int) = 1 ∧ interval_list 0 0 Arch.addr_max_unsigned ([x] : List Int) := by
-  unfold DerivedPredSig.isvalidptr_char at h
-  change x >= 0 ∧ x <= Arch.addr_max_unsigned at h
-  exact ⟨by simp, interval_list_cons [] x interval_list_nil h.1 (by omega) .nil⟩
+  have hx := h.1.1
+  have hi := h.1.2.2
+  exact ⟨by simp, interval_list_cons [] x interval_list_nil hx (by omega) .nil⟩
 
 private theorem singleton_interval3 (x : Int) (hlo : 0 <= x)
     (hhi : x + 3 <= Arch.addr_max_unsigned) :
@@ -261,7 +262,7 @@ theorem undef_store_char_align (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_char CRules x) (store_align_n CRules 1) := by
   intro state h
   refine ⟨[x], singleton_interval0 x h.1, ?_⟩
-  exact ⟨h.1, CRules.toContext.derivable1_sepcon_emp_r _ state h.2⟩
+  exact ⟨h.1, h.2⟩
 
 theorem store_char_align (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_char CRules x v) (store_align_n CRules 1) := by
@@ -270,7 +271,7 @@ theorem store_char_align (CRules : SeparationLogicSig) (x v : Int) :
     (store_char_undef_store_char CRules x v state h)
 
 theorem store_byte_align1 (CRules : SeparationLogicSig) (x : Int)
-    (hvalid : isvalidptr_char x) :
+    (hvalid : valid_object Arch x 1 1) :
     CRules.derivable1 (store_byte_noninit CRules x) (store_align_n CRules 1) := by
   intro state h
   refine ⟨[x], singleton_interval0 x hvalid, ?_⟩
@@ -288,8 +289,9 @@ theorem store_uchar_align (CRules : SeparationLogicSig) (x v : Int) :
     (store_uchar_undef_store_uchar CRules x v state h)
 
 theorem undef_store_bool_align (CRules : SeparationLogicSig) (x : Int) :
-    CRules.derivable1 (undef_store_bool CRules x) (store_align_n CRules 1) :=
-  undef_store_uchar_align CRules x
+    CRules.derivable1 (undef_store_bool CRules x) (store_align_n CRules 1) := by
+  intro state h
+  exact store_byte_align1 CRules x h.1 state h.2
 
 theorem store_bool_align (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_bool CRules x v) (store_align_n CRules 1) := by
@@ -299,11 +301,11 @@ theorem store_bool_align (CRules : SeparationLogicSig) (x v : Int) :
 
 private theorem undef_store_word_align4 (CRules : SeparationLogicSig) (x : Int)
     (state : CRules.model)
-    (h : isvalidptr_int x)
-    (hstore : store_4byte_noninit CRules x state) :
+    (h : valid_object Arch x 4 4)
+    (hstore : undef_store_bytes CRules x 4 state) :
     store_align4_n CRules 1 state := by
-  have hhi : x + 3 <= Arch.addr_max_unsigned := h.2.1
-  refine ⟨[x], singleton_interval3 x h.1 hhi, ?_⟩
+  have hhi : x + 3 <= Arch.addr_max_unsigned := by have := h.1.2.2; omega
+  refine ⟨[x], singleton_interval3 x h.1.1 hhi, ?_⟩
   exact ⟨h, CRules.toContext.derivable1_sepcon_emp_r _ _ hstore⟩
 
 theorem undef_store_int_align4 (CRules : SeparationLogicSig) (x : Int) :
@@ -369,32 +371,23 @@ private theorem store8_split4 (CRules : SeparationLogicSig) (x : Int) :
   exact CRules.toContext.derivable1_trans _ _ _ h1
     (CRules.toContext.derivable1_trans _ _ _ h2 h3)
 
-private theorem int64_valid_words (x : Int) (h : isvalidptr_int64 x) :
-    isvalidptr_int x ∧ isvalidptr_int (x + 4) := by
-  unfold DerivedPredSig.isvalidptr_int64 at h
-  rcases h with ⟨hlo, hhi, halign⟩
-  have halign4 : aligned_4 (x + 4) := by
-    unfold aligned_4 at halign ⊢
-    omega
-  constructor
-  · exact ⟨hlo, by omega, halign⟩
-  · exact ⟨by omega, by omega, halign4⟩
-
 private theorem undef_store_int64_align4_core (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_int64 CRules x) (store_align4_n CRules 2) := by
   intro state h
-  have hv := int64_valid_words x h.1
+  obtain ⟨hl, hr⟩ := valid_object_8_split_4 x h.1
   refine ⟨[x, x + 4], ?_, ?_⟩
   · constructor
     · simp [Zlength]
     · exact interval_list_cons [x + 4] x
-        (interval_list_cons [] (x + 4) interval_list_nil hv.2.1 hv.2.2.1 .nil)
-        hv.1.1 hv.1.2.1 (.cons (by left; omega) .nil)
-  · refine ⟨hv.1, ?_⟩
-    have hsplit := store8_split4 CRules x state h.2
-    rcases hsplit with ⟨left, right, hjoin, hleft, hright⟩
-    exact ⟨left, right, hjoin, hleft,
-      ⟨hv.2, CRules.toContext.derivable1_sepcon_emp_r _ right hright⟩⟩
+        (interval_list_cons [] (x + 4) interval_list_nil hr.1.1 (by have hh := hr.1.2.2; change x + 4 + 4 - 1 ≤ Arch.addr_max_unsigned at hh; change x + 4 + 3 ≤ Arch.addr_max_unsigned; omega) .nil)
+        hl.1.1 (by have hh := hl.1.2.2; change x + 4 - 1 ≤ Arch.addr_max_unsigned at hh; change x + 3 ≤ Arch.addr_max_unsigned; omega) (.cons (by left; omega) .nil)
+  · refine ⟨hl, ?_⟩
+    have hs : store_8byte_noninit CRules x state := by
+      simpa only [← undef_store_bytes_eight_eq] using h.2
+    obtain ⟨left, right, hj, hleft, hright⟩ := store8_split4 CRules x state hs
+    have hl' : undef_store_bytes CRules x 4 left := by simpa only [undef_store_bytes_four_eq] using hleft
+    have hr' : undef_store_bytes CRules (x + 4) 4 right := by simpa only [undef_store_bytes_four_eq] using hright
+    exact ⟨left, right, hj, hl', ⟨hr, CRules.toContext.derivable1_sepcon_emp_r _ right hr'⟩⟩
 
 theorem undef_store_int64_align4 (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_int64 CRules x) (store_align4_n CRules 2) :=
@@ -426,13 +419,17 @@ theorem store_float_aligned4
     (CRules : SeparationLogicSig) (x : Int) (v : fp32) :
     CRules.derivable1 (store_float CRules x v) (CRules.coq_prop (aligned_4 x)) := by
   intro _ h
-  exact h.1.1.2.2
+  have ha : Int.fmod x 4 = 0 := h.1.1.2
+  change x % 4 = 0
+  simpa only [Int.fmod_eq_emod_of_nonneg _ (by decide : (0 : Int) ≤ 4)] using ha
 
 theorem store_double_aligned8
     (CRules : SeparationLogicSig) (x : Int) (v : fp64) :
     CRules.derivable1 (store_double CRules x v) (CRules.coq_prop (aligned_8 x)) := by
   intro _ h
-  exact h.1.1.2.2
+  have ha : Int.fmod x 8 = 0 := h.1.1.2
+  change x % 8 = 0
+  simpa only [Int.fmod_eq_emod_of_nonneg _ (by decide : (0 : Int) ≤ 8)] using ha
 
 theorem store_finite_float_aligned4
     (CRules : SeparationLogicSig) (x : Int) (v : fp32) :
@@ -453,7 +450,9 @@ theorem store_long_double_aligned8
     CRules.derivable1 (store_long_double CRules x v)
       (CRules.coq_prop (aligned_8 x)) := by
   intro _ h
-  exact h.1.1.2.2
+  have ha : Int.fmod x 8 = 0 := h.1.1.2
+  change x % 8 = 0
+  simpa only [Int.fmod_eq_emod_of_nonneg _ (by decide : (0 : Int) ≤ 8)] using ha
 
 theorem store_finite_long_double_aligned8
     (CRules : SeparationLogicSig) (x : Int) (v : fp128) :
@@ -477,8 +476,8 @@ theorem store_float_align4
 theorem undef_store_double_align4 (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_double CRules x) (store_align4_n CRules 2) := by
   intro state h
-  have hvalid : isvalidptr_int64 x := by
-    exact ⟨h.1.1, h.1.2.1, aligned_8_aligned_4 x h.1.2.2⟩
+  have hvalid : valid_object Arch x 8 4 :=
+    ⟨h.1.1, Arch.aligned_weaken 4 8 x (by decide) (by decide) (by decide) h.1.2⟩
   exact undef_store_int64_align4 CRules x state ⟨hvalid, h.2⟩
 
 theorem store_double_align4
@@ -488,36 +487,19 @@ theorem store_double_align4
     (store_double_undef_store_double CRules x v)
     (undef_store_double_align4 CRules x)
 
-private theorem ptr_valid_int_of_size4 (x : Int) (hsize : Arch.ptr_size = 4)
-    (h : isvalidptr x) : isvalidptr_int x := by
-  change x >= 0 ∧ x + Arch.ptr_size_Z - 1 <= Arch.addr_max_unsigned ∧
-    Z.modulo x Arch.ptr_align = 0 at h
-  change x >= 0 ∧ x + 3 <= Arch.addr_max_unsigned ∧ aligned_4 x
-  rcases h with ⟨hlo, hhi, halign⟩
-  refine ⟨hlo, ?_, ?_⟩
-  · unfold CArchSig.ptr_size_Z at hhi
-    rw [hsize] at hhi
-    simp at hhi
-    omega
-  · unfold aligned_4
-    have h4 := Arch.ptr_aligned_aligned_4 x halign
-    unfold Z.modulo at h4
-    rw [Int.fmod_eq_emod_of_nonneg x (by decide)] at h4
-    exact h4
-
 theorem undef_store_ptr_align4 (CRules : SeparationLogicSig) (x : Int)
-    (hsize : Arch.ptr_size = 4) :
+    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (undef_store_ptr CRules x) (store_align4_n CRules 1) := by
-  intro _ h
+  intro state h
   simp only [DerivedPredSig.undef_store_ptr, hsize] at h
-  exact undef_store_word_align4 CRules x _
-    (ptr_valid_int_of_size4 x hsize h.1) h.2
+  apply undef_store_int_align4 CRules x state
+  exact ⟨⟨h.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.2⟩, h.2⟩
 
 theorem store_ptr_align4 (CRules : SeparationLogicSig) (x v : Int)
-    (hsize : Arch.ptr_size = 4) :
+    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (store_ptr CRules x v) (store_align4_n CRules 1) := by
   intro state h
-  exact undef_store_ptr_align4 CRules x hsize state
+  exact undef_store_ptr_align4 CRules x hsize hdiv state
     (store_ptr_undef_store_ptr CRules x v state h)
 
 theorem store_byte_valid (CRules : SeparationLogicSig) (x y : Int) :
@@ -625,10 +607,10 @@ private theorem store_4byte_valid_proof [SacContext] (x y : Int) :
 
 theorem store_4byte_valid (CRules : SeparationLogicSig) (x y : Int) :
     CRules.derivable1
-      (CRules.sepcon (store_4byte_noninit CRules x) (store_4byte_noninit CRules y))
+      (CRules.sepcon (undef_store_bytes CRules x 4) (undef_store_bytes CRules y 4))
       (CRules.coq_prop (x + 3 < y ∨ y + 3 < x)) := by
   letI : SacContext := ⟨CRules⟩
-  exact store_4byte_valid_proof x y
+  simpa only [undef_store_bytes_four_eq] using store_4byte_valid_proof x y
 
 private theorem sepcon_left_pure (CRules : SeparationLogicSig) (P : Prop)
     (Q : CRules.expr) :
@@ -646,18 +628,18 @@ private theorem sepcon_right_pure (CRules : SeparationLogicSig) (P : Prop)
 
 theorem store_align4_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int) :
     CRules.derivable1
-      (CRules.sepcon (store_align4_list CRules l) (store_4byte_noninit CRules x))
+      (CRules.sepcon (store_align4_list CRules l) (undef_store_bytes CRules x 4))
       (CRules.coq_prop (Forall (fun x' => x + 3 < x' ∨ x' + 3 < x) l)) := by
   induction l with
   | nil => exact dump_spatial_left CRules _ _ .nil
   | cons a l ih =>
-      let A := store_4byte_noninit CRules a
+      let A := undef_store_bytes CRules a 4
       let L := store_align4_list CRules l
-      let X := store_4byte_noninit CRules x
+      let X := undef_store_bytes CRules x 4
       have hspatial : CRules.derivable1
           (CRules.sepcon
             (CRules.andp (CRules.coq_prop
-              (DerivedPredSig.isvalidptr_int Arch a))
+              (valid_object Arch a 4 4))
               (CRules.sepcon A L)) X)
           (CRules.sepcon (CRules.sepcon A L) X) :=
         CRules.toContext.derivable1_sepcon_mono _ _ _ _
@@ -676,7 +658,7 @@ theorem store_align4_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int
       have hheadRaw : CRules.derivable1
           (CRules.sepcon
             (CRules.andp (CRules.coq_prop
-              (DerivedPredSig.isvalidptr_int Arch a))
+              (valid_object Arch a 4 4))
               (CRules.sepcon A L)) X)
           (CRules.coq_prop (a + 3 < x ∨ x + 3 < a)) := by
         exact CRules.toContext.derivable1_trans _ _ _ hspatial
@@ -689,7 +671,7 @@ theorem store_align4_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int
       have htail : CRules.derivable1
           (CRules.sepcon
             (CRules.andp (CRules.coq_prop
-              (DerivedPredSig.isvalidptr_int Arch a))
+              (valid_object Arch a 4 4))
               (CRules.sepcon A L)) X)
           (CRules.coq_prop (Forall (fun x' => x + 3 < x' ∨ x' + 3 < x) l)) := by
         exact CRules.toContext.derivable1_trans _ _ _ hspatial
@@ -702,7 +684,7 @@ theorem store_align4_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int
       change CRules.derivable1
         (CRules.sepcon
           (CRules.andp (CRules.coq_prop
-            (DerivedPredSig.isvalidptr_int Arch a))
+            (valid_object Arch a 4 4))
             (CRules.sepcon A L)) X)
         (CRules.coq_prop
           (Forall (fun x' => x + 3 < x' ∨ x' + 3 < x) (a :: l)))
@@ -717,7 +699,7 @@ theorem store_align4_n_valid (CRules : SeparationLogicSig) (n : Int) :
   intro _ h
   rcases h with ⟨l, hproperties, _⟩
   have hrange := interval_list_range l 3 0 Arch.addr_max_unsigned
-    (by omega) (by have := Arch.addr_max_unsigned_ge_7; omega) hproperties.2
+    (by omega) (by have := Arch.addr_max_unsigned_nonneg; omega) hproperties.2
   rw [hproperties.1] at hrange
   have hrange' : n * 4 <= Arch.addr_max_unsigned + 4 := by omega
   have hdiv := Int.ediv_le_ediv (show (0 : Int) < 4 by omega) hrange'
@@ -752,13 +734,13 @@ private theorem store_align4_lists_merge (CRules : SeparationLogicSig)
       intro state h
       exact ⟨h2, (sepcon_emp_logic_equiv' CRules _).left state h⟩
   | interval_list_cons l x htail hlo hhi hsep ih =>
-      let A := store_4byte_noninit CRules x
+      let A := undef_store_bytes CRules x 4
       let Tail := store_align4_list CRules l
       let Other := store_align4_list CRules l2
       let Merged := store_align4_list CRules (l ++ l2)
       let Premise := CRules.sepcon
         (CRules.andp (CRules.coq_prop
-          (DerivedPredSig.isvalidptr_int Arch x))
+          (valid_object Arch x 4 4))
           (CRules.sepcon A Tail)) Other
       have hbase : CRules.derivable1 Premise
           (CRules.sepcon (CRules.sepcon A Tail) Other) :=
@@ -810,11 +792,10 @@ private theorem store_align4_lists_merge (CRules : SeparationLogicSig)
           (CRules.coq_prop
             (interval_list 3 0 Arch.addr_max_unsigned (x :: (l ++ l2))))
           (CRules.andp (CRules.coq_prop
-            (DerivedPredSig.isvalidptr_int Arch x))
+            (valid_object Arch x 4 4))
             (CRules.sepcon A Merged)))
       intro state h
-      have hxvalid : DerivedPredSig.isvalidptr_int
-          Arch x := by
+      have hxvalid : valid_object Arch x 4 4 := by
         rcases h with ⟨_, _, _, hxStore, _⟩
         exact hxStore.1
       exact ⟨
@@ -856,7 +837,7 @@ theorem store_align_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int)
       let X := store_byte_noninit CRules x
       have hspatial : CRules.derivable1
           (CRules.sepcon
-            (CRules.andp (CRules.coq_prop (isvalidptr_char a)) (CRules.sepcon A L)) X)
+            (CRules.andp (CRules.coq_prop (valid_object Arch a 1 1)) (CRules.sepcon A L)) X)
           (CRules.sepcon (CRules.sepcon A L) X) :=
         CRules.toContext.derivable1_sepcon_mono _ _ _ _
           (CRules.toContext.derivable1_andp_elim2 _ _)
@@ -873,7 +854,7 @@ theorem store_align_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int)
               (CRules.toContext.derivable1_refl L)))
       have hheadRaw : CRules.derivable1
           (CRules.sepcon
-            (CRules.andp (CRules.coq_prop (isvalidptr_char a)) (CRules.sepcon A L)) X)
+            (CRules.andp (CRules.coq_prop (valid_object Arch a 1 1)) (CRules.sepcon A L)) X)
           (CRules.coq_prop (a < x ∨ x < a)) := by
         exact CRules.toContext.derivable1_trans _ _ _ hspatial
           (CRules.toContext.derivable1_trans _ _ _ hreorder
@@ -884,7 +865,7 @@ theorem store_align_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int)
               (sepcon_left_pure CRules _ CRules.truep)))
       have htail : CRules.derivable1
           (CRules.sepcon
-            (CRules.andp (CRules.coq_prop (isvalidptr_char a)) (CRules.sepcon A L)) X)
+            (CRules.andp (CRules.coq_prop (valid_object Arch a 1 1)) (CRules.sepcon A L)) X)
           (CRules.coq_prop (Forall (fun x' => x + 0 < x' ∨ x' + 0 < x) l)) := by
         exact CRules.toContext.derivable1_trans _ _ _ hspatial
           (CRules.toContext.derivable1_trans _ _ _
@@ -895,7 +876,7 @@ theorem store_align_valid (CRules : SeparationLogicSig) (x : Int) (l : List Int)
               (sepcon_right_pure CRules _ CRules.truep)))
       change CRules.derivable1
         (CRules.sepcon
-          (CRules.andp (CRules.coq_prop (isvalidptr_char a)) (CRules.sepcon A L)) X)
+          (CRules.andp (CRules.coq_prop (valid_object Arch a 1 1)) (CRules.sepcon A L)) X)
         (CRules.coq_prop
           (Forall (fun x' => x + 0 < x' ∨ x' + 0 < x) (a :: l)))
       intro state h
@@ -924,7 +905,7 @@ private theorem store_align_lists_merge (CRules : SeparationLogicSig)
       let Other := store_align_list CRules l2
       let Merged := store_align_list CRules (l ++ l2)
       let Premise := CRules.sepcon
-        (CRules.andp (CRules.coq_prop (isvalidptr_char x)) (CRules.sepcon A Tail)) Other
+        (CRules.andp (CRules.coq_prop (valid_object Arch x 1 1)) (CRules.sepcon A Tail)) Other
       have hbase : CRules.derivable1 Premise
           (CRules.sepcon (CRules.sepcon A Tail) Other) :=
         CRules.toContext.derivable1_sepcon_mono _ _ _ _
@@ -974,10 +955,10 @@ private theorem store_align_lists_merge (CRules : SeparationLogicSig)
         (CRules.andp
           (CRules.coq_prop
             (interval_list 0 0 Arch.addr_max_unsigned (x :: (l ++ l2))))
-          (CRules.andp (CRules.coq_prop (isvalidptr_char x))
+          (CRules.andp (CRules.coq_prop (valid_object Arch x 1 1))
             (CRules.sepcon A Merged)))
       intro state h
-      have hxvalid : isvalidptr_char x := by
+      have hxvalid : valid_object Arch x 1 1 := by
         rcases h with ⟨_, _, _, hxStore, _⟩
         exact hxStore.1
       exact ⟨
@@ -1007,41 +988,6 @@ theorem store_align_merge (CRules : SeparationLogicSig) (n m : Int) :
       _ = n + m := congrArg (fun b : Int => n + b) hlen2
   · exact hmerged.1
 
-private theorem short_valid_chars (x : Int) (h : isvalidptr_short x) :
-    isvalidptr_char x ∧ isvalidptr_char (x + 1) := by
-  unfold DerivedPredSig.isvalidptr_short at h
-  unfold DerivedPredSig.isvalidptr_char
-  omega
-
-theorem undef_store_short_align (CRules : SeparationLogicSig) (x : Int) :
-    CRules.derivable1 (undef_store_short CRules x) (store_align_n CRules 2) := by
-  unfold DerivedPredSig.undef_store_short store_2byte_noninit
-  apply coq_prop_andp_left
-  intro hvalid
-  have hv := short_valid_chars x hvalid
-  exact CRules.toContext.derivable1_trans _ _ _
-    (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-      (store_byte_align1 CRules x hv.1)
-      (store_byte_align1 CRules (x + 1) hv.2))
-    (by simpa using store_align_merge CRules 1 1)
-
-theorem store_short_align (CRules : SeparationLogicSig) (x v : Int) :
-    CRules.derivable1 (store_short CRules x v) (store_align_n CRules 2) :=
-  CRules.toContext.derivable1_trans _ _ _
-    (store_short_undef_store_short CRules x v)
-    (undef_store_short_align CRules x)
-
-theorem undef_store_ushort_align (CRules : SeparationLogicSig) (x : Int) :
-    CRules.derivable1 (undef_store_ushort CRules x) (store_align_n CRules 2) := by
-  simpa [DerivedPredSig.undef_store_ushort,
-    DerivedPredSig.undef_store_short] using undef_store_short_align CRules x
-
-theorem store_ushort_align (CRules : SeparationLogicSig) (x v : Int) :
-    CRules.derivable1 (store_ushort CRules x v) (store_align_n CRules 2) :=
-  CRules.toContext.derivable1_trans _ _ _
-    (store_ushort_undef_store_ushort CRules x v)
-    (undef_store_ushort_align CRules x)
-
 theorem store_bytes_noninit_align (CRules : SeparationLogicSig)
     (n : Nat) (x : Int) (hlo : 0 <= x)
     (hhi : x + Int.ofNat n - 1 <= Arch.addr_max_unsigned) :
@@ -1056,28 +1002,53 @@ theorem store_bytes_noninit_align (CRules : SeparationLogicSig)
         Int.natCast_succ n
       rw [hsucc] at hhi ⊢
       have hn : 0 <= Int.ofNat n := Int.ofNat_zero_le n
-      have hvalid : isvalidptr_char x := by
-        unfold DerivedPredSig.isvalidptr_char
-        change x >= 0 ∧ x <= Arch.addr_max_unsigned
-        constructor
-        · exact hlo
-        · omega
+      have hvalid : valid_object Arch x 1 1 := by
+        exact ⟨⟨hlo, by decide, by omega⟩, Int.fmod_one x⟩
       have htail := ih (x + 1) (by omega) (by omega)
       have hparts := CRules.toContext.derivable1_sepcon_mono _ _ _ _
         (store_byte_align1 CRules x hvalid) htail
       exact CRules.toContext.derivable1_trans _ _ _ hparts
         (by simpa [Int.add_comm] using store_align_merge CRules 1 (Int.ofNat n))
 
+theorem undef_store_bytes_align (CRules : SeparationLogicSig)
+    (n : Nat) (x : Int) (hlo : 0 ≤ x) (hhi : x + Int.ofNat n - 1 ≤ Arch.addr_max_unsigned) :
+    CRules.derivable1 (undef_store_bytes CRules x n) (store_align_n CRules (Int.ofNat n)) :=
+  store_bytes_noninit_align CRules n x hlo hhi
+
+theorem undef_store_int_footprint (CRules : SeparationLogicSig) (n : Nat) (align x : Int) :
+    CRules.derivable1 (undef_store_integer Arch CRules n align x) (store_align_n CRules (Int.ofNat n)) := by
+  intro state h
+  exact undef_store_bytes_align CRules n x h.1.1.1 h.1.1.2.2 state h.2
+
+theorem store_int_footprint (CRules : SeparationLogicSig) (n : Nat) (align x v : Int) :
+    CRules.derivable1 (store_integer Arch Endian CRules n align x v) (store_align_n CRules (Int.ofNat n)) := by
+  intro state h
+  exact undef_store_int_footprint CRules n align x state (store_int_forget Arch Endian CRules n align x v state h)
+
+theorem store_uint_footprint (CRules : SeparationLogicSig) (n : Nat) (align x v : Int) :
+    CRules.derivable1 (store_uinteger Arch Endian CRules n align x v) (store_align_n CRules (Int.ofNat n)) := by
+  intro state h
+  exact undef_store_int_footprint CRules n align x state (store_uint_forget Arch Endian CRules n align x v state h)
+
+theorem undef_store_short_align (CRules : SeparationLogicSig) (x : Int) :
+    CRules.derivable1 (undef_store_short CRules x) (store_align_n CRules 2) :=
+  undef_store_int_footprint CRules 2 2 x
+
+theorem store_short_align (CRules : SeparationLogicSig) (x v : Int) :
+    CRules.derivable1 (store_short CRules x v) (store_align_n CRules 2) :=
+  store_int_footprint CRules 2 2 x v
+
+theorem undef_store_ushort_align (CRules : SeparationLogicSig) (x : Int) :
+    CRules.derivable1 (undef_store_ushort CRules x) (store_align_n CRules 2) :=
+  undef_store_int_footprint CRules 2 2 x
+
+theorem store_ushort_align (CRules : SeparationLogicSig) (x v : Int) :
+    CRules.derivable1 (store_ushort CRules x v) (store_align_n CRules 2) :=
+  store_uint_footprint CRules 2 2 x v
+
 theorem undef_store_int128_align (CRules : SeparationLogicSig) (x : Int) :
-    CRules.derivable1 (undef_store_int128 CRules x) (store_align_n CRules 16) := by
-  unfold DerivedPredSig.undef_store_int128 store_16byte_noninit
-  apply coq_prop_andp_left
-  intro hvalid
-  unfold DerivedPredSig.isvalidptr_int128 at hvalid
-  change x >= 0 ∧ x + 15 <= Arch.addr_max_unsigned ∧ aligned_4 x at hvalid
-  apply store_bytes_noninit_align CRules 16 x hvalid.1
-  change x + 16 - 1 <= Arch.addr_max_unsigned
-  omega
+    CRules.derivable1 (undef_store_int128 CRules x) (store_align_n CRules 16) :=
+  undef_store_int_footprint CRules 16 4 x
 
 theorem store_int128_align (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_int128 CRules x v) (store_align_n CRules 16) :=
@@ -1103,53 +1074,24 @@ theorem store_align_n_valid (CRules : SeparationLogicSig) (n : Int) :
   intro _ h
   rcases h with ⟨l, hproperties, _⟩
   have hrange := interval_list_range l 0 0 Arch.addr_max_unsigned
-    (by omega) (by have := Arch.addr_max_unsigned_ge_7; omega) hproperties.2
+    (by omega) (by have := Arch.addr_max_unsigned_nonneg; omega) hproperties.2
   rw [hproperties.1] at hrange
   simpa using hrange
 
-private theorem word_valid_chars (x : Int) (h : isvalidptr_int x) :
-    isvalidptr_char x ∧ isvalidptr_char (x + 1) ∧
-      isvalidptr_char (x + 2) ∧ isvalidptr_char (x + 3) := by
-  unfold DerivedPredSig.isvalidptr_int at h
-  change x >= 0 ∧ x + 3 <= Arch.addr_max_unsigned ∧ aligned_4 x at h
-  unfold DerivedPredSig.isvalidptr_char
-  change (x >= 0 ∧ x <= Arch.addr_max_unsigned) ∧
-    (x + 1 >= 0 ∧ x + 1 <= Arch.addr_max_unsigned) ∧
-    (x + 2 >= 0 ∧ x + 2 <= Arch.addr_max_unsigned) ∧
-    (x + 3 >= 0 ∧ x + 3 <= Arch.addr_max_unsigned)
+theorem store_align_n_range (CRules : SeparationLogicSig) (n : Int) :
+    CRules.derivable1 (store_align_n CRules n) (CRules.coq_prop (0 ≤ n ∧ n ≤ Arch.addr_max_unsigned + 1)) := by
+  intro state h
+  have hi := store_align_n_valid CRules n state h
+  obtain ⟨l, ⟨hl, _⟩, _⟩ := h
+  change (l.length : Int) = n at hl
+  change n ≤ Arch.addr_max_unsigned / 1 + 1 at hi
+  change 0 ≤ n ∧ n ≤ Arch.addr_max_unsigned + 1
   omega
 
 private theorem store_4byte_align (CRules : SeparationLogicSig) (x : Int)
-    (hvalid : isvalidptr_int x) :
-    CRules.derivable1 (store_4byte_noninit CRules x) (store_align_n CRules 4) := by
-  have hv := word_valid_chars x hvalid
-  let One := store_align_n CRules 1
-  have hbytes : CRules.derivable1 (store_4byte_noninit CRules x)
-      (CRules.sepcon One (CRules.sepcon One (CRules.sepcon One One))) := by
-    unfold store_4byte_noninit
-    exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
-      (store_byte_align1 CRules x hv.1)
-      (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-        (store_byte_align1 CRules (x + 1) hv.2.1)
-        (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-          (store_byte_align1 CRules (x + 2) hv.2.2.1)
-          (store_byte_align1 CRules (x + 3) hv.2.2.2)))
-  have hmerge11 : CRules.derivable1 (CRules.sepcon One One)
-      (store_align_n CRules 2) := by
-    simpa [One] using store_align_merge CRules 1 1
-  have hmerge12 : CRules.derivable1
-      (CRules.sepcon One (store_align_n CRules 2))
-      (store_align_n CRules 3) := by
-    simpa [One] using store_align_merge CRules 1 2
-  have hmerge13 : CRules.derivable1
-      (CRules.sepcon One (store_align_n CRules 3))
-      (store_align_n CRules 4) := by
-    simpa [One] using store_align_merge CRules 1 3
-  exact CRules.toContext.derivable1_trans _ _ _ hbytes
-    (CRules.toContext.derivable1_trans _ _ _
-      (sepcon_right_mono CRules One (sepcon_right_mono CRules One hmerge11))
-      (CRules.toContext.derivable1_trans _ _ _
-        (sepcon_right_mono CRules One hmerge12) hmerge13))
+    (hvalid : valid_object Arch x 4 4) :
+    CRules.derivable1 (undef_store_bytes CRules x 4) (store_align_n CRules 4) :=
+  undef_store_bytes_align CRules 4 x hvalid.1.1 hvalid.1.2.2
 
 private theorem store_align4_list_to_store_align (CRules : SeparationLogicSig) :
     forall l,
@@ -1199,15 +1141,8 @@ theorem store_double_align
     (by simpa using store_align4_to_store_align CRules 2)
 
 theorem undef_store_long_double_align (CRules : SeparationLogicSig) (x : Int) :
-    CRules.derivable1 (undef_store_long_double CRules x) (store_align_n CRules 16) := by
-  unfold DerivedPredSig.undef_store_long_double store_16byte_noninit
-  apply coq_prop_andp_left
-  intro hvalid
-  unfold DerivedPredSig.isvalidptr_long_double at hvalid
-  change x >= 0 ∧ x + 15 <= Arch.addr_max_unsigned ∧ aligned_8 x at hvalid
-  apply store_bytes_noninit_align CRules 16 x hvalid.1
-  change x + 16 - 1 <= Arch.addr_max_unsigned
-  omega
+    CRules.derivable1 (undef_store_long_double CRules x) (store_align_n CRules 16) :=
+  undef_store_int_footprint CRules 16 8 x
 
 theorem store_long_double_align
     (CRules : SeparationLogicSig) (x : Int) (v : fp128) :
@@ -1235,96 +1170,52 @@ theorem store_finite_long_double_align
   intro state h
   exact store_long_double_align CRules x v state h.2
 
-private theorem ptr_valid_int64_of_size8 (x : Int) (hsize : Arch.ptr_size = 8)
-    (h : isvalidptr x) : isvalidptr_int64 x := by
-  change x >= 0 ∧ x + Arch.ptr_size_Z - 1 <= Arch.addr_max_unsigned ∧
-    Z.modulo x Arch.ptr_align = 0 at h
-  change x >= 0 ∧ x + 7 <= Arch.addr_max_unsigned ∧ aligned_4 x
-  rcases h with ⟨hlo, hhi, halign⟩
-  refine ⟨hlo, ?_, ?_⟩
-  · unfold CArchSig.ptr_size_Z at hhi
-    rw [hsize] at hhi
-    simp at hhi
-    omega
-  · unfold aligned_4
-    have h4 := Arch.ptr_aligned_aligned_4 x halign
-    unfold Z.modulo at h4
-    rw [Int.fmod_eq_emod_of_nonneg x (by decide)] at h4
-    exact h4
-
 theorem undef_store_ptr_undef_store_uint64 (CRules : SeparationLogicSig) (x : Int)
-    (hsize : Arch.ptr_size = 8) :
+    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (undef_store_ptr CRules x) (undef_store_uint64 CRules x) := by
-  intro _ h
+  intro state h
   simp only [DerivedPredSig.undef_store_ptr, hsize] at h
-  exact ⟨ptr_valid_int64_of_size8 x hsize h.1, h.2⟩
+  exact ⟨⟨h.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.2⟩, h.2⟩
 
 theorem undef_store_ptr_undef_store_int64 (CRules : SeparationLogicSig) (x : Int)
-    (hsize : Arch.ptr_size = 8) :
-    CRules.derivable1 (undef_store_ptr CRules x) (undef_store_int64 CRules x) := by
-  simpa [DerivedPredSig.undef_store_uint64,
-    DerivedPredSig.undef_store_int64] using
-    undef_store_ptr_undef_store_uint64 CRules x hsize
+    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    CRules.derivable1 (undef_store_ptr CRules x) (undef_store_int64 CRules x) :=
+  undef_store_ptr_undef_store_uint64 CRules x hsize hdiv
 
 theorem undef_store_ptr_align (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_ptr CRules x)
-      (store_align_n CRules Arch.ptr_size_Z) := by
-  rcases Arch.ptr_size_32_or_64 with hsize | hsize
-  · exact CRules.toContext.derivable1_trans _ _ _
-      (undef_store_ptr_align4 CRules x hsize)
-      (by simpa [CArchSig.ptr_size_Z, hsize] using
-        store_align4_to_store_align CRules 1)
-  · exact CRules.toContext.derivable1_trans _ _ _
-      (undef_store_ptr_undef_store_uint64 CRules x hsize)
-      (CRules.toContext.derivable1_trans _ _ _
-        (undef_store_uint64_align4 CRules x)
-        (by simpa [CArchSig.ptr_size_Z, hsize] using
-          store_align4_to_store_align CRules 2))
+      (store_align_n CRules (DerivedPredSig.sizeof_front_end_type Arch FET_ptr)) := by
+  intro state h
+  change valid_object Arch x (Int.ofNat Arch.ptr_size) Arch.ptr_align ∧
+    undef_store_bytes CRules x Arch.ptr_size state at h
+  exact store_bytes_noninit_align CRules Arch.ptr_size x h.1.1.1 h.1.1.2.2 state h.2
 
 theorem store_ptr_align (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_ptr CRules x v)
-      (store_align_n CRules Arch.ptr_size_Z) :=
-  CRules.toContext.derivable1_trans _ _ _
-    (store_ptr_undef_store_ptr CRules x v)
-    (undef_store_ptr_align CRules x)
+      (store_align_n CRules (DerivedPredSig.sizeof_front_end_type Arch FET_ptr)) :=
+  CRules.toContext.derivable1_trans _ _ _ (store_ptr_undef_store_ptr CRules x v) (undef_store_ptr_align CRules x)
 
 theorem store_ptr_store_uint (CRules : SeparationLogicSig) (x v : Int)
-    (hsize : Arch.ptr_size = 4) (haddr : Arch.addr_max_unsigned = Int.max_unsigned) :
+    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (store_ptr CRules x v) (store_uint CRules x v) := by
   intro state h
   simp only [DerivedPredSig.store_ptr, hsize] at h
-  have hvalid := ptr_valid_int_of_size4 x hsize h.1.1
-  have hvalue : 0 <= v ∧ v <= Int.max_unsigned := by
-    unfold DerivedPredSig.valid_ptr_value CArchSig.valid_ptr_value at h
-    rw [haddr] at h
-    exact h.1.2
-  exact ⟨⟨hvalid, hvalue⟩, h.2⟩
+  have hrange := Arch.valid_ptr_value_range v h.1.2
+  change 0 ≤ v ∧ v < Z.pow 2 (8 * DerivedPredSig.sizeof_front_end_type Arch FET_ptr) at hrange
+  rw [hsize] at hrange
+  exact ⟨⟨⟨h.1.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.1.2⟩,
+    hrange⟩, h.2⟩
 
 theorem store_ptr_store_uint64 (CRules : SeparationLogicSig) (x v : Int)
-    (hsize : Arch.ptr_size = 8) (haddr : Arch.addr_max_unsigned = Int64.max_unsigned) :
+    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (store_ptr CRules x v) (store_uint64 CRules x v) := by
   intro state h
   simp only [DerivedPredSig.store_ptr, hsize] at h
-  have hvalid : isvalidptr_int64 x := by
-    unfold DerivedPredSig.isvalidptr at h
-    unfold DerivedPredSig.isvalidptr_int64
-    change x >= 0 ∧ x + 7 <= Arch.addr_max_unsigned ∧ aligned_4 x
-    rcases h.1.1 with ⟨hlo, hhi, halign⟩
-    refine ⟨hlo, ?_, ?_⟩
-    · change x + Int.ofNat Arch.ptr_size - 1 <= Arch.addr_max_unsigned at hhi
-      rw [hsize] at hhi
-      simp at hhi
-      omega
-    · unfold aligned_4
-      have h4 := Arch.ptr_aligned_aligned_4 x halign
-      unfold Z.modulo at h4
-      rw [Int.fmod_eq_emod_of_nonneg x (by decide)] at h4
-      exact h4
-  have hvalue : 0 <= v ∧ v <= Int64.max_unsigned := by
-    unfold DerivedPredSig.valid_ptr_value CArchSig.valid_ptr_value at h
-    rw [haddr] at h
-    exact h.1.2
-  exact ⟨⟨hvalid, hvalue⟩, h.2⟩
+  have hrange := Arch.valid_ptr_value_range v h.1.2
+  change 0 ≤ v ∧ v < Z.pow 2 (8 * DerivedPredSig.sizeof_front_end_type Arch FET_ptr) at hrange
+  rw [hsize] at hrange
+  exact ⟨⟨⟨h.1.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.1.2⟩,
+    hrange⟩, h.2⟩
 
 end Canonical
 

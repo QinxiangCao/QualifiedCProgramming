@@ -1,3 +1,5 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_lib */
 #include "verification_stdlib.h"
 #include "verification_list.h"
 #include "int_array_def.h"

@@ -10,28 +10,28 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpn_div_qr_1_invert -----*)
 
 Definition mpn_div_qr_1_invert_safety_wit_1 :=
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH6 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "d" ) )) # UInt  |-> d_pre)
+forall (inv: Z) (d: Z) (shift: Z)  (PreH1 : (0 < d)) (PreH2 : (d <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH6 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "d" ) )) # UInt  |-> d)
   **  ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 |--
   “ (shift <= 31) ”
   &&  “ (0 <= shift) ”
 .
 
 Definition mpn_div_qr_1_invert_safety_wit_2 :=
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH6 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "d" ) )) # UInt  |-> d_pre)
+forall (inv: Z) (d: Z) (shift: Z)  (PreH1 : (0 < d)) (PreH2 : (d <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH6 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "d" ) )) # UInt  |-> d)
   **  ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -39,154 +39,139 @@ forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre 
 
 Definition mpn_div_qr_1_invert_entail_wit_1 :=
 (
-forall (inv_pre: Z) (d_pre: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (retval)) ))) (PreH4 : ((d_pre * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < d_pre)) (PreH6 : (d_pre <= UINT_MAX)),
-  (div_inverse_slot inv_pre )
+forall (inv: Z) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (retval)) ))) (PreH4 : ((d * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < d)) (PreH6 : (d <= UINT_MAX)),
+  (div_inverse_slot inv )
 |--
-  “ (0 < d_pre) ”
-  &&  “ (d_pre <= UINT_MAX) ”
+  “ (0 < d) ”
+  &&  “ (d <= UINT_MAX) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval < 32) ”
-  &&  “ ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (retval)) )) ”
-  &&  “ ((d_pre * (Z.pow (2) (retval)) ) < (Z.pow (2) (32))) ”
-  &&  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  &&  “ ((Z.pow (2) (31)) <= (d * (Z.pow (2) (retval)) )) ”
+  &&  “ ((d * (Z.pow (2) (retval)) ) < (Z.pow (2) (32))) ”
+  &&  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 ) \/
 (
-forall (inv_pre: Z) (d_pre: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (retval)) ))) (PreH4 : ((d_pre * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < d_pre)) (PreH6 : (d_pre <= UINT_MAX)),
-  (div_inverse_slot inv_pre )
+forall (inv: Z) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 32)) (PreH3 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (retval)) ))) (PreH4 : ((d * (Z.pow (2) (retval)) ) < (Z.pow (2) (32)))) (PreH5 : (0 < d)) (PreH6 : (d <= UINT_MAX)),
+  (div_inverse_slot inv )
 |--
-  EX (x_4: Z) (x_3: Z) (x_2: Z) (x: Z),
-  “ (0 < d_pre) ”
-  &&  “ (d_pre <= UINT_MAX) ”
+  EX (x: Z)  (x_2: Z)  (x_3: Z)  (x_4: Z) ,
+  “ (0 < d) ”
+  &&  “ (d <= UINT_MAX) ”
   &&  “ (0 <= retval) ”
   &&  “ (retval < 32) ”
-  &&  “ ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (retval)) )) ”
-  &&  “ ((d_pre * (Z.pow (2) (retval)) ) < (Z.pow (2) (32))) ”
-  &&  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> x_4)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> x_3)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> x_2)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> x)
+  &&  “ ((Z.pow (2) (31)) <= (d * (Z.pow (2) (retval)) )) ”
+  &&  “ ((d * (Z.pow (2) (retval)) ) < (Z.pow (2) (32))) ”
+  &&  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> x_4)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> x_3)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> x_2)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> x)
 ).
 
 Definition mpn_div_qr_1_invert_return_wit_1 :=
 (
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (((retval + UINT_MOD ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) ) + 0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH4 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) ) + 0 ) ))) (PreH5 : (0 < d_pre)) (PreH6 : (d_pre <= UINT_MAX)) (PreH7 : (0 <= shift)) (PreH8 : (shift < 32)) (PreH9 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH10 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> retval)
+forall (inv: Z) (d: Z) (shift: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= UINT_MAX)) (PreH3 : (((retval + UINT_MOD ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d shift)) (32)) ) + 0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH4 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d shift)) (32)) ) + 0 ) ))) (PreH5 : (0 < d)) (PreH6 : (d <= UINT_MAX)) (PreH7 : (0 <= shift)) (PreH8 : (shift < 32)) (PreH9 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH10 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> retval)
 |--
-  (store_div_inverse inv_pre 1 d_pre )
+  (store_div_inverse inv 1 d )
 ) \/
 (
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (retval: Z) (PreH1 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : (retval >= 0)) (PreH4 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) >= 0)) (PreH5 : (shift >= 0)) (PreH6 : (0 <= retval)) (PreH7 : (retval <= UINT_MAX)) (PreH8 : (((retval + UINT_MOD ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) ) + 0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH9 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) ) + 0 ) ))) (PreH10 : (0 < d_pre)) (PreH11 : (d_pre <= UINT_MAX)) (PreH12 : (0 <= shift)) (PreH13 : (shift < 32)) (PreH14 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH15 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> retval)
+forall (inv: Z) (d: Z) (shift: Z) (retval: Z)  (PreH1 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : (retval >= 0)) (PreH4 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) >= 0)) (PreH5 : (shift >= 0)) (PreH6 : (0 <= retval)) (PreH7 : (retval <= UINT_MAX)) (PreH8 : (((retval + UINT_MOD ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d shift)) (32)) ) + 0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH9 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d shift)) (32)) ) + 0 ) ))) (PreH10 : (0 < d)) (PreH11 : (d <= UINT_MAX)) (PreH12 : (0 <= shift)) (PreH13 : (shift < 32)) (PreH14 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH15 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> retval)
 |--
-  (store_div_inverse inv_pre 1 d_pre )
+  (store_div_inverse inv 1 d )
 ).
 
 Definition mpn_div_qr_1_invert_return_wit_1_split_goal_spatial :=
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (retval: Z) (PreH1 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : (retval >= 0)) (PreH4 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) >= 0)) (PreH5 : (shift >= 0)) (PreH6 : (0 <= retval)) (PreH7 : (retval <= UINT_MAX)) (PreH8 : (((retval + UINT_MOD ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) ) + 0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH9 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) ) + 0 ) ))) (PreH10 : (0 < d_pre)) (PreH11 : (d_pre <= UINT_MAX)) (PreH12 : (0 <= shift)) (PreH13 : (shift < 32)) (PreH14 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH15 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> retval)
+forall (inv: Z) (d: Z) (shift: Z) (retval: Z)  (PreH1 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : (retval >= 0)) (PreH4 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) >= 0)) (PreH5 : (shift >= 0)) (PreH6 : (0 <= retval)) (PreH7 : (retval <= UINT_MAX)) (PreH8 : (((retval + UINT_MOD ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d shift)) (32)) ) + 0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH9 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * (unsigned_last_nbits ((Z.shiftl d shift)) (32)) ) + 0 ) ))) (PreH10 : (0 < d)) (PreH11 : (d <= UINT_MAX)) (PreH12 : (0 <= shift)) (PreH13 : (shift < 32)) (PreH14 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH15 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> retval)
 |--
-  (store_div_inverse inv_pre 1 d_pre )
+  (store_div_inverse inv 1 d )
 .
 
-Definition mpn_div_qr_1_invert_partial_solve_wit_1_pure :=
-forall (inv_pre: Z) (d_pre: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre <= UINT_MAX)),
-  ((( &( "shift" ) )) # UInt  |->_)
-  **  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "d" ) )) # UInt  |-> d_pre)
-  **  (div_inverse_slot inv_pre )
+Definition mpn_div_qr_1_invert_partial_solve_wit_1 :=
+forall (inv: Z) (d: Z)  (PreH1 : (0 < d)) (PreH2 : (d <= UINT_MAX)),
+  (div_inverse_slot inv )
 |--
-  “ (0 < d_pre) ”
-  &&  “ (d_pre <= UINT_MAX) ”
+  “ (0 < d) ”
+  &&  “ (d <= UINT_MAX) ”
+  &&  “ (0 < d) ”
+  &&  “ (d <= UINT_MAX) ”
+  &&  (div_inverse_slot inv )
 .
-
-Definition mpn_div_qr_1_invert_partial_solve_wit_1_aux :=
-forall (inv_pre: Z) (d_pre: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre <= UINT_MAX)),
-  (div_inverse_slot inv_pre )
-|--
-  “ (0 < d_pre) ”
-  &&  “ (d_pre <= UINT_MAX) ”
-  &&  “ (0 < d_pre) ”
-  &&  “ (d_pre <= UINT_MAX) ”
-  &&  (div_inverse_slot inv_pre )
-.
-
-Definition mpn_div_qr_1_invert_partial_solve_wit_1 := mpn_div_qr_1_invert_partial_solve_wit_1_pure -> mpn_div_qr_1_invert_partial_solve_wit_1_aux.
 
 Definition mpn_div_qr_1_invert_partial_solve_wit_2_pure :=
 (
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH6 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "d" ) )) # UInt  |-> d_pre)
+forall (inv: Z) (d: Z) (shift: Z)  (PreH1 : (0 < d)) (PreH2 : (d <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH6 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "d" ) )) # UInt  |-> d)
   **  ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 |--
-  “ (0 <= 0) ”
-  &&  “ (0 <= UINT_MAX) ”
-  &&  “ ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) <= UINT_MAX) ”
-  &&  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32))) ”
+  “ ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) <= UINT_MAX) ”
+  &&  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d shift)) (32))) ”
 ) \/
 (
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) >= 0)) (PreH4 : (shift >= 0)) (PreH5 : (d_pre >= 0)) (PreH6 : (0 < d_pre)) (PreH7 : (d_pre <= UINT_MAX)) (PreH8 : (0 <= shift)) (PreH9 : (shift < 32)) (PreH10 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH11 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "d" ) )) # UInt  |-> d_pre)
+forall (inv: Z) (d: Z) (shift: Z)  (PreH1 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) >= 0)) (PreH4 : (shift >= 0)) (PreH5 : (d >= 0)) (PreH6 : (0 < d)) (PreH7 : (d <= UINT_MAX)) (PreH8 : (0 <= shift)) (PreH9 : (shift < 32)) (PreH10 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH11 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "d" ) )) # UInt  |-> d)
   **  ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 |--
-  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32))) ”
+  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d shift)) (32))) ”
 ).
 
 Definition mpn_div_qr_1_invert_partial_solve_wit_2_pure_split_goal_1 :=
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) >= 0)) (PreH4 : (shift >= 0)) (PreH5 : (d_pre >= 0)) (PreH6 : (0 < d_pre)) (PreH7 : (d_pre <= UINT_MAX)) (PreH8 : (0 <= shift)) (PreH9 : (shift < 32)) (PreH10 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH11 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((( &( "inv" ) )) # Ptr  |-> inv_pre)
-  **  ((( &( "d" ) )) # UInt  |-> d_pre)
+forall (inv: Z) (d: Z) (shift: Z)  (PreH1 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) <= UINT_MAX)) (PreH2 : (shift <= UINT_MAX)) (PreH3 : ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) >= 0)) (PreH4 : (shift >= 0)) (PreH5 : (d >= 0)) (PreH6 : (0 < d)) (PreH7 : (d <= UINT_MAX)) (PreH8 : (0 <= shift)) (PreH9 : (shift < 32)) (PreH10 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH11 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((( &( "inv" ) )) # Ptr  |-> inv)
+  **  ((( &( "d" ) )) # UInt  |-> d)
   **  ((( &( "shift" ) )) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 |--
-  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32))) ”
+  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d shift)) (32))) ”
 .
 
 Definition mpn_div_qr_1_invert_partial_solve_wit_2_aux :=
-forall (inv_pre: Z) (d_pre: Z) (shift: Z) (PreH1 : (0 < d_pre)) (PreH2 : (d_pre <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) ))) (PreH6 : ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
-  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+forall (inv: Z) (d: Z) (shift: Z)  (PreH1 : (0 < d)) (PreH2 : (d <= UINT_MAX)) (PreH3 : (0 <= shift)) (PreH4 : (shift < 32)) (PreH5 : ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) ))) (PreH6 : ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32)))),
+  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 |--
-  “ (0 <= 0) ”
+  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d shift)) (32))) ”
+  &&  “ ((unsigned_last_nbits ((Z.shiftl d shift)) (32)) <= UINT_MAX) ”
+  &&  “ (0 <= 0) ”
   &&  “ (0 <= UINT_MAX) ”
-  &&  “ ((unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)) <= UINT_MAX) ”
-  &&  “ ((UINT_MOD ÷ 2 ) <= (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32))) ”
-  &&  “ (0 < d_pre) ”
-  &&  “ (d_pre <= UINT_MAX) ”
+  &&  “ (0 < d) ”
+  &&  “ (d <= UINT_MAX) ”
   &&  “ (0 <= shift) ”
   &&  “ (shift < 32) ”
-  &&  “ ((Z.pow (2) (31)) <= (d_pre * (Z.pow (2) (shift)) )) ”
-  &&  “ ((d_pre * (Z.pow (2) (shift)) ) < (Z.pow (2) (32))) ”
-  &&  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d_pre shift)) (32)))
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
-  **  ((&((inv_pre)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
+  &&  “ ((Z.pow (2) (31)) <= (d * (Z.pow (2) (shift)) )) ”
+  &&  “ ((d * (Z.pow (2) (shift)) ) < (Z.pow (2) (32))) ”
+  &&  ((&((inv)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> (unsigned_last_nbits ((Z.shiftl d shift)) (32)))
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |->_)
+  **  ((&((inv)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |->_)
 .
 
 Definition mpn_div_qr_1_invert_partial_solve_wit_2 := mpn_div_qr_1_invert_partial_solve_wit_2_pure -> mpn_div_qr_1_invert_partial_solve_wit_2_aux.
@@ -200,7 +185,6 @@ Axiom proof_of_mpn_div_qr_1_invert_safety_wit_1 : mpn_div_qr_1_invert_safety_wit
 Axiom proof_of_mpn_div_qr_1_invert_safety_wit_2 : mpn_div_qr_1_invert_safety_wit_2.
 Axiom proof_of_mpn_div_qr_1_invert_entail_wit_1 : mpn_div_qr_1_invert_entail_wit_1.
 Axiom proof_of_mpn_div_qr_1_invert_return_wit_1 : mpn_div_qr_1_invert_return_wit_1.
-Axiom proof_of_mpn_div_qr_1_invert_partial_solve_wit_1_pure : mpn_div_qr_1_invert_partial_solve_wit_1_pure.
 Axiom proof_of_mpn_div_qr_1_invert_partial_solve_wit_1 : mpn_div_qr_1_invert_partial_solve_wit_1.
 Axiom proof_of_mpn_div_qr_1_invert_partial_solve_wit_2_pure : mpn_div_qr_1_invert_partial_solve_wit_2_pure.
 Axiom proof_of_mpn_div_qr_1_invert_partial_solve_wit_2 : mpn_div_qr_1_invert_partial_solve_wit_2.

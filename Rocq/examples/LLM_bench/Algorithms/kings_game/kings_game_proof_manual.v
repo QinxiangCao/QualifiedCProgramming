@@ -27,7 +27,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   assert (ReusePreH9 : (MinisterHandsBound ps )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  apply minister_swap_flat_preprocess_form__flat_bubble with (n := n_pre).
+  apply minister_swap_flat_preprocess_form__flat_bubble with (n := n).
   - pose proof (flat_ministers_Zlength__flat_bubble flat ps PreH8).
     lia.
   - lia.
@@ -49,8 +49,8 @@ Proof.
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
   assert (ReusePreH17 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n_pre pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur n_pre pass j ltac:(lia)) PreH26) as ReusePreH20.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
   dump_pre_spatial.
   pose proof
     (flat_minister_product_bounds__flat_bubble
@@ -65,8 +65,8 @@ Proof.
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
   assert (ReusePreH17 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n_pre pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur n_pre pass j ltac:(lia)) PreH26) as ReusePreH20.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
   dump_pre_spatial.
   pose proof
     (flat_minister_product_bounds__flat_bubble
@@ -88,8 +88,8 @@ Proof.
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
   assert (ReusePreH17 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n_pre pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur n_pre pass j ltac:(lia)) PreH26) as ReusePreH20.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
   dump_pre_spatial.
   pose proof
     (flat_minister_product_bounds__flat_bubble
@@ -104,8 +104,8 @@ Proof.
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
   assert (ReusePreH17 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n_pre pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur n_pre pass j ltac:(lia)) PreH26) as ReusePreH20.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
   dump_pre_spatial.
   pose proof
     (flat_minister_product_bounds__flat_bubble
@@ -162,14 +162,14 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   assert (ReusePreH11 : (MinisterHandsBound input )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  replace k with (2 * n_pre) in * by lia.
-  rewrite (IntArray.undef_seg_empty ans_pre (2 * n_pre)).
+  replace k with (2 * n) in * by lia.
+  rewrite (IntArray.undef_seg_empty ans (2 * n)).
   Exists input_flat input.
   split_pure_spatial.
   - rewrite sublist_self by lia.
-    sep_apply (IntArray.seg_to_full ans_pre 0 (2 * n_pre) input_flat).
-    replace (ans_pre + 0 * sizeof(INT)) with ans_pre by lia.
-    replace (2 * n_pre - 0) with (2 * n_pre) by lia.
+    sep_apply (IntArray.seg_to_full ans 0 (2 * n) input_flat).
+    replace (ans + 0 * sizeof(INT)) with ans by lia.
+    replace (2 * n - 0) with (2 * n) by lia.
     cancel.
   - split_pures; dump_pre_spatial; auto; try lia; try exact PreH10;
       try apply Permutation_refl;
@@ -178,14 +178,14 @@ Qed.
 
 Lemma proof_of_kings_game_entail_wit_4 : kings_game_entail_wit_4.
 Proof.
-  right.
+  left.
   intros.
   assert (ReusePreH10 : (MinisterHandsBound input )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  assert (ReusePreH15 : (MinisterHandsBound cur_2 )).
+  assert (ReusePreH15 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur_2 n_pre pass ltac:(lia)) PreH23) as ReusePreH17.
-  Exists cur_2.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH23) as ReusePreH17.
+  Exists flat_cur cur.
   repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; auto; try lia.
   all: try match goal with
     | |- BubbleOuterProperty ?ps ?n ?pass =>
@@ -194,19 +194,16 @@ Proof.
         apply (proj2 (bubble_scan_facts ps n pass j ltac:(lia)))
     end.
 
-  - rewrite PreH8. exact ReusePreH17.
-  - apply bubble_scan_initial__flat_bubble.
-    rewrite PreH8.
-    lia.
+  - apply bubble_scan_initial__flat_bubble; lia.
 Qed. 
 
 Lemma proof_of_kings_game_entail_wit_5_1 : kings_game_entail_wit_5_1.
 Proof.
-  right.
+  left.
   intros.
-  assert (SwapLength : Zlength (minister_swap cur_2 j (j + 1)) = n_pre) by
+  assert (SwapLength : Zlength (minister_swap cur j (j + 1)) = n) by
     (rewrite minister_swap_Zlength__flat_bubble; assumption).
-  assert (ReusePreH3 : (MinisterHandsBound (minister_swap (cur_2) (j) ((j + 1 ))) )).
+  assert (ReusePreH3 : (MinisterHandsBound (minister_swap (cur) (j) ((j + 1 ))) )).
   { eapply Permutation_Forall.
     - eassumption.
     - apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
@@ -214,30 +211,28 @@ Proof.
     [SwappedLeftLower [SwappedLeftUpper [SwappedRightLower SwappedRightUpper]]].
   assert (ReusePreH15 : (MinisterHandsBound input )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  assert (ReusePreH22 : (MinisterHandsBound cur_2 )).
+  assert (ReusePreH22 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur_2 n_pre pass ltac:(lia)) PreH28) as ReusePreH24.
-  pose proof (proj1 (bubble_scan_facts cur_2 n_pre pass j ltac:(lia)) PreH29) as ReusePreH25.
-  Exists (minister_swap cur_2 j (j + 1)).
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH28) as ReusePreH24.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH29) as ReusePreH25.
+  Exists (minister_swap_flat flat_cur j (j + 1)) (minister_swap cur j (j + 1)).
   repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; auto; try lia.
   all: try match goal with
-    | |- BubbleOuterProperty ?ps ?n ?pass =>
-        apply (proj2 (bubble_outer_facts ps n pass ltac:(rewrite ?minister_swap_Zlength__flat_bubble; lia)))
-    | |- BubbleScanProperty ?ps ?n ?pass ?j =>
-        apply (proj2 (bubble_scan_facts ps n pass j ltac:(lia)))
+    | |- BubbleOuterProperty ?cur ?n ?pass =>
+        apply (proj2 (bubble_outer_facts cur n pass ltac:(rewrite ?minister_swap_Zlength__flat_bubble; lia)))
+    | |- BubbleScanProperty ?cur ?n ?pass ?j =>
+        apply (proj2 (bubble_scan_facts cur n pass j ltac:(lia)))
     end.
 
   - eapply Permutation_trans; eauto.
-  - rewrite PreH11.
-    eapply bubble_outer_swap_prefix__flat_bubble; eauto; lia.
-  - rewrite PreH11.
-    eapply bubble_scan_step_swap__flat_bubble; eauto; try lia.
+  - eapply bubble_outer_swap_prefix__flat_bubble; eauto; lia.
+  - eapply bubble_scan_step_swap__flat_bubble; eauto; try lia.
     pose proof
       (flat_minister_product_eq__flat_bubble
-        flat_cur_2 cur_2 j PreH22 ltac:(lia)) as Hproduct_j.
+        flat_cur cur j PreH22 ltac:(lia)) as Hproduct_j.
     pose proof
       (flat_minister_product_eq__flat_bubble
-        flat_cur_2 cur_2 (j + 1) PreH22 ltac:(lia)) as Hproduct_next.
+        flat_cur cur (j + 1) PreH22 ltac:(lia)) as Hproduct_next.
     unfold MinisterProductLe.
     try rewrite <- Hproduct_j.
     try rewrite <- Hproduct_next.
@@ -246,15 +241,15 @@ Qed.
 
 Lemma proof_of_kings_game_entail_wit_5_2 : kings_game_entail_wit_5_2.
 Proof.
-  right.
+  left.
   intros.
   assert (ReusePreH11 : (MinisterHandsBound input )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  assert (ReusePreH18 : (MinisterHandsBound cur_2 )).
+  assert (ReusePreH18 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur_2 n_pre pass ltac:(lia)) PreH26) as ReusePreH20.
-  pose proof (proj1 (bubble_scan_facts cur_2 n_pre pass j ltac:(lia)) PreH27) as ReusePreH21.
-  Exists cur_2.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH26) as ReusePreH20.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH27) as ReusePreH21.
+  Exists flat_cur cur.
   repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; auto; try lia.
   all: try match goal with
     | |- BubbleOuterProperty ?ps ?n ?pass =>
@@ -263,15 +258,13 @@ Proof.
         apply (proj2 (bubble_scan_facts ps n pass j ltac:(lia)))
     end.
 
-  - rewrite PreH9. exact ReusePreH20.
-  - rewrite PreH9.
-    eapply bubble_scan_step_no_swap__flat_bubble; eauto; try lia.
+  eapply bubble_scan_step_no_swap__flat_bubble; eauto; try lia.
     pose proof
       (flat_minister_product_eq__flat_bubble
-        flat_cur_2 cur_2 j PreH20 ltac:(lia)) as Hproduct_j.
+        flat_cur cur j PreH20 ltac:(lia)) as Hproduct_j.
     pose proof
       (flat_minister_product_eq__flat_bubble
-        flat_cur_2 cur_2 (j + 1) PreH20 ltac:(lia)) as Hproduct_next.
+        flat_cur cur (j + 1) PreH20 ltac:(lia)) as Hproduct_next.
     unfold MinisterProductLe.
     try rewrite <- Hproduct_j.
     try rewrite <- Hproduct_next.
@@ -280,15 +273,15 @@ Qed.
 
 Lemma proof_of_kings_game_entail_wit_6 : kings_game_entail_wit_6.
 Proof.
-  right.
+  left.
   intros.
   assert (ReusePreH10 : (MinisterHandsBound input )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  assert (ReusePreH17 : (MinisterHandsBound cur_2 )).
+  assert (ReusePreH17 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur_2 n_pre pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur_2 n_pre pass j ltac:(lia)) PreH26) as ReusePreH20.
-  Exists cur_2.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
+  Exists flat_cur cur.
   repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; auto; try lia.
   all: try match goal with
     | |- BubbleOuterProperty ?ps ?n ?pass =>
@@ -297,7 +290,6 @@ Proof.
         apply (proj2 (bubble_scan_facts ps n pass j ltac:(lia)))
     end.
 
-  rewrite PreH8.
   eapply bubble_outer_finish_pass__flat_bubble with (j := j); eauto.
   lia.
 Qed. 
@@ -309,7 +301,7 @@ Proof.
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
   assert (ReusePreH15 : (MinisterHandsBound cur )).
   { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n_pre pass ltac:(lia)) PreH23) as ReusePreH17.
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH23) as ReusePreH17.
   Exists flat_cur. Exists cur.
   split_pure_spatial.
   - cancel.

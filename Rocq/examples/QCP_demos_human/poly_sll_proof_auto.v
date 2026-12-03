@@ -7,9 +7,6 @@ Local Open Scope sac.
 Lemma proof_of_reverse_safety_wit_1 : reverse_safety_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_reverse_partial_solve_wit_1_pure : reverse_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_reverse_partial_solve_wit_1 : reverse_partial_solve_wit_1.
 Proof. Admitted.
 

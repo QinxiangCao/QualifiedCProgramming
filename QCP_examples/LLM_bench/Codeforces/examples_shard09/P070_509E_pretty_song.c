@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_lib.Spec */
 /*
  * Codeforces 509/E - Pretty Song  (rating 2000, MATH)
  *

@@ -11,6 +11,10 @@
 /*@ Import Coq Import DijkstraGraph */
 /*@ Import Coq Import DijkstraLinkedForwardStar */
 /*@ Import Coq Import DijkstraIndexQueue */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_lib */
+/*@ Import Lean open DijkstraLinkedForwardStar */
+/*@ Import Lean open DijkstraIndexQueue */
 
 /*@ Extern Coq (G :: *) */
 /*@ Extern Coq (state :: *) */

@@ -32,7 +32,7 @@ Proof.
   assert (Hfirst : Znth 0 days 0 = 70).
   {
     specialize (PreH7 0) as Halpha.
-    assert (Hbounds : 0 <= 0 < n_pre) by lia.
+    assert (Hbounds : 0 <= 0 < n) by lia.
     specialize (Halpha Hbounds).
     destruct Halpha as [H83 | H70].
     - exfalso. apply PreH1. rewrite <- PreH2. exact H83.
@@ -61,7 +61,7 @@ Proof.
   }
   Exists false.
   split_pure_spatial.
-  - cancel (CharArray.full s_pre (n_pre + 1) (days +:: 0)).
+  - cancel (CharArray.full s (n + 1) (days +:: 0)).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hverdict.
@@ -101,7 +101,7 @@ Proof.
   }
   Exists true.
   split_pure_spatial.
-  - cancel (CharArray.full s_pre (n_pre + 1) (days +:: 0)).
+  - cancel (CharArray.full s (n + 1) (days +:: 0)).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hverdict.
@@ -114,10 +114,10 @@ Proof.
   {
     rewrite PreH3. exact PreH2.
   }
-  assert (Hlast_n : Znth (n_pre - 1) days 0 = 83).
+  assert (Hlast_n : Znth (n - 1) days 0 = 83).
   {
-    specialize (PreH8 (n_pre - 1)) as Halpha_last.
-    assert (Hbounds : 0 <= n_pre - 1 < n_pre) by lia.
+    specialize (PreH8 (n - 1)) as Halpha_last.
+    assert (Hbounds : 0 <= n - 1 < n) by lia.
     specialize (Halpha_last Hbounds).
     destruct Halpha_last as [H83 | H70].
     - exact H83.
@@ -149,7 +149,7 @@ Proof.
   }
   Exists false.
   split_pure_spatial.
-  - cancel (CharArray.full s_pre (n_pre + 1) (days +:: 0)).
+  - cancel (CharArray.full s (n + 1) (days +:: 0)).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hverdict.

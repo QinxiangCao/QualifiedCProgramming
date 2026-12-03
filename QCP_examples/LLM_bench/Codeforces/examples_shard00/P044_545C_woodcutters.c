@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_lib.Spec */
 /* Codeforces 545/C - Woodcutters */
 // #include <stdio.h>
 // #include <stdlib.h>

@@ -28,13 +28,7 @@ Proof. Admitted.
 Lemma proof_of_mpn_copyi_partial_solve_wit_1_non_alias : mpn_copyi_partial_solve_wit_1_non_alias.
 Proof. Admitted.
 
-Lemma proof_of_mpn_copyi_partial_solve_wit_2_off_zero_pure : mpn_copyi_partial_solve_wit_2_off_zero_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_copyi_partial_solve_wit_2_off_zero : mpn_copyi_partial_solve_wit_2_off_zero.
-Proof. Admitted.
-
-Lemma proof_of_mpn_copyi_partial_solve_wit_3_off_pos_pure : mpn_copyi_partial_solve_wit_3_off_pos_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_copyi_partial_solve_wit_3_off_pos : mpn_copyi_partial_solve_wit_3_off_pos.

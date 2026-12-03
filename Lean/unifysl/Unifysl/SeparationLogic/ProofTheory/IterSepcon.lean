@@ -21,7 +21,7 @@ Coq inventory from `SeparationLogic/ProofTheory/IterSepcon.v`:
   `provable_iter_sepcon_unfold_left_assoc`, `proper_iter_sepcon_impp`,
   `proper_iter_sepcon_iffp`, `proper_iter_sepcon_Permutation`.
 - Derivable1-level rules:
-  `derivable1_sepcon_iter_sepcon1`, `derivable1_sepcon_iter_sepcon2`.
+  `derivable1_iter_sepcon_app1`, `derivable1_iter_sepcon_app2`.
 - Definition-based constructors, normality lemmas, and tactic:
   `FoldLeftSepcon2IterSepcon`, `FoldRightSepcon2IterSepcon`,
   `FoldLeftSepcon2IterSepcon_Normal`,
@@ -394,7 +394,7 @@ variable [EmpDeduction L GammaD1]
 variable [IterSepconDeduction_left L GammaD1]
 variable [BasicDeduction L GammaD1]
 
-theorem derivable1_sepcon_iter_sepcon1 :
+theorem derivable1_iter_sepcon_app1 :
     forall xs ys : List (@Language.expr L),
       (iter_sepcon xs * iter_sepcon ys) |-- iter_sepcon (xs ++ ys) := by
   intro xs ys
@@ -423,7 +423,7 @@ theorem derivable1_sepcon_iter_sepcon1 :
       (List.foldl sepcon emp (xs ++ ys)) (iter_sepcon (xs ++ ys))
       hfold htarget)
 
-theorem derivable1_sepcon_iter_sepcon2 :
+theorem derivable1_iter_sepcon_app2 :
     forall xs ys : List (@Language.expr L),
       iter_sepcon (xs ++ ys) |-- (iter_sepcon xs * iter_sepcon ys) := by
   intro xs ys
@@ -452,6 +452,45 @@ theorem derivable1_sepcon_iter_sepcon2 :
       (SepconDeduction.derivable1_sepcon_mono (GammaD1 := GammaD1)
         (List.foldl sepcon emp xs) (iter_sepcon xs)
         (List.foldl sepcon emp ys) (iter_sepcon ys) hxs hys))
+
+variable [GammaE : LogicEquiv L] [EquivDerivable1 L GammaD1 GammaE]
+
+omit [MinimumLanguage L] [AndLanguage L] [AndDeduction L GammaD1]
+  [ImpAndAdjointDeduction L GammaD1] [SepconDeduction L GammaD1] [EmpDeduction L GammaD1] in
+theorem logic_equiv_iter_sepcon_nil : logic_equiv (iter_sepcon (L := L) []) emp := by
+  exact (__logic_equiv_derivable1 _ _).mpr
+    ⟨IterSepconDeduction_left.derivable1_iter_sepcon_l [],
+      IterSepconDeduction_left.derivable1_iter_sepcon_r []⟩
+
+omit [MinimumLanguage L] [AndLanguage L] [AndDeduction L GammaD1]
+  [ImpAndAdjointDeduction L GammaD1] in
+theorem logic_equiv_iter_sepcon_single (x : @Language.expr L) :
+    logic_equiv (iter_sepcon [x]) x := by
+  apply (__logic_equiv_derivable1 _ _).mpr
+  constructor
+  · exact derivable1_trans _ _ _ (IterSepconDeduction_left.derivable1_iter_sepcon_l [x])
+      (derivable1_trans _ _ _ (SepconDeduction.derivable1_sepcon_comm emp x)
+        (EmpDeduction.derivable1_sepcon_emp_l x))
+  · exact derivable1_trans _ _ _ (EmpDeduction.derivable1_sepcon_emp_r x)
+      (derivable1_trans _ _ _ (SepconDeduction.derivable1_sepcon_comm x emp)
+        (IterSepconDeduction_left.derivable1_iter_sepcon_r [x]))
+
+theorem logic_equiv_iter_sepcon_app (xs ys : List (@Language.expr L)) :
+    logic_equiv (iter_sepcon (xs ++ ys)) (iter_sepcon xs * iter_sepcon ys) :=
+  (__logic_equiv_derivable1 _ _).mpr
+    ⟨derivable1_iter_sepcon_app2 xs ys, derivable1_iter_sepcon_app1 xs ys⟩
+
+theorem logic_equiv_iter_sepcon_cons [BasicLogicEquiv L GammaE]
+    (x : @Language.expr L) (xs : List (@Language.expr L)) :
+    logic_equiv (iter_sepcon (x :: xs)) (x * iter_sepcon xs) := by
+  have hs := (__logic_equiv_derivable1 _ _).mp (logic_equiv_iter_sepcon_single x)
+  apply (__logic_equiv_derivable1 _ _).mpr
+  constructor
+  · exact derivable1_trans _ _ _ (derivable1_iter_sepcon_app2 [x] xs)
+      (SepconDeduction.derivable1_sepcon_mono _ _ _ _ hs.1 (derivable1_refl _))
+  · exact derivable1_trans _ _ _
+      (SepconDeduction.derivable1_sepcon_mono _ _ _ _ hs.2 (derivable1_refl _))
+      (derivable1_iter_sepcon_app1 [x] xs)
 
 end IterSepconD1Rules
 

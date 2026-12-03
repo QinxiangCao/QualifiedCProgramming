@@ -6,73 +6,73 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n_pre = (Zlength (bits)))),
+forall (bits: (@list Z)) (s: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n = ((@Zlength Z) (bits)))),
   ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (CharArray.full s_pre n_pre bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (CharArray.full s n bits )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n_pre = (Zlength (bits)))),
+forall (bits: (@list Z)) (s: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n = ((@Zlength Z) (bits)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "total" ) )) # Int64  |-> 0)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (CharArray.full s_pre n_pre bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (CharArray.full s n bits )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
   ((( &( "cover" ) )) # Int  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  (CharArray.full s_pre n_pre bits )
+  **  (CharArray.full s n bits )
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
   ((( &( "cover" ) )) # Int  |->_)
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  (CharArray.full s_pre n_pre bits )
+  **  (CharArray.full s n bits )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
   ((( &( "cnt" ) )) # Int64  |->_)
   **  ((( &( "cover" ) )) # Int  |-> (i - 1 ))
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  (CharArray.full s_pre n_pre bits )
+  **  (CharArray.full s n bits )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "cover" ) )) # Int  |-> cover)
@@ -84,10 +84,10 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_7 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "cover" ) )) # Int  |-> cover)
@@ -99,10 +99,10 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_8 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "cover" ) )) # Int  |-> cover)
@@ -114,10 +114,10 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_9 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "cover" ) )) # Int  |-> cover)
@@ -129,13 +129,13 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_10 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n_pre ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
   ((( &( "cnt" ) )) # Int64  |-> (cnt + 1 ))
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cover" ) )) # Int  |-> (k + 2 ))
   **  ((( &( "total" ) )) # Int64  |-> total)
 |--
@@ -144,13 +144,13 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_11 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
   ((( &( "cnt" ) )) # Int64  |-> cnt)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cover" ) )) # Int  |-> cover)
   **  ((( &( "total" ) )) # Int64  |-> total)
 |--
@@ -159,13 +159,13 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_12 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n_pre ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
   ((( &( "cnt" ) )) # Int64  |-> cnt)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cover" ) )) # Int  |-> cover)
   **  ((( &( "total" ) )) # Int64  |-> total)
 |--
@@ -174,13 +174,13 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_13 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n_pre ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
   ((( &( "cnt" ) )) # Int64  |-> (cnt + 1 ))
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cover" ) )) # Int  |-> (k + 2 ))
   **  ((( &( "total" ) )) # Int64  |-> (total + (cnt + 1 ) ))
 |--
@@ -189,13 +189,13 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_14 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
   ((( &( "cnt" ) )) # Int64  |-> cnt)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cover" ) )) # Int  |-> cover)
   **  ((( &( "total" ) )) # Int64  |-> (total + cnt ))
 |--
@@ -204,13 +204,13 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_15 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n_pre ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
   ((( &( "cnt" ) )) # Int64  |-> cnt)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s_pre n_pre bits )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (CharArray.full s n bits )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cover" ) )) # Int  |-> cover)
   **  ((( &( "total" ) )) # Int64  |-> (total + cnt ))
 |--
@@ -219,12 +219,12 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 .
 
 Definition solver_safety_wit_16 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
-  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
-  **  (CharArray.full s_pre n_pre bits )
+  **  (CharArray.full s n bits )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -232,81 +232,75 @@ forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: 
 
 Definition solver_entail_wit_1 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n_pre = (Zlength (bits)))),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n = ((@Zlength Z) (bits)))),
+  (CharArray.full s n bits )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
+  &&  “ (0 <= n) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= ((0 * n_pre ) * n_pre )) ”
+  &&  “ (0 <= ((0 * n ) * n )) ”
   &&  “ (CompletedRows bits 0 0 ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n_pre = (Zlength (bits)))),
+forall (bits: (@list Z)) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n = ((@Zlength Z) (bits)))),
   TT && emp 
 |--
   “ (CompletedRows bits 0 0 ) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (bits: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n_pre = (Zlength (bits)))),
+forall (bits: (@list Z)) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n = ((@Zlength Z) (bits)))),
   (CompletedRows bits 0 0 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (bits: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i bits 0) = 48) \/ ((Znth i bits 0) = 49)))) (PreH4 : (n_pre = (Zlength (bits)))),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
+  (CharArray.full s n bits )
 |--
-  EX (row_total: Z) (base: Z),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  EX (base: Z)  (row_total: Z) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ ((i - 1 ) <= (i - 1 )) ”
   &&  “ ((i - 1 ) <= (i + 1 )) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= (i - i )) ”
   &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
+  &&  “ (base <= ((i * n ) * n )) ”
   &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= ((i - i ) * n_pre )) ”
+  &&  “ (row_total <= ((i - i ) * n )) ”
   &&  “ (total = (base + row_total )) ”
   &&  “ (CompletedRows bits i base ) ”
   &&  “ (CurrentRow bits i i row_total ) ”
   &&  “ (PrefixCoverSummary bits i i (i - 1 ) 0 ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
+forall (bits: (@list Z)) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
   TT && emp 
 |--
-  EX (row_total: Z) (base: Z),
+  EX (base: Z)  (row_total: Z) ,
   “ (i <= i) ”
   &&  “ ((i - 1 ) <= (i - 1 )) ”
   &&  “ ((i - 1 ) <= (i + 1 )) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= (i - i )) ”
   &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * (Zlength (bits)) ) * (Zlength (bits)) )) ”
+  &&  “ (base <= ((i * ((@Zlength Z) (bits)) ) * ((@Zlength Z) (bits)) )) ”
   &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= ((i - i ) * (Zlength (bits)) )) ”
+  &&  “ (row_total <= ((i - i ) * ((@Zlength Z) (bits)) )) ”
   &&  “ (total = (base + row_total )) ”
   &&  “ (CompletedRows bits i base ) ”
   &&  “ (CurrentRow bits i i row_total ) ”
@@ -316,340 +310,383 @@ forall (bits: (@list Z)) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i < n_pre)) (Pre
 
 Definition solver_entail_wit_3_1 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
 |--
-  “ (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) ) ”
+  “ (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) ) ”
   &&  “ (k > cover) ”
   &&  “ ((Znth k bits 0) = 49) ”
-  &&  “ (k < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  &&  “ (k < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= k) ”
-  &&  “ (k <= n_pre) ”
+  &&  “ (k <= n) ”
   &&  “ ((i - 1 ) <= cover) ”
   &&  “ (cover <= (k + 1 )) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= (k - i )) ”
   &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
+  &&  “ (base <= ((i * n ) * n )) ”
   &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= ((k - i ) * n_pre )) ”
+  &&  “ (row_total <= ((k - i ) * n )) ”
   &&  “ (total = (base + row_total )) ”
   &&  “ (CompletedRows bits i base ) ”
   &&  “ (CurrentRow bits i k row_total ) ”
   &&  “ (PrefixCoverSummary bits i k cover cnt ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
-  “ (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) ) ”
+  “ (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_1_split_goal_1 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) )
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k > cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )
 .
 
 Definition solver_entail_wit_3_2 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : ((Znth k bits 0) <> 49)) (PreH2 : (k < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (n_pre = (Zlength (bits)))) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (i <= k)) (PreH10 : (k <= n_pre)) (PreH11 : ((i - 1 ) <= cover)) (PreH12 : (cover <= (k + 1 ))) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= (k - i ))) (PreH15 : (0 <= base)) (PreH16 : (base <= ((i * n_pre ) * n_pre ))) (PreH17 : (0 <= row_total)) (PreH18 : (row_total <= ((k - i ) * n_pre ))) (PreH19 : (total = (base + row_total ))) (PreH20 : (CompletedRows bits i base )) (PreH21 : (CurrentRow bits i k row_total )) (PreH22 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : ((Znth k bits 0) <> 49)) (PreH2 : (k < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (n = ((@Zlength Z) (bits)))) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (i <= k)) (PreH10 : (k <= n)) (PreH11 : ((i - 1 ) <= cover)) (PreH12 : (cover <= (k + 1 ))) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= (k - i ))) (PreH15 : (0 <= base)) (PreH16 : (base <= ((i * n ) * n ))) (PreH17 : (0 <= row_total)) (PreH18 : (row_total <= ((k - i ) * n ))) (PreH19 : (total = (base + row_total ))) (PreH20 : (CompletedRows bits i base )) (PreH21 : (CurrentRow bits i k row_total )) (PreH22 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
   **  ((( &( "cover" ) )) # Int  |-> cover)
   **  ((( &( "cnt" ) )) # Int64  |-> cnt)
 |--
-  “ (FValue (sublist (i) ((k + 1 )) (bits)) cnt ) ”
+  “ (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt ) ”
   &&  “ ((Znth k bits 0) <> 49) ”
-  &&  “ (k < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  &&  “ (k < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= k) ”
-  &&  “ (k <= n_pre) ”
+  &&  “ (k <= n) ”
   &&  “ ((i - 1 ) <= cover) ”
   &&  “ (cover <= (k + 1 )) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= (k - i )) ”
   &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
+  &&  “ (base <= ((i * n ) * n )) ”
   &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= ((k - i ) * n_pre )) ”
+  &&  “ (row_total <= ((k - i ) * n )) ”
   &&  “ (total = (base + row_total )) ”
   &&  “ (CompletedRows bits i base ) ”
   &&  “ (CurrentRow bits i k row_total ) ”
   &&  “ (PrefixCoverSummary bits i k cover cnt ) ”
   &&  ((( &( "cnt" ) )) # Int64  |-> cnt)
-  **  (CharArray.full s_pre n_pre bits )
+  **  (CharArray.full s n bits )
   **  ((( &( "cover" ) )) # Int  |-> cover)
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : ((Znth k bits 0) <> 49)) (PreH2 : (k < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (n_pre = (Zlength (bits)))) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (i <= k)) (PreH10 : (k <= n_pre)) (PreH11 : ((i - 1 ) <= cover)) (PreH12 : (cover <= (k + 1 ))) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= (k - i ))) (PreH15 : (0 <= base)) (PreH16 : (base <= ((i * n_pre ) * n_pre ))) (PreH17 : (0 <= row_total)) (PreH18 : (row_total <= ((k - i ) * n_pre ))) (PreH19 : (total = (base + row_total ))) (PreH20 : (CompletedRows bits i base )) (PreH21 : (CurrentRow bits i k row_total )) (PreH22 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : ((Znth k bits 0) <> 49)) (PreH2 : (k < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (n = ((@Zlength Z) (bits)))) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (i <= k)) (PreH10 : (k <= n)) (PreH11 : ((i - 1 ) <= cover)) (PreH12 : (cover <= (k + 1 ))) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= (k - i ))) (PreH15 : (0 <= base)) (PreH16 : (base <= ((i * n ) * n ))) (PreH17 : (0 <= row_total)) (PreH18 : (row_total <= ((k - i ) * n ))) (PreH19 : (total = (base + row_total ))) (PreH20 : (CompletedRows bits i base )) (PreH21 : (CurrentRow bits i k row_total )) (PreH22 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
-  “ (FValue (sublist (i) ((k + 1 )) (bits)) cnt ) ”
+  “ (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_2_split_goal_1 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : ((Znth k bits 0) <> 49)) (PreH2 : (k < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (n_pre = (Zlength (bits)))) (PreH6 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (i <= k)) (PreH10 : (k <= n_pre)) (PreH11 : ((i - 1 ) <= cover)) (PreH12 : (cover <= (k + 1 ))) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= (k - i ))) (PreH15 : (0 <= base)) (PreH16 : (base <= ((i * n_pre ) * n_pre ))) (PreH17 : (0 <= row_total)) (PreH18 : (row_total <= ((k - i ) * n_pre ))) (PreH19 : (total = (base + row_total ))) (PreH20 : (CompletedRows bits i base )) (PreH21 : (CurrentRow bits i k row_total )) (PreH22 : (PrefixCoverSummary bits i k cover cnt )),
-  (FValue (sublist (i) ((k + 1 )) (bits)) cnt )
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : ((Znth k bits 0) <> 49)) (PreH2 : (k < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (n = ((@Zlength Z) (bits)))) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (i <= k)) (PreH10 : (k <= n)) (PreH11 : ((i - 1 ) <= cover)) (PreH12 : (cover <= (k + 1 ))) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= (k - i ))) (PreH15 : (0 <= base)) (PreH16 : (base <= ((i * n ) * n ))) (PreH17 : (0 <= row_total)) (PreH18 : (row_total <= ((k - i ) * n ))) (PreH19 : (total = (base + row_total ))) (PreH20 : (CompletedRows bits i base )) (PreH21 : (CurrentRow bits i k row_total )) (PreH22 : (PrefixCoverSummary bits i k cover cnt )),
+  (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )
 .
 
 Definition solver_entail_wit_3_3 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k <= cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k <= cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
   **  ((( &( "cover" ) )) # Int  |-> cover)
   **  ((( &( "cnt" ) )) # Int64  |-> cnt)
 |--
-  “ (FValue (sublist (i) ((k + 1 )) (bits)) cnt ) ”
+  “ (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt ) ”
   &&  “ (k <= cover) ”
   &&  “ ((Znth k bits 0) = 49) ”
-  &&  “ (k < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  &&  “ (k < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= k) ”
-  &&  “ (k <= n_pre) ”
+  &&  “ (k <= n) ”
   &&  “ ((i - 1 ) <= cover) ”
   &&  “ (cover <= (k + 1 )) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= (k - i )) ”
   &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
+  &&  “ (base <= ((i * n ) * n )) ”
   &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= ((k - i ) * n_pre )) ”
+  &&  “ (row_total <= ((k - i ) * n )) ”
   &&  “ (total = (base + row_total )) ”
   &&  “ (CompletedRows bits i base ) ”
   &&  “ (CurrentRow bits i k row_total ) ”
   &&  “ (PrefixCoverSummary bits i k cover cnt ) ”
   &&  ((( &( "cnt" ) )) # Int64  |-> cnt)
-  **  (CharArray.full s_pre n_pre bits )
+  **  (CharArray.full s n bits )
   **  ((( &( "cover" ) )) # Int  |-> cover)
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k <= cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k <= cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
-  “ (FValue (sublist (i) ((k + 1 )) (bits)) cnt ) ”
+  “ (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_3_split_goal_1 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k <= cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n_pre ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (FValue (sublist (i) ((k + 1 )) (bits)) cnt )
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k <= cover)) (PreH2 : ((Znth k bits 0) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )
 .
 
 Definition solver_entail_wit_4_1 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total_2: Z) (base_2: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base_2)) (PreH18 : (base_2 <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total_2)) (PreH20 : (row_total_2 <= ((k - i ) * n_pre ))) (PreH21 : (total = (base_2 + row_total_2 ))) (PreH22 : (CompletedRows bits i base_2 )) (PreH23 : (CurrentRow bits i k row_total_2 )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
 |--
-  EX (row_total: Z) (base: Z),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  EX (base_2: Z)  (row_total_2: Z) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= n_pre) ”
+  &&  “ ((k + 1 ) <= n) ”
   &&  “ ((i - 1 ) <= (k + 2 )) ”
   &&  “ ((k + 2 ) <= ((k + 1 ) + 1 )) ”
   &&  “ (0 <= (cnt + 1 )) ”
   &&  “ ((cnt + 1 ) <= ((k + 1 ) - i )) ”
-  &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
-  &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= (((k + 1 ) - i ) * n_pre )) ”
-  &&  “ ((total + (cnt + 1 ) ) = (base + row_total )) ”
-  &&  “ (CompletedRows bits i base ) ”
-  &&  “ (CurrentRow bits i (k + 1 ) row_total ) ”
+  &&  “ (0 <= base_2) ”
+  &&  “ (base_2 <= ((i * n ) * n )) ”
+  &&  “ (0 <= row_total_2) ”
+  &&  “ (row_total_2 <= (((k + 1 ) - i ) * n )) ”
+  &&  “ ((total + (cnt + 1 ) ) = (base_2 + row_total_2 )) ”
+  &&  “ (CompletedRows bits i base_2 ) ”
+  &&  “ (CurrentRow bits i (k + 1 ) row_total_2 ) ”
   &&  “ (PrefixCoverSummary bits i (k + 1 ) (k + 2 ) (cnt + 1 ) ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total_2: Z) (base_2: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base_2)) (PreH18 : (base_2 <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total_2)) (PreH20 : (row_total_2 <= ((k - i ) * n_pre ))) (PreH21 : (total = (base_2 + row_total_2 ))) (PreH22 : (CompletedRows bits i base_2 )) (PreH23 : (CurrentRow bits i k row_total_2 )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
-  EX (row_total: Z) (base: Z),
-  “ (i <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= (Zlength (bits))) ”
-  &&  “ ((i - 1 ) <= (k + 2 )) ”
-  &&  “ ((k + 2 ) <= ((k + 1 ) + 1 )) ”
-  &&  “ (0 <= (cnt + 1 )) ”
-  &&  “ ((cnt + 1 ) <= ((k + 1 ) - i )) ”
-  &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * (Zlength (bits)) ) * (Zlength (bits)) )) ”
-  &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= (((k + 1 ) - i ) * (Zlength (bits)) )) ”
-  &&  “ (((base_2 + row_total_2 ) + (cnt + 1 ) ) = (base + row_total )) ”
-  &&  “ (CompletedRows bits i base ) ”
-  &&  “ (CurrentRow bits i (k + 1 ) row_total ) ”
-  &&  “ (PrefixCoverSummary bits i (k + 1 ) (k + 2 ) (cnt + 1 ) ) ”
+  “ (PrefixCoverSummary bits i (k + 1 ) (k + 2 ) (cnt + 1 ) ) ”
+  &&  “ (CurrentRow bits i (k + 1 ) (cnt + 1 ) ) ”
+  &&  “ (CompletedRows bits i (base + row_total ) ) ”
+  &&  “ ((cnt + 1 ) <= (((k + 1 ) - i ) * n )) ”
+  &&  “ ((base + row_total ) <= ((i * n ) * n )) ”
   &&  emp
 ).
+
+Definition solver_entail_wit_4_1_split_goal_1 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (PrefixCoverSummary bits i (k + 1 ) (k + 2 ) (cnt + 1 ) )
+.
+
+Definition solver_entail_wit_4_1_split_goal_2 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (CurrentRow bits i (k + 1 ) (cnt + 1 ) )
+.
+
+Definition solver_entail_wit_4_1_split_goal_3 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (CompletedRows bits i (base + row_total ) )
+.
+
+Definition solver_entail_wit_4_1_split_goal_4 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  ((cnt + 1 ) <= (((k + 1 ) - i ) * n ))
+.
+
+Definition solver_entail_wit_4_1_split_goal_5 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) (cnt + 1 ) )) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  ((base + row_total ) <= ((i * n ) * n ))
+.
 
 Definition solver_entail_wit_4_2 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total_2: Z) (base_2: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base_2)) (PreH17 : (base_2 <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total_2)) (PreH19 : (row_total_2 <= ((k - i ) * n_pre ))) (PreH20 : (total = (base_2 + row_total_2 ))) (PreH21 : (CompletedRows bits i base_2 )) (PreH22 : (CurrentRow bits i k row_total_2 )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
 |--
-  EX (row_total: Z) (base: Z),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  EX (base_2: Z)  (row_total_2: Z) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= n_pre) ”
+  &&  “ ((k + 1 ) <= n) ”
   &&  “ ((i - 1 ) <= cover) ”
   &&  “ (cover <= ((k + 1 ) + 1 )) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= ((k + 1 ) - i )) ”
-  &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
-  &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= (((k + 1 ) - i ) * n_pre )) ”
-  &&  “ ((total + cnt ) = (base + row_total )) ”
-  &&  “ (CompletedRows bits i base ) ”
-  &&  “ (CurrentRow bits i (k + 1 ) row_total ) ”
+  &&  “ (0 <= base_2) ”
+  &&  “ (base_2 <= ((i * n ) * n )) ”
+  &&  “ (0 <= row_total_2) ”
+  &&  “ (row_total_2 <= (((k + 1 ) - i ) * n )) ”
+  &&  “ ((total + cnt ) = (base_2 + row_total_2 )) ”
+  &&  “ (CompletedRows bits i base_2 ) ”
+  &&  “ (CurrentRow bits i (k + 1 ) row_total_2 ) ”
   &&  “ (PrefixCoverSummary bits i (k + 1 ) cover cnt ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total_2: Z) (base_2: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (bits)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (i <= k)) (PreH11 : (k <= n_pre)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base_2)) (PreH17 : (base_2 <= ((i * n_pre ) * n_pre ))) (PreH18 : (0 <= row_total_2)) (PreH19 : (row_total_2 <= ((k - i ) * n_pre ))) (PreH20 : (total = (base_2 + row_total_2 ))) (PreH21 : (CompletedRows bits i base_2 )) (PreH22 : (CurrentRow bits i k row_total_2 )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
-  EX (row_total: Z) (base: Z),
-  “ (i <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= (Zlength (bits))) ”
-  &&  “ (cover <= ((k + 1 ) + 1 )) ”
-  &&  “ (cnt <= ((k + 1 ) - i )) ”
-  &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * (Zlength (bits)) ) * (Zlength (bits)) )) ”
-  &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= (((k + 1 ) - i ) * (Zlength (bits)) )) ”
-  &&  “ (((base_2 + row_total_2 ) + cnt ) = (base + row_total )) ”
-  &&  “ (CompletedRows bits i base ) ”
-  &&  “ (CurrentRow bits i (k + 1 ) row_total ) ”
-  &&  “ (PrefixCoverSummary bits i (k + 1 ) cover cnt ) ”
+  “ (PrefixCoverSummary bits i (k + 1 ) cover cnt ) ”
+  &&  “ (CurrentRow bits i (k + 1 ) cnt ) ”
+  &&  “ (CompletedRows bits i (base + row_total ) ) ”
+  &&  “ (cnt <= (((k + 1 ) - i ) * n )) ”
+  &&  “ ((base + row_total ) <= ((i * n ) * n )) ”
   &&  emp
 ).
+
+Definition solver_entail_wit_4_2_split_goal_1 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (PrefixCoverSummary bits i (k + 1 ) cover cnt )
+.
+
+Definition solver_entail_wit_4_2_split_goal_2 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CurrentRow bits i (k + 1 ) cnt )
+.
+
+Definition solver_entail_wit_4_2_split_goal_3 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (CompletedRows bits i (base + row_total ) )
+.
+
+Definition solver_entail_wit_4_2_split_goal_4 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  (cnt <= (((k + 1 ) - i ) * n ))
+.
+
+Definition solver_entail_wit_4_2_split_goal_5 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : ((Znth k bits 0) <> 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (bits)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1 ) <= cover)) (PreH13 : (cover <= (k + 1 ))) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= (k - i ))) (PreH16 : (0 <= base)) (PreH17 : (base <= ((i * n ) * n ))) (PreH18 : (0 <= row_total)) (PreH19 : (row_total <= ((k - i ) * n ))) (PreH20 : (total = (base + row_total ))) (PreH21 : (CompletedRows bits i base )) (PreH22 : (CurrentRow bits i k row_total )) (PreH23 : (PrefixCoverSummary bits i k cover cnt )),
+  ((base + row_total ) <= ((i * n ) * n ))
+.
 
 Definition solver_entail_wit_4_3 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total_2: Z) (base_2: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base_2)) (PreH18 : (base_2 <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total_2)) (PreH20 : (row_total_2 <= ((k - i ) * n_pre ))) (PreH21 : (total = (base_2 + row_total_2 ))) (PreH22 : (CompletedRows bits i base_2 )) (PreH23 : (CurrentRow bits i k row_total_2 )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
 |--
-  EX (row_total: Z) (base: Z),
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  EX (base_2: Z)  (row_total_2: Z) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= n_pre) ”
+  &&  “ ((k + 1 ) <= n) ”
   &&  “ ((i - 1 ) <= cover) ”
   &&  “ (cover <= ((k + 1 ) + 1 )) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= ((k + 1 ) - i )) ”
-  &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
-  &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= (((k + 1 ) - i ) * n_pre )) ”
-  &&  “ ((total + cnt ) = (base + row_total )) ”
-  &&  “ (CompletedRows bits i base ) ”
-  &&  “ (CurrentRow bits i (k + 1 ) row_total ) ”
+  &&  “ (0 <= base_2) ”
+  &&  “ (base_2 <= ((i * n ) * n )) ”
+  &&  “ (0 <= row_total_2) ”
+  &&  “ (row_total_2 <= (((k + 1 ) - i ) * n )) ”
+  &&  “ ((total + cnt ) = (base_2 + row_total_2 )) ”
+  &&  “ (CompletedRows bits i base_2 ) ”
+  &&  “ (CurrentRow bits i (k + 1 ) row_total_2 ) ”
   &&  “ (PrefixCoverSummary bits i (k + 1 ) cover cnt ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total_2: Z) (base_2: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (FValue (sublist (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n_pre)) (PreH5 : (1 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (bits)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (i <= k)) (PreH12 : (k <= n_pre)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base_2)) (PreH18 : (base_2 <= ((i * n_pre ) * n_pre ))) (PreH19 : (0 <= row_total_2)) (PreH20 : (row_total_2 <= ((k - i ) * n_pre ))) (PreH21 : (total = (base_2 + row_total_2 ))) (PreH22 : (CompletedRows bits i base_2 )) (PreH23 : (CurrentRow bits i k row_total_2 )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
-  EX (row_total: Z) (base: Z),
-  “ (i <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= (Zlength (bits))) ”
-  &&  “ (cover <= ((k + 1 ) + 1 )) ”
-  &&  “ (cnt <= ((k + 1 ) - i )) ”
-  &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * (Zlength (bits)) ) * (Zlength (bits)) )) ”
-  &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= (((k + 1 ) - i ) * (Zlength (bits)) )) ”
-  &&  “ (((base_2 + row_total_2 ) + cnt ) = (base + row_total )) ”
-  &&  “ (CompletedRows bits i base ) ”
-  &&  “ (CurrentRow bits i (k + 1 ) row_total ) ”
-  &&  “ (PrefixCoverSummary bits i (k + 1 ) cover cnt ) ”
+  “ (PrefixCoverSummary bits i (k + 1 ) cover cnt ) ”
+  &&  “ (CurrentRow bits i (k + 1 ) cnt ) ”
+  &&  “ (CompletedRows bits i (base + row_total ) ) ”
+  &&  “ (cnt <= (((k + 1 ) - i ) * n )) ”
+  &&  “ ((base + row_total ) <= ((i * n ) * n )) ”
   &&  emp
 ).
 
+Definition solver_entail_wit_4_3_split_goal_1 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (PrefixCoverSummary bits i (k + 1 ) cover cnt )
+.
+
+Definition solver_entail_wit_4_3_split_goal_2 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (CurrentRow bits i (k + 1 ) cnt )
+.
+
+Definition solver_entail_wit_4_3_split_goal_3 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (CompletedRows bits i (base + row_total ) )
+.
+
+Definition solver_entail_wit_4_3_split_goal_4 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  (cnt <= (((k + 1 ) - i ) * n ))
+.
+
+Definition solver_entail_wit_4_3_split_goal_5 :=
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (FValue ((@sublist Z) (i) ((k + 1 )) (bits)) cnt )) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits 0) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (bits)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1 ) <= cover)) (PreH14 : (cover <= (k + 1 ))) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= (k - i ))) (PreH17 : (0 <= base)) (PreH18 : (base <= ((i * n ) * n ))) (PreH19 : (0 <= row_total)) (PreH20 : (row_total <= ((k - i ) * n ))) (PreH21 : (total = (base + row_total ))) (PreH22 : (CompletedRows bits i base )) (PreH23 : (CurrentRow bits i k row_total )) (PreH24 : (PrefixCoverSummary bits i k cover cnt )),
+  ((base + row_total ) <= ((i * n ) * n ))
+.
+
 Definition solver_entail_wit_5 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (0 <= total) ”
-  &&  “ (total <= (((i + 1 ) * n_pre ) * n_pre )) ”
+  &&  “ (total <= (((i + 1 ) * n ) * n )) ”
   &&  “ (CompletedRows bits (i + 1 ) total ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
   TT && emp 
 |--
   “ (CompletedRows bits (i + 1 ) (base + row_total ) ) ”
-  &&  “ ((base + row_total ) <= (((i + 1 ) * n_pre ) * n_pre )) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  &&  “ ((base + row_total ) <= (((i + 1 ) * n ) * n )) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_5_split_goal_1 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
   (CompletedRows bits (i + 1 ) (base + row_total ) )
 .
 
 Definition solver_entail_wit_5_split_goal_2 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
-  ((base + row_total ) <= (((i + 1 ) * n_pre ) * n_pre ))
-.
-
-Definition solver_entail_wit_5_split_goal_3 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 bits 0) = 48) \/ ((Znth j_2 bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))
+forall (bits: (@list Z)) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+  ((base + row_total ) <= (((i + 1 ) * n ) * n ))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
+  (CharArray.full s n bits )
 |--
   “ (Spec bits total ) ”
-  &&  (CharArray.full s_pre n_pre bits )
+  &&  (CharArray.full s n bits )
 ) \/
 (
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
+forall (bits: (@list Z)) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
   TT && emp 
 |--
   “ (Spec bits total ) ”
@@ -657,37 +694,37 @@ forall (bits: (@list Z)) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i >= n_pre)) (Pr
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (bits: (@list Z)) (n_pre: Z) (total: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n_pre ) * n_pre ))) (PreH10 : (CompletedRows bits i total )),
+forall (bits: (@list Z)) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= total)) (PreH9 : (total <= ((i * n ) * n ))) (PreH10 : (CompletedRows bits i total )),
   (Spec bits total )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (bits: (@list Z)) (s_pre: Z) (n_pre: Z) (total: Z) (row_total: Z) (base: Z) (cnt: Z) (cover: Z) (k: Z) (i: Z) (PreH1 : (k < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100)) (PreH4 : (n_pre = (Zlength (bits)))) (PreH5 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n_pre)) (PreH8 : (i <= k)) (PreH9 : (k <= n_pre)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n_pre ) * n_pre ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n_pre ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
-  (CharArray.full s_pre n_pre bits )
+forall (bits: (@list Z)) (s: Z) (n: Z) (base: Z) (row_total: Z) (i: Z) (k: Z) (cover: Z) (cnt: Z) (total: Z)  (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (bits)))) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1 ) <= cover)) (PreH11 : (cover <= (k + 1 ))) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= (k - i ))) (PreH14 : (0 <= base)) (PreH15 : (base <= ((i * n ) * n ))) (PreH16 : (0 <= row_total)) (PreH17 : (row_total <= ((k - i ) * n ))) (PreH18 : (total = (base + row_total ))) (PreH19 : (CompletedRows bits i base )) (PreH20 : (CurrentRow bits i k row_total )) (PreH21 : (PrefixCoverSummary bits i k cover cnt )),
+  (CharArray.full s n bits )
 |--
-  “ (k < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (bits))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
+  “ (k < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (bits))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j bits 0) = 48) \/ ((Znth j bits 0) = 49))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (i <= k) ”
-  &&  “ (k <= n_pre) ”
+  &&  “ (k <= n) ”
   &&  “ ((i - 1 ) <= cover) ”
   &&  “ (cover <= (k + 1 )) ”
   &&  “ (0 <= cnt) ”
   &&  “ (cnt <= (k - i )) ”
   &&  “ (0 <= base) ”
-  &&  “ (base <= ((i * n_pre ) * n_pre )) ”
+  &&  “ (base <= ((i * n ) * n )) ”
   &&  “ (0 <= row_total) ”
-  &&  “ (row_total <= ((k - i ) * n_pre )) ”
+  &&  “ (row_total <= ((k - i ) * n )) ”
   &&  “ (total = (base + row_total )) ”
   &&  “ (CompletedRows bits i base ) ”
   &&  “ (CurrentRow bits i k row_total ) ”
   &&  “ (PrefixCoverSummary bits i k cover cnt ) ”
-  &&  (((s_pre + (k * sizeof(CHAR)))) # Char  |-> (Znth k bits 0))
-  **  (CharArray.missing_i s_pre k 0 n_pre bits )
+  &&  (((s + (k * sizeof(CHAR)))) # Char  |-> (Znth k bits 0))
+  **  (CharArray.missing_i s k 0 n bits )
 .
 
 Module Type VC_Correct.

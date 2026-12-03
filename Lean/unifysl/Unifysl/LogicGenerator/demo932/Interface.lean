@@ -18,6 +18,8 @@
      the active declaration set.
 -/
 
+import Unifysl.Extensions.ShallowEmbedded.ModelLanguageCorableStable
+import Unifysl.Extensions.ProofTheory.Corable
 import Unifysl.Lib.PTree
 import Unifysl.Lib.Relation_ext
 import Unifysl.GeneralLogic.ShallowEmbedded.ModelLanguage
@@ -114,6 +116,12 @@ def coq_prop {Names : LanguageSig.{u}} (_DerivedNames : DerivedNamesSig Names)
 def truep {Names : LanguageSig.{u}} (_DerivedNames : DerivedNamesSig Names) :
     Names.expr :=
   fun _ => True
+
+def falsep {Names : LanguageSig.{u}} (_DerivedNames : DerivedNamesSig Names) : Names.expr :=
+  fun _ => False
+
+def corable {Names : LanguageSig.{u}} (_DerivedNames : DerivedNamesSig Names) (x : Names.expr) : Prop :=
+  ∀ m1 m2 m, Names.join m1 m2 m → (x m1 ↔ x m)
 
 def multi_imp {Names : LanguageSig.{u}} (DerivedNames : DerivedNamesSig Names)
     (xs : List Names.expr) (y : Names.expr) : Names.expr :=
@@ -313,7 +321,7 @@ structure LogicTheoremSig (Names : LanguageSig.{u})
   derivable1_truep_intros :
     forall x : Names.expr,
       DerivedNamesSig.derivable1 DerivedNames x (DerivedNamesSig.truep DerivedNames)
-  derivable1s_truep_intros :
+  derivable1s_andp_intros :
     forall x y z : Names.expr,
       DerivedNamesSig.derivable1 DerivedNames x y ->
       DerivedNamesSig.derivable1 DerivedNames x z ->
@@ -467,14 +475,14 @@ structure LogicTheoremSig (Names : LanguageSig.{u})
             (DerivedNamesSig.coq_prop DerivedNames P) x2 :: xs3)))
         (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames P)
           (DerivedNamesSig.iter_sepcon DerivedNames (xs1 ++ (x2 :: xs3))))
-  derivable1_sepcon_iter_sepcon1 :
+  derivable1_iter_sepcon_app1 :
     forall xs ys : List Names.expr,
       DerivedNamesSig.derivable1 DerivedNames
         (DerivedNamesSig.sepcon DerivedNames
           (DerivedNamesSig.iter_sepcon DerivedNames xs)
           (DerivedNamesSig.iter_sepcon DerivedNames ys))
         (DerivedNamesSig.iter_sepcon DerivedNames (xs ++ ys))
-  derivable1_sepcon_iter_sepcon2 :
+  derivable1_iter_sepcon_app2 :
     forall xs ys : List Names.expr,
       DerivedNamesSig.derivable1 DerivedNames
         (DerivedNamesSig.iter_sepcon DerivedNames (xs ++ ys))
@@ -814,7 +822,7 @@ theorem derivable1_andp_intros (self : LogicTheoremSig.{u, v} Names DerivedNames
       DerivedNamesSig.derivable1 DerivedNames x z ->
       DerivedNamesSig.derivable1 DerivedNames x
         (DerivedNamesSig.andp DerivedNames y z) :=
-  self.derivable1s_truep_intros
+  self.derivable1s_andp_intros
 
 theorem derivable1_impp_andp_adjoint
     (self : LogicTheoremSig.{u, v} Names DerivedNames Rules) :
@@ -2318,6 +2326,266 @@ theorem Derivable_impp_rewrite (_self : LogicTheoremSig.{u, v} Names DerivedName
     RewriteRelation (DerivedNamesSig.derivable1 DerivedNames) := by
   constructor
 
+-- Independent source-update exports. Stable closure rules remain in the
+-- deferred Extensions migration.
+theorem logic_equiv_impp_rewrite (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules) :
+    RewriteRelation (DerivedNamesSig.logic_equiv DerivedNames) := ⟨⟩
+
+theorem logic_equiv_andp_orp_distr_l
+    (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules) (x y z : Names.expr) :
+    DerivedNamesSig.logic_equiv DerivedNames
+      (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.orp DerivedNames x y) z)
+      (DerivedNamesSig.orp DerivedNames (DerivedNamesSig.andp DerivedNames x z) (DerivedNamesSig.andp DerivedNames y z)) := by
+  constructor <;> intro m h
+  · exact h.1.elim (fun hx => Or.inl ⟨hx, h.2⟩) (fun hy => Or.inr ⟨hy, h.2⟩)
+  · exact h.elim (fun hx => ⟨Or.inl hx.1, hx.2⟩) (fun hy => ⟨Or.inr hy.1, hy.2⟩)
+
+theorem provable_andp_orp_distr_l
+    (self : LogicTheoremSig.{u, v} Names DerivedNames Rules) (x y z : Names.expr) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.orp DerivedNames x y) z)
+      (DerivedNamesSig.orp DerivedNames (DerivedNamesSig.andp DerivedNames x z) (DerivedNamesSig.andp DerivedNames y z))) := by
+  have h := self.logic_equiv_andp_orp_distr_l x y z
+  exact provable_of_forall _ (fun m => ⟨h.1 m, h.2 m⟩)
+
+theorem logic_equiv_andp_orp_distr_r
+    (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules) (x y z : Names.expr) :
+    DerivedNamesSig.logic_equiv DerivedNames
+      (DerivedNamesSig.andp DerivedNames x (DerivedNamesSig.orp DerivedNames y z))
+      (DerivedNamesSig.orp DerivedNames (DerivedNamesSig.andp DerivedNames x y) (DerivedNamesSig.andp DerivedNames x z)) := by
+  constructor <;> intro m h
+  · exact h.2.elim (fun hy => Or.inl ⟨h.1, hy⟩) (fun hz => Or.inr ⟨h.1, hz⟩)
+  · exact h.elim (fun hy => ⟨hy.1, Or.inl hy.2⟩) (fun hz => ⟨hz.1, Or.inr hz.2⟩)
+
+theorem provable_andp_orp_distr_r
+    (self : LogicTheoremSig.{u, v} Names DerivedNames Rules) (x y z : Names.expr) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.andp DerivedNames x (DerivedNamesSig.orp DerivedNames y z))
+      (DerivedNamesSig.orp DerivedNames (DerivedNamesSig.andp DerivedNames x y) (DerivedNamesSig.andp DerivedNames x z))) := by
+  have h := self.logic_equiv_andp_orp_distr_r x y z
+  exact provable_of_forall _ (fun m => ⟨h.1 m, h.2 m⟩)
+
+theorem impp_stable (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.impp DerivedNames x y) := by
+  letI : Join (@Model.model (modelOf Names)) := joinOf Names
+  exact (Extensions.ShallowEmbedded.ModelLanguageCorableStable.Join2Corable_ImpStable
+    (M := modelOf Names)).impp_stable x y hx hy
+
+theorem andp_stable (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.andp DerivedNames x y) := by
+  letI : Join (@Model.model (modelOf Names)) := joinOf Names
+  exact (Extensions.ShallowEmbedded.ModelLanguageCorableStable.Join2Corable_AndStable
+    (M := modelOf Names)).andp_stable x y hx hy
+
+theorem orp_stable (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.orp DerivedNames x y) := by
+  letI : Join (@Model.model (modelOf Names)) := joinOf Names
+  exact (Extensions.ShallowEmbedded.ModelLanguageCorableStable.Join2Corable_OrStable
+    (M := modelOf Names)).orp_stable x y hx hy
+
+theorem falsep_stable (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.falsep DerivedNames) := by
+  letI : Join (@Model.model (modelOf Names)) := joinOf Names
+  exact (Extensions.ShallowEmbedded.ModelLanguageCorableStable.Join2Corable_FalseStable
+    (M := modelOf Names)).falsep_stable
+
+theorem sepcon_stable (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.sepcon DerivedNames x y) := by
+  letI : Join (@Model.model (modelOf Names)) := joinOf Names
+  letI : Unit (@Model.model (modelOf Names)) := unitOf Names
+  letI : SeparationAlgebra (@Model.model (modelOf Names)) := separationAlgebraOf Rules
+  letI : UnitJoinRelation (@Model.model (modelOf Names)) := unitJoinRelationOf Rules
+  exact (Extensions.ShallowEmbedded.ModelLanguageCorableStable.Join2Corable_SeparationStable
+    (M := modelOf Names)).sepcon_stable x y hx hy
+
+theorem wand_stable (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.wand DerivedNames x y) := by
+  letI : Join (@Model.model (modelOf Names)) := joinOf Names
+  letI : Unit (@Model.model (modelOf Names)) := unitOf Names
+  letI : SeparationAlgebra (@Model.model (modelOf Names)) := separationAlgebraOf Rules
+  letI : UnitJoinRelation (@Model.model (modelOf Names)) := unitJoinRelationOf Rules
+  exact (Extensions.ShallowEmbedded.ModelLanguageCorableStable.Join2Corable_SeparationStable
+    (M := modelOf Names)).wand_stable x y hx hy
+
+theorem corable_impp (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.impp DerivedNames x y) :=
+  self.impp_stable x y hx hy
+
+theorem corable_andp (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.andp DerivedNames x y) :=
+  self.andp_stable x y hx hy
+
+theorem corable_orp (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.orp DerivedNames x y) :=
+  self.orp_stable x y hx hy
+
+theorem corable_iffp (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.iffp DerivedNames x y) :=
+  self.andp_stable _ _ (self.impp_stable x y hx hy) (self.impp_stable y x hy hx)
+
+theorem corable_falsep (self : LogicTheoremSig.{u, v} Names DerivedNames Rules) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.falsep DerivedNames) :=
+  self.falsep_stable
+
+theorem corable_sepcon (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.sepcon DerivedNames x y) :=
+  self.sepcon_stable x y hx hy
+
+theorem corable_wand (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hx : DerivedNamesSig.corable DerivedNames x) (hy : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.wand DerivedNames x y) :=
+  self.wand_stable x y hx hy
+
+theorem corable_coq_prop (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules) (P : Prop) :
+    DerivedNamesSig.corable DerivedNames (DerivedNamesSig.coq_prop DerivedNames P) :=
+  fun _ _ _ _ => Iff.rfl
+
+theorem corable_preserved' (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y : Names.expr) (hxy : DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames x y))
+    (hx : DerivedNamesSig.corable DerivedNames x) : DerivedNamesSig.corable DerivedNames y := by
+  intro m1 m2 m hj
+  have h1 := forall_of_provable _ hxy m1
+  have hm := forall_of_provable _ hxy m
+  exact (Iff.intro h1.2 h1.1).trans ((hx m1 m2 m hj).trans (Iff.intro hm.1 hm.2))
+
+theorem logic_equiv_corable_andp_sepcon1 (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P Q R : Names.expr) (hp : DerivedNamesSig.corable DerivedNames P) :
+    DerivedNamesSig.logic_equiv DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.andp DerivedNames P Q) R)
+      (DerivedNamesSig.andp DerivedNames P (DerivedNamesSig.sepcon DerivedNames Q R)) := by
+  constructor
+  · rintro m ⟨m1, m2, hj, ⟨hp1, hq⟩, hr⟩
+    exact ⟨(hp m1 m2 m hj).mp hp1, m1, m2, hj, hq, hr⟩
+  · rintro m ⟨hpm, m1, m2, hj, hq, hr⟩
+    exact ⟨m1, m2, hj, ⟨(hp m1 m2 m hj).mpr hpm, hq⟩, hr⟩
+
+theorem logic_equiv_corable_sepcon_andp2 (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P Q R : Names.expr) (hp : DerivedNamesSig.corable DerivedNames P) :
+    DerivedNamesSig.logic_equiv DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames Q (DerivedNamesSig.andp DerivedNames R P))
+      (DerivedNamesSig.andp DerivedNames P (DerivedNamesSig.sepcon DerivedNames Q R)) := by
+  constructor
+  · rintro m ⟨m1, m2, hj, hq, ⟨hr, hp2⟩⟩
+    exact ⟨(hp m2 m1 m (Rules.join_comm _ _ _ hj)).mp hp2, m1, m2, hj, hq, hr⟩
+  · rintro m ⟨hpm, m1, m2, hj, hq, hr⟩
+    have hp2 := (hp m2 m1 m (Rules.join_comm _ _ _ hj)).mpr hpm
+    exact ⟨m1, m2, hj, hq, ⟨hr, hp2⟩⟩
+
+theorem logic_equiv_corable_sepcon_andp1 (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P Q R : Names.expr) (hp : DerivedNamesSig.corable DerivedNames P) :
+    DerivedNamesSig.logic_equiv DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames Q (DerivedNamesSig.andp DerivedNames P R))
+      (DerivedNamesSig.andp DerivedNames P (DerivedNamesSig.sepcon DerivedNames Q R)) := by
+  constructor
+  · rintro m ⟨m1, m2, hj, hq, ⟨hp2, hr⟩⟩
+    exact ⟨(hp m2 m1 m (Rules.join_comm _ _ _ hj)).mp hp2, m1, m2, hj, hq, hr⟩
+  · rintro m ⟨hpm, m1, m2, hj, hq, hr⟩
+    have hp2 := (hp m2 m1 m (Rules.join_comm _ _ _ hj)).mpr hpm
+    exact ⟨m1, m2, hj, hq, ⟨hp2, hr⟩⟩
+
+theorem logic_equiv_corable_andp_sepcon2 (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P Q R : Names.expr) (hp : DerivedNamesSig.corable DerivedNames P) :
+    DerivedNamesSig.logic_equiv DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.andp DerivedNames Q P) R)
+      (DerivedNamesSig.andp DerivedNames P (DerivedNamesSig.sepcon DerivedNames Q R)) := by
+  constructor
+  · rintro m ⟨m1, m2, hj, ⟨hq, hp1⟩, hr⟩
+    exact ⟨(hp m1 m2 m hj).mp hp1, m1, m2, hj, hq, hr⟩
+  · rintro m ⟨hpm, m1, m2, hj, hq, hr⟩
+    exact ⟨m1, m2, hj, ⟨hq, (hp m1 m2 m hj).mpr hpm⟩, hr⟩
+
+theorem corable_andp_sepcon1 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y z : Names.expr) (h : DerivedNamesSig.corable DerivedNames x) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.andp DerivedNames (x) (y)) (z)) (DerivedNamesSig.andp DerivedNames (x) (DerivedNamesSig.sepcon DerivedNames (y) (z)))) := by
+  have he := self.logic_equiv_corable_andp_sepcon1 x y z h
+  exact provable_of_forall _ (fun m => ⟨he.1 m, he.2 m⟩)
+
+theorem corable_sepcon_andp2 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y z : Names.expr) (h : DerivedNamesSig.corable DerivedNames z) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (x) (DerivedNamesSig.andp DerivedNames (y) (z))) (DerivedNamesSig.andp DerivedNames (z) (DerivedNamesSig.sepcon DerivedNames (x) (y)))) := by
+  have he := self.logic_equiv_corable_sepcon_andp2 z x y h
+  exact provable_of_forall _ (fun m => ⟨he.1 m, he.2 m⟩)
+
+theorem corable_sepcon_andp1 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y z : Names.expr) (h : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (x) (DerivedNamesSig.andp DerivedNames (y) (z))) (DerivedNamesSig.andp DerivedNames (y) (DerivedNamesSig.sepcon DerivedNames (x) (z)))) := by
+  have he := self.logic_equiv_corable_sepcon_andp1 y x z h
+  exact provable_of_forall _ (fun m => ⟨he.1 m, he.2 m⟩)
+
+theorem corable_andp_sepcon2 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x y z : Names.expr) (h : DerivedNamesSig.corable DerivedNames y) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.andp DerivedNames (x) (y)) (z)) (DerivedNamesSig.andp DerivedNames (y) (DerivedNamesSig.sepcon DerivedNames (x) (z)))) := by
+  have he := self.logic_equiv_corable_andp_sepcon2 y x z h
+  exact provable_of_forall _ (fun m => ⟨he.1 m, he.2 m⟩)
+
+theorem provable_coq_prop_andp_sepcon1 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P : Prop) (Q R : Names.expr) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames (P)) (Q)) (R)) (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames (P)) (DerivedNamesSig.sepcon DerivedNames (Q) (R)))) :=
+  self.corable_andp_sepcon1 (DerivedNamesSig.coq_prop DerivedNames P) Q R (self.corable_coq_prop P)
+
+theorem provable_coq_prop_sepcon_andp1 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P : Prop) (Q R : Names.expr) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (Q) (DerivedNamesSig.andp DerivedNames (R) (DerivedNamesSig.coq_prop DerivedNames (P)))) (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames (P)) (DerivedNamesSig.sepcon DerivedNames (Q) (R)))) :=
+  self.corable_sepcon_andp2 Q R (DerivedNamesSig.coq_prop DerivedNames P) (self.corable_coq_prop P)
+
+theorem provable_coq_prop_sepcon_andp2 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P : Prop) (Q R : Names.expr) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (Q) (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames (P)) (R))) (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames (P)) (DerivedNamesSig.sepcon DerivedNames (Q) (R)))) :=
+  self.corable_sepcon_andp1 Q (DerivedNamesSig.coq_prop DerivedNames P) R (self.corable_coq_prop P)
+
+theorem provable_coq_prop_andp_sepcon2 (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (P : Prop) (Q R : Names.expr) :
+    DerivedNamesSig.provable DerivedNames (DerivedNamesSig.iffp DerivedNames
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.andp DerivedNames (Q) (DerivedNamesSig.coq_prop DerivedNames (P))) (R)) (DerivedNamesSig.andp DerivedNames (DerivedNamesSig.coq_prop DerivedNames (P)) (DerivedNamesSig.sepcon DerivedNames (Q) (R)))) :=
+  self.corable_andp_sepcon2 Q (DerivedNamesSig.coq_prop DerivedNames P) R (self.corable_coq_prop P)
+
+theorem logic_equiv_iter_sepcon_nil (_self : LogicTheoremSig.{u, v} Names DerivedNames Rules) :
+    DerivedNamesSig.logic_equiv DerivedNames (DerivedNamesSig.iter_sepcon DerivedNames [])
+      (DerivedNamesSig.emp DerivedNames) := ⟨fun _ h => h, fun _ h => h⟩
+
+theorem logic_equiv_iter_sepcon_single (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x : Names.expr) :
+    DerivedNamesSig.logic_equiv DerivedNames (DerivedNamesSig.iter_sepcon DerivedNames [x]) x := by
+  constructor
+  · exact self.derivable1_trans _ _ _ (self.derivable1_sepcon_comm _ _) (self.sepcon_emp_left x)
+  · exact self.derivable1_trans _ _ _ (self.sepcon_emp_right x) (self.derivable1_sepcon_comm _ _)
+
+theorem logic_equiv_iter_sepcon_app (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (xs ys : List Names.expr) :
+    DerivedNamesSig.logic_equiv DerivedNames (DerivedNamesSig.iter_sepcon DerivedNames (xs ++ ys))
+      (DerivedNamesSig.sepcon DerivedNames (DerivedNamesSig.iter_sepcon DerivedNames xs)
+        (DerivedNamesSig.iter_sepcon DerivedNames ys)) :=
+  ⟨self.derivable1_iter_sepcon_app2 xs ys, self.derivable1_iter_sepcon_app1 xs ys⟩
+
+theorem logic_equiv_iter_sepcon_cons (self : LogicTheoremSig.{u, v} Names DerivedNames Rules)
+    (x : Names.expr) (xs : List Names.expr) :
+    DerivedNamesSig.logic_equiv DerivedNames (DerivedNamesSig.iter_sepcon DerivedNames (x :: xs))
+      (DerivedNamesSig.sepcon DerivedNames x (DerivedNamesSig.iter_sepcon DerivedNames xs)) := by
+  have hs := self.logic_equiv_iter_sepcon_single x
+  constructor
+  · exact self.derivable1_trans _ _ _ (self.derivable1_iter_sepcon_app2 [x] xs)
+      (self.derivable1_sepcon_mono _ _ _ _ hs.1 (self.derivable1_refl _))
+  · exact self.derivable1_trans _ _ _
+      (self.derivable1_sepcon_mono _ _ _ _ hs.2 (self.derivable1_refl _))
+      (self.derivable1_iter_sepcon_app1 [x] xs)
+
 end LogicTheoremSig
 
 structure LogicTheoremSig' (Names : LanguageSig.{u})
@@ -2601,9 +2869,9 @@ def default (Names : LanguageSig.{u}) (DerivedNames : DerivedNamesSig Names)
     derivable1_truep_intros := by
       intro x
       exact TrueDeduction.derivable1_truep_intros (GammaD1 := GammaD1) x
-    derivable1s_truep_intros := by
+    derivable1s_andp_intros := by
       intro x y z hxy hxz
-      exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) x y z hxy hxz
+      exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) x y z hxy hxz
     derivable1_andp_elim1 := by
       intro x y
       exact AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1) x y
@@ -2691,12 +2959,12 @@ def default (Names : LanguageSig.{u}) (DerivedNames : DerivedNamesSig Names)
     iter_sepcon_andp_prop := by
       intro xs1 P x2 xs3
       exact Iter_sepcon_andp_prop.iter_sepcon_andp_prop (L := L) xs1 P x2 xs3
-    derivable1_sepcon_iter_sepcon1 := by
+    derivable1_iter_sepcon_app1 := by
       intro xs ys
-      exact Unifysl.derivable1_sepcon_iter_sepcon1 (L := L) xs ys
-    derivable1_sepcon_iter_sepcon2 := by
+      exact Unifysl.derivable1_iter_sepcon_app1 (L := L) xs ys
+    derivable1_iter_sepcon_app2 := by
       intro xs ys
-      exact Unifysl.derivable1_sepcon_iter_sepcon2 (L := L) xs ys
+      exact Unifysl.derivable1_iter_sepcon_app2 (L := L) xs ys
     derivable1_wand_sepcon_modus_ponens1 := by
       intro x y
       exact Unifysl.derivable1_wand_sepcon_modus_ponens1 (L := L) x y

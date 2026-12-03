@@ -44,13 +44,7 @@ Proof. Admitted.
 Lemma proof_of_OsSortLinkGetNextExpireTime_partial_solve_wit_5 : OsSortLinkGetNextExpireTime_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_OsSortLinkGetNextExpireTime_partial_solve_wit_6_pure : OsSortLinkGetNextExpireTime_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_OsSortLinkGetNextExpireTime_partial_solve_wit_6 : OsSortLinkGetNextExpireTime_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_OsSortLinkGetNextExpireTime_partial_solve_wit_7_pure : OsSortLinkGetNextExpireTime_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_OsSortLinkGetNextExpireTime_partial_solve_wit_7 : OsSortLinkGetNextExpireTime_partial_solve_wit_7.

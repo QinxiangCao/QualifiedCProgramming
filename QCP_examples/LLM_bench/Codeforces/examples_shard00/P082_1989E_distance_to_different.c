@@ -19,6 +19,8 @@ void free(void *ptr)
       (Spec : Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_lib */
+/*@ Import Lean open CF00P082 */
 /*@ Extern Coq
       (P082InitState : Z -> Z -> Z -> list Z -> list Z -> Prop)
       (P082ColumnsState : Z -> Z -> Z -> list Z -> list Z -> Prop)

@@ -17,9 +17,6 @@ Proof. Admitted.
 Lemma proof_of_matrix_inverse_gmp_return_wit_2 : matrix_inverse_gmp_return_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_matrix_inverse_gmp_partial_solve_wit_1_pure : matrix_inverse_gmp_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_matrix_inverse_gmp_partial_solve_wit_1 : matrix_inverse_gmp_partial_solve_wit_1.
 Proof. Admitted.
 

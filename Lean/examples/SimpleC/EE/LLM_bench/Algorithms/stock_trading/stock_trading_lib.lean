@@ -1764,15 +1764,15 @@ open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.Separa
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
 
 theorem merge_cell (p n m r c v : Int) (rows : List (List Int)) (d : List Int)
     (hr : 0 ≤ r ∧ r < n) (hc : 0 ≤ c ∧ c < m) :
     (((p+(r*m+c)*sizeof(INT)) # Int |-> v) **
      intArray.missing_i (p+r*m*sizeof(INT)) c 0 m (Znth r rows d) **
-     SimpleC.SL.SeparationLogic.naive_C_Rules.IntArray2.missing_i p r 0 n m rows |--
-     SimpleC.SL.SeparationLogic.naive_C_Rules.IntArray2.full p n m (replace_Znth r (replace_Znth c v (Znth r rows d)) rows)) := by
+     intArray2.missing_i p r 0 n m rows |--
+     intArray2.full p n m (replace_Znth r (replace_Znth c v (Znth r rows d)) rows)) := by
   have haddr : p+r*m*sizeof(INT)+c*sizeof(INT) = p+(r*m+c)*sizeof(INT) := by
     simp only [Int.add_mul]; omega
   rw [← haddr]
@@ -1782,8 +1782,8 @@ theorem merge_cell (p n m r c v : Int) (rows : List (List Int)) (d : List Int)
     intArray.missing_i_merge_to_full (p+r*m*sizeof(INT)) c m v (Znth r rows d) hc
   sep_apply hrow
   have htable : (intArray.full (p+r*m*sizeof(INT)) m (replace_Znth c v (Znth r rows d)) **
-      SimpleC.SL.SeparationLogic.naive_C_Rules.IntArray2.missing_i p r 0 n m rows |--
-      SimpleC.SL.SeparationLogic.naive_C_Rules.IntArray2.full p n m (replace_Znth r (replace_Znth c v (Znth r rows d)) rows)) :=
+      intArray2.missing_i p r 0 n m rows |--
+      intArray2.full p n m (replace_Znth r (replace_Znth c v (Znth r rows d)) rows)) :=
     intArray2.missing_i_merge_to_full p r n m rows (replace_Znth c v (Znth r rows d)) hr
   sep_apply htable
   cancel
@@ -1792,7 +1792,7 @@ theorem restore_cell (p n m r c : Int) (rows : List (List Int)) (d : List Int)
     (hr : 0 ≤ r ∧ r < n) (hc : 0 ≤ c ∧ c < m) :
     (((p+(r*m+c)*sizeof(INT)) # Int |-> Znth c (Znth r rows d) 0) **
      intArray.missing_i (p+r*m*sizeof(INT)) c 0 m (Znth r rows d) **
-     SimpleC.SL.SeparationLogic.naive_C_Rules.IntArray2.missing_i p r 0 n m rows |-- SimpleC.SL.SeparationLogic.naive_C_Rules.IntArray2.full p n m rows) := by
+     intArray2.missing_i p r 0 n m rows |-- intArray2.full p n m rows) := by
   sep_apply (merge_cell p n m r c (Znth c (Znth r rows d) 0) rows d hr hc)
   simp only [replace_Znth_Znth]
   cancel

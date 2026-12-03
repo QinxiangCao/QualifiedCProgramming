@@ -5,23 +5,23 @@ Local Open Scope sac.
 (*----- Function arr_sum -----*)
 
 Definition arr_sum_safety_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_safety_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> 0)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -29,10 +29,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pr
 
 Definition arr_sum_safety_wit_3 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -40,10 +40,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
   &&  “ ((INT_MIN) <= (ret + (Znth i l 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -52,10 +52,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 ).
 
 Definition arr_sum_safety_wit_3_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -63,10 +63,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 .
 
 Definition arr_sum_safety_wit_3_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -74,10 +74,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 .
 
 Definition arr_sum_safety_wit_4 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
 |--
@@ -87,72 +87,66 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 
 Definition arr_sum_entail_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  “ (0 <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   TT && emp 
 |--
-  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (0 = (sum ((sublist (0) (0) (l)))))
-.
-
-Definition arr_sum_entail_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (0 = (sum (((@sublist Z) (0) (0) (l)))))
 .
 
 Definition arr_sum_entail_wit_2 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
+  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_entail_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l)))))
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l)))))
 .
 
 Definition arr_sum_return_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
   “ (ret = (sum (l))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
   “ (ret = (sum (l))) ”
@@ -160,79 +154,79 @@ forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (Pre
 ).
 
 Definition arr_sum_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (ret = (sum (l)))
 .
 
 Definition arr_sum_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (i_2 < n_pre) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |-> (Znth i_2 l 0))
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l )
+  “ (i < n) ”
+  &&  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i a i 0 n l )
 .
 
 (*----- Function arr_sum_do_while -----*)
 
 Definition arr_sum_do_while_safety_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_do_while_safety_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> 0)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_do_while_safety_wit_3 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
   **  ((( &( "ret" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
 |--
   “ ((0 + (Znth 0 l 0) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 + (Znth 0 l 0) )) ”
 .
 
 Definition arr_sum_do_while_safety_wit_4 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
   **  ((( &( "ret" ) )) # Int  |-> (0 + (Znth 0 l 0) ))
   **  ((( &( "i" ) )) # Int  |-> 0)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
 |--
   “ ((0 + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 + 1 )) ”
 .
 
 Definition arr_sum_do_while_safety_wit_5 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
 |--
@@ -242,10 +236,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre
 
 Definition arr_sum_do_while_safety_wit_6 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -253,10 +247,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre
   &&  “ ((INT_MIN) <= (ret + (Znth i l 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -265,10 +259,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre
 ).
 
 Definition arr_sum_do_while_safety_wit_6_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -276,10 +270,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre
 .
 
 Definition arr_sum_do_while_safety_wit_6_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -288,72 +282,66 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i <> n_pre
 
 Definition arr_sum_do_while_entail_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
+  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_do_while_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l)))))
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l)))))
 .
 
 Definition arr_sum_do_while_entail_wit_2 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= (0 + 1 )) ”
-  &&  “ ((0 + 1 ) <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ ((0 + (Znth 0 l 0) ) = (sum ((sublist (0) ((0 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  “ ((0 + 1 ) <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  “ ((0 + (Znth 0 l 0) ) = (sum (((@sublist Z) (0) ((0 + 1 )) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   TT && emp 
 |--
-  “ ((0 + (Znth 0 l 0) ) = (sum ((sublist (0) ((0 + 1 )) (l))))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  “ ((0 + (Znth 0 l 0) ) = (sum (((@sublist Z) (0) ((0 + 1 )) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_do_while_entail_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  ((0 + (Znth 0 l 0) ) = (sum ((sublist (0) ((0 + 1 )) (l)))))
-.
-
-Definition arr_sum_do_while_entail_wit_2_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  ((0 + (Znth 0 l 0) ) = (sum (((@sublist Z) (0) ((0 + 1 )) (l)))))
 .
 
 Definition arr_sum_do_while_return_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 = n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i = n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
   “ (ret = (sum (l))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 = n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i = n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
   “ (ret = (sum (l))) ”
@@ -361,57 +349,57 @@ forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 = n_pre)) (PreH
 ).
 
 Definition arr_sum_do_while_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 = n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i = n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (ret = (sum (l)))
 .
 
 Definition arr_sum_do_while_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  (((a_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
-  **  (IntArray.missing_i a_pre 0 0 n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (((a + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+  **  (IntArray.missing_i a 0 0 n l )
 .
 
 Definition arr_sum_do_while_partial_solve_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 <> n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (i_2 <> n_pre) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |-> (Znth i_2 l 0))
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l )
+  “ (i <> n) ”
+  &&  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i a i 0 n l )
 .
 
 (*----- Function arr_sum_for -----*)
 
 Definition arr_sum_for_safety_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_for_safety_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -419,10 +407,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pr
 
 Definition arr_sum_for_safety_wit_3 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -430,10 +418,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
   &&  “ ((INT_MIN) <= (ret + (Znth i l 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -442,10 +430,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 ).
 
 Definition arr_sum_for_safety_wit_3_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -453,10 +441,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 .
 
 Definition arr_sum_for_safety_wit_3_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -464,10 +452,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 .
 
 Definition arr_sum_for_safety_wit_4 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
 |--
@@ -477,72 +465,66 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 
 Definition arr_sum_for_entail_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  “ (0 <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   TT && emp 
 |--
-  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_for_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (0 = (sum ((sublist (0) (0) (l)))))
-.
-
-Definition arr_sum_for_entail_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (0 = (sum (((@sublist Z) (0) (0) (l)))))
 .
 
 Definition arr_sum_for_entail_wit_2 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
+  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_for_entail_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l)))))
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l)))))
 .
 
 Definition arr_sum_for_return_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
   “ (ret = (sum (l))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
   “ (ret = (sum (l))) ”
@@ -550,46 +532,46 @@ forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (Pre
 ).
 
 Definition arr_sum_for_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (ret = (sum (l)))
 .
 
 Definition arr_sum_for_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (i_2 < n_pre) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |-> (Znth i_2 l 0))
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l )
+  “ (i < n) ”
+  &&  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i a i 0 n l )
 .
 
 (*----- Function arr_sum_which_implies -----*)
 
 Definition arr_sum_which_implies_safety_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_which_implies_safety_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -597,10 +579,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pr
 
 Definition arr_sum_which_implies_safety_wit_3 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -608,10 +590,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
   &&  “ ((INT_MIN) <= (ret + (Znth i l 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -620,10 +602,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 ).
 
 Definition arr_sum_which_implies_safety_wit_3_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -631,10 +613,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 .
 
 Definition arr_sum_which_implies_safety_wit_3_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -642,10 +624,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 .
 
 Definition arr_sum_which_implies_safety_wit_4 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
 |--
@@ -655,72 +637,66 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i: Z) (PreH1 : (i < n_pre)
 
 Definition arr_sum_which_implies_entail_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  “ (0 <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   TT && emp 
 |--
-  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_which_implies_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (0 = (sum ((sublist (0) (0) (l)))))
-.
-
-Definition arr_sum_which_implies_entail_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (0 = (sum (((@sublist Z) (0) (0) (l)))))
 .
 
 Definition arr_sum_which_implies_entail_wit_2 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
+  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_which_implies_entail_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l)))))
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l)))))
 .
 
 Definition arr_sum_which_implies_return_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
   “ (ret = (sum (l))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
   “ (ret = (sum (l))) ”
@@ -728,46 +704,46 @@ forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (Pre
 ).
 
 Definition arr_sum_which_implies_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (ret = (sum (l)))
 .
 
 Definition arr_sum_which_implies_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (i_2 < n_pre) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |-> (Znth i_2 l 0))
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l )
+  “ (i < n) ”
+  &&  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i a i 0 n l )
 .
 
 (*----- Function arr_sum_update -----*)
 
 Definition arr_sum_update_safety_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_update_safety_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -775,10 +751,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pr
 
 Definition arr_sum_update_safety_wit_3 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -786,10 +762,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (Pre
   &&  “ ((INT_MIN) <= (ret + (Znth i l1 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -798,10 +774,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (Pre
 ).
 
 Definition arr_sum_update_safety_wit_3_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -809,10 +785,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (Pre
 .
 
 Definition arr_sum_update_safety_wit_3_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> ret)
 |--
@@ -820,22 +796,22 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (Pre
 .
 
 Definition arr_sum_update_safety_wit_4 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i_2)
-  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i_2 l1 0) ))
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l1 0) ))
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_update_safety_wit_5 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre (replace_Znth (i) (0) (l1)) )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n ((@replace_Znth Z) (i) (0) (l1)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l1 0) ))
 |--
@@ -845,203 +821,209 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i: Z) (Pre
 
 Definition arr_sum_update_entail_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  EX (l1: (@list Z)),
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  EX (l1: (@list Z)) ,
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (n_pre = (Zlength (l1))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((Znth k l1 0) = 0)) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0))) ”
-  &&  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l1 )
+  &&  “ (0 <= n) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (n = ((@Zlength Z) (l1))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((Znth k l1 0) = 0)) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0))) ”
+  &&  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  (IntArray.full a n l1 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   TT && emp 
 |--
-  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  “ forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l 0) = (Znth k_2 l 0))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((Znth k l 0) = 0)) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
+  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((Znth k l 0) = (Znth k l 0))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((Znth k l 0) = 0)) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
   &&  emp
 ).
 
 Definition arr_sum_update_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (0 = (sum ((sublist (0) (0) (l)))))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (0 = (sum (((@sublist Z) (0) (0) (l)))))
 .
 
 Definition arr_sum_update_entail_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (k_2: Z), (((0 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l 0) = (Znth k_2 l 0)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  forall (k : Z), (((0 <= k) /\ (k < n)) -> ((Znth k l 0) = (Znth k l 0)))
 .
 
 Definition arr_sum_update_entail_wit_1_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (k: Z), (((0 <= k) /\ (k < 0)) -> ((Znth k l 0) = 0))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  forall (k : Z), (((0 <= k) /\ (k < 0)) -> ((Znth k l 0) = 0))
 .
 
 Definition arr_sum_update_entail_wit_1_split_goal_4 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (n = ((@Zlength Z) (l)))
 .
 
 Definition arr_sum_update_entail_wit_1_split_goal_5 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (n_pre = (Zlength (l)))
-.
-
-Definition arr_sum_update_entail_wit_1_split_goal_6 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (n_pre = (Zlength (l)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (n = ((@Zlength Z) (l)))
 .
 
 Definition arr_sum_update_entail_wit_2 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre (replace_Znth (i_2) (0) (l1_2)) )
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n ((@replace_Znth Z) (i) (0) (l1)) )
 |--
-  EX (l1: (@list Z)),
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= n_pre) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (n_pre = (Zlength (l1))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (i_2 + 1 ))) -> ((Znth k l1 0) = 0)) ”
-  &&  “ forall (k_2: Z), ((((i_2 + 1 ) <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0))) ”
-  &&  “ ((ret + (Znth i_2 l1_2 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l1 )
+  EX (l1_2: (@list Z)) ,
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (n = ((@Zlength Z) (l1_2))) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k l1_2 0) = 0)) ”
+  &&  “ forall (k : Z), ((((i + 1 ) <= k) /\ (k < n)) -> ((Znth k l1_2 0) = (Znth k l 0))) ”
+  &&  “ ((ret + (Znth i l1 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  (IntArray.full a n l1_2 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ ((ret + (Znth i_2 l1_2 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  “ (n_pre = (Zlength ((replace_Znth (i_2) (0) (l1_2))))) ”
+  “ ((ret + (Znth i l1 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  “ forall (k : Z), ((((i + 1 ) <= k) /\ (k < n)) -> ((Znth k ((@replace_Znth Z) (i) (0) (l1)) 0) = (Znth k l 0))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k ((@replace_Znth Z) (i) (0) (l1)) 0) = 0)) ”
+  &&  “ (n = ((@Zlength Z) (((@replace_Znth Z) (i) (0) (l1))))) ”
   &&  emp
 ).
 
 Definition arr_sum_update_entail_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((ret + (Znth i_2 l1_2 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l)))))
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((ret + (Znth i l1 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l)))))
 .
 
 Definition arr_sum_update_entail_wit_2_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (n_pre = (Zlength ((replace_Znth (i_2) (0) (l1_2)))))
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  forall (k : Z), ((((i + 1 ) <= k) /\ (k < n)) -> ((Znth k ((@replace_Znth Z) (i) (0) (l1)) 0) = (Znth k l 0)))
+.
+
+Definition arr_sum_update_entail_wit_2_split_goal_3 :=
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((Znth k ((@replace_Znth Z) (i) (0) (l1)) 0) = 0))
+.
+
+Definition arr_sum_update_entail_wit_2_split_goal_4 :=
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (n = ((@Zlength Z) (((@replace_Znth Z) (i) (0) (l1)))))
 .
 
 Definition arr_sum_update_return_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_3: Z) (PreH1 : (i_3 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_3)) (PreH5 : (i_3 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_3)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_3 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_3) (l)))))),
-  (IntArray.full a_pre n_pre l1_2 )
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
 |--
-  EX (l1: (@list Z)),
+  EX (l1_2: (@list Z)) ,
   “ (ret = (sum (l))) ”
-  &&  “ (n_pre = (Zlength (l1))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Znth i l1 0) = 0)) ”
-  &&  (IntArray.full a_pre n_pre l1 )
+  &&  “ (n = ((@Zlength Z) (l1_2))) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((Znth i_2 l1_2 0) = 0)) ”
+  &&  (IntArray.full a n l1_2 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_3: Z) (PreH1 : (i_3 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_3)) (PreH5 : (i_3 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_3)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_3 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_3) (l)))))),
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Znth i l1_2 0) = 0)) ”
+  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((Znth i_2 l1 0) = 0)) ”
   &&  “ (ret = (sum (l))) ”
   &&  emp
 ).
 
 Definition arr_sum_update_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_3: Z) (PreH1 : (i_3 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_3)) (PreH5 : (i_3 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_3)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_3 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_3) (l)))))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((Znth i l1_2 0) = 0))
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((Znth i_2 l1 0) = 0))
 .
 
 Definition arr_sum_update_return_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (ret: Z) (l1_2: (@list Z)) (i_3: Z) (PreH1 : (i_3 >= n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_3)) (PreH5 : (i_3 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1_2)))) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_3)) -> ((Znth k l1_2 0) = 0))) (PreH10 : forall (k_2: Z), (((i_3 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1_2 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_3) (l)))))),
+forall (l: (@list Z)) (n: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i >= n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (ret = (sum (l)))
 .
 
 Definition arr_sum_update_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
 |--
-  “ (i_2 < n_pre) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= n_pre) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (n_pre = (Zlength (l1))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1 0) = 0)) ”
-  &&  “ forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |-> (Znth i_2 l1 0))
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l1 )
+  “ (i < n) ”
+  &&  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (n = ((@Zlength Z) (l1))) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0)) ”
+  &&  “ forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l1 0))
+  **  (IntArray.missing_i a i 0 n l1 )
 .
 
 Definition arr_sum_update_partial_solve_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (l1: (@list Z)) (i_2: Z) (PreH1 : (i_2 < n_pre)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (n_pre = (Zlength (l1)))) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0)))) (PreH11 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l1 )
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l1 )
 |--
-  “ (i_2 < n_pre) ”
-  &&  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 <= n_pre) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (n_pre = (Zlength (l1))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < i_2)) -> ((Znth k l1 0) = 0)) ”
-  &&  “ forall (k_2: Z), (((i_2 <= k_2) /\ (k_2 < n_pre)) -> ((Znth k_2 l1 0) = (Znth k_2 l 0))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l1 )
+  “ (i < n) ”
+  &&  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (n = ((@Zlength Z) (l1))) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0)) ”
+  &&  “ forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i a i 0 n l1 )
 .
 
 (*----- Function arr_sum_pointer -----*)
 
 Definition arr_sum_pointer_safety_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_pointer_safety_wit_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> 0)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  (IntArray.full a_pre n_pre l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition arr_sum_pointer_safety_wit_3 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i_2: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i_2)) (PreH4 : (i_2 <= n_pre)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH6 : (n_pre = (Zlength (l)))) (PreH7 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH8 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i_2)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (endp = (a + (n * sizeof(INT))))) (PreH8 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "endp" ) )) # Ptr  |-> endp)
   **  ((( &( "ret" ) )) # Int  |-> ret)
-  **  (IntArray.full a_pre n_pre l )
+  **  (IntArray.full a n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1049,10 +1031,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i_2: Z) (PreH1 :
 
 Definition arr_sum_pointer_safety_wit_4 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (endp <> (a_pre + (i * sizeof(INT))))) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "endp" ) )) # Ptr  |-> endp)
   **  ((( &( "ret" ) )) # Int  |-> ret)
@@ -1061,10 +1043,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (
   &&  “ ((INT_MIN) <= (ret + (Znth i l 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (endp <> (a_pre + (i * sizeof(INT))))) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "endp" ) )) # Ptr  |-> endp)
   **  ((( &( "ret" ) )) # Int  |-> ret)
@@ -1074,10 +1056,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (
 ).
 
 Definition arr_sum_pointer_safety_wit_4_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (endp <> (a_pre + (i * sizeof(INT))))) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "endp" ) )) # Ptr  |-> endp)
   **  ((( &( "ret" ) )) # Int  |-> ret)
@@ -1086,10 +1068,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (
 .
 
 Definition arr_sum_pointer_safety_wit_4_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (endp <> (a_pre + (i * sizeof(INT))))) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "endp" ) )) # Ptr  |-> endp)
   **  ((( &( "ret" ) )) # Int  |-> ret)
@@ -1098,10 +1080,10 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (
 .
 
 Definition arr_sum_pointer_safety_wit_5 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (endp <> (a_pre + (i * sizeof(INT))))) (PreH6 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "endp" ) )) # Ptr  |-> endp)
   **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
@@ -1112,129 +1094,111 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i: Z) (endp: Z) (ret: Z) (PreH1 : (
 
 Definition arr_sum_pointer_entail_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ ((a_pre + (n_pre * sizeof(INT))) = (a_pre + (n_pre * sizeof(INT)))) ”
-  &&  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  “ (0 <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ ((a + (n * sizeof(INT))) = (a + (n * sizeof(INT)))) ”
+  &&  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
   TT && emp 
 |--
-  “ (0 = (sum ((sublist (0) (0) (l))))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  “ (0 = (sum (((@sublist Z) (0) (0) (l))))) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
   &&  emp
 ).
 
 Definition arr_sum_pointer_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (0 = (sum ((sublist (0) (0) (l)))))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (0 = (sum (((@sublist Z) (0) (0) (l)))))
 .
 
 Definition arr_sum_pointer_entail_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  (n_pre = (Zlength (l)))
-.
-
-Definition arr_sum_pointer_entail_wit_1_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (n = ((@Zlength Z) (l)))
 .
 
 Definition arr_sum_pointer_entail_wit_2 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i: Z) (PreH1 : (((endp - (a_pre + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (endp <> (a_pre + (i * sizeof(INT)))) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (endp = (a_pre + (n_pre * sizeof(INT)))) ”
-  &&  “ (ret = (sum ((sublist (0) (i) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  “ (i < n) ”
+  &&  “ (endp <> (a + (i * sizeof(INT)))) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (endp = (a + (n * sizeof(INT)))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i: Z) (PreH1 : (((endp - (a_pre + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
-  &&  “ (endp <> (a_pre + (i * sizeof(INT)))) ”
-  &&  “ (i < n_pre) ”
+  “ (endp <> (a + (i * sizeof(INT)))) ”
+  &&  “ (i < n) ”
   &&  emp
 ).
 
 Definition arr_sum_pointer_entail_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i: Z) (PreH1 : (((endp - (a_pre + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  forall (i_2: Z), (((0 <= i_2) /\ (i_2 < n_pre)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (endp <> (a + (i * sizeof(INT))))
 .
 
 Definition arr_sum_pointer_entail_wit_2_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i: Z) (PreH1 : (((endp - (a_pre + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (endp <> (a_pre + (i * sizeof(INT))))
-.
-
-Definition arr_sum_pointer_entail_wit_2_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i: Z) (PreH1 : (((endp - (a_pre + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i) (l)))))),
-  (i < n_pre)
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) <> 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (i < n)
 .
 
 Definition arr_sum_pointer_entail_wit_3 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i_2: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i_2)) (PreH4 : (i_2 < n_pre)) (PreH5 : (endp <> (a_pre + (i_2 * sizeof(INT))))) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= (i_2 + 1 )) ”
-  &&  “ ((i_2 + 1 ) <= n_pre) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (endp = (a_pre + (n_pre * sizeof(INT)))) ”
-  &&  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (endp = (a + (n * sizeof(INT)))) ”
+  &&  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i_2: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i_2)) (PreH4 : (i_2 < n_pre)) (PreH5 : (endp <> (a_pre + (i_2 * sizeof(INT))))) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
-  “ ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l))))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  “ ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l))))) ”
   &&  emp
 ).
 
 Definition arr_sum_pointer_entail_wit_3_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i_2: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i_2)) (PreH4 : (i_2 < n_pre)) (PreH5 : (endp <> (a_pre + (i_2 * sizeof(INT))))) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  ((ret + (Znth i_2 l 0) ) = (sum ((sublist (0) ((i_2 + 1 )) (l)))))
-.
-
-Definition arr_sum_pointer_entail_wit_3_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i_2: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i_2)) (PreH4 : (i_2 < n_pre)) (PreH5 : (endp <> (a_pre + (i_2 * sizeof(INT))))) (PreH6 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((0 <= (Znth i_3 l 0)) /\ ((Znth i_3 l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  ((ret + (Znth i l 0) ) = (sum (((@sublist Z) (0) ((i + 1 )) (l)))))
 .
 
 Definition arr_sum_pointer_return_wit_1 :=
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i_2: Z) (PreH1 : (((endp - (a_pre + (i_2 * sizeof(INT))) ) ÷ sizeof(INT) ) = 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) = 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
   “ (ret = (sum (l))) ”
-  &&  (IntArray.full a_pre n_pre l )
+  &&  (IntArray.full a n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i_2: Z) (PreH1 : (((endp - (a_pre + (i_2 * sizeof(INT))) ) ÷ sizeof(INT) ) = 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) = 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   TT && emp 
 |--
   “ (ret = (sum (l))) ”
@@ -1242,25 +1206,25 @@ forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i_2: Z) (PreH1 :
 ).
 
 Definition arr_sum_pointer_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (ret: Z) (endp: Z) (i_2: Z) (PreH1 : (((endp - (a_pre + (i_2 * sizeof(INT))) ) ÷ sizeof(INT) ) = 0)) (PreH2 : (0 < n_pre)) (PreH3 : (n_pre < 100)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= n_pre)) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (((endp - (a + (i * sizeof(INT))) ) ÷ sizeof(INT) ) = 0)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (ret = (sum (l)))
 .
 
 Definition arr_sum_pointer_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n_pre: Z) (a_pre: Z) (i_2: Z) (endp: Z) (ret: Z) (PreH1 : (0 < n_pre)) (PreH2 : (n_pre < 100)) (PreH3 : (0 <= i_2)) (PreH4 : (i_2 < n_pre)) (PreH5 : (endp <> (a_pre + (i_2 * sizeof(INT))))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))) (PreH7 : (n_pre = (Zlength (l)))) (PreH8 : (endp = (a_pre + (n_pre * sizeof(INT))))) (PreH9 : (ret = (sum ((sublist (0) (i_2) (l)))))),
-  (IntArray.full a_pre n_pre l )
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
 |--
-  “ (0 < n_pre) ”
-  &&  “ (n_pre < 100) ”
-  &&  “ (0 <= i_2) ”
-  &&  “ (i_2 < n_pre) ”
-  &&  “ (endp <> (a_pre + (i_2 * sizeof(INT)))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  “ (n_pre = (Zlength (l))) ”
-  &&  “ (endp = (a_pre + (n_pre * sizeof(INT)))) ”
-  &&  “ (ret = (sum ((sublist (0) (i_2) (l))))) ”
-  &&  (((a_pre + (i_2 * sizeof(INT)))) # Int  |-> (Znth i_2 l 0))
-  **  (IntArray.missing_i a_pre i_2 0 n_pre l )
+  “ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (endp <> (a + (i * sizeof(INT)))) ”
+  &&  “ forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100))) ”
+  &&  “ (n = ((@Zlength Z) (l))) ”
+  &&  “ (endp = (a + (n * sizeof(INT)))) ”
+  &&  “ (ret = (sum (((@sublist Z) (0) (i) (l))))) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i a i 0 n l )
 .
 
 Module Type VC_Correct.

@@ -177,7 +177,7 @@ int  lit_sign(lit l)
  */
 
 /* Ghost vocabulary (definitions are in solver_qcp_model.v and
-   solver_qcp_lib.v; SAT notions are in Rocq/cdcllib):
+   solver_qcp_lib.v; SAT notions are in Rocq/examples/Applications_human/cdcllib):
      M : msolver ties struct fields to logical contents; ms_core(M) is the
        assignment and decision-level trail, ms_prob(M) and ms_learnt(M) are
        address/clause databases, and ms_model(M) is the output vector.

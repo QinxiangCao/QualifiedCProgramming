@@ -52,7 +52,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite Z.quot_div_nonneg by lia.
   apply Z.div_le_upper_bound.
@@ -70,7 +70,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_5 : solver_entail_wit_3_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH9.
   rewrite <- PreH4.
@@ -82,19 +82,24 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_6 : solver_entail_wit_3_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH9.
   rewrite <- PreH4.
   apply (proj2 (sum_sublist_full__prefix_accounting values)).
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_7 : solver_entail_wit_3_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  assumption.
-Qed.
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
@@ -105,7 +110,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1.
@@ -212,7 +216,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace i with (n_pre - 1) in * by lia.
+  replace i with (n - 1) in * by lia.
   rewrite PreH18.
   rewrite <- PreH4.
   apply prefix_transport_cost_optimal__final_optimality.

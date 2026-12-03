@@ -6,36 +6,36 @@ Local Open Scope sac.
 (*----- Function rob -----*)
 
 Definition rob_safety_wit_1 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )),
+forall (l: (@list Z)) (nums: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )),
   ((( &( "prev2" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full nums_pre n_pre l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full nums n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition rob_safety_wit_2 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )),
+forall (l: (@list Z)) (nums: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )),
   ((( &( "prev1" ) )) # Int  |->_)
   **  ((( &( "prev2" ) )) # Int  |-> 0)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full nums_pre n_pre l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full nums n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition rob_safety_wit_3 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )),
+forall (l: (@list Z)) (nums: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "prev1" ) )) # Int  |-> 0)
   **  ((( &( "prev2" ) )) # Int  |-> 0)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full nums_pre n_pre l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full nums n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -43,11 +43,11 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (
 
 Definition rob_safety_wit_4 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i < n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
   **  ((( &( "take" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev1" ) )) # Int  |-> prev1)
   **  ((( &( "prev2" ) )) # Int  |-> prev2)
@@ -56,11 +56,11 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (Pre
   &&  “ ((INT_MIN) <= (prev2 + (Znth i l 0) )) ”
 ) \/
 (
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i < n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
   **  ((( &( "take" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev1" ) )) # Int  |-> prev1)
   **  ((( &( "prev2" ) )) # Int  |-> prev2)
@@ -70,11 +70,11 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (Pre
 ).
 
 Definition rob_safety_wit_4_split_goal_1 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i < n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
   **  ((( &( "take" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev1" ) )) # Int  |-> prev1)
   **  ((( &( "prev2" ) )) # Int  |-> prev2)
@@ -83,11 +83,11 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (Pre
 .
 
 Definition rob_safety_wit_4_split_goal_2 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i < n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
   **  ((( &( "take" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev1" ) )) # Int  |-> prev1)
   **  ((( &( "prev2" ) )) # Int  |-> prev2)
@@ -96,10 +96,10 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (Pre
 .
 
 Definition rob_safety_wit_5 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev1" ) )) # Int  |-> (prev2 + (Znth i l 0) ))
   **  ((( &( "prev2" ) )) # Int  |-> prev1)
@@ -109,10 +109,10 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (Pre
 .
 
 Definition rob_safety_wit_6 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "prev1" ) )) # Int  |-> prev1)
   **  ((( &( "prev2" ) )) # Int  |-> prev1)
@@ -123,20 +123,20 @@ forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (Pre
 
 Definition rob_entail_wit_1 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.full nums n l )
 |--
-  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (l)) = n_pre) ”
-  &&  “ (Forall (Z.le (0)) l ) ”
-  &&  “ (Forall (Z.ge (10000)) l ) ”
+  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
+  &&  “ (0 <= n) ”
   &&  “ (HouseRobberDPState l 0 0 0 ) ”
-  &&  (IntArray.full nums_pre n_pre l )
+  &&  (IntArray.full nums n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )),
   TT && emp 
 |--
   “ (HouseRobberDPState l 0 0 0 ) ”
@@ -144,26 +144,26 @@ forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 10000
 ).
 
 Definition rob_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )),
+forall (l: (@list Z)) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )),
   (HouseRobberDPState l 0 0 0 )
 .
 
 Definition rob_entail_wit_2_1 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
 |--
-  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (l)) = n_pre) ”
-  &&  “ (Forall (Z.le (0)) l ) ”
-  &&  “ (Forall (Z.ge (10000)) l ) ”
+  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (HouseRobberDPState l (i + 1 ) prev1 (prev2 + (Znth i l 0) ) ) ”
-  &&  (IntArray.full nums_pre n_pre l )
+  &&  (IntArray.full nums n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+forall (l: (@list Z)) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
   TT && emp 
 |--
   “ (HouseRobberDPState l (i + 1 ) prev1 (prev2 + (Znth i l 0) ) ) ”
@@ -171,26 +171,26 @@ forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 +
 ).
 
 Definition rob_entail_wit_2_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+forall (l: (@list Z)) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) > prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
   (HouseRobberDPState l (i + 1 ) prev1 (prev2 + (Znth i l 0) ) )
 .
 
 Definition rob_entail_wit_2_2 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
 |--
-  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (l)) = n_pre) ”
-  &&  “ (Forall (Z.le (0)) l ) ”
-  &&  “ (Forall (Z.ge (10000)) l ) ”
+  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (HouseRobberDPState l (i + 1 ) prev1 prev1 ) ”
-  &&  (IntArray.full nums_pre n_pre l )
+  &&  (IntArray.full nums n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+forall (l: (@list Z)) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
   TT && emp 
 |--
   “ (HouseRobberDPState l (i + 1 ) prev1 prev1 ) ”
@@ -198,20 +198,20 @@ forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 +
 ).
 
 Definition rob_entail_wit_2_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall (Z.le (0)) l )) (PreH6 : (Forall (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
+forall (l: (@list Z)) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : ((prev2 + (Znth i l 0) ) <= prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((@Forall Z) (Z.le (0)) l )) (PreH6 : ((@Forall Z) (Z.ge (10000)) l )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1 )),
   (HouseRobberDPState l (i + 1 ) prev1 prev1 )
 .
 
 Definition rob_return_wit_1 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i >= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
 |--
   “ (HouseRobberAnswer l prev1 ) ”
-  &&  (IntArray.full nums_pre n_pre l )
+  &&  (IntArray.full nums n l )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+forall (l: (@list Z)) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i >= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
   TT && emp 
 |--
   “ (HouseRobberAnswer l prev1 ) ”
@@ -219,24 +219,24 @@ forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i >= n_p
 ).
 
 Definition rob_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+forall (l: (@list Z)) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i >= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
   (HouseRobberAnswer l prev1 )
 .
 
 Definition rob_partial_solve_wit_1 :=
-forall (l: (@list Z)) (nums_pre: Z) (n_pre: Z) (prev2: Z) (prev1: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall (Z.le (0)) l )) (PreH5 : (Forall (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
-  (IntArray.full nums_pre n_pre l )
+forall (l: (@list Z)) (nums: Z) (n: Z) (i: Z) (prev1: Z) (prev2: Z)  (PreH1 : (i < n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : ((@Forall Z) (Z.le (0)) l )) (PreH5 : ((@Forall Z) (Z.ge (10000)) l )) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (HouseRobberDPState l i prev2 prev1 )),
+  (IntArray.full nums n l )
 |--
-  “ (i < n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (l)) = n_pre) ”
-  &&  “ (Forall (Z.le (0)) l ) ”
-  &&  “ (Forall (Z.ge (10000)) l ) ”
+  “ (i < n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (HouseRobberDPState l i prev2 prev1 ) ”
-  &&  (((nums_pre + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
-  **  (IntArray.missing_i nums_pre i 0 n_pre l )
+  &&  (((nums + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i nums i 0 n l )
 .
 
 Module Type VC_Correct.

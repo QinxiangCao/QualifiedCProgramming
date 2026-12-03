@@ -57,6 +57,8 @@
 3. 公共库；
 4. 当前 case 中已经定义的数学 predicate。
 
+复用前核对正式定义、参数、导入和适用条件。示例只能参考写法；已审阅但未证明的接口不能当作已证明结论；已有 proof 仍需核对编译与 assumptions；trusted 依赖只能按已有明确批准的范围使用。文件存在或含有 `Qed` 不代表可直接依赖，也不因证明困难自行扩大 trusted 边界。
+
 常用接口：
 
 | 需要表达的内容 | 复用接口 |
@@ -116,14 +118,17 @@ Helper、循环状态和 Ensure 直接引用这一层，不再增加第二层同
 
 同一性质不在 spec、helper、invariant 中分别展开或重新命名。
 
+对非平凡或跨函数使用的 definition/lemma，在正式 `.v` 的紧邻注释中说明逻辑参数、对应对象和适用限制；lemma 说明支持的实际操作。报告引用 file/symbol，不复制定义。case-lib lemma 仍须在当前 workflow 要求的检查前完整证明，不能用待证明 statement 或占位 proof 交付。
+
 空间 ownership 由 IntArray、string、list 或结构体 predicate 单独表达。结果、helper 与进度 pure predicate 只表达数学性质，不混入输入限制、容量或执行安全条件；这些条件直接写在 Pre 前提或对应 C annotation，数组读取绑定和必要的 @pre bridge 也直接写出。题目候选集合、量化有效域和答案区间属于数学含义，按[知识规则 §0](spec-and-contract-knowledge.md#0-数学性质前提范围与空间资源的边界)保留。
 
 ## 5. 映射到 C function spec
 
 - With 引入资源对应的逻辑值；
 - Require 直接写输入范围、长度、overflow 条件和输入资源；
-- Ensure 的数学部分只调用所需最终输出关系，空间资源单独归还，不复制输入范围、执行安全条件或中间构造状态；
+- Ensure 的数学部分只调用所需最终输出关系，资源按约定归还或转移，不复制输入范围、执行安全条件或中间构造状态；
 - 顶层函数直接连接题目 Spec；
+- 调用方按返回值区分不同数学结论或资源时，Ensure 顶层各个 `||` 分支明确返回值判据、结论和归还资源；直接转发且资源相同时可保留整体结果关系。检查方法见[知识规则 §6.8](spec-and-contract-knowledge.md#68-调用方按返回值选择路径)；
 - helper 只暴露 caller 使用的抽象结果。
 
 输入大小、标量范围、元素范围和执行安全条件直接展开。不要创建 InputValid、InputValues、InputBound 或 SizeSafe 包装。

@@ -30,8 +30,8 @@ Proof.
   assert (Hminus: unsigned_last_nbits (-1) 32 = 4294967295).
   { replace (-1) with (4294967295 - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32; lia. }
-  assert (Heq_uint: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-                      4294967296 * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+  assert (Heq_uint: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+                      4294967296 * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite PreH3 in PreH28. exact PreH28. }
   Exists 4294967296.
   split_pure_spatial.
@@ -60,8 +60,8 @@ Proof.
   assert (Hminus: unsigned_last_nbits (-1) 32 = 4294967295).
   { replace (-1) with (4294967295 - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32; lia. }
-  assert (Heq_uint: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre + 4294967296 ^ 2 =
-                      4294967296 * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+  assert (Heq_uint: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 + 4294967296 ^ 2 =
+                      4294967296 * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite PreH3 in PreH29. exact PreH29. }
   Right.
   Exists 4294967296.
@@ -91,8 +91,8 @@ Proof.
   { replace (-1) with (4294967295 - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32; lia. }
   change (4294967296 ÷ 2) with 2147483648 in *.
-  assert (Heq_uint: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-                     4294967296 * (d1_pre * 4294967296 + d0_pre) + rpre1 * 4294967296 + rpre0).
+  assert (Heq_uint: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+                     4294967296 * (d1 * 4294967296 + d0) + rpre1 * 4294967296 + rpre0).
   { rewrite PreH3 in PreH29. exact PreH29. }
   Right.
   Exists 4294967296.

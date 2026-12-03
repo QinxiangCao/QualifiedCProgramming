@@ -8,7 +8,7 @@ Local Open Scope sac.
 Lemma proof_of_gcdll_entail_wit_1 : gcdll_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists (Z.gcd a_pre b_pre).
+  Exists (Z.gcd a b).
   unfold GcdResult.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
@@ -16,9 +16,9 @@ Qed.
 Lemma proof_of_gcdll_entail_wit_2 : gcdll_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hbpos : 0 < b) by lia.
-  pose proof (Z.rem_bound_pos a b PreH1 Hbpos) as Hrem.
-  assert (Hgcd : GcdResult b (Z.rem a b) g_2).
+  assert (Hbpos : 0 < b_2) by lia.
+  pose proof (Z.rem_bound_pos a_2 b_2 PreH1 Hbpos) as Hrem.
+  assert (Hgcd : GcdResult b_2 (Z.rem a_2 b_2) g).
   {
     rewrite Z.rem_mod_nonneg by lia.
     unfold GcdResult in *.
@@ -27,7 +27,7 @@ Proof.
     rewrite Z.gcd_comm.
     exact PreH5.
   }
-  Exists g_2.
+  Exists g.
   split_pure_spatial.
   - cancel emp.
   - split_pures.
@@ -38,7 +38,7 @@ Lemma proof_of_gcdll_return_wit_1_split_goal_1 : gcdll_return_wit_1_split_goal_1
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdResult in *.
-  subst b.
+  subst b_2.
   rewrite Z.gcd_0_r in PreH5.
   rewrite Z.abs_eq in PreH5 by lia.
   lia.
@@ -190,7 +190,7 @@ Proof.
   }
   pose proof
     (greedy_block_state_step__greedy_loop
-      sorted blocks i base_sad two use (k_pre - use) k sad
+      sorted blocks i base_sad two use (k - use) k_2 sad
       PreH20 ltac:(lia) PreH13 PreH16 Huse_two PreH26 PreH1)
     as [_ [Hnew_sad_nonnegative _]].
   dump_pre_spatial.
@@ -217,7 +217,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n_pre.
+  subst n.
   apply PreH4.
   exact H.
 Qed.
@@ -281,24 +281,20 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i allone.
   exact PreH11.
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1.
@@ -335,8 +331,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i_4 = n_pre - 1) by lia.
-  assert (Hcop : CoprimeEdgePrefixCount values (n_pre - 1) sad).
+  assert (Hi : i = n - 1) by lia.
+  assert (Hcop : CoprimeEdgePrefixCount values (n - 1) sad).
   { rewrite <- Hi. exact PreH14. }
   assert (Hpair : PairSavingsPrefix values 0 two).
   { rewrite PreH8. apply pair_savings_prefix_zero__coprime_scan. }
@@ -344,7 +340,7 @@ Proof.
   Exists 0.
   split_pure_spatial.
   - cancel (((&( "i" ))) # Int |-> 0).
-    cancel (Int64Array.full a_pre n_pre values).
+    cancel (Int64Array.full a n values).
   - split_pures.
     all: dump_pre_spatial; first [assumption | lia].
 Qed.
@@ -383,19 +379,15 @@ Proof.
     + right; left. exact PreH17.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_1_split_goal_3 : solver_entail_wit_6_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_6_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_6_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_2_split_goal_1 : solver_entail_wit_6_2_split_goal_1.
@@ -433,19 +425,15 @@ Proof.
     + left. reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_2_split_goal_3 : solver_entail_wit_6_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_6_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_6_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1.
@@ -458,7 +446,7 @@ Proof.
   }
   assert (Hbound : i + 1 < Zlength values) by lia.
   pose proof (pair_savings_scan_step__pair_scan_steps
-    values i two run scan_savings_2 PreH15 Hbound PreH3 PreH21
+    values i two run scan_savings PreH15 Hbound PreH3 PreH21
     PreH20 PreH22) as Hstep.
   exact ((proj1 Hstep) Hedge).
 Qed.
@@ -492,7 +480,7 @@ Proof.
   }
   assert (Hbound : i + 1 < Zlength values) by lia.
   pose proof (pair_savings_scan_step__pair_scan_steps
-    values i two run scan_savings_2 PreH15 Hbound PreH3 PreH21
+    values i two run scan_savings PreH15 Hbound PreH3 PreH21
     PreH20 PreH22) as Hstep.
   exact ((proj2 Hstep) Hbreak).
 Qed.
@@ -530,9 +518,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_8_1 : solver_entail_wit_8_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i_4 + 1 = n_pre) by lia.
+  assert (Hi : i + 1 = n) by lia.
   pose proof (pair_scan_finish__pair_scan_exit
-    values (i_4 + 1) two run scan_savings ltac:(lia) PreH19)
+    values (i + 1) two run scan_savings ltac:(lia) PreH19)
     as Hfinish.
   destruct Hfinish as [Hvalue [Hprefix [Hnonneg Htwice]]].
   Left. Right.
@@ -546,10 +534,10 @@ Lemma proof_of_solver_entail_wit_8_2 : solver_entail_wit_8_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (pair_scan_finish__pair_scan_exit
-    values (i_4 + 1) two run scan_savings ltac:(lia) PreH20)
+    values (i + 1) two run scan_savings ltac:(lia) PreH20)
     as Hfinish.
   destruct Hfinish as [Hvalue [Hprefix [Hnonneg Htwice]]].
-  Left. Left. Right. Exists (i_4 + 1).
+  Left. Left. Right. Exists (i + 1).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -560,36 +548,36 @@ Lemma proof_of_solver_entail_wit_8_3 : solver_entail_wit_8_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (pair_prefix_cross_one__pair_scan_exit
-    values i_4 two PreH1 PreH18) as Hprefix.
-  Left. Left. Left. Exists (i_4 + 1).
+    values i two PreH1 PreH18) as Hprefix.
+  Left. Left. Left. Exists (i + 1).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
-    replace (i_4 + 1 - 1) with i_4 by lia. exact PreH1.
+    replace (i + 1 - 1) with i by lia. exact PreH1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_4 : solver_entail_wit_8_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (pair_prefix_cross_one__pair_scan_exit
-    values i_4 two PreH1 PreH18) as Hprefix.
-  Left. Left. Left. Exists (i_4 + 1).
+    values i two PreH1 PreH18) as Hprefix.
+  Left. Left. Left. Exists (i + 1).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
-    replace (i_4 + 1 - 1) with i_4 by lia. exact PreH1.
+    replace (i + 1 - 1) with i by lia. exact PreH1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_5 : solver_entail_wit_8_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (pair_prefix_cross_one__pair_scan_exit
-    values i_4 two PreH1 PreH18) as Hprefix.
-  Left. Left. Left. Exists (i_4 + 1).
+    values i two PreH1 PreH18) as Hprefix.
+  Left. Left. Left. Exists (i + 1).
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
-    replace (i_4 + 1 - 1) with i_4 by lia. exact PreH1.
+    replace (i + 1 - 1) with i by lia. exact PreH1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_1_split_goal_1 : solver_entail_wit_9_1_split_goal_1.
@@ -606,34 +594,31 @@ Proof.
   - intros j Hj. exact (proj1 (PreH6 j ltac:(lia))).
   - exact Hnonone.
   - rewrite <- PreH2. exact PreH9.
-  - rewrite <- PreH2. replace n_pre with i by lia. exact PreH17.
+  - rewrite <- PreH2. replace n with i by lia. exact PreH17.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_1_split_goal_2 : solver_entail_wit_9_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace n_pre with i by lia.
+  replace n with i by lia.
   exact PreH17.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_1_split_goal_3 : solver_entail_wit_9_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. assumption.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_2_split_goal_1 : solver_entail_wit_9_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   unfold Znth in PreH16.
   rewrite nth_overflow in PreH16.
@@ -645,22 +630,19 @@ Qed.
 Lemma proof_of_solver_entail_wit_9_2_split_goal_2 : solver_entail_wit_9_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace n_pre with i by lia.
+  replace n with i by lia.
   exact PreH17.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_2_split_goal_3 : solver_entail_wit_9_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. assumption.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_9_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_9_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_9_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_3_split_goal_1 : solver_entail_wit_9_3_split_goal_1.
@@ -680,17 +662,12 @@ Proof.
   - rewrite <- PreH2. exact PreH16.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_3_split_goal_2 : solver_entail_wit_9_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. assumption.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_9_3 : solver_entail_wit_9_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_9_3_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_9_3_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
@@ -698,7 +675,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Right.
   Exists (@nil Z) 0.
-  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval n_pre).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval n).
   rewrite (IntArray.full_empty retval 0).
   split_pure_spatial.
   - cancel.
@@ -718,7 +695,7 @@ Lemma proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Right.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
   - cancel. cancel.
   - split_pures.
@@ -735,7 +712,7 @@ Lemma proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Left.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
   - cancel. cancel.
   - split_pures.
@@ -752,7 +729,7 @@ Lemma proof_of_solver_entail_wit_12_1 : solver_entail_wit_12_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Left.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
   - cancel. cancel.
   - split_pures.
@@ -767,7 +744,7 @@ Lemma proof_of_solver_entail_wit_12_2 : solver_entail_wit_12_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Right.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
   - cancel. cancel.
   - split_pures.
@@ -781,18 +758,18 @@ Qed.
 Lemma proof_of_solver_entail_wit_13_1 : solver_entail_wit_13_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hcanonical : CanonicalInteriorOneRunPrefix values i_4
-    (blocks_2 ++ (cons (i_4 - l) nil))).
+  assert (Hcanonical : CanonicalInteriorOneRunPrefix values i
+    (blocks ++ (cons (i - l) nil))).
   { eapply canonical_run_append_closed__block_scan_steps_a.
-    - split; [lia |]. assert (l <> i_4) by congruence. lia.
+    - split; [lia |]. assert (l <> i) by congruence. lia.
     - lia.
     - exact PreH19.
     - exact PreH3.
     - exact PreH23. }
-  assert (Hjoint : JointPairBlockPrefix values i_4 sad two
-    (blocks_2 ++ (cons (i_4 - l) nil))).
+  assert (Hjoint : JointPairBlockPrefix values i sad two
+    (blocks ++ (cons (i - l) nil))).
   { eapply joint_run_completed_append__block_scan_steps_a.
-    - split; [lia |]. assert (l <> i_4) by congruence. lia.
+    - split; [lia |]. assert (l <> i) by congruence. lia.
     - lia.
     - exact PreH19.
     - exact PreH3.
@@ -800,20 +777,20 @@ Proof.
     - exact PreH24.
     - exact PreH25. }
   pose proof (canonical_exam_block_collection_certificate_append
-    values sad two blocks_2 (i_4 - l) PreH25) as Hcert.
+    values sad two blocks (i - l) PreH25) as Hcert.
   Left. Right.
-  Exists (blocks_2 ++ (cons (i_4 - l) nil)) i_4.
+  Exists (blocks ++ (cons (i - l) nil)) i.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
+  - cancel (Int64Array.full a n values).
     cancel (IntArray.seg ones 0 (oc + 1)
-      (blocks_2 ++ (cons (i_4 - l) nil))).
-    cancel (IntArray.undef_seg ones (oc + 1) n_pre).
-    cancel (&( "i") # Int |-> i_4).
+      (blocks ++ (cons (i - l) nil))).
+    cancel (IntArray.undef_seg ones (oc + 1) n).
+    cancel (&( "i") # Int |-> i).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
     all: try lia.
-    + assert (l <> i_4) by congruence. lia.
+    + assert (l <> i) by congruence. lia.
     + rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed.
 
@@ -821,17 +798,17 @@ Lemma proof_of_solver_entail_wit_13_2 : solver_entail_wit_13_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hl : l = 0) by lia. subst l.
-  assert (Hcanonical : CanonicalInteriorOneRunPrefix values i_4 blocks_2).
+  assert (Hcanonical : CanonicalInteriorOneRunPrefix values i blocks).
   { eapply canonical_run_leading_close__block_scan_steps_a; eauto; lia. }
-  assert (Hjoint : JointPairBlockPrefix values i_4 sad two blocks_2).
+  assert (Hjoint : JointPairBlockPrefix values i sad two blocks).
   { eapply joint_run_close_no_record__block_scan_steps_a; eauto; lia. }
   Left. Left. Right.
-  Exists blocks_2 i_4.
+  Exists blocks i.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc blocks_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
-    cancel (&( "i") # Int |-> i_4).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc blocks).
+    cancel (IntArray.undef_seg ones oc n).
+    cancel (&( "i") # Int |-> i).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -842,17 +819,17 @@ Lemma proof_of_solver_entail_wit_13_3 : solver_entail_wit_13_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst l.
-  assert (Hcanonical : CanonicalInteriorOneRunPrefix values i_4 blocks_2).
+  assert (Hcanonical : CanonicalInteriorOneRunPrefix values i blocks).
   { eapply canonical_run_leading_close__block_scan_steps_a; eauto; lia. }
-  assert (Hjoint : JointPairBlockPrefix values i_4 sad two blocks_2).
+  assert (Hjoint : JointPairBlockPrefix values i sad two blocks).
   { eapply joint_run_close_no_record__block_scan_steps_a; eauto; lia. }
   Left. Right.
-  Exists blocks_2 i_4.
+  Exists blocks i.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc blocks_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
-    cancel (&( "i") # Int |-> i_4).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc blocks).
+    cancel (IntArray.undef_seg ones oc n).
+    cancel (&( "i") # Int |-> i).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -863,21 +840,21 @@ Lemma proof_of_solver_entail_wit_13_4 : solver_entail_wit_13_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst l.
-  assert (Hi : i_4 = n_pre) by lia. subst i_4.
-  assert (Hcanonical : CanonicalInteriorOneRunPrefix values n_pre blocks_2).
+  assert (Hi : i = n) by lia. subst i.
+  assert (Hcanonical : CanonicalInteriorOneRunPrefix values n blocks).
   { exact (canonical_run_leading_close__block_scan_steps_a
-      values 0 n_pre blocks_2 ltac:(lia) ltac:(lia) PreH21). }
-  assert (Hjoint : JointPairBlockPrefix values n_pre sad two blocks_2).
+      values 0 n blocks ltac:(lia) ltac:(lia) PreH21). }
+  assert (Hjoint : JointPairBlockPrefix values n sad two blocks).
   { exact (joint_run_close_no_record__block_scan_steps_a
-      values 0 n_pre sad two blocks_2 ltac:(lia) ltac:(left; lia)
+      values 0 n sad two blocks ltac:(lia) ltac:(left; lia)
       PreH21 PreH22). }
   Left. Right.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc blocks_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
-    cancel (&( "i") # Int |-> n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc blocks).
+    cancel (IntArray.undef_seg ones oc n).
+    cancel (&( "i") # Int |-> n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -888,19 +865,19 @@ Lemma proof_of_solver_entail_wit_13_5 : solver_entail_wit_13_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (l = 0) by lia. subst l.
-  assert (i_4 = n_pre) by lia. subst i_4.
-  assert (Hprofile : CanonicalInteriorOneRunPrefix values n_pre blocks_2).
+  assert (i = n) by lia. subst i.
+  assert (Hprofile : CanonicalInteriorOneRunPrefix values n blocks).
   {
     eapply canonical_run_close_boundary_no_record__block_scan_steps_b
       with (lo := 0); eauto; lia.
   }
-  assert (Hjoint : JointPairBlockPrefix values n_pre sad two blocks_2).
+  assert (Hjoint : JointPairBlockPrefix values n sad two blocks).
   {
     eapply joint_pair_block_close_boundary_no_record__block_scan_steps_b
       with (lo := 0); eauto; lia.
   }
   Left. Right.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
   - cancel. cancel. cancel.
   - split_pures.
@@ -910,19 +887,19 @@ Qed.
 Lemma proof_of_solver_entail_wit_13_6 : solver_entail_wit_13_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i_4 = n_pre) by lia. subst i_4.
-  assert (Hprofile : CanonicalInteriorOneRunPrefix values n_pre blocks_2).
+  assert (i = n) by lia. subst i.
+  assert (Hprofile : CanonicalInteriorOneRunPrefix values n blocks).
   {
     eapply canonical_run_close_boundary_no_record__block_scan_steps_b
       with (lo := l); eauto; lia.
   }
-  assert (Hjoint : JointPairBlockPrefix values n_pre sad two blocks_2).
+  assert (Hjoint : JointPairBlockPrefix values n sad two blocks).
   {
     eapply joint_pair_block_close_boundary_no_record__block_scan_steps_b
       with (lo := l); eauto; lia.
   }
   Left. Right.
-  Exists blocks_2.
+  Exists blocks.
   split_pure_spatial.
   - cancel. cancel. cancel.
   - split_pures.
@@ -934,17 +911,17 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (canonical_run_skip_nonone__block_scan_steps_b
-      values i_4 blocks_2 PreH19 PreH1) as Hprofile.
+      values i blocks PreH19 PreH1) as Hprofile.
   pose proof
     (joint_pair_block_skip_nonone__block_scan_steps_b
-      values i_4 sad two blocks_2 PreH19 PreH20 PreH1) as Hjoint.
+      values i sad two blocks PreH19 PreH20 PreH1) as Hjoint.
   Left. Left. Left.
-  Exists blocks_2 (i_4 + 1).
+  Exists blocks (i + 1).
   split_pure_spatial.
   - cancel. cancel. cancel.
   - split_pures.
     all: dump_pre_spatial; try reflexivity; try assumption; try lia.
-    replace (i_4 + 1 - 1) with i_4 by lia.
+    replace (i + 1 - 1) with i by lia.
     exact PreH1.
 Qed.
 
@@ -953,17 +930,17 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (canonical_run_skip_nonone__block_scan_steps_b
-      values i_4 blocks_2 PreH19 PreH1) as Hprofile.
+      values i blocks PreH19 PreH1) as Hprofile.
   pose proof
     (joint_pair_block_skip_nonone__block_scan_steps_b
-      values i_4 sad two blocks_2 PreH19 PreH20 PreH1) as Hjoint.
+      values i sad two blocks PreH19 PreH20 PreH1) as Hjoint.
   Left. Left. Left.
-  Exists blocks_2 (i_4 + 1).
+  Exists blocks (i + 1).
   split_pure_spatial.
   - cancel. cancel. cancel.
   - split_pures.
     all: dump_pre_spatial; try reflexivity; try assumption; try lia.
-    replace (i_4 + 1 - 1) with i_4 by lia.
+    replace (i + 1 - 1) with i by lia.
     exact PreH1.
 Qed.
 
@@ -972,74 +949,74 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (canonical_run_skip_nonone__block_scan_steps_b
-      values i_4 blocks_2 PreH19 PreH1) as Hprofile.
+      values i blocks PreH19 PreH1) as Hprofile.
   pose proof
     (joint_pair_block_skip_nonone__block_scan_steps_b
-      values i_4 sad two blocks_2 PreH19 PreH20 PreH1) as Hjoint.
+      values i sad two blocks PreH19 PreH20 PreH1) as Hjoint.
   Left. Left. Left.
-  Exists blocks_2 (i_4 + 1).
+  Exists blocks (i + 1).
   split_pure_spatial.
   - cancel. cancel. cancel.
   - split_pures.
     all: dump_pre_spatial; try reflexivity; try assumption; try lia.
-    replace (i_4 + 1 - 1) with i_4 by lia.
+    replace (i + 1 - 1) with i by lia.
     exact PreH1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_1 : solver_entail_wit_14_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH2 in PreH16, PreH17, PreH18.
   pose proof (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH18 PreH20) as Hcertificate.
+    values sad two blocks PreH18 PreH20) as Hcertificate.
   assert (Hsad : ExamSadness values sad).
   {
     apply coprime_edge_full_is_exam_sadness.
     exact PreH16.
   }
   pose proof (canonical_interior_one_run_prefix_projects
-    values (Zlength values) blocks_2 PreH18) as Hblocks.
+    values (Zlength values) blocks PreH18) as Hblocks.
   pose proof (exam_joint_optimization_certificate_projects
-    values sad two blocks_2 Hsad PreH17 Hblocks Hcertificate) as Hprojects.
+    values sad two blocks Hsad PreH17 Hblocks Hcertificate) as Hprojects.
   exact (proj1 Hprojects).
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_2 : solver_entail_wit_14_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH2 in PreH16, PreH17, PreH18.
   pose proof (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH18 PreH20) as Hcertificate.
+    values sad two blocks PreH18 PreH20) as Hcertificate.
   assert (Hsad : ExamSadness values sad).
   {
     apply coprime_edge_full_is_exam_sadness.
     exact PreH16.
   }
   pose proof (canonical_interior_one_run_prefix_projects
-    values (Zlength values) blocks_2 PreH18) as Hblocks.
+    values (Zlength values) blocks PreH18) as Hblocks.
   pose proof (exam_joint_optimization_certificate_projects
-    values sad two blocks_2 Hsad PreH17 Hblocks Hcertificate) as Hprojects.
+    values sad two blocks Hsad PreH17 Hblocks Hcertificate) as Hprojects.
   exact (proj2 Hprojects).
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_3 : solver_entail_wit_14_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH2 in PreH18.
   exact (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH18 PreH20).
+    values sad two blocks PreH18 PreH20).
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_4 : solver_entail_wit_14_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   exact PreH19.
 Qed.
@@ -1047,17 +1024,20 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_1_split_goal_5 : solver_entail_wit_14_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   exact PreH18.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_1_split_goal_6 : solver_entail_wit_14_1_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1.
 Proof.
@@ -1067,63 +1047,62 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_1 : solver_entail_wit_14_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH2 in PreH16, PreH17, PreH18.
   pose proof (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH18 PreH20) as Hcertificate.
+    values sad two blocks PreH18 PreH20) as Hcertificate.
   assert (Hsad : ExamSadness values sad).
   {
     apply coprime_edge_full_is_exam_sadness.
     exact PreH16.
   }
   pose proof (canonical_interior_one_run_prefix_projects
-    values (Zlength values) blocks_2 PreH18) as Hblocks.
+    values (Zlength values) blocks PreH18) as Hblocks.
   pose proof (exam_joint_optimization_certificate_projects
-    values sad two blocks_2 Hsad PreH17 Hblocks Hcertificate) as Hprojects.
+    values sad two blocks Hsad PreH17 Hblocks Hcertificate) as Hprojects.
   exact (proj1 Hprojects).
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_2 : solver_entail_wit_14_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH2 in PreH16, PreH17, PreH18.
   pose proof (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH18 PreH20) as Hcertificate.
+    values sad two blocks PreH18 PreH20) as Hcertificate.
   assert (Hsad : ExamSadness values sad).
   {
     apply coprime_edge_full_is_exam_sadness.
     exact PreH16.
   }
   pose proof (canonical_interior_one_run_prefix_projects
-    values (Zlength values) blocks_2 PreH18) as Hblocks.
+    values (Zlength values) blocks PreH18) as Hblocks.
   pose proof (exam_joint_optimization_certificate_projects
-    values sad two blocks_2 Hsad PreH17 Hblocks Hcertificate) as Hprojects.
+    values sad two blocks Hsad PreH17 Hblocks Hcertificate) as Hprojects.
   exact (proj2 Hprojects).
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_3 : solver_entail_wit_14_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   rewrite PreH2 in PreH18.
   exact (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH18 PreH20).
+    values sad two blocks PreH18 PreH20).
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_4 : solver_entail_wit_14_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   exact PreH19.
 Qed.
@@ -1131,17 +1110,20 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_2_split_goal_5 : solver_entail_wit_14_2_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   exact PreH18.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_2_split_goal_6 : solver_entail_wit_14_2_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2.
 Proof.
@@ -1151,7 +1133,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_3_split_goal_1 : solver_entail_wit_14_3_split_goal_1.
@@ -1159,16 +1140,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite PreH2 in PreH15, PreH16, PreH17.
   pose proof (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH17 PreH19) as Hcertificate.
+    values sad two blocks PreH17 PreH19) as Hcertificate.
   assert (Hsad : ExamSadness values sad).
   {
     apply coprime_edge_full_is_exam_sadness.
     exact PreH15.
   }
   pose proof (canonical_interior_one_run_prefix_projects
-    values (Zlength values) blocks_2 PreH17) as Hblocks.
+    values (Zlength values) blocks PreH17) as Hblocks.
   pose proof (exam_joint_optimization_certificate_projects
-    values sad two blocks_2 Hsad PreH16 Hblocks Hcertificate) as Hprojects.
+    values sad two blocks Hsad PreH16 Hblocks Hcertificate) as Hprojects.
   exact (proj1 Hprojects).
 Qed.
 
@@ -1177,16 +1158,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite PreH2 in PreH15, PreH16, PreH17.
   pose proof (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH17 PreH19) as Hcertificate.
+    values sad two blocks PreH17 PreH19) as Hcertificate.
   assert (Hsad : ExamSadness values sad).
   {
     apply coprime_edge_full_is_exam_sadness.
     exact PreH15.
   }
   pose proof (canonical_interior_one_run_prefix_projects
-    values (Zlength values) blocks_2 PreH17) as Hblocks.
+    values (Zlength values) blocks PreH17) as Hblocks.
   pose proof (exam_joint_optimization_certificate_projects
-    values sad two blocks_2 Hsad PreH16 Hblocks Hcertificate) as Hprojects.
+    values sad two blocks Hsad PreH16 Hblocks Hcertificate) as Hprojects.
   exact (proj2 Hprojects).
 Qed.
 
@@ -1195,15 +1176,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite PreH2 in PreH17.
   exact (canonical_exam_block_collection_certificate_full_projects
-    values sad two blocks_2 PreH17 PreH19).
+    values sad two blocks PreH17 PreH19).
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_3_split_goal_4 : solver_entail_wit_14_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6.
-  exact H.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3.
 Proof.
@@ -1211,36 +1191,24 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_4.
 Qed.
 
-Lemma proof_of_solver_entail_wit_15_split_goal_1 : solver_entail_wit_15_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_15 : solver_entail_wit_15.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_15_split_goal_1.
-Qed.
 
 Lemma proof_of_solver_entail_wit_16_1 : solver_entail_wit_16_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists sorted_2 blocks_2.
+  Exists blocks sorted.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
-    + replace (sad - 2 * k_pre + 2 * k_pre) with sad by lia.
+    + replace (sad - 2 * k + 2 * k) with sad by lia.
       assumption.
-    + replace (sad - 2 * k_pre + 2 * k_pre) with sad by lia.
+    + replace (sad - 2 * k + 2 * k) with sad by lia.
       assumption.
     + unfold MinValue.
       rewrite Z.min_l by lia.
@@ -1250,11 +1218,11 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_2 : solver_entail_wit_16_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists sorted_2 blocks_2.
+  Exists blocks sorted.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1291,20 +1259,20 @@ Proof.
   pose proof (sum_nonnegative_lowerbound__greedy_transition _ Hmap_lower)
     as Hsum_nonnegative.
   assert (Hsad_nonnegative : 0 <= sad) by lia.
-  assert (Hsad_upper : sad <= n_pre) by lia.
+  assert (Hsad_upper : sad <= n) by lia.
   assert (Hzero :
-    GreedyBlockState sorted_2 0 (k_pre - use)
-      ((sad + 2 * use) - 2 * use) k sad).
+    GreedyBlockState sorted 0 (k - use)
+      ((sad + 2 * use) - 2 * use) k_2 sad).
   {
     replace ((sad + 2 * use) - 2 * use) with sad by lia.
     rewrite PreH16.
     apply greedy_block_state_zero__greedy_setup.
   }
-  Exists (sad + 2 * use) sorted_2 blocks_2.
+  Exists blocks sorted (sad + 2 * use).
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1322,16 +1290,16 @@ Proof.
   replace (i - 0) with i in PreH1 by lia.
   pose proof
     (greedy_block_state_step__greedy_transition
-      sorted_2 blocks_2 i base_sad_2 two use (k_pre - use) k sad
+      sorted blocks i base_sad two use (k - use) k_2 sad
       PreH20 ltac:(lia) PreH13 PreH16 Huse_le_two PreH26 PreH1)
     as Hstep.
   destruct Hstep as [Hcurrent_positive [Hnew_sad_nonnegative Hnew_state]].
-  Exists base_sad_2 sorted_2 blocks_2.
+  Exists blocks sorted base_sad.
   replace (i - 0) with i by lia.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1343,14 +1311,14 @@ Proof.
   pose proof PreH16 as Hsummary.
   unfold ExamOptimizationSummary in Hsummary.
   destruct Hsummary as [_ [_ [_ Hsummary]]].
-  assert (Hstop : i = Zlength sorted_2 \/ Znth i sorted_2 0 > k).
+  assert (Hstop : i = Zlength sorted \/ Znth i sorted 0 > k_2).
   { left. lia. }
-  assert (Hfinal : FinalBudgetResult k sad (sad - sad)).
+  assert (Hfinal : FinalBudgetResult k_2 sad (sad - sad)).
   {
     apply greedy_final_result_from_scalar_updates__greedy_loop.
     right. split; lia.
   }
-  assert (Hspec : Spec k_pre values (sad - sad)).
+  assert (Hspec : Spec k values (sad - sad)).
   {
     eapply Hsummary.
     - lia.
@@ -1361,11 +1329,11 @@ Proof.
     - exact Hstop.
     - exact Hfinal.
   }
-  Exists base_sad_2 sorted_2 blocks_2.
+  Exists blocks sorted base_sad.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1378,14 +1346,14 @@ Proof.
   pose proof PreH17 as Hsummary.
   unfold ExamOptimizationSummary in Hsummary.
   destruct Hsummary as [_ [_ [_ Hsummary]]].
-  assert (Hstop : i = Zlength sorted_2 \/ Znth i sorted_2 0 > k).
+  assert (Hstop : i = Zlength sorted \/ Znth i sorted 0 > k_2).
   { right. exact PreH3. }
-  assert (Hfinal : FinalBudgetResult k sad (sad - sad)).
+  assert (Hfinal : FinalBudgetResult k_2 sad (sad - sad)).
   {
     apply greedy_final_result_from_scalar_updates__greedy_loop.
     right. split; lia.
   }
-  assert (Hspec : Spec k_pre values (sad - sad)).
+  assert (Hspec : Spec k values (sad - sad)).
   {
     eapply Hsummary.
     - lia.
@@ -1396,11 +1364,11 @@ Proof.
     - exact Hstop.
     - exact Hfinal.
   }
-  Exists base_sad_2 sorted_2 blocks_2.
+  Exists blocks sorted base_sad.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1412,24 +1380,24 @@ Proof.
   pose proof PreH16 as Hsummary.
   unfold ExamOptimizationSummary in Hsummary.
   destruct Hsummary as [Hbase_exam [_ [_ Hsummary]]].
-  pose proof (exam_sadness_bounds__final_result values base_sad_2
+  pose proof (exam_sadness_bounds__final_result values base_sad
     ltac:(lia) Hbase_exam) as Hbase_bounds.
   pose proof PreH17 as Hsafety.
   unfold OptimizationSafetyBounds in Hsafety.
   destruct Hsafety as [_ [Hpositive _]].
   pose proof
     (greedy_block_state_sadness_upper_bound__greedy_loop
-      sorted_2 blocks_2 i (k_pre - use) (base_sad_2 - 2 * use)
-      k sad PreH14 Hpositive PreH27) as Hsadness_upper.
-  assert (Hresult_strict : sad - k < n_pre) by lia.
-  assert (Hstop : i = Zlength sorted_2 \/ Znth i sorted_2 0 > k).
+      sorted blocks i (k - use) (base_sad - 2 * use)
+      k_2 sad PreH14 Hpositive PreH27) as Hsadness_upper.
+  assert (Hresult_strict : sad - k_2 < n) by lia.
+  assert (Hstop : i = Zlength sorted \/ Znth i sorted 0 > k_2).
   { left. lia. }
-  assert (Hfinal : FinalBudgetResult k sad (sad - k)).
+  assert (Hfinal : FinalBudgetResult k_2 sad (sad - k_2)).
   {
     apply greedy_final_result_from_scalar_updates__greedy_loop.
     left. split; lia.
   }
-  assert (Hspec : Spec k_pre values (sad - k)).
+  assert (Hspec : Spec k values (sad - k_2)).
   {
     eapply Hsummary.
     - lia.
@@ -1440,11 +1408,11 @@ Proof.
     - exact Hstop.
     - exact Hfinal.
   }
-  Exists base_sad_2 sorted_2 blocks_2.
+  Exists blocks sorted base_sad.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1457,24 +1425,24 @@ Proof.
   pose proof PreH17 as Hsummary.
   unfold ExamOptimizationSummary in Hsummary.
   destruct Hsummary as [Hbase_exam [_ [_ Hsummary]]].
-  pose proof (exam_sadness_bounds__final_result values base_sad_2
+  pose proof (exam_sadness_bounds__final_result values base_sad
     ltac:(lia) Hbase_exam) as Hbase_bounds.
   pose proof PreH18 as Hsafety.
   unfold OptimizationSafetyBounds in Hsafety.
   destruct Hsafety as [_ [Hpositive _]].
   pose proof
     (greedy_block_state_sadness_upper_bound__greedy_loop
-      sorted_2 blocks_2 i (k_pre - use) (base_sad_2 - 2 * use)
-      k sad PreH15 Hpositive PreH28) as Hsadness_upper.
-  assert (Hresult_strict : sad - k < n_pre) by lia.
-  assert (Hstop : i = Zlength sorted_2 \/ Znth i sorted_2 0 > k).
+      sorted blocks i (k - use) (base_sad - 2 * use)
+      k_2 sad PreH15 Hpositive PreH28) as Hsadness_upper.
+  assert (Hresult_strict : sad - k_2 < n) by lia.
+  assert (Hstop : i = Zlength sorted \/ Znth i sorted 0 > k_2).
   { right. exact PreH3. }
-  assert (Hfinal : FinalBudgetResult k sad (sad - k)).
+  assert (Hfinal : FinalBudgetResult k_2 sad (sad - k_2)).
   {
     apply greedy_final_result_from_scalar_updates__greedy_loop.
     left. split; lia.
   }
-  assert (Hspec : Spec k_pre values (sad - k)).
+  assert (Hspec : Spec k values (sad - k_2)).
   {
     eapply Hsummary.
     - lia.
@@ -1485,11 +1453,11 @@ Proof.
     - exact Hstop.
     - exact Hfinal.
   }
-  Exists base_sad_2 sorted_2 blocks_2.
+  Exists blocks sorted base_sad.
   split_pure_spatial.
-  - cancel (Int64Array.full a_pre n_pre values).
-    cancel (IntArray.seg ones 0 oc sorted_2).
-    cancel (IntArray.undef_seg ones oc n_pre).
+  - cancel (Int64Array.full a n values).
+    cancel (IntArray.seg ones 0 oc sorted).
+    cancel (IntArray.undef_seg ones oc n).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption; try lia.
@@ -1498,8 +1466,8 @@ Qed.
 Lemma proof_of_solver_return_wit_2_split_goal_1 : solver_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst k_pre.
-  replace 0 with (Zlength values - n_pre) by lia.
+  subst k.
+  replace 0 with (Zlength values - n) by lia.
   apply all_one_exam_optimum__allone_returns.
   - lia.
   - unfold AllOnePrefix in PreH12.
@@ -1517,7 +1485,7 @@ Qed.
 Lemma proof_of_solver_return_wit_3_split_goal_1 : solver_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (n_pre - k_pre) with (Zlength values - k_pre) by lia.
+  replace (n - k) with (Zlength values - k) by lia.
   apply all_one_exam_optimum__allone_returns.
   - lia.
   - unfold AllOnePrefix in PreH12.

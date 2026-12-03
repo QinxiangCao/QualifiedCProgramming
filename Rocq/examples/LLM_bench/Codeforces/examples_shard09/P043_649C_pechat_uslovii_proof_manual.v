@@ -9,9 +9,9 @@ Local Open Scope sac.
 Lemma proof_of_solver_safety_wit_6_split_goal_1 : solver_safety_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply_p (store_int64_range (&( "x" )) x).
+  prop_apply_p (store_int64_range (&( "x" )) x_2).
   Intros_p Hxrange.
-  change (-9223372036854775808 <= x <= 9223372036854775807) in Hxrange.
+  change (-9223372036854775808 <= x_2 <= 9223372036854775807) in Hxrange.
   specialize (PreH13 i ltac:(lia)).
   rewrite Z.quot_div_nonneg in * by lia.
   assert (Hq : 0 <= Znth i sorted_pages 0 / 2).
@@ -174,9 +174,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH15 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in PreH3.
-  subst served.
-  replace (x - x) with 0 by lia.
+    (Znth i sorted_pages 0) ltac:(lia)) in PreH3.
+  replace (x_2 - x_2) with 0 by lia.
   eapply prefix_resource_state_advance__resource_transitions.
   - lia.
   - exact PreH18.
@@ -195,12 +194,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH15 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in *.
-  subst served.
-  rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)).
+    (Znth i sorted_pages 0) ltac:(lia)) in *.
+  try rewrite (positive_quot_eq_div__resource_transitions
+    (Znth i sorted_pages 0) ltac:(lia)).
   pose proof (positive_page_div2_remainder__resource_transitions
-    (Znth i sorted_pages_2 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
+    (Znth i sorted_pages 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
   destruct Hr as [Hr | Hr]; [lia |].
   eapply prefix_resource_state_advance__resource_transitions.
   - lia.
@@ -223,12 +221,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH15 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in *.
-  subst served.
-  rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)).
+    (Znth i sorted_pages 0) ltac:(lia)) in *.
+  try rewrite (positive_quot_eq_div__resource_transitions
+    (Znth i sorted_pages 0) ltac:(lia)).
   pose proof (positive_page_div2_remainder__resource_transitions
-    (Znth i sorted_pages_2 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
+    (Znth i sorted_pages 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
   lia.
 Qed.
 
@@ -244,13 +241,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH17 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in *.
-  subst served.
-  rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)).
+    (Znth i sorted_pages 0) ltac:(lia)) in *.
+  try rewrite (positive_quot_eq_div__resource_transitions
+    (Znth i sorted_pages 0) ltac:(lia)).
   pose proof (positive_page_div2_remainder__resource_transitions
-    (Znth i sorted_pages_2 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
-  assert (y = 0) by lia. subst y.
+    (Znth i sorted_pages 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
+  assert (y_2 = 0) by lia. subst y_2.
   eapply prefix_resource_state_advance__resource_transitions.
   - lia.
   - exact PreH20.
@@ -263,12 +259,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH17 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in *.
-  subst served.
-  rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)).
+    (Znth i sorted_pages 0) ltac:(lia)) in *.
+  try rewrite (positive_quot_eq_div__resource_transitions
+    (Znth i sorted_pages 0) ltac:(lia)).
   pose proof (positive_page_div2_remainder__resource_transitions
-    (Znth i sorted_pages_2 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
+    (Znth i sorted_pages 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
   lia.
 Qed.
 
@@ -284,9 +279,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH14 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in *.
+    (Znth i sorted_pages 0) ltac:(lia)) in *.
   pose proof (positive_page_div2_remainder__resource_transitions
-    (Znth i sorted_pages_2 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
+    (Znth i sorted_pages 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
   destruct Hr as [Hr | Hr]; exfalso; lia.
 Qed.
 
@@ -301,18 +296,17 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH14 i ltac:(lia)) as [Hpage _].
   rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)) in *.
-  subst served.
-  rewrite (positive_quot_eq_div__resource_transitions
-    (Znth i sorted_pages_2 0) ltac:(lia)).
+    (Znth i sorted_pages 0) ltac:(lia)) in *.
+  try rewrite (positive_quot_eq_div__resource_transitions
+    (Znth i sorted_pages 0) ltac:(lia)).
   pose proof (positive_page_div2_remainder__resource_transitions
-    (Znth i sorted_pages_2 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
+    (Znth i sorted_pages 0) Hpage) as (Hq & Hr & Hdecomp & Hceil).
   destruct Hr as [Hr | Hr]; [|lia].
   eapply prefix_resource_state_advance__resource_transitions.
   - lia.
   - exact PreH17.
   - intros suffix.
-    replace y with (y - 0) at 2 by lia.
+    replace y_2 with (y_2 - 0) at 2 by lia.
     eapply can_print_all_cons_resource_step__resource_transitions; lia.
 Qed.
 
@@ -325,7 +319,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_1_split_goal_1 : solver_entail_wit_3_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst served.
   eapply spec_from_complete_prefix__early_exit.
   - rewrite PreH4. lia.
   - exact PreH8.
@@ -347,7 +340,7 @@ Proof.
   rewrite Z.quot_div_nonneg in PreH1, PreH2, PreH3, PreH4 by lia.
   pose proof
     (positive_page_div2_remainder__resource_transitions
-       (Znth i sorted_pages_2 0) Hpage) as Hrem.
+       (Znth i sorted_pages 0) Hpage) as Hrem.
   cbn zeta in Hrem.
   destruct Hrem as [Hq [[Hrem | Hrem] [Hpage_eq Hceil]]].
   - exfalso. nia.
@@ -363,7 +356,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_3_split_goal_1 : solver_entail_wit_3_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst served.
   eapply spec_from_prefix_stop__early_exit.
   - rewrite PreH8. lia.
   - exact PreH12.
@@ -383,7 +375,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_4_split_goal_1 : solver_entail_wit_3_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst served.
   eapply spec_from_prefix_stop__early_exit.
   - rewrite PreH9. lia.
   - exact PreH13.
@@ -403,7 +394,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_5_split_goal_1 : solver_entail_wit_3_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst served.
   eapply spec_from_prefix_stop__early_exit.
   - rewrite PreH9. lia.
   - exact PreH13.

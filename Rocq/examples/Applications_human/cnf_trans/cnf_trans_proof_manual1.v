@@ -18,7 +18,7 @@ Proof.
     simpl; easy.
   }
   rewrite H.
-  assert ((-p2_pre) :: (-p3_pre) :: 0 :: nil = (replace_Znth 1 (- p3_pre) (replace_Znth 0 (- p2_pre) (0::0::0::nil)))). {
+  assert ((-p2) :: (-p3) :: 0 :: nil = (replace_Znth 1 (- p3) (replace_Znth 0 (- p2) (0::0::0::nil)))). {
     unfold replace_Znth.
     unfold replace_nth.
     unfold Z.to_nat.
@@ -26,7 +26,7 @@ Proof.
   }
   rewrite <- H0.
   clear H0.
-  assert ( p2_pre :: p3_pre :: 0 :: nil = (replace_Znth 1 p3_pre (replace_Znth 0 p2_pre (0 :: 0 :: 0 :: nil)))). {
+  assert ( p2 :: p3 :: 0 :: nil = (replace_Znth 1 p3 (replace_Znth 0 p2 (0 :: 0 :: 0 :: nil)))). {
     unfold replace_Znth.
     unfold replace_nth.
     unfold Z.to_nat.
@@ -35,27 +35,27 @@ Proof.
   rewrite <- H0.
   clear H0 H.
   assert (retval_3 <> NULL) by easy.
-  sep_apply (store_cnf_list_fold retval_3 (p2_pre :: p3_pre :: 0 :: nil) retval).
+  sep_apply (store_cnf_list_fold retval_3 (p2 :: p3 :: 0 :: nil) retval).
   assert (retval_4 <> NULL) by easy.
-  sep_apply (store_cnf_list_fold retval_4 (- p2_pre :: - p3_pre :: 0 :: nil) retval_2).
+  sep_apply (store_cnf_list_fold retval_4 (- p2 :: - p3 :: 0 :: nil) retval_2).
   pose proof @sllseg_len1 cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hsllseg_len1.
-  sep_apply (Hsllseg_len1 retval_3 (p2_pre :: p3_pre :: 0 :: nil) retval_4).
-  sep_apply (Hsllseg_len1 retval_4 (- p2_pre :: - p3_pre :: 0 :: nil) y).
+  sep_apply (Hsllseg_len1 retval_3 (p2 :: p3 :: 0 :: nil) retval_4).
+  sep_apply (Hsllseg_len1 retval_4 (- p2 :: - p3 :: 0 :: nil) y).
   clear Hsllseg_len1.
   pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hsllseg_sll1.
   unfold sll_cnf_list.
-  specialize (Hsllseg_sll1 retval_4 y ((- p2_pre :: - p3_pre :: 0 :: nil) :: nil) clist).
+  specialize (Hsllseg_sll1 retval_4 y ((- p2 :: - p3 :: 0 :: nil) :: nil) clist).
   sep_apply Hsllseg_sll1.
   clear Hsllseg_sll1.
   pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hsllseg_sll2.
-  specialize (Hsllseg_sll2 retval_3 retval_4 ((p2_pre :: p3_pre :: 0 :: nil) :: nil)(((- p2_pre :: - p3_pre :: 0 :: nil) :: nil) ++ clist)).
+  specialize (Hsllseg_sll2 retval_3 retval_4 ((p2 :: p3 :: 0 :: nil) :: nil)(((- p2 :: - p3 :: 0 :: nil) :: nil) ++ clist)).
   sep_apply Hsllseg_sll2.
   clear Hsllseg_sll2.
   unfold iff2cnf_unary.
   assert (Hlength:
     Zlength
-      (((p2_pre :: p3_pre :: 0 :: nil) ::
-        (- p2_pre :: - p3_pre :: 0 :: nil) :: nil) ++ clist) =
+      (((p2 :: p3 :: 0 :: nil) ::
+        (- p2 :: - p3 :: 0 :: nil) :: nil) ++ clist) =
     ccnt + 2).
   {
     repeat rewrite Zlength_app.
@@ -65,8 +65,8 @@ Proof.
   }
   assert (Hprop:
     prop_cnt_inf
-      (((p2_pre :: p3_pre :: 0 :: nil) ::
-        (- p2_pre :: - p3_pre :: 0 :: nil) :: nil) ++ clist) <= pcnt).
+      (((p2 :: p3 :: 0 :: nil) ::
+        (- p2 :: - p3 :: 0 :: nil) :: nil) ++ clist) <= pcnt).
   {
     pose proof prop_cnt_nneg clist as Hprop_nonneg.
     assert (Hpcnt_pos: pcnt >= 1) by lia.
@@ -83,15 +83,15 @@ Proof.
       split.
       - repeat apply Z.min_glb; try lia.
       - pose proof Z.le_min_l
-          (Z.min p2_pre (Z.min p3_pre (Z.min 0 0)))
-          (Z.min (Z.min (- p2_pre) (Z.min (- p3_pre) (Z.min 0 0)))
+          (Z.min p2 (Z.min p3 (Z.min 0 0)))
+          (Z.min (Z.min (- p2) (Z.min (- p3) (Z.min 0 0)))
             (min_cnf clist)).
-        pose proof Z.le_min_l p2_pre (Z.min p3_pre (Z.min 0 0)).
+        pose proof Z.le_min_l p2 (Z.min p3 (Z.min 0 0)).
         remember
-          (Z.min (Z.min p2_pre (Z.min p3_pre (Z.min 0 0)))
-            (Z.min (Z.min (- p2_pre) (Z.min (- p3_pre) (Z.min 0 0)))
+          (Z.min (Z.min p2 (Z.min p3 (Z.min 0 0)))
+            (Z.min (Z.min (- p2) (Z.min (- p3) (Z.min 0 0)))
               (min_cnf clist))) as tmp2 eqn:H2000.
-        remember (Z.min p2_pre (Z.min p3_pre (Z.min 0 0)))
+        remember (Z.min p2 (Z.min p3 (Z.min 0 0)))
           as tmp1 eqn:H1000.
         clear H1000 H2000.
         lia.
@@ -101,11 +101,11 @@ Proof.
   split_pure_spatial.
   - unfold sll_cnf_list.
     replace
-      (((p2_pre :: p3_pre :: 0 :: nil) :: nil) ++
-        ((- p2_pre :: - p3_pre :: 0 :: nil) :: nil) ++ clist)
+      (((p2 :: p3 :: 0 :: nil) :: nil) ++
+        ((- p2 :: - p3 :: 0 :: nil) :: nil) ++ clist)
       with
-      (((p2_pre :: p3_pre :: 0 :: nil) ::
-        (- p2_pre :: - p3_pre :: 0 :: nil) :: nil) ++ clist)
+      (((p2 :: p3 :: 0 :: nil) ::
+        (- p2 :: - p3 :: 0 :: nil) :: nil) ++ clist)
       by reflexivity.
     cancel.
     cancel.
@@ -159,10 +159,10 @@ Proof.
   pose proof PreH22 as Hs5.
   pose proof PreH23 as Hs6.
   pose proof PreH24 as Hprop_clist.
-  remember (p1_pre :: p2_pre :: p3_pre :: nil) as c1 eqn:H_c1.
-  remember (- p1_pre :: - p2_pre :: p3_pre :: nil) as c2 eqn:H_c2.
-  remember (p1_pre :: - p2_pre :: - p3_pre :: nil) as c3 eqn:H_c3.
-  remember (- p1_pre :: p2_pre :: - p3_pre :: nil) as c4 eqn:H_c4.
+  remember (p1 :: p2 :: p3 :: nil) as c1 eqn:H_c1.
+  remember (- p1 :: - p2 :: p3 :: nil) as c2 eqn:H_c2.
+  remember (p1 :: - p2 :: - p3 :: nil) as c3 eqn:H_c3.
+  remember (- p1 :: p2 :: - p3 :: nil) as c4 eqn:H_c4.
   pose proof store_cnf_list_fold as Hfold_store.
   sep_apply (Hfold_store retval_5 c1 retval); try easy.
   sep_apply (Hfold_store retval_6 c2 retval_2); try easy.
@@ -186,7 +186,7 @@ Proof.
   Exists retval_5.
   rewrite Hbop.
   unfold iff2cnf_length_binary, iff2cnf_binary.
-  destruct (p1_pre ==? p2_pre); try contradiction.
+  destruct (p1 ==? p2); try contradiction.
   repeat rewrite <- app_comm_cons.
   unfold app.
   rewrite <- H_c1, <- H_c2, <- H_c3, <- H_c4.
@@ -210,16 +210,16 @@ Proof.
       apply Z.abs_le.
       split.
       + repeat apply Z.min_glb; try lia.
-      + pose proof Z.le_min_l (Z.min p1_pre (Z.min p2_pre (Z.min p3_pre 0)))
-          (Z.min (Z.min (- p1_pre) (Z.min (- p2_pre) (Z.min p3_pre 0)))
-            (Z.min (Z.min p1_pre (Z.min (- p2_pre) (Z.min (- p3_pre) 0)))
-              (Z.min (Z.min (- p1_pre) (Z.min p2_pre (Z.min (- p3_pre) 0))) (min_cnf clist)))).
-        pose proof Z.le_min_l p1_pre (Z.min p2_pre (Z.min p3_pre 0)).
-        remember (Z.min (Z.min p1_pre (Z.min p2_pre (Z.min p3_pre 0)))
-          (Z.min (Z.min (- p1_pre) (Z.min (- p2_pre) (Z.min p3_pre 0)))
-            (Z.min (Z.min p1_pre (Z.min (- p2_pre) (Z.min (- p3_pre) 0)))
-              (Z.min (Z.min (- p1_pre) (Z.min p2_pre (Z.min (- p3_pre) 0))) (min_cnf clist))))) as tmp2 eqn:H2000.
-        remember (Z.min p1_pre (Z.min p2_pre (Z.min p3_pre 0))) as tmp1 eqn:H1000.
+      + pose proof Z.le_min_l (Z.min p1 (Z.min p2 (Z.min p3 0)))
+          (Z.min (Z.min (- p1) (Z.min (- p2) (Z.min p3 0)))
+            (Z.min (Z.min p1 (Z.min (- p2) (Z.min (- p3) 0)))
+              (Z.min (Z.min (- p1) (Z.min p2 (Z.min (- p3) 0))) (min_cnf clist)))).
+        pose proof Z.le_min_l p1 (Z.min p2 (Z.min p3 0)).
+        remember (Z.min (Z.min p1 (Z.min p2 (Z.min p3 0)))
+          (Z.min (Z.min (- p1) (Z.min (- p2) (Z.min p3 0)))
+            (Z.min (Z.min p1 (Z.min (- p2) (Z.min (- p3) 0)))
+              (Z.min (Z.min (- p1) (Z.min p2 (Z.min (- p3) 0))) (min_cnf clist))))) as tmp2 eqn:H2000.
+        remember (Z.min p1 (Z.min p2 (Z.min p3 0))) as tmp1 eqn:H1000.
         clear H1000 H2000.
         lia.
   }
@@ -248,9 +248,9 @@ Proof.
   pose proof PreH22 as Hs5.
   pose proof PreH23 as Hs6.
   pose proof PreH24 as Hprop_clist.
-  remember (- p1_pre :: p3_pre :: 0 :: nil) as c1 eqn:H_c1.
-  remember (- p2_pre :: p3_pre :: 0 :: nil) as c2 eqn:H_c2.
-  remember (p1_pre :: p2_pre :: - p3_pre :: nil) as c3 eqn:H_c3.
+  remember (- p1 :: p3 :: 0 :: nil) as c1 eqn:H_c1.
+  remember (- p2 :: p3 :: 0 :: nil) as c2 eqn:H_c2.
+  remember (p1 :: p2 :: - p3 :: nil) as c3 eqn:H_c3.
   pose proof store_cnf_list_fold as Hfold_store.
   sep_apply (Hfold_store retval_5 c1 retval); try easy.
   sep_apply (Hfold_store retval_6 c2 retval_2); try easy.
@@ -271,7 +271,7 @@ Proof.
   Exists retval_5.
   rewrite Hbop.
   unfold iff2cnf_length_binary, iff2cnf_binary.
-  destruct (p1_pre ==? p2_pre); try contradiction.
+  destruct (p1 ==? p2); try contradiction.
   repeat rewrite <- app_comm_cons.
   unfold app.
   rewrite <- H_c1, <- H_c2, <- H_c3.
@@ -296,14 +296,14 @@ Proof.
       apply Z.abs_le.
       split.
       - repeat apply Z.min_glb; try lia.
-      - pose proof Z.le_min_l (Z.min (- p1_pre) (Z.min p3_pre (Z.min 0 0)))
-          (Z.min (Z.min (- p2_pre) (Z.min p3_pre (Z.min 0 0)))
-            (Z.min (Z.min p1_pre (Z.min p2_pre (Z.min (- p3_pre) 0))) (min_cnf clist))).
-        pose proof Z.le_min_l (- p1_pre) (Z.min p3_pre (Z.min 0 0)).
-        remember (Z.min (Z.min (- p1_pre) (Z.min p3_pre (Z.min 0 0)))
-          (Z.min (Z.min (- p2_pre) (Z.min p3_pre (Z.min 0 0)))
-            (Z.min (Z.min p1_pre (Z.min p2_pre (Z.min (- p3_pre) 0))) (min_cnf clist)))) as tmp2 eqn:H2000.
-        remember (Z.min (- p1_pre) (Z.min p3_pre (Z.min 0 0))) as tmp1 eqn:H1000.
+      - pose proof Z.le_min_l (Z.min (- p1) (Z.min p3 (Z.min 0 0)))
+          (Z.min (Z.min (- p2) (Z.min p3 (Z.min 0 0)))
+            (Z.min (Z.min p1 (Z.min p2 (Z.min (- p3) 0))) (min_cnf clist))).
+        pose proof Z.le_min_l (- p1) (Z.min p3 (Z.min 0 0)).
+        remember (Z.min (Z.min (- p1) (Z.min p3 (Z.min 0 0)))
+          (Z.min (Z.min (- p2) (Z.min p3 (Z.min 0 0)))
+            (Z.min (Z.min p1 (Z.min p2 (Z.min (- p3) 0))) (min_cnf clist)))) as tmp2 eqn:H2000.
+        remember (Z.min (- p1) (Z.min p3 (Z.min 0 0))) as tmp1 eqn:H1000.
         clear H1000 H2000.
         lia.
   }
@@ -334,9 +334,9 @@ Proof.
   pose proof PreH22 as H25.
   pose proof PreH23 as H26.
   pose proof PreH24 as Hprop_clist.
-  remember (- p1_pre :: p3_pre :: 0 :: nil) as c1 eqn:H_c1.
-  remember (- p2_pre :: p3_pre :: 0 :: nil) as c2 eqn:H_c2.
-  remember (p1_pre :: - p3_pre :: 0 :: nil) as c3 eqn:H_c3.
+  remember (- p1 :: p3 :: 0 :: nil) as c1 eqn:H_c1.
+  remember (- p2 :: p3 :: 0 :: nil) as c2 eqn:H_c2.
+  remember (p1 :: - p3 :: 0 :: nil) as c3 eqn:H_c3.
   pose proof store_cnf_list_fold as Hfold_store.
   sep_apply (Hfold_store retval_5 c1 retval); try easy.
   sep_apply (Hfold_store retval_6 c2 retval_2); try easy.
@@ -357,7 +357,7 @@ Proof.
   Exists retval_5.
   rewrite Hbop.
   unfold iff2cnf_length_binary, iff2cnf_binary.
-  destruct (p1_pre ==? p2_pre); try contradiction.
+  destruct (p1 ==? p2); try contradiction.
   repeat rewrite <- app_comm_cons.
   unfold app.
   rewrite <- H_c1, <- H_c2, <- H_c3.
@@ -384,14 +384,14 @@ Proof.
       apply Z.abs_le.
       split.
       - repeat apply Z.min_glb; try lia.
-      - pose proof Z.le_min_l (Z.min (- p1_pre) (Z.min p3_pre (Z.min 0 0)))
-        (Z.min (Z.min (- p2_pre) (Z.min p3_pre (Z.min 0 0)))
-           (Z.min (Z.min p1_pre (Z.min p2_pre (Z.min (- p3_pre) 0))) (min_cnf clist))).
-        pose proof Z.le_min_l (- p1_pre) (Z.min p3_pre (Z.min 0 0)).
-        remember (Z.min (Z.min (- p1_pre) (Z.min p3_pre (Z.min 0 0)))
-        (Z.min (Z.min (- p2_pre) (Z.min p3_pre (Z.min 0 0)))
-           (Z.min (Z.min p1_pre (Z.min p2_pre (Z.min (- p3_pre) 0))) (min_cnf clist)))) as tmp2 eqn:H2000.
-        remember (Z.min (- p1_pre) (Z.min p3_pre (Z.min 0 0))) as tmp1 eqn:H1000.
+      - pose proof Z.le_min_l (Z.min (- p1) (Z.min p3 (Z.min 0 0)))
+        (Z.min (Z.min (- p2) (Z.min p3 (Z.min 0 0)))
+           (Z.min (Z.min p1 (Z.min p2 (Z.min (- p3) 0))) (min_cnf clist))).
+        pose proof Z.le_min_l (- p1) (Z.min p3 (Z.min 0 0)).
+        remember (Z.min (Z.min (- p1) (Z.min p3 (Z.min 0 0)))
+        (Z.min (Z.min (- p2) (Z.min p3 (Z.min 0 0)))
+           (Z.min (Z.min p1 (Z.min p2 (Z.min (- p3) 0))) (min_cnf clist)))) as tmp2 eqn:H2000.
+        remember (Z.min (- p1) (Z.min p3 (Z.min 0 0))) as tmp1 eqn:H1000.
         clear H1000 H2000.
         lia.
   }

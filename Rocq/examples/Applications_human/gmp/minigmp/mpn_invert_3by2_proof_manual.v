@@ -25,7 +25,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_1_split_goal_1 :
   mpn_invert_3by2_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  apply (mpn_invert_u1_high_nonzero u1_pre PreH7 PreH8).
+  apply (mpn_invert_u1_high_nonzero u1 PreH7 PreH8).
 Qed.
 
 Lemma proof_of_mpn_invert_3by2_entail_wit_1 : mpn_invert_3by2_entail_wit_1.
@@ -39,7 +39,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_2_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (mpn_invert_qh_quot_range
-                u1_pre (Z.shiftr u1_pre 16) PreH6 PreH7 eq_refl)
+                u1 (Z.shiftr u1 16) PreH6 PreH7 eq_refl)
     as [_ Hqh].
   lia.
 Qed.
@@ -49,7 +49,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_2_split_goal_2 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (mpn_invert_qh_quot_range
-                u1_pre (Z.shiftr u1_pre 16) PreH6 PreH7 eq_refl)
+                u1 (Z.shiftr u1 16) PreH6 PreH7 eq_refl)
     as [Hqh _].
   lia.
 Qed.
@@ -58,7 +58,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_2_split_goal_3 :
   mpn_invert_3by2_entail_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (mpn_invert_u1_split16 u1_pre PreH6 PreH7)
+  pose proof (mpn_invert_u1_split16 u1 PreH6 PreH7)
     as [_ [_ Hsplit]].
   exact Hsplit.
 Qed.
@@ -67,7 +67,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_2_split_goal_4 :
   mpn_invert_3by2_entail_wit_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (mpn_invert_u1_split16 u1_pre PreH6 PreH7)
+  pose proof (mpn_invert_u1_split16 u1 PreH6 PreH7)
     as [_ [[_ Huh] _]].
   lia.
 Qed.
@@ -76,7 +76,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_2_split_goal_5 :
   mpn_invert_3by2_entail_wit_2_split_goal_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (mpn_invert_u1_split16 u1_pre PreH6 PreH7)
+  pose proof (mpn_invert_u1_split16 u1 PreH6 PreH7)
     as [_ [[Huh _] _]].
   lia.
 Qed.
@@ -85,7 +85,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_2_split_goal_6 :
   mpn_invert_3by2_entail_wit_2_split_goal_6.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (mpn_invert_u1_split16 u1_pre PreH6 PreH7)
+  pose proof (mpn_invert_u1_split16 u1 PreH6 PreH7)
     as [[_ Hul] _].
   lia.
 Qed.
@@ -109,18 +109,18 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
-  set (r2 := unsigned_last_nbits (r1 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
+  set (r2 := unsigned_last_nbits (r1 + u1) 32).
   fold r0 in PreH1, PreH2, PreH3.
   fold p0 in PreH1, PreH3.
   fold r1 in PreH1, PreH2.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH10)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH10)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -128,40 +128,40 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hnowrap: r0 + u1_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [lia |].
-    assert (Hr1wrap: r1 = r0 + u1_pre - 4294967296).
+  assert (Hnowrap: r0 + u1 < 4294967296).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [lia |].
+    assert (Hr1wrap: r1 = r0 + u1 - 4294967296).
     { subst r1. apply unsigned_last_nbits_overflow_32. nia. }
     nia. }
-  assert (Hr1: r1 = r0 + u1_pre).
+  assert (Hr1: r1 = r0 + u1).
   { subst r1.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296; nia. }
-  assert (Hcase1: r0 + u1_pre < p0) by nia.
+  assert (Hcase1: r0 + u1 < p0) by nia.
   pose proof (mpn_invert_first_two_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH15 ltac:(lia)
                 Hrem ltac:(nia) Hr0 Hp0 Hcase Hnowrap ltac:(nia) Hcase1)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hfinal: unsigned_last_nbits (r2 - p0) 32 = r0 + 2 * u1_pre - p0).
+  assert (Hfinal: unsigned_last_nbits (r2 - p0) 32 = r0 + 2 * u1 - p0).
   { subst r2.
-    destruct (Z_lt_ge_dec (r1 + u1_pre) 4294967296) as [Hnowrap2 | Hwrap2].
-    - assert (Hr2: unsigned_last_nbits (r1 + u1_pre) 32 = r1 + u1_pre).
+    destruct (Z_lt_ge_dec (r1 + u1) 4294967296) as [Hnowrap2 | Hwrap2].
+    - assert (Hr2: unsigned_last_nbits (r1 + u1) 32 = r1 + u1).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296; lia. }
       rewrite Hr2.
       rewrite Hr1.
-      replace (r0 + u1_pre + u1_pre - p0) with
-        (r0 + 2 * u1_pre - p0) by ring.
+      replace (r0 + u1 + u1 - p0) with
+        (r0 + 2 * u1 - p0) by ring.
       apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296; lia.
-    - assert (Hr2: unsigned_last_nbits (r1 + u1_pre) 32 =
-                   r1 + u1_pre - 4294967296).
+    - assert (Hr2: unsigned_last_nbits (r1 + u1) 32 =
+                   r1 + u1 - 4294967296).
       { apply unsigned_last_nbits_overflow_32. nia. }
       rewrite Hr2.
       rewrite Hr1.
-      replace (r0 + u1_pre + u1_pre - 4294967296 - p0)
-        with ((r0 + 2 * u1_pre - p0) - 4294967296) by ring.
+      replace (r0 + u1 + u1 - 4294967296 - p0)
+        with ((r0 + 2 * u1 - p0) - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32.
     lia. }
   try rewrite <- PreH15.
@@ -173,8 +173,8 @@ Proof.
   fold r1.
   fold r2.
   rewrite Hfinal.
-  replace ((qh0 - 1 - 1 + 65536) * u1_pre + (r0 + 2 * u1_pre - p0))
-    with ((qh0 - 2 + 65536) * u1_pre + (r0 + 2 * u1_pre - p0)) by ring.
+  replace ((qh0 - 1 - 1 + 65536) * u1 + (r0 + 2 * u1 - p0))
+    with ((qh0 - 2 + 65536) * u1 + (r0 + 2 * u1 - p0)) by ring.
   exact Heq.
 Qed.
 
@@ -186,18 +186,18 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
-  set (r2 := unsigned_last_nbits (r1 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
+  set (r2 := unsigned_last_nbits (r1 + u1) 32).
   fold r0 in PreH1, PreH2, PreH3.
   fold p0 in PreH1, PreH3.
   fold r1 in PreH1, PreH2.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH10)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH10)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -205,40 +205,40 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hnowrap: r0 + u1_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [lia |].
-    assert (Hr1wrap: r1 = r0 + u1_pre - 4294967296).
+  assert (Hnowrap: r0 + u1 < 4294967296).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [lia |].
+    assert (Hr1wrap: r1 = r0 + u1 - 4294967296).
     { subst r1. apply unsigned_last_nbits_overflow_32. nia. }
     nia. }
-  assert (Hr1: r1 = r0 + u1_pre).
+  assert (Hr1: r1 = r0 + u1).
   { subst r1.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296; nia. }
-  assert (Hcase1: r0 + u1_pre < p0) by nia.
+  assert (Hcase1: r0 + u1 < p0) by nia.
   pose proof (mpn_invert_first_two_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH15 ltac:(lia)
                 Hrem ltac:(nia) Hr0 Hp0 Hcase Hnowrap ltac:(nia) Hcase1)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hfinal: unsigned_last_nbits (r2 - p0) 32 = r0 + 2 * u1_pre - p0).
+  assert (Hfinal: unsigned_last_nbits (r2 - p0) 32 = r0 + 2 * u1 - p0).
   { subst r2.
-    destruct (Z_lt_ge_dec (r1 + u1_pre) 4294967296) as [Hnowrap2 | Hwrap2].
-    - assert (Hr2: unsigned_last_nbits (r1 + u1_pre) 32 = r1 + u1_pre).
+    destruct (Z_lt_ge_dec (r1 + u1) 4294967296) as [Hnowrap2 | Hwrap2].
+    - assert (Hr2: unsigned_last_nbits (r1 + u1) 32 = r1 + u1).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296; lia. }
       rewrite Hr2.
       rewrite Hr1.
-      replace (r0 + u1_pre + u1_pre - p0) with
-        (r0 + 2 * u1_pre - p0) by ring.
+      replace (r0 + u1 + u1 - p0) with
+        (r0 + 2 * u1 - p0) by ring.
       apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296; lia.
-    - assert (Hr2: unsigned_last_nbits (r1 + u1_pre) 32 =
-                   r1 + u1_pre - 4294967296).
+    - assert (Hr2: unsigned_last_nbits (r1 + u1) 32 =
+                   r1 + u1 - 4294967296).
       { apply unsigned_last_nbits_overflow_32. nia. }
       rewrite Hr2.
       rewrite Hr1.
-      replace (r0 + u1_pre + u1_pre - 4294967296 - p0)
-        with ((r0 + 2 * u1_pre - p0) - 4294967296) by ring.
+      replace (r0 + u1 + u1 - 4294967296 - p0)
+        with ((r0 + 2 * u1 - p0) - 4294967296) by ring.
       apply unsigned_last_nbits_underflow_32.
       lia. }
   try rewrite <- PreH15.
@@ -268,18 +268,18 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
-  set (r2 := unsigned_last_nbits (r1 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
+  set (r2 := unsigned_last_nbits (r1 + u1) 32).
   fold r0 in PreH1, PreH2, PreH3.
   fold p0 in PreH1, PreH3.
   fold r1 in PreH1, PreH2.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH10)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH10)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -287,40 +287,40 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hnowrap: r0 + u1_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [lia |].
-    assert (Hr1wrap: r1 = r0 + u1_pre - 4294967296).
+  assert (Hnowrap: r0 + u1 < 4294967296).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [lia |].
+    assert (Hr1wrap: r1 = r0 + u1 - 4294967296).
     { subst r1. apply unsigned_last_nbits_overflow_32. nia. }
     nia. }
-  assert (Hr1: r1 = r0 + u1_pre).
+  assert (Hr1: r1 = r0 + u1).
   { subst r1.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296; nia. }
-  assert (Hcase1: r0 + u1_pre < p0) by nia.
+  assert (Hcase1: r0 + u1 < p0) by nia.
   pose proof (mpn_invert_first_two_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH15 ltac:(lia)
                 Hrem ltac:(nia) Hr0 Hp0 Hcase Hnowrap ltac:(nia) Hcase1)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hfinal: unsigned_last_nbits (r2 - p0) 32 = r0 + 2 * u1_pre - p0).
+  assert (Hfinal: unsigned_last_nbits (r2 - p0) 32 = r0 + 2 * u1 - p0).
   { subst r2.
-    destruct (Z_lt_ge_dec (r1 + u1_pre) 4294967296) as [Hnowrap2 | Hwrap2].
-    - assert (Hr2: unsigned_last_nbits (r1 + u1_pre) 32 = r1 + u1_pre).
+    destruct (Z_lt_ge_dec (r1 + u1) 4294967296) as [Hnowrap2 | Hwrap2].
+    - assert (Hr2: unsigned_last_nbits (r1 + u1) 32 = r1 + u1).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296; lia. }
       rewrite Hr2.
       rewrite Hr1.
-      replace (r0 + u1_pre + u1_pre - p0) with
-        (r0 + 2 * u1_pre - p0) by ring.
+      replace (r0 + u1 + u1 - p0) with
+        (r0 + 2 * u1 - p0) by ring.
       apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296; lia.
-    - assert (Hr2: unsigned_last_nbits (r1 + u1_pre) 32 =
-                   r1 + u1_pre - 4294967296).
+    - assert (Hr2: unsigned_last_nbits (r1 + u1) 32 =
+                   r1 + u1 - 4294967296).
       { apply unsigned_last_nbits_overflow_32. nia. }
       rewrite Hr2.
       rewrite Hr1.
-      replace (r0 + u1_pre + u1_pre - 4294967296 - p0)
-        with ((r0 + 2 * u1_pre - p0) - 4294967296) by ring.
+      replace (r0 + u1 + u1 - 4294967296 - p0)
+        with ((r0 + 2 * u1 - p0) - 4294967296) by ring.
       apply unsigned_last_nbits_underflow_32.
       lia. }
   try rewrite <- PreH15.
@@ -351,17 +351,17 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
   fold r0 in PreH1, PreH2, PreH3.
   fold p0 in PreH1, PreH3.
   fold r1 in PreH1, PreH2.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH10)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH10)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -369,22 +369,22 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hnowrap: r0 + u1_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [lia |].
-    assert (Hr1wrap: r1 = r0 + u1_pre - 4294967296).
+  assert (Hnowrap: r0 + u1 < 4294967296).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [lia |].
+    assert (Hr1wrap: r1 = r0 + u1 - 4294967296).
     { subst r1. apply unsigned_last_nbits_overflow_32. nia. }
     nia. }
-  assert (Hr1: r1 = r0 + u1_pre).
+  assert (Hr1: r1 = r0 + u1).
   { subst r1.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296; nia. }
-  assert (Hcase1: p0 <= r0 + u1_pre) by nia.
+  assert (Hcase1: p0 <= r0 + u1) by nia.
   pose proof (mpn_invert_first_one_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH15 ltac:(lia)
                 Hrem ltac:(nia) Hr0 Hp0 Hcase Hnowrap Hcase1)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hfinal: r1 - p0 = r0 + u1_pre - p0) by nia.
+  assert (Hfinal: r1 - p0 = r0 + u1 - p0) by nia.
   try rewrite <- PreH15.
   try rewrite <- PreH10.
   try rewrite <- PreH8.
@@ -404,17 +404,17 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
   fold r0 in PreH1, PreH2, PreH3.
   fold p0 in PreH1, PreH3.
   fold r1 in PreH1, PreH2.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH10)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH10)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -422,22 +422,22 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hnowrap: r0 + u1_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [lia |].
-    assert (Hr1wrap: r1 = r0 + u1_pre - 4294967296).
+  assert (Hnowrap: r0 + u1 < 4294967296).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [lia |].
+    assert (Hr1wrap: r1 = r0 + u1 - 4294967296).
     { subst r1. apply unsigned_last_nbits_overflow_32. nia. }
     nia. }
-  assert (Hr1: r1 = r0 + u1_pre).
+  assert (Hr1: r1 = r0 + u1).
   { subst r1.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296; nia. }
-  assert (Hcase1: p0 <= r0 + u1_pre) by nia.
+  assert (Hcase1: p0 <= r0 + u1) by nia.
   pose proof (mpn_invert_first_one_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH15 ltac:(lia)
                 Hrem ltac:(nia) Hr0 Hp0 Hcase Hnowrap Hcase1)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hfinal: r1 - p0 = r0 + u1_pre - p0) by nia.
+  assert (Hfinal: r1 - p0 = r0 + u1 - p0) by nia.
   try rewrite <- PreH15.
   try rewrite <- PreH10.
   try rewrite <- PreH8.
@@ -457,17 +457,17 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
   fold r0 in PreH1, PreH2, PreH3.
   fold p0 in PreH1, PreH3.
   fold r1 in PreH1, PreH2.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH10)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH10)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -475,22 +475,22 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hnowrap: r0 + u1_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [lia |].
-    assert (Hr1wrap: r1 = r0 + u1_pre - 4294967296).
+  assert (Hnowrap: r0 + u1 < 4294967296).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [lia |].
+    assert (Hr1wrap: r1 = r0 + u1 - 4294967296).
     { subst r1. apply unsigned_last_nbits_overflow_32. nia. }
     nia. }
-  assert (Hr1: r1 = r0 + u1_pre).
+  assert (Hr1: r1 = r0 + u1).
   { subst r1.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296; nia. }
-  assert (Hcase1: p0 <= r0 + u1_pre) by nia.
+  assert (Hcase1: p0 <= r0 + u1) by nia.
   pose proof (mpn_invert_first_one_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH15 ltac:(lia)
                 Hrem ltac:(nia) Hr0 Hp0 Hcase Hnowrap Hcase1)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hfinal: r1 - p0 = r0 + u1_pre - p0) by nia.
+  assert (Hfinal: r1 - p0 = r0 + u1 - p0) by nia.
   try rewrite <- PreH15.
   try rewrite <- PreH10.
   try rewrite <- PreH8.
@@ -519,17 +519,17 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
   fold r0 in PreH1, PreH2.
   fold p0 in PreH2.
   fold r1 in PreH1.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH9)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH9)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -537,30 +537,30 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hwrap: 4294967296 <= r0 + u1_pre).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [| lia].
-    assert (Hr1_nowrap: r1 = r0 + u1_pre).
+  assert (Hwrap: 4294967296 <= r0 + u1).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [| lia].
+    assert (Hr1_nowrap: r1 = r0 + u1).
     { subst r1.
       apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296; nia. }
     nia. }
   assert (Hrem_eq :
-    4294967295 - u1_pre =
-      qh0 * uh0 + (4294967295 - u1_pre - qh0 * uh0)) by ring.
+    4294967295 - u1 =
+      qh0 * uh0 + (4294967295 - u1 - qh0 * uh0)) by ring.
   pose proof (mpn_invert_first_overflow_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH14 ltac:(lia)
                 Hrem Hrem_eq Hr0 Hp0 Hcase Hwrap)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hr1: unsigned_last_nbits (r0 + u1_pre) 32 =
-               r0 + u1_pre - 4294967296).
+  assert (Hr1: unsigned_last_nbits (r0 + u1) 32 =
+               r0 + u1 - 4294967296).
   { apply unsigned_last_nbits_overflow_32. nia. }
   assert (Hfinal:
-            unsigned_last_nbits (unsigned_last_nbits (r0 + u1_pre) 32 - p0) 32 =
-            r0 + u1_pre - p0).
+            unsigned_last_nbits (unsigned_last_nbits (r0 + u1) 32 - p0) 32 =
+            r0 + u1 - p0).
   { rewrite Hr1.
-    replace (r0 + u1_pre - 4294967296 - p0)
-      with ((r0 + u1_pre - p0) - 4294967296) by ring.
+    replace (r0 + u1 - 4294967296 - p0)
+      with ((r0 + u1 - p0) - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32.
     lia. }
   try rewrite <- PreH14.
@@ -570,7 +570,7 @@ Proof.
   fold r0.
   fold p0.
   fold r1.
-  assert (Hfinal_r1: unsigned_last_nbits (r1 - p0) 32 = r0 + u1_pre - p0).
+  assert (Hfinal_r1: unsigned_last_nbits (r1 - p0) 32 = r0 + u1 - p0).
   { unfold r1. exact Hfinal. }
   rewrite Hfinal_r1.
   exact Heq.
@@ -584,17 +584,17 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
   fold r0 in PreH1, PreH2.
   fold p0 in PreH2.
   fold r1 in PreH1.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH9)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH9)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -602,30 +602,30 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hwrap: 4294967296 <= r0 + u1_pre).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [| lia].
-    assert (Hr1_nowrap: r1 = r0 + u1_pre).
+  assert (Hwrap: 4294967296 <= r0 + u1).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [| lia].
+    assert (Hr1_nowrap: r1 = r0 + u1).
     { subst r1.
       apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296; nia. }
     nia. }
   assert (Hrem_eq :
-    4294967295 - u1_pre =
-      qh0 * uh0 + (4294967295 - u1_pre - qh0 * uh0)) by ring.
+    4294967295 - u1 =
+      qh0 * uh0 + (4294967295 - u1 - qh0 * uh0)) by ring.
   pose proof (mpn_invert_first_overflow_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH14 ltac:(lia)
                 Hrem Hrem_eq Hr0 Hp0 Hcase Hwrap)
     as [Heq [Hrng Hqh_pos]].
-  assert (Hr1: unsigned_last_nbits (r0 + u1_pre) 32 =
-               r0 + u1_pre - 4294967296).
+  assert (Hr1: unsigned_last_nbits (r0 + u1) 32 =
+               r0 + u1 - 4294967296).
   { apply unsigned_last_nbits_overflow_32. nia. }
   assert (Hfinal:
-            unsigned_last_nbits (unsigned_last_nbits (r0 + u1_pre) 32 - p0) 32 =
-            r0 + u1_pre - p0).
+            unsigned_last_nbits (unsigned_last_nbits (r0 + u1) 32 - p0) 32 =
+            r0 + u1 - p0).
   { rewrite Hr1.
-    replace (r0 + u1_pre - 4294967296 - p0)
-      with ((r0 + u1_pre - p0) - 4294967296) by ring.
+    replace (r0 + u1 - 4294967296 - p0)
+      with ((r0 + u1 - p0) - 4294967296) by ring.
     apply unsigned_last_nbits_underflow_32.
     lia. }
   try rewrite <- PreH14.
@@ -635,7 +635,7 @@ Proof.
   fold r0.
   fold p0.
   fold r1.
-  assert (Hfinal_r1: unsigned_last_nbits (r1 - p0) 32 = r0 + u1_pre - p0).
+  assert (Hfinal_r1: unsigned_last_nbits (r1 - p0) 32 = r0 + u1 - p0).
   { unfold r1. exact Hfinal. }
   try rewrite Hfinal_r1.
   lia.
@@ -655,8 +655,8 @@ Proof.
           (unsigned_last_nbits
              (Z.shiftl
                 (unsigned_last_nbits
-                   (unsigned_last_nbits (Z.lnot u1_pre) 32 -
-                    qh0 * uh0) 32) 16) 32) 65535 + u1_pre) 32 -
+                   (unsigned_last_nbits (Z.lnot u1) 32 -
+                    qh0 * uh0) 32) 16) 32) 65535 + u1) 32 -
      qh0 * ul0) 32 ltac:(lia)) as Hrange.
   lia.
 Qed.
@@ -669,17 +669,17 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
-  set (r1 := unsigned_last_nbits (r0 + u1_pre) 32).
+  set (r1 := unsigned_last_nbits (r0 + u1) 32).
   fold r0 in PreH1, PreH2.
   fold p0 in PreH2.
   fold r1 in PreH1.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH9)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH9)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -687,18 +687,18 @@ Proof.
       change (2 ^ 32) with 4294967296; nia. }
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: r0 < p0) by lia.
-  assert (Hwrap: 4294967296 <= r0 + u1_pre).
-  { destruct (Z_lt_ge_dec (r0 + u1_pre) 4294967296) as [Hnowrap | Hwrap]; [| lia].
-    assert (Hr1_nowrap: r1 = r0 + u1_pre).
+  assert (Hwrap: 4294967296 <= r0 + u1).
+  { destruct (Z_lt_ge_dec (r0 + u1) 4294967296) as [Hnowrap | Hwrap]; [| lia].
+    assert (Hr1_nowrap: r1 = r0 + u1).
     { subst r1.
       apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296; nia. }
     nia. }
   assert (Hrem_eq :
-    4294967295 - u1_pre =
-      qh0 * uh0 + (4294967295 - u1_pre - qh0 * uh0)) by ring.
+    4294967295 - u1 =
+      qh0 * uh0 + (4294967295 - u1 - qh0 * uh0)) by ring.
   pose proof (mpn_invert_first_overflow_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH14 ltac:(lia)
                 Hrem Hrem_eq Hr0 Hp0 Hcase Hwrap)
     as [Heq [Hrng Hqh_pos]].
@@ -730,15 +730,15 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
   fold r0 in PreH1.
   fold p0 in PreH1.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH8)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH8)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -747,10 +747,10 @@ Proof.
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: p0 <= r0) by lia.
   assert (Hrem_eq :
-    4294967295 - u1_pre =
-      qh0 * uh0 + (4294967295 - u1_pre - qh0 * uh0)) by ring.
+    4294967295 - u1 =
+      qh0 * uh0 + (4294967295 - u1 - qh0 * uh0)) by ring.
   pose proof (mpn_invert_first_no_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH13 ltac:(lia)
                 Hrem Hrem_eq Hr0 Hp0 Hcase)
     as [Heq Hrng].
@@ -772,15 +772,15 @@ Proof.
       (unsigned_last_nbits
          (Z.shiftl
             (unsigned_last_nbits
-               (unsigned_last_nbits (Z.lnot u1_pre) 32 -
+               (unsigned_last_nbits (Z.lnot u1) 32 -
                 qh0 * uh0) 32) 16) 32) 65535).
   set (p0 := qh0 * ul0).
   fold r0 in PreH1.
   fold p0 in PreH1.
-  assert (Hu: 0 <= u1_pre < 4294967296) by (subst u1_pre; nia).
-  pose proof (mpn_invert_qh_rem_bounds u1_pre uh0 qh0 Hu ltac:(lia) PreH8)
+  assert (Hu: 0 <= u1 < 4294967296) by (subst u1; nia).
+  pose proof (mpn_invert_qh_rem_bounds u1 uh0 qh0 Hu ltac:(lia) PreH8)
     as [Hle Hrem].
-  assert (Hr0: r0 = (4294967295 - u1_pre - qh0 * uh0) * 65536 + 65535).
+  assert (Hr0: r0 = (4294967295 - u1 - qh0 * uh0) * 65536 + 65535).
   { subst r0.
     replace (qh0 * uh0) with (unsigned_last_nbits (qh0 * uh0) 32) at 1.
     - apply mpn_invert_rinit_simpl; lia.
@@ -789,10 +789,10 @@ Proof.
   assert (Hp0: p0 = qh0 * ul0) by reflexivity.
   assert (Hcase: p0 <= r0) by lia.
   assert (Hrem_eq :
-    4294967295 - u1_pre =
-      qh0 * uh0 + (4294967295 - u1_pre - qh0 * uh0)) by ring.
+    4294967295 - u1 =
+      qh0 * uh0 + (4294967295 - u1 - qh0 * uh0)) by ring.
   pose proof (mpn_invert_first_no_adjust_simpl
-                u1_pre ul0 uh0 qh0 (4294967295 - u1_pre - qh0 * uh0)
+                u1 ul0 uh0 qh0 (4294967295 - u1 - qh0 * uh0)
                 r0 p0 ltac:(lia) ltac:(lia) PreH13 ltac:(lia)
                 Hrem Hrem_eq Hr0 Hp0 Hcase)
     as [Heq Hrng].
@@ -818,9 +818,9 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_4_split_goal_1 :
   mpn_invert_3by2_entail_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (mpn_invert_second_p_bounds u1_pre qh0 rhalf
+  pose proof (mpn_invert_second_p_bounds u1 qh0 rhalf
                 ltac:(lia) ltac:(lia) PreH9) as Hp.
-  rewrite (mpn_invert_second_p_unsigned u1_pre qh0 rhalf
+  rewrite (mpn_invert_second_p_unsigned u1 qh0 rhalf
              ltac:(lia) ltac:(lia) PreH9).
   apply mpn_invert_second_ql_unsigned.
   exact Hp.
@@ -830,7 +830,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_4_split_goal_2 :
   mpn_invert_3by2_entail_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  apply (mpn_invert_second_p_unsigned u1_pre qh0 rhalf);
+  apply (mpn_invert_second_p_unsigned u1 qh0 rhalf);
     lia || exact PreH9.
 Qed.
 
@@ -838,9 +838,9 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_4_split_goal_3 :
   mpn_invert_3by2_entail_wit_4_split_goal_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (mpn_invert_second_p_bounds u1_pre qh0 rhalf
+  pose proof (mpn_invert_second_p_bounds u1 qh0 rhalf
                 ltac:(lia) ltac:(lia) PreH9) as Hp.
-  pose proof (mpn_invert_second_p_unsigned u1_pre qh0 rhalf
+  pose proof (mpn_invert_second_p_unsigned u1 qh0 rhalf
                 ltac:(lia) ltac:(lia) PreH9) as Hp_eq.
   rewrite Hp_eq.
   rewrite (mpn_invert_second_ql_unsigned
@@ -903,12 +903,12 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
   pose proof (mpn_invert_second_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) PreH15 PreH16 eq_refl PreH1)
     as (Hmq & Hrng & Heqv & Hql_ge1).
@@ -930,12 +930,12 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
   pose proof (mpn_invert_second_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) PreH15 PreH16 eq_refl PreH1)
     as (Hmq & Hrng & Heqv & Hql_ge1).
@@ -952,12 +952,12 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
   pose proof (mpn_invert_second_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) PreH15 PreH16 eq_refl PreH1)
     as (Hmq & Hrng & Heqv & Hql_ge1).
@@ -974,12 +974,12 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
   pose proof (mpn_invert_second_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) PreH15 PreH16 eq_refl PreH1)
     as (Hmq & Hrng & Heqv & Hql_ge1).
@@ -1001,12 +1001,12 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
   pose proof (mpn_invert_second_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) ltac:(lia) PreH10
     ltac:(lia) ltac:(lia) PreH15 PreH16 eq_refl PreH1)
     as (Hmq & Hrng & Heqv & Hql_ge1).
@@ -1074,9 +1074,9 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   pose proof (mpn_invert_second_no_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) PreH10 ltac:(lia) ltac:(lia)
     PreH15 PreH16 eq_refl PreH1) as [Hmq [Hrng Heqv]].
   change UINT_MOD with 4294967296.
@@ -1093,9 +1093,9 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   pose proof (mpn_invert_second_no_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) PreH10 ltac:(lia) ltac:(lia)
     PreH15 PreH16 eq_refl PreH1) as [Hmq [Hrng Heqv]].
   rewrite <- PreH16.
@@ -1111,9 +1111,9 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   pose proof (mpn_invert_second_no_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) PreH10 ltac:(lia) ltac:(lia)
     PreH15 PreH16 eq_refl PreH1) as [Hmq [Hrng Heqv]].
   rewrite <- PreH16.
@@ -1129,9 +1129,9 @@ Proof.
     unsigned_last_nbits
       (unsigned_last_nbits
          (unsigned_last_nbits (Z.shiftl rhalf 16) 32 + 65535) 32 -
-       unsigned_last_nbits (ql0 * u1_pre) 32) 32) in *.
+       unsigned_last_nbits (ql0 * u1) 32) 32) in *.
   pose proof (mpn_invert_second_no_adjust_simpl
-    u1_pre qh0 rhalf p0 ql0 rout
+    u1 qh0 rhalf p0 ql0 rout
     ltac:(lia) ltac:(lia) PreH10 ltac:(lia) ltac:(lia)
     PreH15 PreH16 eq_refl PreH1) as [Hmq [Hrng Heqv]].
   change UINT_MAX with 4294967295.
@@ -1214,7 +1214,7 @@ Proof.
       subst mpre.
       assert (Hlower:
         4294967296 ^ 2 <=
-        ((4294967295 + 4294967296) * u1_pre + rpre)).
+        ((4294967295 + 4294967296) * u1 + rpre)).
       { lia. }
       lia. }
   assert (Hm_next:
@@ -1256,29 +1256,29 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_1_split_goal_1 :
   mpn_invert_3by2_entail_wit_8_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hu_pos: 0 < u1_pre) by lia.
-  assert (Hu_bound: u1_pre < 4294967296).
+  assert (Hu_pos: 0 < u1) by lia.
+  assert (Hu_bound: u1 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH5; lia. }
-  assert (Hu0_bound: 0 < u0_pre < 4294967296).
+  assert (Hu0_bound: 0 < u0 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH7; lia. }
   assert (Hr_bound: 0 <= r0 < 4294967296) by lia.
   rewrite (unsigned_lnot_32 r0 Hr_bound) in *.
   set (a := 4294967295 - r0) in *.
-  set (s := unsigned_last_nbits (a + u0_pre) 32) in *.
+  set (s := unsigned_last_nbits (a + u0) 32) in *.
   assert (Hs_range: 0 <= s < 4294967296).
   { subst s. apply unsigned_Lastnbits_range. lia. }
   assert (Ha_range: 0 <= a < 4294967296) by (subst a; lia).
-  assert (Hs_eq: s = a + u0_pre - 4294967296).
+  assert (Hs_eq: s = a + u0 - 4294967296).
   { subst s.
-    destruct (Z_lt_ge_dec (a + u0_pre) 4294967296) as [Hno|Hov].
-    - assert (unsigned_last_nbits (a + u0_pre) 32 = a + u0_pre).
+    destruct (Z_lt_ge_dec (a + u0) 4294967296) as [Hno|Hov].
+    - assert (unsigned_last_nbits (a + u0) 32 = a + u0).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296.
         lia. }
       lia.
     - apply unsigned_last_nbits_overflow_32.
       lia. }
-  assert (Hu_half: 2147483648 <= u1_pre).
+  assert (Hu_half: 2147483648 <= u1).
   { change UINT_MOD with 4294967296 in PreH13.
     change (4294967296 ÷ 2) with 2147483648 in PreH13.
     lia. }
@@ -1288,12 +1288,12 @@ Proof.
     change (4294967296 ^ 2) with 18446744073709551616 in PreH12.
     nia. }
   assert (Hs_sub2:
-            unsigned_last_nbits ((s - u1_pre) - u1_pre) 32 =
-            s - 2 * u1_pre + 4294967296).
+            unsigned_last_nbits ((s - u1) - u1) 32 =
+            s - 2 * u1 + 4294967296).
   { pose proof (unsigned_last_nbits_underflow_32
-                  (s - 2 * u1_pre + 4294967296) ltac:(lia)) as Hunder.
-    replace (s - 2 * u1_pre + 4294967296 - 4294967296) with
-      ((s - u1_pre) - u1_pre) in Hunder by ring.
+                  (s - 2 * u1 + 4294967296) ltac:(lia)) as Hunder.
+    replace (s - 2 * u1 + 4294967296 - 4294967296) with
+      ((s - u1) - u1) in Hunder by ring.
     exact Hunder. }
   rewrite Hs_sub2;
   subst s a;
@@ -1306,29 +1306,29 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_1_split_goal_2 :
   mpn_invert_3by2_entail_wit_8_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hu_pos: 0 < u1_pre) by lia.
-  assert (Hu_bound: u1_pre < 4294967296).
+  assert (Hu_pos: 0 < u1) by lia.
+  assert (Hu_bound: u1 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH5; lia. }
-  assert (Hu0_bound: 0 < u0_pre < 4294967296).
+  assert (Hu0_bound: 0 < u0 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH7; lia. }
   assert (Hr_bound: 0 <= r0 < 4294967296) by lia.
   rewrite (unsigned_lnot_32 r0 Hr_bound) in *.
   set (a := 4294967295 - r0) in *.
-  set (s := unsigned_last_nbits (a + u0_pre) 32) in *.
+  set (s := unsigned_last_nbits (a + u0) 32) in *.
   assert (Hs_range: 0 <= s < 4294967296).
   { subst s. apply unsigned_Lastnbits_range. lia. }
   assert (Ha_range: 0 <= a < 4294967296) by (subst a; lia).
-  assert (Hs_eq: s = a + u0_pre - 4294967296).
+  assert (Hs_eq: s = a + u0 - 4294967296).
   { subst s.
-    destruct (Z_lt_ge_dec (a + u0_pre) 4294967296) as [Hno|Hov].
-    - assert (unsigned_last_nbits (a + u0_pre) 32 = a + u0_pre).
+    destruct (Z_lt_ge_dec (a + u0) 4294967296) as [Hno|Hov].
+    - assert (unsigned_last_nbits (a + u0) 32 = a + u0).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296.
         lia. }
       lia.
     - apply unsigned_last_nbits_overflow_32.
       lia. }
-  assert (Hu_half: 2147483648 <= u1_pre).
+  assert (Hu_half: 2147483648 <= u1).
   { change UINT_MOD with 4294967296 in PreH13.
     change (4294967296 ÷ 2) with 2147483648 in PreH13.
     lia. }
@@ -1350,12 +1350,12 @@ Proof.
     change (2 ^ 32) with 4294967296.
     lia. }
   assert (Hs_sub2:
-            unsigned_last_nbits ((s - u1_pre) - u1_pre) 32 =
-            s - 2 * u1_pre + 4294967296).
+            unsigned_last_nbits ((s - u1) - u1) 32 =
+            s - 2 * u1 + 4294967296).
   { pose proof (unsigned_last_nbits_underflow_32
-                  (s - 2 * u1_pre + 4294967296) ltac:(lia)) as Hunder.
-    replace (s - 2 * u1_pre + 4294967296 - 4294967296) with
-      ((s - u1_pre) - u1_pre) in Hunder by ring.
+                  (s - 2 * u1 + 4294967296) ltac:(lia)) as Hunder.
+    replace (s - 2 * u1 + 4294967296 - 4294967296) with
+      ((s - u1) - u1) in Hunder by ring.
     exact Hunder. }
   rewrite Hm_dec2;
   rewrite Hs_sub2;
@@ -1371,8 +1371,8 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (unsigned_Lastnbits_range
     ((unsigned_last_nbits
-        (unsigned_last_nbits (Z.lnot r0) 32 + u0_pre) 32 - u1_pre) -
-     u1_pre) 32 ltac:(lia)) as Hrange.
+        (unsigned_last_nbits (Z.lnot r0) 32 + u0) 32 - u1) -
+     u1) 32 ltac:(lia)) as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
   lia.
@@ -1384,8 +1384,8 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (unsigned_Lastnbits_range
     ((unsigned_last_nbits
-        (unsigned_last_nbits (Z.lnot r0) 32 + u0_pre) 32 - u1_pre) -
-     u1_pre) 32 ltac:(lia)) as Hrange.
+        (unsigned_last_nbits (Z.lnot r0) 32 + u0) 32 - u1) -
+     u1) 32 ltac:(lia)) as Hrange.
   lia.
 Qed.
 
@@ -1425,22 +1425,22 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_2_split_goal_1 :
   mpn_invert_3by2_entail_wit_8_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hu_pos: 0 < u1_pre) by lia.
-  assert (Hu_bound: u1_pre < 4294967296)
+  assert (Hu_pos: 0 < u1) by lia.
+  assert (Hu_bound: u1 < 4294967296)
     by (change UINT_MAX with 4294967295 in PreH5; lia).
-  assert (Hu0_bound: 0 < u0_pre < 4294967296)
+  assert (Hu0_bound: 0 < u0 < 4294967296)
     by (change UINT_MAX with 4294967295 in PreH7; lia).
   assert (Hr_bound: 0 <= r0 < 4294967296) by lia.
   rewrite (unsigned_lnot_32 r0 Hr_bound) in *.
   set (a := 4294967295 - r0) in *.
-  set (s := unsigned_last_nbits (a + u0_pre) 32) in *.
+  set (s := unsigned_last_nbits (a + u0) 32) in *.
   assert (Hs_range: 0 <= s < 4294967296).
   { subst s. apply unsigned_Lastnbits_range. lia. }
   assert (Ha_range: 0 <= a < 4294967296) by (subst a; lia).
-  assert (Hs_eq: s = a + u0_pre - 4294967296).
+  assert (Hs_eq: s = a + u0 - 4294967296).
   { subst s.
-    destruct (Z_lt_ge_dec (a + u0_pre) 4294967296) as [Hno|Hov].
-    - assert (unsigned_last_nbits (a + u0_pre) 32 = a + u0_pre).
+    destruct (Z_lt_ge_dec (a + u0) 4294967296) as [Hno|Hov].
+    - assert (unsigned_last_nbits (a + u0) 32 = a + u0).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296.
         lia. }
@@ -1451,12 +1451,12 @@ Proof.
   { change UINT_MOD with 4294967296 in PreH12.
     change (4294967296 ^ 2) with 18446744073709551616 in PreH12.
     nia. }
-  assert (Hs_sub: unsigned_last_nbits (s - u1_pre) 32 =
-                   s - u1_pre + 4294967296).
+  assert (Hs_sub: unsigned_last_nbits (s - u1) 32 =
+                   s - u1 + 4294967296).
   { pose proof (unsigned_last_nbits_underflow_32
-                  (s - u1_pre + 4294967296) ltac:(lia)) as Hunder.
-    replace (s - u1_pre + 4294967296 - 4294967296) with
-      (s - u1_pre) in Hunder by ring.
+                  (s - u1 + 4294967296) ltac:(lia)) as Hunder.
+    replace (s - u1 + 4294967296 - 4294967296) with
+      (s - u1) in Hunder by ring.
     exact Hunder. }
   rewrite Hs_sub;
   subst s a;
@@ -1469,22 +1469,22 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_2_split_goal_2 :
   mpn_invert_3by2_entail_wit_8_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hu_pos: 0 < u1_pre) by lia.
-  assert (Hu_bound: u1_pre < 4294967296)
+  assert (Hu_pos: 0 < u1) by lia.
+  assert (Hu_bound: u1 < 4294967296)
     by (change UINT_MAX with 4294967295 in PreH5; lia).
-  assert (Hu0_bound: 0 < u0_pre < 4294967296)
+  assert (Hu0_bound: 0 < u0 < 4294967296)
     by (change UINT_MAX with 4294967295 in PreH7; lia).
   assert (Hr_bound: 0 <= r0 < 4294967296) by lia.
   rewrite (unsigned_lnot_32 r0 Hr_bound) in *.
   set (a := 4294967295 - r0) in *.
-  set (s := unsigned_last_nbits (a + u0_pre) 32) in *.
+  set (s := unsigned_last_nbits (a + u0) 32) in *.
   assert (Hs_range: 0 <= s < 4294967296).
   { subst s. apply unsigned_Lastnbits_range. lia. }
   assert (Ha_range: 0 <= a < 4294967296) by (subst a; lia).
-  assert (Hs_eq: s = a + u0_pre - 4294967296).
+  assert (Hs_eq: s = a + u0 - 4294967296).
   { subst s.
-    destruct (Z_lt_ge_dec (a + u0_pre) 4294967296) as [Hno|Hov].
-    - assert (unsigned_last_nbits (a + u0_pre) 32 = a + u0_pre).
+    destruct (Z_lt_ge_dec (a + u0) 4294967296) as [Hno|Hov].
+    - assert (unsigned_last_nbits (a + u0) 32 = a + u0).
       { apply unsigned_last_nbits_eq.
         change (2 ^ 32) with 4294967296.
         lia. }
@@ -1499,11 +1499,11 @@ Proof.
   { apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
-  assert (Hs_sub: unsigned_last_nbits (s - u1_pre) 32 = s - u1_pre + 4294967296).
+  assert (Hs_sub: unsigned_last_nbits (s - u1) 32 = s - u1 + 4294967296).
   { pose proof (unsigned_last_nbits_underflow_32
-                  (s - u1_pre + 4294967296) ltac:(lia)) as Hunder.
-    replace (s - u1_pre + 4294967296 - 4294967296) with
-      (s - u1_pre) in Hunder by ring.
+                  (s - u1 + 4294967296) ltac:(lia)) as Hunder.
+    replace (s - u1 + 4294967296 - 4294967296) with
+      (s - u1) in Hunder by ring.
     exact Hunder. }
   rewrite Hm_dec;
   rewrite Hs_sub;
@@ -1519,7 +1519,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (unsigned_Lastnbits_range
     (unsigned_last_nbits
-       (unsigned_last_nbits (Z.lnot r0) 32 + u0_pre) 32 - u1_pre)
+       (unsigned_last_nbits (Z.lnot r0) 32 + u0) 32 - u1)
     32 ltac:(lia)) as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -1532,7 +1532,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (unsigned_Lastnbits_range
     (unsigned_last_nbits
-       (unsigned_last_nbits (Z.lnot r0) 32 + u0_pre) 32 - u1_pre)
+       (unsigned_last_nbits (Z.lnot r0) 32 + u0) 32 - u1)
     32 ltac:(lia)) as Hrange.
   lia.
 Qed.
@@ -1571,27 +1571,27 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_3_split_goal_1 :
   mpn_invert_3by2_entail_wit_8_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hu_pos: 0 < u1_pre) by lia.
-  assert (Hu_bound: u1_pre < 4294967296).
+  assert (Hu_pos: 0 < u1) by lia.
+  assert (Hu_bound: u1 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH4; lia. }
-  assert (Hu0_bound: 0 < u0_pre < 4294967296).
+  assert (Hu0_bound: 0 < u0 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH6; lia. }
   assert (Hr_bound: 0 <= r0 < 4294967296) by lia.
   rewrite (unsigned_lnot_32 r0 Hr_bound) in *.
   set (a := 4294967295 - r0) in *.
-  set (s := unsigned_last_nbits (a + u0_pre) 32) in *.
+  set (s := unsigned_last_nbits (a + u0) 32) in *.
   assert (Hs_range: 0 <= s < 4294967296).
   { subst s. apply unsigned_Lastnbits_range. lia. }
   assert (Ha_range: 0 <= a < 4294967296) by (subst a; lia).
-  assert (Hs_eq: s = a + u0_pre).
+  assert (Hs_eq: s = a + u0).
   { subst s.
-    destruct (Z_lt_ge_dec (a + u0_pre) 4294967296) as [Hno|Hov].
+    destruct (Z_lt_ge_dec (a + u0) 4294967296) as [Hno|Hov].
     - apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296.
       lia.
-    - assert (Hover: unsigned_last_nbits (a + u0_pre) 32 = a + u0_pre - 4294967296).
+    - assert (Hover: unsigned_last_nbits (a + u0) 32 = a + u0 - 4294967296).
       { apply unsigned_last_nbits_overflow_32. lia. }
-      assert (unsigned_last_nbits (a + u0_pre) 32 < u0_pre) by lia.
+      assert (unsigned_last_nbits (a + u0) 32 < u0) by lia.
       lia. }
   rewrite Hs_eq;
   subst s;
@@ -1605,28 +1605,28 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_3_split_goal_2 :
   mpn_invert_3by2_entail_wit_8_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hu_pos: 0 < u1_pre) by lia.
-  assert (Hu_bound: u1_pre < 4294967296).
+  assert (Hu_pos: 0 < u1) by lia.
+  assert (Hu_bound: u1 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH4; lia. }
-  assert (Hu0_bound: 0 < u0_pre < 4294967296).
+  assert (Hu0_bound: 0 < u0 < 4294967296).
   { change UINT_MAX with 4294967295 in PreH6; lia. }
   assert (Hr_bound: 0 <= r0 < 4294967296) by lia.
   rewrite (unsigned_lnot_32 r0 Hr_bound) in *.
   set (a := 4294967295 - r0) in *.
-  set (s := unsigned_last_nbits (a + u0_pre) 32) in *.
+  set (s := unsigned_last_nbits (a + u0) 32) in *.
   assert (Hs_range: 0 <= s < 4294967296).
   { subst s. apply unsigned_Lastnbits_range. lia. }
   assert (Ha_range: 0 <= a < 4294967296) by (subst a; lia).
-  assert (Hs_eq: s = a + u0_pre).
+  assert (Hs_eq: s = a + u0).
   { subst s.
-    destruct (Z_lt_ge_dec (a + u0_pre) 4294967296) as [Hno|Hov].
+    destruct (Z_lt_ge_dec (a + u0) 4294967296) as [Hno|Hov].
     - apply unsigned_last_nbits_eq.
       change (2 ^ 32) with 4294967296.
       lia.
-    - assert (Hover: unsigned_last_nbits (a + u0_pre) 32 =
-                      a + u0_pre - 4294967296).
+    - assert (Hover: unsigned_last_nbits (a + u0) 32 =
+                      a + u0 - 4294967296).
       { apply unsigned_last_nbits_overflow_32. lia. }
-      assert (unsigned_last_nbits (a + u0_pre) 32 < u0_pre) by lia.
+      assert (unsigned_last_nbits (a + u0) 32 < u0) by lia.
       lia. }
   rewrite Hs_eq;
   subst s;
@@ -1641,7 +1641,7 @@ Lemma proof_of_mpn_invert_3by2_entail_wit_8_3_split_goal_3 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (unsigned_Lastnbits_range
-    (unsigned_last_nbits (Z.lnot r0) 32 + u0_pre) 32 ltac:(lia))
+    (unsigned_last_nbits (Z.lnot r0) 32 + u0) 32 ltac:(lia))
     as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -1683,7 +1683,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 0 0)) with 0.
   pose proof (mpn_invert_final_carry_one_lt
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -1723,7 +1723,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 0 0)) with 0.
   pose proof (mpn_invert_final_carry_one_lt
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -1802,7 +1802,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 0 1)) with 0.
   pose proof (mpn_invert_final_carry_one_lt
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -1842,7 +1842,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 0 1)) with 0.
   pose proof (mpn_invert_final_carry_one_lt
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -1921,7 +1921,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 1 0)) with 0.
   pose proof (mpn_invert_final_carry_one_eq
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -1961,7 +1961,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 1 0)) with 0.
   pose proof (mpn_invert_final_carry_one_eq
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2031,7 +2031,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 1 1)) with 1.
   pose proof (mpn_invert_final_carry_two
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2079,7 +2079,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 0 (Z.land 1 1)) with 1.
   pose proof (mpn_invert_final_carry_two
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2159,7 +2159,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 1 (Z.land 0 0)) with 1.
   pose proof (mpn_invert_final_carry_two
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2207,7 +2207,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 1 (Z.land 0 0)) with 1.
   pose proof (mpn_invert_final_carry_two
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2287,7 +2287,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 1 (Z.land 0 1)) with 1.
   pose proof (mpn_invert_final_carry_two
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2335,7 +2335,7 @@ Proof.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   change (Z.lor 1 (Z.land 0 1)) with 1.
   pose proof (mpn_invert_final_carry_two
-    u0_pre u1_pre m1 r1 tlv thv r2
+    u0 u1 m1 r1 tlv thv r2
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     PreH18 PreH19 PreH20 Hr2_eq Hr2_range
@@ -2412,7 +2412,7 @@ Proof.
   change (4294967296 ^ 2) with 18446744073709551616 in *.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   pose proof (mpn_invert_final_no_carry
-    u0_pre u1_pre m1 r1 tlv thv
+    u0 u1 m1 r1 tlv thv
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia)
     PreH15 PreH16 PreH17 Hrth_no_wrap) as [Hle Hlt].
@@ -2438,7 +2438,7 @@ Proof.
   change (4294967296 ^ 2) with 18446744073709551616 in *.
   change (4294967296 ^ 3) with 79228162514264337593543950336 in *.
   pose proof (mpn_invert_final_no_carry
-    u0_pre u1_pre m1 r1 tlv thv
+    u0 u1 m1 r1 tlv thv
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
     ltac:(lia) ltac:(lia) ltac:(lia)
     PreH15 PreH16 PreH17 Hrth_no_wrap) as [Hle Hlt].

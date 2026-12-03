@@ -77,7 +77,7 @@ Lemma proof_of_mpn_common_scan_entail_wit_2_1_split_goal_1 : mpn_common_scan_ent
 Proof.
   unfold mpn_common_scan_entail_wit_2_1_split_goal_1.
   intros.
-  replace ((i_pre + 1) - 1) with i_pre by lia.
+  replace ((i + 1) - 1) with i by lia.
   rewrite <- PreH1.
   exact PreH7.
 Qed.
@@ -127,7 +127,7 @@ Qed.
 Lemma proof_of_mpn_common_scan_entail_wit_2_2_split_goal_1 : mpn_common_scan_entail_wit_2_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  replace ((i + 1) - 1) with i by lia.
+  replace ((i_2 + 1) - 1) with i_2 by lia.
   rewrite <- PreH1.
   exact PreH7.
 Qed.
@@ -190,14 +190,14 @@ Proof.
   destruct PreH12 as
       [Hux [Hlimb_bound [Hi_prev [Hpos_bound Hscan]]]].
   pose proof
-    (list_within_bound_Znth_bound UINT_MOD l_found i ltac:(lia) PreH10)
+    (list_within_bound_Znth_bound UINT_MOD l i_2 ltac:(lia) PreH10)
     as Hnth.
-  assert (Hnth_uint : 0 <= Znth i l_found 0 <= 4294967295).
+  assert (Hnth_uint : 0 <= Znth i_2 l 0 <= 4294967295).
   {
     unfold UINT_MOD in Hnth.
     lia.
   }
-  assert (Hxor : 0 <= Z.lxor ux_pre (Znth i l_found 0) <= 4294967295).
+  assert (Hxor : 0 <= Z.lxor ux (Znth i_2 l 0) <= 4294967295).
   {
     assert (Hux_copy := Hux).
     destruct Hux_copy as [Hux_zero | Hux_max].
@@ -216,7 +216,7 @@ Proof.
     split; [exact Hxor |].
     split; [lia |].
     split; [exact Hpos_bound |].
-    destruct (Z.eq_dec i pos_found) as [Hi_eq | Hi_neq].
+    destruct (Z.eq_dec i_2 pos) as [Hi_eq | Hi_neq].
     + left.
       split; [symmetry; exact Hi_eq |].
       unfold gmp_scan_limb in Hpos_nonzero.
@@ -240,8 +240,8 @@ Qed.
 Lemma proof_of_mpn_common_scan_entail_wit_3 : mpn_common_scan_entail_wit_3.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_common_scan_entail_wit_3_split_goal_1.
-  Goal_apply proof_of_mpn_common_scan_entail_wit_3_split_goal_2.
+  - Goal_apply proof_of_mpn_common_scan_entail_wit_3_split_goal_1.
+  - Goal_apply proof_of_mpn_common_scan_entail_wit_3_split_goal_2.
 Qed.
 
 (* These split goals no longer exist in the generated goal interface.
@@ -262,51 +262,29 @@ Proof.
 Qed.
 *)
 
-Lemma proof_of_mpn_common_scan_entail_wit_5_1 : mpn_common_scan_entail_wit_5_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists odd_2.
-  split_pure_spatial.
-  - repeat cancel.
-  - split_pures; dump_pre_spatial;
-      try solve [ rewrite <- PreH5; assumption | assumption | reflexivity | lia ].
-Qed.
-
-Lemma proof_of_mpn_common_scan_entail_wit_5_2 : mpn_common_scan_entail_wit_5_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Right.
-  Exists i_2 limb_2 odd_2.
-  split_pure_spatial.
-  - cancel ((( &( "limb" ) )) # UInt |-> limb_2).
-    cancel ((( &( "i" ) )) # Int |-> i_2).
-    cancel.
-  - LLM_pre_process ltac:(int_auto).
-Qed.
-
 Lemma proof_of_mpn_common_scan_return_wit_1_split_goal_1 : mpn_common_scan_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof PreH10 as Htarget_bounds.
   unfold mpn_common_scan_target in Htarget_bounds.
   destruct Htarget_bounds as [_ [_ [Hi_bounds [Hpos_bound _]]]].
-  assert (Hi64 : 0 <= i_pre < 2 ^ 64).
+  assert (Hi64 : 0 <= i < 2 ^ 64).
   { change (2 ^ 64) with 18446744073709551616. lia. }
-  rewrite (unsigned_last_nbits_eq i_pre 64 Hi64).
-  assert (Hmul64 : 0 <= i_pre * 32 < 2 ^ 64).
+  rewrite (unsigned_last_nbits_eq i 64 Hi64).
+  assert (Hmul64 : 0 <= i * 32 < 2 ^ 64).
   { change (2 ^ 64) with 18446744073709551616. lia. }
-  rewrite (unsigned_last_nbits_eq (i_pre * 32) 64 Hmul64).
-  assert (Hsum64 : 0 <= i_pre * 32 + cnt < 2 ^ 64).
+  rewrite (unsigned_last_nbits_eq (i * 32) 64 Hmul64).
+  assert (Hsum64 : 0 <= i * 32 + cnt < 2 ^ 64).
   { change (2 ^ 64) with 18446744073709551616. lia. }
-  rewrite (unsigned_last_nbits_eq (i_pre * 32 + cnt) 64 Hsum64).
+  rewrite (unsigned_last_nbits_eq (i * 32 + cnt) 64 Hsum64).
   unfold mpn_common_scan_result.
   split; [exact PreH10|].
   pose proof PreH11 as Hscan.
   unfold mpn_common_scan_target in Hscan.
   destruct Hscan as [_ [_ [_ [_ Hscan_case]]]].
   assert (Hpow_pos : 0 < 2 ^ cnt) by (apply Z.pow_pos_nonneg; lia).
-  assert (Hlimb_pos : 0 < limb_pre) by (rewrite PreH5; nia).
-  assert (Hpos_i : pos_found = i_pre).
+  assert (Hlimb_pos : 0 < limb) by (rewrite PreH5; nia).
+  assert (Hpos_i : pos = i).
   {
     destruct Hscan_case as [[Hpos_i _] | [_ [Hlimb_zero _]]].
     - exact Hpos_i.
@@ -334,23 +312,23 @@ Proof.
   pose proof PreH11 as Htarget_bounds.
   unfold mpn_common_scan_target in Htarget_bounds.
   destruct Htarget_bounds as [_ [_ [Hi_bounds [Hpos_bound _]]]].
-  assert (Hi64 : 0 <= i < 2 ^ 64).
+  assert (Hi64 : 0 <= i_2 < 2 ^ 64).
   { change (2 ^ 64) with 18446744073709551616. lia. }
-  rewrite (unsigned_last_nbits_eq i 64 Hi64).
-  assert (Hmul64 : 0 <= i * 32 < 2 ^ 64).
+  rewrite (unsigned_last_nbits_eq i_2 64 Hi64).
+  assert (Hmul64 : 0 <= i_2 * 32 < 2 ^ 64).
   { change (2 ^ 64) with 18446744073709551616. lia. }
-  rewrite (unsigned_last_nbits_eq (i * 32) 64 Hmul64).
-  assert (Hsum64 : 0 <= i * 32 + cnt < 2 ^ 64).
+  rewrite (unsigned_last_nbits_eq (i_2 * 32) 64 Hmul64).
+  assert (Hsum64 : 0 <= i_2 * 32 + cnt < 2 ^ 64).
   { change (2 ^ 64) with 18446744073709551616. lia. }
-  rewrite (unsigned_last_nbits_eq (i * 32 + cnt) 64 Hsum64).
+  rewrite (unsigned_last_nbits_eq (i_2 * 32 + cnt) 64 Hsum64).
   unfold mpn_common_scan_result.
   split; [exact PreH10|].
   pose proof PreH11 as Hscan.
   unfold mpn_common_scan_target in Hscan.
   destruct Hscan as [_ [_ [_ [_ Hscan_case]]]].
   assert (Hpow_pos : 0 < 2 ^ cnt) by (apply Z.pow_pos_nonneg; lia).
-  assert (Hlimb_pos : 0 < limb) by (rewrite PreH5; nia).
-  assert (Hpos_i : pos_found = i).
+  assert (Hlimb_pos : 0 < limb_2) by (rewrite PreH5; nia).
+  assert (Hpos_i : pos = i_2).
   {
     destruct Hscan_case as [[Hpos_i _] | [_ [Hlimb_zero _]]].
     - exact Hpos_i.
@@ -364,7 +342,7 @@ Proof.
   { rewrite <- Z.rem_mod_nonneg by lia. exact PreH4. }
   right.
   split; [lia|].
-  subst pos_found.
+  subst pos.
   rewrite <- PreH13.
   exact PreH5.
 Qed.
@@ -378,7 +356,7 @@ Qed.
 Lemma proof_of_mpn_scan1_safety_wit_3_split_goal_1 : mpn_scan1_safety_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hmod : 0 <= bit_pre % 32 < 32) by
+  assert (Hmod : 0 <= bit % 32 < 32) by
     (apply Z.rem_bound_pos; lia).
   dump_pre_spatial; lia.
 Qed.
@@ -386,7 +364,7 @@ Qed.
 Lemma proof_of_mpn_scan1_safety_wit_3_split_goal_2 : mpn_scan1_safety_wit_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hmod : 0 <= bit_pre % 32 < 32) by
+  assert (Hmod : 0 <= bit % 32 < 32) by
     (apply Z.rem_bound_pos; lia).
   dump_pre_spatial; lia.
 Qed.
@@ -403,29 +381,29 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpn_scan1_target in PreH7.
   destruct PreH7 as [Hbit_nonneg [pos Htarget]].
-  assert (Hquot_div : bit_pre ÷ 32 = bit_pre / 32) by
+  assert (Hquot_div : bit ÷ 32 = bit / 32) by
     (apply Z.quot_div_nonneg; lia).
-  assert (Hquot_nonneg : 0 <= bit_pre ÷ 32).
+  assert (Hquot_nonneg : 0 <= bit ÷ 32).
   {
     rewrite Hquot_div.
     apply Z.div_pos; lia.
   }
   assert (Hsigned :
-            signed_last_nbits (bit_pre ÷ 32) 32 = bit_pre ÷ 32).
+            signed_last_nbits (bit ÷ 32) 32 = bit ÷ 32).
   {
     apply signed_last_nbits_eq; [lia|].
-    change (-2147483648 <= bit_pre ÷ 32 < 2147483648).
+    change (-2147483648 <= bit ÷ 32 < 2147483648).
     lia.
   }
-  assert (Hrem_mod : bit_pre % 32 = bit_pre mod 32) by
+  assert (Hrem_mod : bit % 32 = bit mod 32) by
     (apply Z.rem_mod_nonneg; lia).
   assert (Htarget' :
             mpn_common_scan_target l
-              (Z.land (Znth (signed_last_nbits (bit_pre ÷ 32) 32) l 0)
+              (Z.land (Znth (signed_last_nbits (bit ÷ 32) 32) l 0)
                  (unsigned_last_nbits
-                    (UINT_MAX * 2 ^ (bit_pre % 32)) 32))
-              (signed_last_nbits (bit_pre ÷ 32) 32)
-              (signed_last_nbits (bit_pre ÷ 32) 32) 0 pos).
+                    (UINT_MAX * 2 ^ (bit % 32)) 32))
+              (signed_last_nbits (bit ÷ 32) 32)
+              (signed_last_nbits (bit ÷ 32) 32) 0 pos).
   {
     rewrite Hsigned, Hquot_div, Hrem_mod.
     unfold gmp_scan1_limb, gmp_scan1_mask in Htarget.
@@ -470,18 +448,7 @@ Qed.
 Lemma proof_of_mpn_scan1_partial_solve_wit_2_pure_split_goal_1 : mpn_scan1_partial_solve_wit_2_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hrem : 0 <= bit_pre % 32 < 32) by
-    (apply Z.rem_bound_pos; lia).
-  dump_pre_spatial.
-  rewrite Z.shiftl_mul_pow2 by lia.
-  repeat rewrite <- PreH4.
-  exact PreH12.
-Qed.
-
-Lemma proof_of_mpn_scan1_partial_solve_wit_2_pure_split_goal_2 : mpn_scan1_partial_solve_wit_2_pure_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hrem : 0 <= bit_pre % 32 < 32) by
+  assert (Hrem : 0 <= bit % 32 < 32) by
     (apply Z.rem_bound_pos; lia).
   dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
@@ -492,8 +459,7 @@ Qed.
 Lemma proof_of_mpn_scan1_partial_solve_wit_2_pure : mpn_scan1_partial_solve_wit_2_pure.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_scan1_partial_solve_wit_2_pure_split_goal_1.
-  - Goal_apply proof_of_mpn_scan1_partial_solve_wit_2_pure_split_goal_2.
+  Goal_apply proof_of_mpn_scan1_partial_solve_wit_2_pure_split_goal_1.
 Qed.
 
 Lemma proof_of_mpz_make_odd_entail_wit_1 : mpz_make_odd_entail_wit_1.
@@ -547,7 +513,7 @@ Proof.
   {
     apply (mpn_scan1_target_0_of_positive l z); assumption.
   }
-  Exists ptr l cap size.
+  Exists ptr size cap l.
   split_pure_spatial.
   - rewrite Hlen.
     rewrite Z.abs_eq by lia.
@@ -558,7 +524,7 @@ Qed.
 
 Lemma proof_of_mpz_make_odd_entail_wit_2_split_goal_1 : mpz_make_odd_entail_wit_2_split_goal_1.
 Proof.
-  intros z size cap l retval Hres.
+  intros z size local_cap local_l retval Hres.
   intros.
   unfold mpn_scan1_result in Hres.
   lia.
@@ -617,7 +583,7 @@ Proof.
       as [Hfactor [Hodd Hpositive]].
     prop_apply
       (store_int_range
-         (&(r_pre # "__mpz_struct" ->ₛ "_mp_size")) size).
+         (&(r # "__mpz_struct" ->ₛ "_mp_size")) size).
     Intros.
     change Int.max_signed with 2147483647 in H.
     split_pures.

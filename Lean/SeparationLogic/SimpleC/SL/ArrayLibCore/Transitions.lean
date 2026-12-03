@@ -865,7 +865,7 @@ private theorem sepcon_coq_false_elim (CRules : SeparationLogicSig)
 theorem missing_i_to_seg_tail
     (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
     (x lo hi : Int) (a : ES.A) (l : List ES.A) :
-    CRules.derivable1 (missing_i ES x hi lo hi (l ++ [a]))
+    CRules.derivable1 (missing_i ES x (hi - 1) lo hi (l ++ [a]))
       (seg ES x lo (hi - 1) l) := by
   induction l generalizing lo with
   | nil =>
@@ -873,11 +873,8 @@ theorem missing_i_to_seg_tail
       intro state hs
       rcases hs with hs | hs
       · have heq := hs.1
-        change hi = lo at heq
-        have hlen := seg_Zlength ES x (lo + 1) hi [] state hs.2
-        change Zlength ([] : List ES.A) = hi - (lo + 1) at hlen
-        simp at hlen
-        omega
+        change hi - 1 = lo at heq
+        exact ⟨heq.symm, hs.2.2⟩
       · exact sepcon_coq_false_elim CRules (ES.storeA x lo a)
           (seg ES x lo (hi - 1) []) state hs.2
   | cons b l ih =>
@@ -886,7 +883,7 @@ theorem missing_i_to_seg_tail
       intro state hs
       rcases hs with hs | hs
       · have heq := hs.1
-        change hi = lo at heq
+        change hi - 1 = lo at heq
         have hlen := seg_Zlength ES x (lo + 1) hi (l ++ [a]) state hs.2
         change Zlength (l ++ [a]) = hi - (lo + 1) at hlen
         simp [Zlength] at hlen
@@ -898,7 +895,7 @@ theorem missing_i_to_seg_tail
 theorem mixed_missing_i_to_mixed_seg_tail
     (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
     (x lo hi : Int) (a : Option ES.A) (l : List (Option ES.A)) :
-    CRules.derivable1 (mixed_missing_i ES x hi lo hi (l ++ [a]))
+    CRules.derivable1 (mixed_missing_i ES x (hi - 1) lo hi (l ++ [a]))
       (mixed_seg ES x lo (hi - 1) l) := by
   induction l generalizing lo with
   | nil =>
@@ -906,11 +903,8 @@ theorem mixed_missing_i_to_mixed_seg_tail
       intro state hs
       rcases hs with hs | hs
       · have heq := hs.1
-        change hi = lo at heq
-        have hlen := mixed_seg_Zlength ES x (lo + 1) hi [] state hs.2
-        change Zlength ([] : List (Option ES.A)) = hi - (lo + 1) at hlen
-        simp at hlen
-        omega
+        change hi - 1 = lo at heq
+        exact ⟨heq.symm, hs.2.2⟩
       · exact sepcon_coq_false_elim CRules (mixedstoreA ES x lo a)
           (mixed_seg ES x lo (hi - 1) []) state hs.2
   | cons b l ih =>
@@ -919,7 +913,7 @@ theorem mixed_missing_i_to_mixed_seg_tail
       intro state hs
       rcases hs with hs | hs
       · have heq := hs.1
-        change hi = lo at heq
+        change hi - 1 = lo at heq
         have hlen := mixed_seg_Zlength ES x (lo + 1) hi (l ++ [a]) state hs.2
         change Zlength (l ++ [a]) = hi - (lo + 1) at hlen
         simp [Zlength] at hlen
@@ -983,7 +977,7 @@ private theorem missing_i_shape_to_seg_shape_tail_rec
     CRules.derivable1
       (store_undef_array_missing_i_rec CRules
         (fun p i => CRules.exp ES.A fun a => ES.storeA p i a)
-        x hi lo hi (Nat.succ n))
+        x (hi - 1) lo hi (Nat.succ n))
       (store_undef_array_rec CRules
         (fun p i => CRules.exp ES.A fun a => ES.storeA p i a)
         x lo (hi - 1) n) := by
@@ -993,11 +987,11 @@ private theorem missing_i_shape_to_seg_shape_tail_rec
       intro state hs
       rcases hs with hs | hs
       · have heq := hs.1
-        change hi = lo at heq
+        change hi - 1 = lo at heq
+        exact ⟨heq.symm, hs.2.2⟩
+      · have hgt := hs.1
+        change hi - 1 > lo at hgt
         omega
-      · exact sepcon_coq_false_elim CRules
-          (CRules.exp ES.A fun a => ES.storeA x lo a)
-          (CRules.andp (CRules.coq_prop (lo = hi - 1)) CRules.emp) state hs.2
   | succ n ih =>
       have hltTail : lo + 1 < hi := by omega
       have hnTail : n = (hi - ((lo + 1) + 1)).toNat := by omega
@@ -1005,7 +999,7 @@ private theorem missing_i_shape_to_seg_shape_tail_rec
       intro state hs
       rcases hs with hs | hs
       · have heq := hs.1
-        change hi = lo at heq
+        change hi - 1 = lo at heq
         omega
       · exact (CRules.toContext.derivable1_sepcon_mono _ _ _ _
           (CRules.toContext.derivable1_refl _)
@@ -1014,7 +1008,7 @@ private theorem missing_i_shape_to_seg_shape_tail_rec
 theorem missing_i_shape_to_seg_shape_tail
     (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
     (x lo hi : Int) (h : lo < hi) :
-    CRules.derivable1 (missing_i_shape ES x hi lo hi)
+    CRules.derivable1 (missing_i_shape ES x (hi - 1) lo hi)
       (seg_shape ES x lo (hi - 1)) := by
   have hsource : (hi - lo).toNat = Nat.succ (hi - (lo + 1)).toNat := by omega
   have htarget : (hi - 1 - lo).toNat = (hi - (lo + 1)).toNat := by

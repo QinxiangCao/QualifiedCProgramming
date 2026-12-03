@@ -1,6 +1,13 @@
 #ifndef KOSARAJU_SAFEEXECE_DEF_H
 #define KOSARAJU_SAFEEXECE_DEF_H
 
+/*@ Import Lean import MonadLib.MonadErr.monadesafe_lib */
+/*@ Import Lean open MonadLib */
+/*@ Printing Lean Name program := MonadLib.MonadErr.M */
+/*@ Printing Lean Name safeExec := MonadLib.safeExec */
+/*@ Printing Lean Name ATrue := MonadLib.ATrue */
+/*@ Printing Lean Name tt := Unit.unit */
+
 /*@ Extern Coq (program :: * => * => *) */
 /*@ Extern Coq (unit :: *) */
 /*@ Extern Coq (safeExec : {Sigma} {A} -> (Sigma -> Prop) -> program Sigma A -> (A -> Sigma -> Prop) -> Prop)

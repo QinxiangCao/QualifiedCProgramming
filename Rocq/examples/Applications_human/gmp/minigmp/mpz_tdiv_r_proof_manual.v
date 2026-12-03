@@ -56,7 +56,7 @@ Proof.
     destruct Htrunc as [Hzd [_ [Hdiv [Hrem Hsign]]]].
     destruct Hsign as [Hzero | Hsame].
     + Left.
-      Exists rv_2 qv_2.
+      Exists qv rv.
       unfold optional_store_Z.
       Split.
       * Intros.
@@ -71,7 +71,7 @@ Proof.
         | Hnonnull : 0 <> NULL |- False => apply Hnonnull; reflexivity
         end.
     + Right.
-      Exists rv_2 qv_2.
+      Exists qv rv.
       unfold optional_store_Z.
       Split.
       * Intros.
@@ -100,7 +100,7 @@ Proof.
   rename PreH4 into Hrem.
   rename PreH5 into Hzero.
   Left.
-  Exists rv_2 qv_2.
+  Exists qv rv.
   unfold optional_store_Z.
   Split.
   - Intros.
@@ -124,7 +124,7 @@ Proof.
   rename PreH4 into Hrem.
   rename PreH5 into Hsame.
   Right.
-  Exists rv_2 qv_2.
+  Exists qv rv.
   unfold optional_store_Z.
   Split.
   - Intros.

@@ -6,15 +6,15 @@ Local Open Scope sac.
 (*----- Function llabs -----*)
 
 Definition llabs_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
-  ((( &( "x" ) )) # Int64  |-> x_pre)
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
+  ((( &( "x" ) )) # Int64  |-> x)
 |--
-  “ (x_pre <> (INT64_MIN)) ”
+  “ (x <> (INT64_MIN)) ”
 .
 
 Definition llabs_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : ((-100000000000000) <= x_pre)) (PreH2 : (x_pre <= 100000000000000)),
-  ((( &( "x" ) )) # Int64  |-> x_pre)
+forall (x: Z)  (PreH1 : ((-100000000000000) <= x)) (PreH2 : (x <= 100000000000000)),
+  ((( &( "x" ) )) # Int64  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -22,185 +22,185 @@ forall (x_pre: Z) (PreH1 : ((-100000000000000) <= x_pre)) (PreH2 : (x_pre <= 100
 
 Definition llabs_return_wit_1 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
   TT && emp 
 |--
-  “ ((-x_pre) = (Z.abs (x_pre))) ”
+  “ ((-x) = (Z.abs (x))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
   TT && emp 
 |--
-  “ ((-x_pre) = (Z.abs (x_pre))) ”
+  “ ((-x) = (Z.abs (x))) ”
   &&  emp
 ).
 
 Definition llabs_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre < 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
-  ((-x_pre) = (Z.abs (x_pre)))
+forall (x: Z)  (PreH1 : (x < 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
+  ((-x) = (Z.abs (x)))
 .
 
 Definition llabs_return_wit_2 :=
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
   TT && emp 
 |--
-  “ (x_pre = (Z.abs (x_pre))) ”
+  “ (x = (Z.abs (x))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
   TT && emp 
 |--
-  “ (x_pre = (Z.abs (x_pre))) ”
+  “ (x = (Z.abs (x))) ”
   &&  emp
 ).
 
 Definition llabs_return_wit_2_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre >= 0)) (PreH2 : ((-100000000000000) <= x_pre)) (PreH3 : (x_pre <= 100000000000000)),
-  (x_pre = (Z.abs (x_pre)))
+forall (x: Z)  (PreH1 : (x >= 0)) (PreH2 : ((-100000000000000) <= x)) (PreH3 : (x <= 100000000000000)),
+  (x = (Z.abs (x)))
 .
 
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
   ((( &( "sum" ) )) # Int64  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "sum" ) )) # Int64  |-> 0)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  (Int64Array.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  (Int64Array.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int64  |-> (sum + (Znth i input 0) ))
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  **  ((( &( "sum" ) )) # Int64  |-> (sum_2 + (Znth i input 0) ))
+  **  (Int64Array.undef_seg a n 100005 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  (Int64Array.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  (Int64Array.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int64  |-> sum)
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  **  ((( &( "sum" ) )) # Int64  |-> sum_2)
+  **  (Int64Array.undef_seg a n 100005 )
 |--
-  “ ((sum + (Znth i input 0) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (sum + (Znth i input 0) )) ”
+  “ ((sum_2 + (Znth i input 0) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (sum_2 + (Znth i input 0) )) ”
 .
 
 Definition solver_entail_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
-  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
+  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 = (ListLib.sum ((sublist (0) (0) (input))))) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 = (ListLib.sum (((@sublist Z) (0) (0) (input))))) ”
   &&  “ (((-1000000000) * 0 ) <= 0) ”
   &&  “ (0 <= (1000000000 * 0 )) ”
-  &&  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  &&  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
   TT && emp 
 |--
-  “ (0 = (ListLib.sum ((sublist (0) (0) (input))))) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
+  “ (0 = (ListLib.sum (((@sublist Z) (0) (0) (input))))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
-  (0 = (ListLib.sum ((sublist (0) (0) (input)))))
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
+  (0 = (ListLib.sum (((@sublist Z) (0) (0) (input)))))
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
-  forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000)))),
+  forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ ((sum + (Znth i input 0) ) = (ListLib.sum ((sublist (0) ((i + 1 )) (input))))) ”
-  &&  “ (((-1000000000) * (i + 1 ) ) <= (sum + (Znth i input 0) )) ”
-  &&  “ ((sum + (Znth i input 0) ) <= (1000000000 * (i + 1 ) )) ”
-  &&  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ ((sum_2 + (Znth i input 0) ) = (ListLib.sum (((@sublist Z) (0) ((i + 1 )) (input))))) ”
+  &&  “ (((-1000000000) * (i + 1 ) ) <= (sum_2 + (Znth i input 0) )) ”
+  &&  “ ((sum_2 + (Znth i input 0) ) <= (1000000000 * (i + 1 ) )) ”
+  &&  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
+forall (input: (@list Z)) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
   TT && emp 
 |--
-  “ (((-1000000000) * (i + 1 ) ) <= (sum + (Znth i input 0) )) ”
-  &&  “ ((sum + (Znth i input 0) ) = (ListLib.sum ((sublist (0) ((i + 1 )) (input))))) ”
+  “ (((-1000000000) * (i + 1 ) ) <= (sum_2 + (Znth i input 0) )) ”
+  &&  “ ((sum_2 + (Znth i input 0) ) = (ListLib.sum (((@sublist Z) (0) ((i + 1 )) (input))))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  (((-1000000000) * (i + 1 ) ) <= (sum + (Znth i input 0) ))
+forall (input: (@list Z)) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  (((-1000000000) * (i + 1 ) ) <= (sum_2 + (Znth i input 0) ))
 .
 
 Definition solver_entail_wit_2_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  ((sum + (Znth i input 0) ) = (ListLib.sum ((sublist (0) ((i + 1 )) (input)))))
+forall (input: (@list Z)) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  ((sum_2 + (Znth i input 0) ) = (ListLib.sum (((@sublist Z) (0) ((i + 1 )) (input)))))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (retval: Z) (PreH1 : (retval = (Z.abs (sum)))) (PreH2 : (i >= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH10 : (((-1000000000) * i ) <= sum)) (PreH11 : (sum <= (1000000000 * i ))),
-  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (sum_2: Z) (retval: Z)  (PreH1 : (retval = (Z.abs (sum_2)))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH10 : (((-1000000000) * i ) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i ))),
+  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
   “ (Spec input retval ) ”
-  &&  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  &&  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (retval: Z) (PreH1 : (retval = (Z.abs (sum)))) (PreH2 : (i >= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH10 : (((-1000000000) * i ) <= sum)) (PreH11 : (sum <= (1000000000 * i ))),
+forall (input: (@list Z)) (n: Z) (i: Z) (sum_2: Z) (retval: Z)  (PreH1 : (retval = (Z.abs (sum_2)))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH10 : (((-1000000000) * i ) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i ))),
   TT && emp 
 |--
   “ (Spec input retval ) ”
@@ -208,64 +208,50 @@ forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (retval: Z) (PreH1 : (retva
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (retval: Z) (PreH1 : (retval = (Z.abs (sum)))) (PreH2 : (i >= n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH10 : (((-1000000000) * i ) <= sum)) (PreH11 : (sum <= (1000000000 * i ))),
+forall (input: (@list Z)) (n: Z) (i: Z) (sum_2: Z) (retval: Z)  (PreH1 : (retval = (Z.abs (sum_2)))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH10 : (((-1000000000) * i ) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i ))),
   (Spec input retval )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (sum = (ListLib.sum ((sublist (0) (i) (input))))) ”
-  &&  “ (((-1000000000) * i ) <= sum) ”
-  &&  “ (sum <= (1000000000 * i )) ”
-  &&  (((a_pre + (i * sizeof(INT64)))) # Int64  |-> (Znth i input 0))
-  **  (Int64Array.missing_i a_pre i 0 n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  &&  “ (i <= n) ”
+  &&  “ (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input))))) ”
+  &&  “ (((-1000000000) * i ) <= sum_2) ”
+  &&  “ (sum_2 <= (1000000000 * i )) ”
+  &&  (((a + (i * sizeof(INT64)))) # Int64  |-> (Znth i input 0))
+  **  (Int64Array.missing_i a i 0 n input )
+  **  (Int64Array.undef_seg a n 100005 )
 .
 
-Definition solver_partial_solve_wit_2_pure :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "sum" ) )) # Int64  |-> sum)
-  **  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+Definition solver_partial_solve_wit_2 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (sum_2: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i ))),
+  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 |--
-  “ ((-100000000000000) <= sum) ”
-  &&  “ (sum <= 100000000000000) ”
-.
-
-Definition solver_partial_solve_wit_2_aux :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (sum = (ListLib.sum ((sublist (0) (i) (input)))))) (PreH9 : (((-1000000000) * i ) <= sum)) (PreH10 : (sum <= (1000000000 * i ))),
-  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
-|--
-  “ ((-100000000000000) <= sum) ”
-  &&  “ (sum <= 100000000000000) ”
-  &&  “ (i >= n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
+  “ ((-100000000000000) <= sum_2) ”
+  &&  “ (sum_2 <= 100000000000000) ”
+  &&  “ (i >= n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-1000000000) <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000000000))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (sum = (ListLib.sum ((sublist (0) (i) (input))))) ”
-  &&  “ (((-1000000000) * i ) <= sum) ”
-  &&  “ (sum <= (1000000000 * i )) ”
-  &&  (Int64Array.full a_pre n_pre input )
-  **  (Int64Array.undef_seg a_pre n_pre 100005 )
+  &&  “ (i <= n) ”
+  &&  “ (sum_2 = (ListLib.sum (((@sublist Z) (0) (i) (input))))) ”
+  &&  “ (((-1000000000) * i ) <= sum_2) ”
+  &&  “ (sum_2 <= (1000000000 * i )) ”
+  &&  (Int64Array.full a n input )
+  **  (Int64Array.undef_seg a n 100005 )
 .
-
-Definition solver_partial_solve_wit_2 := solver_partial_solve_wit_2_pure -> solver_partial_solve_wit_2_aux.
 
 Module Type VC_Correct.
 
@@ -282,7 +268,6 @@ Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
-Axiom proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 
 End VC_Correct.

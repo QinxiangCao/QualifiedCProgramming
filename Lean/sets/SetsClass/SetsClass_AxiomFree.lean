@@ -1,4 +1,5 @@
 import SetsClass.SetsDomain
+import SetsClass.SetProd
 import SetsClass.SetElementProperties
 import SetsClass.RelsDomain
 

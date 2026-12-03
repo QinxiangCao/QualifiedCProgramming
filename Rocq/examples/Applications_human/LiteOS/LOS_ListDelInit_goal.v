@@ -13,88 +13,88 @@ From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
 Definition LOS_ListDelInit_return_wit_1 :=
 (
-forall (A: Type) (next: Z) (prev: Z) (a: A) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  (store_dll storeA list_pre (@nil (@DL_Node A)) )
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (prev: Z) (next: Z) (list_2: Z) ,
+  ((@store_dll A) storeA list_2 (@nil (@DL_Node A)) )
   **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
-  **  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
-  **  (storeA list_pre a )
+  **  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
+  **  (storeA list_2 a )
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 |--
-  (store_dll storeA list_pre (@nil (@DL_Node A)) )
-  **  (storeA list_pre a )
+  ((@store_dll A) storeA list_2 (@nil (@DL_Node A)) )
+  **  (storeA list_2 a )
   **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 ) \/
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (list_2: Z) ,
+  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
 |--
   TT && emp 
 ).
 
 Definition LOS_ListDelInit_return_wit_1_split_goal_spatial :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (list_2: Z) ,
+  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
 |--
   TT && emp 
 .
 
 Definition LOS_ListDelInit_partial_solve_wit_1 :=
-forall (A: Type) (next: Z) (prev: Z) (a: A) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
-  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_pre)
-  **  (dllseg_shift storeA prev list_pre (cons ((Build_DL_Node (a) (list_pre))) ((@nil (@DL_Node A)))) )
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (prev: Z) (next: Z) (list_2: Z) ,
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_2)
+  **  ((@dllseg_shift A) storeA prev list_2 ((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (list_2))) ((@nil (@DL_Node A)))) )
 |--
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
-  **  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
-  **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_pre)
-  **  (storeA list_pre a )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
-  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_pre)
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
+  **  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
+  **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_2)
+  **  (storeA list_2 a )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> list_2)
 .
 
 Definition LOS_ListDelInit_partial_solve_wit_2 :=
-forall (A: Type) (next: Z) (prev: Z) (a: A) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  (dllseg_shift storeA prev list_pre (cons ((Build_DL_Node (a) (list_pre))) ((@nil (@DL_Node A)))) )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (prev: Z) (next: Z) (list_2: Z) ,
+  ((@dllseg_shift A) storeA prev list_2 ((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (list_2))) ((@nil (@DL_Node A)))) )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 |--
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
-  **  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
-  **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_pre)
-  **  (storeA list_pre a )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
+  **  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
+  **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> list_2)
+  **  (storeA list_2 a )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 .
 
 Definition LOS_ListDelInit_partial_solve_wit_3 :=
-forall (A: Type) (next: Z) (prev: Z) (a: A) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
-  (dllseg_shift storeA prev list_pre (cons ((Build_DL_Node (a) (list_pre))) ((@nil (@DL_Node A)))) )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (prev: Z) (next: Z) (list_2: Z) ,
+  ((@dllseg_shift A) storeA prev list_2 ((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (list_2))) ((@nil (@DL_Node A)))) )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 |--
   ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
-  **  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
-  **  (storeA list_pre a )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
+  **  (storeA list_2 a )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 .
 
 Definition LOS_ListDelInit_partial_solve_wit_4 :=
-forall (A: Type) (next: Z) (prev: Z) (a: A) (storeA: (Z -> (A -> Assertion))) (list_pre: Z),
+forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (prev: Z) (next: Z) (list_2: Z) ,
   ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
-  **  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
-  **  (storeA list_pre a )
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
+  **  (storeA list_2 a )
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 |--
-  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
-  **  ((&((list_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  ((&((list_2)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
   **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
-  **  (dllseg_shift storeA list_pre list_pre (@nil (@DL_Node A)) )
-  **  (storeA list_pre a )
+  **  ((@dllseg_shift A) storeA list_2 list_2 (@nil (@DL_Node A)) )
+  **  (storeA list_2 a )
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)
 .
 
@@ -109,14 +109,14 @@ ALL (a: A),
 ALL (prev: Z),
 ALL (next: Z),
 HoareFun ([ * struct "LOS_DL_LIST"], void)%ctype
-  (fun node_pre =>
-  (((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
-  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> node_pre)
-  **  (dllseg_shift storeA prev node_pre (cons ((Build_DL_Node (a) (node_pre))) ((@nil (@DL_Node A)))) )))
-  (fun node_pre (_retval : unit) =>
-  (((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
-  **  ((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
-  **  (storeA node_pre a )
+  (fun node =>
+  (((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> node)
+  **  ((@dllseg_shift A) storeA prev node ((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (node))) ((@nil (@DL_Node A)))) )))
+  (fun node (_ : unit) =>
+  (((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  (storeA node a )
   **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)))
   F.
@@ -130,36 +130,34 @@ ALL (a: A),
 ALL (l1: (@list (@DL_Node A))),
 ALL (l2: (@list (@DL_Node A))),
 HoareFun ([ * struct "LOS_DL_LIST"], void)%ctype
-  (fun node_pre =>
-  ((store_dll storeA1 p (app (l1) ((cons ((Build_DL_Node (a) (node_pre))) (l2)))) )))
-  (fun node_pre (_retval : unit) =>
-  ((store_dll storeA1 p (app (l1) (l2)) )
-  **  ((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
-  **  ((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
-  **  (storeA1 node_pre a )))
+  (fun node =>
+  (((@store_dll A) storeA1 p ((@app (@DL_Node A)) (l1) (((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (node))) (l2)))) )))
+  (fun node (_ : unit) =>
+  (((@store_dll A) storeA1 p ((@app (@DL_Node A)) (l1) (l2)) )
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  (storeA1 node a )))
   F.
 
 Definition LOS_ListDelete_low_level_spec_entail_mid_level_spec :=
-forall (A: Type),
-forall (node_pre: Z) (storeA1_mid_level_spec: (Z -> (A -> Assertion))) (p_mid_level_spec: Z) (a_mid_level_spec: A) (l1_mid_level_spec: (@list (@DL_Node A))) (l2_mid_level_spec: (@list (@DL_Node A))),
-  ((store_dll storeA1_mid_level_spec p_mid_level_spec (app (l1_mid_level_spec) ((cons ((Build_DL_Node (a_mid_level_spec) (node_pre))) (l2_mid_level_spec)))) ))
+forall (A: Type) (storeA1: (Z -> (A -> Assertion))) (p: Z) (a: A) (l1: (@list (@DL_Node A))) (l2: (@list (@DL_Node A))) (node: Z) ,
+  (((@store_dll A) storeA1 p ((@app (@DL_Node A)) (l1) (((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (node))) (l2)))) ))
 |--
-EX (A_2: Type) ,
-EX (storeA_low_level_spec: (Z -> (A_2 -> Assertion)))(a_low_level_spec: A_2)(prev_low_level_spec: Z)(next_low_level_spec: Z),
-  (((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next_low_level_spec)
-  **  ((&((next_low_level_spec)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> node_pre)
-  **  (dllseg_shift storeA_low_level_spec prev_low_level_spec node_pre (cons ((Build_DL_Node (a_low_level_spec) (node_pre))) (nil)) ))
+EX (A_2: Type) (storeA: (Z -> (A_2 -> Assertion))) (a_2: A_2) (prev: Z) (next: Z) ,
+  (((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> node)
+  **  ((@dllseg_shift A_2) storeA prev node ((@cons (@DL_Node A_2)) (((@Build_DL_Node A_2) (a_2) (node))) ((@nil (@DL_Node A_2)))) ))
   **
-  (  (((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
-  **  ((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
-  **  (storeA_low_level_spec node_pre a_low_level_spec )
-  **  ((&((prev_low_level_spec)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next_low_level_spec)
-  **  ((&((next_low_level_spec)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev_low_level_spec))
+  (  (((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  (storeA node a_2 )
+  **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev))
   -*
-  ((store_dll storeA1_mid_level_spec p_mid_level_spec (app (l1_mid_level_spec) (l2_mid_level_spec)) )
-  **  ((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
-  **  ((&((node_pre)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
-  **  (storeA1_mid_level_spec node_pre a_mid_level_spec )))
+  (((@store_dll A) storeA1 p ((@app (@DL_Node A)) (l1) (l2)) )
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  (storeA1 node a )))
 .
 
 Module Type VC_Correct.

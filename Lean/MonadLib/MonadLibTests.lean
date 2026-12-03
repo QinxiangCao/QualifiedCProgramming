@@ -514,3 +514,22 @@ example (P : Sigma -> Prop) : (show asrt from P) = P := rfl
 #print axioms safeExec_bind
 
 end StateRelMonadErrTests
+
+section MonadUnfoldSourceUpdate
+
+-- The source hint set now unfolds both normal and error composition.
+example {Sigma A B : Type} (m : MonadErr.M Sigma A) (f : A → MonadErr.M Sigma B)
+    (s t : Sigma) (b : B) (h : ∃ a s0, m.nrm s a s0 ∧ (f a).nrm s0 b t) :
+    (MonadErr.bind m f).nrm s b t := by
+  unfold_monad
+  guard_target =ₛ ∃ a s0, m.nrm s a s0 ∧ (f a).nrm s0 b t
+  exact h
+
+example {Sigma A B : Type} (m : MonadErr.M Sigma A) (f : A → MonadErr.M Sigma B)
+    (s : Sigma) (h : (MonadErr.bind m f).err s) :
+    m.err s ∨ ∃ a s0, m.nrm s a s0 ∧ (f a).err s0 := by
+  unfold_monad in h
+  guard_hyp h :ₛ m.err s ∨ ∃ a s0, m.nrm s a s0 ∧ (f a).err s0
+  exact h
+
+end MonadUnfoldSourceUpdate

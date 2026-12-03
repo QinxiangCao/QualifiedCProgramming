@@ -64,9 +64,6 @@ Proof. Admitted.
 Lemma proof_of_binomial_digit_mod_prime_safety_wit_20 : binomial_digit_mod_prime_safety_wit_20.
 Proof. Admitted.
 
-Lemma proof_of_binomial_digit_mod_prime_partial_solve_wit_1_pure : binomial_digit_mod_prime_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_binomial_digit_mod_prime_partial_solve_wit_1 : binomial_digit_mod_prime_partial_solve_wit_1.
 Proof. Admitted.
 

@@ -55,9 +55,6 @@ theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P053_1393C_pinkie_pie_eats_patty_cakes_goal.solver_return_wit_1 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P053_1393C_pinkie_pie_eats_patty_cakes_goal.solver_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P053_1393C_pinkie_pie_eats_patty_cakes_goal.solver_partial_solve_wit_1 := by
   sorry
 

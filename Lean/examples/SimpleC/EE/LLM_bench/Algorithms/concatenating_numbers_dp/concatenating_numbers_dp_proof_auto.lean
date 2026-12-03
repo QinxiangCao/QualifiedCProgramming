@@ -160,9 +160,6 @@ theorem proof_of_concatenating_numbers_dp_partial_solve_wit_1 : SimpleC.EE.LLM_b
 theorem proof_of_concatenating_numbers_dp_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_partial_solve_wit_2 := by
   sorry
 
-theorem proof_of_concatenating_numbers_dp_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_partial_solve_wit_3_pure := by
-  sorry
-
 theorem proof_of_concatenating_numbers_dp_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_partial_solve_wit_3 := by
   sorry
 

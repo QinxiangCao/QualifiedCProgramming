@@ -15,7 +15,7 @@ Proof.
   sep_apply (IntArray.undef_full_to_undef_seg x k).
   sep_apply (IntArray.undef_seg_merge_to_undef_full x 0 k cap Hk).
   replace (x + 0 * sizeof (INT)) with x by lia.
-  replace (cap - 0) with cap by lia. entailer!.
+  replace (cap - 0) with cap by lia. LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 Lemma scratch_undef_full_split : forall x k cap,
   0 <= k <= cap ->
@@ -25,7 +25,7 @@ Proof.
   sep_apply (IntArray.undef_full_split_to_undef_seg x k cap Hk).
   sep_apply (IntArray.undef_seg_to_undef_full x 0 k).
   replace (x + 0 * sizeof (INT)) with x by lia.
-  replace (k - 0) with k by lia. entailer!.
+  replace (k - 0) with k by lia. LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Require Import AUXLib.MonotonicList.
@@ -44,7 +44,7 @@ Ltac scratch_cancel :=
   elim_emp; sepcon_right_assoc;
   repeat match goal with
   | |- ?P ** _ |-- _ => progress (cancel P)
-  | |- ?P |-- ?P => apply derivable1_refl
+  | |- ?P |-- ?P => cancel
   end; try cancel.
 
 
@@ -126,14 +126,14 @@ Proof.
   assert (Hnonneg : Forall (Z.le 0) weights_l).
   { eapply Forall_impl; [|exact PreH38]. intros x Hx. lia. }
   pose proof (knapsack_Forall_read_default _ _ (i - 1) Hnonneg ltac:(lia)) as Hw0.
-  assert (Hcap : 0 <= capacity_pre) by lia.
+  assert (Hcap : 0 <= capacity) by lia.
   clear - Hw0 Hcap. nia.
 Qed.
 
 Lemma proof_of_zeroOneKnapsack_entail_wit_3_split_goal_1 : zeroOneKnapsack_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (i < n_pre + 1) by lia.
+  assert (i < n + 1) by lia.
   nia.
 Qed.
 
@@ -147,12 +147,12 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_1 : zeroOneKnapsack_entail_wit_1.
 Proof.
   unfold zeroOneKnapsack_entail_wit_1; left; intros.
-  sep_apply (IntArray.undef_full_split_to_undef_seg (&("dp")) ((n_pre+1)*(capacity_pre+1)) 90601 ltac:(nia)).
+  sep_apply (IntArray.undef_full_split_to_undef_seg (&("dp")) ((n+1)*(capacity+1)) 90601 ltac:(nia)).
   Exists (@nil Z).
-  replace (0*(capacity_pre+1)) with 0 by ring.
+  replace (0*(capacity+1)) with 0 by ring.
   rewrite IntArray.seg_empty.
   split_pure_spatial.
-  - entailer!.
+  - LLM_pre_process ltac:(lia || nia || int_auto).
   - split_pures; dump_pre_spatial; try lia; try assumption; try constructor.
     unfold KnapsackRowsDone, KnapsackTablePrefix.
     intros row col Hrow Hcol Hidx. unfold KnapsackCellIndex in Hidx. nia.
@@ -161,13 +161,13 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_2 : zeroOneKnapsack_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  Exists dp_l_2.
+  Exists dp_l.
   split_pure_spatial.
   - replace (i * width + 0) with (i * width) by lia.
-    cancel (IntArray.full weights_pre n_pre weights_l).
-    cancel (IntArray.full values_pre n_pre values_l).
-    cancel (IntArray.seg (&("dp")) 0 (i * width) dp_l_2).
-    derivable1_refl_tac.
+    cancel (IntArray.full weights n weights_l).
+    cancel (IntArray.full values n values_l).
+    cancel (IntArray.seg (&("dp")) 0 (i * width) dp_l).
+    LLM_pre_process ltac:(lia || nia || int_auto).
   - split_pures; dump_pre_spatial; try lia; try assumption.
     apply KnapsackRowsDone_to_RowProgress0; assumption.
 Qed.
@@ -193,14 +193,14 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_6_1 : zeroOneKnapsack_entail_wit_6_1.
 Proof.
   LLM_pre_process ltac:(lia).
-  prop_apply_p (IntArray.full_Zlength weights_pre n_pre weights_l).
+  prop_apply_p (IntArray.full_Zlength weights n weights_l).
   Intros_p Hweights_len.
-  prop_apply_p (IntArray.full_Zlength values_pre n_pre values_l).
+  prop_apply_p (IntArray.full_Zlength values n values_l).
   Intros_p Hvalues_len.
-  assert (Hweights_bound : forall k, 0 <= k < n_pre -> 1 <= Znth k weights_l 0).
+  assert (Hweights_bound : forall k, 0 <= k < n -> 1 <= Znth k weights_l 0).
   { intros k Hk. eapply (proj1 (Forall_Znth (Z.le 1) 0 weights_l));
       [eassumption|lia]. }
-  assert (Hvalues_bound : forall k, 0 <= k < n_pre -> 0 <= Znth k values_l 0 <= 10000).
+  assert (Hvalues_bound : forall k, 0 <= k < n -> 0 <= Znth k values_l 0 <= 10000).
   { intros k Hk. split.
     - eapply (proj1 (Forall_Znth (Z.le 0) 0 values_l)); [eassumption|lia].
     - apply Z.ge_le.
@@ -209,10 +209,10 @@ Proof.
   { subst i. apply KnapsackCellCorrect_row0_zero; lia. }
   assert (Hcell_bound : 0 <= (0 : Z) <= 4000000) by lia.
   prop_apply_p (IntArray.seg_Zlength (&("dp")) 0 (i * width + j + 1)
-    (dp_l_2 ++ 0 :: nil)).
+    (dp_l ++ 0 :: nil)).
   Intros_p Hdp_written.
   rewrite Zlength_app_cons in Hdp_written.
-  all: Exists (dp_l_2 ++ 0 :: nil).
+  all: Exists (dp_l ++ 0 :: nil).
   split_pure_spatial.
   - replace (i * width + (j + 1)) with (i * width + j + 1) by lia.
     solve [scratch_cancel].
@@ -225,14 +225,14 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_6_2 : zeroOneKnapsack_entail_wit_6_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  prop_apply_p (IntArray.full_Zlength weights_pre n_pre weights_l).
+  prop_apply_p (IntArray.full_Zlength weights n weights_l).
   Intros_p Hweights_len.
-  prop_apply_p (IntArray.full_Zlength values_pre n_pre values_l).
+  prop_apply_p (IntArray.full_Zlength values n values_l).
   Intros_p Hvalues_len.
-  assert (Hweights_bound : forall k, 0 <= k < n_pre -> 1 <= Znth k weights_l 0).
+  assert (Hweights_bound : forall k, 0 <= k < n -> 1 <= Znth k weights_l 0).
   { intros k Hk. eapply (proj1 (Forall_Znth (Z.le 1) 0 weights_l));
       [eassumption|lia]. }
-  assert (Hvalues_bound : forall k, 0 <= k < n_pre -> 0 <= Znth k values_l 0 <= 10000).
+  assert (Hvalues_bound : forall k, 0 <= k < n -> 0 <= Znth k values_l 0 <= 10000).
   { intros k Hk. split.
     - eapply (proj1 (Forall_Znth (Z.le 0) 0 values_l)); [eassumption|lia].
     - apply Z.ge_le.
@@ -242,10 +242,10 @@ Proof.
     intros k Hk. apply Hweights_bound; lia. }
   assert (Hcell_bound : 0 <= (0 : Z) <= 4000000) by lia.
   prop_apply_p (IntArray.seg_Zlength (&("dp")) 0 (i * width + j + 1)
-    (dp_l_2 ++ 0 :: nil)).
+    (dp_l ++ 0 :: nil)).
   Intros_p Hdp_written.
   rewrite Zlength_app_cons in Hdp_written.
-  all: Exists (dp_l_2 ++ 0 :: nil).
+  all: Exists (dp_l ++ 0 :: nil).
   split_pure_spatial.
   - replace (i * width + (j + 1)) with (i * width + j + 1) by lia.
     solve [scratch_cancel].
@@ -258,14 +258,14 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_6_3 : zeroOneKnapsack_entail_wit_6_3.
 Proof.
   LLM_pre_process ltac:(lia).
-  prop_apply_p (IntArray.full_Zlength weights_pre n_pre weights_l).
+  prop_apply_p (IntArray.full_Zlength weights n weights_l).
   Intros_p Hweights_len.
-  prop_apply_p (IntArray.full_Zlength values_pre n_pre values_l).
+  prop_apply_p (IntArray.full_Zlength values n values_l).
   Intros_p Hvalues_len.
-  assert (Hweights_bound : forall k, 0 <= k < n_pre -> 1 <= Znth k weights_l 0).
+  assert (Hweights_bound : forall k, 0 <= k < n -> 1 <= Znth k weights_l 0).
   { intros k Hk. eapply (proj1 (Forall_Znth (Z.le 1) 0 weights_l));
       [eassumption|lia]. }
-  assert (Hvalues_bound : forall k, 0 <= k < n_pre -> 0 <= Znth k values_l 0 <= 10000).
+  assert (Hvalues_bound : forall k, 0 <= k < n -> 0 <= Znth k values_l 0 <= 10000).
   { intros k Hk. split.
     - eapply (proj1 (Forall_Znth (Z.le 0) 0 values_l)); [eassumption|lia].
     - apply Z.ge_le.
@@ -275,9 +275,9 @@ Proof.
     (apply Hweights_bound; lia).
   all: assert (Hwithout :
       KnapsackCellCorrect weights_l values_l (i - 1) j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (replace ((((i - 1) * width) + j) - 0) with
-       (KnapsackCellIndex capacity_pre (i - 1) j) by
+       (KnapsackCellIndex capacity (i - 1) j) by
        (unfold KnapsackCellIndex; lia);
      eapply KnapsackRowProgress_lookup_cell; try eassumption;
      try lia;
@@ -287,10 +287,10 @@ Proof.
       KnapsackCellCorrect weights_l values_l (i - 1)
         (j - Znth (i - 1) weights_l 0)
         (Znth ((((i - 1) * width) +
-          (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0)) by
+          (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0)) by
     (replace ((((i - 1) * width) +
           (j - Znth (i - 1) weights_l 0)) - 0) with
-       (KnapsackCellIndex capacity_pre (i - 1)
+       (KnapsackCellIndex capacity (i - 1)
           (j - Znth (i - 1) weights_l 0)) by
        (unfold KnapsackCellIndex; lia);
      eapply KnapsackRowProgress_lookup_cell; try eassumption;
@@ -300,46 +300,46 @@ Proof.
   all: assert (Hcell_step :
       KnapsackCellCorrect weights_l values_l ((i - 1) + 1) j
         (Znth ((((i - 1) * width) +
-           (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0 +
+           (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0 +
          Znth (i - 1) values_l 0)) by
     (eapply KnapsackCellCorrect_take_better
        with (item := i - 1)
             (w := Znth (i - 1) weights_l 0)
             (v := Znth (i - 1) values_l 0)
-            (without := Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)
+            (without := Znth ((((i - 1) * width) + j) - 0) dp_l 0)
             (prev := Znth ((((i - 1) * width) +
-              (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0);
+              (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0);
      try eassumption; try reflexivity; try lia;
      intros k Hk;
-     assert (Hk_n : 0 <= k < n_pre) by
+     assert (Hk_n : 0 <= k < n) by
        (rewrite <- Hweights_len; exact Hk);
      pose proof (Hweights_bound k Hk_n);
      lia).
   all: assert (Hcell :
       KnapsackCellCorrect weights_l values_l i j
         (Znth ((((i - 1) * width) +
-           (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0 +
+           (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0 +
          Znth (i - 1) values_l 0)) by
     (replace ((i - 1) + 1) with i in Hcell_step by lia;
      exact Hcell_step).
   all: assert (Hcell_bound :
       0 <= Znth ((((i - 1) * width) +
-           (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0 +
+           (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0 +
            Znth (i - 1) values_l 0 <= 4000000) by
-    (eapply KnapsackCellCorrect_value_bound with (n := n_pre);
+    (eapply KnapsackCellCorrect_value_bound with (n := n);
      try eassumption; try lia;
      intros k Hk;
      apply Hvalues_bound;
      lia).
   prop_apply_p (IntArray.seg_Zlength (&("dp")) 0 (i * width + j + 1)
-    (dp_l_2 ++ (Znth ((((i - 1) * width) +
-       (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0 +
+    (dp_l ++ (Znth ((((i - 1) * width) +
+       (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0 +
      Znth (i - 1) values_l 0) :: nil)).
   Intros_p Hdp_written.
   rewrite Zlength_app_cons in Hdp_written.
-  all: Exists (dp_l_2 ++
+  all: Exists (dp_l ++
     (Znth ((((i - 1) * width) +
-       (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0 +
+       (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0 +
      Znth (i - 1) values_l 0) :: nil).
   split_pure_spatial.
   - replace (i * width + (j + 1)) with (i * width + j + 1) by lia.
@@ -355,14 +355,14 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_6_4 : zeroOneKnapsack_entail_wit_6_4.
 Proof.
   LLM_pre_process ltac:(lia).
-  prop_apply_p (IntArray.full_Zlength weights_pre n_pre weights_l).
+  prop_apply_p (IntArray.full_Zlength weights n weights_l).
   Intros_p Hweights_len.
-  prop_apply_p (IntArray.full_Zlength values_pre n_pre values_l).
+  prop_apply_p (IntArray.full_Zlength values n values_l).
   Intros_p Hvalues_len.
-  assert (Hweights_bound : forall k, 0 <= k < n_pre -> 1 <= Znth k weights_l 0).
+  assert (Hweights_bound : forall k, 0 <= k < n -> 1 <= Znth k weights_l 0).
   { intros k Hk. eapply (proj1 (Forall_Znth (Z.le 1) 0 weights_l));
       [eassumption|lia]. }
-  assert (Hvalues_bound : forall k, 0 <= k < n_pre -> 0 <= Znth k values_l 0 <= 10000).
+  assert (Hvalues_bound : forall k, 0 <= k < n -> 0 <= Znth k values_l 0 <= 10000).
   { intros k Hk. split.
     - eapply (proj1 (Forall_Znth (Z.le 0) 0 values_l)); [eassumption|lia].
     - apply Z.ge_le.
@@ -372,9 +372,9 @@ Proof.
     (apply Hweights_bound; lia).
   all: assert (Hwithout :
       KnapsackCellCorrect weights_l values_l (i - 1) j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (replace ((((i - 1) * width) + j) - 0) with
-       (KnapsackCellIndex capacity_pre (i - 1) j) by
+       (KnapsackCellIndex capacity (i - 1) j) by
        (unfold KnapsackCellIndex; lia);
      eapply KnapsackRowProgress_lookup_cell; try eassumption;
      try lia;
@@ -384,10 +384,10 @@ Proof.
       KnapsackCellCorrect weights_l values_l (i - 1)
         (j - Znth (i - 1) weights_l 0)
         (Znth ((((i - 1) * width) +
-          (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0)) by
+          (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0)) by
     (replace ((((i - 1) * width) +
           (j - Znth (i - 1) weights_l 0)) - 0) with
-       (KnapsackCellIndex capacity_pre (i - 1)
+       (KnapsackCellIndex capacity (i - 1)
           (j - Znth (i - 1) weights_l 0)) by
        (unfold KnapsackCellIndex; lia);
      eapply KnapsackRowProgress_lookup_cell; try eassumption;
@@ -396,37 +396,37 @@ Proof.
      nia).
   all: assert (Hcell_step :
       KnapsackCellCorrect weights_l values_l ((i - 1) + 1) j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (eapply KnapsackCellCorrect_keep_without_when_better_or_equal
        with (item := i - 1)
             (w := Znth (i - 1) weights_l 0)
             (v := Znth (i - 1) values_l 0)
             (prev := Znth ((((i - 1) * width) +
-              (j - Znth (i - 1) weights_l 0)) - 0) dp_l_2 0);
+              (j - Znth (i - 1) weights_l 0)) - 0) dp_l 0);
      try eassumption; try reflexivity; try lia;
      intros k Hk;
-     assert (Hk_n : 0 <= k < n_pre) by
+     assert (Hk_n : 0 <= k < n) by
        (rewrite <- Hweights_len; exact Hk);
      pose proof (Hweights_bound k Hk_n);
      lia).
   all: assert (Hcell :
       KnapsackCellCorrect weights_l values_l i j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (replace ((i - 1) + 1) with i in Hcell_step by lia;
      exact Hcell_step).
   all: assert (Hcell_bound :
-      0 <= Znth ((((i - 1) * width) + j) - 0) dp_l_2 0 <= 4000000) by
-    (eapply KnapsackCellCorrect_value_bound with (n := n_pre);
+      0 <= Znth ((((i - 1) * width) + j) - 0) dp_l 0 <= 4000000) by
+    (eapply KnapsackCellCorrect_value_bound with (n := n);
      try eassumption; try lia;
      intros k Hk;
      apply Hvalues_bound;
      lia).
   prop_apply_p (IntArray.seg_Zlength (&("dp")) 0 (i * width + j + 1)
-    (dp_l_2 ++ Znth ((((i - 1) * width) + j) - 0) dp_l_2 0 :: nil)).
+    (dp_l ++ Znth ((((i - 1) * width) + j) - 0) dp_l 0 :: nil)).
   Intros_p Hdp_written.
   rewrite Zlength_app_cons in Hdp_written.
-  all: Exists (dp_l_2 ++
-    Znth ((((i - 1) * width) + j) - 0) dp_l_2 0 :: nil).
+  all: Exists (dp_l ++
+    Znth ((((i - 1) * width) + j) - 0) dp_l 0 :: nil).
   split_pure_spatial.
   - replace (i * width + (j + 1)) with (i * width + j + 1) by lia.
     solve [scratch_cancel].
@@ -439,23 +439,23 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_6_5 : zeroOneKnapsack_entail_wit_6_5.
 Proof.
   LLM_pre_process ltac:(lia).
-  prop_apply_p (IntArray.full_Zlength weights_pre n_pre weights_l).
+  prop_apply_p (IntArray.full_Zlength weights n weights_l).
   Intros_p Hweights_len.
-  prop_apply_p (IntArray.full_Zlength values_pre n_pre values_l).
+  prop_apply_p (IntArray.full_Zlength values n values_l).
   Intros_p Hvalues_len.
-  assert (Hweights_bound : forall k, 0 <= k < n_pre -> 1 <= Znth k weights_l 0).
+  assert (Hweights_bound : forall k, 0 <= k < n -> 1 <= Znth k weights_l 0).
   { intros k Hk. eapply (proj1 (Forall_Znth (Z.le 1) 0 weights_l));
       [eassumption|lia]. }
-  assert (Hvalues_bound : forall k, 0 <= k < n_pre -> 0 <= Znth k values_l 0 <= 10000).
+  assert (Hvalues_bound : forall k, 0 <= k < n -> 0 <= Znth k values_l 0 <= 10000).
   { intros k Hk. split.
     - eapply (proj1 (Forall_Znth (Z.le 0) 0 values_l)); [eassumption|lia].
     - apply Z.ge_le.
       eapply (proj1 (Forall_Znth (Z.ge 10000) 0 values_l)); [eassumption|lia]. }
   all: assert (Hwithout :
       KnapsackCellCorrect weights_l values_l (i - 1) j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (replace ((((i - 1) * width) + j) - 0) with
-       (KnapsackCellIndex capacity_pre (i - 1) j) by
+       (KnapsackCellIndex capacity (i - 1) j) by
        (unfold KnapsackCellIndex; lia);
      eapply KnapsackRowProgress_lookup_cell; try eassumption;
      try lia;
@@ -463,35 +463,35 @@ Proof.
      nia).
   all: assert (Hcell_step :
       KnapsackCellCorrect weights_l values_l ((i - 1) + 1) j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (eapply KnapsackCellCorrect_too_heavy
        with (item := i - 1)
             (w := Znth (i - 1) weights_l 0)
             (v := Znth (i - 1) values_l 0);
      try eassumption; try reflexivity; try lia;
      intros k Hk;
-     assert (Hk_n : 0 <= k < n_pre) by
+     assert (Hk_n : 0 <= k < n) by
        (rewrite <- Hweights_len; exact Hk);
      pose proof (Hweights_bound k Hk_n);
      lia).
   all: assert (Hcell :
       KnapsackCellCorrect weights_l values_l i j
-        (Znth ((((i - 1) * width) + j) - 0) dp_l_2 0)) by
+        (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) by
     (replace ((i - 1) + 1) with i in Hcell_step by lia;
      exact Hcell_step).
   all: assert (Hcell_bound :
-      0 <= Znth ((((i - 1) * width) + j) - 0) dp_l_2 0 <= 4000000) by
-    (eapply KnapsackCellCorrect_value_bound with (n := n_pre);
+      0 <= Znth ((((i - 1) * width) + j) - 0) dp_l 0 <= 4000000) by
+    (eapply KnapsackCellCorrect_value_bound with (n := n);
      try eassumption; try lia;
      intros k Hk;
      apply Hvalues_bound;
      lia).
   prop_apply_p (IntArray.seg_Zlength (&("dp")) 0 (i * width + j + 1)
-    (dp_l_2 ++ Znth ((((i - 1) * width) + j) - 0) dp_l_2 0 :: nil)).
+    (dp_l ++ Znth ((((i - 1) * width) + j) - 0) dp_l 0 :: nil)).
   Intros_p Hdp_written.
   rewrite Zlength_app_cons in Hdp_written.
-  all: Exists (dp_l_2 ++
-    Znth ((((i - 1) * width) + j) - 0) dp_l_2 0 :: nil).
+  all: Exists (dp_l ++
+    Znth ((((i - 1) * width) + j) - 0) dp_l 0 :: nil).
   split_pure_spatial.
   - replace (i * width + (j + 1)) with (i * width + j + 1) by lia.
     solve [scratch_cancel].
@@ -504,8 +504,8 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_7 : zeroOneKnapsack_entail_wit_7.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hj_end : j = capacity_pre + 1) by lia.
-  Exists dp_l_2.
+  assert (Hj_end : j = capacity + 1) by lia.
+  Exists dp_l.
   split_pure_spatial.
   - replace ((i + 1) * width) with (i * width + j) by nia.
     repeat cancel.
@@ -516,25 +516,25 @@ Qed.
 Lemma proof_of_zeroOneKnapsack_entail_wit_8 : zeroOneKnapsack_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(lia).
-  all: assert (Hi_end : i = n_pre + 1) by lia.
-  assert (Hresult : KnapsackMaxValue weights_l values_l n_pre capacity_pre
-    (Znth (n_pre * width + capacity_pre) dp_l_2 0)).
-  { replace (n_pre * width + capacity_pre) with
-      (KnapsackCellIndex capacity_pre n_pre capacity_pre) by
+  all: assert (Hi_end : i = n + 1) by lia.
+  assert (Hresult : KnapsackMaxValue weights_l values_l n capacity
+    (Znth (n * width + capacity) dp_l 0)).
+  { replace (n * width + capacity) with
+      (KnapsackCellIndex capacity n capacity) by
       (unfold KnapsackCellIndex; nia).
     eapply KnapsackRowsDone_lookup_cell; try eassumption; try lia.
     unfold KnapsackCellIndex. nia. }
-  all: Exists dp_l_2.
+  all: Exists dp_l.
   all: split_pure_spatial.
   all: try (subst i;
-            replace ((n_pre + 1) * width) with
-              ((n_pre + 1) * (capacity_pre + 1)) by nia;
+            replace ((n + 1) * width) with
+              ((n + 1) * (capacity + 1)) by nia;
             rewrite IntArray.undef_seg_empty;
             sep_apply (IntArray.seg_to_full (&("dp")) 0
-              ((n_pre + 1) * (capacity_pre + 1)) dp_l_2);
+              ((n + 1) * (capacity + 1)) dp_l);
             replace ((&("dp")) + 0 * sizeof (INT)) with (&("dp")) by lia;
-            replace ((n_pre + 1) * (capacity_pre + 1) - 0) with
-              ((n_pre + 1) * (capacity_pre + 1)) by lia;
+            replace ((n + 1) * (capacity + 1) - 0) with
+              ((n + 1) * (capacity + 1)) by lia;
             repeat cancel).
   all: split_pures; dump_pre_spatial; try lia; try assumption; try (timeout 2 nia).
 Qed.

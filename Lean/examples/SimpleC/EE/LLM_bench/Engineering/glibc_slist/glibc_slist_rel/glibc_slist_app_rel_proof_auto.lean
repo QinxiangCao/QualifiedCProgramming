@@ -1,0 +1,11 @@
+import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_goal
+
+set_option linter.unusedVariables false
+
+namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_proof_auto
+
+theorem proof_of_glibc_slist_clean_app_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_goal.glibc_slist_clean_app_partial_solve_wit_1 := by
+  sorry
+
+
+end SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_proof_auto

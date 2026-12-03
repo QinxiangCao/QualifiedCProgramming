@@ -1,0 +1,21 @@
+import SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto
+import SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_manual
+
+namespace SimpleC.EE.QCP_demos_tutorial.branch_destruct_goal_check
+
+open SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto
+open SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_manual
+
+def VC_Correctness : SimpleC.EE.QCP_demos_tutorial.branch_destruct_goal.VC_Correct where
+  proof_of_example_safety_wit_1 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_1
+  proof_of_example_safety_wit_2_Less := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_2_Less
+  proof_of_example_safety_wit_3_Less25 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_3_Less25
+  proof_of_example_safety_wit_4_Less50 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_4_Less50
+  proof_of_example_safety_wit_5_Eq := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_5_Eq
+  proof_of_example_safety_wit_6_Greater := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_6_Greater
+  proof_of_example_return_wit_1_Less25 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_return_wit_1_Less25
+  proof_of_example_return_wit_2_Less50 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_return_wit_2_Less50
+  proof_of_example_return_wit_3_Eq := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_return_wit_3_Eq
+  proof_of_example_return_wit_4_Greater := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_return_wit_4_Greater
+
+end SimpleC.EE.QCP_demos_tutorial.branch_destruct_goal_check

@@ -11,13 +11,13 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open rmq_goal rmq_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 
 
 theorem proof_of_build_safety_wit_12 : build_safety_wit_12 := by
   right
-  intro l arr_pre n_pre K_pre st_pre st_l i len half j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro l arr_pre n_pre K_pre st_pre st_l j half len i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have hp := worker_Power2_nonneg j
   have hb := worker_Power2_bound_lt_30 j K_pre (by omega) (by omega)
   split_pures <;> dump_pre_spatial
@@ -25,7 +25,7 @@ theorem proof_of_build_safety_wit_12 : build_safety_wit_12 := by
 
 theorem proof_of_build_safety_wit_28 : build_safety_wit_28 := by
   right
-  intro l arr_pre n_pre K_pre st_pre st_l i len half j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro l arr_pre n_pre K_pre st_pre st_l j half len i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hp := worker_Power2_nonneg j
   have hb := worker_Power2_bound_lt_30 j K_pre (by omega) (by omega)
   split_pures <;> dump_pre_spatial
@@ -58,7 +58,7 @@ theorem proof_of_build_entail_wit_6 : build_entail_wit_6 := by
 
 theorem proof_of_build_entail_wit_7 : build_entail_wit_7 := by
   right
-  intro l n_pre K_pre st_l_2 len half j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro l n_pre K_pre st_l_2 j half len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -67,7 +67,7 @@ theorem proof_of_build_entail_wit_7 : build_entail_wit_7 := by
 
 theorem proof_of_build_entail_wit_8 : build_entail_wit_8 := by
   right
-  intro l n_pre K_pre st_l_2 i len half j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro l n_pre K_pre st_l_2 j half len i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hp := Power2_pos j (by omega)
   have hh := Power2_pos (j-1) (by omega)
   have hd := Power2_sub1_double j (by omega)
@@ -78,7 +78,7 @@ theorem proof_of_build_entail_wit_8 : build_entail_wit_8 := by
 
 theorem proof_of_build_entail_wit_10 : build_entail_wit_10 := by
   right
-  intro l n_pre K_pre st_l_2 i len half j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro l n_pre K_pre st_l_2 j half len i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hb := STLevelPrefix_exit_to_built_step l st_l_2 K_pre n_pre j i len PreH13 PreH14 PreH10 PreH1
   have hd := Power2_step j (by omega)
   split_pure_spatial
@@ -88,7 +88,7 @@ theorem proof_of_build_entail_wit_10 : build_entail_wit_10 := by
 
 theorem proof_of_build_return_wit_1 : build_return_wit_1 := by
   right
-  intro l n_pre K_pre st_l_2 len half j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro l n_pre K_pre st_l_2 j half len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have he : j = K_pre := by omega
   subst j
   split_pure_spatial
@@ -98,7 +98,7 @@ theorem proof_of_build_return_wit_1 : build_return_wit_1 := by
 
 theorem proof_of_query_entail_wit_1 : query_entail_wit_1 := by
   right
-  intro st_l l n_pre K_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro l st_l n_pre K_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -106,7 +106,7 @@ theorem proof_of_query_entail_wit_1 : query_entail_wit_1 := by
 
 theorem proof_of_query_entail_wit_2 : query_entail_wit_2 := by
   right
-  intro st_l l n_pre K_pre left_pre right_pre pow k len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l st_l n_pre K_pre left_pre right_pre len k pow PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have he : pow*2 = Power2 (k+1) := by rw [PreH13]; exact Power2_step k PreH11
   have hk : k+1 < K_pre := by
     by_contra h
@@ -120,7 +120,7 @@ theorem proof_of_query_entail_wit_2 : query_entail_wit_2 := by
 
 theorem proof_of_query_entail_wit_3 : query_entail_wit_3 := by
   right
-  intro st_l l n_pre K_pre left_pre right_pre pow k len PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l st_l n_pre K_pre left_pre right_pre len k pow PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -200,7 +200,7 @@ theorem proof_of_build_entail_wit_9_2 : build_entail_wit_9_2 := by
 
 theorem proof_of_query_return_wit_1 : query_return_wit_1 := by
   right
-  intro st_l l n_pre K_pre left_pre right_pre len k pow PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro l st_l n_pre K_pre left_pre right_pre len k pow PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have hfinal : QueryLogFinalState len k pow := by
     refine ⟨⟨PreH11,PreH13,by omega⟩,?_⟩
     rw [Power2_step_query k PreH11, ← PreH13]
@@ -216,7 +216,7 @@ theorem proof_of_query_return_wit_1 : query_return_wit_1 := by
 
 theorem proof_of_query_return_wit_2 : query_return_wit_2 := by
   right
-  intro st_l l n_pre K_pre left_pre right_pre len k pow PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro l st_l n_pre K_pre left_pre right_pre len k pow PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have hfinal : QueryLogFinalState len k pow := by
     refine ⟨⟨PreH11,PreH13,by omega⟩,?_⟩
     rw [Power2_step_query k PreH11, ← PreH13]

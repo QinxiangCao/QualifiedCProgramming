@@ -12,8 +12,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open concatenating_numbers_goal concatenating_numbers_lib
 open scoped SimpleC.SL.SAC CoqZ
 open SimpleC.EE.LLM_bench.Algorithms.decimal_digits
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev array2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
 local instance : SacContext := ⟨naive_C_Rules⟩
 -- Keep array assertions symbolic during spatial tactic matching.
 attribute [local irreducible]
@@ -255,13 +255,13 @@ private theorem row_span_bounds (row count width : Int)
 theorem proof_of_quicksort_numbers_entail_wit_1 : quicksort_numbers_entail_wit_1 := by
   unfold quicksort_numbers_entail_wit_1
   left
-  intro flat lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23
+  intro rows lens flat numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23
   have hspan := row_span_bounds high_pre count_pre number_width_pre (by omega) (by omega) (by omega)
   have PreH14 : (RowsWellFormed rows lens count_pre number_width_pre) := rows_from_annotation rows lens count_pre number_width_pre NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22
   have hw := PreH14.2.2 high_pre ⟨by omega,by omega⟩
   have hlen : Zlength rows=Zlength lens := PreH14.1.trans PreH14.2.1.symm
   have hs := PartitionScanState_identity__partition_and_compare_init rows lens low_pre high_pre hlen
-  Exists flat rows lens
+  Exists rows lens flat
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -286,11 +286,11 @@ theorem proof_of_quicksort_numbers_entail_wit_1 : quicksort_numbers_entail_wit_1
 theorem proof_of_quicksort_numbers_entail_wit_2 : quicksort_numbers_entail_wit_2 := by
   unfold quicksort_numbers_entail_wit_2
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1_2 rows1_2 lens1 pivot_length scan boundary NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1 flat1_2 boundary scan pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
   have hspan := row_span_bounds scan count_pre number_width_pre (by omega) (by omega) (by omega)
   have PreH18 : (RowsWellFormed rows1_2 lens1 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1 count_pre number_width_pre NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28
   have hw := PreH18.2.2 scan ⟨by omega,by omega⟩
-  Exists flat1_2 rows1_2 lens1
+  Exists rows1_2 lens1 flat1_2
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -315,13 +315,13 @@ theorem proof_of_quicksort_numbers_entail_wit_2 : quicksort_numbers_entail_wit_2
 theorem proof_of_quicksort_numbers_entail_wit_3_1 : quicksort_numbers_entail_wit_3_1 := by
   unfold quicksort_numbers_entail_wit_3_1
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1 rows1_2 position comparison total_length current_length lens1_2 pivot_length boundary scan NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison position NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
   have PreH48 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
   have PreH52 : (FlatRows flat1 rows1_2 count_pre number_width_pre) := NewPreH42
   have hd : Znth (scan*number_width_pre+position) flat1 0=ConcatLeftDigit rows1_2 lens1_2 scan high_pre position := by
     rw [FlatRows_Znth__compare_left_digit flat1 rows1_2 count_pre number_width_pre scan position PreH52 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩]
     exact (ConcatLeftDigit_first__compare_left_digit rows1_2 lens1_2 count_pre number_width_pre scan high_pre position PreH48 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩).symm
-  Exists flat1 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -346,14 +346,14 @@ theorem proof_of_quicksort_numbers_entail_wit_3_1 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_3_2 : quicksort_numbers_entail_wit_3_2 := by
   unfold quicksort_numbers_entail_wit_3_2
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1 rows1_2 position comparison total_length current_length lens1_2 pivot_length boundary scan NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison position NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
   have PreH37 : (current_length = (Znth (scan) (lens1_2) ((0 : Int)))) := NewPreH21
   have PreH46 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
   have PreH50 : (FlatRows flat1 rows1_2 count_pre number_width_pre) := NewPreH42
   have hd : Znth (high_pre*number_width_pre+(position-current_length)) flat1 0=ConcatLeftDigit rows1_2 lens1_2 scan high_pre position := by
     rw [FlatRows_Znth__compare_left_digit flat1 rows1_2 count_pre number_width_pre high_pre (position-current_length) PreH50 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩,PreH37]
     exact (ConcatLeftDigit_second__compare_left_digit rows1_2 lens1_2 count_pre number_width_pre scan high_pre position PreH46 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩).symm
-  Exists flat1 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -378,11 +378,11 @@ theorem proof_of_quicksort_numbers_entail_wit_3_2 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_4_1 : quicksort_numbers_entail_wit_4_1 := by
   unfold quicksort_numbers_entail_wit_4_1
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison position left_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison position left_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
   have PreH50 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
   have PreH54 : (FlatRows flat1 rows1_2 count_pre number_width_pre) := NewPreH42
   have hd := ConcatRightDigit_first_flat__compare_right_digit flat1 rows1_2 lens1_2 count_pre number_width_pre scan high_pre position PreH54 PreH50 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
-  Exists flat1 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -407,13 +407,13 @@ theorem proof_of_quicksort_numbers_entail_wit_4_1 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_4_2 : quicksort_numbers_entail_wit_4_2 := by
   unfold quicksort_numbers_entail_wit_4_2
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison position left_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison position left_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42
   have PreH37 : (pivot_length = (Znth (high_pre) (lens1_2) ((0 : Int)))) := NewPreH19
   have PreH48 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
   have PreH52 : (FlatRows flat1 rows1_2 count_pre number_width_pre) := NewPreH42
   have hd := ConcatRightDigit_second_flat__compare_right_digit flat1 rows1_2 lens1_2 count_pre number_width_pre scan high_pre position PreH52 PreH48 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ (by omega) (by omega)
   rw [←PreH37] at hd
-  Exists flat1 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -438,7 +438,7 @@ theorem proof_of_quicksort_numbers_entail_wit_4_2 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_5 : quicksort_numbers_entail_wit_5 := by
   unfold quicksort_numbers_entail_wit_5
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
   have PreH1 : (left_digit = right_digit) := NewPreH1
   have PreH25 : (left_digit = (ConcatLeftDigit (rows1_2) (lens1_2) (scan) (high_pre) (position))) := NewPreH29
   have PreH26 : (right_digit = (ConcatRightDigit (rows1_2) (lens1_2) (scan) (high_pre) (position))) := NewPreH30
@@ -446,7 +446,7 @@ theorem proof_of_quicksort_numbers_entail_wit_5 : quicksort_numbers_entail_wit_5
   have PreH29 : (ConcatComparePrefix rows1_2 lens1_2 scan high_pre position) := NewPreH41
   have hlen := concat_item_digits_Zlength__compare_outcome rows1_2 lens1_2 count_pre number_width_pre scan high_pre PreH27 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   have hc := ConcatComparePrefix_step__compare_outcome rows1_2 lens1_2 scan high_pre position PreH29 (by rw [←PreH25,←PreH26]; exact PreH1) (by rw [hlen]; omega)
-  Exists flat1_2 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1_2
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -471,7 +471,7 @@ theorem proof_of_quicksort_numbers_entail_wit_5 : quicksort_numbers_entail_wit_5
 theorem proof_of_quicksort_numbers_entail_wit_6_1 : quicksort_numbers_entail_wit_6_1 := by
   unfold quicksort_numbers_entail_wit_6_1
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1_2 rows1_2 position comparison total_length current_length lens1_2 pivot_length boundary scan NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison position NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41
   have PreH22 : (comparison = (0 : Int)) := NewPreH26
   have PreH25 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37
   have PreH27 : (ConcatComparePrefix rows1_2 lens1_2 scan high_pre position) := NewPreH39
@@ -479,7 +479,7 @@ theorem proof_of_quicksort_numbers_entail_wit_6_1 : quicksort_numbers_entail_wit
     rw [concat_item_digits_Zlength__compare_outcome rows1_2 lens1_2 count_pre number_width_pre scan high_pre PreH25 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩]
     omega)
   sep_apply (store_int_undef_store_int naive_C_Rules (&("position")) position)
-  Exists flat1_2 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1_2
   Intros_p hvalid0
   split_pure_spatial
   · cancel
@@ -506,7 +506,7 @@ theorem proof_of_quicksort_numbers_entail_wit_6_1 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_6_2 : quicksort_numbers_entail_wit_6_2 := by
   unfold quicksort_numbers_entail_wit_6_2
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
   have PreH1 : (left_digit ≠ right_digit) := NewPreH1
   have PreH22 : (comparison = (0 : Int)) := NewPreH26
   have PreH25 : (left_digit = (ConcatLeftDigit (rows1_2) (lens1_2) (scan) (high_pre) (position))) := NewPreH29
@@ -518,7 +518,7 @@ theorem proof_of_quicksort_numbers_entail_wit_6_2 : quicksort_numbers_entail_wit
     omega) (by rw [←PreH25,←PreH26]; exact PreH1)
   rw [←PreH25,←PreH26] at hc
   sep_apply (store_int_undef_store_int naive_C_Rules (&("position")) position)
-  Exists flat1_2 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1_2
   Intros_p hvalid0
   split_pure_spatial
   · cancel
@@ -545,14 +545,14 @@ theorem proof_of_quicksort_numbers_entail_wit_6_2 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_7 : quicksort_numbers_entail_wit_7 := by
   unfold quicksort_numbers_entail_wit_7
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1_2 flat1 scan boundary pivot_length current_length total_length comparison NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
   have hspan := row_span_bounds (boundary+1) count_pre number_width_pre (by omega) (by omega) (by omega)
   have PreH22 : (RowsWellFormed rows1 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1 lens1_2 count_pre number_width_pre NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34
   have PreH23 : (PartitionScanState rows rows1 lens lens1_2 low_pre high_pre boundary scan) := NewPreH35
   have he : boundary+1-1=boundary := by omega
   have hs := SwapRowsPrefix_zero__scan_row_swap rows1 lens1_2 count_pre number_width_pre (boundary+1) scan PreH22 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   repeat sep_apply (store_int_undef_store_int naive_C_Rules _ _)
-  Exists flat1 rows1 rows1 lens1_2
+  Exists rows1 rows1 lens1_2 flat1
   Intros_p hvalid0
   Intros_p hvalid1
   split_pure_spatial
@@ -580,14 +580,14 @@ theorem proof_of_quicksort_numbers_entail_wit_7 : quicksort_numbers_entail_wit_7
 theorem proof_of_quicksort_numbers_entail_wit_8 : quicksort_numbers_entail_wit_8 := by
   unfold quicksort_numbers_entail_wit_8
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat_now_2 rows_now_2 comparison rows_before_2 lens1_2 pivot_length column scan boundary NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows_before_2 rows_now_2 lens1_2 flat_now_2 boundary scan column pivot_length comparison NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
   have PreH35 : (RowsWellFormed rows_before_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows_before_2 lens1_2 count_pre number_width_pre NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33
   have PreH39 : (SwapRowsPrefix rows_before_2 rows_now_2 boundary scan column number_width_pre) := NewPreH37
   have PreH41 : (FlatRows flat_now_2 rows_now_2 count_pre number_width_pre) := NewPreH39
   have hb := PreH35.2.2 boundary ⟨by omega,by omega⟩
   have hs := PreH35.2.2 scan ⟨by omega,by omega⟩
   obtain ⟨rows_next,hflat,hswap⟩ := FlatRows_swap_progress_step__scan_row_swap flat_now_2 rows_before_2 rows_now_2 count_pre number_width_pre boundary scan column PreH41 PreH35.1 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ hb.1 hs.1 ⟨by omega,by omega⟩ PreH39
-  Exists (replace_Znth (scan*number_width_pre+column) (Znth (boundary*number_width_pre+column) flat_now_2 0) (replace_Znth (boundary*number_width_pre+column) (Znth (scan*number_width_pre+column) flat_now_2 0) flat_now_2)) rows_next rows_before_2 lens1_2
+  Exists rows_before_2 rows_next lens1_2 (replace_Znth (scan*number_width_pre+column) (Znth (boundary*number_width_pre+column) flat_now_2 0) (replace_Znth (boundary*number_width_pre+column) (Znth (scan*number_width_pre+column) flat_now_2 0) flat_now_2))
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -613,7 +613,7 @@ theorem proof_of_quicksort_numbers_entail_wit_8 : quicksort_numbers_entail_wit_8
 theorem proof_of_quicksort_numbers_entail_wit_9_1 : quicksort_numbers_entail_wit_9_1 := by
   unfold quicksort_numbers_entail_wit_9_1
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat_now rows_now comparison rows_before lens1_2 pivot_length column scan boundary NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows_before rows_now lens1_2 flat_now boundary scan column pivot_length comparison NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
   have PreH16 : (pivot_length = (Znth (high_pre) (lens1_2) ((0 : Int)))) := NewPreH22
   have PreH19 : (RowsWellFormed rows_before lens1_2 count_pre number_width_pre) := rows_from_annotation rows_before lens1_2 count_pre number_width_pre NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33
   have PreH20 : (PartitionScanState rows rows_before lens lens1_2 low_pre high_pre (boundary - 1) scan) := NewPreH34
@@ -634,7 +634,7 @@ theorem proof_of_quicksort_numbers_entail_wit_9_1 : quicksort_numbers_entail_wit
     rw [Znth_swap_Znth_diff__scan_advance Int 0 boundary scan high_pre lens1_2 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ (by omega) (by omega)]
     exact PreH16
   sep_apply (store_int_undef_store_int naive_C_Rules (&("comparison")) comparison)
-  Exists flat_now rows_now (swap_Znth 0 boundary scan lens1_2)
+  Exists rows_now (swap_Znth 0 boundary scan lens1_2) flat_now
   Intros_p hvalid0
   split_pure_spatial
   · unfold swap_Znth
@@ -663,14 +663,14 @@ theorem proof_of_quicksort_numbers_entail_wit_9_1 : quicksort_numbers_entail_wit
 theorem proof_of_quicksort_numbers_entail_wit_9_2 : quicksort_numbers_entail_wit_9_2 := by
   unfold quicksort_numbers_entail_wit_9_2
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 scan boundary pivot_length current_length total_length comparison NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38
   have PreH1 : (comparison <= (0 : Int)) := NewPreH1
   have PreH23 : (PartitionScanState rows rows1_2 lens lens1_2 low_pre high_pre boundary scan) := NewPreH35
   have PreH24 : (ConcatCompareOutcome rows1_2 lens1_2 scan high_pre comparison) := NewPreH36
   have hnot := ConcatCompareOutcome_nonpositive_not_item_before__scan_advance rows1_2 lens1_2 scan high_pre comparison PreH24 PreH1
   have hs := PartitionScanState_advance_nonbefore__scan_advance rows rows1_2 lens lens1_2 low_pre high_pre boundary scan PreH23 hnot
   repeat sep_apply (store_int_undef_store_int naive_C_Rules _ _)
-  Exists flat1_2 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1_2
   Intros_p hvalid0
   Intros_p hvalid1
   Intros_p hvalid2
@@ -697,9 +697,8 @@ theorem proof_of_quicksort_numbers_entail_wit_9_2 : quicksort_numbers_entail_wit
 
 theorem proof_of_quicksort_numbers_entail_wit_10 : quicksort_numbers_entail_wit_10 := by
   unfold quicksort_numbers_entail_wit_10
-  left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 boundary scan pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29
-  Exists flat1_2 rows1_2 lens1_2
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 boundary scan pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29
+  Exists rows1_2 lens1_2 flat1_2
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -723,7 +722,7 @@ theorem proof_of_quicksort_numbers_entail_wit_10 : quicksort_numbers_entail_wit_
 theorem proof_of_quicksort_numbers_entail_wit_11 : quicksort_numbers_entail_wit_11 := by
   unfold quicksort_numbers_entail_wit_11
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1 rows1 lens1_2 pivot_length scan boundary NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1_2 flat1 boundary scan pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
   have hspan := row_span_bounds (boundary+1) count_pre number_width_pre (by omega) (by omega) (by omega)
   have PreH18 : (RowsWellFormed rows1 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1 lens1_2 count_pre number_width_pre NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28
   have PreH19 : (PartitionScanState rows rows1 lens lens1_2 low_pre high_pre boundary scan) := NewPreH29
@@ -732,7 +731,7 @@ theorem proof_of_quicksort_numbers_entail_wit_11 : quicksort_numbers_entail_wit_
   have he : boundary+1-1=boundary := by omega
   have hz := SwapRowsPrefix_zero__scan_advance rows1 lens1_2 count_pre number_width_pre (boundary+1) high_pre PreH18 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   repeat sep_apply (store_int_undef_store_int naive_C_Rules _ _)
-  Exists flat1 rows1 rows1 lens1_2
+  Exists rows1 rows1 lens1_2 flat1
   Intros_p hvalid0
   Intros_p hvalid1
   split_pure_spatial
@@ -760,14 +759,14 @@ theorem proof_of_quicksort_numbers_entail_wit_11 : quicksort_numbers_entail_wit_
 theorem proof_of_quicksort_numbers_entail_wit_12 : quicksort_numbers_entail_wit_12 := by
   unfold quicksort_numbers_entail_wit_12
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat_now_2 rows_now_2 rows_before_2 lens1_2 pivot_length column pivot NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows_before_2 rows_now_2 lens1_2 flat_now_2 pivot column pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34
   have PreH30 : (RowsWellFormed rows_before_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows_before_2 lens1_2 count_pre number_width_pre NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30
   have PreH32 : (SwapRowsPrefix rows_before_2 rows_now_2 pivot high_pre column number_width_pre) := NewPreH32
   have PreH34 : (FlatRows flat_now_2 rows_now_2 count_pre number_width_pre) := NewPreH34
   have hp := PreH30.2.2 pivot ⟨by omega,by omega⟩
   have hh := PreH30.2.2 high_pre ⟨by omega,by omega⟩
   obtain ⟨rows_next,hflat,hswap⟩ := FlatRows_swap_progress_step__scan_row_swap flat_now_2 rows_before_2 rows_now_2 count_pre number_width_pre pivot high_pre column PreH34 PreH30.1 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ hp.1 hh.1 ⟨by omega,by omega⟩ PreH32
-  Exists (replace_Znth (high_pre*number_width_pre+column) (Znth (pivot*number_width_pre+column) flat_now_2 0) (replace_Znth (pivot*number_width_pre+column) (Znth (high_pre*number_width_pre+column) flat_now_2 0) flat_now_2)) rows_next rows_before_2 lens1_2
+  Exists rows_before_2 rows_next lens1_2 (replace_Znth (high_pre*number_width_pre+column) (Znth (pivot*number_width_pre+column) flat_now_2 0) (replace_Znth (pivot*number_width_pre+column) (Znth (high_pre*number_width_pre+column) flat_now_2 0) flat_now_2))
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -793,7 +792,7 @@ theorem proof_of_quicksort_numbers_entail_wit_12 : quicksort_numbers_entail_wit_
 theorem proof_of_quicksort_numbers_entail_wit_13 : quicksort_numbers_entail_wit_13 := by
   unfold quicksort_numbers_entail_wit_13
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat_now rows_now rows_before lens1_2 pivot_length column pivot NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows_before rows_now lens1_2 flat_now pivot column pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34
   have PreH15 : (pivot_length = (Znth (high_pre) (lens1_2) ((0 : Int)))) := NewPreH19
   have PreH18 : (RowsWellFormed rows_before lens1_2 count_pre number_width_pre) := rows_from_annotation rows_before lens1_2 count_pre number_width_pre NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30
   have PreH19 : (PartitionScanState rows rows_before lens lens1_2 low_pre high_pre (pivot - 1) high_pre) := NewPreH31
@@ -820,7 +819,7 @@ theorem proof_of_quicksort_numbers_entail_wit_13 : quicksort_numbers_entail_wit_
     rw [hea,sum_swap_Znth__pivot_finalization lens1_2 pivot high_pre ⟨by omega,by omega⟩ ⟨by omega,by omega⟩]
     exact PreH21
   sep_apply (store_int_undef_store_int naive_C_Rules (&("pivot_length")) pivot_length)
-  Exists flat_now (replace_Znth pivot pivot_length (replace_Znth high_pre (Znth pivot lens1_2 0) lens1_2)) rows_now
+  Exists rows_now (replace_Znth pivot pivot_length (replace_Znth high_pre (Znth pivot lens1_2 0) lens1_2)) flat_now
   Intros_p hvalid0
   split_pure_spatial
   · cancel
@@ -849,7 +848,7 @@ theorem proof_of_quicksort_numbers_entail_wit_13 : quicksort_numbers_entail_wit_
 
 theorem proof_of_quicksort_numbers_safety_wit_6_split_goal_1 : quicksort_numbers_safety_wit_6_split_goal_1 := by
   unfold quicksort_numbers_safety_wit_6_split_goal_1
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1 rows1 lens1 pivot_length scan boundary NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 boundary scan pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
   have PreH18 : (RowsWellFormed rows1 lens1 count_pre number_width_pre) := rows_from_annotation rows1 lens1 count_pre number_width_pre NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28
   have hb := PreH18.2.2 scan ⟨by omega,by omega⟩
   dump_pre_spatial
@@ -859,7 +858,7 @@ theorem proof_of_quicksort_numbers_safety_wit_6_split_goal_1 : quicksort_numbers
 
 theorem proof_of_quicksort_numbers_safety_wit_6_split_goal_2 : quicksort_numbers_safety_wit_6_split_goal_2 := by
   unfold quicksort_numbers_safety_wit_6_split_goal_2
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1 rows1 lens1 pivot_length scan boundary NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 boundary scan pivot_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31
   have PreH18 : (RowsWellFormed rows1 lens1 count_pre number_width_pre) := rows_from_annotation rows1 lens1 count_pre number_width_pre NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28
   have hb := PreH18.2.2 scan ⟨by omega,by omega⟩
   dump_pre_spatial
@@ -869,7 +868,7 @@ theorem proof_of_quicksort_numbers_safety_wit_6_split_goal_2 : quicksort_numbers
 
 theorem proof_of_quicksort_numbers_safety_wit_19_split_goal_1 : quicksort_numbers_safety_wit_19_split_goal_1 := by
   unfold quicksort_numbers_safety_wit_19_split_goal_1
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
   have PreH27 : (RowsWellFormed rows1 lens1 count_pre number_width_pre) := rows_from_annotation rows1 lens1 count_pre number_width_pre NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
   subst left_digit right_digit
   have hl := concat_left_digit_bounds__safety_arithmetic rows1 lens1 count_pre number_width_pre scan high_pre position PreH27 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
@@ -881,7 +880,7 @@ theorem proof_of_quicksort_numbers_safety_wit_19_split_goal_1 : quicksort_number
 
 theorem proof_of_quicksort_numbers_safety_wit_19_split_goal_2 : quicksort_numbers_safety_wit_19_split_goal_2 := by
   unfold quicksort_numbers_safety_wit_19_split_goal_2
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 scan boundary pivot_length current_length total_length comparison position left_digit right_digit NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39 NewPreH40 NewPreH41 NewPreH42 NewPreH43
   have PreH27 : (RowsWellFormed rows1 lens1 count_pre number_width_pre) := rows_from_annotation rows1 lens1 count_pre number_width_pre NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
   subst left_digit right_digit
   have hl := concat_left_digit_bounds__safety_arithmetic rows1 lens1 count_pre number_width_pre scan high_pre position PreH27 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
@@ -894,7 +893,7 @@ theorem proof_of_quicksort_numbers_safety_wit_19_split_goal_2 : quicksort_number
 theorem proof_of_quicksort_numbers_return_wit_1 : quicksort_numbers_return_wit_1 := by
   unfold quicksort_numbers_return_wit_1
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre pivot rows1_2 lens1_2 flat1_2 rows2 lens2 flat2 lens1_3 flat1_3 rows1_3 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 rows2 lens2 flat2 pivot rows1_3 lens1_3 flat1_3 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35 NewPreH36 NewPreH37 NewPreH38 NewPreH39
   have hTransport0 := RowsWellFormed_permutation__annotation rows2 rows1_3 lens2 lens1_3 count_pre number_width_pre ((RowsWellFormed_permutation__annotation rows1_2 rows2 lens1_2 lens2 count_pre number_width_pre (rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34) NewPreH7).1) NewPreH2
   have hTransportSum0 := hTransport0.2
   have hTransport1 := RowsWellFormed_permutation__annotation rows1_2 rows2 lens1_2 lens2 count_pre number_width_pre (rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34) NewPreH7
@@ -920,7 +919,7 @@ theorem proof_of_quicksort_numbers_return_wit_1 : quicksort_numbers_return_wit_1
     (same_outside_paired_range_trans__quicksort_range_composition rows1_2 rows2 rows1_3 lens1_2 lens2 lens1_3 low_pre high_pre hs12 hs23)
   have hp := paired_permutation_trans__quicksort_range_composition rows rows1_2 rows1_3 lens lens1_2 lens1_3 PreH27
     (paired_permutation_trans__quicksort_range_composition rows1_2 rows2 rows1_3 lens1_2 lens2 lens1_3 PreH10 PreH3)
-  Exists lens1_3 flat1_3 rows1_3
+  Exists rows1_3 lens1_3 flat1_3
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -947,7 +946,7 @@ theorem proof_of_quicksort_numbers_return_wit_1 : quicksort_numbers_return_wit_1
 theorem proof_of_quicksort_numbers_return_wit_2 : quicksort_numbers_return_wit_2 := by
   unfold quicksort_numbers_return_wit_2
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre pivot rows1_2 lens1_2 flat1_2 rows2 lens2 flat2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 rows2 lens2 flat2 pivot NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35
   have hTransport0 := RowsWellFormed_permutation__annotation rows1_2 rows2 lens1_2 lens2 count_pre number_width_pre (rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30) NewPreH3
   have hTransportSum0 := hTransport0.2
   have PreH2 : (RowsWellFormed rows2 lens2 count_pre number_width_pre) := (RowsWellFormed_permutation__annotation rows1_2 rows2 lens1_2 lens2 count_pre number_width_pre (rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30) NewPreH3).1
@@ -963,7 +962,7 @@ theorem proof_of_quicksort_numbers_return_wit_2 : quicksort_numbers_return_wit_2
   have hchange := same_outside_paired_range_weaken__quicksort_range_composition rows1_2 rows2 lens1_2 lens2 low_pre (pivot-1) low_pre high_pre (by omega) (by omega) PreH5
   have hs := same_outside_paired_range_trans__quicksort_range_composition rows rows1_2 rows2 lens lens1_2 lens2 low_pre high_pre PreH22 hchange
   have hp := paired_permutation_trans__quicksort_range_composition rows rows1_2 rows2 lens lens1_2 lens2 PreH21 PreH4
-  Exists lens2 flat2 rows2
+  Exists rows2 lens2 flat2
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -990,7 +989,7 @@ theorem proof_of_quicksort_numbers_return_wit_2 : quicksort_numbers_return_wit_2
 theorem proof_of_quicksort_numbers_return_wit_3 : quicksort_numbers_return_wit_3 := by
   unfold quicksort_numbers_return_wit_3
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre pivot rows1_2 lens1_2 flat1_2 lens1_3 flat1_3 rows1_3 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1_2 lens1_2 flat1_2 pivot rows1_3 lens1_3 flat1_3 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33 NewPreH34 NewPreH35
   have hTransport0 := RowsWellFormed_permutation__annotation rows1_2 rows1_3 lens1_2 lens1_3 count_pre number_width_pre (rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30) NewPreH2
   have hTransportSum0 := hTransport0.2
   have PreH1 : (RowsWellFormed rows1_3 lens1_3 count_pre number_width_pre) := (RowsWellFormed_permutation__annotation rows1_2 rows1_3 lens1_2 lens1_3 count_pre number_width_pre (rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30) NewPreH2).1
@@ -1006,7 +1005,7 @@ theorem proof_of_quicksort_numbers_return_wit_3 : quicksort_numbers_return_wit_3
   have hchange := same_outside_paired_range_weaken__quicksort_range_composition rows1_2 rows1_3 lens1_2 lens1_3 (pivot+1) high_pre low_pre high_pre (by omega) (by omega) PreH4
   have hs := same_outside_paired_range_trans__quicksort_range_composition rows rows1_2 rows1_3 lens lens1_2 lens1_3 low_pre high_pre PreH22 hchange
   have hp := paired_permutation_trans__quicksort_range_composition rows rows1_2 rows1_3 lens lens1_2 lens1_3 PreH21 PreH3
-  Exists lens1_3 flat1_3 rows1_3
+  Exists rows1_3 lens1_3 flat1_3
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -1033,9 +1032,9 @@ theorem proof_of_quicksort_numbers_return_wit_3 : quicksort_numbers_return_wit_3
 theorem proof_of_quicksort_numbers_return_wit_4 : quicksort_numbers_return_wit_4 := by
   unfold quicksort_numbers_return_wit_4
   left
-  intro flat lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22
+  intro rows lens flat numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22
   have PreH13 : (RowsWellFormed rows lens count_pre number_width_pre) := rows_from_annotation rows lens count_pre number_width_pre NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21
-  Exists lens flat rows
+  Exists rows lens flat
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -1062,7 +1061,7 @@ theorem proof_of_quicksort_numbers_return_wit_4 : quicksort_numbers_return_wit_4
 theorem proof_of_concatenating_numbers_entail_wit_3 : concatenating_numbers_entail_wit_3 := by
   unfold concatenating_numbers_entail_wit_3
   left
-  intro lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre flat1_2 result_length output_2 lens1_2 rows1_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26
+  intro rows lens numbers_pre count_pre number_width_pre lengths_pre result_pre rows1_2 lens1_2 flat1_2 output_2 i result_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26
   have hspan := row_span_bounds i count_pre number_width_pre (by omega) (by omega) (by omega)
   have PreH10 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18
   have PreH14 : (output_2 = (ConcatenatedPrefix (rows1_2) (lens1_2) (i))) := NewPreH22
@@ -1072,7 +1071,7 @@ theorem proof_of_concatenating_numbers_entail_wit_3 : concatenating_numbers_enta
     have hb := ConcatenatedOutputPrefix_lt_sum__output_inner_loop rows1_2 lens1_2 count_pre number_width_pre i 0 PreH10 ⟨by omega, by omega⟩ ⟨by omega, by omega⟩
     rw [←ho] at hb
     omega
-  Exists flat1_2 output_2 rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1_2 output_2
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -1098,7 +1097,7 @@ theorem proof_of_concatenating_numbers_entail_wit_3 : concatenating_numbers_enta
 theorem proof_of_concatenating_numbers_entail_wit_4 : concatenating_numbers_entail_wit_4 := by
   unfold concatenating_numbers_entail_wit_4
   left
-  intro lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre flat1_2 output_2 rows1_2 result_length lens1_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33
+  intro rows lens numbers_pre count_pre number_width_pre lengths_pre result_pre rows1_2 lens1_2 flat1_2 output_2 i j result_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33
   have PreH28 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25
   have PreH32 : (output_2 = (ConcatenatedOutputPrefix (rows1_2) (lens1_2) (i) (j))) := NewPreH29
   have PreH33 : (result_length = (Zlength (output_2))) := NewPreH30
@@ -1112,7 +1111,7 @@ theorem proof_of_concatenating_numbers_entail_wit_4 : concatenating_numbers_enta
     rw [←hnext, Zlength_app] at hb
     simp only [Zlength_cons, Zlength_nil] at hb
     omega
-  Exists flat1_2 (output_2++[Znth (i*number_width_pre+j) flat1_2 0]) rows1_2 lens1_2
+  Exists rows1_2 lens1_2 flat1_2 (output_2++[Znth (i*number_width_pre+j) flat1_2 0])
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -1139,10 +1138,10 @@ theorem proof_of_concatenating_numbers_entail_wit_4 : concatenating_numbers_enta
 theorem proof_of_concatenating_numbers_entail_wit_5 : concatenating_numbers_entail_wit_5 := by
   unfold concatenating_numbers_entail_wit_5
   left
-  intro lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre flat1_2 output_2 rows1_2 result_length lens1_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33
+  intro rows lens numbers_pre count_pre number_width_pre lengths_pre result_pre rows1_2 lens1_2 flat1_2 output_2 i j result_length NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29 NewPreH30 NewPreH31 NewPreH32 NewPreH33
   have PreH14 : (RowsWellFormed rows1_2 lens1_2 count_pre number_width_pre) := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25
   have PreH18 : (output_2 = (ConcatenatedOutputPrefix (rows1_2) (lens1_2) (i) (j))) := NewPreH29
-  Exists flat1_2 output_2 lens1_2 rows1_2
+  Exists rows1_2 lens1_2 flat1_2 output_2
   split_pure_spatial
   · cancel
     try exact naive_C_Rules.toContext.derivable1_refl _
@@ -1167,7 +1166,7 @@ theorem proof_of_concatenating_numbers_entail_wit_5 : concatenating_numbers_enta
 theorem proof_of_concatenating_numbers_entail_wit_1 : concatenating_numbers_entail_wit_1 := by
   unfold concatenating_numbers_entail_wit_1
   left
-  intro flat lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hwidth := decimal_rows_lengths_from_map rows number_width_pre PreH9
   have hflat : FlatRows flat rows count_pre number_width_pre := by
     refine ⟨?_, PreH7, ?_⟩
@@ -1201,7 +1200,7 @@ theorem proof_of_concatenating_numbers_entail_wit_1 : concatenating_numbers_enta
 theorem proof_of_concatenating_numbers_entail_wit_2_1 : concatenating_numbers_entail_wit_2_1 := by
   unfold concatenating_numbers_entail_wit_2_1
   left
-  intro flat lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre lens1_2 flat1_2 rows1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre rows1_2 lens1_2 flat1_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have hWF := rows_from_annotation rows lens count_pre number_width_pre PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   obtain ⟨hWF1, hsum⟩ := RowsWellFormed_permutation__annotation rows rows1_2 lens lens1_2 count_pre number_width_pre hWF PreH2
   have hsorted : GreedySorted rows1_2 lens1_2 := by
@@ -1209,7 +1208,7 @@ theorem proof_of_concatenating_numbers_entail_wit_2_1 : concatenating_numbers_en
     apply PreH4 i j
     have hr := hWF1.1
     omega
-  Exists flat1_2 ([] : List Int) lens1_2 rows1_2
+  Exists rows1_2 lens1_2 flat1_2 ([] : List Int)
   rw [ConcatenatedPrefix_zero__output_setup]
   sep_apply (intArray.undef_full_to_undef_seg result_pre (sum lens))
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (intArray.seg_empty result_pre 0 0)).2)
@@ -1236,7 +1235,7 @@ theorem proof_of_concatenating_numbers_entail_wit_2_1 : concatenating_numbers_en
 theorem proof_of_concatenating_numbers_entail_wit_2_2 : concatenating_numbers_entail_wit_2_2 := by
   unfold concatenating_numbers_entail_wit_2_2
   left
-  intro flat lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hWF := rows_from_annotation rows lens count_pre number_width_pre PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hcount : count_pre = 1 := by omega
   have hperm := paired_permutation_refl__quicksort_range_composition rows lens (PreH8.trans PreH9.symm)
@@ -1245,7 +1244,7 @@ theorem proof_of_concatenating_numbers_entail_wit_2_2 : concatenating_numbers_en
     have he : i = j := by omega
     subst j
     exact ⟨rfl, Or.inl rfl⟩
-  Exists flat ([] : List Int) lens rows
+  Exists rows lens flat ([] : List Int)
   rw [ConcatenatedPrefix_zero__output_setup]
   sep_apply (intArray.undef_full_to_undef_seg result_pre (sum lens))
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (intArray.seg_empty result_pre 0 0)).2)
@@ -1272,7 +1271,7 @@ theorem proof_of_concatenating_numbers_entail_wit_2_2 : concatenating_numbers_en
 theorem proof_of_quicksort_numbers_partial_solve_wit_23_pure : quicksort_numbers_partial_solve_wit_23_pure := by
   unfold quicksort_numbers_partial_solve_wit_23_pure
   left
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre pivot rows1 lens1 flat1 rows2 lens2 flat2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 rows2 lens2 flat2 pivot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF := rows_from_annotation rows1 lens1 count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   obtain ⟨hWF2, hsum⟩ := RowsWellFormed_permutation__annotation rows1 rows2 lens1 lens2 count_pre number_width_pre hWF PreH3
   split_pures <;> dump_pre_spatial
@@ -1293,7 +1292,7 @@ theorem proof_of_quicksort_numbers_partial_solve_wit_23_pure : quicksort_numbers
 theorem proof_of_quicksort_numbers_safety_wit_6 : quicksort_numbers_safety_wit_6 := by
   unfold quicksort_numbers_safety_wit_6
   right
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre flat1 rows1 lens1 pivot_length scan boundary PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 boundary scan pivot_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have hw := rows_from_annotation rows1 lens1 count_pre number_width_pre PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   have hb := hw.2.2 scan ⟨by omega, by omega⟩
   split_pures <;> dump_pre_spatial
@@ -1305,7 +1304,7 @@ theorem proof_of_quicksort_numbers_safety_wit_6 : quicksort_numbers_safety_wit_6
 theorem proof_of_quicksort_numbers_safety_wit_19 : quicksort_numbers_safety_wit_19 := by
   unfold quicksort_numbers_safety_wit_19
   right
-  intro lens rows numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 scan boundary pivot_length current_length total_length comparison position left_digit right_digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  intro rows lens numbers_pre lengths_pre count_pre number_width_pre low_pre high_pre rows1 lens1 flat1 scan boundary pivot_length current_length total_length comparison position left_digit right_digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
   have hw := rows_from_annotation rows1 lens1 count_pre number_width_pre PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   subst left_digit right_digit
   have hleft := concat_left_digit_bounds__safety_arithmetic rows1 lens1 count_pre number_width_pre scan high_pre position hw ⟨by omega, by omega⟩ ⟨by omega, by omega⟩ ⟨by omega, by omega⟩
@@ -1319,7 +1318,7 @@ theorem proof_of_quicksort_numbers_safety_wit_19 : quicksort_numbers_safety_wit_
 theorem proof_of_concatenating_numbers_return_wit_1 : concatenating_numbers_return_wit_1 := by
   unfold concatenating_numbers_return_wit_1
   left
-  intro lens rows numbers_pre count_pre number_width_pre lengths_pre result_pre flat1 result_length output_2 lens1_2 rows1_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  intro rows lens numbers_pre count_pre number_width_pre lengths_pre result_pre rows1_2 lens1_2 flat1 output_2 i result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   have hWF := rows_from_annotation rows1_2 lens1_2 count_pre number_width_pre PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   have hi : i = count_pre := by omega
   have hout : output_2 = concatenate_rows rows1_2 lens1_2 := by

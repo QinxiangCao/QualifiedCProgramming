@@ -24,39 +24,39 @@ mpn_normalized_size(unsigned int *xp, int n)
 */
 {
   /*@
-    mpd_store_Z(UINT_MOD, xp, val_plain, n) $ plain
+    mpd_store_Z(UINT_MOD, xp, val, n) $ (plain) plain
     which implies
     exists lp,
-      list_to_Z(UINT_MOD, lp) == val_plain &&
+      list_to_Z(UINT_MOD, lp) == val &&
       list_within_bound(UINT_MOD, lp) &&
       Zlength(lp) == n &&
       UIntArray::full(xp, n, lp)
   */
-  /*@ Given lp $ plain */
+  /*@ Given lp $ (plain) plain */
   /*@ n <= INT_MAX by local */
   /*@
-    mpd_store_Z(UINT_MOD, xp, val_read0, n) $ read0
+    mpd_store_Z(UINT_MOD, xp, val, n) $ (read0) read0
     which implies
     exists l,
-      list_to_Z(UINT_MOD, l) == val_read0 &&
+      list_to_Z(UINT_MOD, l) == val &&
       list_within_bound(UINT_MOD, l) &&
       Zlength(l) == n &&
       UIntArray::full(xp, n, l)
   */
-  /*@ Given l $ read0 */
+  /*@ Given l $ (read0) read0 */
   /*@ Inv
-    plain:
+    $ (plain) plain:
       n >= 0 && n <= n@pre &&
-      list_to_Z(UINT_MOD, sublist(0, n, lp)) == val_plain &&
+      list_to_Z(UINT_MOD, sublist(0, n, lp)) == val &&
       UIntArray::full(xp@pre, n, sublist(0, n, lp)) *
       UIntArray::undef_seg(xp@pre, n, n@pre);
-    read0:
+    $ (read0) read0:
       xp == xp@pre &&
       n@pre > 0 &&
       n >= 0 &&
       n <= n@pre &&
       normalized_size_read0_guard(n, l) &&
-      list_to_Z(UINT_MOD, sublist(0, n, l)) == val_read0 &&
+      list_to_Z(UINT_MOD, sublist(0, n, l)) == val &&
       list_within_bound(UINT_MOD, l) &&
       Zlength(l) == n@pre &&
       UIntArray::full(xp@pre, n@pre, l)
@@ -73,12 +73,12 @@ mpn_normalized_size(unsigned int *xp, int n)
       n >= 0 &&
       n <= n@pre &&
       normalized_size_read0_guard(n, l) &&
-      list_to_Z(UINT_MOD, sublist(0, n, l)) == val_read0 &&
+      list_to_Z(UINT_MOD, sublist(0, n, l)) == val &&
       list_within_bound(UINT_MOD, l) &&
       Zlength(l) == n@pre &&
       last(sublist(0, n, l), 1) >= 1 &&
       UIntArray::full(xp@pre, n@pre, l)
-      $ read0
+      $ (read0) read0
   */
   return n;
 }

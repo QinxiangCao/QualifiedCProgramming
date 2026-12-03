@@ -1,0 +1,19 @@
+import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_auto
+import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual
+
+namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal_check
+
+open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_auto
+open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual
+
+def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal.VC_Correct where
+  proof_of_list_tail_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_auto.proof_of_list_tail_safety_wit_1
+  proof_of_list_tail_safety_wit_2 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_auto.proof_of_list_tail_safety_wit_2
+  proof_of_list_tail_safety_wit_3 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_auto.proof_of_list_tail_safety_wit_3
+  proof_of_list_tail_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_auto.proof_of_list_tail_partial_solve_wit_1
+  proof_of_list_tail_entail_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual.proof_of_list_tail_entail_wit_1
+  proof_of_list_tail_entail_wit_2 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual.proof_of_list_tail_entail_wit_2
+  proof_of_list_tail_return_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual.proof_of_list_tail_return_wit_1
+  proof_of_list_tail_low_level_spec_entail_high_level_spec := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual.proof_of_list_tail_low_level_spec_entail_high_level_spec
+
+end SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal_check

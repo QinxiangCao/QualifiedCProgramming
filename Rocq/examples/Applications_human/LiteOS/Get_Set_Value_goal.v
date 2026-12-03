@@ -13,55 +13,55 @@ From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
 Definition GET_SORTLIST_VALUE_return_wit_1 :=
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList_pre: Z),
-  (storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") a )
-  **  ((&((sortList_pre)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 |--
   “ (t = t) ”
-  &&  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+  &&  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 ) \/
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList_pre: Z) (PreH1 : (t <= UINT64_MAX)) (PreH2 : (t >= 0)),
-  (storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") a )
-  **  ((&((sortList_pre)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z)  (PreH1 : (t <= UINT64_MAX)) (PreH2 : (t >= 0)),
+  (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 ).
 
 Definition GET_SORTLIST_VALUE_return_wit_1_split_goal_spatial :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList_pre: Z) (PreH1 : (t <= UINT64_MAX)) (PreH2 : (t >= 0)),
-  (storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") a )
-  **  ((&((sortList_pre)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z)  (PreH1 : (t <= UINT64_MAX)) (PreH2 : (t >= 0)),
+  (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 .
 
 Definition GET_SORTLIST_VALUE_partial_solve_wit_1 :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList_pre: Z),
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 .
 
 Definition GET_SORTLIST_VALUE_which_implies_wit_1 :=
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
-  (storesortedLinkNode storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
   (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
   **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 ) \/
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
-  (storesortedLinkNode storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
   (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
   **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 ).
 
 Definition GET_SORTLIST_VALUE_which_implies_wit_1_split_goal_spatial :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
-  (storesortedLinkNode storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
   (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
   **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
@@ -71,54 +71,54 @@ forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
 
 Definition SET_SORTLIST_VALUE_return_wit_1 :=
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (sortList_pre: Z) (value_pre: Z),
-  (storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") a )
-  **  ((&((sortList_pre)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> value_pre)
+forall (A: Type) (a: A) (storeA: (Z -> (A -> Assertion))) (sortList: Z) (value: Z) ,
+  (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> value)
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (value_pre)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (value)) )
 ) \/
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (sortList_pre: Z) (value_pre: Z) (PreH1 : (value_pre <= UINT64_MAX)) (PreH2 : (value_pre >= 0)),
-  (storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") a )
-  **  ((&((sortList_pre)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> value_pre)
+forall (A: Type) (a: A) (storeA: (Z -> (A -> Assertion))) (sortList: Z) (value: Z)  (PreH1 : (value <= UINT64_MAX)) (PreH2 : (value >= 0)),
+  (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> value)
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (value_pre)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (value)) )
 ).
 
 Definition SET_SORTLIST_VALUE_return_wit_1_split_goal_spatial :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (sortList_pre: Z) (value_pre: Z) (PreH1 : (value_pre <= UINT64_MAX)) (PreH2 : (value_pre >= 0)),
-  (storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") a )
-  **  ((&((sortList_pre)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> value_pre)
+forall (A: Type) (a: A) (storeA: (Z -> (A -> Assertion))) (sortList: Z) (value: Z)  (PreH1 : (value <= UINT64_MAX)) (PreH2 : (value >= 0)),
+  (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> value)
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (value_pre)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (value)) )
 .
 
 Definition SET_SORTLIST_VALUE_partial_solve_wit_1 :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList_pre: Z),
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
-  (storesortedLinkNode storeA &((sortList_pre)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 .
 
 Definition SET_SORTLIST_VALUE_which_implies_wit_1 :=
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
-  (storesortedLinkNode storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
   (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
   **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 ) \/
 (
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
-  (storesortedLinkNode storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
   (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
   **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)
 ).
 
 Definition SET_SORTLIST_VALUE_which_implies_wit_1_split_goal_spatial :=
-forall (A: Type) (storeA: (Z -> (A -> Assertion))) (t: Z) (a: A) (sortList: Z),
-  (storesortedLinkNode storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") (mksortedLinkNode (a) (t)) )
+forall (A: Type) (a: A) (t: Z) (storeA: (Z -> (A -> Assertion))) (sortList: Z) ,
+  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )
 |--
   (storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") a )
   **  ((&((sortList)  # "SortLinkList" ->ₛ "responseTime")) # UInt64  |-> t)

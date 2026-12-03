@@ -4,7 +4,7 @@ Require Import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib.
 Local Open Scope sac.
 
 Definition graph_matrix_strategy2 :=
-  forall (j : Z) (n : Z) (i : Z) (size : Z) (rows : (@list (@list Z))) (model : ((@list (@list Z)) -> Prop)) (__default_app1_Z : (@list Z)) (p : Z),
+  forall (j : Z) (n : Z) (i : Z) (size : Z) (rows : (@list (@list Z))) (model : ((@list (@list Z)) -> Prop)) (p : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (n = size) ”) &&
     (“ (0 <= i) ”) &&
@@ -19,11 +19,11 @@ Definition graph_matrix_strategy2 :=
     (“ (model rows) ”) &&
     emp **
     ((IntArray2.missing_i p i 0 n n rows)) **
-    ((IntArray.missing_i (p + ((i * n) * sizeof(INT))) j 0 n (Znth i rows __default_app1_Z)))
+    ((IntArray.missing_i (p + ((i * n) * sizeof(INT))) j 0 n (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (@Znth Z j (Znth i rows __default_app1_Z) 0)) ”) &&
+      (“ (v = (@Znth Z j (Znth i rows inhabitant) 0)) ”) &&
       emp -*
       TT &&
       emp **
@@ -50,7 +50,7 @@ Definition graph_matrix_strategy3 :=
     ).
 
 Definition graph_matrix_strategy4 :=
-  forall (j : Z) (size : Z) (i : Z) (w : Z) (rows : (@list (@list Z))) (model : ((@list (@list Z)) -> Prop)) (__default_app1_Z : (@list Z)) (p : Z),
+  forall (j : Z) (size : Z) (i : Z) (w : Z) (rows : (@list (@list Z))) (model : ((@list (@list Z)) -> Prop)) (p : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (w = size) ”) &&
     (“ (0 <= i) ”) &&
@@ -65,11 +65,11 @@ Definition graph_matrix_strategy4 :=
     (“ (model rows) ”) &&
     emp **
     ((IntArray2.missing_i p i 0 size size rows)) **
-    ((IntArray.missing_i (p + (i * (w * sizeof(INT)))) j 0 size (Znth i rows __default_app1_Z)))
+    ((IntArray.missing_i (p + (i * (w * sizeof(INT)))) j 0 size (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (@Znth Z j (Znth i rows __default_app1_Z) 0)) ”) &&
+      (“ (v = (@Znth Z j (Znth i rows inhabitant) 0)) ”) &&
       emp -*
       TT &&
       emp **
@@ -96,7 +96,7 @@ Definition graph_matrix_strategy6 :=
     ).
 
 Definition graph_matrix_strategy7 :=
-  forall (i : Z) (size : Z) (model : ((@list (@list Z)) -> Prop)) (rows : (@list (@list Z))) (__default_app1_Z : (@list Z)) (p : Z),
+  forall (i : Z) (size : Z) (model : ((@list (@list Z)) -> Prop)) (rows : (@list (@list Z))) (p : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < size) ”) &&
@@ -109,7 +109,7 @@ Definition graph_matrix_strategy7 :=
       (“ (model rows) ”) &&
       emp **
       ((IntPtrArray2.missing_i p size i row_ptr rows)) **
-      ((IntArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)))
+      ((IntArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant)))
       ) ** (
       ALL (v : Z),
         TT &&
@@ -121,12 +121,12 @@ Definition graph_matrix_strategy7 :=
         ).
 
 Definition graph_matrix_strategy8 :=
-  forall (read_ptr : Z) (row_ptr : Z) (model : ((@list (@list Z)) -> Prop)) (size : Z) (rows : (@list (@list Z))) (i : Z) (__default_app1_Z : (@list Z)) (j : Z) (p : Z),
+  forall (read_ptr : Z) (row_ptr : Z) (model : ((@list (@list Z)) -> Prop)) (size : Z) (rows : (@list (@list Z))) (i : Z) (j : Z) (p : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < size) ”) &&
     (“ (0 <= j) ”) &&
-    (“ (j < (@Zlength Z (Znth i rows __default_app1_Z))) ”) &&
+    (“ (j < (@Zlength Z (Znth i rows inhabitant))) ”) &&
     (“ (read_ptr = row_ptr) ”) &&
     emp **
     ((GraphMatrixPtr.row_rep size model p i row_ptr rows))
@@ -136,12 +136,12 @@ Definition graph_matrix_strategy8 :=
     (“ (model rows) ”) &&
     emp **
     ((poly_store FET_ptr (p + (i * sizeof(PTR))) row_ptr)) **
-    ((IntArray.missing_i row_ptr j 0 (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z))) **
+    ((IntArray.missing_i row_ptr j 0 (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant))) **
     ((IntPtrArray2.missing_i p size i row_ptr rows))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (@Znth Z j (Znth i rows __default_app1_Z) 0)) ”) &&
+      (“ (v = (@Znth Z j (Znth i rows inhabitant) 0)) ”) &&
       emp -*
       TT &&
       emp **
@@ -149,7 +149,7 @@ Definition graph_matrix_strategy8 :=
       ).
 
 Definition graph_matrix_strategy9 :=
-  forall (i : Z) (size : Z) (model : ((@list (@list Z)) -> Prop)) (rows : (@list (@list Z))) (__default_app1_Z : (@list Z)) (p : Z) (row_ptr : Z),
+  forall (i : Z) (size : Z) (model : ((@list (@list Z)) -> Prop)) (rows : (@list (@list Z))) (p : Z) (row_ptr : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < size) ”) &&
@@ -160,7 +160,7 @@ Definition graph_matrix_strategy9 :=
     TT &&
     (“ (model rows) ”) &&
     emp **
-    ((IntArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z))) **
+    ((IntArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant))) **
     ((IntPtrArray2.missing_i p size i row_ptr rows))
     ) ** (
     ALL (v : Z),
@@ -173,14 +173,14 @@ Definition graph_matrix_strategy9 :=
       ).
 
 Definition graph_matrix_strategy10 :=
-  forall (i : Z) (size : Z) (model : ((@list (@list Z)) -> Prop)) (rows : (@list (@list Z))) (__default_app1_Z : (@list Z)) (p : Z) (row_ptr : Z),
+  forall (i : Z) (size : Z) (model : ((@list (@list Z)) -> Prop)) (rows : (@list (@list Z))) (p : Z) (row_ptr : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (model rows) ”) &&
     (“ (0 <= i) ”) &&
     (“ (i < size) ”) &&
     emp **
     ((poly_store FET_ptr (p + (i * sizeof(PTR))) row_ptr)) **
-    ((IntArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z))) **
+    ((IntArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant))) **
     ((IntPtrArray2.missing_i p size i row_ptr rows))
     |--
     (

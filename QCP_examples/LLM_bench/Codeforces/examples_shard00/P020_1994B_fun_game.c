@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_lib.Spec */
 /*
  * Codeforces 1994/B - Fun Game  (rating 1100, VERDICT)
  *

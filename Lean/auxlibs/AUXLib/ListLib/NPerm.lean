@@ -1,37 +1,8 @@
-import AUXLib.ListLib.Base
+import AUXLib.ListDec
 
 namespace AUXLib
 
 universe u v
-
-def remove_eqdec {A : Type u} [EqDec A] (x : A) : List A -> List A
-  | [] => []
-  | y :: ys => if x = y then remove_eqdec x ys else y :: remove_eqdec x ys
-
-def inb {A : Type u} [EqDec A] (x : A) : List A -> Bool
-  | [] => false
-  | y :: ys => equiv_decb x y || inb x ys
-
-theorem inb_true_iff {A : Type u} [EqDec A] (x : A) (l : List A) :
-    inb x l = true <-> In x l := by
-  induction l with
-  | nil => simp [inb]
-  | cons y ys ih =>
-      by_cases hxy : x = y
-      · subst y
-        simp [inb, equiv_decb]
-      · simp [inb, equiv_decb, hxy, ih]
-
-theorem inb_false_iff {A : Type u} [EqDec A] (x : A) (l : List A) :
-    inb x l = false <-> Not (In x l) := by
-  constructor
-  · intro hf hin
-    have ht := (inb_true_iff x l).2 hin
-    simp [hf] at ht
-  · intro hn
-    cases hb : inb x l with
-    | false => rfl
-    | true => exact False.elim (hn ((inb_true_iff x l).1 hb))
 
 def In_dec {A : Type u} [EqDec A] (x : A) (l : List A) : Decidable (In x l) :=
   inferInstance

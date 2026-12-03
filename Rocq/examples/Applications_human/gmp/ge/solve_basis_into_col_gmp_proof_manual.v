@@ -38,13 +38,13 @@ Lemma proof_of_solve_basis_into_col_gmp_entail_wit_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  Exists lx2_2 X_2 l2 M2_2.
+  Exists M2 l2 lx2 X.
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array a_pre (n_pre * n_pre) la_low_level_spec).
-    cancel (mpz_array inv_pre (n_pre * n_pre) linv_low_level_spec).
-    cancel (mpz_array aug_pre (n_pre * (n_pre + 1)) l2).
-    cancel (mpz_array x_pre n_pre lx2_2).
+  - cancel (store_Z p zp).
+    cancel (mpz_array a (n * n) la).
+    cancel (mpz_array inv (n * n) linv).
+    cancel (mpz_array aug (n * (n + 1)) l2).
+    cancel (mpz_array x n lx2).
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
@@ -54,16 +54,16 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   assert (Hinv_next :
-    inverse_cols_prefix_spec zp_low_level_spec n_pre A_low_level_spec
-      (matrix_set_col B_low_level_spec col_pre X) (col_pre + 1)).
+    inverse_cols_prefix_spec zp n A
+      (matrix_set_col B col X) (col + 1)).
   { destruct PreH29 as [Hvec Hsol].
     eapply inverse_cols_prefix_spec_extend; eauto; lia. }
-  Exists (matrix_set_col B_low_level_spec col_pre X) lx2_2 laug2_2 linv2_2.
+  Exists linv2 laug2 lx2 (matrix_set_col B col X).
   split_pure_spatial.
-  - cancel (store_Z p_pre zp_low_level_spec).
-    cancel (mpz_array a_pre (n_pre * n_pre) la_low_level_spec).
-    cancel (mpz_array inv_pre (n_pre * n_pre) linv2_2).
-    cancel (mpz_array aug_pre (n_pre * (n_pre + 1)) laug2_2).
-    cancel (mpz_array x_pre n_pre lx2_2).
+  - cancel (store_Z p zp).
+    cancel (mpz_array a (n * n) la).
+    cancel (mpz_array inv (n * n) linv2).
+    cancel (mpz_array aug (n * (n + 1)) laug2).
+    cancel (mpz_array x n lx2).
   - split_pures; dump_pre_spatial; try exact Hinv_next; try assumption; try lia.
 Qed.

@@ -25,18 +25,18 @@ Lemma proof_of_mpz_init_return_wit_1 : mpz_init_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold store_Z_dummy.
-  cancel (&( x_pre # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> 0).
-  cancel (&( x_pre # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
-  cancel (&( x_pre # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> &( "mpz_dummy_limb")).
+  cancel (&( x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> 0).
+  cancel (&( x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
+  cancel (&( x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> &( "mpz_dummy_limb")).
 Qed.
 
 Lemma proof_of_mpz_init_dummy_entail_abs : mpz_init_dummy_entail_abs.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  cancel (&( x_pre # "__mpz_struct" ->ₛ "_mp_alloc") # Int |->_).
-  cancel (&( x_pre # "__mpz_struct" ->ₛ "_mp_size") # Int |->_).
-  cancel (&( x_pre # "__mpz_struct" ->ₛ "_mp_d") # Ptr |->_).
+  cancel (&( x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |->_).
+  cancel (&( x # "__mpz_struct" ->ₛ "_mp_size") # Int |->_).
+  cancel (&( x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |->_).
   apply derivable1_wand_sepcon_adjoint.
-  sep_apply (store_Z_dummy_to_store_Z_0 x_pre (&( "mpz_dummy_limb" ))).
+  sep_apply (store_Z_dummy_to_store_Z_0 x (&( "mpz_dummy_limb" ))).
   cancel.
 Qed.

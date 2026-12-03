@@ -214,9 +214,6 @@ Proof. Admitted.
 Lemma proof_of_kings_game_partial_solve_wit_6 : kings_game_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_kings_game_partial_solve_wit_7_pure : kings_game_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_kings_game_partial_solve_wit_7 : kings_game_partial_solve_wit_7.
 Proof. Admitted.
 

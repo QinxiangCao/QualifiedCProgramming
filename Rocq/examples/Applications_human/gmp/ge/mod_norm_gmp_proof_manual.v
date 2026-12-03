@@ -26,12 +26,11 @@ Lemma proof_of_mod_norm_gmp_entail_wit_1_1 : mod_norm_gmp_entail_wit_1_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   Left.
-  Exists rv_2.
-  Exists qv_2.
+  Exists qv rv.
   split_pure_spatial.
-  - cancel (store_Z r_pre rv_2).
-    cancel (store_Z x_pre zx_low_level_spec).
-    cancel (store_Z p_pre zp_low_level_spec).
+  - cancel (store_Z r rv).
+    cancel (store_Z x zx).
+    cancel (store_Z p zp).
   - repeat split_pures; dump_pre_spatial; assumption.
 Qed.
 
@@ -44,10 +43,10 @@ Proof.
   { lia. }
   split.
   { rewrite Z.abs_neq in PreH5 by lia. lia. }
-  { subst zx_low_level_spec.
-    replace (rv + zp_low_level_spec) with (rv + 1 * zp_low_level_spec) by lia.
+  { subst zx.
+    replace (rv + zp) with (rv + 1 * zp) by lia.
     rewrite Z.mod_add by lia.
-    replace (qv * zp_low_level_spec + rv) with (rv + qv * zp_low_level_spec) by lia.
+    replace (qv * zp + rv) with (rv + qv * zp) by lia.
     rewrite Z.mod_add by lia.
     reflexivity. }
 Qed.
@@ -64,17 +63,17 @@ Proof.
   intros.
   Right.
   split_pure_spatial.
-  - cancel (store_Z r_pre rv).
-    cancel (store_Z x_pre zx_low_level_spec).
-    cancel (store_Z p_pre zp_low_level_spec).
+  - cancel (store_Z r rv).
+    cancel (store_Z x zx).
+    cancel (store_Z p zp).
   - split_pures; dump_pre_spatial; try assumption; try lia.
     unfold mod_norm_spec, mod_congruent.
     split.
     { lia. }
     split.
     { rewrite Z.abs_eq in PreH6 by lia. lia. }
-    { subst zx_low_level_spec.
-      replace (qv * zp_low_level_spec + rv) with (rv + qv * zp_low_level_spec) by lia.
+    { subst zx.
+      replace (qv * zp + rv) with (rv + qv * zp) by lia.
       rewrite Z.mod_add by lia.
       reflexivity. }
 Qed.
@@ -84,18 +83,18 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   Left.
   split_pure_spatial.
-  - cancel (store_Z r_pre rv).
-    cancel (store_Z x_pre zx_low_level_spec).
-    cancel (store_Z p_pre zp_low_level_spec).
+  - cancel (store_Z r rv).
+    cancel (store_Z x zx).
+    cancel (store_Z p zp).
   - split_pures; dump_pre_spatial; try assumption; try lia.
     unfold mod_norm_spec, mod_congruent.
     split.
     { lia. }
     split.
     { subst rv. lia. }
-    { subst zx_low_level_spec.
+    { subst zx.
       subst rv.
-      replace (qv * zp_low_level_spec + 0) with (0 + qv * zp_low_level_spec) by lia.
+      replace (qv * zp + 0) with (0 + qv * zp) by lia.
       rewrite Z.mod_add by lia.
       reflexivity. }
 Qed.
@@ -109,7 +108,7 @@ Proof.
   { lia. }
   split.
   { rewrite Z.abs_eq in PreH6 by lia. lia. }
-  { replace (qv * zp_low_level_spec + rv) with (rv + qv * zp_low_level_spec) by lia.
+  { replace (qv * zp + rv) with (rv + qv * zp) by lia.
     rewrite Z.mod_add by lia.
     reflexivity. }
 Qed.

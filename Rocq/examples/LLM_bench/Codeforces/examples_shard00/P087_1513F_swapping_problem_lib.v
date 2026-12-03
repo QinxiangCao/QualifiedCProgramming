@@ -34,12 +34,12 @@ Definition Spec (a b : list Z) (out : Z) : Prop :=
 (** A [Seg] value is represented by its left and right endpoints. *)
 Definition store_segment
     (base : addr) (i : Z) (segment : Z * Z) : Assertion :=
-  let p := base + i * sizeof_front_end_type (FET_alias "<anonymous struct>") in
+  let p := base + i * sizeof_front_end_type (FET_alias "anonymous struct 1") in
   (&((p) # "anonymous struct 1" ->ₛ "l") # Int |-> fst segment) **
   (&((p) # "anonymous struct 1" ->ₛ "r") # Int |-> snd segment).
 
 Definition undef_segment (base : addr) (i : Z) : Assertion :=
-  let p := base + i * sizeof_front_end_type (FET_alias "<anonymous struct>") in
+  let p := base + i * sizeof_front_end_type (FET_alias "anonymous struct 1") in
   (&((p) # "anonymous struct 1" ->ₛ "l") # Int |->_) **
   (&((p) # "anonymous struct 1" ->ₛ "r") # Int |->_).
 
@@ -52,7 +52,7 @@ Definition undef_full (base : addr) (n : Z) : Assertion :=
 End SegArray.
 
 Definition SegmentAllocationSize (size capacity : Z) : Prop :=
-  size = capacity * sizeof_front_end_type (FET_alias "<anonymous struct>").
+  size = capacity * sizeof_front_end_type (FET_alias "anonymous struct 1").
 
 Definition SegmentProper (s : Z * Z) : Prop := fst s < snd s.
 
@@ -367,7 +367,7 @@ Lemma segarray_rec_shift__overlap_prefix_construction :
   forall x shift lo hi segments,
     store_array_rec store_segment x lo hi segments |--
     store_array_rec store_segment
-      (x + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (x + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       (lo - shift) (hi - shift) segments.
 Proof.
   intros x shift lo hi segments.
@@ -377,13 +377,13 @@ Proof.
   - LLM_pre_process ltac:(lia).
   - unfold store_segment.
     assert (Hsize :
-      sizeof_front_end_type (FET_alias "<anonymous struct>") =
-      sizeof_alias_type "<anonymous struct>") by reflexivity.
+      sizeof_front_end_type (FET_alias "anonymous struct 1") =
+      sizeof_alias_type "anonymous struct 1") by reflexivity.
     rewrite Hsize.
     replace
-      (x + shift * sizeof_alias_type "<anonymous struct>" +
-       (lo - shift) * sizeof_alias_type "<anonymous struct>")
-      with (x + lo * sizeof_alias_type "<anonymous struct>") by ring.
+      (x + shift * sizeof_alias_type "anonymous struct 1" +
+       (lo - shift) * sizeof_alias_type "anonymous struct 1")
+      with (x + lo * sizeof_alias_type "anonymous struct 1") by ring.
     cancel.
     sep_apply_l_atomic (IH hi (lo + 1)).
     replace (lo + 1 - shift) with (lo - shift + 1) by lia.
@@ -561,8 +561,8 @@ Proof.
 Qed.
 Lemma store_array_rec_rebase_segment__overlap_binary_search :
   forall values p q lo lo' hi hi',
-    p + lo * sizeof_front_end_type (FET_alias "<anonymous struct>") =
-      q + lo' * sizeof_front_end_type (FET_alias "<anonymous struct>") ->
+    p + lo * sizeof_front_end_type (FET_alias "anonymous struct 1") =
+      q + lo' * sizeof_front_end_type (FET_alias "anonymous struct 1") ->
     hi - lo = hi' - lo' ->
     store_array_rec store_segment p lo hi values |--
       store_array_rec store_segment q lo' hi' values.
@@ -631,7 +631,7 @@ Lemma seg_array_full_split_at__overlap_binary_search :
       SegArray.full base i (sublist 0 i values) **
       store_segment base i (Znth i values d) **
       SegArray.full
-        (base + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+        (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
         (n - i - 1) (sublist (i + 1) n values).
 Proof.
   intros base n values i d Hlen Hi.
@@ -648,7 +648,7 @@ Proof.
   sep_apply_l_atomic
     (store_array_rec_rebase_segment__overlap_binary_search
        (sublist (i + 1) n values) base
-       (base + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+       (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
        (i + 1) 0 n (n - i - 1) ltac:(ring) ltac:(lia)).
   cancel.
 Qed.
@@ -658,7 +658,7 @@ Lemma seg_array_full_merge_at__overlap_binary_search :
     SegArray.full base i (sublist 0 i values) **
     store_segment base i (Znth i values d) **
     SegArray.full
-      (base + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       (n - i - 1) (sublist (i + 1) n values) |--
     SegArray.full base n values.
 Proof.
@@ -667,7 +667,7 @@ Proof.
   sep_apply_l_atomic
     (store_array_rec_rebase_segment__overlap_binary_search
        (sublist (i + 1) n values)
-       (base + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+       (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
        base 0 (i + 1) (n - i - 1) n
        ltac:(ring) ltac:(lia)).
   sep_apply_l_atomic
@@ -683,12 +683,12 @@ Lemma seg_array_full_merge_at_flat__overlap_binary_search :
   forall base n values i d,
     Zlength values = n -> 0 <= i < n ->
     SegArray.full base i (sublist 0 i values) **
-    ((&(((base + (i * sizeof ("<anonymous struct>"))))
+    ((&(((base + (i * sizeof ("anonymous struct 1"))))
          # "anonymous struct 1" ->ₛ "l")) # Int |-> fst (Znth i values d)) **
-    ((&(((base + (i * sizeof ("<anonymous struct>"))))
+    ((&(((base + (i * sizeof ("anonymous struct 1"))))
          # "anonymous struct 1" ->ₛ "r")) # Int |-> snd (Znth i values d)) **
     SegArray.full
-      (base + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       (n - i - 1) (sublist (i + 1) n values) |--
     SegArray.full base n values.
 Proof.
@@ -698,14 +698,14 @@ Proof.
        base n values i d Hlen Hi).
   unfold store_segment.
   cancel (SegArray.full base i (sublist 0 i values)).
-  cancel ((&(((base + (i * sizeof ("<anonymous struct>"))))
+  cancel ((&(((base + (i * sizeof ("anonymous struct 1"))))
                 # "anonymous struct 1" ->ₛ "l")) # Int
             |-> fst (Znth i values d)).
-  cancel ((&(((base + (i * sizeof ("<anonymous struct>"))))
+  cancel ((&(((base + (i * sizeof ("anonymous struct 1"))))
                 # "anonymous struct 1" ->ₛ "r")) # Int
             |-> snd (Znth i values d)).
   cancel (SegArray.full
-    (base + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+    (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
     (n - i - 1) (sublist (i + 1) n values)).
 Qed.
 Lemma Znth_in_bounds__overlap_directed_scan_step :
@@ -1185,23 +1185,23 @@ Qed.
 Lemma store_segment_shift__overlap_directed_scan_step :
   forall x off idx segment,
     store_segment (x + off * sizeof_front_end_type
-      (FET_alias "<anonymous struct>")) idx segment =
+      (FET_alias "anonymous struct 1")) idx segment =
     store_segment x (idx + off) segment.
 Proof.
   intros x off idx [sl sr].
   unfold store_segment; simpl.
-  replace (x + off * sizeof ("<anonymous struct>") +
-    idx * sizeof ("<anonymous struct>"))
-    with (x + (idx + off) * sizeof ("<anonymous struct>")) by ring.
+  replace (x + off * sizeof ("anonymous struct 1") +
+    idx * sizeof ("anonymous struct 1"))
+    with (x + (idx + off) * sizeof ("anonymous struct 1")) by ring.
   reflexivity.
 Qed.
 Lemma store_segment_fold__overlap_directed_scan_step :
   forall (base : addr) (i : Z) (segment : Z * Z),
     (&(((base + i * sizeof_front_end_type
-          (FET_alias "<anonymous struct>"))) #
+          (FET_alias "anonymous struct 1"))) #
         "anonymous struct 1" ->ₛ "l") # Int |-> fst segment) **
     (&(((base + i * sizeof_front_end_type
-          (FET_alias "<anonymous struct>"))) #
+          (FET_alias "anonymous struct 1"))) #
         "anonymous struct 1" ->ₛ "r") # Int |-> snd segment) |--
     store_segment base i segment.
 Proof.
@@ -1212,7 +1212,7 @@ Qed.
 Lemma store_segment_array_shift__overlap_directed_scan_step :
   forall values x off lo hi,
     store_array_rec store_segment
-      (x + off * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (x + off * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       lo hi values |--
     store_array_rec store_segment x (lo + off) (hi + off) values.
 Proof.
@@ -1272,7 +1272,7 @@ Lemma seg_array_merge_current__overlap_directed_scan_step :
     SegArray.full x i (sublist 0 i values) **
     store_segment x i (Znth i values d) **
     SegArray.full
-      (x + (i + 1) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (x + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       (n - i - 1) (sublist (i + 1) n values) |--
     SegArray.full x n values.
 Proof.
@@ -1349,16 +1349,16 @@ Lemma undef_segment_shift__solver_initialization_and_frame :
   forall base shift i,
     undef_segment base i |--
     undef_segment
-      (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       (i - shift).
 Proof.
   intros base shift i.
   unfold undef_segment.
   replace
-    (base + i * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+    (base + i * sizeof_front_end_type (FET_alias "anonymous struct 1"))
     with
-    (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>") +
-     (i - shift) * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+    (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1") +
+     (i - shift) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
     by lia.
   cancel.
 Qed.
@@ -1366,7 +1366,7 @@ Lemma undef_segment_rec_shift__solver_initialization_and_frame :
   forall len base shift lo hi,
     store_undef_array_rec undef_segment base lo hi len |--
     store_undef_array_rec undef_segment
-      (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+      (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
       (lo - shift) (hi - shift) len.
 Proof.
   induction len; intros base shift lo hi; simpl.
@@ -1381,18 +1381,18 @@ Proof.
     replace (lo + 1 - shift) with (lo - shift + 1) by lia.
     cancel
       (undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
         (lo - shift)).
     change
       (store_undef_array_rec undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
         (lo - shift + 1) (hi - shift) len |--
        store_undef_array_rec undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
         (lo - shift + 1) (hi - shift) len).
     cancel
       (store_undef_array_rec undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "<anonymous struct>"))
+        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
         (lo - shift + 1) (hi - shift) len).
 Qed.
 Lemma Zrange_zero_succ__solver_scan_transitions_and_exit :
@@ -1632,9 +1632,9 @@ Proof.
 Qed.
 Lemma store_segment_lr_to_store_segment__solver_scan_transitions_and_exit :
   forall base i l r,
-    ((&(((base + (i * sizeof ("<anonymous struct>"))))
+    ((&(((base + (i * sizeof ("anonymous struct 1"))))
            # "anonymous struct 1" ->ₛ "l")) # Int |-> l) **
-    ((&(((base + (i * sizeof ("<anonymous struct>"))))
+    ((&(((base + (i * sizeof ("anonymous struct 1"))))
            # "anonymous struct 1" ->ₛ "r")) # Int |-> r) |--
     store_segment base i (l, r).
 Proof.
@@ -1647,9 +1647,9 @@ Lemma segarray_full_snoc_lr__solver_scan_transitions_and_exit :
   forall base n segments l r,
     n = Zlength segments ->
     SegArray.full base n segments **
-      ((&(((base + (n * sizeof ("<anonymous struct>"))))
+      ((&(((base + (n * sizeof ("anonymous struct 1"))))
              # "anonymous struct 1" ->ₛ "l")) # Int |-> l) **
-      ((&(((base + (n * sizeof ("<anonymous struct>"))))
+      ((&(((base + (n * sizeof ("anonymous struct 1"))))
              # "anonymous struct 1" ->ₛ "r")) # Int |-> r) |--
     SegArray.full base (n + 1) (segments ++ [(l, r)])%list.
 Proof.

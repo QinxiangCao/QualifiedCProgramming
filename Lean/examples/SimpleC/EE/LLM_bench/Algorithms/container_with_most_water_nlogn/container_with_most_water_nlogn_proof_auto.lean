@@ -388,9 +388,6 @@ theorem proof_of_maxAreaNLogN_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorit
 theorem proof_of_maxAreaNLogN_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_partial_solve_wit_5 := by
   sorry
 
-theorem proof_of_maxAreaNLogN_partial_solve_wit_6_pure : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_partial_solve_wit_6_pure := by
-  sorry
-
 theorem proof_of_maxAreaNLogN_partial_solve_wit_6 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_partial_solve_wit_6 := by
   sorry
 

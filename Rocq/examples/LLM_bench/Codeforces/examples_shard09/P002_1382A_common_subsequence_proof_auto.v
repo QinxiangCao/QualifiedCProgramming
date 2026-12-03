@@ -29,12 +29,6 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

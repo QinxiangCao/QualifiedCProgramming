@@ -20,13 +20,13 @@ Lemma pointf_array_strategy25_correctness : pointf_array_strategy25.
 Proof.
   pre_process_default; normalize_pointf_size.
   assert (Heta :
-    pointf_mk (pointf_get_x (Znth i l __default_PointF))
-             (pointf_get_y (Znth i l __default_PointF)) =
-    Znth i l __default_PointF).
-  { destruct (Znth i l __default_PointF); reflexivity. }
+    pointf_mk (pointf_get_x (Znth i l inhabitant))
+             (pointf_get_y (Znth i l inhabitant)) =
+    Znth i l inhabitant).
+  { destruct (Znth i l inhabitant); reflexivity. }
   rewrite Heta.
   sep_apply (pointf_missing_i_merge_to_full p i n
-    (Znth i l __default_PointF) l) ; try lia.
+    (Znth i l inhabitant) l) ; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.
@@ -35,13 +35,13 @@ Lemma pointf_array_strategy26_correctness : pointf_array_strategy26.
 Proof.
   pre_process_default; normalize_pointf_size.
   assert (Heta :
-    pointf_mk (pointf_get_x (Znth (i - x) l __default_PointF))
-             (pointf_get_y (Znth (i - x) l __default_PointF)) =
-    Znth (i - x) l __default_PointF).
-  { destruct (Znth (i - x) l __default_PointF); reflexivity. }
+    pointf_mk (pointf_get_x (Znth (i - x) l inhabitant))
+             (pointf_get_y (Znth (i - x) l inhabitant)) =
+    Znth (i - x) l inhabitant).
+  { destruct (Znth (i - x) l inhabitant); reflexivity. }
   rewrite Heta.
   sep_apply (pointf_missing_i_merge_to_seg p x i y
-    (Znth (i - x) l __default_PointF) l) ; try lia.
+    (Znth (i - x) l inhabitant) l) ; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.
@@ -61,12 +61,11 @@ Proof.
     lia.
   - cancel (PointFArray.missing_i p i 0 n l).
     Intros_r v.
-    Intros_r __default_PointF.
     apply_sepcon_adjoint.
     Intros_p Hv.
     subst v.
     assert (Hi : 0 <= i < Zlength l) by (rewrite Hlen; lia).
-    rewrite (Znth_indep l i default_pointf __default_PointF Hi).
+    rewrite (Znth_indep l i default_pointf inhabitant Hi).
     cancel.
 Qed.
 
@@ -101,12 +100,11 @@ Proof.
     lia.
   - cancel (PointFArray.missing_i p i x y l).
     Intros_r v.
-    Intros_r __default_PointF.
     apply_sepcon_adjoint.
     Intros_p Hv.
     subst v.
     assert (Hi : 0 <= i - x < Zlength l) by (rewrite Hlen; lia).
-    rewrite (Znth_indep l (i - x) default_pointf __default_PointF Hi).
+    rewrite (Znth_indep l (i - x) default_pointf inhabitant Hi).
     cancel.
 Qed.
 
@@ -255,7 +253,7 @@ Lemma pointf_array_strategy2_correctness : pointf_array_strategy2.
 Proof.
   pre_process_default; normalize_pointf_size.
   sep_apply_l_atomic (pointf_missing_i_merge_to_full p i n
-    (Znth i l __default_PointF) l).
+    (Znth i l inhabitant) l).
   - dump_pre_spatial.
     lia.
   - rewrite replace_Znth_Znth by lia.
@@ -266,7 +264,7 @@ Lemma pointf_array_strategy11_correctness : pointf_array_strategy11.
 Proof.
   pre_process_default; normalize_pointf_size.
   sep_apply_l_atomic (pointf_missing_i_merge_to_seg p x i y
-    (Znth (i - x) l __default_PointF) l).
+    (Znth (i - x) l inhabitant) l).
   - dump_pre_spatial.
     lia.
   - rewrite replace_Znth_Znth by lia.
@@ -342,12 +340,12 @@ Lemma pointf_array_strategy21_correctness : pointf_array_strategy21.
 Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (pointf_full_split_to_missing_i p i n l __default_PointF).
+  sep_apply_l_atomic (pointf_full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i 0 n l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth i l __default_PointF))).
+    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth i l inhabitant))).
     Intros_r vx0.
     apply_sepcon_adjoint.
     Intros_p Hvx.
@@ -359,12 +357,12 @@ Lemma pointf_array_strategy22_correctness : pointf_array_strategy22.
 Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (pointf_full_split_to_missing_i p i n l __default_PointF).
+  sep_apply_l_atomic (pointf_full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i 0 n l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth i l __default_PointF))).
+    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth i l inhabitant))).
     Intros_r vy0.
     apply_sepcon_adjoint.
     Intros_p Hvy.
@@ -376,12 +374,12 @@ Lemma pointf_array_strategy23_correctness : pointf_array_strategy23.
 Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (pointf_seg_split_to_missing_i p x i y l __default_PointF).
+  sep_apply_l_atomic (pointf_seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i x y l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth (i - x) l __default_PointF))).
+    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth (i - x) l inhabitant))).
     Intros_r vx0.
     apply_sepcon_adjoint.
     Intros_p Hvx.
@@ -393,12 +391,12 @@ Lemma pointf_array_strategy24_correctness : pointf_array_strategy24.
 Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (pointf_seg_split_to_missing_i p x i y l __default_PointF).
+  sep_apply_l_atomic (pointf_seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i x y l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth (i - x) l __default_PointF))).
+    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth (i - x) l inhabitant))).
     Intros_r vy0.
     apply_sepcon_adjoint.
     Intros_p Hvy.

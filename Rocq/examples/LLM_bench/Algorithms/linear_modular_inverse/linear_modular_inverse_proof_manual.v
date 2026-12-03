@@ -10,10 +10,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (1 :: nil).
   split_pure_spatial.
-  - sep_apply (IntArray.seg_single inverse_pre 1 1).
+  - sep_apply (IntArray.seg_single inverse 1 1).
     simpl Z.add.
-    cancel (IntArray.seg inverse_pre 1 2 (1 :: nil)).
-    cancel (IntArray.undef_seg inverse_pre 2 p_pre).
+    cancel (IntArray.seg inverse 1 2 (1 :: nil)).
+    cancel (IntArray.undef_seg inverse 2 p).
   - split_pures; dump_pre_spatial.
     + exact PreH1.
     + lia.
@@ -26,9 +26,9 @@ Proof.
         replace index with 1 by lia.
         unfold CanonicalModularInverse.
         change
-          (0 < 1 < p_pre /\
+          (0 < 1 < p /\
            exists coefficient : Z,
-             1 * 1 + p_pre * coefficient = 1).
+             1 * 1 + p * coefficient = 1).
         split; [lia |].
         exists 0.
         lia.
@@ -39,10 +39,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
   destruct (linear_inverse_division_facts__recurrence_core
-              p_pre i PreH2 ltac:(lia))
+              p i PreH2 ltac:(lia))
     as [Hdiv [Hquot [[Hrem_pos Hrem_lt] Hdiff]]].
   pose proof PreH8 as Hprefix.
-  specialize (Hprefix (p_pre mod i) ltac:(lia)).
+  specialize (Hprefix (p mod i) ltac:(lia)).
   destruct Hprefix as [[Hvalue_pos Hvalue_lt] _].
   lia.
 Qed.
@@ -52,10 +52,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
   destruct (linear_inverse_division_facts__recurrence_core
-              p_pre i PreH2 ltac:(lia))
+              p i PreH2 ltac:(lia))
     as [Hdiv [Hquot [[Hrem_pos Hrem_lt] Hdiff]]].
   pose proof PreH8 as Hprefix.
-  specialize (Hprefix (p_pre mod i) ltac:(lia)).
+  specialize (Hprefix (p mod i) ltac:(lia)).
   destruct Hprefix as [[Hvalue_pos Hvalue_lt] _].
   lia.
 Qed.
@@ -65,7 +65,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
   destruct (linear_inverse_division_facts__recurrence_core
-              p_pre i PreH2 ltac:(lia))
+              p i PreH2 ltac:(lia))
     as [Hdiv [Hquot [Hrem [Hdiff_pos Hdiff_lt]]]].
   lia.
 Qed.
@@ -75,7 +75,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
   destruct (linear_inverse_division_facts__recurrence_core
-              p_pre i PreH2 ltac:(lia))
+              p i PreH2 ltac:(lia))
     as [Hdiv [Hquot [Hrem [Hdiff_pos Hdiff_lt]]]].
   lia.
 Qed.
@@ -93,7 +93,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.rem_mod_nonneg by lia.
   destruct PreH2 as [Hp Hprime].
-  pose proof (Z.mod_pos_bound p_pre i ltac:(lia)) as Hrem.
+  pose proof (Z.mod_pos_bound p i ltac:(lia)) as Hrem.
   specialize (Hprime i ltac:(lia)).
   lia.
 Qed.
@@ -116,10 +116,10 @@ Proof.
   rewrite Z.rem_mod_nonneg in PreH7 by lia.
   subst quotient remainder.
   rewrite !Z.quot_div_nonneg by lia.
-  rewrite (Z.rem_mod_nonneg p_pre i) by lia.
+  rewrite (Z.rem_mod_nonneg p i) by lia.
   rewrite Z.rem_mod_nonneg by (first [lia | apply Z.mul_nonneg_nonneg; lia]).
   apply (linear_inverse_prefix_extend__recurrence_core
-           p_pre i (p_pre / i) (p_pre mod i) values_2).
+           p i (p / i) (p mod i) values).
   - exact PreH1.
   - lia.
   - reflexivity.
@@ -144,11 +144,11 @@ Qed.
 Lemma proof_of_linear_modular_inverse_return_wit_1 : linear_modular_inverse_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace i with p_pre in * by lia.
-  Exists values_2.
-  rewrite (IntArray.undef_seg_empty inverse_pre p_pre).
+  replace i with p in * by lia.
+  Exists values.
+  rewrite (IntArray.undef_seg_empty inverse p).
   split_pure_spatial.
-  - cancel (IntArray.seg inverse_pre 1 p_pre values_2).
+  - cancel (IntArray.seg inverse 1 p values).
   - split_pures.
     dump_pre_spatial.
     exact PreH8.

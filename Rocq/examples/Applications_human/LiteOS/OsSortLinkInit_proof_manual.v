@@ -14,8 +14,8 @@ Proof.
     unfold store_dll.
     intros.
     unfold dllseg.
-    Exists list_pre.
-    Exists list_pre.
+    Exists list_2.
+    Exists list_2.
     split_pure_spatial.
     - cancel.
     - split_pures; dump_pre_spatial; auto.

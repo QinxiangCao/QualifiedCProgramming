@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_lib.Spec */
 /*
  * Codeforces 474/B - Worms  (rating 1200, BINARY SEARCH)
  *

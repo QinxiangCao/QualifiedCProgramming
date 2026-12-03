@@ -408,7 +408,7 @@ Lemma ht_chain_cons
   ht_chain node ((k, v) :: rest).
 Proof.
   intros Hnode; unfold ht_chain; simpl.
-  Exists key val next; entailer!.
+  Exists key val next; LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_nonnull_unfold
@@ -436,7 +436,7 @@ Proof.
     Exists cur_key cur_val cur_next.
     Exists cur_k cur_v rest_tail.
     unfold ht_chain.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 
@@ -726,7 +726,7 @@ Proof.
   2: rewrite Zlength_map, Zlength_combine; lia.
   erewrite Znth_map with (d := (0, d)); try lia.
   rewrite Znth_combine; try lia.
-  entailer!.
+  cancel; reflexivity.
 Qed.
 
 Lemma map_insert_exists
@@ -1154,7 +1154,7 @@ Proof.
   intros Hidx Hlen.
   unfold ht_bucket_chains, ht_bucket_chains_except.
   simpl.
-  rewrite derivable1_sepcon_comm.
+  match goal with |- ?P ** ?Q |-- _ => transitivity (Q ** P); [cancel | ] end.
   rewrite map_remove_Znth.
   sep_apply (iter_sepcon_merge_remove_Znth idx
     (map (fun '(p, bucket) => ht_chain p bucket) (combine ptrs buckets))).
@@ -1184,7 +1184,7 @@ Proof.
   intros Hidx Hlen.
   unfold ht_bucket_chains, ht_bucket_chains_except.
   simpl.
-  rewrite derivable1_sepcon_comm.
+  match goal with |- ?P ** ?Q |-- _ => transitivity (Q ** P); [cancel | ] end.
   rewrite map_remove_Znth.
   sep_apply (iter_sepcon_merge_remove_Znth idx
     (map (fun '(p, bucket) => ht_chain p bucket) (combine ptrs buckets))).
@@ -1217,7 +1217,7 @@ Proof.
   intros Hidx Hlen.
   unfold ht_bucket_chains, ht_bucket_chains_except.
   simpl.
-  rewrite derivable1_sepcon_comm.
+  match goal with |- ?P ** ?Q |-- _ => transitivity (Q ** P); [cancel | ] end.
   rewrite map_remove_Znth.
   sep_apply (iter_sepcon_merge_remove_Znth idx
     (map (fun '(p, bucket) => ht_chain p bucket) (combine ptrs buckets))).
@@ -1260,7 +1260,7 @@ Proof.
       Exists k v rest.
       Exists p key next.
       simpl.
-      entailer!.
+      LLM_pre_process ltac:(intuition congruence).
     + sep_apply (IH next Hin).
       Intros hit_value.
       Exists hit_value.
@@ -1273,8 +1273,8 @@ Proof.
       destruct H0 as [Hbucket [Hhit_key_eq Hhit_nonnull]].
       simpl. fold ht_chain_seg.
       Exists key value next.
-      entailer!.
-      rewrite Hbucket. reflexivity.
+      rewrite Hbucket.
+      LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_seg_snoc
@@ -1295,11 +1295,11 @@ Proof.
   - Intros.
     Exists cur_key cur_val cur_next.
     subst.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
   - Intros key val next.
     sep_apply (IH next).
     Exists key val next.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_null_inv bucket :
@@ -1307,7 +1307,7 @@ Lemma ht_chain_null_inv bucket :
 Proof.
   unfold ht_chain.
   destruct bucket as [| [k v] rest]; simpl.
-  - entailer!.
+  - LLM_pre_process ltac:(intuition congruence).
   - Intros key val next.
     exfalso.
     lia.
@@ -1326,7 +1326,7 @@ Proof.
   - Intros key val next.
     sep_apply (IH next).
     Exists key val next.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_seg_hit_value_hole
@@ -1348,7 +1348,7 @@ Proof.
   unfold ht_chain_value_hole.
   Exists pre hit_k hit_v post.
   Exists hit_node hit_key hit_next.
-  entailer!.
+  LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_bseg_len1
@@ -1364,7 +1364,7 @@ Proof.
   intros Hnode.
   simpl.
   Exists node key val.
-  entailer!.
+  LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_bseg_app
@@ -1375,12 +1375,11 @@ Lemma ht_chain_bseg_app
 Proof.
   revert start.
   induction l1 as [| [k v] rest IH]; simpl; intros start.
-  - entailer!.
-    subst start.
-    entailer!.
+  - Intros. subst start. cancel.
   - Intros node key val.
+    sep_apply (IH (&(node # "ht_node" ->ₛ "next"))).
     Exists node key val.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_bseg_snoc
@@ -1423,11 +1422,11 @@ Proof.
   - Intros.
     subst start.
     Exists node key val.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
   - Intros head_node head_key head_val.
     Exists head_node head_key head_val.
     sep_apply (IH (&(head_node # "ht_node" ->ₛ "next"))).
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_bseg_2_chain_seg
@@ -1443,13 +1442,13 @@ Proof.
   - Intros.
     subst start_slot.
     Exists end_node.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
   - Intros node key val.
     Exists node.
     sep_apply (IH (&(node # "ht_node" ->ₛ "next"))).
     Intros next.
     Exists key val next.
-    entailer!.
+    LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_chain_bseg_2_chain
@@ -1467,7 +1466,7 @@ Proof.
   Exists head.
   unfold ht_chain.
   sep_apply ht_chain_seg_app.
-  entailer!.
+  LLM_pre_process ltac:(intuition congruence).
 Qed.
 
 Lemma ht_bucket_chains_bseg_merge
@@ -1493,7 +1492,7 @@ Proof.
   sep_apply (PtrArray.missing_i_merge_to_full bucks idx cap head ptrs).
   sep_apply (ht_bucket_chains_merge_replace_Znth
     idx ptrs buckets head (pre ++ post)).
-  all: entailer!; try lia.
+  all: LLM_pre_process ltac:(intuition congruence); try lia.
 Qed.
 
 Lemma kvs_abs_remove
@@ -1766,3 +1765,12 @@ Proof.
 Qed.
 
 End HashTable.
+
+
+Lemma rotate_heap_premise__resource_init : forall H A B C D Q : Assertion,
+  (H && (A && (B && (C && D))) |-- Q) ->
+  ((((A && B) && C) && D) && H) |-- Q.
+Proof.
+  intros H A B C D Q Hsplit.
+  transitivity (H && (A && (B && (C && D)))); [andp_assoc_change; andp_cancel | exact Hsplit].
+Qed.

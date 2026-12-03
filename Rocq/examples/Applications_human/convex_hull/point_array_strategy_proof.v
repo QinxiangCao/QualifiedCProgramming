@@ -17,13 +17,13 @@ Lemma point_array_strategy25_correctness : point_array_strategy25.
 Proof.
   pre_process_default.
   assert (Heta :
-    point_mk (point_x (Znth i l __default_Point))
-             (point_y (Znth i l __default_Point)) =
-    Znth i l __default_Point).
-  { destruct (Znth i l __default_Point); reflexivity. }
+    point_mk (point_x (Znth i l inhabitant))
+             (point_y (Znth i l inhabitant)) =
+    Znth i l inhabitant).
+  { destruct (Znth i l inhabitant); reflexivity. }
   rewrite Heta.
   transitivity
-    (store_point (p + i * sizeof("Point")) (Znth i l __default_Point) **
+    (store_point (p + i * sizeof("Point")) (Znth i l inhabitant) **
      PointArray.missing_i p i 0 n l).
   - cancel.
   - sep_apply (PointArray.missing_i_merge_to_full p i n) ; try lia.
@@ -35,14 +35,14 @@ Lemma point_array_strategy26_correctness : point_array_strategy26.
 Proof.
   pre_process_default.
   assert (Heta :
-    point_mk (point_x (Znth (i - x) l __default_Point))
-             (point_y (Znth (i - x) l __default_Point)) =
-    Znth (i - x) l __default_Point).
-  { destruct (Znth (i - x) l __default_Point); reflexivity. }
+    point_mk (point_x (Znth (i - x) l inhabitant))
+             (point_y (Znth (i - x) l inhabitant)) =
+    Znth (i - x) l inhabitant).
+  { destruct (Znth (i - x) l inhabitant); reflexivity. }
   rewrite Heta.
   transitivity
     (store_point (p + i * sizeof("Point"))
-       (Znth (i - x) l __default_Point) **
+       (Znth (i - x) l inhabitant) **
      PointArray.missing_i p i x y l).
   - cancel.
   - sep_apply (PointArray.missing_i_merge_to_seg p x i y) ; try lia.
@@ -65,12 +65,11 @@ Proof.
     lia.
   - cancel (PointArray.missing_i p i 0 n l).
     Intros_r v.
-    Intros_r __default_Point.
     apply_sepcon_adjoint.
     Intros_p Hv.
     subst v.
     assert (Hi : 0 <= i < Zlength l) by (rewrite Hlen; lia).
-    rewrite (Znth_indep l i default_point __default_Point Hi).
+    rewrite (Znth_indep l i default_point inhabitant Hi).
     cancel.
 Qed.
 
@@ -105,12 +104,11 @@ Proof.
     lia.
   - cancel (PointArray.missing_i p i x y l).
     Intros_r v.
-    Intros_r __default_Point.
     apply_sepcon_adjoint.
     Intros_p Hv.
     subst v.
     assert (Hi : 0 <= i - x < Zlength l) by (rewrite Hlen; lia).
-    rewrite (Znth_indep l (i - x) default_point __default_Point Hi).
+    rewrite (Znth_indep l (i - x) default_point inhabitant Hi).
     cancel.
 Qed.
 
@@ -217,7 +215,7 @@ Lemma point_array_strategy2_correctness : point_array_strategy2.
 Proof.
   pre_process_default.
   transitivity
-    (store_point (p + i * sizeof("Point")) (Znth i l __default_Point) **
+    (store_point (p + i * sizeof("Point")) (Znth i l inhabitant) **
      PointArray.missing_i p i 0 n l).
   - cancel.
   - sep_apply (PointArray.missing_i_merge_to_full p i n) ; try lia.
@@ -230,7 +228,7 @@ Proof.
   pre_process_default.
   transitivity
     (store_point (p + i * sizeof("Point"))
-       (Znth (i - x) l __default_Point) **
+       (Znth (i - x) l inhabitant) **
      PointArray.missing_i p i x y l).
   - cancel.
   - sep_apply (PointArray.missing_i_merge_to_seg p x i y) ; try lia.
@@ -302,13 +300,13 @@ Lemma point_array_strategy21_correctness : point_array_strategy21.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l __default_Point).
+  sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointAsElement.storeA, store_point.
     cancel (PointArray.missing_i p i 0 n l).
     change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "y")) # Int |-> point_y (Znth i l __default_Point))).
+    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "y")) # Int |-> point_y (Znth i l inhabitant))).
     Intros_r vx.
     apply_sepcon_adjoint.
     Intros_p Hvx.
@@ -320,13 +318,13 @@ Lemma point_array_strategy22_correctness : point_array_strategy22.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l __default_Point).
+  sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointAsElement.storeA, store_point.
     cancel (PointArray.missing_i p i 0 n l).
     change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "x")) # Int |-> point_x (Znth i l __default_Point))).
+    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "x")) # Int |-> point_x (Znth i l inhabitant))).
     Intros_r vy.
     apply_sepcon_adjoint.
     Intros_p Hvy.
@@ -338,13 +336,13 @@ Lemma point_array_strategy23_correctness : point_array_strategy23.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l __default_Point).
+  sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointAsElement.storeA, store_point.
     cancel (PointArray.missing_i p i x y l).
     change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "y")) # Int |-> point_y (Znth (i - x) l __default_Point))).
+    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "y")) # Int |-> point_y (Znth (i - x) l inhabitant))).
     Intros_r vx.
     apply_sepcon_adjoint.
     Intros_p Hvx.
@@ -356,13 +354,13 @@ Lemma point_array_strategy24_correctness : point_array_strategy24.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l __default_Point).
+  sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
   - unfold StorePointAsElement.storeA, store_point.
     cancel (PointArray.missing_i p i x y l).
     change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "x")) # Int |-> point_x (Znth (i - x) l __default_Point))).
+    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "x")) # Int |-> point_x (Znth (i - x) l inhabitant))).
     Intros_r vy.
     apply_sepcon_adjoint.
     Intros_p Hvy.

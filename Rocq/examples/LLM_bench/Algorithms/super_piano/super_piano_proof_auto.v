@@ -448,9 +448,6 @@ Proof. Admitted.
 Lemma proof_of_frontier_pop_only_partial_solve_wit_5 : frontier_pop_only_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_frontier_pop_only_partial_solve_wit_6_pure : frontier_pop_only_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_frontier_pop_only_partial_solve_wit_6 : frontier_pop_only_partial_solve_wit_6.
 Proof. Admitted.
 
@@ -482,9 +479,6 @@ Lemma proof_of_frontier_push_safety_wit_4 : frontier_push_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_frontier_push_safety_wit_5 : frontier_push_safety_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_frontier_push_partial_solve_wit_1_pure : frontier_push_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_frontier_push_partial_solve_wit_1 : frontier_push_partial_solve_wit_1.
@@ -610,13 +604,7 @@ Proof. Admitted.
 Lemma proof_of_build_initial_frontier_partial_solve_wit_5 : build_initial_frontier_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_build_initial_frontier_partial_solve_wit_6_pure : build_initial_frontier_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_build_initial_frontier_partial_solve_wit_6 : build_initial_frontier_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_build_initial_frontier_partial_solve_wit_7_pure : build_initial_frontier_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_build_initial_frontier_partial_solve_wit_7 : build_initial_frontier_partial_solve_wit_7.
@@ -1123,9 +1111,6 @@ Proof. Admitted.
 Lemma proof_of_superPiano_partial_solve_wit_1 : superPiano_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_superPiano_partial_solve_wit_2_pure : superPiano_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_superPiano_partial_solve_wit_2 : superPiano_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -1150,55 +1135,28 @@ Proof. Admitted.
 Lemma proof_of_superPiano_partial_solve_wit_9 : superPiano_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_superPiano_partial_solve_wit_10_pure : superPiano_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_superPiano_partial_solve_wit_10 : superPiano_partial_solve_wit_10.
-Proof. Admitted.
-
-Lemma proof_of_superPiano_partial_solve_wit_11_pure : superPiano_partial_solve_wit_11_pure.
 Proof. Admitted.
 
 Lemma proof_of_superPiano_partial_solve_wit_11 : superPiano_partial_solve_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_superPiano_partial_solve_wit_12_pure : superPiano_partial_solve_wit_12_pure.
-Proof. Admitted.
-
 Lemma proof_of_superPiano_partial_solve_wit_12 : superPiano_partial_solve_wit_12.
-Proof. Admitted.
-
-Lemma proof_of_superPiano_partial_solve_wit_13_pure : superPiano_partial_solve_wit_13_pure.
 Proof. Admitted.
 
 Lemma proof_of_superPiano_partial_solve_wit_13 : superPiano_partial_solve_wit_13.
 Proof. Admitted.
 
-Lemma proof_of_superPiano_partial_solve_wit_14_pure : superPiano_partial_solve_wit_14_pure.
-Proof. Admitted.
-
 Lemma proof_of_superPiano_partial_solve_wit_14 : superPiano_partial_solve_wit_14.
-Proof. Admitted.
-
-Lemma proof_of_superPiano_partial_solve_wit_15_pure : superPiano_partial_solve_wit_15_pure.
 Proof. Admitted.
 
 Lemma proof_of_superPiano_partial_solve_wit_15 : superPiano_partial_solve_wit_15.
 Proof. Admitted.
 
-Lemma proof_of_superPiano_partial_solve_wit_16_pure : superPiano_partial_solve_wit_16_pure.
-Proof. Admitted.
-
 Lemma proof_of_superPiano_partial_solve_wit_16 : superPiano_partial_solve_wit_16.
 Proof. Admitted.
 
-Lemma proof_of_superPiano_partial_solve_wit_17_pure : superPiano_partial_solve_wit_17_pure.
-Proof. Admitted.
-
 Lemma proof_of_superPiano_partial_solve_wit_17 : superPiano_partial_solve_wit_17.
-Proof. Admitted.
-
-Lemma proof_of_superPiano_partial_solve_wit_18_pure : superPiano_partial_solve_wit_18_pure.
 Proof. Admitted.
 
 Lemma proof_of_superPiano_partial_solve_wit_18 : superPiano_partial_solve_wit_18.

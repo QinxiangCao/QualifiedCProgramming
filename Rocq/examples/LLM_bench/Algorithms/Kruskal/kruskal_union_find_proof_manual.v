@@ -17,11 +17,11 @@ Local Open Scope sac.
 Lemma proof_of_swap_edge_entail_wit_1_split_goal_spatial : swap_edge_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  sep_apply_l_atomic (IntArray.full_split_to_seg u_pre j_pre n l_u).
+  sep_apply_l_atomic (IntArray.full_split_to_seg u j n l_u).
   - dump_pre_spatial; lia.
-  - sep_apply_l_atomic (IntArray.full_split_to_seg v_pre j_pre n l_v).
+  - sep_apply_l_atomic (IntArray.full_split_to_seg v j n l_v).
     + dump_pre_spatial; lia.
-    + sep_apply_l_atomic (IntArray.full_split_to_seg w_pre j_pre n l_w).
+    + sep_apply_l_atomic (IntArray.full_split_to_seg w j n l_w).
       * dump_pre_spatial; lia.
       * cancel.
 Qed.
@@ -35,11 +35,11 @@ Qed.
 Lemma proof_of_swap_edge_entail_wit_2_split_goal_spatial : swap_edge_entail_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  sep_apply_l_atomic (IntArray.full_split_to_seg u_pre i_pre n l_u).
+  sep_apply_l_atomic (IntArray.full_split_to_seg u i n l_u).
   - dump_pre_spatial; lia.
-  - sep_apply_l_atomic (IntArray.full_split_to_seg v_pre i_pre n l_v).
+  - sep_apply_l_atomic (IntArray.full_split_to_seg v i n l_v).
     + dump_pre_spatial; lia.
-    + sep_apply_l_atomic (IntArray.full_split_to_seg w_pre i_pre n l_w).
+    + sep_apply_l_atomic (IntArray.full_split_to_seg w i n l_w).
       * dump_pre_spatial; lia.
       * cancel.
 Qed.
@@ -80,28 +80,28 @@ Proof.
     replace (hi - hi) with 0 by lia.
     reflexivity.
   }
-  replace (j_pre - j_pre) with 0 by lia.
-  sep_apply_l_atomic (IntArray.full_to_seg u_pre j_pre
-    (replace_Znth i_pre (Znth j_pre l_u 0) (sublist 0 j_pre l_u))).
-  sep_apply_l_atomic (IntArray.full_to_seg v_pre j_pre
-    (replace_Znth i_pre (Znth j_pre l_v 0) (sublist 0 j_pre l_v))).
-  sep_apply_l_atomic (IntArray.full_to_seg w_pre j_pre
-    (replace_Znth i_pre (Znth j_pre l_w 0) (sublist 0 j_pre l_w))).
-  sep_apply_l_atomic (IntArray.seg_merge_to_full u_pre 0 j_pre n
-    (replace_Znth i_pre (Znth j_pre l_u 0) (sublist 0 j_pre l_u))
-    (replace_Znth 0 (Znth i_pre l_u 0) (sublist j_pre n l_u))).
+  replace (j - j) with 0 by lia.
+  sep_apply_l_atomic (IntArray.full_to_seg u j
+    (replace_Znth i (Znth j l_u 0) (sublist 0 j l_u))).
+  sep_apply_l_atomic (IntArray.full_to_seg v j
+    (replace_Znth i (Znth j l_v 0) (sublist 0 j l_v))).
+  sep_apply_l_atomic (IntArray.full_to_seg w j
+    (replace_Znth i (Znth j l_w 0) (sublist 0 j l_w))).
+  sep_apply_l_atomic (IntArray.seg_merge_to_full u 0 j n
+    (replace_Znth i (Znth j l_u 0) (sublist 0 j l_u))
+    (replace_Znth 0 (Znth i l_u 0) (sublist j n l_u))).
   - dump_pre_spatial; lia.
-  - sep_apply_l_atomic (IntArray.seg_merge_to_full v_pre 0 j_pre n
-      (replace_Znth i_pre (Znth j_pre l_v 0) (sublist 0 j_pre l_v))
-      (replace_Znth 0 (Znth i_pre l_v 0) (sublist j_pre n l_v))).
+  - sep_apply_l_atomic (IntArray.seg_merge_to_full v 0 j n
+      (replace_Znth i (Znth j l_v 0) (sublist 0 j l_v))
+      (replace_Znth 0 (Znth i l_v 0) (sublist j n l_v))).
     + dump_pre_spatial; lia.
-    + sep_apply_l_atomic (IntArray.seg_merge_to_full w_pre 0 j_pre n
-        (replace_Znth i_pre (Znth j_pre l_w 0) (sublist 0 j_pre l_w))
-        (replace_Znth 0 (Znth i_pre l_w 0) (sublist j_pre n l_w))).
+    + sep_apply_l_atomic (IntArray.seg_merge_to_full w 0 j n
+        (replace_Znth i (Znth j l_w 0) (sublist 0 j l_w))
+        (replace_Znth 0 (Znth i l_w 0) (sublist j n l_w))).
       * dump_pre_spatial; lia.
-      * replace (u_pre + 0 * sizeof(INT)) with u_pre by lia.
-        replace (v_pre + 0 * sizeof(INT)) with v_pre by lia.
-        replace (w_pre + 0 * sizeof(INT)) with w_pre by lia.
+      * replace (u + 0 * sizeof(INT)) with u by lia.
+        replace (v + 0 * sizeof(INT)) with v by lia.
+        replace (w + 0 * sizeof(INT)) with w by lia.
         replace (n - 0) with n by lia.
         rewrite !Hmerge by lia.
         cancel.
@@ -143,12 +143,12 @@ Proof.
     replace (hi - hi) with 0 by lia.
     reflexivity.
   }
-  assert (Hcomm : forall (l : list Z) i j a b,
-    0 <= i -> 0 <= j -> i <> j ->
-    replace_Znth j b (replace_Znth i a l) =
-    replace_Znth i a (replace_Znth j b l)).
+  assert (Hcomm : forall (l : list Z) idx_i idx_j a b,
+    0 <= idx_i -> 0 <= idx_j -> idx_i <> idx_j ->
+    replace_Znth idx_j b (replace_Znth idx_i a l) =
+    replace_Znth idx_i a (replace_Znth idx_j b l)).
   {
-    intros l i j a b Hi Hj Hneq.
+    intros l idx_i idx_j a b Hi Hj Hneq.
     unfold replace_Znth.
     assert (Hcomm_nat : forall ni nj (xs : list Z),
       ni <> nj ->
@@ -171,36 +171,36 @@ Proof.
     apply Hneq.
     apply Z2Nat.inj in Heq; lia.
   }
-  replace (i_pre - i_pre) with 0 by lia.
-  sep_apply_l_atomic (IntArray.full_to_seg u_pre i_pre
-    (replace_Znth j_pre (Znth i_pre l_u 0) (sublist 0 i_pre l_u))).
-  sep_apply_l_atomic (IntArray.full_to_seg v_pre i_pre
-    (replace_Znth j_pre (Znth i_pre l_v 0) (sublist 0 i_pre l_v))).
-  sep_apply_l_atomic (IntArray.full_to_seg w_pre i_pre
-    (replace_Znth j_pre (Znth i_pre l_w 0) (sublist 0 i_pre l_w))).
-  sep_apply_l_atomic (IntArray.seg_merge_to_full u_pre 0 i_pre n
-    (replace_Znth j_pre (Znth i_pre l_u 0) (sublist 0 i_pre l_u))
-    (replace_Znth 0 (Znth j_pre l_u 0) (sublist i_pre n l_u))).
+  replace (i - i) with 0 by lia.
+  sep_apply_l_atomic (IntArray.full_to_seg u i
+    (replace_Znth j (Znth i l_u 0) (sublist 0 i l_u))).
+  sep_apply_l_atomic (IntArray.full_to_seg v i
+    (replace_Znth j (Znth i l_v 0) (sublist 0 i l_v))).
+  sep_apply_l_atomic (IntArray.full_to_seg w i
+    (replace_Znth j (Znth i l_w 0) (sublist 0 i l_w))).
+  sep_apply_l_atomic (IntArray.seg_merge_to_full u 0 i n
+    (replace_Znth j (Znth i l_u 0) (sublist 0 i l_u))
+    (replace_Znth 0 (Znth j l_u 0) (sublist i n l_u))).
   - dump_pre_spatial; lia.
-  - sep_apply_l_atomic (IntArray.seg_merge_to_full v_pre 0 i_pre n
-      (replace_Znth j_pre (Znth i_pre l_v 0) (sublist 0 i_pre l_v))
-      (replace_Znth 0 (Znth j_pre l_v 0) (sublist i_pre n l_v))).
+  - sep_apply_l_atomic (IntArray.seg_merge_to_full v 0 i n
+      (replace_Znth j (Znth i l_v 0) (sublist 0 i l_v))
+      (replace_Znth 0 (Znth j l_v 0) (sublist i n l_v))).
     + dump_pre_spatial; lia.
-    + sep_apply_l_atomic (IntArray.seg_merge_to_full w_pre 0 i_pre n
-        (replace_Znth j_pre (Znth i_pre l_w 0) (sublist 0 i_pre l_w))
-        (replace_Znth 0 (Znth j_pre l_w 0) (sublist i_pre n l_w))).
+    + sep_apply_l_atomic (IntArray.seg_merge_to_full w 0 i n
+        (replace_Znth j (Znth i l_w 0) (sublist 0 i l_w))
+        (replace_Znth 0 (Znth j l_w 0) (sublist i n l_w))).
       * dump_pre_spatial; lia.
-      * replace (u_pre + 0 * sizeof(INT)) with u_pre by lia.
-        replace (v_pre + 0 * sizeof(INT)) with v_pre by lia.
-        replace (w_pre + 0 * sizeof(INT)) with w_pre by lia.
+      * replace (u + 0 * sizeof(INT)) with u by lia.
+        replace (v + 0 * sizeof(INT)) with v by lia.
+        replace (w + 0 * sizeof(INT)) with w by lia.
         replace (n - 0) with n by lia.
         rewrite !Hmerge by lia.
-        rewrite (Hcomm l_u j_pre i_pre
-          (Znth i_pre l_u 0) (Znth j_pre l_u 0)) by lia.
-        rewrite (Hcomm l_v j_pre i_pre
-          (Znth i_pre l_v 0) (Znth j_pre l_v 0)) by lia.
-        rewrite (Hcomm l_w j_pre i_pre
-          (Znth i_pre l_w 0) (Znth j_pre l_w 0)) by lia.
+        rewrite (Hcomm l_u j i
+          (Znth i l_u 0) (Znth j l_u 0)) by lia.
+        rewrite (Hcomm l_v j i
+          (Znth i l_v 0) (Znth j l_v 0)) by lia.
+        rewrite (Hcomm l_w j i
+          (Znth i l_w 0) (Znth j l_w 0)) by lia.
         cancel.
 Qed.
 
@@ -383,7 +383,7 @@ Qed.
 Lemma proof_of_partitionByWeight_entail_wit_1 : partitionByWeight_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists l_u l_v l_w edge_order left_pre left_pre (Znth right_pre l_w 0).
+  Exists l_u l_v l_w edge_order (Znth right l_w 0) left left.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
@@ -394,37 +394,37 @@ Qed.
 Lemma proof_of_partitionByWeight_entail_wit_2_1 : partitionByWeight_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  set (u' := replace_Znth j_2 (Znth i_2 l_u1_2 0)
-    (replace_Znth i_2 (Znth j_2 l_u1_2 0) l_u1_2)).
-  set (v' := replace_Znth j_2 (Znth i_2 l_v1_2 0)
-    (replace_Znth i_2 (Znth j_2 l_v1_2 0) l_v1_2)).
-  set (w' := replace_Znth j_2 (Znth i_2 l_w1_2 0)
-    (replace_Znth i_2 (Znth j_2 l_w1_2 0) l_w1_2)).
-  set (o' := replace_Znth j_2 (Znth i_2 edge_order1_2 (-1))
-    (replace_Znth i_2 (Znth j_2 edge_order1_2 (-1)) edge_order1_2)).
+  set (u' := replace_Znth j (Znth i l_u1 0)
+    (replace_Znth i (Znth j l_u1 0) l_u1)).
+  set (v' := replace_Znth j (Znth i l_v1 0)
+    (replace_Znth i (Znth j l_v1 0) l_v1)).
+  set (w' := replace_Znth j (Znth i l_w1 0)
+    (replace_Znth i (Znth j l_w1 0) l_w1)).
+  set (o' := replace_Znth j (Znth i edge_order1 (-1))
+    (replace_Znth i (Znth j edge_order1 (-1)) edge_order1)).
   assert (Hord' : edge_arrays_ordered_by n orig_u orig_v orig_w u' v' w' o').
   { unfold u', v', w', o'.
     eapply edge_arrays_ordered_swap_positions__partition_loop; eauto; lia. }
-  assert (Ho_len : Zlength edge_order1_2 = n).
+  assert (Ho_len : Zlength edge_order1 = n).
   { unfold edge_arrays_ordered_by in PreH15. tauto. }
-  assert (Hperm_swap : Permutation edge_order1_2 o').
+  assert (Hperm_swap : Permutation edge_order1 o').
   { unfold o'. apply permutation_swap_Znth__partition_loop.
     - rewrite Ho_len. lia.
     - rewrite Ho_len. lia. }
   assert (Hperm' : Permutation edge_order o').
   { eapply Permutation_trans; eauto. }
   assert (Houtside' : same_outside_edge_arrays_range
-    l_u l_v l_w edge_order u' v' w' o' left_pre right_pre).
+    l_u l_v l_w edge_order u' v' w' o' left right).
   { unfold u', v', w', o'.
     eapply same_outside_edge_arrays_range_swap_inside__partition_loop;
       eauto; lia. }
   assert (Hbands :
-    (forall k, left_pre <= k < i_2 + 1 -> Znth k w' 0 < pivot_w_2) /\
-    (forall k, i_2 + 1 <= k < j_2 + 1 -> pivot_w_2 <= Znth k w' 0) /\
-    Znth right_pre w' 0 = pivot_w_2).
+    (forall k, left <= k < i + 1 -> Znth k w' 0 < pivot_w) /\
+    (forall k, i + 1 <= k < j + 1 -> pivot_w <= Znth k w' 0) /\
+    Znth right w' 0 = pivot_w).
   { unfold w'. eapply partition_scan_swap__partition_loop; eauto; lia. }
   destruct Hbands as [Hlow' [Hhigh' Hpivot']].
-  Exists u' v' w' o' (j_2 + 1) (i_2 + 1) pivot_w_2.
+  Exists u' v' w' o' pivot_w (i + 1) (j + 1).
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -433,11 +433,11 @@ Qed.
 Lemma proof_of_partitionByWeight_entail_wit_2_2 : partitionByWeight_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hhigh' : forall k, i_2 <= k < j_2 + 1 ->
-    pivot_w_2 <= Znth k l_w1_2 0).
+  assert (Hhigh' : forall k, i <= k < j + 1 ->
+    pivot_w <= Znth k l_w1 0).
   { eapply partition_scan_step__partition_loop; eauto; lia. }
-  Exists l_u1_2 l_v1_2 l_w1_2 edge_order1_2
-    (j_2 + 1) i_2 pivot_w_2.
+  Exists l_u1 l_v1 l_w1 edge_order1
+    pivot_w i (j + 1).
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -446,33 +446,33 @@ Qed.
 Lemma proof_of_partitionByWeight_return_wit_1 : partitionByWeight_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hjr : j = right_pre) by lia.
+  assert (Hjr : j = right) by lia.
   subst j.
-  set (u' := replace_Znth right_pre (Znth i l_u1_2 0)
-    (replace_Znth i (Znth right_pre l_u1_2 0) l_u1_2)).
-  set (v' := replace_Znth right_pre (Znth i l_v1_2 0)
-    (replace_Znth i (Znth right_pre l_v1_2 0) l_v1_2)).
-  set (w' := replace_Znth right_pre (Znth i l_w1_2 0)
-    (replace_Znth i (Znth right_pre l_w1_2 0) l_w1_2)).
-  set (o' := replace_Znth right_pre (Znth i edge_order1_2 (-1))
-    (replace_Znth i (Znth right_pre edge_order1_2 (-1)) edge_order1_2)).
+  set (u' := replace_Znth right (Znth i l_u1 0)
+    (replace_Znth i (Znth right l_u1 0) l_u1)).
+  set (v' := replace_Znth right (Znth i l_v1 0)
+    (replace_Znth i (Znth right l_v1 0) l_v1)).
+  set (w' := replace_Znth right (Znth i l_w1 0)
+    (replace_Znth i (Znth right l_w1 0) l_w1)).
+  set (o' := replace_Znth right (Znth i edge_order1 (-1))
+    (replace_Znth i (Znth right edge_order1 (-1)) edge_order1)).
   assert (Hord' : edge_arrays_ordered_by n orig_u orig_v orig_w u' v' w' o').
   { unfold u', v', w', o'.
     eapply edge_arrays_ordered_swap_positions__partition_loop; eauto; lia. }
-  assert (Ho_len : Zlength edge_order1_2 = n).
+  assert (Ho_len : Zlength edge_order1 = n).
   { unfold edge_arrays_ordered_by in PreH14. tauto. }
-  assert (Hperm_swap : Permutation edge_order1_2 o').
+  assert (Hperm_swap : Permutation edge_order1 o').
   { unfold o'. apply permutation_swap_Znth__partition_loop;
       rewrite Ho_len; lia. }
   assert (Hperm' : Permutation edge_order o').
   { eapply Permutation_trans; eauto. }
   assert (Houtside' : same_outside_edge_arrays_range
-    l_u l_v l_w edge_order u' v' w' o' left_pre right_pre).
+    l_u l_v l_w edge_order u' v' w' o' left right).
   { unfold u', v', w', o'.
     eapply same_outside_edge_arrays_range_swap_inside__partition_loop;
       eauto; lia. }
   assert (Hpartitioned :
-    edge_arrays_partitioned_by_weight_at w' left_pre right_pre i).
+    edge_arrays_partitioned_by_weight_at w' left right i).
   { unfold w'. eapply partition_finish_swap__partition_loop; eauto; lia. }
   Exists u' v' w' o'.
   split_pure_spatial.
@@ -541,24 +541,24 @@ Qed.
 Lemma proof_of_quickByWeightRange_return_wit_1 : quickByWeightRange_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hperm : Permutation edge_order edge_order1_4).
+  assert (Hperm : Permutation edge_order edge_order1_3).
   { eapply Permutation_trans; [exact PreH18 |].
     eapply Permutation_trans; [exact PreH10 | exact PreH4]. }
   assert (Houtside : same_outside_edge_arrays_range
     l_u l_v l_w edge_order
-    l_u1_4 l_v1_4 l_w1_4 edge_order1_4 left_pre right_pre).
+    l_u1_3 l_v1_3 l_w1_3 edge_order1_3 left right).
   { eapply same_outside_edge_arrays_range_trans__quicksort_results
       with (pivot := retval); eauto; lia. }
   assert (Hsorted : edge_arrays_range_sorted_by_weight
-    l_w1_4 left_pre right_pre).
+    l_w1_3 left right).
   { eapply edge_arrays_range_sorted_join__quicksort_results
       with (pivot := retval)
-        (bu := l_u1_2) (bv := l_v1_2) (bo := edge_order1_2)
-        (cu := l_u1_3) (cv := l_v1_3) (co := edge_order1_3)
-        (du := l_u1_4) (dv := l_v1_4) (do_ := edge_order1_4)
+        (bu := l_u1) (bv := l_v1) (bo := edge_order1)
+        (cu := l_u1_2) (cv := l_v1_2) (co := edge_order1_2)
+        (du := l_u1_3) (dv := l_v1_3) (do_ := edge_order1_3)
         (orig_u := orig_u) (orig_v := orig_v) (orig_w := orig_w);
       eauto; lia. }
-  Exists l_u1_4 l_v1_4 l_w1_4 edge_order1_4.
+  Exists l_u1_3 l_v1_3 l_w1_3 edge_order1_3.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -578,11 +578,11 @@ Qed.
 Lemma proof_of_quickByWeight_return_wit_1 : quickByWeight_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Horder_len : Zlength edge_order1_2 = n_pre).
+  assert (Horder_len : Zlength edge_order1 = n).
   { unfold edge_arrays_ordered_by in PreH3. tauto. }
-  assert (Hsorted : edge_arrays_sorted_by_weight l_w1_2 edge_order1_2).
+  assert (Hsorted : edge_arrays_sorted_by_weight l_w1 edge_order1).
   { eapply edge_arrays_sorted_full_range__quicksort_results; eauto. }
-  Exists l_u1_2 l_v1_2 l_w1_2 edge_order1_2.
+  Exists l_u1 l_v1 l_w1 edge_order1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -592,8 +592,8 @@ Qed.
 Lemma proof_of_quickByWeight_return_wit_2 : quickByWeight_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hn : n_pre = 0) by lia.
-  assert (Horder_len : Zlength edge_order = n_pre).
+  assert (Hn : n = 0) by lia.
+  assert (Horder_len : Zlength edge_order = n).
   { unfold edge_arrays_ordered_by in PreH4. tauto. }
   assert (Hsorted : edge_arrays_sorted_by_weight l_w edge_order).
   { eapply edge_arrays_sorted_full_range__quicksort_results; eauto.
@@ -607,39 +607,56 @@ Qed.
 
 Lemma proof_of_kruskal_entail_wit_1 : kruskal_entail_wit_1.
 Proof.
-  unfold kruskal_entail_wit_1; right.
   LLM_pre_process ltac:(lia || nia || int_auto).
+  assert (Hn : 2 <= n) by eassumption.
+  assert (Hgraph : array_graph n m orig_u
+    orig_v orig_w g) by eassumption.
+  assert (Henv : KruskalEnv g) by eassumption.
+  assert (Hinitial : uf_initial n repr_of) by eassumption.
+  assert (Hsafe_initial : safeExec (initStPred g)
+    (KruskalProg g) X) by eassumption.
   pose proof (kruskal_initial_scan_state__kruskal_init
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec g_low_level_spec edge_order1
-    (initSt g_low_level_spec) X_low_level_spec
-    PreH10 PreH14 PreH15 eq_refl PreH17)
+    n m orig_u orig_v
+    orig_w g edge_order1
+    (initSt g) X
+    Hn Hgraph Henv eq_refl Hsafe_initial)
     as [Hscan [Hphase [Hconnect [Houtput Hsafe]]]].
   assert (Hconnect_repr : union_find_connectivity_matches_state
-    g_low_level_spec (initSt g_low_level_spec) repr_of_2).
+    g (initSt g) repr_of).
   { intros x y Hx Hy. specialize (Hconnect x y Hx Hy).
-    rewrite (PreH5 x), (PreH5 y).
+    rewrite (Hinitial x), (Hinitial y).
     - exact Hconnect.
     - eapply array_graph_vertex_in_uf_domain; eauto.
     - eapply array_graph_vertex_in_uf_domain; eauto. }
-  Exists (initSt g_low_level_spec) edge_order1.
-  rewrite PreH1.
+  Exists l_u1 l_v1 l_w1 edge_order1 (@nil Z) (@nil Z) (@nil Z) (initSt g) repr_of 0 0 retval retval_2 retval_3 retval_4.
   split_pure_spatial.
-  - cancel.
+  - sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval_4 (n - 1)).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval_3 (n - 1)).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval_2 (n - 1)).
+    unfold IntArray.seg; simpl.
+    cancel.
+    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; reflexivity].
   - split_pures; dump_pre_spatial; auto; try lia.
 Qed. 
 
 Lemma proof_of_kruskal_entail_wit_2 : kruskal_entail_wit_2.
 Proof.
-  unfold kruskal_entail_wit_2; right.
   LLM_pre_process ltac:(lia || nia || int_auto).
+  assert (Hgraph : array_graph n m orig_u
+    orig_v orig_w g) by eassumption.
+  assert (Henv : KruskalEnv g) by eassumption.
+  assert (Hsorted : after_sorted_edge_of_input m orig_u
+    orig_v orig_w l_u l_v l_w edge_order)
+    by eassumption.
+  assert (Hi : 0 <= i < m) by lia.
   pose proof (sorted_edge_endpoints_range__kruskal_scan_control
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec l_u l_v l_w edge_order_2 g_low_level_spec i
-    PreH17 PreH18 PreH19 ltac:(lia)) as [[Hu Hu'] [Hv Hv']].
-  Exists s_2 edge_order_2.
+    n m orig_u orig_v
+    orig_w l_u l_v l_w edge_order g i
+    Hgraph Henv Hsorted Hi) as [[Hu Hu'] [Hv Hv']].
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of.
   split_pure_spatial.
-  - cancel.
+  - cancel (UF uf n repr_of).
+    cancel.
   - split_pures; dump_pre_spatial; auto; try lia.
 Qed. 
 
@@ -648,17 +665,17 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   subst edge_u edge_v edge_w.
   assert (Hrepr_neq :
-      repr_of_2 (Znth i l_u_2 0) <> repr_of_2 (Znth i l_v_2 0)).
+      repr_of (Znth i l_u 0) <> repr_of (Znth i l_v 0)).
   { congruence. }
-  pose proof (kruskal_graph_valid g_low_level_spec PreH26) as Hg.
+  pose proof (kruskal_graph_valid g PreH26) as Hg.
   pose proof (selected_sorted_edge__kruskal_selected_transition
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec g_low_level_spec l_u_2 l_v_2 l_w_2
-    edge_order_2 i chosen s_2 repr_of_2 PreH25 PreH27 Hg PreH28 PreH30
+    n m orig_u orig_v
+    orig_w g l_u l_v l_w
+    edge_order i chosen s repr_of PreH25 PreH27 Hg PreH28 PreH30
     Hrepr_neq ltac:(lia)) as [Hselected [Hpair Hweight]].
   pose proof (kruskal_union_add_edge_transition__kruskal_selected_transition
-    g_low_level_spec edge_order_2 i chosen s_2
-    (Znth i l_u_2 0) (Znth i l_v_2 0) (Znth i edge_order_2 (-1))
+    g edge_order i chosen s
+    (Znth i l_u 0) (Znth i l_v 0) (Znth i edge_order (-1))
     PreH26 PreH28 Hselected Hpair
     ltac:(rewrite (array_graph_edge_count _ _ _ _ _ _ PreH25); lia)
     ltac:(rewrite (array_graph_vertex_count _ _ _ _ _ _ PreH25); lia))
@@ -667,51 +684,44 @@ Proof.
   destruct Hscan_old as [_ [_ [_ [_ [Hgreedy_old _]]]]].
   destruct Hgreedy_old as [_ [_ [Hvalid_old Hvertex_old]]].
   pose proof (selected_edge_not_in_forest__kruskal_selected_transition
-    g_low_level_spec edge_order_2 i chosen s_2 (Znth i edge_order_2 (-1))
+    g edge_order i chosen s (Znth i edge_order (-1))
     Hvalid_old PreH28 Hselected) as Hnew.
   pose proof (add_edge_uf_merge_connectivity__kruskal_selected_transition
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec g_low_level_spec s_2 repr_of_2 repr_of1_2
-    (Znth i l_u_2 0) (Znth i l_v_2 0) (Znth i edge_order_2 (-1))
+    n m orig_u orig_v
+    orig_w g s repr_of repr_of1
+    (Znth i l_u 0) (Znth i l_v 0) (Znth i edge_order (-1))
     PreH25 Hvalid_old Hvertex_old PreH30 PreH1 Hpair Hnew)
     as Hconn_next.
   pose proof (output_prefix_matches_state_append__kruskal_selected_transition
-    g_low_level_spec chosen l_out_u_2 l_out_v_2 l_out_w_2 s_2
-    (Znth i l_u_2 0) (Znth i l_v_2 0) (Znth i l_w_2 0)
-    (Znth i edge_order_2 (-1)) PreH31 Hvalid_old Hnew Hpair Hweight)
+    g chosen l_out_u l_out_v l_out_w s
+    (Znth i l_u 0) (Znth i l_v 0) (Znth i l_w 0)
+    (Znth i edge_order (-1)) PreH31 Hvalid_old Hnew Hpair Hweight)
     as Hout_next.
   pose proof (safeExec_kruskal_selected_step__kruskal_selected_transition
-    g_low_level_spec edge_order_2 i s_2
-    {| Kruskal.graph_in_state := add_edge_graph s_2.(Kruskal.graph_in_state)
-       (Znth i l_u_2 0) (Znth i l_v_2 0) (Znth i edge_order_2 (-1)) |}
-    (Znth i edge_order_2 (-1)) (Znth i l_u_2 0) (Znth i l_v_2 0)
-    X_low_level_spec Hselected Hpair Hadd PreH32) as Hsafe_next.
+    g edge_order i s
+    {| Kruskal.graph_in_state := add_edge_graph s.(Kruskal.graph_in_state)
+       (Znth i l_u 0) (Znth i l_v 0) (Znth i edge_order (-1)) |}
+    (Znth i edge_order (-1)) (Znth i l_u 0) (Znth i l_v 0)
+    X Hselected Hpair Hadd PreH32) as Hsafe_next.
   assert (Hufdiff :
-    uf_different_class repr_of_2 (Znth i l_u_2 0) (Znth i l_v_2 0)).
+    uf_different_class repr_of (Znth i l_u 0) (Znth i l_v 0)).
   { unfold uf_different_class. exact Hrepr_neq. }
-  Exists (l_out_u_2 ++ Znth i l_u_2 0 :: nil).
-  Exists (l_out_v_2 ++ Znth i l_v_2 0 :: nil).
-  Exists (l_out_w_2 ++ Znth i l_w_2 0 :: nil).
-  Exists repr_of1_2.
-  Exists {| Kruskal.graph_in_state := add_edge_graph s_2.(Kruskal.graph_in_state)
-       (Znth i l_u_2 0) (Znth i l_v_2 0) (Znth i edge_order_2 (-1)) |}.
-  Exists (Znth i edge_order_2 (-1)).
-  Exists l_out_u_2 l_out_v_2 l_out_w_2 s_2 edge_order_2 repr_of_2.
-  Exists l_w_2 l_v_2 l_u_2.
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w (l_out_u ++ Znth i l_u 0 :: nil) (l_out_v ++ Znth i l_v 0 :: nil) (l_out_w ++ Znth i l_w 0 :: nil) s {| Kruskal.graph_in_state := add_edge_graph s.(Kruskal.graph_in_state)
+       (Znth i l_u 0) (Znth i l_v 0) (Znth i edge_order (-1)) |} repr_of repr_of1 (Znth i edge_order (-1)).
   split_pure_spatial.
-  - cancel (IntArray.full u_pre m_pre l_u_2).
-    cancel (IntArray.full v_pre m_pre l_v_2).
-    cancel (IntArray.full w_pre m_pre l_w_2).
-    cancel (UF uf n_pre repr_of1_2).
+  - cancel (IntArray.full u m l_u).
+    cancel (IntArray.full v m l_v).
+    cancel (IntArray.full w m l_w).
+    cancel (UF uf n repr_of1).
     cancel (IntArray.seg out_u 0 (chosen + 1)
-      (l_out_u_2 ++ Znth i l_u_2 0 :: nil)).
-    cancel (IntArray.undef_seg out_u (chosen + 1) (n_pre - 1)).
+      (l_out_u ++ Znth i l_u 0 :: nil)).
+    cancel (IntArray.undef_seg out_u (chosen + 1) (n - 1)).
     cancel (IntArray.seg out_v 0 (chosen + 1)
-      (l_out_v_2 ++ Znth i l_v_2 0 :: nil)).
-    cancel (IntArray.undef_seg out_v (chosen + 1) (n_pre - 1)).
+      (l_out_v ++ Znth i l_v 0 :: nil)).
+    cancel (IntArray.undef_seg out_v (chosen + 1) (n - 1)).
     cancel (IntArray.seg out_w 0 (chosen + 1)
-      (l_out_w_2 ++ Znth i l_w_2 0 :: nil)).
-    cancel (IntArray.undef_seg out_w (chosen + 1) (n_pre - 1)).
+      (l_out_w ++ Znth i l_w 0 :: nil)).
+    cancel (IntArray.undef_seg out_w (chosen + 1) (n - 1)).
   - split_pures; dump_pre_spatial;
       try solve [auto | lia | exact Hselected | exact Hpair |
         exact Hadd | exact PreH1 | exact Hscan_next | exact Hphase_next |
@@ -724,19 +734,18 @@ Lemma proof_of_kruskal_entail_wit_4 : kruskal_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   assert (Hrepr_eq :
-      repr_of_2 (Znth i l_u_2 0) = repr_of_2 (Znth i l_v_2 0)).
+      repr_of (Znth i l_u 0) = repr_of (Znth i l_v 0)).
   { rewrite <- PreH7, <- PreH8. congruence. }
-  assert (Hsame : uf_same_class repr_of_2 edge_u edge_v).
+  assert (Hsame : uf_same_class repr_of edge_u edge_v).
   { unfold uf_same_class, same_class. congruence. }
   pose proof
     (scanned_prefix_extend_nonselectable__kruskal_scan_control
-      n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-      orig_w_low_level_spec l_u_2 l_v_2 l_w_2 edge_order_2
-      g_low_level_spec i chosen s_2 repr_of_2
+      n m orig_u orig_v
+      orig_w l_u l_v l_w edge_order
+      g i chosen s repr_of
       PreH24 PreH25 PreH26 PreH27 PreH29 ltac:(lia) Hrepr_eq)
     as Hscan_next.
-  Exists l_out_u_2 l_out_v_2 l_out_w_2 s_2 edge_order_2 repr_of_2
-    l_w_2 l_v_2 l_u_2.
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial;
@@ -746,8 +755,7 @@ Qed.
 Lemma proof_of_kruskal_entail_wit_5_1 : kruskal_entail_wit_5_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists l_out_u1 l_out_v1 l_out_w1 repr_of1 s_next edge_order_2
-    l_w_2 l_v_2 l_u_2.
+  Exists l_u l_v l_w edge_order l_out_u1 l_out_v1 l_out_w1 s_next repr_of1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures;
@@ -759,8 +767,7 @@ Qed.
 Lemma proof_of_kruskal_entail_wit_5_2 : kruskal_entail_wit_5_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists l_out_u_2 l_out_v_2 l_out_w_2 repr_of s edge_order_2
-    l_w_2 l_v_2 l_u_2.
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of.
   split_pure_spatial.
   - repeat cancel.
   - split_pures;
@@ -772,9 +779,7 @@ Qed.
 Lemma proof_of_kruskal_entail_wit_6 : kruskal_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists out_w_2 out_v_2 out_u_2 uf_2
-    l_out_u_2 l_out_v_2 l_out_w_2 repr_of_after s_after
-    l_u_2 l_v_2 l_w_2 edge_order_2 chosen_2 (i_2 + 1).
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w s_after repr_of_after (i + 1) chosen uf out_u out_v out_w.
   split_pure_spatial.
   - repeat cancel.
   - split_pures;
@@ -785,53 +790,63 @@ Qed.
 
 Lemma proof_of_kruskal_return_wit_1 : kruskal_return_wit_1.
 Proof.
-  unfold kruskal_return_wit_1; right.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hchosen : chosen = n_pre - 1).
+  assert (Hchosen : chosen = n - 1).
   { eapply kruskal_exhausted_scan_complete__kruskal_exit_result; eauto. }
   subst chosen.
-  assert (Hresult : kruskal_result_graph_matches_array l_out_u l_out_v l_out_w
-    g_low_level_spec s.(Kruskal.graph_in_state)).
+  assert (Hresult : kruskal_result_graph_matches_array
+    l_out_u l_out_v l_out_w g s.(Kruskal.graph_in_state)).
   { eapply kruskal_completed_output_graph__kruskal_exit_result; eauto. }
-  assert (Hcomplete : ~ exists e, state_selectable_edge g_low_level_spec s e).
-  { eapply kruskal_scan_phase_complete; [exact PreH15 |].
-    rewrite (array_graph_vertex_count _ _ _ _ _ _ PreH11). reflexivity. }
-  assert (Hsafe : safeExec (kruskal_state_graph_matches s.(Kruskal.graph_in_state))
-    (return tt) X_low_level_spec).
+  assert (Hvertex_count : graph_vertex_count g = n).
+  { eapply array_graph_vertex_count; eassumption. }
+  assert (Hcomplete : ~ exists e, state_selectable_edge g s e).
+  { eapply kruskal_scan_phase_complete; [eassumption |].
+    rewrite Hvertex_count. reflexivity. }
+  assert (Hsafe : safeExec
+    (kruskal_state_graph_matches s.(Kruskal.graph_in_state))
+    (return tt) X).
   { eapply safeExec_Kruskal_complete_return__kruskal_exit_result; eauto. }
-  repeat rewrite IntArray.undef_seg_empty.
-  sep_apply_l_atomic (IntArray.seg_to_full out_u 0 (n_pre - 1) l_out_u).
-  sep_apply_l_atomic (IntArray.seg_to_full out_v 0 (n_pre - 1) l_out_v).
-  sep_apply_l_atomic (IntArray.seg_to_full out_w 0 (n_pre - 1) l_out_w).
-  replace (out_u + 0 * sizeof ( INT )) with out_u by lia.
-  replace (out_v + 0 * sizeof ( INT )) with out_v by lia.
-  replace (out_w + 0 * sizeof ( INT )) with out_w by lia.
-  repeat rewrite Z.sub_0_r.
-  Exists l_out_u l_out_v l_out_w edge_order_2 s.(Kruskal.graph_in_state).
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w s.(Kruskal.graph_in_state) out_u out_v out_w.
   split_pure_spatial.
-  - repeat cancel.
+  - repeat rewrite IntArray.undef_seg_empty.
+    sep_apply_l_atomic (IntArray.seg_to_full out_u 0 (n - 1) l_out_u).
+    sep_apply_l_atomic (IntArray.seg_to_full out_v 0 (n - 1) l_out_v).
+    sep_apply_l_atomic (IntArray.seg_to_full out_w 0 (n - 1) l_out_w).
+    replace (out_u + 0 * sizeof ( INT )) with out_u by lia.
+    replace (out_v + 0 * sizeof ( INT )) with out_v by lia.
+    replace (out_w + 0 * sizeof ( INT )) with out_w by lia.
+    repeat rewrite Z.sub_0_r.
+    repeat cancel.
   - split_pures; dump_pre_spatial; auto.
 Qed. 
 
 Lemma proof_of_kruskal_return_wit_2 : kruskal_return_wit_2.
 Proof.
-  unfold kruskal_return_wit_2; right.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hchosen : chosen = n_pre - 1).
-  { lia. }
+  assert (Hchosen : chosen = n - 1) by lia.
   subst chosen.
-  assert (Hresult : kruskal_result_graph_matches_array l_out_u l_out_v l_out_w
-    g_low_level_spec s.(Kruskal.graph_in_state)).
+  assert (Hresult : kruskal_result_graph_matches_array
+    l_out_u l_out_v l_out_w g s.(Kruskal.graph_in_state)).
   { eapply kruskal_completed_output_graph__kruskal_exit_result; eauto. }
-  assert (Hcomplete : ~ exists e, state_selectable_edge g_low_level_spec s e).
-  { eapply kruskal_scan_phase_complete; [exact PreH16 |].
-    rewrite (array_graph_vertex_count _ _ _ _ _ _ PreH12). reflexivity. }
-  assert (Hsafe : safeExec (kruskal_state_graph_matches s.(Kruskal.graph_in_state))
-    (return tt) X_low_level_spec).
+  assert (Hvertex_count : graph_vertex_count g = n).
+  { eapply array_graph_vertex_count; eassumption. }
+  assert (Hcomplete : ~ exists e, state_selectable_edge g s e).
+  { eapply kruskal_scan_phase_complete; [eassumption |].
+    rewrite Hvertex_count. reflexivity. }
+  assert (Hsafe : safeExec
+    (kruskal_state_graph_matches s.(Kruskal.graph_in_state))
+    (return tt) X).
   { eapply safeExec_Kruskal_complete_return__kruskal_exit_result; eauto. }
-  Exists s.(Kruskal.graph_in_state).
+  Exists l_u l_v l_w edge_order l_out_u l_out_v l_out_w s.(Kruskal.graph_in_state) out_u out_v out_w.
   split_pure_spatial.
-  - repeat cancel.
+  - sep_apply_l_atomic (IntArray.seg_to_full out_u 0 (n - 1) l_out_u).
+    sep_apply_l_atomic (IntArray.seg_to_full out_v 0 (n - 1) l_out_v).
+    sep_apply_l_atomic (IntArray.seg_to_full out_w 0 (n - 1) l_out_w).
+    replace (out_u + 0 * sizeof ( INT )) with out_u by lia.
+    replace (out_v + 0 * sizeof ( INT )) with out_v by lia.
+    replace (out_w + 0 * sizeof ( INT )) with out_w by lia.
+    repeat rewrite Z.sub_0_r.
+    repeat cancel.
   - split_pures; dump_pre_spatial; auto.
 Qed. 
 
@@ -839,8 +854,8 @@ Lemma proof_of_kruskal_partial_solve_wit_9_pure_split_goal_1 : kruskal_partial_s
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (sorted_edge_endpoints_range__kruskal_scan_control
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec l_u l_v l_w edge_order g_low_level_spec i
+    n m orig_u orig_v
+    orig_w l_u l_v l_w edge_order g i
     PreH25 PreH26 PreH27 ltac:(lia)) as [[Hu Hu'] [Hv Hv']].
   dump_pre_spatial; lia.
 Qed.
@@ -849,8 +864,8 @@ Lemma proof_of_kruskal_partial_solve_wit_9_pure_split_goal_2 : kruskal_partial_s
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (sorted_edge_endpoints_range__kruskal_scan_control
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec l_u l_v l_w edge_order g_low_level_spec i
+    n m orig_u orig_v
+    orig_w l_u l_v l_w edge_order g i
     PreH25 PreH26 PreH27 ltac:(lia)) as [[Hu Hu'] [Hv Hv']].
   dump_pre_spatial; lia.
 Qed.
@@ -866,8 +881,8 @@ Lemma proof_of_kruskal_partial_solve_wit_10_pure_split_goal_1 : kruskal_partial_
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (sorted_edge_endpoints_range__kruskal_scan_control
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec l_u l_v l_w edge_order g_low_level_spec i
+    n m orig_u orig_v
+    orig_w l_u l_v l_w edge_order g i
     PreH30 PreH31 PreH32 ltac:(lia)) as [[Hu Hu'] [Hv Hv']].
   dump_pre_spatial; lia.
 Qed.
@@ -876,8 +891,8 @@ Lemma proof_of_kruskal_partial_solve_wit_10_pure_split_goal_2 : kruskal_partial_
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (sorted_edge_endpoints_range__kruskal_scan_control
-    n_pre m_pre orig_u_low_level_spec orig_v_low_level_spec
-    orig_w_low_level_spec l_u l_v l_w edge_order g_low_level_spec i
+    n m orig_u orig_v
+    orig_w l_u l_v l_w edge_order g i
     PreH30 PreH31 PreH32 ltac:(lia)) as [[Hu Hu'] [Hv Hv']].
   dump_pre_spatial; lia.
 Qed.
@@ -891,40 +906,38 @@ Qed.
 
 Lemma proof_of_kruskal_low_level_spec_entail_high_level_spec : kruskal_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold kruskal_low_level_spec_entail_high_level_spec.
-  intros u_pre v_pre w_pre n_pre m_pre orig_u_high_level_spec orig_v_high_level_spec orig_w_high_level_spec g_high_level_spec.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof
     (safeExec_kruskal_return_is_mst__high_level_refinement
-       g_high_level_spec g_high_level_spec H4) as [Hsafe _].
-  Exists orig_u_high_level_spec orig_v_high_level_spec
-    orig_w_high_level_spec g_high_level_spec
-    (fun _ s => return_is_mst g_high_level_spec
+       g g H4) as [Hsafe _].
+  Exists orig_u orig_v
+    orig_w g
+    (fun _ s => return_is_mst g
        s.(Kruskal.graph_in_state)).
   split_pure_spatial.
-  - cancel (IntArray.full u_pre m_pre orig_u_high_level_spec).
-    cancel (IntArray.full v_pre m_pre orig_v_high_level_spec).
-    cancel (IntArray.full w_pre m_pre orig_w_high_level_spec).
+  - cancel (IntArray.full u m orig_u).
+    cancel (IntArray.full v m orig_v).
+    cancel (IntArray.full w m orig_w).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros retval_rw_2 retval_rv_2 retval_ru_2 lru_2 lrv_2 lrw_2
-      l_u_2 l_v_2 l_w_2 edge_order_2 rg_2.
-    Exists retval_rw_2 retval_rv_2 retval_ru_2 lru_2 lrv_2 lrw_2
-      l_u_2 l_v_2 l_w_2 edge_order_2 rg_2.
+    Intros l_u_2 l_v_2 l_w_2 edge_order_2 lru_2 lrv_2 lrw_2
+      rg_2 retval_ru_2 retval_rv_2 retval_rw_2.
+    Exists l_u_2 l_v_2 l_w_2 edge_order_2 lru_2 lrv_2 lrw_2
+      rg_2 retval_ru_2 retval_rv_2 retval_rw_2.
     repeat (split_pure_spatial || split_pures).
-    + cancel (IntArray.full u_pre m_pre l_u_2).
-      cancel (IntArray.full v_pre m_pre l_v_2).
-      cancel (IntArray.full w_pre m_pre l_w_2).
+    + cancel (IntArray.full u m l_u_2).
+      cancel (IntArray.full v m l_v_2).
+      cancel (IntArray.full w m l_w_2).
       cancel ((&((retval) # "mst_tree" ->ₛ "ru")) # Ptr |-> retval_ru_2).
-      cancel (IntArray.full retval_ru_2 (n_pre - 1) lru_2).
+      cancel (IntArray.full retval_ru_2 (n - 1) lru_2).
       cancel ((&((retval) # "mst_tree" ->ₛ "rv")) # Ptr |-> retval_rv_2).
-      cancel (IntArray.full retval_rv_2 (n_pre - 1) lrv_2).
+      cancel (IntArray.full retval_rv_2 (n - 1) lrv_2).
       cancel ((&((retval) # "mst_tree" ->ₛ "rw")) # Ptr |-> retval_rw_2).
-      cancel (IntArray.full retval_rw_2 (n_pre - 1) lrw_2).
+      cancel (IntArray.full retval_rw_2 (n - 1) lrw_2).
     + dump_pre_spatial.
       pose proof
         (safeExec_kruskal_return_is_mst__high_level_refinement
-           g_high_level_spec rg_2 H4) as [_ Hreturn_rg].
+           g rg_2 H4) as [_ Hreturn_rg].
       apply Hreturn_rg; assumption.
     + dump_pre_spatial; assumption.
     + dump_pre_spatial; assumption.

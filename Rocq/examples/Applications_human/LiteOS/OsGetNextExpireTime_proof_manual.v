@@ -19,8 +19,8 @@ Proof.
     subst retval retval_2.
     unfold getminExpireTime.
     intros.
-    remember (getFirstNodeExpireTime l1 startTime_pre tickPrecision_pre) as x.
-    remember (getFirstNodeExpireTime l2 startTime_pre tickPrecision_pre) as y.
+    remember (getFirstNodeExpireTime l1 startTime0 tickPrecision) as x.
+    remember (getFirstNodeExpireTime l2 startTime0 tickPrecision) as y.
     assert (H_ltb : (x <? y)%Z = true) by (apply Z.ltb_lt; exact PreH1).
     rewrite H_ltb.
     lia.
@@ -39,11 +39,11 @@ Proof.
     intros.
     rewrite PreH3 in PreH1.
     rewrite PreH2 in PreH1.
-    subst retval retval_2.
+    subst retval_2 retval.
     unfold getminExpireTime.
     intros.
-    remember (getFirstNodeExpireTime l1 startTime_pre tickPrecision_pre) as x.
-    remember (getFirstNodeExpireTime l2 startTime_pre tickPrecision_pre) as y.
+    remember (getFirstNodeExpireTime l1 startTime0 tickPrecision) as x.
+    remember (getFirstNodeExpireTime l2 startTime0 tickPrecision) as y.
     assert (H_le : y <= x) by (apply Z.ge_le; exact PreH1).
     assert (H_ltb : (x <? y)%Z = false) by (apply Z.ltb_ge; exact H_le).
     rewrite H_ltb.
@@ -63,8 +63,8 @@ Proof.
     intros.
     Exists Z.
     Exists (fun (p : addr) (swmtrID : glob_vars_and_defs.SwtmrID) =>
-   “ p = &( ((glob_vars_and_defs.g_swtmrCBArray sg_swmtrSpec) # "SWTMR_CTRL_S" + swmtrID % 5) ->ₛ "stSortList") ” &&
-   emp) l_swmtrSpec.
+   “ p = &( ((glob_vars_and_defs.g_swtmrCBArray sg) # "SWTMR_CTRL_S" + swmtrID % 5) ->ₛ "stSortList") ” &&
+   emp) l.
    unfold store_swtmr_sorted_dll.
    Intros y.
    rewrite H.
@@ -93,8 +93,8 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     Exists Z (fun (p : addr) (taskID : glob_vars_and_defs.TaskID) =>
-   “ p = &( ((glob_vars_and_defs.g_taskCBArray sg_taskSpec) # "LosTaskCB" + taskID) ->ₛ "sortList") ” &&
-   emp) l_taskSpec.
+   “ p = &( ((glob_vars_and_defs.g_taskCBArray sg) # "LosTaskCB" + taskID) ->ₛ "sortList") ” &&
+   emp) l.
    unfold store_task_sorted_dll.
    rewrite H.
    csimpl.

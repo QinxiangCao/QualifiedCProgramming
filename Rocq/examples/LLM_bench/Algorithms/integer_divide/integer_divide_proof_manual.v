@@ -11,10 +11,10 @@ Proof.
   Exists (@nil Z).
   split_pure_spatial.
   - sep_apply_l_atomic
-      (IntArray.undef_full_split_to_undef_seg p_pre 1 original).
+      (IntArray.undef_full_split_to_undef_seg p 1 original).
     + dump_pre_spatial. lia.
     + rewrite IntArray.seg_empty.
-      cancel (IntArray.undef_seg p_pre 0 1).
+      cancel (IntArray.undef_seg p 0 1).
       split_pure_spatial.
       * cancel.
         replace (1 + 0) with 1 by lia.
@@ -25,7 +25,7 @@ Proof.
     all: try unfold FactorizationProgress;
          simpl;
          repeat split; try constructor; try lia.
-    all: destruct n_pre; simpl in *; lia.
+    all: destruct n; simpl in *; lia.
 Qed. 
 
 Lemma proof_of_divide_entail_wit_3_1 : divide_entail_wit_3_1.
@@ -65,7 +65,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (factorization_progress_extract__progress_transitions
-       original factors_2 n i PreH9 PreH11 PreH13 PreH6 PreH17)
+       original factors n i PreH9 PreH11 PreH13 PreH6 PreH17)
     as [Hprogress Hquotient_cases].
   assert (i <> 0) as Hi_nonzero by lia.
   assert (n = i * Z.quot n i) as Hdivide_exact.
@@ -78,22 +78,22 @@ Proof.
     apply Z.mul_le_mono_nonneg_r; lia. }
   destruct Hquotient_cases as [Hquotient_one | Hquotient_large].
   - Left.
-    Exists (factors_2 ++ (i :: nil)).
+    Exists (factors ++ (i :: nil)).
     split_pure_spatial.
     + replace (1 + (cnt + 1)) with ((1 + cnt) + 1) by lia.
       cancel.
-      cancel (IntArray.seg p_pre 1 ((1 + cnt) + 1)
-        (factors_2 ++ (i :: nil))).
+      cancel (IntArray.seg p 1 ((1 + cnt) + 1)
+        (factors ++ (i :: nil))).
     + split_pures.
       all: dump_pre_spatial; try lia; try assumption.
       rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
   - Right.
-    Exists (factors_2 ++ (i :: nil)).
+    Exists (factors ++ (i :: nil)).
     split_pure_spatial.
     + replace (1 + (cnt + 1)) with ((1 + cnt) + 1) by lia.
       cancel.
-      cancel (IntArray.seg p_pre 1 ((1 + cnt) + 1)
-        (factors_2 ++ (i :: nil))).
+      cancel (IntArray.seg p 1 ((1 + cnt) + 1)
+        (factors ++ (i :: nil))).
     + split_pures.
       all: dump_pre_spatial; try lia; try assumption.
       rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
@@ -130,14 +130,14 @@ Qed.
 Lemma proof_of_divide_return_wit_1 : divide_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists factors_2.
+  Exists factors.
   split_pure_spatial.
   - rewrite PreH11.
     repeat cancel.
   - split_pures.
     + dump_pre_spatial.
       eapply (factorization_progress_complete__final_result
-        original factors_2 n i).
+        original factors n i).
       * exact PreH4.
       * right; lia.
       * exact PreH12.
@@ -146,14 +146,14 @@ Qed.
 Lemma proof_of_divide_return_wit_2 : divide_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists factors_2.
+  Exists factors.
   split_pure_spatial.
   - rewrite PreH12.
     repeat cancel.
   - split_pures.
     + dump_pre_spatial.
       eapply (factorization_progress_complete__final_result
-        original factors_2 n i).
+        original factors n i).
       * exact PreH5.
       * left; exact PreH1.
       * exact PreH13.

@@ -35,25 +35,21 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
   replace (Zlength l_np - 1 + 1) with (Zlength l_np) by lia.
-  sep_apply (store_preinv_divisor_dn1_project dp_pre inv_pre d_orig).
+  sep_apply (store_preinv_divisor_dn1_project dp inv d_orig).
   cancel.
 Qed.
 
 Lemma proof_of_mpn_div_qr_preinv_entail_wit_1 : mpn_div_qr_preinv_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  + subst.
-    replace (Zlength l_np - 1 + 1) with (Zlength l_np) by lia.
-    sep_apply (store_preinv_divisor_dn1_project dp_pre inv_pre d_orig).
-    cancel.
+  Goal_apply proof_of_mpn_div_qr_preinv_entail_wit_1_split_goal_spatial.
 Qed.
 
 Lemma proof_of_mpn_div_qr_preinv_entail_wit_2 : mpn_div_qr_preinv_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   prop_apply (mpd_store_Z_compact_bound dp0 d_orig 1).
-  Exists retval qv_2 (sublist 1 nn0 (replace_Znth 0 retval l_np))
-    (retval :: nil) l_q_2.
+  Exists l_q (retval :: nil) (sublist 1 nn0 (replace_Znth 0 retval l_np)) qv retval.
   split_pure_spatial.
   - Intros_p Hbound.
     subst dn0.
@@ -62,7 +58,7 @@ Proof.
     sep_apply_l_atomic (UIntArray.full_split_to_seg np0 1 nn0 (replace_Znth 0 retval l_np)).
     + dump_pre_spatial; lia.
     + replace (sublist 0 1 (replace_Znth 0 retval l_np)) with (retval :: nil).
-      * cancel (optional_q_full qp0 nn0 l_q_2).
+      * cancel (optional_q_full qp0 nn0 l_q).
         cancel (UIntArray.seg np0 0 1 (retval :: nil)).
         cancel (UIntArray.seg np0 1 nn0
           (sublist 1 nn0 (replace_Znth 0 retval l_np))).
@@ -137,30 +133,27 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
   replace (Zlength l_np - 2 + 1) with (Zlength l_np - 1) by lia.
-  sep_apply (store_preinv_divisor_dn2_project dp_pre inv_pre d_orig).
+  sep_apply (store_preinv_divisor_dn2_project dp inv d_orig).
   cancel.
 Qed.
 
 Lemma proof_of_mpn_div_qr_preinv_entail_wit_3 : mpn_div_qr_preinv_entail_wit_3.
 Proof.
   aggressive_pre_process.
-  + subst.
-    replace (Zlength l_np - 2 + 1) with (Zlength l_np - 1) by lia.
-    sep_apply (store_preinv_divisor_dn2_project dp_pre inv_pre d_orig).
-    cancel.
+  Goal_apply proof_of_mpn_div_qr_preinv_entail_wit_3_split_goal_spatial.
 Qed.
 
 Lemma proof_of_mpn_div_qr_preinv_entail_wit_4 : mpn_div_qr_preinv_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists rv_2 qv_2 l_tail_2 l_rem_2 l_q_2.
+  Exists l_q l_rem l_tail qv rv.
   split_pure_spatial.
   - sep_apply (store_preinv_divisor_dn2_intro dp0 inv0 d_orig).
     rewrite PreH12.
     replace (nn0 - 2 + 1) with (nn0 - 1) by ring.
-    cancel (optional_q_full qp0 (nn0 - 1) l_q_2).
-    cancel (UIntArray.seg np0 0 2 l_rem_2).
-    cancel (UIntArray.seg np0 2 nn0 l_tail_2).
+    cancel (optional_q_full qp0 (nn0 - 1) l_q).
+    cancel (UIntArray.seg np0 0 2 l_rem).
+    cancel (UIntArray.seg np0 2 nn0 l_tail).
     cancel (store_preinv_divisor dp0 inv0 2 d_orig).
   - split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia;
@@ -171,50 +164,28 @@ Lemma proof_of_mpn_div_qr_preinv_entail_wit_5 : mpn_div_qr_preinv_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst qp0 np0 dp0 inv0 nn0 dn0.
-  assert (Hdn_gt2: dn_pre > 2) by lia.
-  sep_apply (store_preinv_divisor_gt2_project dp_pre inv_pre dn_pre d_orig Hdn_gt2).
+  assert (Hdn_gt2: dn > 2) by lia.
+  sep_apply (store_preinv_divisor_gt2_project dp inv dn d_orig Hdn_gt2).
   Intros di_orig l_dp shift_orig.
-  Exists di_orig (Znth (dn_pre - 2) l_dp 0)
-    (Znth (dn_pre - 1) l_dp 0) l_dp shift_orig.
+  Exists l_dp shift_orig (Znth (dn - 1) l_dp 0) (Znth (dn - 2) l_dp 0) di_orig.
   split_pure_spatial.
   -
     unfold div_inverse_fields.
-    cancel ((( &( "qp" ) )) # Ptr |-> qp_pre).
-    cancel ((( &( "np" ) )) # Ptr |-> np_pre).
-    cancel ((( &( "dp" ) )) # Ptr |-> dp_pre).
-    cancel ((( &( "inv" ) )) # Ptr |-> inv_pre).
-    cancel ((( &( "nn" ) )) # Int |-> nn_pre).
-    cancel ((( &( "dn" ) )) # Int |-> dn_pre).
-    cancel (optional_q_undef qp_pre ((nn_pre - dn_pre) + 1)).
-    cancel (UIntArray.full np_pre nn_pre l_np).
-    cancel (UIntArray.full dp_pre dn_pre l_dp).
-    cancel ((&((inv_pre) # "gmp_div_inverse" ->ₛ "shift")) # UInt |-> shift_orig).
-    cancel ((&((inv_pre) # "gmp_div_inverse" ->ₛ "d1")) # UInt
-      |-> Znth (dn_pre - 1) l_dp 0).
-    cancel ((&((inv_pre) # "gmp_div_inverse" ->ₛ "d0")) # UInt
-      |-> Znth (dn_pre - 2) l_dp 0).
-    cancel ((&((inv_pre) # "gmp_div_inverse" ->ₛ "di")) # UInt |-> di_orig).
-  - split_pures; dump_pre_spatial;
-      try assumption; try reflexivity; try lia.
-Qed.
-
-Lemma proof_of_mpn_div_qr_preinv_entail_wit_6 : mpn_div_qr_preinv_entail_wit_6.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists rv_2 qv_2 l_tail_2 l_rem_2 l_q_2 l_out di_orig_2 d0_orig_2
-    l_dp_2 d1_orig_2.
-  split_pure_spatial.
-  - sep_apply (UIntArray.seg_to_full np0 0 dn0 l_rem_2).
-    replace (np0 + 0 * sizeof(UINT)) with np0 by ring.
-    replace (dn0 - 0) with dn0 by ring.
-    cancel (optional_q_full qp0 ((nn0 - dn0) + 1) l_q_2).
-    cancel (UIntArray.full np0 dn0 l_rem_2).
-    cancel (UIntArray.seg np0 dn0 nn0 l_tail_2).
-    cancel (UIntArray.full dp0 dn0 l_dp_2).
-    cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "shift")) # UInt |-> shift_orig).
-    cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "d1")) # UInt |-> d1_orig_2).
-    cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "d0")) # UInt |-> d0_orig_2).
-    cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "di")) # UInt |-> di_orig_2).
+    cancel ((( &( "qp" ) )) # Ptr |-> qp).
+    cancel ((( &( "np" ) )) # Ptr |-> np).
+    cancel ((( &( "dp" ) )) # Ptr |-> dp).
+    cancel ((( &( "inv" ) )) # Ptr |-> inv).
+    cancel ((( &( "nn" ) )) # Int |-> nn).
+    cancel ((( &( "dn" ) )) # Int |-> dn).
+    cancel (optional_q_undef qp ((nn - dn) + 1)).
+    cancel (UIntArray.full np nn l_np).
+    cancel (UIntArray.full dp dn l_dp).
+    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "shift")) # UInt |-> shift_orig).
+    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "d1")) # UInt
+      |-> Znth (dn - 1) l_dp 0).
+    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "d0")) # UInt
+      |-> Znth (dn - 2) l_dp 0).
+    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "di")) # UInt |-> di_orig).
   - split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
 Qed.
@@ -269,7 +240,7 @@ Qed.
 Lemma proof_of_mpn_div_qr_preinv_return_wit_1 : mpn_div_qr_preinv_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists rv_2 qv_2 l_tail_2 l_rem_2 l_q_2.
+  Exists l_q l_rem l_tail qv rv.
   split_pure_spatial.
   - repeat cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
@@ -280,7 +251,7 @@ Qed.
 Lemma proof_of_mpn_div_qr_preinv_return_wit_2 : mpn_div_qr_preinv_return_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists rv_2 qv_2 l_tail_2 l_rem_2 l_q_2.
+  Exists l_q l_rem l_tail qv rv.
   split_pure_spatial.
   - repeat cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
@@ -290,10 +261,10 @@ Qed.
 Lemma proof_of_mpn_div_qr_preinv_return_wit_3 : mpn_div_qr_preinv_return_wit_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (list_to_Z UINT_MOD l_out) qv_2 l_tail_2 l_out l_q_2.
+  Exists l_q l_out l_tail qv (list_to_Z UINT_MOD l_out).
   assert (Hdiv:
     list_to_Z UINT_MOD l_np * 2 ^ shift =
-      qv_2 * list_to_Z UINT_MOD l_dp + rv_2).
+      qv * list_to_Z UINT_MOD l_dp + rv).
   {
     rewrite <- PreH45.
     replace (list_to_Z UINT_MOD l_norm + nh_orig * UINT_MOD ^ nn0)
@@ -301,21 +272,21 @@ Proof.
     exact PreH48.
   }
   assert (Hrem_mult:
-    list_to_Z UINT_MOD l_rem_2 =
-      (list_to_Z UINT_MOD l_np - qv_2 * d_orig) * 2 ^ shift).
+    list_to_Z UINT_MOD l_rem =
+      (list_to_Z UINT_MOD l_np - qv * d_orig) * 2 ^ shift).
   {
     rewrite PreH47.
     rewrite PreH44 in Hdiv.
-    replace ((list_to_Z UINT_MOD l_np - qv_2 * d_orig) * 2 ^ shift)
-      with (list_to_Z UINT_MOD l_np * 2 ^ shift - qv_2 * (d_orig * 2 ^ shift))
+    replace ((list_to_Z UINT_MOD l_np - qv * d_orig) * 2 ^ shift)
+      with (list_to_Z UINT_MOD l_np * 2 ^ shift - qv * (d_orig * 2 ^ shift))
       by ring.
     lia.
   }
   assert (Hretval0: retval = 0).
   {
     eapply mpn_rshift_return_zero_if_multiple with
-      (l := l_rem_2) (l_out := l_out) (cnt := shift)
-      (k := list_to_Z UINT_MOD l_np - qv_2 * d_orig).
+      (l := l_rem) (l_out := l_out) (cnt := shift)
+      (k := list_to_Z UINT_MOD l_np - qv * d_orig).
     - lia.
     - rewrite PreH36. lia.
     - exact PreH42.
@@ -324,7 +295,7 @@ Proof.
     - exact Hrem_mult.
   }
   assert (Hrem_decomp_zero:
-    list_to_Z UINT_MOD l_rem_2 = list_to_Z UINT_MOD l_out * 2 ^ shift).
+    list_to_Z UINT_MOD l_rem = list_to_Z UINT_MOD l_out * 2 ^ shift).
   {
     rewrite PreH15, Hretval0.
     replace (0 ÷ 2 ^ (32 - shift)) with 0
@@ -332,7 +303,7 @@ Proof.
     ring.
   }
   assert (Hout_eq:
-    list_to_Z UINT_MOD l_out = list_to_Z UINT_MOD l_np - qv_2 * d_orig).
+    list_to_Z UINT_MOD l_out = list_to_Z UINT_MOD l_np - qv * d_orig).
   {
     rewrite Hrem_mult in Hrem_decomp_zero.
     assert (Hpow_pos: 0 < 2 ^ shift) by (apply Z.pow_pos_nonneg; lia).
@@ -385,9 +356,9 @@ Proof.
     destruct (Z.eq_dec dn0 1) as [Heq | Hneq]; [lia |].
     split_pure_spatial.
     + sep_apply_l_atomic (UIntArray.full_to_seg np0 dn0 l_out).
-      cancel (optional_q_full qp0 ((nn0 - dn0) + 1) l_q_2).
+      cancel (optional_q_full qp0 ((nn0 - dn0) + 1) l_q).
       cancel (UIntArray.seg np0 0 dn0 l_out).
-      cancel (UIntArray.seg np0 dn0 nn0 l_tail_2).
+      cancel (UIntArray.seg np0 dn0 nn0 l_tail).
       cancel (UIntArray.full dp0 dn0 l_dp).
       cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "shift")) # UInt |-> shift).
       cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "d1")) # UInt |-> d1_orig).
@@ -402,7 +373,7 @@ Qed.
 Lemma proof_of_mpn_div_qr_preinv_return_wit_4 : mpn_div_qr_preinv_return_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists rv_2 qv_2 l_tail_2 l_rem_2 l_q_2.
+  Exists l_q l_rem l_tail qv rv.
   assert (Hshift0: shift_orig = 0) by lia.
   split_pure_spatial.
   - assert (Hvalid: gmp_div_inverse_valid dn0 d_orig shift_orig d1_orig d0_orig di_orig).
@@ -432,9 +403,9 @@ Proof.
     destruct (Z.gtb_spec dn0 2); [|lia].
     destruct (Z.eq_dec dn0 1) as [Heq | Hneq]; [lia |].
     split_pure_spatial.
-    + cancel (optional_q_full qp0 ((nn0 - dn0) + 1) l_q_2).
-      cancel (UIntArray.seg np0 0 dn0 l_rem_2).
-      cancel (UIntArray.seg np0 dn0 nn0 l_tail_2).
+    + cancel (optional_q_full qp0 ((nn0 - dn0) + 1) l_q).
+      cancel (UIntArray.seg np0 0 dn0 l_rem).
+      cancel (UIntArray.seg np0 dn0 nn0 l_tail).
       cancel (UIntArray.full dp0 dn0 l_dp).
       cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "shift")) # UInt |-> shift_orig).
       cancel ((&((inv0) # "gmp_div_inverse" ->ₛ "d1")) # UInt |-> d1_orig).
@@ -591,8 +562,8 @@ Lemma proof_of_mpn_div_qr_preinv_partial_solve_wit_5_pure :
   mpn_div_qr_preinv_partial_solve_wit_5_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_5_pure_split_goal_1.
-  Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_5_pure_split_goal_2.
+  - Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_5_pure_split_goal_1.
+  - Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_5_pure_split_goal_2.
 Qed.
 
 Lemma proof_of_mpn_div_qr_preinv_partial_solve_wit_6_pure_split_goal_1 :
@@ -752,6 +723,6 @@ Lemma proof_of_mpn_div_qr_preinv_partial_solve_wit_6_pure :
   mpn_div_qr_preinv_partial_solve_wit_6_pure.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_6_pure_split_goal_1.
-  Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_6_pure_split_goal_2.
+  - Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_6_pure_split_goal_1.
+  - Goal_apply proof_of_mpn_div_qr_preinv_partial_solve_wit_6_pure_split_goal_2.
 Qed.

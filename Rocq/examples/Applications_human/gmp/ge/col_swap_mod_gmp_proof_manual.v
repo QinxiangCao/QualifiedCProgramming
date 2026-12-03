@@ -43,77 +43,73 @@ Proof.
   subst idx1.
   subst idx2.
   subst lmid.
-  destruct (Z_lt_dec (i + 1) n_pre) as [Hi_next | Hi_next].
+  destruct (Z_lt_dec (i + 1) n) as [Hi_next | Hi_next].
   - Left. Right.
-    Exists (Znth (i * cols + c2_pre) lcur_2 0)
-      (Znth (i * cols + c1_pre) lcur_2 0)
-      (replace_Znth (i * cols + c2_pre)
-        (Znth (i * cols + c1_pre) lcur_2 0)
-        (replace_Znth (i * cols + c1_pre)
-          (Znth (i * cols + c2_pre) lcur_2 0) lcur_2)).
+    Exists (replace_Znth (i * cols + c2)
+        (Znth (i * cols + c1) lcur 0)
+        (replace_Znth (i * cols + c1)
+          (Znth (i * cols + c2) lcur 0) lcur)) (Znth (i * cols + c1) lcur 0) (Znth (i * cols + c2) lcur 0).
     assert (Hprefix_next :
       col_swap_prefix
-        (replace_Znth (i * cols + c2_pre)
-          (Znth (i * cols + c1_pre) lcur_2 0)
-          (replace_Znth (i * cols + c1_pre)
-            (Znth (i * cols + c2_pre) lcur_2 0) lcur_2))
-        n_pre cols M_low_level_spec c1_pre c2_pre (i + 1)).
+        (replace_Znth (i * cols + c2)
+          (Znth (i * cols + c1) lcur 0)
+          (replace_Znth (i * cols + c1)
+            (Znth (i * cols + c2) lcur 0) lcur))
+        n cols M0 c1 c2 (i + 1)).
     { apply col_swap_prefix_update; try assumption; lia. }
     assert (Hcols_pos : 0 < cols) by lia.
     assert (Hnext_mul_nonneg : 0 <= (i + 1) * cols).
     { apply Z.mul_nonneg_nonneg; lia. }
-    assert (Hnext_mul_le_pred : (i + 1) * cols <= (n_pre - 1) * cols).
+    assert (Hnext_mul_le_pred : (i + 1) * cols <= (n - 1) * cols).
     { apply Z.mul_le_mono_nonneg_r; lia. }
     assert (Hnext_idx1_bound :
-      0 <= (i + 1) * cols + c1_pre < n_pre * cols) by lia.
+      0 <= (i + 1) * cols + c1 < n * cols) by lia.
     assert (Hnext_idx2_bound :
-      0 <= (i + 1) * cols + c2_pre < n_pre * cols) by lia.
+      0 <= (i + 1) * cols + c2 < n * cols) by lia.
     split_pure_spatial.
-    + cancel (store_Z tmp1 (Znth (i * cols + c1_pre) lcur_2 0)).
-      cancel (store_Z tmp2 (Znth (i * cols + c2_pre) lcur_2 0)).
-      cancel (store_Z p_pre zp_low_level_spec).
-      cancel (mpz_array aug_pre (n_pre * cols)
-        (replace_Znth (i * cols + c2_pre)
-          (Znth (i * cols + c1_pre) lcur_2 0)
-          (replace_Znth (i * cols + c1_pre)
-            (Znth (i * cols + c2_pre) lcur_2 0) lcur_2))).
+    + cancel (store_Z tmp1 (Znth (i * cols + c1) lcur 0)).
+      cancel (store_Z tmp2 (Znth (i * cols + c2) lcur 0)).
+      cancel (store_Z p zp).
+      cancel (mpz_array aug (n * cols)
+        (replace_Znth (i * cols + c2)
+          (Znth (i * cols + c1) lcur 0)
+          (replace_Znth (i * cols + c1)
+            (Znth (i * cols + c2) lcur 0) lcur))).
     + split_pures;
         dump_pre_spatial;
         try assumption;
         lia.
   - Left. Left. Right.
-    Exists (Znth (i * cols + c2_pre) lcur_2 0)
-      (Znth (i * cols + c1_pre) lcur_2 0)
-      (replace_Znth (i * cols + c2_pre)
-        (Znth (i * cols + c1_pre) lcur_2 0)
-        (replace_Znth (i * cols + c1_pre)
-          (Znth (i * cols + c2_pre) lcur_2 0) lcur_2)).
+    Exists (replace_Znth (i * cols + c2)
+        (Znth (i * cols + c1) lcur 0)
+        (replace_Znth (i * cols + c1)
+          (Znth (i * cols + c2) lcur 0) lcur)) (Znth (i * cols + c1) lcur 0) (Znth (i * cols + c2) lcur 0).
     assert (Hprefix_next :
       col_swap_prefix
-        (replace_Znth (i * cols + c2_pre)
-          (Znth (i * cols + c1_pre) lcur_2 0)
-          (replace_Znth (i * cols + c1_pre)
-            (Znth (i * cols + c2_pre) lcur_2 0) lcur_2))
-        n_pre cols M_low_level_spec c1_pre c2_pre (i + 1)).
+        (replace_Znth (i * cols + c2)
+          (Znth (i * cols + c1) lcur 0)
+          (replace_Znth (i * cols + c1)
+            (Znth (i * cols + c2) lcur 0) lcur))
+        n cols M0 c1 c2 (i + 1)).
     { apply col_swap_prefix_update; try assumption; lia. }
-    assert (Hi_next_eq : i + 1 = n_pre) by lia.
+    assert (Hi_next_eq : i + 1 = n) by lia.
     assert (Hfinal_idx1_int :
-      (i + 1) * cols + c1_pre <= INT_MAX).
-    { rewrite Hi_next_eq. replace cols with (n_pre + 1) by lia.
+      (i + 1) * cols + c1 <= INT_MAX).
+    { rewrite Hi_next_eq. replace cols with (n + 1) by lia.
       change INT_MAX with 2147483647. nia. }
     assert (Hfinal_idx2_int :
-      (i + 1) * cols + c2_pre <= INT_MAX).
-    { rewrite Hi_next_eq. replace cols with (n_pre + 1) by lia.
+      (i + 1) * cols + c2 <= INT_MAX).
+    { rewrite Hi_next_eq. replace cols with (n + 1) by lia.
       change INT_MAX with 2147483647. nia. }
     split_pure_spatial.
-    + cancel (store_Z tmp1 (Znth (i * cols + c1_pre) lcur_2 0)).
-      cancel (store_Z tmp2 (Znth (i * cols + c2_pre) lcur_2 0)).
-      cancel (store_Z p_pre zp_low_level_spec).
-      cancel (mpz_array aug_pre (n_pre * cols)
-        (replace_Znth (i * cols + c2_pre)
-          (Znth (i * cols + c1_pre) lcur_2 0)
-          (replace_Znth (i * cols + c1_pre)
-            (Znth (i * cols + c2_pre) lcur_2 0) lcur_2))).
+    + cancel (store_Z tmp1 (Znth (i * cols + c1) lcur 0)).
+      cancel (store_Z tmp2 (Znth (i * cols + c2) lcur 0)).
+      cancel (store_Z p zp).
+      cancel (mpz_array aug (n * cols)
+        (replace_Znth (i * cols + c2)
+          (Znth (i * cols + c1) lcur 0)
+          (replace_Znth (i * cols + c1)
+            (Znth (i * cols + c2) lcur 0) lcur))).
     + split_pures;
         dump_pre_spatial;
         try assumption;
@@ -124,7 +120,7 @@ Lemma proof_of_col_swap_mod_gmp_return_wit_1 : col_swap_mod_gmp_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   exfalso.
-  assert (Hi_eq : i = n_pre) by lia.
+  assert (Hi_eq : i = n) by lia.
   subst i.
   lia.
 Qed.
@@ -133,17 +129,17 @@ Lemma proof_of_col_swap_mod_gmp_return_wit_2 : col_swap_mod_gmp_return_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hrep_swap :
-    rep_matrix lcur n_pre (n_pre + 1)
-      (matrix_col_swap M_low_level_spec c1_pre c2_pre)).
-  { replace (n_pre + 1) with cols by lia.
+    rep_matrix lcur n (n + 1)
+      (matrix_col_swap M0 c1 c2)).
+  { replace (n + 1) with cols by lia.
     eapply col_swap_prefix_full_rep_matrix; eauto; lia. }
   assert (Hmat_swap :
-    mat_mod zp_low_level_spec n_pre (n_pre + 1)
-      (matrix_col_swap M_low_level_spec c1_pre c2_pre)).
-  { replace (n_pre + 1) with cols by lia.
+    mat_mod zp n (n + 1)
+      (matrix_col_swap M0 c1 c2)).
+  { replace (n + 1) with cols by lia.
     eapply matrix_col_swap_mat_mod; eauto; lia. }
   Exists lcur.
-  replace (n_pre * (n_pre + 1)) with (n_pre * cols) by lia.
+  replace (n * (n + 1)) with (n * cols) by lia.
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -157,7 +153,7 @@ Lemma proof_of_col_swap_mod_gmp_return_wit_3 : col_swap_mod_gmp_return_wit_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
   exfalso.
-  assert (Hi_eq : i = n_pre) by lia.
+  assert (Hi_eq : i = n) by lia.
   subst i.
   lia.
 Qed.
@@ -166,7 +162,7 @@ Lemma proof_of_col_swap_mod_gmp_return_wit_4 : col_swap_mod_gmp_return_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
   exfalso.
-  assert (Hi_eq : i = n_pre) by lia.
+  assert (Hi_eq : i = n) by lia.
   subst i.
   lia.
 Qed.

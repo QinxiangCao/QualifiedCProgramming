@@ -155,7 +155,7 @@ Proof.
   destruct PreH9 as
     (Hi_bounds & Hx & Hcx_bounds & Hcy_bounds & Hsum & Hy_zero &
      Hy_distinct & Hcx_occ & Hcy_occ & Hcover).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   assert (Hy : y = -1).
   { apply (proj2 Hy_zero). exact PreH1. }
@@ -193,7 +193,7 @@ Proof.
     + intro H. lia.
     + intros [b [Hperm Hgood]].
       pose proof (paint_scan_state_full_count_balance__rejected_results
-        input b n_pre i x y cx cy PreH6 PreH5 PreH4 PreH9 PreH3
+        input b n i x y cx cy PreH6 PreH5 PreH4 PreH9 PreH3
         PreH11 Hperm Hgood) as Hbal.
       rewrite Z.abs_le in Hbal.
       lia.
@@ -212,13 +212,13 @@ Proof.
   destruct PreH11 as
     (Hi_bounds & Hx & Hcx_bounds & Hcy_bounds & Hsum & Hy_zero &
      Hy_distinct & Hcx_occ & Hcy_occ & Hcover).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   assert (Hy : y <> -1).
   { intro Hy. apply PreH3. apply (proj1 Hy_zero). exact Hy. }
   assert (Hxy : x <> y).
   { intro Hxy. apply (Hy_distinct Hy). symmetry. exact Hxy. }
-  assert (Hsub : sublist 0 n_pre input = input).
+  assert (Hsub : sublist 0 n input = input).
   {
     rewrite PreH5.
     unfold sublist. simpl.
@@ -266,7 +266,7 @@ Proof.
     + intro H. lia.
     + intros [b [Hperm Hgood]].
       pose proof (paint_scan_state_full_count_balance__rejected_results
-        input b n_pre i x y cx cy PreH5 PreH4 PreH3 PreH8 PreH2
+        input b n i x y cx cy PreH5 PreH4 PreH3 PreH8 PreH2
         PreH10 Hperm Hgood) as Hbal.
       rewrite Z.abs_le in Hbal.
       lia.

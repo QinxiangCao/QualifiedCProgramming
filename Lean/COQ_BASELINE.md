@@ -1,5 +1,12 @@
 # Coq Source Baseline
 
+> QCP 2.2.0 release snapshot: the current Rocq/Lean files were imported from
+> `qcp-binary-democases`, branch `feat/inhabited-defaults`, commit
+> `a00e790431e098be0a7ffe375b2ca804c577d0f2`. See the
+> [release porting guide](../Version_Log/V2-2-0.md).
+> The July/September records below describe earlier migration baselines,
+> not the complete 2.2.0 source snapshot.
+
 > This file records the original July snapshot. The bundled libraries were updated
 > on 2026-09-06; their current upstream baseline is recorded in
 > [upstream_coq_source_baseline.md](docs/upstream_coq_source_baseline.md) and
@@ -16,7 +23,7 @@ authoritative synchronization points.
 | --- | --- |
 | Baseline ID | `COQ-BASELINE-2026-07-21` |
 | Recorded date | `2026-07-21` |
-| Repository | `git@bitbucket.org:WxWyashen/annotated_simplec.git` |
+| Repository | `git@ssh.bitbucket.org:WxWyashen/annotated_simplec.git` |
 | Branch at capture | `master` |
 | Commit | `8e8fc0bd57a71cc92dc7ac93d8e675ab798b4ddb` |
 | Commit subject | `update some examples` |
@@ -42,7 +49,7 @@ currently represented by `auxlibs`, `SeparationLogic`,
 ## Reproducing the Coq Checkout
 
 ```sh
-git clone git@bitbucket.org:WxWyashen/annotated_simplec.git
+git clone git@ssh.bitbucket.org:WxWyashen/annotated_simplec.git
 cd annotated_simplec
 git checkout 8e8fc0bd57a71cc92dc7ac93d8e675ab798b4ddb
 git submodule update --init --recursive

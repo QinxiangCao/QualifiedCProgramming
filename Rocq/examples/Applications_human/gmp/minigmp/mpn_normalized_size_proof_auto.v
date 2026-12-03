@@ -4,34 +4,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_1_plain : mpn_normalized_size_safety_wit_1_plain.
+Lemma proof_of_mpn_normalized_size_safety_wit_1_read0 : mpn_normalized_size_safety_wit_1_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_2_read0 : mpn_normalized_size_safety_wit_2_read0.
+Lemma proof_of_mpn_normalized_size_safety_wit_2_plain : mpn_normalized_size_safety_wit_2_plain.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_3_plain : mpn_normalized_size_safety_wit_3_plain.
+Lemma proof_of_mpn_normalized_size_safety_wit_3_read0 : mpn_normalized_size_safety_wit_3_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_4_read0 : mpn_normalized_size_safety_wit_4_read0.
+Lemma proof_of_mpn_normalized_size_safety_wit_4_plain : mpn_normalized_size_safety_wit_4_plain.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_5_read0 : mpn_normalized_size_safety_wit_5_read0.
+Lemma proof_of_mpn_normalized_size_safety_wit_5_plain : mpn_normalized_size_safety_wit_5_plain.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_6_plain : mpn_normalized_size_safety_wit_6_plain.
+Lemma proof_of_mpn_normalized_size_safety_wit_6_read0 : mpn_normalized_size_safety_wit_6_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_7_read0 : mpn_normalized_size_safety_wit_7_read0.
+Lemma proof_of_mpn_normalized_size_safety_wit_7_plain : mpn_normalized_size_safety_wit_7_plain.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_8_plain : mpn_normalized_size_safety_wit_8_plain.
+Lemma proof_of_mpn_normalized_size_safety_wit_8_read0 : mpn_normalized_size_safety_wit_8_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_9_plain : mpn_normalized_size_safety_wit_9_plain.
+Lemma proof_of_mpn_normalized_size_safety_wit_9_read0 : mpn_normalized_size_safety_wit_9_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_10_read0 : mpn_normalized_size_safety_wit_10_read0.
+Lemma proof_of_mpn_normalized_size_safety_wit_10_plain : mpn_normalized_size_safety_wit_10_plain.
 Proof. Admitted.
 
 Lemma proof_of_mpn_normalized_size_entail_wit_1_plain : mpn_normalized_size_entail_wit_1_plain.
@@ -46,9 +46,9 @@ Proof. Admitted.
 Lemma proof_of_mpn_normalized_size_partial_solve_wit_2_read0 : mpn_normalized_size_partial_solve_wit_2_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_partial_solve_wit_3_read0 : mpn_normalized_size_partial_solve_wit_3_read0.
+Lemma proof_of_mpn_normalized_size_partial_solve_wit_3_plain : mpn_normalized_size_partial_solve_wit_3_plain.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_partial_solve_wit_4_plain : mpn_normalized_size_partial_solve_wit_4_plain.
+Lemma proof_of_mpn_normalized_size_partial_solve_wit_4_read0 : mpn_normalized_size_partial_solve_wit_4_read0.
 Proof. Admitted.
 

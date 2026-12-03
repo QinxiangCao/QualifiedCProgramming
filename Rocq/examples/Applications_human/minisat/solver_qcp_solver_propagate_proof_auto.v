@@ -707,9 +707,6 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_entail_wit_18_2_unit_move : solver_propagate_entail_wit_18_2_unit_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_1_pure : solver_propagate_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_1 : solver_propagate_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -719,9 +716,6 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_3 : solver_propagate_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_4_pure : solver_propagate_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_4 : solver_propagate_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -729,9 +723,6 @@ Lemma proof_of_solver_propagate_partial_solve_wit_5 : solver_propagate_partial_s
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_6 : solver_propagate_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_7_pure : solver_propagate_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_7 : solver_propagate_partial_solve_wit_7.
@@ -746,13 +737,7 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_10 : solver_propagate_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_11_pure : solver_propagate_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_11 : solver_propagate_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_12_pure : solver_propagate_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_12 : solver_propagate_partial_solve_wit_12.
@@ -764,25 +749,13 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_14 : solver_propagate_partial_solve_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_15_scan_move_pure : solver_propagate_partial_solve_wit_15_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_15_scan_move : solver_propagate_partial_solve_wit_15_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_16_scan_same_pure : solver_propagate_partial_solve_wit_16_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_16_scan_same : solver_propagate_partial_solve_wit_16_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_17_scan_move_pure : solver_propagate_partial_solve_wit_17_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_17_scan_move : solver_propagate_partial_solve_wit_17_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_18_scan_same_pure : solver_propagate_partial_solve_wit_18_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_18_scan_same : solver_propagate_partial_solve_wit_18_scan_same.
@@ -794,25 +767,13 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_20_scan_same : solver_propagate_partial_solve_wit_20_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_21_scan_same_pure : solver_propagate_partial_solve_wit_21_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_21_scan_same : solver_propagate_partial_solve_wit_21_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_22_scan_same_pure : solver_propagate_partial_solve_wit_22_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_22_scan_same : solver_propagate_partial_solve_wit_22_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_23_scan_move_pure : solver_propagate_partial_solve_wit_23_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_23_scan_move : solver_propagate_partial_solve_wit_23_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_24_scan_move_pure : solver_propagate_partial_solve_wit_24_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_24_scan_move : solver_propagate_partial_solve_wit_24_scan_move.
@@ -914,49 +875,25 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_52_scan_same : solver_propagate_partial_solve_wit_52_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_53_scan_same_pure : solver_propagate_partial_solve_wit_53_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_53_scan_same : solver_propagate_partial_solve_wit_53_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_54_scan_move_pure : solver_propagate_partial_solve_wit_54_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_54_scan_move : solver_propagate_partial_solve_wit_54_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_55_scan_same_pure : solver_propagate_partial_solve_wit_55_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_55_scan_same : solver_propagate_partial_solve_wit_55_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_56_scan_move_pure : solver_propagate_partial_solve_wit_56_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_56_scan_move : solver_propagate_partial_solve_wit_56_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_57_scan_same_pure : solver_propagate_partial_solve_wit_57_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_57_scan_same : solver_propagate_partial_solve_wit_57_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_58_scan_move_pure : solver_propagate_partial_solve_wit_58_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_58_scan_move : solver_propagate_partial_solve_wit_58_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_59_scan_same_pure : solver_propagate_partial_solve_wit_59_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_59_scan_same : solver_propagate_partial_solve_wit_59_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_60_scan_move_pure : solver_propagate_partial_solve_wit_60_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_60_scan_move : solver_propagate_partial_solve_wit_60_scan_move.
@@ -998,25 +935,13 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_68_scan_same : solver_propagate_partial_solve_wit_68_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_69_scan_same_pure : solver_propagate_partial_solve_wit_69_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_69_scan_same : solver_propagate_partial_solve_wit_69_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_70_scan_move_pure : solver_propagate_partial_solve_wit_70_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_70_scan_move : solver_propagate_partial_solve_wit_70_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_71_scan_same_pure : solver_propagate_partial_solve_wit_71_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_71_scan_same : solver_propagate_partial_solve_wit_71_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_72_scan_move_pure : solver_propagate_partial_solve_wit_72_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_72_scan_move : solver_propagate_partial_solve_wit_72_scan_move.
@@ -1055,25 +980,13 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_83_scan_move : solver_propagate_partial_solve_wit_83_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_84_binary_keep_pure : solver_propagate_partial_solve_wit_84_binary_keep_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_84_binary_keep : solver_propagate_partial_solve_wit_84_binary_keep.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_85_binary_keep_pure : solver_propagate_partial_solve_wit_85_binary_keep_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_85_binary_keep : solver_propagate_partial_solve_wit_85_binary_keep.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_86_binary_keep_pure : solver_propagate_partial_solve_wit_86_binary_keep_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_86_binary_keep : solver_propagate_partial_solve_wit_86_binary_keep.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_87_binary_keep_pure : solver_propagate_partial_solve_wit_87_binary_keep_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_87_binary_keep : solver_propagate_partial_solve_wit_87_binary_keep.
@@ -1151,25 +1064,13 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_111_scan_move : solver_propagate_partial_solve_wit_111_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_112_scan_same_pure : solver_propagate_partial_solve_wit_112_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_112_scan_same : solver_propagate_partial_solve_wit_112_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_113_scan_move_pure : solver_propagate_partial_solve_wit_113_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_113_scan_move : solver_propagate_partial_solve_wit_113_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_114_scan_same_pure : solver_propagate_partial_solve_wit_114_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_114_scan_same : solver_propagate_partial_solve_wit_114_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_115_scan_move_pure : solver_propagate_partial_solve_wit_115_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_115_scan_move : solver_propagate_partial_solve_wit_115_scan_move.
@@ -1223,145 +1124,73 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_123_scan_same : solver_propagate_partial_solve_wit_123_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_124_scan_move_pure : solver_propagate_partial_solve_wit_124_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_124_scan_move : solver_propagate_partial_solve_wit_124_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_125_scan_same_pure : solver_propagate_partial_solve_wit_125_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_125_scan_same : solver_propagate_partial_solve_wit_125_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_126_scan_move_pure : solver_propagate_partial_solve_wit_126_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_126_scan_move : solver_propagate_partial_solve_wit_126_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_127_scan_same_pure : solver_propagate_partial_solve_wit_127_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_127_scan_same : solver_propagate_partial_solve_wit_127_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_128_scan_move_pure : solver_propagate_partial_solve_wit_128_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_128_scan_move : solver_propagate_partial_solve_wit_128_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_129_scan_move_pure : solver_propagate_partial_solve_wit_129_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_129_scan_move : solver_propagate_partial_solve_wit_129_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_130_scan_same_pure : solver_propagate_partial_solve_wit_130_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_130_scan_same : solver_propagate_partial_solve_wit_130_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_131_scan_same_pure : solver_propagate_partial_solve_wit_131_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_131_scan_same : solver_propagate_partial_solve_wit_131_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_132_scan_move_pure : solver_propagate_partial_solve_wit_132_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_132_scan_move : solver_propagate_partial_solve_wit_132_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_133_scan_move_pure : solver_propagate_partial_solve_wit_133_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_133_scan_move : solver_propagate_partial_solve_wit_133_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_134_scan_same_pure : solver_propagate_partial_solve_wit_134_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_134_scan_same : solver_propagate_partial_solve_wit_134_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_135_scan_same_pure : solver_propagate_partial_solve_wit_135_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_135_scan_same : solver_propagate_partial_solve_wit_135_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_136_scan_same_pure : solver_propagate_partial_solve_wit_136_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_136_scan_same : solver_propagate_partial_solve_wit_136_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_137_scan_same_pure : solver_propagate_partial_solve_wit_137_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_137_scan_same : solver_propagate_partial_solve_wit_137_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_138_scan_move_pure : solver_propagate_partial_solve_wit_138_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_138_scan_move : solver_propagate_partial_solve_wit_138_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_139_scan_move_pure : solver_propagate_partial_solve_wit_139_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_139_scan_move : solver_propagate_partial_solve_wit_139_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_140_scan_same_pure : solver_propagate_partial_solve_wit_140_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_140_scan_same : solver_propagate_partial_solve_wit_140_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_141_scan_same_pure : solver_propagate_partial_solve_wit_141_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_141_scan_same : solver_propagate_partial_solve_wit_141_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_142_scan_move_pure : solver_propagate_partial_solve_wit_142_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_142_scan_move : solver_propagate_partial_solve_wit_142_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_143_scan_move_pure : solver_propagate_partial_solve_wit_143_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_143_scan_move : solver_propagate_partial_solve_wit_143_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_144_scan_same_pure : solver_propagate_partial_solve_wit_144_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_144_scan_same : solver_propagate_partial_solve_wit_144_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_145_scan_move_pure : solver_propagate_partial_solve_wit_145_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_145_scan_move : solver_propagate_partial_solve_wit_145_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_146_scan_same_pure : solver_propagate_partial_solve_wit_146_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_146_scan_same : solver_propagate_partial_solve_wit_146_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_147_scan_move_pure : solver_propagate_partial_solve_wit_147_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_147_scan_move : solver_propagate_partial_solve_wit_147_scan_move.
@@ -1691,145 +1520,73 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_219_scan_same : solver_propagate_partial_solve_wit_219_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_220_scan_same_pure : solver_propagate_partial_solve_wit_220_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_220_scan_same : solver_propagate_partial_solve_wit_220_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_221_scan_same_pure : solver_propagate_partial_solve_wit_221_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_221_scan_same : solver_propagate_partial_solve_wit_221_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_222_scan_same_pure : solver_propagate_partial_solve_wit_222_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_222_scan_same : solver_propagate_partial_solve_wit_222_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_223_scan_same_pure : solver_propagate_partial_solve_wit_223_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_223_scan_same : solver_propagate_partial_solve_wit_223_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_224_scan_same_pure : solver_propagate_partial_solve_wit_224_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_224_scan_same : solver_propagate_partial_solve_wit_224_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_225_scan_same_pure : solver_propagate_partial_solve_wit_225_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_225_scan_same : solver_propagate_partial_solve_wit_225_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_226_scan_same_pure : solver_propagate_partial_solve_wit_226_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_226_scan_same : solver_propagate_partial_solve_wit_226_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_227_scan_same_pure : solver_propagate_partial_solve_wit_227_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_227_scan_same : solver_propagate_partial_solve_wit_227_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_228_scan_same_pure : solver_propagate_partial_solve_wit_228_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_228_scan_same : solver_propagate_partial_solve_wit_228_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_229_scan_same_pure : solver_propagate_partial_solve_wit_229_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_229_scan_same : solver_propagate_partial_solve_wit_229_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_230_scan_same_pure : solver_propagate_partial_solve_wit_230_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_230_scan_same : solver_propagate_partial_solve_wit_230_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_231_scan_same_pure : solver_propagate_partial_solve_wit_231_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_231_scan_same : solver_propagate_partial_solve_wit_231_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_232_scan_move_pure : solver_propagate_partial_solve_wit_232_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_232_scan_move : solver_propagate_partial_solve_wit_232_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_233_scan_move_pure : solver_propagate_partial_solve_wit_233_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_233_scan_move : solver_propagate_partial_solve_wit_233_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_234_scan_move_pure : solver_propagate_partial_solve_wit_234_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_234_scan_move : solver_propagate_partial_solve_wit_234_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_235_scan_move_pure : solver_propagate_partial_solve_wit_235_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_235_scan_move : solver_propagate_partial_solve_wit_235_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_236_scan_move_pure : solver_propagate_partial_solve_wit_236_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_236_scan_move : solver_propagate_partial_solve_wit_236_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_237_scan_move_pure : solver_propagate_partial_solve_wit_237_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_237_scan_move : solver_propagate_partial_solve_wit_237_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_238_scan_move_pure : solver_propagate_partial_solve_wit_238_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_238_scan_move : solver_propagate_partial_solve_wit_238_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_239_scan_move_pure : solver_propagate_partial_solve_wit_239_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_239_scan_move : solver_propagate_partial_solve_wit_239_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_240_scan_move_pure : solver_propagate_partial_solve_wit_240_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_240_scan_move : solver_propagate_partial_solve_wit_240_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_241_scan_move_pure : solver_propagate_partial_solve_wit_241_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_241_scan_move : solver_propagate_partial_solve_wit_241_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_242_scan_move_pure : solver_propagate_partial_solve_wit_242_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_242_scan_move : solver_propagate_partial_solve_wit_242_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_243_scan_move_pure : solver_propagate_partial_solve_wit_243_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_243_scan_move : solver_propagate_partial_solve_wit_243_scan_move.
@@ -2123,145 +1880,73 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_339_scan_same : solver_propagate_partial_solve_wit_339_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_340_scan_same_pure : solver_propagate_partial_solve_wit_340_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_340_scan_same : solver_propagate_partial_solve_wit_340_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_341_scan_same_pure : solver_propagate_partial_solve_wit_341_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_341_scan_same : solver_propagate_partial_solve_wit_341_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_342_scan_same_pure : solver_propagate_partial_solve_wit_342_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_342_scan_same : solver_propagate_partial_solve_wit_342_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_343_scan_same_pure : solver_propagate_partial_solve_wit_343_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_343_scan_same : solver_propagate_partial_solve_wit_343_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_344_scan_same_pure : solver_propagate_partial_solve_wit_344_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_344_scan_same : solver_propagate_partial_solve_wit_344_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_345_scan_same_pure : solver_propagate_partial_solve_wit_345_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_345_scan_same : solver_propagate_partial_solve_wit_345_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_346_scan_same_pure : solver_propagate_partial_solve_wit_346_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_346_scan_same : solver_propagate_partial_solve_wit_346_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_347_scan_same_pure : solver_propagate_partial_solve_wit_347_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_347_scan_same : solver_propagate_partial_solve_wit_347_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_348_scan_same_pure : solver_propagate_partial_solve_wit_348_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_348_scan_same : solver_propagate_partial_solve_wit_348_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_349_scan_same_pure : solver_propagate_partial_solve_wit_349_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_349_scan_same : solver_propagate_partial_solve_wit_349_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_350_scan_same_pure : solver_propagate_partial_solve_wit_350_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_350_scan_same : solver_propagate_partial_solve_wit_350_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_351_scan_same_pure : solver_propagate_partial_solve_wit_351_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_351_scan_same : solver_propagate_partial_solve_wit_351_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_352_scan_move_pure : solver_propagate_partial_solve_wit_352_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_352_scan_move : solver_propagate_partial_solve_wit_352_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_353_scan_move_pure : solver_propagate_partial_solve_wit_353_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_353_scan_move : solver_propagate_partial_solve_wit_353_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_354_scan_move_pure : solver_propagate_partial_solve_wit_354_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_354_scan_move : solver_propagate_partial_solve_wit_354_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_355_scan_move_pure : solver_propagate_partial_solve_wit_355_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_355_scan_move : solver_propagate_partial_solve_wit_355_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_356_scan_move_pure : solver_propagate_partial_solve_wit_356_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_356_scan_move : solver_propagate_partial_solve_wit_356_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_357_scan_move_pure : solver_propagate_partial_solve_wit_357_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_357_scan_move : solver_propagate_partial_solve_wit_357_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_358_scan_move_pure : solver_propagate_partial_solve_wit_358_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_358_scan_move : solver_propagate_partial_solve_wit_358_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_359_scan_move_pure : solver_propagate_partial_solve_wit_359_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_359_scan_move : solver_propagate_partial_solve_wit_359_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_360_scan_move_pure : solver_propagate_partial_solve_wit_360_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_360_scan_move : solver_propagate_partial_solve_wit_360_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_361_scan_move_pure : solver_propagate_partial_solve_wit_361_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_361_scan_move : solver_propagate_partial_solve_wit_361_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_362_scan_move_pure : solver_propagate_partial_solve_wit_362_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_362_scan_move : solver_propagate_partial_solve_wit_362_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_363_scan_move_pure : solver_propagate_partial_solve_wit_363_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_363_scan_move : solver_propagate_partial_solve_wit_363_scan_move.
@@ -2339,145 +2024,73 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_387_scan_same : solver_propagate_partial_solve_wit_387_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_388_scan_move_pure : solver_propagate_partial_solve_wit_388_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_388_scan_move : solver_propagate_partial_solve_wit_388_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_389_scan_move_pure : solver_propagate_partial_solve_wit_389_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_389_scan_move : solver_propagate_partial_solve_wit_389_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_390_scan_same_pure : solver_propagate_partial_solve_wit_390_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_390_scan_same : solver_propagate_partial_solve_wit_390_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_391_scan_same_pure : solver_propagate_partial_solve_wit_391_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_391_scan_same : solver_propagate_partial_solve_wit_391_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_392_scan_move_pure : solver_propagate_partial_solve_wit_392_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_392_scan_move : solver_propagate_partial_solve_wit_392_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_393_scan_move_pure : solver_propagate_partial_solve_wit_393_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_393_scan_move : solver_propagate_partial_solve_wit_393_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_394_scan_same_pure : solver_propagate_partial_solve_wit_394_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_394_scan_same : solver_propagate_partial_solve_wit_394_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_395_scan_same_pure : solver_propagate_partial_solve_wit_395_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_395_scan_same : solver_propagate_partial_solve_wit_395_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_396_scan_move_pure : solver_propagate_partial_solve_wit_396_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_396_scan_move : solver_propagate_partial_solve_wit_396_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_397_scan_move_pure : solver_propagate_partial_solve_wit_397_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_397_scan_move : solver_propagate_partial_solve_wit_397_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_398_scan_move_pure : solver_propagate_partial_solve_wit_398_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_398_scan_move : solver_propagate_partial_solve_wit_398_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_399_scan_move_pure : solver_propagate_partial_solve_wit_399_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_399_scan_move : solver_propagate_partial_solve_wit_399_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_400_scan_same_pure : solver_propagate_partial_solve_wit_400_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_400_scan_same : solver_propagate_partial_solve_wit_400_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_401_scan_same_pure : solver_propagate_partial_solve_wit_401_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_401_scan_same : solver_propagate_partial_solve_wit_401_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_402_scan_same_pure : solver_propagate_partial_solve_wit_402_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_402_scan_same : solver_propagate_partial_solve_wit_402_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_403_scan_same_pure : solver_propagate_partial_solve_wit_403_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_403_scan_same : solver_propagate_partial_solve_wit_403_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_404_scan_move_pure : solver_propagate_partial_solve_wit_404_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_404_scan_move : solver_propagate_partial_solve_wit_404_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_405_scan_move_pure : solver_propagate_partial_solve_wit_405_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_405_scan_move : solver_propagate_partial_solve_wit_405_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_406_scan_move_pure : solver_propagate_partial_solve_wit_406_scan_move_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_406_scan_move : solver_propagate_partial_solve_wit_406_scan_move.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_407_scan_move_pure : solver_propagate_partial_solve_wit_407_scan_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_407_scan_move : solver_propagate_partial_solve_wit_407_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_408_scan_same_pure : solver_propagate_partial_solve_wit_408_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_408_scan_same : solver_propagate_partial_solve_wit_408_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_409_scan_same_pure : solver_propagate_partial_solve_wit_409_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_409_scan_same : solver_propagate_partial_solve_wit_409_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_410_scan_same_pure : solver_propagate_partial_solve_wit_410_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_410_scan_same : solver_propagate_partial_solve_wit_410_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_411_scan_same_pure : solver_propagate_partial_solve_wit_411_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_411_scan_same : solver_propagate_partial_solve_wit_411_scan_same.
@@ -2495,25 +2108,16 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_415_scan_same : solver_propagate_partial_solve_wit_415_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_416_scan_same_pure : solver_propagate_partial_solve_wit_416_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_416_scan_same : solver_propagate_partial_solve_wit_416_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_417_scan_same : solver_propagate_partial_solve_wit_417_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_418_scan_same_pure : solver_propagate_partial_solve_wit_418_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_418_scan_same : solver_propagate_partial_solve_wit_418_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_419_scan_same : solver_propagate_partial_solve_wit_419_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_420_scan_same_pure : solver_propagate_partial_solve_wit_420_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_420_scan_same : solver_propagate_partial_solve_wit_420_scan_same.
@@ -2525,22 +2129,13 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_422_scan_same : solver_propagate_partial_solve_wit_422_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_423_scan_same_pure : solver_propagate_partial_solve_wit_423_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_423_scan_same : solver_propagate_partial_solve_wit_423_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_424_scan_same_pure : solver_propagate_partial_solve_wit_424_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_424_scan_same : solver_propagate_partial_solve_wit_424_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_425_scan_same : solver_propagate_partial_solve_wit_425_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_426_scan_same_pure : solver_propagate_partial_solve_wit_426_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_426_scan_same : solver_propagate_partial_solve_wit_426_scan_same.
@@ -2552,19 +2147,10 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_428_scan_same : solver_propagate_partial_solve_wit_428_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_429_scan_same_pure : solver_propagate_partial_solve_wit_429_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_429_scan_same : solver_propagate_partial_solve_wit_429_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_430_scan_same_pure : solver_propagate_partial_solve_wit_430_scan_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_430_scan_same : solver_propagate_partial_solve_wit_430_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_431_scan_same_pure : solver_propagate_partial_solve_wit_431_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_431_scan_same : solver_propagate_partial_solve_wit_431_scan_same.
@@ -2577,9 +2163,6 @@ Lemma proof_of_solver_propagate_partial_solve_wit_433_scan_same : solver_propaga
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_434_scan_same : solver_propagate_partial_solve_wit_434_scan_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_435_scan_same_pure : solver_propagate_partial_solve_wit_435_scan_same_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_435_scan_same : solver_propagate_partial_solve_wit_435_scan_same.
@@ -2597,13 +2180,7 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_439_unit_same : solver_propagate_partial_solve_wit_439_unit_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_440_unit_same_pure : solver_propagate_partial_solve_wit_440_unit_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_440_unit_same : solver_propagate_partial_solve_wit_440_unit_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_441_unit_move_pure : solver_propagate_partial_solve_wit_441_unit_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_441_unit_move : solver_propagate_partial_solve_wit_441_unit_move.
@@ -2615,13 +2192,7 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_443_unit_same : solver_propagate_partial_solve_wit_443_unit_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_444_unit_same_pure : solver_propagate_partial_solve_wit_444_unit_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_444_unit_same : solver_propagate_partial_solve_wit_444_unit_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_445_unit_move_pure : solver_propagate_partial_solve_wit_445_unit_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_445_unit_move : solver_propagate_partial_solve_wit_445_unit_move.
@@ -2639,40 +2210,22 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_449_unit_conflict_copy : solver_propagate_partial_solve_wit_449_unit_conflict_copy.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_450_unit_conflict_copy_pure : solver_propagate_partial_solve_wit_450_unit_conflict_copy_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_450_unit_conflict_copy : solver_propagate_partial_solve_wit_450_unit_conflict_copy.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_451_unit_conflict_copy : solver_propagate_partial_solve_wit_451_unit_conflict_copy.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_452_unit_same_pure : solver_propagate_partial_solve_wit_452_unit_same_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_452_unit_same : solver_propagate_partial_solve_wit_452_unit_same.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_453_unit_move_pure : solver_propagate_partial_solve_wit_453_unit_move_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_453_unit_move : solver_propagate_partial_solve_wit_453_unit_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_454_pure : solver_propagate_partial_solve_wit_454_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_454 : solver_propagate_partial_solve_wit_454.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_455_pure : solver_propagate_partial_solve_wit_455_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_455 : solver_propagate_partial_solve_wit_455.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_456_pure : solver_propagate_partial_solve_wit_456_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_456 : solver_propagate_partial_solve_wit_456.
@@ -2684,13 +2237,7 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_458 : solver_propagate_partial_solve_wit_458.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_459_pure : solver_propagate_partial_solve_wit_459_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_459 : solver_propagate_partial_solve_wit_459.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_460_pure : solver_propagate_partial_solve_wit_460_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_460 : solver_propagate_partial_solve_wit_460.
@@ -2702,13 +2249,7 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_partial_solve_wit_462 : solver_propagate_partial_solve_wit_462.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_partial_solve_wit_463_pure : solver_propagate_partial_solve_wit_463_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_propagate_partial_solve_wit_463 : solver_propagate_partial_solve_wit_463.
-Proof. Admitted.
-
-Lemma proof_of_solver_propagate_partial_solve_wit_464_pure : solver_propagate_partial_solve_wit_464_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_partial_solve_wit_464 : solver_propagate_partial_solve_wit_464.

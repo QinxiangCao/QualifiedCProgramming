@@ -63,7 +63,7 @@ Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Array2.replace_mixed_row_Znth.
-  rewrite (Znth_indep grid_mem i __default__List__App_option_Z nil) by lia.
+  rewrite (Znth_indep grid_mem i inhabitant nil) by lia.
   unfold Array2.mixed_val.
   rewrite PreH5.
   dump_pre_spatial.
@@ -74,7 +74,7 @@ Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Array2.replace_mixed_row_Znth.
-  rewrite (Znth_indep grid_mem i __default__List__App_option_Z nil) by lia.
+  rewrite (Znth_indep grid_mem i inhabitant nil) by lia.
   unfold Array2.mixed_val.
   rewrite PreH5.
   dump_pre_spatial.
@@ -84,26 +84,27 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_entail_wit_3_split_goal_4 : solver_entail_wit_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
   rewrite Array2.replace_mixed_row_Znth.
-  rewrite (Znth_indep grid_mem i __default__List__App_option_Z nil) by lia.
-  unfold Array2.mixed_def.
-  dump_pre_spatial.
-  exists (Znth j (Znth i grid_data nil) 0).
-  exact PreH5.
+  rewrite (Znth_indep grid_mem i inhabitant nil) by lia.
+  dump_pre_spatial. unfold Array2.mixed_def.
+  eexists. exact PreH5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_spatial : solver_entail_wit_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Array2.replace_mixed_row_Znth.
-  rewrite (Znth_indep grid_mem i __default__List__App_option_Z nil) by lia.
+  rewrite (Znth_indep grid_mem i inhabitant nil) by lia.
   cancel.
 Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
@@ -112,7 +113,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1.
@@ -120,11 +120,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   eapply wall_columns_mark_current__cell_updates; eauto; lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_4_1_split_goal_2 : solver_entail_wit_4_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(exact PreH8).
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_spatial : solver_entail_wit_4_1_split_goal_spatial.
@@ -136,12 +131,15 @@ Proof.
   cancel.
 Qed.
 
+
+
+
+
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_spatial.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1.
@@ -151,33 +149,28 @@ Proof.
   eapply wall_columns_skip_current__cell_updates; eauto; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_2_split_goal_2 : solver_entail_wit_4_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(exact PreH8).
-Qed.
-
 Lemma proof_of_solver_entail_wit_4_2_split_goal_spatial : solver_entail_wit_4_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   fold (CharArray.mixedstoreA
-          (grid_pre + i * (sizeof (CHAR) * 105)) j (Some cell)).
+          (grid + i * (105 * sizeof (CHAR))) j (Some cell)).
   sep_apply_l_atomic
     (CharArray.mixed_missing_i_merge_to_mixed_full
-       (grid_pre + i * (sizeof (CHAR) * 105)) j 105
+       (grid + i * (105 * sizeof (CHAR))) j 105
        (Some cell) (Znth i grid_mem nil)).
   - dump_pre_spatial. lia.
   - rewrite <- PreH15.
     rewrite replace_Znth_Znth by lia.
-    replace (grid_pre + i * (sizeof (CHAR) * 105))
-      with (CharArray2.row_addr grid_pre 105 i) by
+    replace (grid + i * (105 * sizeof (CHAR)))
+      with (CharArray2.row_addr grid 105 i) by
         (unfold CharArray2.row_addr; nia).
     unfold CharArray.mixed_full, CharArray.mixedstoreA.
     fold (CharArray2.ElemArray.mixed_full
-            (CharArray2.row_addr grid_pre 105 i) 105
+            (CharArray2.row_addr grid 105 i) 105
             (Znth i grid_mem nil)).
     pose proof
       (CharArray2.mixed_missing_i_merge_to_mixed_full
-         grid_pre i r_pre 105 grid_mem (Znth i grid_mem nil)
+         grid i r 105 grid_mem (Znth i grid_mem nil)
          ltac:(lia)) as Hmerge_outer.
     unfold CharArray2.ElemArray.mixed_full,
       CharArray2.ElemArray.mixedstoreA in Hmerge_outer.
@@ -186,32 +179,21 @@ Proof.
     cancel.
 Qed.
 
+
+
+
+
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_spatial.
-  - Goal_apply
-      (dump_spatial_left
-         (((grid_pre + i * (sizeof (CHAR) * 105) + j * sizeof (CHAR))
-              # Char |-> cell) **
-          (CharArray.mixed_missing_i
-             (grid_pre + i * (sizeof (CHAR) * 105)) j 0 105
-             (Znth i grid_mem nil) **
-           CharArray2.mixed_missing_i
-             grid_pre i 0 r_pre 105 grid_mem))
-         _
-         (wall_columns_skip_current__cell_updates
-            grid_data i j occupied_data_2
-            ltac:(lia)
-            ltac:(intro Hcell; apply PreH1; rewrite PreH14; exact Hcell)
-            PreH13)).
-  - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (j = c_pre) by lia.
+  assert (j = c) by lia.
   subst j.
   eapply wall_columns_during_row_complete__row_boundaries.
   - exact PreH6.
@@ -233,7 +215,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_7_split_goal_2 : solver_entail_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = r_pre) by lia.
+  assert (i = r) by lia.
   subst i.
   exact PreH11.
 Qed.
@@ -388,12 +370,9 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (j = c_pre) by lia.
+  assert (j = c) by lia.
   subst j.
-  apply segment_count_prefix_full_to_spec__final_result with (r := r_pre).
-  - exact PreH6.
-  - exact PreH2.
-  - exact PreH14.
+  eapply segment_count_prefix_full_to_spec__final_result; eassumption.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
@@ -422,10 +401,10 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply_l_atomic
     (CharArray2.mixed_full_split_to_mixed_missing_i
-       grid_pre i r_pre 105 grid_mem ltac:(lia)).
+       grid i r 105 grid_mem ltac:(lia)).
   unfold CharArray2.row_addr.
-  replace (grid_pre + i * 105 * sizeof (CHAR)) with
-    (grid_pre + i * (105 * sizeof (CHAR))) by ring.
+  replace (grid + i * 105 * sizeof (CHAR)) with
+    (grid + i * (105 * sizeof (CHAR))) by ring.
   unfold CharArray2.ElemArray.mixed_full, CharArray.mixed_full.
   unfold CharArray2.ElemArray.mixedstoreA, CharArray.mixedstoreA.
   cancel.
@@ -436,3 +415,4 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_solver_which_implies_wit_1_split_goal_spatial.
 Qed.
+

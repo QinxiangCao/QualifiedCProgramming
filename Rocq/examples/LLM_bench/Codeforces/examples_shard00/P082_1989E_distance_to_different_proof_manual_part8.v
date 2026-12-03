@@ -14,7 +14,7 @@ Proof.
   assert (Hidx_left :
     0 <= (i - 1) * W + (j - 1) < Zlength dl) by (rewrite Hdl; lia).
   assert (Hidx_right :
-    0 <= (i - 1) * W + k_pre < Zlength dl) by (rewrite Hdl; lia).
+    0 <= (i - 1) * W + k < Zlength dl) by (rewrite Hdl; lia).
   pose proof (Hrange _ Hidx_left) as [_ Hleft].
   pose proof (Hrange _ Hidx_right) as [_ Hright].
   unfold P082Modulus in *.

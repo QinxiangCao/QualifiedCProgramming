@@ -187,19 +187,10 @@ Proof. Admitted.
 Lemma proof_of_prim_adjacency_matrix_entail_wit_6_boot : prim_adjacency_matrix_entail_wit_6_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_entail_wit_9_1_boot : prim_adjacency_matrix_entail_wit_9_1_boot.
-Proof. Admitted.
-
-Lemma proof_of_prim_adjacency_matrix_partial_solve_wit_1_pure : prim_adjacency_matrix_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_adjacency_matrix_partial_solve_wit_1 : prim_adjacency_matrix_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_prim_adjacency_matrix_partial_solve_wit_2 : prim_adjacency_matrix_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_prim_adjacency_matrix_partial_solve_wit_3_pure : prim_adjacency_matrix_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_adjacency_matrix_partial_solve_wit_3 : prim_adjacency_matrix_partial_solve_wit_3.

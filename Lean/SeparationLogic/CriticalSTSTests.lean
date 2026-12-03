@@ -88,7 +88,17 @@ elab_rules : command
   CriticalCSL.canonical,
   CriticalCSL.InsideCritical,
   CriticalCSL.OutsideCritical
-] => 17174626958167006226
+] => 12499319569417583373
+
+-- Pin the token predicates independently of the Sets instance representation.
+example : ∀ {C : critical_STS} (s : C.critical_STS_state),
+    @critical_transition C (outside_state s) (fun _ => False)
+      (inside_state s) (fun _ => True) := @CT_enter_critical
+
+example : ∀ {C : critical_STS} (s1 s2 : C.critical_STS_state),
+    C.critical_STS_transition s1 s2 ->
+    @critical_transition C (inside_state s1) (fun _ => True)
+      (outside_state s2) (fun _ => False) := @CT_exit_critical
 
 abbrev CounterSTS : critical_STS where
   critical_STS_state := Nat

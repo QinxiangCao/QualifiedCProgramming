@@ -6,18 +6,18 @@ Local Open Scope sac.
 (*----- Function euler_phi -----*)
 
 Definition euler_phi_safety_wit_1 :=
-forall (value_pre: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)),
+forall (value: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)),
   ((( &( "factor" ) )) # Int  |->_)
-  **  ((( &( "result" ) )) # Int  |-> value_pre)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "result" ) )) # Int  |-> value)
+  **  ((( &( "value" ) )) # Int  |-> value)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition euler_phi_safety_wit_2 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)) (PreH3 : (1 <= value)) (PreH4 : (value <= value_pre)) (PreH5 : (1 <= result)) (PreH6 : (result <= value_pre)) (PreH7 : (2 <= factor)) (PreH8 : (factor <= 216)) (PreH9 : (EulerPhiProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= factor)) (PreH8 : (factor <= 216)) (PreH9 : (EulerPhiProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -26,18 +26,18 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : (2 <= value_pr
 .
 
 Definition euler_phi_safety_wit_3 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((factor * factor ) <= value)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((factor * factor ) <= value_2)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
-  “ ((value <> (INT_MIN)) \/ (factor <> (-1))) ”
+  “ ((value_2 <> (INT_MIN)) \/ (factor <> (-1))) ”
   &&  “ (factor <> 0) ”
 .
 
 Definition euler_phi_safety_wit_4 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((factor * factor ) <= value)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((factor * factor ) <= value_2)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -46,18 +46,18 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((factor * fac
 .
 
 Definition euler_phi_safety_wit_5 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)) (PreH3 : (1 <= value)) (PreH4 : (value <= value_pre)) (PreH5 : (1 <= result)) (PreH6 : (result <= value_pre)) (PreH7 : (2 <= factor)) (PreH8 : (factor <= 216)) (PreH9 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= factor)) (PreH8 : (factor <= 216)) (PreH9 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
-  “ ((value <> (INT_MIN)) \/ (factor <> (-1))) ”
+  “ ((value_2 <> (INT_MIN)) \/ (factor <> (-1))) ”
   &&  “ (factor <> 0) ”
 .
 
 Definition euler_phi_safety_wit_6 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)) (PreH3 : (1 <= value)) (PreH4 : (value <= value_pre)) (PreH5 : (1 <= result)) (PreH6 : (result <= value_pre)) (PreH7 : (2 <= factor)) (PreH8 : (factor <= 216)) (PreH9 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= factor)) (PreH8 : (factor <= 216)) (PreH9 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -66,19 +66,19 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : (2 <= value_pr
 .
 
 Definition euler_phi_safety_wit_7 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
-  “ ((value <> (INT_MIN)) \/ (factor <> (-1))) ”
+  “ ((value_2 <> (INT_MIN)) \/ (factor <> (-1))) ”
   &&  “ (factor <> 0) ”
 .
 
 Definition euler_phi_safety_wit_8 :=
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -86,8 +86,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
   &&  “ ((INT_MIN) <= ((result ÷ factor ) * (factor - 1 ) )) ”
 ) \/
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -96,8 +96,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 ).
 
 Definition euler_phi_safety_wit_8_split_goal_1 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -105,8 +105,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_8_split_goal_2 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -114,8 +114,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_9 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -124,8 +124,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_10 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -134,8 +134,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_11 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -144,8 +144,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_12 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> ((result ÷ factor ) * (factor - 1 ) ))
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -154,8 +154,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_13 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
   **  ((( &( "factor" ) )) # Int  |-> factor)
 |--
@@ -164,8 +164,8 @@ forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( fa
 .
 
 Definition euler_phi_safety_wit_14 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)) (PreH3 : (1 <= value)) (PreH4 : (value <= value_pre)) (PreH5 : (1 <= result)) (PreH6 : (result <= value_pre)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier ) > value)) (PreH10 : ((result % ( value ) ) = 0)) (PreH11 : (1 <= (result ÷ value ))) (PreH12 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH13 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH14 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier ) > value_2)) (PreH10 : ((result % ( value_2 ) ) = 0)) (PreH11 : (1 <= (result ÷ value_2 ))) (PreH12 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH13 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH14 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (1 <= INT_MAX) ”
@@ -173,8 +173,8 @@ forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (2 <= value_
 .
 
 Definition euler_phi_safety_wit_15 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)) (PreH3 : (1 <= value)) (PreH4 : (value <= value_pre)) (PreH5 : (1 <= result)) (PreH6 : (result <= value_pre)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier ) > value)) (PreH10 : (value = 1)) (PreH11 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier ) > value_2)) (PreH10 : (value_2 = 1)) (PreH11 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (1 <= INT_MAX) ”
@@ -182,43 +182,43 @@ forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (2 <= value_
 .
 
 Definition euler_phi_safety_wit_16 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : (value = 1)) (PreH12 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : (value_2 = 1)) (PreH12 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ False ”
 .
 
 Definition euler_phi_safety_wit_17 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ (((result ÷ value ) * (value - 1 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((result ÷ value ) * (value - 1 ) )) ”
+  “ (((result ÷ value_2 ) * (value_2 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((result ÷ value_2 ) * (value_2 - 1 ) )) ”
 .
 
 Definition euler_phi_safety_wit_18 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((value - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (value - 1 )) ”
+  “ ((value_2 - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (value_2 - 1 )) ”
 .
 
 Definition euler_phi_safety_wit_19 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((result <> (INT_MIN)) \/ (value <> (-1))) ”
-  &&  “ (value <> 0) ”
+  “ ((result <> (INT_MIN)) \/ (value_2 <> (-1))) ”
+  &&  “ (value_2 <> 0) ”
 .
 
 Definition euler_phi_safety_wit_20 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
-  ((( &( "value" ) )) # Int  |-> value)
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (1 <= INT_MAX) ”
@@ -227,302 +227,302 @@ forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)
 
 Definition euler_phi_entail_wit_1 :=
 (
-forall (value_pre: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)),
+forall (value: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)),
   TT && emp 
 |--
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= value_pre) ”
-  &&  “ (value_pre <= value_pre) ”
-  &&  “ (1 <= value_pre) ”
-  &&  “ (value_pre <= value_pre) ”
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= value) ”
+  &&  “ (value <= value) ”
+  &&  “ (1 <= value) ”
+  &&  “ (value <= value) ”
   &&  “ (2 <= 2) ”
   &&  “ (2 <= 216) ”
-  &&  “ (EulerPhiProgress value_pre 2 value_pre value_pre ) ”
+  &&  “ (EulerPhiProgress value 2 value value ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)),
+forall (value: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)),
   TT && emp 
 |--
-  “ (EulerPhiProgress value_pre 2 value_pre value_pre ) ”
+  “ (EulerPhiProgress value 2 value value ) ”
   &&  emp
 ).
 
 Definition euler_phi_entail_wit_1_split_goal_1 :=
-forall (value_pre: Z) (PreH1 : (2 <= value_pre)) (PreH2 : (value_pre <= 46341)),
-  (EulerPhiProgress value_pre 2 value_pre value_pre )
+forall (value: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)),
+  (EulerPhiProgress value 2 value value )
 .
 
 Definition euler_phi_entail_wit_2 :=
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= value) ”
-  &&  “ (value <= value_pre) ”
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= value_2) ”
+  &&  “ (value_2 <= value) ”
   &&  “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
+  &&  “ (result <= value) ”
   &&  “ (2 <= factor) ”
   &&  “ (factor <= 216) ”
-  &&  “ (EulerPhiRemovalProgress value_pre factor value result ) ”
+  &&  “ (EulerPhiRemovalProgress value factor value_2 result ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhiRemovalProgress value_pre factor value result ) ”
+  “ (EulerPhiRemovalProgress value factor value_2 result ) ”
   &&  emp
 ).
 
 Definition euler_phi_entail_wit_2_split_goal_1 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
-  (EulerPhiRemovalProgress value_pre factor value result )
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
+  (EulerPhiRemovalProgress value factor value_2 result )
 .
 
 Definition euler_phi_entail_wit_3 :=
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= (value ÷ factor )) ”
-  &&  “ ((value ÷ factor ) <= value_pre) ”
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= (value_2 ÷ factor )) ”
+  &&  “ ((value_2 ÷ factor ) <= value) ”
   &&  “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
+  &&  “ (result <= value) ”
   &&  “ (2 <= factor) ”
   &&  “ (factor <= 216) ”
-  &&  “ (EulerPhiRemovalProgress value_pre factor (value ÷ factor ) result ) ”
+  &&  “ (EulerPhiRemovalProgress value factor (value_2 ÷ factor ) result ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhiRemovalProgress value_pre factor (value ÷ factor ) result ) ”
-  &&  “ ((value ÷ factor ) <= value_pre) ”
-  &&  “ (1 <= (value ÷ factor )) ”
+  “ (EulerPhiRemovalProgress value factor (value_2 ÷ factor ) result ) ”
+  &&  “ ((value_2 ÷ factor ) <= value) ”
+  &&  “ (1 <= (value_2 ÷ factor )) ”
   &&  emp
 ).
 
 Definition euler_phi_entail_wit_3_split_goal_1 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  (EulerPhiRemovalProgress value_pre factor (value ÷ factor ) result )
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  (EulerPhiRemovalProgress value factor (value_2 ÷ factor ) result )
 .
 
 Definition euler_phi_entail_wit_3_split_goal_2 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  ((value ÷ factor ) <= value_pre)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((value_2 ÷ factor ) <= value)
 .
 
 Definition euler_phi_entail_wit_3_split_goal_3 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) = 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  (1 <= (value ÷ factor ))
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) = 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  (1 <= (value_2 ÷ factor ))
 .
 
 Definition euler_phi_entail_wit_4_1 :=
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= value) ”
-  &&  “ (value <= value_pre) ”
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= value_2) ”
+  &&  “ (value_2 <= value) ”
   &&  “ (1 <= ((result ÷ factor ) * (factor - 1 ) )) ”
-  &&  “ (((result ÷ factor ) * (factor - 1 ) ) <= value_pre) ”
+  &&  “ (((result ÷ factor ) * (factor - 1 ) ) <= value) ”
   &&  “ (2 <= (factor + 1 )) ”
   &&  “ ((factor + 1 ) <= 216) ”
-  &&  “ (EulerPhiProgress value_pre (factor + 1 ) value ((result ÷ factor ) * (factor - 1 ) ) ) ”
+  &&  “ (EulerPhiProgress value (factor + 1 ) value_2 ((result ÷ factor ) * (factor - 1 ) ) ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhiProgress value_pre (factor + 1 ) value ((result ÷ factor ) * (factor - 1 ) ) ) ”
+  “ (EulerPhiProgress value (factor + 1 ) value_2 ((result ÷ factor ) * (factor - 1 ) ) ) ”
   &&  “ ((factor + 1 ) <= 216) ”
-  &&  “ (((result ÷ factor ) * (factor - 1 ) ) <= value_pre) ”
+  &&  “ (((result ÷ factor ) * (factor - 1 ) ) <= value) ”
   &&  “ (1 <= ((result ÷ factor ) * (factor - 1 ) )) ”
   &&  emp
 ).
 
 Definition euler_phi_entail_wit_4_1_split_goal_1 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  (EulerPhiProgress value_pre (factor + 1 ) value ((result ÷ factor ) * (factor - 1 ) ) )
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  (EulerPhiProgress value (factor + 1 ) value_2 ((result ÷ factor ) * (factor - 1 ) ) )
 .
 
 Definition euler_phi_entail_wit_4_1_split_goal_2 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
   ((factor + 1 ) <= 216)
 .
 
 Definition euler_phi_entail_wit_4_1_split_goal_3 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
-  (((result ÷ factor ) * (factor - 1 ) ) <= value_pre)
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  (((result ÷ factor ) * (factor - 1 ) ) <= value)
 .
 
 Definition euler_phi_entail_wit_4_1_split_goal_4 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
   (1 <= ((result ÷ factor ) * (factor - 1 ) ))
 .
 
 Definition euler_phi_entail_wit_4_2 :=
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= value) ”
-  &&  “ (value <= value_pre) ”
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= value_2) ”
+  &&  “ (value_2 <= value) ”
   &&  “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
+  &&  “ (result <= value) ”
   &&  “ (2 <= (factor + 1 )) ”
   &&  “ ((factor + 1 ) <= 216) ”
-  &&  “ (EulerPhiProgress value_pre (factor + 1 ) value result ) ”
+  &&  “ (EulerPhiProgress value (factor + 1 ) value_2 result ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhiProgress value_pre (factor + 1 ) value result ) ”
+  “ (EulerPhiProgress value (factor + 1 ) value_2 result ) ”
   &&  emp
 ).
 
 Definition euler_phi_entail_wit_4_2_split_goal_1 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((value % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value)) (PreH3 : (2 <= value_pre)) (PreH4 : (value_pre <= 46341)) (PreH5 : (1 <= value)) (PreH6 : (value <= value_pre)) (PreH7 : (1 <= result)) (PreH8 : (result <= value_pre)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value_pre factor value result )),
-  (EulerPhiProgress value_pre (factor + 1 ) value result )
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
+  (EulerPhiProgress value (factor + 1 ) value_2 result )
 .
 
 Definition euler_phi_entail_wit_5 :=
-forall (value_pre: Z) (factor: Z) (result: Z) (value: Z) (PreH1 : ((factor * factor ) > value)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiProgress value_pre factor value result )),
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((factor * factor ) > value_2)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiProgress value factor value_2 result )),
   TT && emp 
 |--
-  (EX (frontier: Z),
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= value) ”
-  &&  “ (value <= value_pre) ”
+  (EX (frontier: Z) ,
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= value_2) ”
+  &&  “ (value_2 <= value) ”
   &&  “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
+  &&  “ (result <= value) ”
   &&  “ (2 <= frontier) ”
   &&  “ (frontier <= 216) ”
-  &&  “ ((frontier * frontier ) > value) ”
-  &&  “ ((result % ( value ) ) = 0) ”
-  &&  “ (1 <= (result ÷ value )) ”
-  &&  “ (0 <= ((result ÷ value ) * (value - 1 ) )) ”
-  &&  “ (((result ÷ value ) * (value - 1 ) ) <= value_pre) ”
-  &&  “ (EulerPhiProgress value_pre frontier value result ) ”
+  &&  “ ((frontier * frontier ) > value_2) ”
+  &&  “ ((result % ( value_2 ) ) = 0) ”
+  &&  “ (1 <= (result ÷ value_2 )) ”
+  &&  “ (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) )) ”
+  &&  “ (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value) ”
+  &&  “ (EulerPhiProgress value frontier value_2 result ) ”
   &&  emp)
   ||
-  (EX (frontier: Z),
-  “ (2 <= value_pre) ”
-  &&  “ (value_pre <= 46341) ”
-  &&  “ (1 <= value) ”
-  &&  “ (value <= value_pre) ”
+  (EX (frontier: Z) ,
+  “ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  “ (1 <= value_2) ”
+  &&  “ (value_2 <= value) ”
   &&  “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
+  &&  “ (result <= value) ”
   &&  “ (2 <= frontier) ”
   &&  “ (frontier <= 216) ”
-  &&  “ ((frontier * frontier ) > value) ”
-  &&  “ (value = 1) ”
-  &&  “ (EulerPhiProgress value_pre frontier value result ) ”
+  &&  “ ((frontier * frontier ) > value_2) ”
+  &&  “ (value_2 = 1) ”
+  &&  “ (EulerPhiProgress value frontier value_2 result ) ”
   &&  emp)
 .
 
 Definition euler_phi_return_wit_1 :=
 (
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   TT && emp 
 |--
-  “ (1 <= ((result ÷ value ) * (value - 1 ) )) ”
-  &&  “ (((result ÷ value ) * (value - 1 ) ) <= value_pre) ”
-  &&  “ (EulerPhi value_pre ((result ÷ value ) * (value - 1 ) ) ) ”
+  “ (1 <= ((result ÷ value_2 ) * (value_2 - 1 ) )) ”
+  &&  “ (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value) ”
+  &&  “ (EulerPhi value ((result ÷ value_2 ) * (value_2 - 1 ) ) ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhi value_pre ((result ÷ value ) * (value - 1 ) ) ) ”
+  “ (EulerPhi value ((result ÷ value_2 ) * (value_2 - 1 ) ) ) ”
   &&  emp
 ).
 
 Definition euler_phi_return_wit_1_split_goal_1 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value <> 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
-  (EulerPhi value_pre ((result ÷ value ) * (value - 1 ) ) )
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
+  (EulerPhi value ((result ÷ value_2 ) * (value_2 - 1 ) ) )
 .
 
 Definition euler_phi_return_wit_2 :=
 (
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value = 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 = 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   TT && emp 
 |--
   “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
-  &&  “ (EulerPhi value_pre result ) ”
+  &&  “ (result <= value) ”
+  &&  “ (EulerPhi value result ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value = 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 = 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhi value_pre result ) ”
+  “ (EulerPhi value result ) ”
   &&  emp
 ).
 
 Definition euler_phi_return_wit_2_split_goal_1 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value = 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : ((result % ( value ) ) = 0)) (PreH12 : (1 <= (result ÷ value ))) (PreH13 : (0 <= ((result ÷ value ) * (value - 1 ) ))) (PreH14 : (((result ÷ value ) * (value - 1 ) ) <= value_pre)) (PreH15 : (EulerPhiProgress value_pre frontier value result )),
-  (EulerPhi value_pre result )
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 = 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
+  (EulerPhi value result )
 .
 
 Definition euler_phi_return_wit_3 :=
 (
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value = 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : (value = 1)) (PreH12 : (EulerPhiProgress value_pre frontier value result )),
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 = 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : (value_2 = 1)) (PreH12 : (EulerPhiProgress value frontier value_2 result )),
   TT && emp 
 |--
   “ (1 <= result) ”
-  &&  “ (result <= value_pre) ”
-  &&  “ (EulerPhi value_pre result ) ”
+  &&  “ (result <= value) ”
+  &&  “ (EulerPhi value result ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value = 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : (value = 1)) (PreH12 : (EulerPhiProgress value_pre frontier value result )),
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 = 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : (value_2 = 1)) (PreH12 : (EulerPhiProgress value frontier value_2 result )),
   TT && emp 
 |--
-  “ (EulerPhi value_pre result ) ”
+  “ (EulerPhi value result ) ”
   &&  emp
 ).
 
 Definition euler_phi_return_wit_3_split_goal_1 :=
-forall (value_pre: Z) (frontier: Z) (value: Z) (result: Z) (PreH1 : (value = 1)) (PreH2 : (2 <= value_pre)) (PreH3 : (value_pre <= 46341)) (PreH4 : (1 <= value)) (PreH5 : (value <= value_pre)) (PreH6 : (1 <= result)) (PreH7 : (result <= value_pre)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value)) (PreH11 : (value = 1)) (PreH12 : (EulerPhiProgress value_pre frontier value result )),
-  (EulerPhi value_pre result )
+forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 = 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : (value_2 = 1)) (PreH12 : (EulerPhiProgress value frontier value_2 result )),
+  (EulerPhi value result )
 .
 
 (*----- Function modular_power -----*)
 
 Definition modular_power_safety_wit_1 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= base_pre)) (PreH2 : (base_pre < modulus_pre)) (PreH3 : (0 <= exponent_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 46341)),
+forall (base: Z) (exponent: Z) (modulus: Z)  (PreH1 : (0 <= base)) (PreH2 : (base < modulus)) (PreH3 : (0 <= exponent)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 46341)),
   ((( &( "result" ) )) # Int  |->_)
-  **  ((( &( "base" ) )) # Int  |-> base_pre)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "base" ) )) # Int  |-> base)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition modular_power_safety_wit_2 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (2 <= modulus_pre)) (PreH2 : (modulus_pre <= 46341)) (PreH3 : (0 <= base)) (PreH4 : (base < modulus_pre)) (PreH5 : (0 <= exponent)) (PreH6 : (0 <= result)) (PreH7 : (result < modulus_pre)) (PreH8 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (2 <= modulus)) (PreH2 : (modulus <= 46341)) (PreH3 : (0 <= base_2)) (PreH4 : (base_2 < modulus)) (PreH5 : (0 <= exponent_2)) (PreH6 : (0 <= result)) (PreH7 : (result < modulus)) (PreH8 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (0 <= INT_MAX) ”
@@ -530,21 +530,21 @@ forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z
 .
 
 Definition modular_power_safety_wit_3 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (exponent > 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 46341)) (PreH4 : (0 <= base)) (PreH5 : (base < modulus_pre)) (PreH6 : (0 <= exponent)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (exponent_2 > 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 46341)) (PreH4 : (0 <= base_2)) (PreH5 : (base_2 < modulus)) (PreH6 : (0 <= exponent_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((exponent <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((exponent_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_power_safety_wit_4 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (exponent > 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 46341)) (PreH4 : (0 <= base)) (PreH5 : (base < modulus_pre)) (PreH6 : (0 <= exponent)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (exponent_2 > 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 46341)) (PreH4 : (0 <= base_2)) (PreH5 : (base_2 < modulus)) (PreH6 : (0 <= exponent_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (2 <= INT_MAX) ”
@@ -552,10 +552,10 @@ forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z
 .
 
 Definition modular_power_safety_wit_5 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (exponent > 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 46341)) (PreH4 : (0 <= base)) (PreH5 : (base < modulus_pre)) (PreH6 : (0 <= exponent)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (exponent_2 > 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 46341)) (PreH4 : (0 <= base_2)) (PreH5 : (base_2 < modulus)) (PreH6 : (0 <= exponent_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (1 <= INT_MAX) ”
@@ -563,109 +563,109 @@ forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z
 .
 
 Definition modular_power_safety_wit_6 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ (((result * base ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((result * base_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_power_safety_wit_7 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((result * base ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (result * base )) ”
+  “ ((result * base_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (result * base_2 )) ”
 .
 
 Definition modular_power_safety_wit_8 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
-  **  ((( &( "result" ) )) # Int  |-> ((result * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
+  **  ((( &( "result" ) )) # Int  |-> ((result * base_2 ) % ( modulus ) ))
 |--
-  “ (((base * base ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((base_2 * base_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_power_safety_wit_9 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
-  **  ((( &( "result" ) )) # Int  |-> ((result * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
+  **  ((( &( "result" ) )) # Int  |-> ((result * base_2 ) % ( modulus ) ))
 |--
-  “ ((base * base ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (base * base )) ”
+  “ ((base_2 * base_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (base_2 * base_2 )) ”
 .
 
 Definition modular_power_safety_wit_10 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ (((base * base ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((base_2 * base_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_power_safety_wit_11 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> base)
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> base_2)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((base * base ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (base * base )) ”
+  “ ((base_2 * base_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (base_2 * base_2 )) ”
 .
 
 Definition modular_power_safety_wit_12 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> ((base * base ) % ( modulus_pre ) ))
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
-  **  ((( &( "result" ) )) # Int  |-> ((result * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> ((base_2 * base_2 ) % ( modulus ) ))
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
+  **  ((( &( "result" ) )) # Int  |-> ((result * base_2 ) % ( modulus ) ))
 |--
-  “ ((exponent <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((exponent_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_power_safety_wit_13 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> ((base * base ) % ( modulus_pre ) ))
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
-  **  ((( &( "result" ) )) # Int  |-> ((result * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> ((base_2 * base_2 ) % ( modulus ) ))
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
+  **  ((( &( "result" ) )) # Int  |-> ((result * base_2 ) % ( modulus ) ))
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition modular_power_safety_wit_14 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> ((base * base ) % ( modulus_pre ) ))
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> ((base_2 * base_2 ) % ( modulus ) ))
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
-  “ ((exponent <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((exponent_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_power_safety_wit_15 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "base" ) )) # Int  |-> ((base * base ) % ( modulus_pre ) ))
-  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "base" ) )) # Int  |-> ((base_2 * base_2 ) % ( modulus ) ))
+  **  ((( &( "exponent" ) )) # Int  |-> exponent_2)
   **  ((( &( "result" ) )) # Int  |-> result)
 |--
   “ (2 <= INT_MAX) ”
@@ -674,176 +674,176 @@ forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z
 
 Definition modular_power_entail_wit_1 :=
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= base_pre)) (PreH2 : (base_pre < modulus_pre)) (PreH3 : (0 <= exponent_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 46341)),
+forall (base: Z) (exponent: Z) (modulus: Z)  (PreH1 : (0 <= base)) (PreH2 : (base < modulus)) (PreH3 : (0 <= exponent)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 46341)),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-  &&  “ (0 <= base_pre) ”
-  &&  “ (base_pre < modulus_pre) ”
-  &&  “ (0 <= exponent_pre) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ (0 <= base) ”
+  &&  “ (base < modulus) ”
+  &&  “ (0 <= exponent) ”
   &&  “ (0 <= 1) ”
-  &&  “ (1 < modulus_pre) ”
-  &&  “ (EulerModularPowerProgress base_pre exponent_pre modulus_pre base_pre exponent_pre 1 ) ”
+  &&  “ (1 < modulus) ”
+  &&  “ (EulerModularPowerProgress base exponent modulus base exponent 1 ) ”
   &&  emp
 ) \/
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= base_pre)) (PreH2 : (base_pre < modulus_pre)) (PreH3 : (0 <= exponent_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 46341)),
+forall (base: Z) (exponent: Z) (modulus: Z)  (PreH1 : (0 <= base)) (PreH2 : (base < modulus)) (PreH3 : (0 <= exponent)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 46341)),
   TT && emp 
 |--
-  “ (EulerModularPowerProgress base_pre exponent_pre modulus_pre base_pre exponent_pre 1 ) ”
+  “ (EulerModularPowerProgress base exponent modulus base exponent 1 ) ”
   &&  emp
 ).
 
 Definition modular_power_entail_wit_1_split_goal_1 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (PreH1 : (0 <= base_pre)) (PreH2 : (base_pre < modulus_pre)) (PreH3 : (0 <= exponent_pre)) (PreH4 : (2 <= modulus_pre)) (PreH5 : (modulus_pre <= 46341)),
-  (EulerModularPowerProgress base_pre exponent_pre modulus_pre base_pre exponent_pre 1 )
+forall (base: Z) (exponent: Z) (modulus: Z)  (PreH1 : (0 <= base)) (PreH2 : (base < modulus)) (PreH3 : (0 <= exponent)) (PreH4 : (2 <= modulus)) (PreH5 : (modulus <= 46341)),
+  (EulerModularPowerProgress base exponent modulus base exponent 1 )
 .
 
 Definition modular_power_entail_wit_2_1 :=
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-  &&  “ (0 <= ((base * base ) % ( modulus_pre ) )) ”
-  &&  “ (((base * base ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (0 <= (exponent ÷ 2 )) ”
-  &&  “ (0 <= ((result * base ) % ( modulus_pre ) )) ”
-  &&  “ (((result * base ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (EulerModularPowerProgress base_pre exponent_pre modulus_pre ((base * base ) % ( modulus_pre ) ) (exponent ÷ 2 ) ((result * base ) % ( modulus_pre ) ) ) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ (0 <= ((base_2 * base_2 ) % ( modulus ) )) ”
+  &&  “ (((base_2 * base_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (0 <= (exponent_2 ÷ 2 )) ”
+  &&  “ (0 <= ((result * base_2 ) % ( modulus ) )) ”
+  &&  “ (((result * base_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (EulerModularPowerProgress base exponent modulus ((base_2 * base_2 ) % ( modulus ) ) (exponent_2 ÷ 2 ) ((result * base_2 ) % ( modulus ) ) ) ”
   &&  emp
 ) \/
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
   TT && emp 
 |--
-  “ (EulerModularPowerProgress base_pre exponent_pre modulus_pre ((base * base ) % ( modulus_pre ) ) (exponent ÷ 2 ) ((result * base ) % ( modulus_pre ) ) ) ”
-  &&  “ (((result * base ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (0 <= ((result * base ) % ( modulus_pre ) )) ”
-  &&  “ (0 <= (exponent ÷ 2 )) ”
-  &&  “ (((base * base ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (0 <= ((base * base ) % ( modulus_pre ) )) ”
+  “ (EulerModularPowerProgress base exponent modulus ((base_2 * base_2 ) % ( modulus ) ) (exponent_2 ÷ 2 ) ((result * base_2 ) % ( modulus ) ) ) ”
+  &&  “ (((result * base_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (0 <= ((result * base_2 ) % ( modulus ) )) ”
+  &&  “ (0 <= (exponent_2 ÷ 2 )) ”
+  &&  “ (((base_2 * base_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (0 <= ((base_2 * base_2 ) % ( modulus ) )) ”
   &&  emp
 ).
 
 Definition modular_power_entail_wit_2_1_split_goal_1 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (EulerModularPowerProgress base_pre exponent_pre modulus_pre ((base * base ) % ( modulus_pre ) ) (exponent ÷ 2 ) ((result * base ) % ( modulus_pre ) ) )
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (EulerModularPowerProgress base exponent modulus ((base_2 * base_2 ) % ( modulus ) ) (exponent_2 ÷ 2 ) ((result * base_2 ) % ( modulus ) ) )
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_2 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (((result * base ) % ( modulus_pre ) ) < modulus_pre)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (((result * base_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_3 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (0 <= ((result * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (0 <= ((result * base_2 ) % ( modulus ) ))
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_4 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (0 <= (exponent ÷ 2 ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (0 <= (exponent_2 ÷ 2 ))
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_5 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (((base * base ) % ( modulus_pre ) ) < modulus_pre)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (((base_2 * base_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_power_entail_wit_2_1_split_goal_6 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) = 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (0 <= ((base * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) = 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (0 <= ((base_2 * base_2 ) % ( modulus ) ))
 .
 
 Definition modular_power_entail_wit_2_2 :=
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-  &&  “ (0 <= ((base * base ) % ( modulus_pre ) )) ”
-  &&  “ (((base * base ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (0 <= (exponent ÷ 2 )) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ (0 <= ((base_2 * base_2 ) % ( modulus ) )) ”
+  &&  “ (((base_2 * base_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (0 <= (exponent_2 ÷ 2 )) ”
   &&  “ (0 <= result) ”
-  &&  “ (result < modulus_pre) ”
-  &&  “ (EulerModularPowerProgress base_pre exponent_pre modulus_pre ((base * base ) % ( modulus_pre ) ) (exponent ÷ 2 ) result ) ”
+  &&  “ (result < modulus) ”
+  &&  “ (EulerModularPowerProgress base exponent modulus ((base_2 * base_2 ) % ( modulus ) ) (exponent_2 ÷ 2 ) result ) ”
   &&  emp
 ) \/
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
   TT && emp 
 |--
-  “ (EulerModularPowerProgress base_pre exponent_pre modulus_pre ((base * base ) % ( modulus_pre ) ) (exponent ÷ 2 ) result ) ”
-  &&  “ (0 <= (exponent ÷ 2 )) ”
-  &&  “ (((base * base ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (0 <= ((base * base ) % ( modulus_pre ) )) ”
+  “ (EulerModularPowerProgress base exponent modulus ((base_2 * base_2 ) % ( modulus ) ) (exponent_2 ÷ 2 ) result ) ”
+  &&  “ (0 <= (exponent_2 ÷ 2 )) ”
+  &&  “ (((base_2 * base_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (0 <= ((base_2 * base_2 ) % ( modulus ) )) ”
   &&  emp
 ).
 
 Definition modular_power_entail_wit_2_2_split_goal_1 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (EulerModularPowerProgress base_pre exponent_pre modulus_pre ((base * base ) % ( modulus_pre ) ) (exponent ÷ 2 ) result )
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (EulerModularPowerProgress base exponent modulus ((base_2 * base_2 ) % ( modulus ) ) (exponent_2 ÷ 2 ) result )
 .
 
 Definition modular_power_entail_wit_2_2_split_goal_2 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (0 <= (exponent ÷ 2 ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (0 <= (exponent_2 ÷ 2 ))
 .
 
 Definition modular_power_entail_wit_2_2_split_goal_3 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (((base * base ) % ( modulus_pre ) ) < modulus_pre)
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (((base_2 * base_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_power_entail_wit_2_2_split_goal_4 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : ((exponent % ( 2 ) ) <> 1)) (PreH2 : (exponent > 0)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : (0 <= base)) (PreH6 : (base < modulus_pre)) (PreH7 : (0 <= exponent)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus_pre)) (PreH10 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (0 <= ((base * base ) % ( modulus_pre ) ))
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : ((exponent_2 % ( 2 ) ) <> 1)) (PreH2 : (exponent_2 > 0)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : (0 <= base_2)) (PreH6 : (base_2 < modulus)) (PreH7 : (0 <= exponent_2)) (PreH8 : (0 <= result)) (PreH9 : (result < modulus)) (PreH10 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (0 <= ((base_2 * base_2 ) % ( modulus ) ))
 .
 
 Definition modular_power_return_wit_1 :=
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (exponent <= 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 46341)) (PreH4 : (0 <= base)) (PreH5 : (base < modulus_pre)) (PreH6 : (0 <= exponent)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (exponent_2 <= 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 46341)) (PreH4 : (0 <= base_2)) (PreH5 : (base_2 < modulus)) (PreH6 : (0 <= exponent_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
   TT && emp 
 |--
   “ (0 <= result) ”
-  &&  “ (result < modulus_pre) ”
-  &&  “ (ModularPower base_pre exponent_pre modulus_pre result ) ”
+  &&  “ (result < modulus) ”
+  &&  “ (ModularPower base exponent modulus result ) ”
   &&  emp
 ) \/
 (
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (exponent <= 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 46341)) (PreH4 : (0 <= base)) (PreH5 : (base < modulus_pre)) (PreH6 : (0 <= exponent)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (exponent_2 <= 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 46341)) (PreH4 : (0 <= base_2)) (PreH5 : (base_2 < modulus)) (PreH6 : (0 <= exponent_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
   TT && emp 
 |--
-  “ (ModularPower base_pre exponent_pre modulus_pre result ) ”
+  “ (ModularPower base exponent modulus result ) ”
   &&  emp
 ).
 
 Definition modular_power_return_wit_1_split_goal_1 :=
-forall (base_pre: Z) (exponent_pre: Z) (modulus_pre: Z) (result: Z) (exponent: Z) (base: Z) (PreH1 : (exponent <= 0)) (PreH2 : (2 <= modulus_pre)) (PreH3 : (modulus_pre <= 46341)) (PreH4 : (0 <= base)) (PreH5 : (base < modulus_pre)) (PreH6 : (0 <= exponent)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus_pre)) (PreH9 : (EulerModularPowerProgress base_pre exponent_pre modulus_pre base exponent result )),
-  (ModularPower base_pre exponent_pre modulus_pre result )
+forall (base: Z) (exponent: Z) (modulus: Z) (base_2: Z) (exponent_2: Z) (result: Z)  (PreH1 : (exponent_2 <= 0)) (PreH2 : (2 <= modulus)) (PreH3 : (modulus <= 46341)) (PreH4 : (0 <= base_2)) (PreH5 : (base_2 < modulus)) (PreH6 : (0 <= exponent_2)) (PreH7 : (0 <= result)) (PreH8 : (result < modulus)) (PreH9 : (EulerModularPowerProgress base exponent modulus base_2 exponent_2 result )),
+  (ModularPower base exponent modulus result )
 .
 
 (*----- Function euler_theorem_inverse -----*)
 
 Definition euler_theorem_inverse_safety_wit_1 :=
-forall (value_pre: Z) (modulus_pre: Z) (retval: Z) (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus_pre)) (PreH3 : (EulerPhi modulus_pre retval )) (PreH4 : (0 < value_pre)) (PreH5 : (value_pre < modulus_pre)) (PreH6 : (2 <= modulus_pre)) (PreH7 : (modulus_pre <= 46341)) (PreH8 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
+forall (value: Z) (modulus: Z) (retval: Z)  (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus)) (PreH3 : (EulerPhi modulus retval )) (PreH4 : (0 < value)) (PreH5 : (value < modulus)) (PreH6 : (2 <= modulus)) (PreH7 : (modulus <= 46341)) (PreH8 : ((Zgcd (value) (modulus)) = 1)),
   ((( &( "exponent" ) )) # Int  |->_)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ ((retval - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (retval - 1 )) ”
 .
 
 Definition euler_theorem_inverse_safety_wit_2 :=
-forall (value_pre: Z) (modulus_pre: Z) (retval: Z) (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus_pre)) (PreH3 : (EulerPhi modulus_pre retval )) (PreH4 : (0 < value_pre)) (PreH5 : (value_pre < modulus_pre)) (PreH6 : (2 <= modulus_pre)) (PreH7 : (modulus_pre <= 46341)) (PreH8 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
+forall (value: Z) (modulus: Z) (retval: Z)  (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus)) (PreH3 : (EulerPhi modulus retval )) (PreH4 : (0 < value)) (PreH5 : (value < modulus)) (PreH6 : (2 <= modulus)) (PreH7 : (modulus <= 46341)) (PreH8 : ((Zgcd (value) (modulus)) = 1)),
   ((( &( "exponent" ) )) # Int  |->_)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -851,87 +851,60 @@ forall (value_pre: Z) (modulus_pre: Z) (retval: Z) (PreH1 : (1 <= retval)) (PreH
 
 Definition euler_theorem_inverse_return_wit_1 :=
 (
-forall (value_pre: Z) (modulus_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < modulus_pre)) (PreH3 : (ModularPower value_pre (retval_2 - 1 ) modulus_pre retval )) (PreH4 : (1 <= retval_2)) (PreH5 : (retval_2 <= modulus_pre)) (PreH6 : (EulerPhi modulus_pre retval_2 )) (PreH7 : (0 < value_pre)) (PreH8 : (value_pre < modulus_pre)) (PreH9 : (2 <= modulus_pre)) (PreH10 : (modulus_pre <= 46341)) (PreH11 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
+forall (value: Z) (modulus: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < modulus)) (PreH3 : (ModularPower value (retval - 1 ) modulus retval_2 )) (PreH4 : (1 <= retval)) (PreH5 : (retval <= modulus)) (PreH6 : (EulerPhi modulus retval )) (PreH7 : (0 < value)) (PreH8 : (value < modulus)) (PreH9 : (2 <= modulus)) (PreH10 : (modulus <= 46341)) (PreH11 : ((Zgcd (value) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (0 <= retval) ”
-  &&  “ (retval < modulus_pre) ”
-  &&  “ (EulerTheoremInverse value_pre modulus_pre retval ) ”
+  “ (0 <= retval_2) ”
+  &&  “ (retval_2 < modulus) ”
+  &&  “ (EulerTheoremInverse value modulus retval_2 ) ”
   &&  emp
 ) \/
 (
-forall (value_pre: Z) (modulus_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < modulus_pre)) (PreH3 : (ModularPower value_pre (retval_2 - 1 ) modulus_pre retval )) (PreH4 : (1 <= retval_2)) (PreH5 : (retval_2 <= modulus_pre)) (PreH6 : (EulerPhi modulus_pre retval_2 )) (PreH7 : (0 < value_pre)) (PreH8 : (value_pre < modulus_pre)) (PreH9 : (2 <= modulus_pre)) (PreH10 : (modulus_pre <= 46341)) (PreH11 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
+forall (value: Z) (modulus: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < modulus)) (PreH3 : (ModularPower value (retval - 1 ) modulus retval_2 )) (PreH4 : (1 <= retval)) (PreH5 : (retval <= modulus)) (PreH6 : (EulerPhi modulus retval )) (PreH7 : (0 < value)) (PreH8 : (value < modulus)) (PreH9 : (2 <= modulus)) (PreH10 : (modulus <= 46341)) (PreH11 : ((Zgcd (value) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (EulerTheoremInverse value_pre modulus_pre retval ) ”
+  “ (EulerTheoremInverse value modulus retval_2 ) ”
   &&  emp
 ).
 
 Definition euler_theorem_inverse_return_wit_1_split_goal_1 :=
-forall (value_pre: Z) (modulus_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= retval)) (PreH2 : (retval < modulus_pre)) (PreH3 : (ModularPower value_pre (retval_2 - 1 ) modulus_pre retval )) (PreH4 : (1 <= retval_2)) (PreH5 : (retval_2 <= modulus_pre)) (PreH6 : (EulerPhi modulus_pre retval_2 )) (PreH7 : (0 < value_pre)) (PreH8 : (value_pre < modulus_pre)) (PreH9 : (2 <= modulus_pre)) (PreH10 : (modulus_pre <= 46341)) (PreH11 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
-  (EulerTheoremInverse value_pre modulus_pre retval )
+forall (value: Z) (modulus: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < modulus)) (PreH3 : (ModularPower value (retval - 1 ) modulus retval_2 )) (PreH4 : (1 <= retval)) (PreH5 : (retval <= modulus)) (PreH6 : (EulerPhi modulus retval )) (PreH7 : (0 < value)) (PreH8 : (value < modulus)) (PreH9 : (2 <= modulus)) (PreH10 : (modulus <= 46341)) (PreH11 : ((Zgcd (value) (modulus)) = 1)),
+  (EulerTheoremInverse value modulus retval_2 )
 .
 
-Definition euler_theorem_inverse_partial_solve_wit_1_pure :=
-forall (value_pre: Z) (modulus_pre: Z) (PreH1 : (0 < value_pre)) (PreH2 : (value_pre < modulus_pre)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
-  ((( &( "exponent" ) )) # Int  |->_)
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-|--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-.
-
-Definition euler_theorem_inverse_partial_solve_wit_1_aux :=
-forall (value_pre: Z) (modulus_pre: Z) (PreH1 : (0 < value_pre)) (PreH2 : (value_pre < modulus_pre)) (PreH3 : (2 <= modulus_pre)) (PreH4 : (modulus_pre <= 46341)) (PreH5 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
+Definition euler_theorem_inverse_partial_solve_wit_1 :=
+forall (value: Z) (modulus: Z)  (PreH1 : (0 < value)) (PreH2 : (value < modulus)) (PreH3 : (2 <= modulus)) (PreH4 : (modulus <= 46341)) (PreH5 : ((Zgcd (value) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-  &&  “ (0 < value_pre) ”
-  &&  “ (value_pre < modulus_pre) ”
-  &&  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-  &&  “ ((Zgcd (value_pre) (modulus_pre)) = 1) ”
+  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ (0 < value) ”
+  &&  “ (value < modulus) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ ((Zgcd (value) (modulus)) = 1) ”
   &&  emp
 .
 
-Definition euler_theorem_inverse_partial_solve_wit_1 := euler_theorem_inverse_partial_solve_wit_1_pure -> euler_theorem_inverse_partial_solve_wit_1_aux.
-
-Definition euler_theorem_inverse_partial_solve_wit_2_pure :=
-forall (value_pre: Z) (modulus_pre: Z) (retval: Z) (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus_pre)) (PreH3 : (EulerPhi modulus_pre retval )) (PreH4 : (0 < value_pre)) (PreH5 : (value_pre < modulus_pre)) (PreH6 : (2 <= modulus_pre)) (PreH7 : (modulus_pre <= 46341)) (PreH8 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
-  ((( &( "exponent" ) )) # Int  |-> (retval - 1 ))
-  **  ((( &( "value" ) )) # Int  |-> value_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-|--
-  “ (0 <= value_pre) ”
-  &&  “ (value_pre < modulus_pre) ”
-  &&  “ (0 <= (retval - 1 )) ”
-  &&  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-.
-
-Definition euler_theorem_inverse_partial_solve_wit_2_aux :=
-forall (value_pre: Z) (modulus_pre: Z) (retval: Z) (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus_pre)) (PreH3 : (EulerPhi modulus_pre retval )) (PreH4 : (0 < value_pre)) (PreH5 : (value_pre < modulus_pre)) (PreH6 : (2 <= modulus_pre)) (PreH7 : (modulus_pre <= 46341)) (PreH8 : ((Zgcd (value_pre) (modulus_pre)) = 1)),
+Definition euler_theorem_inverse_partial_solve_wit_2 :=
+forall (value: Z) (modulus: Z) (retval: Z)  (PreH1 : (1 <= retval)) (PreH2 : (retval <= modulus)) (PreH3 : (EulerPhi modulus retval )) (PreH4 : (0 < value)) (PreH5 : (value < modulus)) (PreH6 : (2 <= modulus)) (PreH7 : (modulus <= 46341)) (PreH8 : ((Zgcd (value) (modulus)) = 1)),
   TT && emp 
 |--
-  “ (0 <= value_pre) ”
-  &&  “ (value_pre < modulus_pre) ”
+  “ (0 <= value) ”
+  &&  “ (value < modulus) ”
   &&  “ (0 <= (retval - 1 )) ”
-  &&  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
   &&  “ (1 <= retval) ”
-  &&  “ (retval <= modulus_pre) ”
-  &&  “ (EulerPhi modulus_pre retval ) ”
-  &&  “ (0 < value_pre) ”
-  &&  “ (value_pre < modulus_pre) ”
-  &&  “ (2 <= modulus_pre) ”
-  &&  “ (modulus_pre <= 46341) ”
-  &&  “ ((Zgcd (value_pre) (modulus_pre)) = 1) ”
+  &&  “ (retval <= modulus) ”
+  &&  “ (EulerPhi modulus retval ) ”
+  &&  “ (0 < value) ”
+  &&  “ (value < modulus) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ ((Zgcd (value) (modulus)) = 1) ”
   &&  emp
 .
-
-Definition euler_theorem_inverse_partial_solve_wit_2 := euler_theorem_inverse_partial_solve_wit_2_pure -> euler_theorem_inverse_partial_solve_wit_2_aux.
 
 Module Type VC_Correct.
 
@@ -987,9 +960,7 @@ Axiom proof_of_modular_power_return_wit_1 : modular_power_return_wit_1.
 Axiom proof_of_euler_theorem_inverse_safety_wit_1 : euler_theorem_inverse_safety_wit_1.
 Axiom proof_of_euler_theorem_inverse_safety_wit_2 : euler_theorem_inverse_safety_wit_2.
 Axiom proof_of_euler_theorem_inverse_return_wit_1 : euler_theorem_inverse_return_wit_1.
-Axiom proof_of_euler_theorem_inverse_partial_solve_wit_1_pure : euler_theorem_inverse_partial_solve_wit_1_pure.
 Axiom proof_of_euler_theorem_inverse_partial_solve_wit_1 : euler_theorem_inverse_partial_solve_wit_1.
-Axiom proof_of_euler_theorem_inverse_partial_solve_wit_2_pure : euler_theorem_inverse_partial_solve_wit_2_pure.
 Axiom proof_of_euler_theorem_inverse_partial_solve_wit_2 : euler_theorem_inverse_partial_solve_wit_2.
 
 End VC_Correct.

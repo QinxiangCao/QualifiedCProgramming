@@ -24,7 +24,7 @@ Local Open Scope sac.
 Lemma proof_of_mpz_cmp_safety_wit_5 : mpz_cmp_safety_wit_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (mpd_store_Z_compact_range UINT_MOD aptr (Zabs za_neq) (- asize)).
+  prop_apply (mpd_store_Z_compact_range UINT_MOD aptr (Zabs za) (- asize)).
   Intros.
   match goal with
   | H : 0 <= - asize <= _ |- _ =>
@@ -41,10 +41,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   replace (Zabs a_size) with a_size by lia.
   replace (Zabs b_size) with a_size by lia.
-  cancel (mpd_store_Z_compact UINT_MOD aptr_2 (Zabs za_neq) a_size).
-  cancel (UIntArray.undef_seg aptr_2 a_size acap_2).
-  cancel (mpd_store_Z_compact UINT_MOD bptr_2 (Zabs zb_neq) a_size).
-  cancel (UIntArray.undef_seg bptr_2 a_size bcap_2).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) a_size).
+  cancel (UIntArray.undef_seg aptr a_size acap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) a_size).
+  cancel (UIntArray.undef_seg bptr a_size bcap).
 Qed.
 
 Lemma proof_of_mpz_cmp_entail_wit_2 : mpz_cmp_entail_wit_2.
@@ -59,10 +59,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   replace (Zabs a_size) with (- a_size) by lia.
   replace (Zabs b_size) with (- a_size) by lia.
-  cancel (mpd_store_Z_compact UINT_MOD aptr_2 (Zabs za_neq) (- a_size)).
-  cancel (UIntArray.undef_seg aptr_2 (- a_size) acap_2).
-  cancel (mpd_store_Z_compact UINT_MOD bptr_2 (Zabs zb_neq) (- a_size)).
-  cancel (UIntArray.undef_seg bptr_2 (- a_size) bcap_2).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) (- a_size)).
+  cancel (UIntArray.undef_seg aptr (- a_size) acap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) (- a_size)).
+  cancel (UIntArray.undef_seg bptr (- a_size) bcap).
 Qed.
 
 Lemma proof_of_mpz_cmp_entail_wit_3 : mpz_cmp_entail_wit_3.
@@ -71,122 +71,194 @@ Proof.
   Goal_apply proof_of_mpz_cmp_entail_wit_3_split_goal_spatial.
 Qed.
 
-Lemma proof_of_mpz_cmp_return_wit_1 : mpz_cmp_return_wit_1.
+Lemma proof_of_mpz_cmp_return_wit_1_split_goal_1 :
+  mpz_cmp_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (za_neq < zb_neq).
-  {
-    assert (za_neq < 0) by (unfold same_sign in PreH5; lia).
-    assert (zb_neq < 0) by (unfold same_sign in PreH7; lia).
-    rewrite Z.abs_neq in PreH1 by lia.
-    rewrite Z.abs_neq in PreH1 by lia.
-    lia.
-  }
-  unfold store_Z.
-  Exists aptr asize acap bptr bsize bcap.
+  assert (za < 0) by (unfold same_sign in PreH5; lia).
+  assert (zb < 0) by (unfold same_sign in PreH7; lia).
+  rewrite Z.abs_neq in PreH1 by lia.
+  rewrite Z.abs_neq in PreH1 by lia.
+  entailer!.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_1_split_goal_spatial :
+  mpz_cmp_return_wit_1_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(int_auto).
   replace (Zabs asize) with (- asize) by lia.
   replace (Zabs bsize) with (- asize) by lia.
+  cancel (UIntArray.undef_seg bptr (- asize) bcap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) (- asize)).
+  cancel (UIntArray.undef_seg aptr (- asize) acap).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) (- asize)).
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_1 : mpz_cmp_return_wit_1.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_mpz_cmp_return_wit_1_split_goal_spatial.
+  - Goal_apply proof_of_mpz_cmp_return_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_2_split_goal_1 :
+  mpz_cmp_return_wit_2_split_goal_1.
+Proof.
   LLM_pre_process ltac:(int_auto).
+  assert (za < 0) by (unfold same_sign in PreH5; lia).
+  assert (zb < 0) by (unfold same_sign in PreH7; lia).
+  rewrite Z.abs_neq in PreH1 by lia.
+  rewrite Z.abs_neq in PreH1 by lia.
+  entailer!.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_2_split_goal_spatial :
+  mpz_cmp_return_wit_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  replace (Zabs asize) with (- asize) by lia.
+  replace (Zabs bsize) with (- asize) by lia.
+  cancel (UIntArray.undef_seg bptr (- asize) bcap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) (- asize)).
+  cancel (UIntArray.undef_seg aptr (- asize) acap).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) (- asize)).
 Qed.
 
 Lemma proof_of_mpz_cmp_return_wit_2 : mpz_cmp_return_wit_2.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_mpz_cmp_return_wit_2_split_goal_spatial.
+  - Goal_apply proof_of_mpz_cmp_return_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_3_split_goal_1 :
+  mpz_cmp_return_wit_3_split_goal_1.
+Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (za_neq = zb_neq).
-  {
-    assert (za_neq < 0) by (unfold same_sign in PreH5; lia).
-    assert (zb_neq < 0) by (unfold same_sign in PreH7; lia).
-    rewrite Z.abs_neq in PreH1 by lia.
-    rewrite Z.abs_neq in PreH1 by lia.
-    lia.
-  }
-  unfold store_Z.
-  Exists aptr asize acap bptr bsize bcap.
+  assert (za < 0) by (unfold same_sign in PreH5; lia).
+  assert (zb < 0) by (unfold same_sign in PreH7; lia).
+  rewrite Z.abs_neq in PreH1 by lia.
+  rewrite Z.abs_neq in PreH1 by lia.
+  entailer!.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_3_split_goal_spatial :
+  mpz_cmp_return_wit_3_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(int_auto).
   replace (Zabs asize) with (- asize) by lia.
   replace (Zabs bsize) with (- asize) by lia.
-  LLM_pre_process ltac:(int_auto).
+  cancel (UIntArray.undef_seg bptr (- asize) bcap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) (- asize)).
+  cancel (UIntArray.undef_seg aptr (- asize) acap).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) (- asize)).
 Qed.
 
 Lemma proof_of_mpz_cmp_return_wit_3 : mpz_cmp_return_wit_3.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_mpz_cmp_return_wit_3_split_goal_spatial.
+  - Goal_apply proof_of_mpz_cmp_return_wit_3_split_goal_1.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_4_split_goal_1 :
+  mpz_cmp_return_wit_4_split_goal_1.
+Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (za_neq > zb_neq).
-  {
-    assert (za_neq < 0) by (unfold same_sign in PreH5; lia).
-    assert (zb_neq < 0) by (unfold same_sign in PreH7; lia).
-    rewrite Z.abs_neq in PreH1 by lia.
-    rewrite Z.abs_neq in PreH1 by lia.
-    lia.
-  }
-  unfold store_Z.
-  Exists aptr asize acap bptr bsize bcap.
-  replace (Zabs asize) with (- asize) by lia.
-  replace (Zabs bsize) with (- asize) by lia.
+  assert (0 <= za) by (unfold same_sign in PreH5; lia).
+  assert (0 <= zb) by (unfold same_sign in PreH7; lia).
+  rewrite Z.abs_eq in PreH1 by lia.
+  rewrite Z.abs_eq in PreH1 by lia.
+  entailer!.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_4_split_goal_spatial :
+  mpz_cmp_return_wit_4_split_goal_spatial.
+Proof.
   LLM_pre_process ltac:(int_auto).
+  replace (Zabs asize) with asize by lia.
+  replace (Zabs bsize) with asize by lia.
+  cancel (UIntArray.undef_seg bptr asize bcap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) asize).
+  cancel (UIntArray.undef_seg aptr asize acap).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) asize).
 Qed.
 
 Lemma proof_of_mpz_cmp_return_wit_4 : mpz_cmp_return_wit_4.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_mpz_cmp_return_wit_4_split_goal_spatial.
+  - Goal_apply proof_of_mpz_cmp_return_wit_4_split_goal_1.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_5_split_goal_1 :
+  mpz_cmp_return_wit_5_split_goal_1.
+Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (za_neq < zb_neq).
-  {
-    assert (0 <= za_neq) by (unfold same_sign in PreH5; lia).
-    assert (0 <= zb_neq) by (unfold same_sign in PreH7; lia).
-    rewrite Z.abs_eq in PreH1 by lia.
-    rewrite Z.abs_eq in PreH1 by lia.
-    lia.
-  }
-  unfold store_Z.
-  Exists aptr asize acap bptr bsize bcap.
+  assert (0 <= za) by (unfold same_sign in PreH5; lia).
+  assert (0 <= zb) by (unfold same_sign in PreH7; lia).
+  rewrite Z.abs_eq in PreH1 by lia.
+  rewrite Z.abs_eq in PreH1 by lia.
+  entailer!.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_5_split_goal_spatial :
+  mpz_cmp_return_wit_5_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(int_auto).
   replace (Zabs asize) with asize by lia.
   replace (Zabs bsize) with asize by lia.
-  LLM_pre_process ltac:(int_auto).
+  cancel (UIntArray.undef_seg bptr asize bcap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) asize).
+  cancel (UIntArray.undef_seg aptr asize acap).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) asize).
 Qed.
 
 Lemma proof_of_mpz_cmp_return_wit_5 : mpz_cmp_return_wit_5.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_mpz_cmp_return_wit_5_split_goal_spatial.
+  - Goal_apply proof_of_mpz_cmp_return_wit_5_split_goal_1.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_6_split_goal_1 :
+  mpz_cmp_return_wit_6_split_goal_1.
+Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (za_neq = zb_neq).
-  {
-    assert (0 <= za_neq) by (unfold same_sign in PreH5; lia).
-    assert (0 <= zb_neq) by (unfold same_sign in PreH7; lia).
-    rewrite Z.abs_eq in PreH1 by lia.
-    rewrite Z.abs_eq in PreH1 by lia.
-    lia.
-  }
-  unfold store_Z.
-  Exists aptr asize acap bptr bsize bcap.
+  assert (0 <= za) by (unfold same_sign in PreH5; lia).
+  assert (0 <= zb) by (unfold same_sign in PreH7; lia).
+  rewrite Z.abs_eq in PreH1 by lia.
+  rewrite Z.abs_eq in PreH1 by lia.
+  entailer!.
+Qed.
+
+Lemma proof_of_mpz_cmp_return_wit_6_split_goal_spatial :
+  mpz_cmp_return_wit_6_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(int_auto).
   replace (Zabs asize) with asize by lia.
   replace (Zabs bsize) with asize by lia.
-  LLM_pre_process ltac:(int_auto).
+  cancel (UIntArray.undef_seg bptr asize bcap).
+  cancel (mpd_store_Z_compact UINT_MOD bptr (Zabs zb) asize).
+  cancel (UIntArray.undef_seg aptr asize acap).
+  cancel (mpd_store_Z_compact UINT_MOD aptr (Zabs za) asize).
 Qed.
 
 Lemma proof_of_mpz_cmp_return_wit_6 : mpz_cmp_return_wit_6.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (za_neq > zb_neq).
-  {
-    assert (0 <= za_neq) by (unfold same_sign in PreH5; lia).
-    assert (0 <= zb_neq) by (unfold same_sign in PreH7; lia).
-    rewrite Z.abs_eq in PreH1 by lia.
-    rewrite Z.abs_eq in PreH1 by lia.
-    lia.
-  }
-  unfold store_Z.
-  Exists aptr asize acap bptr bsize bcap.
-  replace (Zabs asize) with asize by lia.
-  replace (Zabs bsize) with asize by lia.
-  LLM_pre_process ltac:(int_auto).
+  aggressive_pre_process.
+  - Goal_apply proof_of_mpz_cmp_return_wit_6_split_goal_spatial.
+  - Goal_apply proof_of_mpz_cmp_return_wit_6_split_goal_1.
 Qed.
 
 Lemma proof_of_mpz_cmp_return_wit_7 : mpz_cmp_return_wit_7.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (mpd_store_Z_to_is_compact_Z aptr (Zabs za_neq) (Zabs a_size)).
+  prop_apply (mpd_store_Z_to_is_compact_Z aptr (Zabs za) (Zabs a_size)).
   Intros.
-  prop_apply (mpd_store_Z_to_is_compact_Z bptr (Zabs zb_neq) (Zabs b_size)).
+  prop_apply (mpd_store_Z_to_is_compact_Z bptr (Zabs zb) (Zabs b_size)).
   Intros.
-  assert (za_neq < zb_neq).
+  assert (za < zb).
   {
     eapply same_sign_compact_size_lt_value_lt; eauto.
   }
@@ -198,11 +270,11 @@ Qed.
 Lemma proof_of_mpz_cmp_return_wit_8 : mpz_cmp_return_wit_8.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (mpd_store_Z_to_is_compact_Z aptr (Zabs za_neq) (Zabs a_size)).
+  prop_apply (mpd_store_Z_to_is_compact_Z aptr (Zabs za) (Zabs a_size)).
   Intros.
-  prop_apply (mpd_store_Z_to_is_compact_Z bptr (Zabs zb_neq) (Zabs b_size)).
+  prop_apply (mpd_store_Z_to_is_compact_Z bptr (Zabs zb) (Zabs b_size)).
   Intros.
-  assert (zb_neq < za_neq).
+  assert (zb < za).
   {
     eapply same_sign_compact_size_lt_value_lt; eauto; lia.
   }

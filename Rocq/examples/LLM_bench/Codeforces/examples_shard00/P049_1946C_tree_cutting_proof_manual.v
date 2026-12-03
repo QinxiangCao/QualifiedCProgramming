@@ -60,7 +60,9 @@ Lemma proof_of_feasible_safety_wit_18_split_goal_1 : feasible_safety_wit_18_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  unfold Pre in PreH11.
+  match goal with H : Pre _ _ _ |- _ =>
+    destruct H as [[Hk Hkn] [Hn Hrest]]
+  end.
   lia.
 Qed.
 
@@ -68,7 +70,9 @@ Lemma proof_of_feasible_safety_wit_18_split_goal_2 : feasible_safety_wit_18_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  unfold Pre in PreH11.
+  match goal with H : Pre _ _ _ |- _ =>
+    destruct H as [[Hk Hkn] [Hn Hrest]]
+  end.
   lia.
 Qed.
 
@@ -80,87 +84,43 @@ Proof.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_1_split_goal_1 : feasible_entail_wit_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  intros; auto.
-Qed.
+Proof. LLM_pre_process ltac:(lia || int_auto). unfold SizeInitializationState. rewrite Zlength_nil. repeat split; intros; lia. Qed.
 
-Lemma proof_of_feasible_entail_wit_1_split_goal_2 : feasible_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  unfold SizeInitializationState.
-  repeat split; simpl; intros; lia.
-Qed.
+
 
 Lemma proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_feasible_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_2_split_goal_1 : feasible_entail_wit_2_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  intros.
-  eapply size_initialization_step__feasible_size_init; eauto.
-Qed.
+Proof. LLM_pre_process ltac:(lia || int_auto). eapply size_initialization_step__feasible_size_init; eauto. Qed.
 
 Lemma proof_of_feasible_entail_wit_2 : feasible_entail_wit_2.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_feasible_entail_wit_2_split_goal_1.
-Qed.
+Proof. aggressive_pre_process. Goal_apply proof_of_feasible_entail_wit_2_split_goal_1. Qed.
 
 Lemma proof_of_feasible_entail_wit_3 : feasible_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (size_initialization_complete__feasible_size_init
-      nv i initialized PreH4 PreH1) as Hinitialized.
-  destruct Hinitialized as [Hi [Hlength Hones]].
+  pose proof (size_initialization_complete__feasible_size_init nv i initialized PreH4 PreH1) as [Hi [Hlen Hones]].
   subst i.
+  pose proof (cut_scan_state_initial__feasible_size_init nv kv edges minimum parent_data order_data initialized PreH5 PreH7 PreH8 ltac:(lia) Hlen Hones) as Hstate.
   Exists initialized.
   split_pure_spatial.
   - rewrite IntArray.undef_seg_empty.
-    sep_apply (IntArray.seg_to_full size_p 0 nv initialized).
-    replace (size_p + 0 * sizeof (INT)) with size_p by lia.
+    sep_apply_l_atomic (IntArray.seg_to_full size_p 0 nv initialized).
+    rewrite Z.mul_0_l, Z.add_0_r.
     replace (nv - 0) with nv by lia.
     cancel.
-  - split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact Hlength.
-    + dump_pre_spatial. intros j Hj. rewrite Hones by lia. lia.
-    + dump_pre_spatial.
-      intros [Hcursor Hparent].
-      assert (Hn : 2 <= nv).
-      { unfold Pre in PreH5. intuition lia. }
-      pose proof (PreH8 (nv - 1) ltac:(lia)) as Hcursor_bounds.
-      destruct Hcursor_bounds as [[[Hvertex_lo Hvertex_hi] _] _].
-      pose proof
-        (PreH8 (Znth (nv - 1) order_data 0) ltac:(lia))
-        as Hvertex_bounds.
-      destruct Hvertex_bounds as [[_ _] Hparent_hi].
-      rewrite Hones by lia.
-      rewrite Hones by lia.
-      lia.
-    + dump_pre_spatial. exact PreH5.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial. exact PreH7.
-    + dump_pre_spatial. exact PreH8.
-    + dump_pre_spatial.
-      eapply cut_scan_state_initial__feasible_size_init.
-      * exact PreH5.
-      * exact PreH7.
-      * exact PreH8.
-      * split; assumption.
-      * exact Hlength.
-      * exact Hones.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    + intros j Hj. rewrite Hones by lia. lia.
+    + intros [Hcursor Hparent].
+      pose proof PreH5 as Hpre. unfold Pre in Hpre.
+      assert (Hn : 2 <= nv) by intuition lia.
+      pose proof (PreH8 (nv - 1) ltac:(lia)) as [[[Hvlo Hvhi] _] _].
+      pose proof (PreH8 (Znth (nv - 1) order_data 0) ltac:(lia)) as [[_ _] Hphi].
+      rewrite !Hones by lia. lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_4_1_split_goal_1 : feasible_entail_wit_4_1_split_goal_1.
@@ -251,6 +211,18 @@ Qed.
 
 Lemma proof_of_feasible_entail_wit_4_1_split_goal_3 : feasible_entail_wit_4_1_split_goal_3.
 Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  pose proof (PreH16 oi ltac:(lia)) as [[Hvertex Hparent_lo] Hparent_hi].
+  pose proof (PreH16 (Znth oi order_data 0) Hvertex) as [[_ Hp_lo] Hp_hi].
+  rewrite Znth_replace_Znth_Same by lia.
+  rewrite Z.add_0_r, replace_Znth_Znth.
+  destruct (Z.eq_dec j (Znth oi order_data 0)) as [Heq|Hneq].
+  - subst j. rewrite Znth_replace_Znth_Same by lia. lia.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH11. exact H.
+Qed.
+
+Lemma proof_of_feasible_entail_wit_4_1_split_goal_4 : feasible_entail_wit_4_1_split_goal_4.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold CutScanState in PreH17.
   destruct PreH17 as
@@ -283,12 +255,17 @@ Proof.
   exact (proj1 Hnext_node).
 Qed.
 
+
+
+
+
 Lemma proof_of_feasible_entail_wit_4_1 : feasible_entail_wit_4_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_4_1_split_goal_1.
   - Goal_apply proof_of_feasible_entail_wit_4_1_split_goal_2.
   - Goal_apply proof_of_feasible_entail_wit_4_1_split_goal_3.
+  - Goal_apply proof_of_feasible_entail_wit_4_1_split_goal_4.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_4_2_split_goal_1 : feasible_entail_wit_4_2_split_goal_1.
@@ -379,6 +356,19 @@ Qed.
 
 Lemma proof_of_feasible_entail_wit_4_2_split_goal_3 : feasible_entail_wit_4_2_split_goal_3.
 Proof.
+  LLM_pre_process ltac:(try reflexivity; try lia; try congruence; try assumption).
+  pose proof (PreH16 oi ltac:(lia)) as [[Hvertex Hparent_lo] Hparent_hi].
+  pose proof (PreH16 (Znth oi order_data 0) Hvertex) as [[_ Hp_lo] Hp_hi].
+  pose proof (PreH11 (Znth oi order_data 0) Hvertex) as Hchild.
+  pose proof (PreH11 (Znth (Znth oi order_data 0) parent_data 0) ltac:(lia)) as Hparent.
+  pose proof (PreH12 ltac:(lia)) as Hsum.
+  destruct (Z.eq_dec j (Znth (Znth oi order_data 0) parent_data 0)) as [Heq|Hneq].
+  - subst j. rewrite Znth_replace_Znth_Same by lia. lia.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH11. exact H.
+Qed.
+
+Lemma proof_of_feasible_entail_wit_4_2_split_goal_4 : feasible_entail_wit_4_2_split_goal_4.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold CutScanState in PreH17.
   destruct PreH17 as
@@ -411,12 +401,17 @@ Proof.
   exact (proj1 Hnext_node).
 Qed.
 
+
+
+
+
 Lemma proof_of_feasible_entail_wit_4_2 : feasible_entail_wit_4_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_4_2_split_goal_1.
   - Goal_apply proof_of_feasible_entail_wit_4_2_split_goal_2.
   - Goal_apply proof_of_feasible_entail_wit_4_2_split_goal_3.
+  - Goal_apply proof_of_feasible_entail_wit_4_2_split_goal_4.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_4_3_split_goal_1 : feasible_entail_wit_4_3_split_goal_1.
@@ -507,6 +502,15 @@ Qed.
 
 Lemma proof_of_feasible_entail_wit_4_3_split_goal_3 : feasible_entail_wit_4_3_split_goal_3.
 Proof.
+  LLM_pre_process ltac:(try reflexivity; try lia; try congruence; try assumption).
+  pose proof (PreH16 oi ltac:(lia)) as [[Hvertex _] _].
+  destruct (Z.eq_dec j (Znth oi order_data 0)) as [Heq|Hneq].
+  - subst j. rewrite Znth_replace_Znth_Same by lia. lia.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH11. exact H.
+Qed.
+
+Lemma proof_of_feasible_entail_wit_4_3_split_goal_4 : feasible_entail_wit_4_3_split_goal_4.
+Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold CutScanState in PreH17.
   destruct PreH17 as
@@ -539,12 +543,17 @@ Proof.
   exact (proj1 Hnext_node).
 Qed.
 
+
+
+
+
 Lemma proof_of_feasible_entail_wit_4_3 : feasible_entail_wit_4_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_4_3_split_goal_1.
   - Goal_apply proof_of_feasible_entail_wit_4_3_split_goal_2.
   - Goal_apply proof_of_feasible_entail_wit_4_3_split_goal_3.
+  - Goal_apply proof_of_feasible_entail_wit_4_3_split_goal_4.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_4_4_split_goal_1 : feasible_entail_wit_4_4_split_goal_1.
@@ -643,79 +652,55 @@ Qed.
 Lemma proof_of_feasible_return_wit_1_split_goal_1 : feasible_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  match goal with
+  | H : CutScanState ?n ?k ?edges ?minimum ?cursor ?components ?parents ?order ?sizes |- _ =>
+    pose proof (cut_scan_terminal_threshold__feasible_returns
+      n k edges minimum cursor components parents order sizes ltac:(lia) H) as Hthreshold
+  end.
+  rewrite <- Hthreshold. lia.
 Qed.
 
-Lemma proof_of_feasible_return_wit_1_split_goal_2 : feasible_return_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (cut_scan_terminal_threshold__feasible_returns
-      nv kv edges minimum_pre oi components parent_data order_data sizes
-      PreH2 PreH16) as Hterminal.
-  split.
-  - lia.
-  - intro Hfeasible.
-    apply Hterminal in Hfeasible.
-    lia.
-Qed.
 
-Lemma proof_of_feasible_return_wit_1_split_goal_spatial : feasible_return_wit_1_split_goal_spatial.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (IntArray.full_to_undef_full size_p nv sizes).
-  cancel.
-Qed.
+
+
 
 Lemma proof_of_feasible_return_wit_1 : feasible_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_feasible_return_wit_1_split_goal_spatial.
   - Goal_apply proof_of_feasible_return_wit_1_split_goal_1.
-  - Goal_apply proof_of_feasible_return_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_feasible_return_wit_2_split_goal_1 : feasible_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  match goal with
+  | H : CutScanState ?n ?k ?edges ?minimum ?cursor ?components ?parents ?order ?sizes |- _ =>
+    pose proof (cut_scan_terminal_threshold__feasible_returns
+      n k edges minimum cursor components parents order sizes ltac:(lia) H) as Hthreshold
+  end.
+  rewrite <- Hthreshold. lia.
 Qed.
 
-Lemma proof_of_feasible_return_wit_2_split_goal_2 : feasible_return_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (cut_scan_terminal_threshold__feasible_returns
-      nv kv edges minimum_pre oi components parent_data order_data sizes
-      PreH2 PreH16) as Hterminal.
-  split.
-  - intros _.
-    apply Hterminal.
-    exact PreH1.
-  - lia.
-Qed.
 
-Lemma proof_of_feasible_return_wit_2_split_goal_spatial : feasible_return_wit_2_split_goal_spatial.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (IntArray.full_to_undef_full size_p nv sizes).
-  cancel.
-Qed.
+
+
 
 Lemma proof_of_feasible_return_wit_2 : feasible_return_wit_2.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_feasible_return_wit_2_split_goal_spatial.
   - Goal_apply proof_of_feasible_return_wit_2_split_goal_1.
-  - Goal_apply proof_of_feasible_return_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_safety_wit_32_split_goal_1 : solver_safety_wit_32_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(unfold Pre in *; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_32_split_goal_2 : solver_safety_wit_32_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(unfold Pre in *; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_32 : solver_safety_wit_32.
@@ -727,12 +712,14 @@ Qed.
 
 Lemma proof_of_solver_safety_wit_33_split_goal_1 : solver_safety_wit_33_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(unfold Pre in *; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_33_split_goal_2 : solver_safety_wit_33_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(unfold Pre in *; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
@@ -745,15 +732,15 @@ Qed.
 Lemma proof_of_solver_safety_wit_37_split_goal_1 : solver_safety_wit_37_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH15.
-  destruct PreH15 as [_ [Hn _]].
-  dump_pre_spatial.
-  lia.
+  all: dump_pre_spatial.
+  all: unfold Pre in PreH15; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_37_split_goal_2 : solver_safety_wit_37_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  all: dump_pre_spatial.
+  all: lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
@@ -766,23 +753,19 @@ Qed.
 Lemma proof_of_solver_safety_wit_39_split_goal_1 : solver_safety_wit_39_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH19.
-  destruct PreH19 as [_ [Hn _]].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
   dump_pre_spatial.
-  rewrite zdiv_equiv by lia.
-  assert (Hmid : (lo + hi) / 2 <= nv) by
-    (apply Z.div_le_upper_bound; lia).
-  lia.
+  int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_39_split_goal_2 : solver_safety_wit_39_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
   dump_pre_spatial.
-  rewrite zdiv_equiv by lia.
-  assert (Hmid : 1 <= (lo + hi) / 2) by
-    (apply Z.div_le_lower_bound; lia).
-  lia.
+  int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_39 : solver_safety_wit_39.
@@ -795,23 +778,19 @@ Qed.
 Lemma proof_of_solver_safety_wit_41_split_goal_1 : solver_safety_wit_41_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH19.
-  destruct PreH19 as [_ [Hn _]].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
   dump_pre_spatial.
-  rewrite zdiv_equiv by lia.
-  assert (Hmid : (lo + hi) / 2 <= nv) by
-    (apply Z.div_le_upper_bound; lia).
-  lia.
+  int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_41_split_goal_2 : solver_safety_wit_41_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
   dump_pre_spatial.
-  rewrite zdiv_equiv by lia.
-  assert (Hmid : 1 <= (lo + hi) / 2) by
-    (apply Z.div_le_lower_bound; lia).
-  lia.
+  int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
@@ -824,22 +803,28 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  intros m Hm j Hj.
-  pose proof (PreH8 j ltac:(lia)) as [[Hfu1 Hfun] [Hfv1 Hfvn]].
-  pose proof (PreH14 j ltac:(lia)) as [Heu Hev].
-  repeat split; try assumption; lia.
+  dump_pre_spatial.
+  intros j Hj.
+  specialize (PreH8 j ltac:(lia)).
+  specialize (PreH14 j ltac:(lia)).
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst nn_pre. rewrite <- PreH7. cancel.
+  subst nn.
+  rewrite PreH7.
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval nv).
   cancel.
 Qed.
@@ -856,49 +841,69 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_ge_dec q i).
+  - rewrite app_Znth1 by lia. apply PreH9. lia.
+  - assert (q=i) by lia. subst q. rewrite app_Znth2 by lia.
+    rewrite PreH8, Z.sub_diag, Znth0_cons. reflexivity.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold Pre in PreH5.
+  destruct PreH5 as [_ [_ [_ [_ [_ [_ [Hfresh _]]]]]]].
+  apply Hfresh.
+Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply adjacency_build_empty__solver_adjacency_build; try lia.
+  intros u Hu.
+  rewrite <- (Znth_indep head_init u 0 (-1)) by lia.
+  apply PreH9. lia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: reflexivity.
+Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_4 : solver_entail_wit_3_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: reflexivity.
+Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  assert (i = nv) by lia. subst i.
-  assert (Hbuild : AdjacencyBuildState nv edges 0 head_init (@nil Z) (@nil Z)).
-  { apply (adjacency_build_empty__solver_adjacency_build nv edges head_init).
-    - lia.
-    - exact H.
-    - intros u Hu.
-      rewrite <- (Znth_indep head_init u 0 (-1)) by lia.
-      apply PreH9. lia. }
-  assert (Hfresh : CurrentEdgeFresh edges 0).
-  { pose proof PreH5 as Hpre. unfold Pre in Hpre.
-    destruct Hpre as [_ [_ [_ [_ [_ [_ [Hfresh _]]]]]]].
-    exact (Hfresh 0). }
-  Exists next_p_2 to_p_2 head_p_2 (@nil Z) (@nil Z) head_init.
-  split_pure_spatial.
-  - rewrite H.
-    rewrite (IntArray.undef_seg_empty head_p_2 nv).
-    sep_apply_l_atomic (IntArray.seg_to_full head_p_2 0 nv head_init).
-    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg to_p_2 (2 * nv - 2)).
-    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg next_p_2 (2 * nv - 2)).
-    rewrite (IntArray.seg_empty to_p_2 0 0).
-    rewrite (IntArray.seg_empty next_p_2 0 0).
-    replace (head_p_2 + 0 * sizeof(INT)) with head_p_2 by ring.
-    replace (nv - 0) with nv by lia.
-    asrt_simpl. cancel.
-    apply _derivable1_andp_intros.
-    + apply derivable1s_coq_prop_r. lia.
-    + apply _derivable1_andp_intros.
-      * apply derivable1s_coq_prop_r. lia.
-      * cancel.
-  - split_pures.
-    all: dump_pre_spatial; try rewrite Zlength_nil; try lia; try assumption.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
@@ -917,24 +922,24 @@ Proof.
   repeat rewrite <- app_assoc.
   change (AdjacencyBuildState nv edges (i + 1)
     (replace_Znth (Znth i ev_data 0) (2 * i + 1)
-      (replace_Znth (Znth i eu_data 0) (2 * i) head_data_2))
-    (to_done_2 ++ Znth i ev_data 0 :: Znth i eu_data 0 :: nil)
-    (next_done_2 ++ Znth (Znth i eu_data 0) head_data_2 0 ::
+      (replace_Znth (Znth i eu_data 0) (2 * i) head_data))
+    (to_done ++ Znth i ev_data 0 :: Znth i eu_data 0 :: nil)
+    (next_done ++ Znth (Znth i eu_data 0) head_data 0 ::
       Znth (Znth i ev_data 0)
-        (replace_Znth (Znth i eu_data 0) (2 * i) head_data_2) 0 :: nil)).
-  rewrite (Znth_indep head_data_2 (Znth i eu_data 0) 0 (-1)) by lia.
+        (replace_Znth (Znth i eu_data 0) (2 * i) head_data) 0 :: nil)).
+  rewrite (Znth_indep head_data (Znth i eu_data 0) 0 (-1)) by lia.
   rewrite (Znth_indep
-    (replace_Znth (Znth i eu_data 0) (2 * i) head_data_2)
+    (replace_Znth (Znth i eu_data 0) (2 * i) head_data)
     (Znth i ev_data 0) 0 (-1)) by
     (rewrite Zlength_replace_Znth__solver_adjacency_build; lia).
   pose proof PreH5 as Hpre.
   unfold Pre in Hpre. destruct Hpre as [_ [_ [Hedges _]]].
   assert (Hindex : 0 <= i < Zlength edges) by lia.
   apply (adjacency_build_extend__solver_adjacency_build
-    nv edges i head_data_2 to_done_2 next_done_2
-    (Znth i eu_data 0) (Znth i ev_data 0) __default__Prod_Z_Z);
+    nv edges i head_data to_done next_done
+    (Znth i eu_data 0) (Znth i ev_data 0) (@inhabitant (Z * Z) H0));
     try assumption; try lia.
-  destruct (Znth i edges __default__Prod_Z_Z) as [a b] eqn:Hedge.
+  destruct (Znth i edges (@inhabitant (Z * Z) H0)) as [a b] eqn:Hedge.
   simpl in Heu, Hev. f_equal; lia.
 Qed.
 
@@ -969,38 +974,25 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_5.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
+Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (i = nv - 1) by lia. subst i.
-  assert (ec = 2 * nv - 2) by lia. subst ec.
-  replace (2 * (nv - 1)) with (2 * nv - 2) in * by ring.
-  assert (Hedges : Zlength edges = nv - 1).
-  { pose proof PreH5 as Hpre. unfold Pre in Hpre.
-    destruct Hpre as [_ [_ [Hedges _]]]. exact Hedges. }
-  assert (Hmodel : AdjacencyModel nv edges head_data_2 to_done next_done).
-  { apply (adjacency_build_complete__solver_adjacency_build
-      nv edges head_data_2 to_done next_done); assumption. }
-  Exists next_p_2 to_p_2 head_p_2 head_data_2 to_done next_done.
-  split_pure_spatial.
-  - rewrite (IntArray.undef_seg_empty to_p_2 (2 * nv - 2)).
-    rewrite (IntArray.undef_seg_empty next_p_2 (2 * nv - 2)).
-    sep_apply_l_atomic (IntArray.seg_to_full to_p_2 0 (2 * nv - 2) to_done).
-    sep_apply_l_atomic (IntArray.seg_to_full next_p_2 0 (2 * nv - 2) next_done).
-    replace (to_p_2 + 0 * sizeof(INT)) with to_p_2 by ring.
-    replace (next_p_2 + 0 * sizeof(INT)) with next_p_2 by ring.
-    replace (2 * nv - 2 - 0) with (2 * nv - 2) by lia.
-    asrt_simpl. cancel.
-  - split_pures.
-    all: dump_pre_spatial; try lia; try assumption.
+  apply adjacency_build_complete__solver_adjacency_build; try assumption.
+  unfold Pre in PreH5.
+  destruct PreH5 as [_ [_ [Hedges _]]]. exact Hedges.
+Qed.
+
+Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists retval_3 retval_2 retval next_p_2 to_p_2 head_p_2
-    (Some (-1) :: repeat None (Z.to_nat (nv - 1)))
-    (0 :: nil) next_data_2 to_data_2 head_data_2.
+  Exists head_p to_p next_p retval retval_2 retval_3 head_data to_data next_data (0 :: nil) (Some (-1) :: repeat None (Z.to_nat (nv - 1))).
   split_pure_spatial.
   - sep_apply_l_atomic
       (IntArray.undef_seg_to_mixed_seg retval 1 nv).
@@ -1030,7 +1022,7 @@ Proof.
       destruct PreH11 as
         [_ [_ [_ [_ [_ [Hslots _]]]]]].
       specialize (Hslots q Hq).
-      rewrite (Znth_indep next_data_2 q 0 (-1)) by lia.
+      rewrite (Znth_indep next_data q 0 (-1)) by lia.
       destruct Hslots as [Hto [Hminus | Hnext]].
       * repeat split; try tauto; lia.
       * repeat split; try tauto; lia.
@@ -1046,16 +1038,15 @@ Proof.
   specialize (PreH12 i ltac:(lia)).
   destruct PreH12 as [Hvertex [parent_v [[Hparent Hparent_low] Hparent_high]]].
   assert (Hparent_none :
-      Znth (Znth i order_data 0) parent_cells_2 None = Some parent_v).
-  { rewrite (Znth_indep parent_cells_2 (Znth i order_data 0)
-      None __default__App_option_Z) by lia.
+      Znth (Znth i order_data 0) parent_cells None = Some parent_v).
+  { rewrite (Znth_indep parent_cells (Znth i order_data 0)
+      None inhabitant) by lia.
     exact Hparent. }
-  Exists size_p_2 order_p_2 parent_p_2 next_p_2 to_p_2 head_p_2
-    next_data_2 to_data_2 head_data_2 parent_cells_2 parent_v order_data.
+  Exists head_p to_p next_p parent_p order_p size_p head_data to_data next_data order_data parent_cells parent_v.
   split_pure_spatial.
   - sep_apply_l_atomic
       (IntArray.mixed_full_split_to_mixed_missing_i
-        parent_p_2 (Znth i order_data 0) nv parent_cells_2 None
+        parent_p (Znth i order_data 0) nv parent_cells None
         ltac:(lia)).
     rewrite Hparent_none.
     unfold IntArray.mixedstoreA.
@@ -1072,14 +1063,14 @@ Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hparent_none :
-      Znth v parent_cells_2 None = Some parent_v).
-  { rewrite (Znth_indep parent_cells_2 v None __default__App_option_Z)
+      Znth v parent_cells None = Some parent_v).
+  { rewrite (Znth_indep parent_cells v None inhabitant)
       by lia.
     exact PreH11. }
   pose proof
     (traversal_adj_enter__solver_traversal_init
-      nv kv edges i order_data_2 parent_cells_2
-      head_data to_data_2 next_data_2 v parent_v
+      nv kv edges i order_data parent_cells
+      head_data to_data next_data v parent_v
       PreH19 PreH21 PreH22 ltac:(lia) PreH8 Hparent_none) as Hstate.
   unfold TraversalAdjState in Hstate.
   destruct Hstate as
@@ -1093,8 +1084,8 @@ Lemma proof_of_solver_entail_wit_8_split_goal_2 : solver_entail_wit_8_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hparent_none :
-      Znth v parent_cells_2 None = Some parent_v).
-  { rewrite (Znth_indep parent_cells_2 v None __default__App_option_Z)
+      Znth v parent_cells None = Some parent_v).
+  { rewrite (Znth_indep parent_cells v None inhabitant)
       by lia.
     exact PreH11. }
   rewrite (Znth_indep head_data v 0 (-1)) by lia.
@@ -1104,18 +1095,17 @@ Qed.
 Lemma proof_of_solver_entail_wit_8_split_goal_3 : solver_entail_wit_8_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH18. exact H.
+  unfold AdjacencyModel in PreH21.
+  destruct PreH21 as
+    [_ [_ [_ [_ [Hheads _]]]]].
+  specialize (Hheads v ltac:(lia)).
+  rewrite (Znth_indep head_data v 0 (-1)) by lia.
+  destruct Hheads; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_split_goal_4 : solver_entail_wit_8_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH17. exact H.
-Qed.
-
-Lemma proof_of_solver_entail_wit_8_split_goal_5 : solver_entail_wit_8_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
   unfold AdjacencyModel in PreH21.
   destruct PreH21 as
     [_ [_ [_ [_ [Hheads _]]]]].
@@ -1124,16 +1114,15 @@ Proof.
   destruct Hheads; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_8_split_goal_6 : solver_entail_wit_8_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  unfold AdjacencyModel in PreH21.
-  destruct PreH21 as
-    [_ [_ [_ [_ [Hheads _]]]]].
-  specialize (Hheads v ltac:(lia)).
-  rewrite (Znth_indep head_data v 0 (-1)) by lia.
-  destruct Hheads; lia.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
@@ -1142,8 +1131,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_8_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_split_goal_1 : solver_entail_wit_10_split_goal_1.
@@ -1153,34 +1140,26 @@ Proof.
     [lia | exact PreH11 | subst e; exact PreH25]).
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_split_goal_2 : solver_entail_wit_10_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(intros; apply PreH21; assumption).
-Qed.
 
-Lemma proof_of_solver_entail_wit_10_split_goal_3 : solver_entail_wit_10_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(intros; apply PreH20; assumption).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_10_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_10_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_1_split_goal_1 : solver_entail_wit_11_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
-  assert (Hdefault : Znth e next_data_2 0 = Znth e next_data_2 (-1)).
+  assert (Hdefault : Znth e next_data 0 = Znth e next_data (-1)).
   { apply Znth_default_irrelevant__solver_traversal_steps.
     rewrite PreH33. lia. }
   rewrite Hdefault in *.
   pose proof (traversal_adj_append_next_length__solver_traversal_steps
-    nv kv edges i order_data_2 parent_cells_2 head_data_2 to_data_2
-    next_data_2 v parent_v e PreH38 PreH39 PreH40 ltac:(
+    nv kv edges i order_data parent_cells head_data to_data
+    next_data v parent_v e PreH38 PreH39 PreH40 ltac:(
       rewrite PreH34; exact PreH20) PreH27 PreH17 PreH16 PreH41
     ltac:(tauto) ltac:(tauto)) as Hlength.
   rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH34 in Hlength.
@@ -1190,7 +1169,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_11_1_split_goal_2 : solver_entail_wit_11_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
-  assert (Hdefault : Znth e next_data_2 0 = Znth e next_data_2 (-1)).
+  assert (Hdefault : Znth e next_data 0 = Znth e next_data (-1)).
   { apply Znth_default_irrelevant__solver_traversal_steps.
     rewrite PreH33. lia. }
   rewrite Hdefault.
@@ -1204,37 +1183,64 @@ Lemma proof_of_solver_entail_wit_11_1_split_goal_3 : solver_entail_wit_11_1_spli
 Proof.
   LLM_pre_process ltac:(
     rewrite Zlength_replace_Znth__solver_traversal_steps; exact PreH35).
+  pose proof (PreH37 e ltac:(lia)) as [[Hto _] _].
+  assert (Hrange : 0 <= Znth q (order_data +:: Znth e to_data 0) 0 < nv).
+  { destruct (Z_lt_ge_dec q top).
+    - rewrite app_Znth1 by lia. apply PreH36. lia.
+    - assert (q=top) by lia. subst q. rewrite app_Znth2 by lia.
+      rewrite PreH34, Z.sub_diag, Znth0_cons. exact Hto. }
+  split; [exact Hrange|].
+  destruct (Z.eq_dec (Znth q (order_data +:: Znth e to_data 0) 0) (Znth e to_data 0)) as [Heq|Hneq].
+  - rewrite Heq, Znth_replace_Znth_Same by lia. exists v. repeat split; try reflexivity; lia.
+  - rewrite Znth_replace_Znth_Diff by lia.
+    destruct (Z_lt_ge_dec q top).
+    + rewrite app_Znth1 by lia. apply PreH36. lia.
+    + assert (q=top) by lia. subst q.
+      rewrite app_Znth2 in Hneq by lia.
+      rewrite PreH34, Z.sub_diag, Znth0_cons in Hneq. contradiction.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_1_split_goal_4 : solver_entail_wit_11_1_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  rewrite Zlength_replace_Znth. exact PreH35.
+Qed.
+
+Lemma proof_of_solver_entail_wit_11_1_split_goal_5 : solver_entail_wit_11_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(
     rewrite Zlength_app, Zlength_cons, Zlength_nil, PreH34; lia).
 Qed.
 
-Lemma proof_of_solver_entail_wit_11_1_split_goal_5 : solver_entail_wit_11_1_split_goal_5.
+Lemma proof_of_solver_entail_wit_11_1_split_goal_6 : solver_entail_wit_11_1_split_goal_6.
 Proof.
-  LLM_pre_process ltac:(idtac).
-  pose proof (traversal_adj_append_advance__solver_traversal_steps
-    nv kv edges i order_data_2 parent_cells_2 head_data_2 to_data_2
-    next_data_2 v parent_v e PreH38 PreH39 PreH40 ltac:(
-      rewrite PreH34; exact PreH20) PreH27 PreH17 PreH16 PreH41) as Hnew.
-  assert (Hdefault_parent :
-    Znth v (replace_Znth (Znth e to_data_2 0) (Some v) parent_cells_2)
-      __default__App_option_Z =
-    Znth v (replace_Znth (Znth e to_data_2 0) (Some v) parent_cells_2) None).
-  { apply Znth_default_irrelevant__solver_traversal_steps.
-    rewrite Zlength_replace_Znth__solver_traversal_steps, PreH35. lia. }
-  rewrite Hdefault_parent.
-  unfold TraversalAdjState in Hnew. tauto.
+  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
+  pose proof (PreH37 e ltac:(lia)) as [[Hto _] _].
+  assert (Hvneq : v <> Znth e to_data 0).
+  { destruct PreH41 as [_ [_ [_ [_ [Hslot [_ [Hfresh _]]]]]]].
+    assert (Hs : AdjacencySlot head_data next_data v e) by tauto.
+    specialize (Hfresh e Hs ltac:(unfold clos_refl_trans; sets_unfold; exists 0%nat; simpl; sets_unfold; reflexivity) PreH16).
+    intro Heq. apply Hfresh. rewrite <- Heq, PreH27.
+    apply Znth_In__solver_traversal_finish. rewrite PreH34. lia. }
+  rewrite Znth_replace_Znth_Diff by lia. exact PreH28.
 Qed.
 
-Lemma proof_of_solver_entail_wit_11_1_split_goal_6 : solver_entail_wit_11_1_split_goal_6.
+Lemma proof_of_solver_entail_wit_11_1_split_goal_7 : solver_entail_wit_11_1_split_goal_7.
 Proof.
   LLM_pre_process ltac:(
     rewrite Znth_app_left__solver_traversal_steps;
     [exact PreH27 | rewrite PreH34; lia]).
 Qed.
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1.
 Proof.
@@ -1245,12 +1251,13 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_6.
+  - Goal_apply proof_of_solver_entail_wit_11_1_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_2_split_goal_1 : solver_entail_wit_11_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
-  assert (Hdefault : Znth e next_data_2 0 = Znth e next_data_2 (-1)).
+  assert (Hdefault : Znth e next_data 0 = Znth e next_data (-1)).
   { apply Znth_default_irrelevant__solver_traversal_steps.
     rewrite PreH18. lia. }
   rewrite Hdefault in *.
@@ -1263,7 +1270,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_11_2_split_goal_2 : solver_entail_wit_11_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
-  assert (Hdefault : Znth e next_data_2 0 = Znth e next_data_2 (-1)).
+  assert (Hdefault : Znth e next_data 0 = Znth e next_data (-1)).
   { apply Znth_default_irrelevant__solver_traversal_steps.
     rewrite PreH18. lia. }
   rewrite Hdefault.
@@ -1282,80 +1289,74 @@ Qed.
 Lemma proof_of_solver_entail_wit_12 : solver_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = top) by lia.
-  unfold TraversalEntryState in PreH17.
-  destruct PreH17 as [Htraversal Hentry].
+  assert (Hfinished : i = Zlength order_data) by lia.
   destruct (traversal_complete_rooted_order__solver_traversal_finish
-    nv kv edges i order_data_2 parent_cells PreH14 ltac:(lia) Htraversal)
-    as [parent_data [Horder_length
-      [Hparent_cells [Hrooted Hpointwise]]]].
+    nv kv edges i order_data parent_cells PreH14 Hfinished (proj1 PreH17))
+    as [parent_data [Horder [Hcells [Hroot Hbounds]]]].
   assert (Htop : top = nv) by lia.
-  pose proof PreH14 as Hpre_fields.
-  unfold Pre in Hpre_fields.
-  destruct Hpre_fields as [Hkn [Hnmax Hpre_rest]].
-  pose proof (search_state_initial__solver_traversal_finish
-    nv kv edges PreH14) as Hsearch.
-  assert (Hparent_length : Zlength parent_data = nv).
-  { rewrite Hparent_cells in PreH11.
-    rewrite !Zlength_correct, length_map in PreH11.
-    rewrite Zlength_correct. exact PreH11. }
-  subst top.
-  rewrite Hparent_cells.
-  sep_apply_l_atomic
-    (IntArray.mixed_full_to_full parent_p_2 nv parent_data).
-  rewrite Horder_length.
+  assert (Hparent : Zlength parent_data = nv) by (exact (proj1 (proj2 Hroot))).
+  pose proof (search_state_initial__solver_traversal_finish nv kv edges PreH14) as Hsearch.
+  pose proof PreH14 as Hpre_bounds.
+  destruct Hpre_bounds as [[Hk Hkn] [Hn Hrest]].
+  Exists head_p to_p next_p parent_p order_p size_p head_data to_data next_data parent_data order_data.
+  rewrite Htop, Hcells.
+  sep_apply (IntArray.mixed_full_to_full parent_p nv parent_data).
   rewrite IntArray.undef_seg_empty.
-  sep_apply_l_atomic
-    (IntArray.seg_to_full order_p_2 0 nv order_data_2).
-  replace (order_p_2 + 0 * sizeof (INT)) with order_p_2 by lia.
+  sep_apply (IntArray.seg_to_full order_p 0 nv order_data).
+  replace (order_p + 0 * sizeof(INT)) with order_p by lia.
   replace (nv - 0) with nv by lia.
-  Exists size_p_2 order_p_2 parent_p_2 next_p_2 to_p_2 head_p_2
-    next_data_2 to_data_2 order_data_2 parent_data head_data_2.
   split_pure_spatial.
-  - repeat cancel.
-  - split_pures.
-    all: dump_pre_spatial.
-    all: try assumption.
-    all: try exact Hparent_length.
-    all: try exact Hsearch.
-    all: try lia.
+  - cancel.
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma proof_of_solver_entail_wit_13_split_goal_1 : solver_entail_wit_13_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
-  auto.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: unfold SearchState in PreH14; tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_13_split_goal_2 : solver_entail_wit_13_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: unfold SearchState in PreH14; tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_13_split_goal_3 : solver_entail_wit_13_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: unfold SearchState in PreH14; tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_13_split_goal_4 : solver_entail_wit_13_split_goal_4.
 Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: unfold SearchState in PreH14; tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_13_split_goal_5 : solver_entail_wit_13_split_goal_5.
 Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: unfold SearchState in PreH14; tauto.
 Qed.
 
 Lemma proof_of_solver_entail_wit_13_split_goal_6 : solver_entail_wit_13_split_goal_6.
 Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  all: unfold SearchState in PreH14; tauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_13_split_goal_7 : solver_entail_wit_13_split_goal_7.
-Proof.
-  LLM_pre_process ltac:(unfold SearchState in *; intuition eauto; lia).
-Qed.
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
 Proof.
@@ -1366,77 +1367,54 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_13_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_13_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_13_split_goal_6.
-  - Goal_apply proof_of_solver_entail_wit_13_split_goal_7.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_1 : solver_entail_wit_14_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold SearchState in PreH22 |- *.
-  destruct PreH22 as
-    [Hlo [Hhi [Hbest [optimum
-      [Hspec [Hoptimum [Hbestopt Hregion]]]]]]].
-  destruct Hlo as [Hlo_lower Hlo_upper].
-  destruct Hhi as [Hhi_lower Hhi_upper].
-  destruct Hbest as [Hbest_lower Hbest_upper].
-  destruct Hoptimum as [Hoptimum_lower Hoptimum_upper].
-  destruct Hbestopt as [Hbestopt_lower Hbestopt_upper].
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
-  apply (proj1 PreH3) in PreH23.
-  unfold ThresholdFeasible in PreH23.
-  destruct PreH23 as [feasible_optimum [Hfeasible_spec Hmidopt]].
-  assert (Hsame : feasible_optimum = optimum).
-  { eapply spec_unique__solver_search_transitions; eauto. }
-  subst feasible_optimum.
-  split; [split; lia |].
-  split; [split; lia |].
-  split; [split; lia |].
-  exists optimum.
-  split; [exact Hspec |].
-  split; [split; lia |].
-  split; [split; lia |].
-  destruct Hregion as [Hinterval | [Hbesteq Hoptlt]].
-  - destruct (Z.eq_dec (Z.quot (lo + hi) 2) optimum) as [Heq | Hneq].
-    + right. lia.
-    + left. lia.
-  - lia.
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : (?r <> 0 <-> ThresholdFeasible _ _ _ _) |- _ =>
+    assert (Hfeas : ThresholdFeasible nv kv edges ((lo + hi) ÷ 2)) by (apply H; lia)
+  end.
+  destruct Hfeas as [opt2 [Hspec2 Hfeas]].
+  match goal with H : SearchState _ _ _ _ _ _ |- _ =>
+    destruct H as [Hlo [Hhi [Hans [opt [Hspec [Hopt [Hbest Hinterval]]]]]]]
+  end.
+  pose proof (spec_unique__solver_search_transitions nv kv edges opt opt2 Hspec Hspec2) as Heq.
+  subst opt2.
+  unfold SearchState.
+  split; [lia|]. split; [lia|]. split; [lia|].
+  exists opt. split; [exact Hspec|]. split; [lia|]. split; [lia|].
+  destruct (Z.eq_dec ((lo + hi) ÷ 2) opt) as [Heq | Hneq].
+  - right. lia.
+  - left. destruct Hinterval as [Hinterval | Hinterval]; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_2 : solver_entail_wit_14_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_3 : solver_entail_wit_14_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_4 : solver_entail_wit_14_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_5 : solver_entail_wit_14_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
@@ -1453,55 +1431,34 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_2_split_goal_1 : solver_entail_wit_14_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold SearchState in PreH22 |- *.
-  destruct PreH22 as
-    [Hlo [Hhi [Hbest [optimum
-      [Hspec [Hoptimum [Hbestopt Hregion]]]]]]].
-  destruct Hlo as [Hlo_lower Hlo_upper].
-  destruct Hhi as [Hhi_lower Hhi_upper].
-  destruct Hbest as [Hbest_lower Hbest_upper].
-  destruct Hoptimum as [Hoptimum_lower Hoptimum_upper].
-  destruct Hbestopt as [Hbestopt_lower Hbestopt_upper].
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
-  assert (Hinfeasible :
-      ~ ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)).
-  { intro Hfeasible.
-    apply (proj2 PreH3) in Hfeasible.
-    apply Hfeasible. exact PreH23. }
-  assert (Hoptmid : optimum < Z.quot (lo + hi) 2).
-  { destruct (Z_lt_ge_dec optimum (Z.quot (lo + hi) 2)) as [Hlt | Hge].
-    - exact Hlt.
-    - exfalso. apply Hinfeasible.
-      exists optimum. split; [exact Hspec | lia]. }
-  split; [split; lia |].
-  split; [split; lia |].
-  split; [split; lia |].
-  exists optimum.
-  split; [exact Hspec |].
-  split; [split; lia |].
-  split; [split; lia |].
-  destruct Hregion as [Hinterval | Hfinished].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  assert (Hnot : ~ ThresholdFeasible nv kv edges ((lo + hi) ÷ 2)).
+  { intro Hfeas. match goal with H : (?r <> 0 <-> ThresholdFeasible _ _ _ _) |- _ => apply H in Hfeas end. lia. }
+  match goal with H : SearchState _ _ _ _ _ _ |- _ =>
+    destruct H as [Hlo [Hhi [Hans [opt [Hspec [Hopt [Hbest Hinterval]]]]]]]
+  end.
+  assert (Hlt : opt < (lo + hi) ÷ 2).
+  { destruct (Z_lt_ge_dec opt ((lo + hi) ÷ 2)); [assumption|].
+    exfalso. apply Hnot. exists opt. split; [exact Hspec|lia]. }
+  unfold SearchState.
+  split; [lia|]. split; [lia|]. split; [lia|].
+  exists opt. split; [exact Hspec|]. split; [lia|]. split; [lia|].
+  destruct Hinterval as [Hinterval | Hinterval].
   - left. lia.
-  - right. exact Hfinished.
+  - right. exact Hinterval.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_2 : solver_entail_wit_14_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_3 : solver_entail_wit_14_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof
-    (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) PreH5) as Hmid.
-  destruct Hmid as [Hmidlo Hmidhi].
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
   lia.
 Qed.
 
@@ -1528,9 +1485,10 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH2.
-  destruct PreH2 as [_ [_ [Hedges _]]].
-  rewrite Hedges.
+  match goal with H : Pre ?n ?k ?es |- _ =>
+    pose proof (proj1 (proj2 (proj2 H))) as Hlen
+  end.
+  rewrite Hlen.
   cancel.
 Qed.
 
@@ -1543,47 +1501,47 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_29_pure_split_goal_1 : solver_partial_solve_wit_29_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite zdiv_equiv by lia.
-  apply Z.div_le_lower_bound; lia.
+  all: dump_pre_spatial.
+  all: pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_29_pure_split_goal_2 : solver_partial_solve_wit_29_pure_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite zdiv_equiv by lia.
-  apply Z.div_le_upper_bound; lia.
+  all: dump_pre_spatial.
+  all: pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_29_pure_split_goal_3 : solver_partial_solve_wit_29_pure_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH29.
-  dump_pre_spatial.
-  lia.
+  all: dump_pre_spatial.
+  all: unfold Pre in PreH29; tauto.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_29_pure_split_goal_4 : solver_partial_solve_wit_29_pure_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH29.
-  dump_pre_spatial.
-  lia.
+  all: dump_pre_spatial.
+  all: unfold Pre in PreH29; tauto.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_29_pure_split_goal_5 : solver_partial_solve_wit_29_pure_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH29.
-  dump_pre_spatial.
-  lia.
+  all: dump_pre_spatial.
+  all: unfold Pre in PreH29; tauto.
 Qed.
 
-Lemma proof_of_solver_partial_solve_wit_29_pure_split_goal_6 : solver_partial_solve_wit_29_pure_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_partial_solve_wit_29_pure : solver_partial_solve_wit_29_pure.
 Proof.
@@ -1593,16 +1551,13 @@ Proof.
   - Goal_apply proof_of_solver_partial_solve_wit_29_pure_split_goal_3.
   - Goal_apply proof_of_solver_partial_solve_wit_29_pure_split_goal_4.
   - Goal_apply proof_of_solver_partial_solve_wit_29_pure_split_goal_5.
-  - Goal_apply proof_of_solver_partial_solve_wit_29_pure_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_31_pure_split_goal_1 : solver_partial_solve_wit_31_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH14.
-  destruct PreH14 as [Hkn _].
-  dump_pre_spatial.
-  lia.
+  match goal with H : Pre _ _ _ |- _ => pose proof (proj1 H) as Hbounds end.
+  dump_pre_spatial. lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_31_pure : solver_partial_solve_wit_31_pure.
@@ -1614,10 +1569,8 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_32_pure_split_goal_1 : solver_partial_solve_wit_32_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold Pre in PreH14.
-  destruct PreH14 as [Hkn _].
-  dump_pre_spatial.
-  lia.
+  match goal with H : Pre _ _ _ |- _ => pose proof (proj1 H) as Hbounds end.
+  dump_pre_spatial. lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_32_pure : solver_partial_solve_wit_32_pure.
@@ -1625,3 +1578,4 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_solver_partial_solve_wit_32_pure_split_goal_1.
 Qed.
+

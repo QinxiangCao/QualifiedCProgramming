@@ -31,13 +31,7 @@ theorem proof_of_pair_fill_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_pair_fill_safety_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.pair_fill_safety_wit_5 := by
   sorry
 
-theorem proof_of_pair_fill_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.pair_fill_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_pair_fill_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.pair_fill_partial_solve_wit_1 := by
-  sorry
-
-theorem proof_of_pair_fill_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.pair_fill_partial_solve_wit_2_pure := by
   sorry
 
 theorem proof_of_pair_fill_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.pair_fill_partial_solve_wit_2 := by
@@ -166,6 +160,12 @@ theorem proof_of_solver_safety_wit_39 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_safety_wit_40 := by
   sorry
 
+theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_entail_wit_4_1 := by
+  sorry
+
+theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_entail_wit_4_2 := by
+  sorry
+
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_partial_solve_wit_1 := by
   sorry
 
@@ -214,13 +214,7 @@ theorem proof_of_solver_partial_solve_wit_15 : SimpleC.EE.LLM_bench.Codeforces.e
 theorem proof_of_solver_partial_solve_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_partial_solve_wit_16 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_17_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_partial_solve_wit_17_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_partial_solve_wit_17 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_18_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_partial_solve_wit_18_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.solver_partial_solve_wit_18 := by

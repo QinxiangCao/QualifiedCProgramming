@@ -108,12 +108,6 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Proof. Admitted.
 
-Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
-Proof. Admitted.
-
-Lemma proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

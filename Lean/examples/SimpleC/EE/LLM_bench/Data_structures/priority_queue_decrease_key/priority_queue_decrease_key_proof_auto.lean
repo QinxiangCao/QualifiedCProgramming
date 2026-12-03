@@ -157,9 +157,6 @@ theorem proof_of_pqdk_push_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Data_struc
 theorem proof_of_pqdk_push_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_push_partial_solve_wit_3 := by
   sorry
 
-theorem proof_of_pqdk_push_partial_solve_wit_4_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_push_partial_solve_wit_4_pure := by
-  sorry
-
 theorem proof_of_pqdk_push_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_push_partial_solve_wit_4 := by
   sorry
 
@@ -170,9 +167,6 @@ theorem proof_of_pqdk_decrease_key_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Da
   sorry
 
 theorem proof_of_pqdk_decrease_key_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_decrease_key_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_pqdk_decrease_key_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_decrease_key_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_pqdk_decrease_key_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_decrease_key_partial_solve_wit_3 := by
@@ -187,13 +181,7 @@ theorem proof_of_pqdk_update_or_push_return_wit_1 : SimpleC.EE.LLM_bench.Data_st
 theorem proof_of_pqdk_update_or_push_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_update_or_push_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_pqdk_update_or_push_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_update_or_push_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_pqdk_update_or_push_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_update_or_push_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_pqdk_update_or_push_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_update_or_push_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_pqdk_update_or_push_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_update_or_push_partial_solve_wit_3 := by
@@ -287,9 +275,6 @@ theorem proof_of_pqdk_pop_partial_solve_wit_8 : SimpleC.EE.LLM_bench.Data_struct
   sorry
 
 theorem proof_of_pqdk_pop_partial_solve_wit_9 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_pop_partial_solve_wit_9 := by
-  sorry
-
-theorem proof_of_pqdk_pop_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_pop_partial_solve_wit_10_pure := by
   sorry
 
 theorem proof_of_pqdk_pop_partial_solve_wit_10 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal.pqdk_pop_partial_solve_wit_10 := by

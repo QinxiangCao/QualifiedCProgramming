@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_lib.Spec */
 /* Codeforces 1146/B - Hate "A" */
 // #include <stdio.h>
 #include "string.h"

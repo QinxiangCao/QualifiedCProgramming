@@ -256,6 +256,23 @@ Definition ushort_array_strategy13 :=
       ((UShortArray.full p n l))
       ).
 
+Definition ushort_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((UShortArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((UShortArray.undef_full p n))
+    ).
+
 Definition ushort_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type ushort_array_Strategy_Correct.
   Axiom ushort_array_strategy9_correctness : ushort_array_strategy9.
   Axiom ushort_array_strategy10_correctness : ushort_array_strategy10.
   Axiom ushort_array_strategy13_correctness : ushort_array_strategy13.
+  Axiom ushort_array_strategy104_correctness : ushort_array_strategy104.
   Axiom ushort_array_strategy2_correctness : ushort_array_strategy2.
   Axiom ushort_array_strategy11_correctness : ushort_array_strategy11.
   Axiom ushort_array_strategy31_correctness : ushort_array_strategy31.

@@ -33,11 +33,6 @@ Proof.
   intros i Hi. rewrite Zlength_nil in Hi. exfalso. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -45,12 +40,15 @@ Proof.
   apply IntArray.seg_shape_to_undef_seg.
 Qed.
 
+
+
+
+
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_spatial.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -95,9 +93,9 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
-  assert (Hsub : sublist 0 n_pre added_values = added_values).
+  assert (Hsub : sublist 0 n added_values = added_values).
   { apply sublist_self. exact PreH4. }
   rewrite Hsub in PreH8.
   assert (Hspec : Spec added_values written).
@@ -110,8 +108,8 @@ Proof.
   Exists written.
   split_pure_spatial.
   - rewrite IntArray.undef_seg_empty.
-    cancel (Int64Array.full added_pre n_pre added_values).
-    cancel (IntArray.full out_pre n_pre written).
+    cancel (Int64Array.full added n added_values).
+    cancel (IntArray.full out n written).
     cancel emp.
   - dump_pre_spatial. exact Hspec.
 Qed.

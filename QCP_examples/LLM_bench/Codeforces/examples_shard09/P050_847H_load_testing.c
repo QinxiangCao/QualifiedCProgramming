@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_lib.Spec */
 /*
  * Codeforces 847/H - Load Testing  (rating 1600, GREEDY)
  *

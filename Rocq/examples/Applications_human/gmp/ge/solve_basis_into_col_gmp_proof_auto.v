@@ -26,19 +26,10 @@ Proof. Admitted.
 Lemma proof_of_solve_basis_into_col_gmp_return_wit_2 : solve_basis_into_col_gmp_return_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_solve_basis_into_col_gmp_partial_solve_wit_1_pure : solve_basis_into_col_gmp_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solve_basis_into_col_gmp_partial_solve_wit_1 : solve_basis_into_col_gmp_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_solve_basis_into_col_gmp_partial_solve_wit_2_pure : solve_basis_into_col_gmp_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_solve_basis_into_col_gmp_partial_solve_wit_2 : solve_basis_into_col_gmp_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_solve_basis_into_col_gmp_partial_solve_wit_3_pure : solve_basis_into_col_gmp_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_solve_basis_into_col_gmp_partial_solve_wit_3 : solve_basis_into_col_gmp_partial_solve_wit_3.

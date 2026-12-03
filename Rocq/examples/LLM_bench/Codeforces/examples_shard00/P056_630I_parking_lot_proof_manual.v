@@ -25,7 +25,7 @@ Qed.
 Lemma proof_of_power4_entail_wit_1 : power4_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z.eq_dec e_pre (-1)) as [Heq | Hneq].
+  destruct (Z.eq_dec e (-1)) as [Heq | Hneq].
   - Left.
     split_pure_spatial.
     + cancel.
@@ -41,12 +41,12 @@ Lemma proof_of_power4_entail_wit_2_split_goal_1 : power4_entail_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst r.
-  assert (Hexp_nonnegative : 0 <= e_pre - e) by lia.
-  assert (Hexp_upper : e_pre - e <= 25) by lia.
-  assert (Hpow_upper : Z.pow 4 (e_pre - e) <= Z.pow 4 25).
+  assert (Hexp_nonnegative : 0 <= e - e_2) by lia.
+  assert (Hexp_upper : e - e_2 <= 25) by lia.
+  assert (Hpow_upper : Z.pow 4 (e - e_2) <= Z.pow 4 25).
   { apply Z.pow_le_mono_r; lia. }
-  change (Z.pow 4 (e_pre - e) <= 1125899906842624) in Hpow_upper.
-  change (Z.pow 4 (e_pre - e) * 4 <= 1125899906842624 * 4).
+  change (Z.pow 4 (e - e_2) <= 1125899906842624) in Hpow_upper.
+  change (Z.pow 4 (e - e_2) * 4 <= 1125899906842624 * 4).
   apply Z.mul_le_mono_nonneg_r; lia.
 Qed.
 
@@ -59,7 +59,7 @@ Lemma proof_of_power4_entail_wit_2_split_goal_3 : power4_entail_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst r.
-  replace (e_pre - (e - 1)) with (Z.succ (e_pre - e)) by lia.
+  replace (e - (e_2 - 1)) with (Z.succ (e - e_2)) by lia.
   rewrite Z.pow_succ_r by lia.
   ring.
 Qed.
@@ -75,8 +75,8 @@ Qed.
 Lemma proof_of_power4_return_wit_2_split_goal_1 : power4_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (e = 0) by lia.
-  subst e.
+  assert (e_2 = 0) by lia.
+  subst e_2.
   rewrite Z.sub_0_r in PreH5.
   exact PreH5.
 Qed.
@@ -91,8 +91,8 @@ Lemma proof_of_solver_safety_wit_6_split_goal_1 : solver_safety_wit_6_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hn : n_pre = 3) by lia.
-  subst n_pre.
+  assert (Hn : n = 3) by lia.
+  subst n.
   subst retval_2.
   subst retval.
   cbn.
@@ -117,13 +117,13 @@ Proof.
   dump_pre_spatial.
   subst retval_2.
   subst retval.
-  assert (Hpow1 : 4 ^ (n_pre - 3) <= 4 ^ 27).
+  assert (Hpow1 : 4 ^ (n - 3) <= 4 ^ 27).
   { apply Z.pow_le_mono_r; lia. }
-  assert (Hpow2 : 4 ^ (n_pre - 4) <= 4 ^ 26).
+  assert (Hpow2 : 4 ^ (n - 4) <= 4 ^ 26).
   { apply Z.pow_le_mono_r; lia. }
-  assert (Hnon1 : 0 <= 4 ^ (n_pre - 3)).
+  assert (Hnon1 : 0 <= 4 ^ (n - 3)).
   { apply Z.pow_nonneg; lia. }
-  assert (Hnon2 : 0 <= 4 ^ (n_pre - 4)).
+  assert (Hnon2 : 0 <= 4 ^ (n - 4)).
   { apply Z.pow_nonneg; lia. }
   cbn in Hpow1, Hpow2.
   nia.
@@ -147,10 +147,10 @@ Lemma proof_of_solver_safety_wit_9_split_goal_1 : solver_safety_wit_9_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  subst retval.
-  assert (Hpow : 4 ^ (n_pre - 4) <= 4 ^ 26).
+  subst retval_2.
+  assert (Hpow : 4 ^ (n - 4) <= 4 ^ 26).
   { apply Z.pow_le_mono_r; lia. }
-  assert (Hnon : 0 <= 4 ^ (n_pre - 4)).
+  assert (Hnon : 0 <= 4 ^ (n - 4)).
   { apply Z.pow_nonneg; lia. }
   cbn in Hpow.
   nia.
@@ -174,8 +174,8 @@ Lemma proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  assert (Hn : n_pre = 3) by lia.
-  subst n_pre.
+  assert (Hn : n = 3) by lia.
+  subst n.
   subst retval.
   cbn.
   lia.
@@ -198,9 +198,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   subst retval.
-  assert (Hpow : 4 ^ (n_pre - 3) <= 4 ^ 27).
+  assert (Hpow : 4 ^ (n - 3) <= 4 ^ 27).
   { apply Z.pow_le_mono_r; lia. }
-  assert (Hnon : 0 <= 4 ^ (n_pre - 3)).
+  assert (Hnon : 0 <= 4 ^ (n - 3)).
   { apply Z.pow_nonneg; lia. }
   cbn in Hpow.
   nia.
@@ -235,7 +235,7 @@ Lemma proof_of_solver_return_wit_2_split_goal_1 : solver_return_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(
     subst retval; subst retval_2;
-    assert (n_pre = 3) by lia; subst n_pre;
+    assert (n = 3) by lia; subst n;
     apply Spec_closed_form__solver_result; lia).
 Qed.
 

@@ -98,6 +98,9 @@ Proof. Admitted.
 Lemma proof_of_feasible_safety_wit_34 : feasible_safety_wit_34.
 Proof. Admitted.
 
+Lemma proof_of_feasible_entail_wit_8 : feasible_entail_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1.
 Proof. Admitted.
 

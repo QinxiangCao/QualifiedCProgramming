@@ -22,6 +22,7 @@
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_LLM.kmp_rel_lib */
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.kmp_rel_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM.kmp_rel_lib */
 
 int * malloc_int_array(int n)
   /*@ Require n > 0 && emp

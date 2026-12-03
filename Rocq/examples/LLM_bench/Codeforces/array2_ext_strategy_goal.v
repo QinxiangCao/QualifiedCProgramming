@@ -4,7 +4,7 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
 Local Open Scope sac.
 
 Definition array2_ext_strategy1 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -17,12 +17,12 @@ Definition array2_ext_strategy1 :=
     TT &&
     emp **
     ((IntArray2.mixed_missing_i p i 0 n m rows)) **
-    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Array2.mixed_val (Znth i rows __default_app1_app1_Z) j)) ”) &&
-      (“ (Array2.mixed_def (Znth i rows __default_app1_app1_Z) j) ”) &&
+      (“ (v = (Array2.mixed_val (Znth i rows inhabitant) j)) ”) &&
+      (“ (Array2.mixed_def (Znth i rows inhabitant) j) ”) &&
       emp -*
       TT &&
       emp **
@@ -30,7 +30,7 @@ Definition array2_ext_strategy1 :=
       ).
 
 Definition array2_ext_strategy2 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -43,12 +43,12 @@ Definition array2_ext_strategy2 :=
     TT &&
     emp **
     ((IntArray2.mixed_missing_i p i 0 n m rows)) **
-    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Array2.mixed_val (Znth i rows __default_app1_app1_Z) j)) ”) &&
-      (“ (Array2.mixed_def (Znth i rows __default_app1_app1_Z) j) ”) &&
+      (“ (v = (Array2.mixed_val (Znth i rows inhabitant) j)) ”) &&
+      (“ (Array2.mixed_def (Znth i rows inhabitant) j) ”) &&
       emp -*
       TT &&
       emp **
@@ -56,7 +56,7 @@ Definition array2_ext_strategy2 :=
       ).
 
 Definition array2_ext_strategy3 :=
-  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -70,12 +70,12 @@ Definition array2_ext_strategy3 :=
     TT &&
     emp **
     ((IntArray2.mixed_missing_i p i 0 n m rows)) **
-    ((IntArray.mixed_missing_i (p + (i * (w * sizeof(INT)))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((IntArray.mixed_missing_i (p + (i * (w * sizeof(INT)))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Array2.mixed_val (Znth i rows __default_app1_app1_Z) j)) ”) &&
-      (“ (Array2.mixed_def (Znth i rows __default_app1_app1_Z) j) ”) &&
+      (“ (v = (Array2.mixed_val (Znth i rows inhabitant) j)) ”) &&
+      (“ (Array2.mixed_def (Znth i rows inhabitant) j) ”) &&
       emp -*
       TT &&
       emp **
@@ -83,7 +83,7 @@ Definition array2_ext_strategy3 :=
       ).
 
 Definition array2_ext_strategy4 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -96,7 +96,7 @@ Definition array2_ext_strategy4 :=
     TT &&
     emp **
     ((IntArray2.mixed_missing_i p i 0 n m rows)) **
-    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     TT &&
     emp -*
@@ -106,7 +106,7 @@ Definition array2_ext_strategy4 :=
     ).
 
 Definition array2_ext_strategy5 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -119,7 +119,7 @@ Definition array2_ext_strategy5 :=
     TT &&
     emp **
     ((IntArray2.mixed_missing_i p i 0 n m rows)) **
-    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((IntArray.mixed_missing_i (p + ((i * m) * sizeof(INT))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     TT &&
     emp -*
@@ -129,7 +129,7 @@ Definition array2_ext_strategy5 :=
     ).
 
 Definition array2_ext_strategy6 :=
-  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -143,7 +143,7 @@ Definition array2_ext_strategy6 :=
     TT &&
     emp **
     ((IntArray2.mixed_missing_i p i 0 n m rows)) **
-    ((IntArray.mixed_missing_i (p + (i * (w * sizeof(INT)))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((IntArray.mixed_missing_i (p + (i * (w * sizeof(INT)))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     TT &&
     emp -*
@@ -206,7 +206,7 @@ Definition array2_ext_strategy15 :=
     ).
 
 Definition array2_ext_strategy19 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -219,12 +219,12 @@ Definition array2_ext_strategy19 :=
     TT &&
     emp **
     ((CharArray2.mixed_missing_i p i 0 n m rows)) **
-    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Array2.mixed_val (Znth i rows __default_app1_app1_Z) j)) ”) &&
-      (“ (Array2.mixed_def (Znth i rows __default_app1_app1_Z) j) ”) &&
+      (“ (v = (Array2.mixed_val (Znth i rows inhabitant) j)) ”) &&
+      (“ (Array2.mixed_def (Znth i rows inhabitant) j) ”) &&
       emp -*
       TT &&
       emp **
@@ -232,7 +232,7 @@ Definition array2_ext_strategy19 :=
       ).
 
 Definition array2_ext_strategy20 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -245,12 +245,12 @@ Definition array2_ext_strategy20 :=
     TT &&
     emp **
     ((CharArray2.mixed_missing_i p i 0 n m rows)) **
-    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Array2.mixed_val (Znth i rows __default_app1_app1_Z) j)) ”) &&
-      (“ (Array2.mixed_def (Znth i rows __default_app1_app1_Z) j) ”) &&
+      (“ (v = (Array2.mixed_val (Znth i rows inhabitant) j)) ”) &&
+      (“ (Array2.mixed_def (Znth i rows inhabitant) j) ”) &&
       emp -*
       TT &&
       emp **
@@ -258,7 +258,7 @@ Definition array2_ext_strategy20 :=
       ).
 
 Definition array2_ext_strategy21 :=
-  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -272,12 +272,12 @@ Definition array2_ext_strategy21 :=
     TT &&
     emp **
     ((CharArray2.mixed_missing_i p i 0 n m rows)) **
-    ((CharArray.mixed_missing_i (p + (i * (w * sizeof(CHAR)))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((CharArray.mixed_missing_i (p + (i * (w * sizeof(CHAR)))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
-      (“ (v = (Array2.mixed_val (Znth i rows __default_app1_app1_Z) j)) ”) &&
-      (“ (Array2.mixed_def (Znth i rows __default_app1_app1_Z) j) ”) &&
+      (“ (v = (Array2.mixed_val (Znth i rows inhabitant) j)) ”) &&
+      (“ (Array2.mixed_def (Znth i rows inhabitant) j) ”) &&
       emp -*
       TT &&
       emp **
@@ -285,7 +285,7 @@ Definition array2_ext_strategy21 :=
       ).
 
 Definition array2_ext_strategy22 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -298,7 +298,7 @@ Definition array2_ext_strategy22 :=
     TT &&
     emp **
     ((CharArray2.mixed_missing_i p i 0 n m rows)) **
-    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     TT &&
     emp -*
@@ -308,7 +308,7 @@ Definition array2_ext_strategy22 :=
     ).
 
 Definition array2_ext_strategy23 :=
-  forall (j : Z) (m : Z) (i : Z) (n : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (j : Z) (m : Z) (i : Z) (n : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -321,7 +321,7 @@ Definition array2_ext_strategy23 :=
     TT &&
     emp **
     ((CharArray2.mixed_missing_i p i 0 n m rows)) **
-    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((CharArray.mixed_missing_i (p + ((i * m) * sizeof(CHAR))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     TT &&
     emp -*
@@ -331,7 +331,7 @@ Definition array2_ext_strategy23 :=
     ).
 
 Definition array2_ext_strategy24 :=
-  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (__default_app1_app1_Z : (@list (@option Z))) (p : Z) (rows : (@list (@list (@option Z)))),
+  forall (w : Z) (m : Z) (n : Z) (i : Z) (j : Z) (p : Z) (rows : (@list (@list (@option Z)))) `((@Inhabited (@list (@option Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -345,7 +345,7 @@ Definition array2_ext_strategy24 :=
     TT &&
     emp **
     ((CharArray2.mixed_missing_i p i 0 n m rows)) **
-    ((CharArray.mixed_missing_i (p + (i * (w * sizeof(CHAR)))) j 0 m (Znth i rows __default_app1_app1_Z)))
+    ((CharArray.mixed_missing_i (p + (i * (w * sizeof(CHAR)))) j 0 m (Znth i rows inhabitant)))
     ) ** (
     TT &&
     emp -*

@@ -64,6 +64,9 @@ theorem sizeof_ptr :
     sizeof_front_end_type Arch FET_ptr = Arch.ptr_size_Z :=
   CNotationSig.sizeof_ptr Arch
 
+theorem sizeof_ptr_pos : 0 < sizeof_front_end_type Arch FET_ptr :=
+  CNotationSig.sizeof_ptr_pos Arch
+
 abbrev eval_addr := CNotationSig.eval_addr Arch
 abbrev addr_of_array_subst := CNotationSig.addr_of_array_subst Arch
 abbrev addr_of_array_subst' := CNotationSig.addr_of_array_subst' Arch
@@ -92,27 +95,21 @@ def vec4 (x1 x2 x3 x4 : Int) : Vector Int 4 := #v[x1, x2, x3, x4]
 def vec8 (x1 x2 x3 x4 x5 x6 x7 x8 : Int) : Vector Int 8 :=
   #v[x1, x2, x3, x4, x5, x6, x7, x8]
 
-theorem ptr_size_32_or_64 : ptr_size Arch = 4 ∨ ptr_size Arch = 8 :=
-  Arch.ptr_size_32_or_64
-
 theorem ptr_size_pos : 0 < ptr_size_Z Arch :=
   Arch.ptr_size_pos
 
 theorem ptr_align_pos : 0 < ptr_align Arch :=
   Arch.ptr_align_pos
 
-theorem ptr_aligned_aligned_4 :
-    ∀ x, aligned Arch (ptr_align Arch) x -> Z.modulo x 4 = 0 :=
-  Arch.ptr_aligned_aligned_4
-
-theorem addr_max_unsigned_ge_7 : 7 <= addr_max_unsigned Arch :=
-  Arch.addr_max_unsigned_ge_7
-
-theorem ptr_size_fits_addr : ptr_size_Z Arch - 1 <= addr_max_unsigned Arch :=
-  Arch.ptr_size_fits_addr
-
-theorem int_max_fits_addr : Int.max_unsigned <= addr_max_unsigned Arch :=
-  Arch.int_max_fits_addr
+abbrev ptr_align_power_two := Arch.ptr_align_power_two
+abbrev addr_max_unsigned_nonneg := Arch.addr_max_unsigned_nonneg
+abbrev addr_max_unsigned_fits_ptr := Arch.addr_max_unsigned_fits_ptr
+abbrev aligned_weaken := Arch.aligned_weaken
+abbrev valid_ptr_value_range := Arch.valid_ptr_value_range
+abbrev n_bytes_to_Z_single := Endian.n_bytes_to_Z_single
+abbrev n_bytes_to_Z_range := Endian.n_bytes_to_Z_range
+abbrev merge_n_bytes_eqm := Endian.merge_n_bytes_eqm
+abbrev merge_n_bytes_value_eqm := Endian.merge_n_bytes_value_eqm
 
 theorem eqm_bytes_to_Z_eq (n : Nat) (v1 v2 : Vector Int n) :
     bytes_eqm Endian n v1 v2 ->
@@ -271,6 +268,11 @@ def store_bytes (x : addr) : (n : Nat) -> Vector Int n -> CRules.expr
         (store_byte CRules x (SimpleC.SL.CArch.vector_head bytes))
         (store_bytes (x + 1) n (SimpleC.SL.CArch.vector_tail bytes))
 
+def store_bytes_Z (x : addr) (n : Nat) (v : Int) : CRules.expr :=
+  CRules.exp (Vector Int n) fun bytes =>
+    CRules.andp (CRules.coq_prop (merge_n_bytes Endian n bytes v))
+      (store_bytes CRules x n bytes)
+
 def store_16byte (x : addr) (value : Int) : CRules.expr :=
   CRules.exp (Vector Int 16) fun bytes =>
     CRules.andp
@@ -307,122 +309,62 @@ def store_bytes_noninit (x : addr) : Nat -> CRules.expr
 def store_16byte_noninit (x : addr) : CRules.expr :=
   store_bytes_noninit CRules x 16
 
-def store_char (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_char Arch x ∧ value <= Byte.max_signed ∧ value >= Byte.min_signed))
-    (store_byte CRules x value)
+abbrev undef_store_byte := store_byte_noninit
+abbrev undef_store_bytes := store_bytes_noninit
 
-def undef_store_char (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_char Arch x))
-    (store_byte_noninit CRules x)
+def valid_signed_value (n : Nat) (v : Int) : Prop :=
+  -Z.pow 2 (8 * Int.ofNat n - 1) ≤ v ∧ v < Z.pow 2 (8 * Int.ofNat n - 1)
 
-def store_uchar (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_char Arch x ∧ value >= 0 ∧ value <= Byte.max_unsigned))
-    (store_byte CRules x value)
+def valid_unsigned_value (n : Nat) (v : Int) : Prop :=
+  0 ≤ v ∧ v < Z.pow 2 (8 * Int.ofNat n)
 
-def undef_store_uchar (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_char Arch x))
-    (store_byte_noninit CRules x)
+def store_integer (n : Nat) (align x v : Int) : CRules.expr :=
+  CRules.andp (CRules.coq_prop (valid_object Arch x (Int.ofNat n) align ∧ valid_signed_value n v))
+    (store_bytes_Z Endian CRules x n v)
 
-def store_bool (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop (isvalidptr_char Arch x ∧ (value = 0 ∨ value = 1)))
-    (store_byte CRules x value)
+def store_uinteger (n : Nat) (align x v : Int) : CRules.expr :=
+  CRules.andp (CRules.coq_prop (valid_object Arch x (Int.ofNat n) align ∧ valid_unsigned_value n v))
+    (store_bytes_Z Endian CRules x n v)
+
+def undef_store_integer (n : Nat) (align x : Int) : CRules.expr :=
+  CRules.andp (CRules.coq_prop (valid_object Arch x (Int.ofNat n) align))
+    (undef_store_bytes CRules x n)
+
+def store_char := store_integer Arch Endian CRules 1 1
+def undef_store_char := undef_store_integer Arch CRules 1 1
+def store_uchar := store_uinteger Arch Endian CRules 1 1
+def undef_store_uchar := undef_store_integer Arch CRules 1 1
+def store_short := store_integer Arch Endian CRules 2 2
+def undef_store_short := undef_store_integer Arch CRules 2 2
+def store_ushort := store_uinteger Arch Endian CRules 2 2
+def undef_store_ushort := undef_store_integer Arch CRules 2 2
+def store_int := store_integer Arch Endian CRules 4 4
+def undef_store_int := undef_store_integer Arch CRules 4 4
+def store_uint := store_uinteger Arch Endian CRules 4 4
+def undef_store_uint := undef_store_integer Arch CRules 4 4
+def store_int64 := store_integer Arch Endian CRules 8 4
+def undef_store_int64 := undef_store_integer Arch CRules 8 4
+def store_uint64 := store_uinteger Arch Endian CRules 8 4
+def undef_store_uint64 := undef_store_integer Arch CRules 8 4
+def store_int128 := store_integer Arch Endian CRules 16 4
+def undef_store_int128 := undef_store_integer Arch CRules 16 4
+def store_uint128 := store_uinteger Arch Endian CRules 16 4
+def undef_store_uint128 := undef_store_integer Arch CRules 16 4
+
+def store_bool (x : addr) (v : Int) : CRules.expr :=
+  CRules.andp (CRules.coq_prop (valid_object Arch x 1 1 ∧ (v = 0 ∨ v = 1)))
+    (store_byte CRules x v)
 
 def undef_store_bool (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_char Arch x))
-    (store_byte_noninit CRules x)
-
-def store_short (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_short Arch x ∧ value <= 32767 ∧ value >= -32768))
-    (store_2byte Endian CRules x value)
-
-def undef_store_short (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_short Arch x))
-    (store_2byte_noninit CRules x)
-
-def store_ushort (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_short Arch x ∧ value >= 0 ∧ value <= 65535))
-    (store_2byte Endian CRules x value)
-
-def undef_store_ushort (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_short Arch x))
-    (store_2byte_noninit CRules x)
-
-def store_int (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_int Arch x ∧ value <= Int.max_signed ∧ value >= Int.min_signed))
-    (store_4byte Endian CRules x value)
-
-def undef_store_int (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_int Arch x))
-    (store_4byte_noninit CRules x)
-
-def store_uint (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_int Arch x ∧ value >= 0 ∧ value <= Int.max_unsigned))
-    (store_4byte Endian CRules x value)
-
-def undef_store_uint (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_int Arch x))
-    (store_4byte_noninit CRules x)
-
-def store_int64 (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_int64 Arch x ∧ value <= Int64.max_signed ∧ value >= Int64.min_signed))
-    (store_8byte Endian CRules x value)
-
-def undef_store_int64 (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_int64 Arch x))
-    (store_8byte_noninit CRules x)
-
-def store_uint64 (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_int64 Arch x ∧ value >= 0 ∧ value <= Int64.max_unsigned))
-    (store_8byte Endian CRules x value)
-
-def undef_store_uint64 (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_int64 Arch x))
-    (store_8byte_noninit CRules x)
-
-def store_int128 (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_int128 Arch x ∧ value <= Int128.max_signed ∧ value >= Int128.min_signed))
-    (store_16byte Endian CRules x value)
-
-def undef_store_int128 (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_int128 Arch x))
-    (store_16byte_noninit CRules x)
-
-def store_uint128 (x : addr) (value : Int) : CRules.expr :=
-  CRules.andp
-    (CRules.coq_prop
-      (isvalidptr_int128 Arch x ∧ value >= 0 ∧ value <= Int128.max_unsigned))
-    (store_16byte Endian CRules x value)
-
-def undef_store_uint128 (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_int128 Arch x))
-    (store_16byte_noninit CRules x)
+  CRules.andp (CRules.coq_prop (valid_object Arch x 1 1)) (undef_store_byte CRules x)
 
 def store_float (x : addr) (value : fp32) : CRules.expr :=
   match bits_of_float_value value with
   | some z =>
       CRules.andp
         (CRules.coq_prop
-          (isvalidptr_float Arch x ∧ 0 <= z ∧ z <= Int.max_unsigned))
-        (store_4byte Endian CRules x z)
+          (valid_object Arch x 4 4 ∧ 0 <= z ∧ z <= Int.max_unsigned))
+        (store_bytes_Z Endian CRules x 4 z)
   | none => CRules.coq_prop False
 
 def store_double (x : addr) (value : fp64) : CRules.expr :=
@@ -430,8 +372,8 @@ def store_double (x : addr) (value : fp64) : CRules.expr :=
   | some z =>
       CRules.andp
         (CRules.coq_prop
-          (isvalidptr_double Arch x ∧ 0 <= z ∧ z <= Int64.max_unsigned))
-        (store_8byte Endian CRules x z)
+          (valid_object Arch x 8 8 ∧ 0 <= z ∧ z <= Int64.max_unsigned))
+        (store_bytes_Z Endian CRules x 8 z)
   | none => CRules.coq_prop False
 
 def store_long_double (x : addr) (value : fp128) : CRules.expr :=
@@ -439,8 +381,8 @@ def store_long_double (x : addr) (value : fp128) : CRules.expr :=
   | some z =>
       CRules.andp
         (CRules.coq_prop
-          (isvalidptr_long_double Arch x ∧ 0 <= z ∧ z <= max_unsigned_128))
-        (store_16byte Endian CRules x z)
+          (valid_object Arch x 16 8 ∧ 0 <= z ∧ z <= max_unsigned_128))
+        (store_bytes_Z Endian CRules x 16 z)
   | none => CRules.coq_prop False
 
 def store_finite_float (x : addr) (value : fp32) : CRules.expr :=
@@ -454,36 +396,31 @@ def store_finite_long_double (x : addr) (value : fp128) : CRules.expr :=
     (store_long_double Arch Endian CRules x value)
 
 def undef_store_float (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_float Arch x))
-    (store_4byte_noninit CRules x)
+  CRules.andp (CRules.coq_prop (valid_object Arch x 4 4))
+    (undef_store_bytes CRules x 4)
 
 def undef_store_double (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_double Arch x))
-    (store_8byte_noninit CRules x)
+  CRules.andp (CRules.coq_prop (valid_object Arch x 8 8))
+    (undef_store_bytes CRules x 8)
 
 def undef_store_long_double (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr_long_double Arch x))
-    (store_16byte_noninit CRules x)
+  CRules.andp (CRules.coq_prop (valid_object Arch x 16 8))
+    (undef_store_bytes CRules x 16)
 
 abbrev undef_store_finite_float : addr -> CRules.expr := undef_store_float Arch CRules
 abbrev undef_store_finite_double : addr -> CRules.expr := undef_store_double Arch CRules
 abbrev undef_store_finite_long_double : addr -> CRules.expr :=
   undef_store_long_double Arch CRules
 
-def store_ptr (x : addr) (value : Int) : CRules.expr :=
+def store_ptr (x : addr) (v : Int) : CRules.expr :=
   CRules.andp
-    (CRules.coq_prop (isvalidptr Arch x ∧ valid_ptr_value Arch value))
-    (match ptr_size Arch with
-    | 4 => store_4byte Endian CRules x value
-    | 8 => store_8byte Endian CRules x value
-    | _ => CRules.coq_prop False)
+    (CRules.coq_prop (valid_object Arch x (sizeof_front_end_type Arch FET_ptr) Arch.ptr_align ∧
+      valid_ptr_value Arch v))
+    (store_bytes_Z Endian CRules x (sizeof_front_end_type Arch FET_ptr).toNat v)
 
 def undef_store_ptr (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (isvalidptr Arch x))
-    (match ptr_size Arch with
-    | 4 => store_4byte_noninit CRules x
-    | 8 => store_8byte_noninit CRules x
-    | _ => CRules.coq_prop False)
+  CRules.andp (CRules.coq_prop (valid_object Arch x (sizeof_front_end_type Arch FET_ptr) Arch.ptr_align))
+    (undef_store_bytes CRules x (sizeof_front_end_type Arch FET_ptr).toNat)
 
 def Invalid_store {A : Type} (_x : addr) (_value : A) : CRules.expr :=
   CRules.coq_prop False
@@ -550,8 +487,8 @@ def store_undef_array
 def store_align4_list : List Int -> CRules.expr
   | [] => CRules.emp
   | x :: rest =>
-      CRules.andp (CRules.coq_prop (isvalidptr_int Arch x))
-        (CRules.sepcon (store_4byte_noninit CRules x) (store_align4_list rest))
+      CRules.andp (CRules.coq_prop (valid_object Arch x 4 4))
+        (CRules.sepcon (undef_store_bytes CRules x 4) (store_align4_list rest))
 
 def store_align4_n (n : Int) : CRules.expr :=
   CRules.exp (List Int) fun addresses =>
@@ -564,8 +501,8 @@ def store_align4_n (n : Int) : CRules.expr :=
 def store_align_list : List Int -> CRules.expr
   | [] => CRules.emp
   | x :: rest =>
-      CRules.andp (CRules.coq_prop (isvalidptr_char Arch x))
-        (CRules.sepcon (store_byte_noninit CRules x) (store_align_list rest))
+      CRules.andp (CRules.coq_prop (valid_object Arch x 1 1))
+        (CRules.sepcon (undef_store_byte CRules x) (store_align_list rest))
 
 def store_align_n (n : Int) : CRules.expr :=
   CRules.exp (List Int) fun addresses =>
@@ -586,11 +523,11 @@ def typed_poly_store (type : front_end_type) :
   match type with
   | FET_bool => store_bool Arch CRules
   | FET_int => store_int Arch Endian CRules
-  | FET_char => store_char Arch CRules
+  | FET_char => store_char Arch Endian CRules
   | FET_int64 => store_int64 Arch Endian CRules
   | FET_short => store_short Arch Endian CRules
   | FET_uint => store_uint Arch Endian CRules
-  | FET_uchar => store_uchar Arch CRules
+  | FET_uchar => store_uchar Arch Endian CRules
   | FET_uint64 => store_uint64 Arch Endian CRules
   | FET_int128 => store_int128 Arch Endian CRules
   | FET_uint128 => store_uint128 Arch Endian CRules
@@ -604,11 +541,11 @@ def typed_poly_store (type : front_end_type) :
 def poly_store : front_end_type -> addr -> Int -> CRules.expr
   | FET_bool => store_bool Arch CRules
   | FET_int => store_int Arch Endian CRules
-  | FET_char => store_char Arch CRules
+  | FET_char => store_char Arch Endian CRules
   | FET_int64 => store_int64 Arch Endian CRules
   | FET_short => store_short Arch Endian CRules
   | FET_uint => store_uint Arch Endian CRules
-  | FET_uchar => store_uchar Arch CRules
+  | FET_uchar => store_uchar Arch Endian CRules
   | FET_uint64 => store_uint64 Arch Endian CRules
   | FET_int128 => store_int128 Arch Endian CRules
   | FET_uint128 => store_uint128 Arch Endian CRules
@@ -870,9 +807,9 @@ abbrev store_4byte := DerivedPredSig.store_4byte CArch.BigEndian
 abbrev store_8byte := DerivedPredSig.store_8byte CArch.BigEndian
 abbrev store_16byte := DerivedPredSig.store_16byte CArch.BigEndian
 
-abbrev store_char := DerivedPredSig.store_char CArch.Arch32
+abbrev store_char := DerivedPredSig.store_char CArch.Arch32 CArch.BigEndian
 abbrev undef_store_char := DerivedPredSig.undef_store_char CArch.Arch32
-abbrev store_uchar := DerivedPredSig.store_uchar CArch.Arch32
+abbrev store_uchar := DerivedPredSig.store_uchar CArch.Arch32 CArch.BigEndian
 abbrev store_bool := DerivedPredSig.store_bool CArch.Arch32
 abbrev undef_store_bool := DerivedPredSig.undef_store_bool CArch.Arch32
 abbrev undef_store_uchar := DerivedPredSig.undef_store_uchar CArch.Arch32

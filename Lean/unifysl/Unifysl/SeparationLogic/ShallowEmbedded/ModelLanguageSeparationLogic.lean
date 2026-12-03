@@ -29,6 +29,9 @@ import Unifysl.MinimumLogic.ShallowEmbedded.ModelLanguageMinimumLogic
 import Unifysl.SeparationLogic.Semantics.WeakSemantics
 import Unifysl.SeparationLogic.Semantics.EmpSemantics
 import Unifysl.SeparationLogic.ProofTheory.SeparationLogic
+import Unifysl.SeparationLogic.ProofTheory.Corable
+import Unifysl.PropositionalLogic.ShallowEmbedded.ModelLanguagePropositionalLogic
+import Unifysl.MetaLogicInj.ShallowEmbedded.ModelLanguageMetaLogic
 
 set_option linter.unusedSectionVars false
 
@@ -92,6 +95,70 @@ theorem Join2Wand_Normal (M : Model.{u}) [Join (@Model.model M)] :
   constructor
   intro x y
   rfl
+
+section CorableFromJoin
+
+open Unifysl.PropositionalLogic.ShallowEmbedded.ModelLanguagePropositionalLogic
+  (Model2Andp Model2Iffp)
+open Unifysl.MetaLogicInj.ShallowEmbedded.ModelLanguageMetaLogic
+  (Model2CoqProp CoqPropDefinition_Model Model2CoqProp_Normal)
+
+def Join2Corable (M : Model.{u}) [Join (@Model.model M)] : Corable (Model_L M) where
+  corable := fun x => ∀ m1 m2 m, join m1 m2 m → (x m1 ↔ x m)
+
+class CorableDefinition_Join {M : Model.{u}} [Join (@Model.model M)]
+    (Cor : Corable (Model_L M)) : Prop where
+  join2corable : ∀ x, @corable (Model_L M) Cor x =
+    (∀ m1 m2 m, join m1 m2 m → (x m1 ↔ x m))
+
+theorem Join2Corable_Normal (M : Model.{u}) [Join (@Model.model M)] :
+    CorableDefinition_Join (Join2Corable M) := ⟨fun _ => rfl⟩
+
+theorem CorableDefinition_Join2CorableAxiomatization (M : Model.{u})
+    [Join (@Model.model M)] [Cor : Corable (Model_L M)] [CorableDefinition_Join Cor] :
+    @Corable_withAxiomatization (Model_L M) (Model2Andp M) (Model2Iffp M) (Join2Sepcon M)
+      (@Derivable12Provable (Model_L M) (Model2Impp M) (Model2Derivable1 M)) Cor := by
+  letI : AndLanguage (Model_L M) := Model2Andp M
+  letI : IffLanguage (Model_L M) := Model2Iffp M
+  letI : SepconLanguage (Model_L M) := Join2Sepcon M
+  refine { corable_preserved' := ?_, corable_andp_sepcon1 := ?_ }
+  · intro x y hxy hx
+    rw [CorableDefinition_Join.join2corable] at hx ⊢
+    intro m1 m2 m hj
+    exact (hxy m1 (fun h => h)).symm.trans ((hx m1 m2 m hj).trans (hxy m (fun h => h)))
+  · intro x y z hx
+    rw [CorableDefinition_Join.join2corable] at hx
+    intro m _
+    constructor
+    · rintro ⟨m1, m2, hj, ⟨hx1, hy⟩, hz⟩
+      exact ⟨(hx m1 m2 m hj).mp hx1, m1, m2, hj, hy, hz⟩
+    · rintro ⟨hxm, m1, m2, hj, hy, hz⟩
+      exact ⟨m1, m2, hj, ⟨(hx m1 m2 m hj).mpr hxm, hy⟩, hz⟩
+
+theorem Join2Corable_CorableAxiomatization (M : Model.{u}) [Join (@Model.model M)] :
+    @Corable_withAxiomatization (Model_L M) (Model2Andp M) (Model2Iffp M) (Join2Sepcon M)
+      (@Derivable12Provable (Model_L M) (Model2Impp M) (Model2Derivable1 M)) (Join2Corable M) := by
+  letI := Join2Corable_Normal M
+  exact CorableDefinition_Join2CorableAxiomatization M (Cor := Join2Corable M)
+
+theorem CorableDefinition_Join2CoqPropCorable (M : Model.{u}) [Join (@Model.model M)]
+    [coq_prop_L : CoqPropLanguage (Model_L M)] [CoqPropDefinition_Model coq_prop_L]
+    [Cor : Corable (Model_L M)] [CorableDefinition_Join Cor] :
+    CoqPropCorable (Model_L M) Cor := by
+  constructor
+  intro P
+  rw [CorableDefinition_Join.join2corable]
+  intro m1 m2 m _
+  simp only [CoqPropDefinition_Model.model2coqprop]
+
+theorem Join2Corable_CoqPropCorable (M : Model.{u}) [Join (@Model.model M)] :
+    @CoqPropCorable (Model_L M) (Model2CoqProp M) (Join2Corable M) := by
+  letI := Join2Corable_Normal M
+  letI := Model2CoqProp_Normal M
+  exact CorableDefinition_Join2CoqPropCorable M
+    (coq_prop_L := Model2CoqProp M) (Cor := Join2Corable M)
+
+end CorableFromJoin
 
 private theorem sepcon_comm_pointwise {A : Type u} [Join A]
     [SeparationAlgebra A] :

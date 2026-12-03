@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 from contextlib import ExitStack
+from pathlib import Path
 
 from generation_tasks import (
     ROOT, TASK_TYPES, BuiltinExport, GenerationTask, ProgramVC, StrategyVC,
@@ -254,6 +255,10 @@ def main():
         "--list", action="store_true", help="list inputs without generating files"
     )
     parser.add_argument(
+        "--case", action="append", default=[], metavar="PATH",
+        help="select a C input relative to the repository root (repeatable; programs only)",
+    )
+    parser.add_argument(
         "-j",
         "--jobs",
         type=int,
@@ -265,6 +270,16 @@ def main():
         parser.error("--jobs must be at least 1")
     os.chdir(ROOT)
     tasks = discover()
+    if options.case:
+        if options.task_types and set(options.task_types) != {"program"}:
+            parser.error("--case can only be combined with the program task type")
+        selected = {Path(path).as_posix() for path in options.case}
+        available = {task.source.as_posix() for task in tasks if isinstance(task, ProgramVC)}
+        unknown = selected - available
+        if unknown:
+            parser.error("unknown C input(s): " + ", ".join(sorted(unknown)))
+        tasks = [task for task in tasks
+                 if isinstance(task, ProgramVC) and task.source.as_posix() in selected]
     if options.task_types:
         selected_types = tuple(TASK_TYPES[name] for name in set(options.task_types))
         tasks = [task for task in tasks if isinstance(task, selected_types)]

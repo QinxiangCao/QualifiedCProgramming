@@ -76,9 +76,13 @@ def increasing_aux : List Int -> Int -> Prop
   | [], _ => True
   | y :: l, x => x <= y /\ increasing_aux l y
 
+namespace ListLib
 def increasing : List Int -> Prop
   | [] => True
   | x :: l => increasing_aux l x
+end ListLib
+
+export ListLib (increasing)
 
 theorem increasing_aux_tail_increasing (l : List Int) (x : Int)
     (hinc : increasing_aux l x) : increasing l := by

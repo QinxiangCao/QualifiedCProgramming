@@ -18,8 +18,8 @@ Lemma proof_of_rev_append_local_entail_wit_1 : rev_append_local_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists l1_low_level_spec.
-  Exists l2_low_level_spec.
+  Exists l1.
+  Exists l2.
   split_pure_spatial.
   - cancel.
   - split_pure_and_solve.
@@ -39,7 +39,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
   Exists l0.
-  Exists (x :: l2_2).
+  Exists (x :: l2).
   split_pure_spatial.
   - unfold sll.
     Exists dst.
@@ -139,16 +139,16 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   Exists (MonadErr.nrm
     (glibc_slist_clean_multi_rev_M
-      l1_high_level_spec l2_high_level_spec) tt).
-  Exists l1_high_level_spec.
-  Exists l2_high_level_spec.
+      l1 l2) tt).
+  Exists l1.
+  Exists l2.
   apply sepcon_cancel_end.
   - split_pure_spatial.
     + cancel.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
       destruct (glibc_slist_clean_multi_rev_M_Hoare
-        l1_high_level_spec l2_high_level_spec) as [_ Herr].
+        l1 l2) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact I | exact Herr0].
   - Intros_r retval.
@@ -159,10 +159,10 @@ Proof.
     destruct (@Hoare_safeexec_compose unit (list Z)
                 ATrue
                 (glibc_slist_clean_multi_rev_M
-                  l1_high_level_spec l2_high_level_spec)
-                (fun r _ => r = app (rev l2_high_level_spec) (rev l1_high_level_spec))
+                  l1 l2)
+                (fun r _ => r = app (rev l2) (rev l1))
                 (glibc_slist_clean_multi_rev_M_Hoare
-                  l1_high_level_spec l2_high_level_spec)
+                  l1 l2)
                 ATrue l3 tt H I) as [sigma' [Hret _]].
     subst l3.
     cancel.
@@ -173,8 +173,8 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   apply safeExec_bind in H as [X_low_level_spec [H_rev H_cont]].
   Exists X_low_level_spec.
-  Exists l1_low_level_spec_aux.
-  Exists l2_low_level_spec_aux.
+  Exists l1.
+  Exists l2.
   apply sepcon_cancel_end.
   - split_pure_spatial.
     + cancel.

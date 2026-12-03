@@ -13,6 +13,15 @@ import coq_tooling_dune as dune
 import coq_tooling_makefile as makefile
 
 
+@pytest.mark.parametrize("module", ["sat_shared_lib", "cdcl_shared_lib"])
+def test_nested_shared_library_keeps_its_own_logical_root(module):
+    shared = Path(f"Rocq/examples/Applications_human/cdcllib/{module}.v")
+    assert common.relative_to_logical_module(shared) == f"CDCLLib.{module}"
+    assert common.logical_module_to_relative(f"CDCLLib.{module}") == shared
+    client = Path("Rocq/examples/Applications_human/CDCL/CDCL_qcp_lib.v")
+    assert common.relative_to_logical_module(client) == "SimpleC.EE.Applications_human.CDCL.CDCL_qcp_lib"
+
+
 def test_transitive_consumers_are_current_but_their_independent_dependencies_are_base():
     base, lib, strategy, bridge, goal = map(Path, ["Base.v", "case_lib.v", "strategy.v", "bridge.v", "case_goal.v"])
     graph = {base: (), lib: (base,), strategy: (lib,), bridge: (strategy, base), goal: (bridge,)}

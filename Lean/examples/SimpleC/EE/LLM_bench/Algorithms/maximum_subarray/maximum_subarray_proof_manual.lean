@@ -28,7 +28,7 @@ private theorem forall_nth (P : Int → Prop) (l : List Int) (h : Forall P l)
 
 theorem proof_of_max_return_wit_1 : max_return_wit_1 := by
   pre_process
-  have h := (max_eq_left (by omega : b_pre ≤ a_pre)).symm
+  have h := (max_eq_left (by omega : b ≤ a)).symm
   entailer!
 
 theorem proof_of_max_return_wit_2 : max_return_wit_2 := by
@@ -62,7 +62,7 @@ theorem proof_of_max_sub_array_entail_wit_2 : max_sub_array_entail_wit_2 := by
   have hm : MaxSubarraySumPrefix l (i + 1) retval_2 := by
     rw [PreH1]
     exact MaxSubarraySumPrefix_step l i res retval PreH14 hs
-  have hupper := MaxSuffixSumPrefix_upper_bound l (i + 1) retval n_pre
+  have hupper := MaxSuffixSumPrefix_upper_bound l (i + 1) retval n
     (by omega) (by omega) PreH5 (fun k hk => forall_nth _ l PreH16 k (by omega)) hs
   have hlower : -10000 ≤ retval := by
     rw [PreH2]

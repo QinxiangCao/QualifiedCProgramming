@@ -12,6 +12,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open sliding_window_maximum_goal sliding_window_maximum_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 theorem aux_maxSlidingWindow_entail_wit_2_split_goal_2 : (forall (k_pre : Int) (n_pre : Int) (l : (List Int)) (out_l_2 : (List Int)) (out_idx : Int) (tail : Int) (head : Int) (i : Int) (q_l_2 : (List Int)) (PreH1 : (i < n_pre)) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : ((Zlength (l)) = n_pre)) (PreH6 : ((Zlength (q_l_2)) = n_pre)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n_pre - k_pre) + 1))) (PreH14 : ((i < k_pre) -> (out_idx = (0 : Int)))) (PreH15 : ((k_pre <= i) -> (out_idx = ((i - k_pre) + 1)))) (PreH16 : ((k_pre <= i) -> (head < tail))) (PreH17 : (SWMInputSafe l n_pre k_pre)) (PreH18 : (SWMOutputPrefixShape l k_pre out_idx out_l_2)) (PreH19 : (SWMOutputPrefix l k_pre out_idx out_l_2)) (PreH20 : (SWMQueueStorageSafe l q_l_2 head tail i)) (PreH21 : (SWMQueueState l q_l_2 head tail i k_pre)) (PreH22 : forall (pos_2 : Int) , (((head <= pos_2) ∧ (pos_2 < tail)) -> (((0 : Int) <= (Znth pos_2 q_l_2 (0 : Int))) ∧ ((Znth pos_2 q_l_2 (0 : Int)) < n_pre)))) ,
   (SWMQueueDropLoopState l q_l_2 head tail i k_pre)) := by
@@ -74,7 +75,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_1 : maxSlidingWindow_entail_wit_1 :
   right
   intro l n k hk hkn hn hl hb hu
   split_pure_spatial
-  · sep_apply (naive_C_Rules.IntArray.undef_full_split_to_undef_seg (&("q")) n 100000 (by omega))
+  · sep_apply (intArray.undef_full_split_to_undef_seg (&("q")) n 100000 (by omega))
     cancel
   · dump_pre_spatial
     rfl
@@ -146,7 +147,7 @@ private theorem forall_sublist_index {A : Type} (P : A → Prop) (d : A)
 
 theorem proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 : maxSlidingWindow_entail_wit_4_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_4_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have PreH17_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH17
   have PreH18_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH18
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -172,7 +173,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_5_split_goal_3 : maxSlidingWindow_entail_wit_5_split_goal_3 := by
   unfold maxSlidingWindow_entail_wit_5_split_goal_3
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have PreH17_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH17
   have PreH18_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH18
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -198,7 +199,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_5_split_goal_3 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_4 : maxSlidingWindow_entail_wit_7_split_goal_4 := by
   unfold maxSlidingWindow_entail_wit_7_split_goal_4
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have PreH17_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH17
   have PreH18_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH18
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -224,7 +225,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_4 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_3 : maxSlidingWindow_entail_wit_8_1_split_goal_3 := by
   unfold maxSlidingWindow_entail_wit_8_1_split_goal_3
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have PreH16_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH16
   have PreH17_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH17
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -250,7 +251,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_3 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_3 : maxSlidingWindow_entail_wit_8_2_split_goal_3 := by
   unfold maxSlidingWindow_entail_wit_8_2_split_goal_3
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have PreH17_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH17
   have PreH18_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH18
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -276,7 +277,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_3 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_4 : maxSlidingWindow_entail_wit_8_1_split_goal_4 := by
   unfold maxSlidingWindow_entail_wit_8_1_split_goal_4
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have PreH16_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH16
   have PreH17_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH17
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -302,7 +303,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_4 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_4 : maxSlidingWindow_entail_wit_8_2_split_goal_4 := by
   unfold maxSlidingWindow_entail_wit_8_2_split_goal_4
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have PreH17_indexed := (indexed_Forall ((LE.le (α := Int)) ((-10000))) l (0 : Int)).mp PreH17
   have PreH18_indexed := (indexed_Forall ((GE.ge (α := Int)) (10000)) l (0 : Int)).mp PreH18
   have hs : SWMQueueStorageSafe l q_l_2 head tail i := by
@@ -392,7 +393,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_2_split_goal_1 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_5_split_goal_1 : maxSlidingWindow_entail_wit_5_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_5_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply (forall_sublist_index _ 0 q_l_2 (head+1) tail (by omega) (by omega)).mpr
@@ -401,7 +402,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_5_split_goal_1 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_5_split_goal_2 : maxSlidingWindow_entail_wit_5_split_goal_2 := by
   unfold maxSlidingWindow_entail_wit_5_split_goal_2
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply (forall_sublist_index _ 0 q_l_2 (head+1) tail (by omega) (by omega)).mpr
@@ -410,7 +411,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_5_split_goal_2 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_6_1_split_goal_1 : maxSlidingWindow_entail_wit_6_1_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_6_1_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH21
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   rcases PreH20 with ⟨he, hi, hv, hc⟩
@@ -421,7 +422,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_6_1_split_goal_1 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_1 : maxSlidingWindow_entail_wit_6_2_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_6_2_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   intro hh
@@ -431,7 +432,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_1 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_2 : maxSlidingWindow_entail_wit_6_2_split_goal_2 := by
   unfold maxSlidingWindow_entail_wit_6_2_split_goal_2
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply after_drop_pending
@@ -439,7 +440,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_2 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_1 : maxSlidingWindow_entail_wit_7_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_7_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   intro hh
@@ -449,7 +450,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_1 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_2 : maxSlidingWindow_entail_wit_7_split_goal_2 := by
   unfold maxSlidingWindow_entail_wit_7_split_goal_2
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply (forall_sublist_index _ 0 q_l_2 head (tail-1) (by omega) (by omega)).mpr
@@ -458,7 +459,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_2 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_3 : maxSlidingWindow_entail_wit_7_split_goal_3 := by
   unfold maxSlidingWindow_entail_wit_7_split_goal_3
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply (forall_sublist_index _ 0 q_l_2 head (tail-1) (by omega) (by omega)).mpr
@@ -467,7 +468,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_7_split_goal_3 : maxSlidingWindow_e
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_1 : maxSlidingWindow_entail_wit_8_1_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_8_1_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH21
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   apply (forall_sublist_index _ 0 (replace_Znth tail i q_l_2) head (tail+1) (by omega) (by simpa only [Zlength_replace_Znth] using (show tail+1 ≤ Zlength q_l_2 by omega))).mpr
@@ -477,7 +478,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_1 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_2 : maxSlidingWindow_entail_wit_8_1_split_goal_2 := by
   unfold maxSlidingWindow_entail_wit_8_1_split_goal_2
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH21
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   apply (forall_sublist_index _ 0 (replace_Znth tail i q_l_2) head (tail+1) (by omega) (by simpa only [Zlength_replace_Znth] using (show tail+1 ≤ Zlength q_l_2 by omega))).mpr
@@ -487,7 +488,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_2 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_1 : maxSlidingWindow_entail_wit_8_2_split_goal_1 := by
   unfold maxSlidingWindow_entail_wit_8_2_split_goal_1
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply (forall_sublist_index _ 0 (replace_Znth tail i q_l_2) head (tail+1) (by omega) (by simpa only [Zlength_replace_Znth] using (show tail+1 ≤ Zlength q_l_2 by omega))).mpr
@@ -497,7 +498,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_1 : maxSlidingWindow
 
 theorem proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_2 : maxSlidingWindow_entail_wit_8_2_split_goal_2 := by
   unfold maxSlidingWindow_entail_wit_8_2_split_goal_2
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hlo := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH22
   have hhi := (forall_sublist_index _ 0 q_l_2 head tail (by omega) (by omega)).mp PreH23
   apply (forall_sublist_index _ 0 (replace_Znth tail i q_l_2) head (tail+1) (by omega) (by simpa only [Zlength_replace_Znth] using (show tail+1 ≤ Zlength q_l_2 by omega))).mpr
@@ -530,12 +531,12 @@ theorem proof_of_maxSlidingWindow_entail_wit_10_1_split_goal_2 : maxSlidingWindo
 theorem proof_of_maxSlidingWindow_entail_wit_4 : maxSlidingWindow_entail_wit_4 := by
   unfold maxSlidingWindow_entail_wit_4
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
     | assumption
     | omega
     | trivial
@@ -543,16 +544,16 @@ theorem proof_of_maxSlidingWindow_entail_wit_4 : maxSlidingWindow_entail_wit_4 :
 theorem proof_of_maxSlidingWindow_entail_wit_5 : maxSlidingWindow_entail_wit_5 := by
   unfold maxSlidingWindow_entail_wit_5
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_5_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_5_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_5_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_5_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_5_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_5_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_5_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_5_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_5_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_5_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_5_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_5_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
     | assumption
     | omega
     | trivial
@@ -560,12 +561,12 @@ theorem proof_of_maxSlidingWindow_entail_wit_5 : maxSlidingWindow_entail_wit_5 :
 theorem proof_of_maxSlidingWindow_entail_wit_6_1 : maxSlidingWindow_entail_wit_6_1 := by
   unfold maxSlidingWindow_entail_wit_6_1
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_6_1_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22))
-    | exact (proof_of_maxSlidingWindow_entail_wit_6_1_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_6_1_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22))
+    | exact (proof_of_maxSlidingWindow_entail_wit_6_1_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22)
     | assumption
     | omega
     | trivial
@@ -573,14 +574,14 @@ theorem proof_of_maxSlidingWindow_entail_wit_6_1 : maxSlidingWindow_entail_wit_6
 theorem proof_of_maxSlidingWindow_entail_wit_6_2 : maxSlidingWindow_entail_wit_6_2 := by
   unfold maxSlidingWindow_entail_wit_6_2
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_6_2_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
     | assumption
     | omega
     | trivial
@@ -588,18 +589,18 @@ theorem proof_of_maxSlidingWindow_entail_wit_6_2 : maxSlidingWindow_entail_wit_6
 theorem proof_of_maxSlidingWindow_entail_wit_7 : maxSlidingWindow_entail_wit_7 := by
   unfold maxSlidingWindow_entail_wit_7
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_4 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_4 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_7_split_goal_4 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_7_split_goal_4 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
     | assumption
     | omega
     | trivial
@@ -607,18 +608,18 @@ theorem proof_of_maxSlidingWindow_entail_wit_7 : maxSlidingWindow_entail_wit_7 :
 theorem proof_of_maxSlidingWindow_entail_wit_8_1 : maxSlidingWindow_entail_wit_8_1 := by
   unfold maxSlidingWindow_entail_wit_8_1
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_4 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_4 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_4 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_1_split_goal_4 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23)
     | assumption
     | omega
     | trivial
@@ -626,18 +627,18 @@ theorem proof_of_maxSlidingWindow_entail_wit_8_1 : maxSlidingWindow_entail_wit_8
 theorem proof_of_maxSlidingWindow_entail_wit_8_2 : maxSlidingWindow_entail_wit_8_2 := by
   unfold maxSlidingWindow_entail_wit_8_2
   right
-  intro l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_1 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_2 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_3 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
-    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_4 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
-    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_4 l n_pre k_pre out_l_2 out_idx tail head i q_l_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_1 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_2 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_3 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
+    | (solve | Goal_apply (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_4 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24))
+    | exact (proof_of_maxSlidingWindow_entail_wit_8_2_split_goal_4 l n_pre k_pre out_l_2 q_l_2 i head tail out_idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24)
     | assumption
     | omega
     | trivial
@@ -693,7 +694,7 @@ theorem proved_auto_solver_maxSlidingWindow_entail_wit_11 : maxSlidingWindow_ent
 theorem proof_of_maxSlidingWindow_entail_wit_12 : maxSlidingWindow_entail_wit_12 := by
   unfold maxSlidingWindow_entail_wit_12
   right
-  intro l n k out_l out_idx tail head i q hi hk hkn hn hl hq hi0 hin hh hht hti ho hon hok hko hnon hb hu hlen hp hs hqb hqu
+  intro l n k out_l q i head tail out_idx hi hk hkn hn hl hq hi0 hin hh hht hti ho hon hok hko hnon hb hu hlen hp hs hqb hqu
   have he : out_idx = n-k+1 := by
     have hv := hko (show k ≤ i by omega)
     omega
@@ -701,9 +702,9 @@ theorem proof_of_maxSlidingWindow_entail_wit_12 : maxSlidingWindow_entail_wit_12
     refine ⟨by omega, ?_⟩
     intro idx hidx
     exact hp idx (by omega)
-  sep_apply (naive_C_Rules.IntArray.full_to_undef_full (&("q")) n q)
-  sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("q")) n)
-  sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("q")) 0 n 100000 ⟨by omega, hn⟩)
+  sep_apply (intArray.full_to_undef_full (&("q")) n q)
+  sep_apply (intArray.undef_full_to_undef_seg (&("q")) n)
+  sep_apply (intArray.undef_seg_merge_to_undef_full (&("q")) 0 n 100000 ⟨by omega, hn⟩)
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero, he]
   split_pure_spatial
   · cancel

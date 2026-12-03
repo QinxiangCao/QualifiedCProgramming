@@ -6,240 +6,240 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x1_pre >= x2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 >= x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
   ((( &( "dy" ) )) # Int64  |->_)
   **  ((( &( "dx" ) )) # Int64  |->_)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ ((x1_pre - x2_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (x1_pre - x2_pre )) ”
+  “ ((x1 - x2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (x1 - x2 )) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x1_pre < x2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 < x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
   ((( &( "dy" ) )) # Int64  |->_)
   **  ((( &( "dx" ) )) # Int64  |->_)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ ((x2_pre - x1_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (x2_pre - x1_pre )) ”
+  “ ((x2 - x1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (x2 - x1 )) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre >= y2_pre)) (PreH2 : ((AbsDiff (x1_pre) (x2_pre)) = (AbsDiff (x1_pre) (x2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 >= y2)) (PreH2 : ((AbsDiff (x1) (x2)) = (AbsDiff (x1) (x2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
   **  ((( &( "dy" ) )) # Int64  |->_)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ ((y1_pre - y2_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (y1_pre - y2_pre )) ”
+  “ ((y1 - y2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (y1 - y2 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre < y2_pre)) (PreH2 : ((AbsDiff (x1_pre) (x2_pre)) = (AbsDiff (x1_pre) (x2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 < y2)) (PreH2 : ((AbsDiff (x1) (x2)) = (AbsDiff (x1) (x2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
   **  ((( &( "dy" ) )) # Int64  |->_)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ ((y2_pre - y1_pre ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (y2_pre - y1_pre )) ”
+  “ ((y2 - y1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (y2 - y1 )) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ (((AbsDiff (x1_pre) (x2_pre)) <> (INT64_MIN)) \/ (x_pre <> (-1))) ”
-  &&  “ (x_pre <> 0) ”
+  “ (((AbsDiff (x1) (x2)) <> (INT64_MIN)) \/ (x <> (-1))) ”
+  &&  “ (x <> 0) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH2 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH2 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ (((AbsDiff (y1_pre) (y2_pre)) <> (INT64_MIN)) \/ (y_pre <> (-1))) ”
-  &&  “ (y_pre <> 0) ”
+  “ (((AbsDiff (y1) (y2)) <> (INT64_MIN)) \/ (y <> (-1))) ”
+  &&  “ (y <> 0) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH2 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH2 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) <> 0)) (PreH2 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (x1) (x2)) % ( x ) ) <> 0)) (PreH2 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) <> 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) <> 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ ((((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
+  “ ((((AbsDiff (y1) (y2)) ÷ y ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ (((AbsDiff (y1_pre) (y2_pre)) <> (INT64_MIN)) \/ (y_pre <> (-1))) ”
-  &&  “ (y_pre <> 0) ”
+  “ (((AbsDiff (y1) (y2)) <> (INT64_MIN)) \/ (y <> (-1))) ”
+  &&  “ (y <> 0) ”
 .
 
 Definition solver_safety_wit_13 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
+  “ ((((AbsDiff (x1) (x2)) ÷ x ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_14 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
-  “ (((AbsDiff (x1_pre) (x2_pre)) <> (INT64_MIN)) \/ (x_pre <> (-1))) ”
-  &&  “ (x_pre <> 0) ”
+  “ (((AbsDiff (x1) (x2)) <> (INT64_MIN)) \/ (x <> (-1))) ”
+  &&  “ (x <> 0) ”
 .
 
 Definition solver_safety_wit_15 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_16 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
-  **  ((( &( "y2" ) )) # Int64  |-> y2_pre)
-  **  ((( &( "y1" ) )) # Int64  |-> y1_pre)
-  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "x2" ) )) # Int64  |-> x2_pre)
-  **  ((( &( "x1" ) )) # Int64  |-> x1_pre)
-  **  ((( &( "x" ) )) # Int64  |-> x_pre)
-  **  ((( &( "y" ) )) # Int64  |-> y_pre)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
+  **  ((( &( "y2" ) )) # Int64  |-> y2)
+  **  ((( &( "y1" ) )) # Int64  |-> y1)
+  **  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
+  **  ((( &( "x2" ) )) # Int64  |-> x2)
+  **  ((( &( "x1" ) )) # Int64  |-> x1)
+  **  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "y" ) )) # Int64  |-> y)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -247,238 +247,218 @@ forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (Pr
 
 Definition solver_entail_wit_1_1 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x1_pre >= x2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |->_)
-  **  ((( &( "dx" ) )) # Int64  |-> (x1_pre - x2_pre ))
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 >= x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((( &( "dx" ) )) # Int64  |-> (x1 - x2 ))
 |--
-  “ ((AbsDiff (x1_pre) (x2_pre)) = (AbsDiff (x1_pre) (x2_pre))) ”
-  &&  “ ((-100000) <= x1_pre) ”
-  &&  “ (x1_pre <= 100000) ”
-  &&  “ ((-100000) <= y1_pre) ”
-  &&  “ (y1_pre <= 100000) ”
-  &&  “ ((-100000) <= x2_pre) ”
-  &&  “ (x2_pre <= 100000) ”
-  &&  “ ((-100000) <= y2_pre) ”
-  &&  “ (y2_pre <= 100000) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "dy" ) )) # Int64  |->_)
+  “ ((AbsDiff (x1) (x2)) = (AbsDiff (x1) (x2))) ”
+  &&  “ ((-100000) <= x1) ”
+  &&  “ (x1 <= 100000) ”
+  &&  “ ((-100000) <= y1) ”
+  &&  “ (y1 <= 100000) ”
+  &&  “ ((-100000) <= x2) ”
+  &&  “ (x2 <= 100000) ”
+  &&  “ ((-100000) <= y2) ”
+  &&  “ (y2 <= 100000) ”
+  &&  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x1_pre >= x2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |->_)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 >= x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  TT && emp 
 |--
-  EX (x: Z),
-  “ ((x1_pre - x2_pre ) = (AbsDiff (x1_pre) (x2_pre))) ”
-  &&  “ ((-100000) <= x1_pre) ”
-  &&  “ (x1_pre <= 100000) ”
-  &&  “ ((-100000) <= y1_pre) ”
-  &&  “ (y1_pre <= 100000) ”
-  &&  “ ((-100000) <= x2_pre) ”
-  &&  “ (x2_pre <= 100000) ”
-  &&  “ ((-100000) <= y2_pre) ”
-  &&  “ (y2_pre <= 100000) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  ((( &( "dy" ) )) # Int64  |-> x)
+  “ ((x1 - x2 ) = (AbsDiff (x1) (x2))) ”
+  &&  emp
 ).
+
+Definition solver_entail_wit_1_1_split_goal_1 :=
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 >= x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((x1 - x2 ) = (AbsDiff (x1) (x2)))
+.
 
 Definition solver_entail_wit_1_2 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x1_pre < x2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |->_)
-  **  ((( &( "dx" ) )) # Int64  |-> (x2_pre - x1_pre ))
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 < x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((( &( "dx" ) )) # Int64  |-> (x2 - x1 ))
 |--
-  “ ((AbsDiff (x1_pre) (x2_pre)) = (AbsDiff (x1_pre) (x2_pre))) ”
-  &&  “ ((-100000) <= x1_pre) ”
-  &&  “ (x1_pre <= 100000) ”
-  &&  “ ((-100000) <= y1_pre) ”
-  &&  “ (y1_pre <= 100000) ”
-  &&  “ ((-100000) <= x2_pre) ”
-  &&  “ (x2_pre <= 100000) ”
-  &&  “ ((-100000) <= y2_pre) ”
-  &&  “ (y2_pre <= 100000) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1_pre) (x2_pre)))
-  **  ((( &( "dy" ) )) # Int64  |->_)
+  “ ((AbsDiff (x1) (x2)) = (AbsDiff (x1) (x2))) ”
+  &&  “ ((-100000) <= x1) ”
+  &&  “ (x1 <= 100000) ”
+  &&  “ ((-100000) <= y1) ”
+  &&  “ (y1 <= 100000) ”
+  &&  “ ((-100000) <= x2) ”
+  &&  “ (x2 <= 100000) ”
+  &&  “ ((-100000) <= y2) ”
+  &&  “ (y2 <= 100000) ”
+  &&  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  ((( &( "dx" ) )) # Int64  |-> (AbsDiff (x1) (x2)))
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (x1_pre < x2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |->_)
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 < x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  TT && emp 
 |--
-  EX (x: Z),
-  “ ((x2_pre - x1_pre ) = (AbsDiff (x1_pre) (x2_pre))) ”
-  &&  “ ((-100000) <= x1_pre) ”
-  &&  “ (x1_pre <= 100000) ”
-  &&  “ ((-100000) <= y1_pre) ”
-  &&  “ (y1_pre <= 100000) ”
-  &&  “ ((-100000) <= x2_pre) ”
-  &&  “ (x2_pre <= 100000) ”
-  &&  “ ((-100000) <= y2_pre) ”
-  &&  “ (y2_pre <= 100000) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  ((( &( "dy" ) )) # Int64  |-> x)
+  “ ((x2 - x1 ) = (AbsDiff (x1) (x2))) ”
+  &&  emp
 ).
+
+Definition solver_entail_wit_1_2_split_goal_1 :=
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (x1 < x2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((x2 - x1 ) = (AbsDiff (x1) (x2)))
+.
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre >= y2_pre)) (PreH2 : ((AbsDiff (x1_pre) (x2_pre)) = (AbsDiff (x1_pre) (x2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (y1_pre - y2_pre ))
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 >= y2)) (PreH2 : ((AbsDiff (x1) (x2)) = (AbsDiff (x1) (x2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (y1 - y2 ))
 |--
-  “ ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre))) ”
-  &&  “ ((-100000) <= x1_pre) ”
-  &&  “ (x1_pre <= 100000) ”
-  &&  “ ((-100000) <= y1_pre) ”
-  &&  “ (y1_pre <= 100000) ”
-  &&  “ ((-100000) <= x2_pre) ”
-  &&  “ (x2_pre <= 100000) ”
-  &&  “ ((-100000) <= y2_pre) ”
-  &&  “ (y2_pre <= 100000) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
+  “ ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2))) ”
+  &&  “ ((-100000) <= x1) ”
+  &&  “ (x1 <= 100000) ”
+  &&  “ ((-100000) <= y1) ”
+  &&  “ (y1 <= 100000) ”
+  &&  “ ((-100000) <= x2) ”
+  &&  “ (x2 <= 100000) ”
+  &&  “ ((-100000) <= y2) ”
+  &&  “ (y2 <= 100000) ”
+  &&  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre >= y2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 >= y2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
   TT && emp 
 |--
-  “ ((y1_pre - y2_pre ) = (AbsDiff (y1_pre) (y2_pre))) ”
+  “ ((y1 - y2 ) = (AbsDiff (y1) (y2))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre >= y2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((y1_pre - y2_pre ) = (AbsDiff (y1_pre) (y2_pre)))
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 >= y2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((y1 - y2 ) = (AbsDiff (y1) (y2)))
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre < y2_pre)) (PreH2 : ((AbsDiff (x1_pre) (x2_pre)) = (AbsDiff (x1_pre) (x2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  ((( &( "dy" ) )) # Int64  |-> (y2_pre - y1_pre ))
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 < y2)) (PreH2 : ((AbsDiff (x1) (x2)) = (AbsDiff (x1) (x2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  ((( &( "dy" ) )) # Int64  |-> (y2 - y1 ))
 |--
-  “ ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre))) ”
-  &&  “ ((-100000) <= x1_pre) ”
-  &&  “ (x1_pre <= 100000) ”
-  &&  “ ((-100000) <= y1_pre) ”
-  &&  “ (y1_pre <= 100000) ”
-  &&  “ ((-100000) <= x2_pre) ”
-  &&  “ (x2_pre <= 100000) ”
-  &&  “ ((-100000) <= y2_pre) ”
-  &&  “ (y2_pre <= 100000) ”
-  &&  “ (1 <= x_pre) ”
-  &&  “ (x_pre <= 100000) ”
-  &&  “ (1 <= y_pre) ”
-  &&  “ (y_pre <= 100000) ”
-  &&  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1_pre) (y2_pre)))
+  “ ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2))) ”
+  &&  “ ((-100000) <= x1) ”
+  &&  “ (x1 <= 100000) ”
+  &&  “ ((-100000) <= y1) ”
+  &&  “ (y1 <= 100000) ”
+  &&  “ ((-100000) <= x2) ”
+  &&  “ (x2 <= 100000) ”
+  &&  “ ((-100000) <= y2) ”
+  &&  “ (y2 <= 100000) ”
+  &&  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  ((( &( "dy" ) )) # Int64  |-> (AbsDiff (y1) (y2)))
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre < y2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 < y2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
   TT && emp 
 |--
-  “ ((y2_pre - y1_pre ) = (AbsDiff (y1_pre) (y2_pre))) ”
+  “ ((y2 - y1 ) = (AbsDiff (y1) (y2))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (y1_pre < y2_pre)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  ((y2_pre - y1_pre ) = (AbsDiff (y1_pre) (y2_pre)))
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (y1 < y2)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  ((y2 - y1 ) = (AbsDiff (y1) (y2)))
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) % ( 2 ) ) <> (((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH3 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH4 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH5 : ((-100000) <= x1_pre)) (PreH6 : (x1_pre <= 100000)) (PreH7 : ((-100000) <= y1_pre)) (PreH8 : (y1_pre <= 100000)) (PreH9 : ((-100000) <= x2_pre)) (PreH10 : (x2_pre <= 100000)) (PreH11 : ((-100000) <= y2_pre)) (PreH12 : (y2_pre <= 100000)) (PreH13 : (1 <= x_pre)) (PreH14 : (x_pre <= 100000)) (PreH15 : (1 <= y_pre)) (PreH16 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((((AbsDiff (x1) (x2)) ÷ x ) % ( 2 ) ) <> (((AbsDiff (y1) (y2)) ÷ y ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH3 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH4 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH5 : ((-100000) <= x1)) (PreH6 : (x1 <= 100000)) (PreH7 : ((-100000) <= y1)) (PreH8 : (y1 <= 100000)) (PreH9 : ((-100000) <= x2)) (PreH10 : (x2 <= 100000)) (PreH11 : ((-100000) <= y2)) (PreH12 : (y2 <= 100000)) (PreH13 : (1 <= x)) (PreH14 : (x <= 100000)) (PreH15 : (1 <= y)) (PreH16 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 ) ”
+  “ (Spec x1 y1 x2 y2 x y 0 ) ”
   &&  emp
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) % ( 2 ) ) <> (((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH3 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((((AbsDiff (x1) (x2)) ÷ x ) % ( 2 ) ) <> (((AbsDiff (y1) (y2)) ÷ y ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH3 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 ) ”
+  “ (Spec x1 y1 x2 y2 x y 0 ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) % ( 2 ) ) <> (((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH3 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 )
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((((AbsDiff (x1) (x2)) ÷ x ) % ( 2 ) ) <> (((AbsDiff (y1) (y2)) ÷ y ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH3 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  (Spec x1 y1 x2 y2 x y 0 )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) % ( 2 ) ) = (((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH3 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH4 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH5 : ((-100000) <= x1_pre)) (PreH6 : (x1_pre <= 100000)) (PreH7 : ((-100000) <= y1_pre)) (PreH8 : (y1_pre <= 100000)) (PreH9 : ((-100000) <= x2_pre)) (PreH10 : (x2_pre <= 100000)) (PreH11 : ((-100000) <= y2_pre)) (PreH12 : (y2_pre <= 100000)) (PreH13 : (1 <= x_pre)) (PreH14 : (x_pre <= 100000)) (PreH15 : (1 <= y_pre)) (PreH16 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((((AbsDiff (x1) (x2)) ÷ x ) % ( 2 ) ) = (((AbsDiff (y1) (y2)) ÷ y ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH3 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH4 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH5 : ((-100000) <= x1)) (PreH6 : (x1 <= 100000)) (PreH7 : ((-100000) <= y1)) (PreH8 : (y1 <= 100000)) (PreH9 : ((-100000) <= x2)) (PreH10 : (x2 <= 100000)) (PreH11 : ((-100000) <= y2)) (PreH12 : (y2 <= 100000)) (PreH13 : (1 <= x)) (PreH14 : (x <= 100000)) (PreH15 : (1 <= y)) (PreH16 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 1 ) ”
+  “ (Spec x1 y1 x2 y2 x y 1 ) ”
   &&  emp
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) % ( 2 ) ) = (((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH3 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((((AbsDiff (x1) (x2)) ÷ x ) % ( 2 ) ) = (((AbsDiff (y1) (y2)) ÷ y ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH3 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 1 ) ”
+  “ (Spec x1 y1 x2 y2 x y 1 ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : ((((AbsDiff (x1_pre) (x2_pre)) ÷ x_pre ) % ( 2 ) ) = (((AbsDiff (y1_pre) (y2_pre)) ÷ y_pre ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) = 0)) (PreH3 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
-  (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 1 )
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : ((((AbsDiff (x1) (x2)) ÷ x ) % ( 2 ) ) = (((AbsDiff (y1) (y2)) ÷ y ) % ( 2 ) ))) (PreH2 : (((AbsDiff (y1) (y2)) % ( y ) ) = 0)) (PreH3 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
+  (Spec x1 y1 x2 y2 x y 1 )
 .
 
 Definition solver_return_wit_3 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) <> 0)) (PreH2 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (x1) (x2)) % ( x ) ) <> 0)) (PreH2 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 ) ”
+  “ (Spec x1 y1 x2 y2 x y 0 ) ”
   &&  emp
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) <> 0)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (x1) (x2)) % ( x ) ) <> 0)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 ) ”
+  “ (Spec x1 y1 x2 y2 x y 0 ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_3_split_goal_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) <> 0)) (PreH2 : ((-100000) <= x1_pre)) (PreH3 : (x1_pre <= 100000)) (PreH4 : ((-100000) <= y1_pre)) (PreH5 : (y1_pre <= 100000)) (PreH6 : ((-100000) <= x2_pre)) (PreH7 : (x2_pre <= 100000)) (PreH8 : ((-100000) <= y2_pre)) (PreH9 : (y2_pre <= 100000)) (PreH10 : (1 <= x_pre)) (PreH11 : (x_pre <= 100000)) (PreH12 : (1 <= y_pre)) (PreH13 : (y_pre <= 100000)),
-  (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 )
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (x1) (x2)) % ( x ) ) <> 0)) (PreH2 : ((-100000) <= x1)) (PreH3 : (x1 <= 100000)) (PreH4 : ((-100000) <= y1)) (PreH5 : (y1 <= 100000)) (PreH6 : ((-100000) <= x2)) (PreH7 : (x2 <= 100000)) (PreH8 : ((-100000) <= y2)) (PreH9 : (y2 <= 100000)) (PreH10 : (1 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (1 <= y)) (PreH13 : (y <= 100000)),
+  (Spec x1 y1 x2 y2 x y 0 )
 .
 
 Definition solver_return_wit_4 :=
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) <> 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((AbsDiff (y1_pre) (y2_pre)) = (AbsDiff (y1_pre) (y2_pre)))) (PreH4 : ((-100000) <= x1_pre)) (PreH5 : (x1_pre <= 100000)) (PreH6 : ((-100000) <= y1_pre)) (PreH7 : (y1_pre <= 100000)) (PreH8 : ((-100000) <= x2_pre)) (PreH9 : (x2_pre <= 100000)) (PreH10 : ((-100000) <= y2_pre)) (PreH11 : (y2_pre <= 100000)) (PreH12 : (1 <= x_pre)) (PreH13 : (x_pre <= 100000)) (PreH14 : (1 <= y_pre)) (PreH15 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) <> 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((AbsDiff (y1) (y2)) = (AbsDiff (y1) (y2)))) (PreH4 : ((-100000) <= x1)) (PreH5 : (x1 <= 100000)) (PreH6 : ((-100000) <= y1)) (PreH7 : (y1 <= 100000)) (PreH8 : ((-100000) <= x2)) (PreH9 : (x2 <= 100000)) (PreH10 : ((-100000) <= y2)) (PreH11 : (y2 <= 100000)) (PreH12 : (1 <= x)) (PreH13 : (x <= 100000)) (PreH14 : (1 <= y)) (PreH15 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 ) ”
+  “ (Spec x1 y1 x2 y2 x y 0 ) ”
   &&  emp
 ) \/
 (
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) <> 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) <> 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
   TT && emp 
 |--
-  “ (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 ) ”
+  “ (Spec x1 y1 x2 y2 x y 0 ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_4_split_goal_1 :=
-forall (x1_pre: Z) (y1_pre: Z) (x2_pre: Z) (y2_pre: Z) (x_pre: Z) (y_pre: Z) (PreH1 : (((AbsDiff (y1_pre) (y2_pre)) % ( y_pre ) ) <> 0)) (PreH2 : (((AbsDiff (x1_pre) (x2_pre)) % ( x_pre ) ) = 0)) (PreH3 : ((-100000) <= x1_pre)) (PreH4 : (x1_pre <= 100000)) (PreH5 : ((-100000) <= y1_pre)) (PreH6 : (y1_pre <= 100000)) (PreH7 : ((-100000) <= x2_pre)) (PreH8 : (x2_pre <= 100000)) (PreH9 : ((-100000) <= y2_pre)) (PreH10 : (y2_pre <= 100000)) (PreH11 : (1 <= x_pre)) (PreH12 : (x_pre <= 100000)) (PreH13 : (1 <= y_pre)) (PreH14 : (y_pre <= 100000)),
-  (Spec x1_pre y1_pre x2_pre y2_pre x_pre y_pre 0 )
+forall (x1: Z) (y1: Z) (x2: Z) (y2: Z) (x: Z) (y: Z)  (PreH1 : (((AbsDiff (y1) (y2)) % ( y ) ) <> 0)) (PreH2 : (((AbsDiff (x1) (x2)) % ( x ) ) = 0)) (PreH3 : ((-100000) <= x1)) (PreH4 : (x1 <= 100000)) (PreH5 : ((-100000) <= y1)) (PreH6 : (y1 <= 100000)) (PreH7 : ((-100000) <= x2)) (PreH8 : (x2 <= 100000)) (PreH9 : ((-100000) <= y2)) (PreH10 : (y2 <= 100000)) (PreH11 : (1 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (1 <= y)) (PreH14 : (y <= 100000)),
+  (Spec x1 y1 x2 y2 x y 0 )
 .
 
 Module Type VC_Correct.

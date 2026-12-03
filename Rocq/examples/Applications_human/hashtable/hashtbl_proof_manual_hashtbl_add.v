@@ -77,38 +77,35 @@ Proof.
     (b' b (retval % 211) retval_2).
   split_pure_spatial.
   - unfold NBUCK.
-    cancel (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> retval_2).
-    cancel (&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
-    cancel
+    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> retval_2).
+    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+    cbv delta [addr]; sepcon_right_assoc; cancel
       (PtrArray.full bucks_ph 211
         (replace_Znth (retval % 211) retval_2 lh)).
     simpl dll.
     Exists 0.
     unfold NULL.
     split_pure_spatial.
-    + cancel (&(retval_2 # "blist" ->ₛ "down") # Ptr |-> 0).
-      cancel (&(retval_2 # "blist" ->ₛ "up") # Ptr |-> 0).
+    + cbv delta [addr]; sepcon_right_assoc; cancel (&(retval_2 # "blist" ->ₛ "down") # Ptr |-> 0).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(retval_2 # "blist" ->ₛ "up") # Ptr |-> 0).
       sep_apply_r_atomic Hsll_update.
-      normalize; repeat cancel.
-      sep_apply_r_atomic
-        (store_map_name_insert__add_final m_node k retval_2 Hnode_none).
-      cancel (store_map store_name m_node).
-      sep_apply_r_atomic (ptr_string_name retval_2 key_pre k).
-      cancel (&(retval_2 # "blist" ->ₛ "key") # Ptr |-> key_pre).
-      cancel (store_string key_pre k).
-      sep_apply_r_atomic
-        (store_map_uint_insert__add_final m2
-          &(retval_2 # "blist" ->ₛ "val") val_pre).
-      normalize; repeat cancel.
-      cancel (&(retval_2 # "blist" ->ₛ "val") # UInt |-> val_pre).
-      cancel (store_map store_uint m2).
-      try rewrite dll_nil_equiv.
-      normalize.
-      repeat cancel.
-      all: try (dump_pre_spatial; auto).
-      unfold derivable1.
-      intros model Hstore.
-      exact Hstore.
+      normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+      pose proof (store_map_name_insert__add_final m_node k retval_2 Hnode_none) as Hmap_normalized.
+      cbv delta [addr] in Hmap_normalized.
+      cbv delta [addr].
+      sep_apply_r_atomic Hmap_normalized.
+      clear Hmap_normalized.
+      cbv delta [addr]; sepcon_right_assoc; cancel (@store_map (list Z) Z store_name m_node).
+      sep_apply_r_atomic (ptr_string_name retval_2 key k).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(retval_2 # "blist" ->ₛ "key") # Ptr |-> key).
+      cbv delta [addr]; sepcon_right_assoc; cancel (store_string key k).
+      pose proof (store_map_uint_insert__add_final m2
+          &(retval_2 # "blist" ->ₛ "val") val) as Hmap_normalized.
+      cbv delta [addr] in Hmap_normalized.
+      cbv delta [addr].
+      sep_apply_r_atomic Hmap_normalized.
+      clear Hmap_normalized.
+      normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel.
     + split_pures.
       all: dump_pre_spatial.
       all: try exact PreH2.
@@ -172,41 +169,38 @@ Proof.
     (b' b (retval % 211) retval_2).
   split_pure_spatial.
   - unfold NBUCK.
-    cancel (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> retval_2).
-    cancel (&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
-    cancel
+    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> retval_2).
+    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+    cbv delta [addr]; sepcon_right_assoc; cancel
       (PtrArray.full bucks_ph 211
         (replace_Znth (retval % 211) retval_2 lh)).
     simpl dll.
     Exists top_ph top_down.
     unfold NULL.
     split_pure_spatial.
-    + cancel (&(retval_2 # "blist" ->ₛ "down") # Ptr |-> top_ph).
-      cancel (&(retval_2 # "blist" ->ₛ "up") # Ptr |-> 0).
-      cancel (&(top_ph # "blist" ->ₛ "down") # Ptr |-> top_down).
-      cancel (&(top_ph # "blist" ->ₛ "up") # Ptr |-> retval_2).
-      cancel (dll top_down top_ph l_tail).
+    + cbv delta [addr]; sepcon_right_assoc; cancel (&(retval_2 # "blist" ->ₛ "down") # Ptr |-> top_ph).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(retval_2 # "blist" ->ₛ "up") # Ptr |-> 0).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(top_ph # "blist" ->ₛ "down") # Ptr |-> top_down).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(top_ph # "blist" ->ₛ "up") # Ptr |-> retval_2).
+      cbv delta [addr]; sepcon_right_assoc; cancel (dll top_down top_ph l_tail).
       sep_apply_r_atomic Hsll_update.
-      normalize; repeat cancel.
-      sep_apply_r_atomic
-        (store_map_name_insert__add_final m_node k retval_2 Hnode_none).
-      cancel (store_map store_name m_node).
-      sep_apply_r_atomic (ptr_string_name retval_2 key_pre k).
-      cancel (&(retval_2 # "blist" ->ₛ "key") # Ptr |-> key_pre).
-      cancel (store_string key_pre k).
-      sep_apply_r_atomic
-        (store_map_uint_insert__add_final m2
-          &(retval_2 # "blist" ->ₛ "val") val_pre).
-      normalize; repeat cancel.
-      cancel (&(retval_2 # "blist" ->ₛ "val") # UInt |-> val_pre).
-      cancel (store_map store_uint m2).
-      try rewrite dll_nil_equiv.
-      normalize.
-      repeat cancel.
-      all: try (dump_pre_spatial; auto).
-      unfold derivable1.
-      intros model Hstore.
-      exact Hstore.
+      normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+      pose proof (store_map_name_insert__add_final m_node k retval_2 Hnode_none) as Hmap_normalized.
+      cbv delta [addr] in Hmap_normalized.
+      cbv delta [addr].
+      sep_apply_r_atomic Hmap_normalized.
+      clear Hmap_normalized.
+      cbv delta [addr]; sepcon_right_assoc; cancel (@store_map (list Z) Z store_name m_node).
+      sep_apply_r_atomic (ptr_string_name retval_2 key k).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(retval_2 # "blist" ->ₛ "key") # Ptr |-> key).
+      cbv delta [addr]; sepcon_right_assoc; cancel (store_string key k).
+      pose proof (store_map_uint_insert__add_final m2
+          &(retval_2 # "blist" ->ₛ "val") val) as Hmap_normalized.
+      cbv delta [addr] in Hmap_normalized.
+      cbv delta [addr].
+      sep_apply_r_atomic Hmap_normalized.
+      clear Hmap_normalized.
+      normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel.
     + split_pures.
       all: dump_pre_spatial.
       all: try exact PreH2.
@@ -225,14 +219,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_hash_skeleton.
   Intros m_node l lh top_ph bucks_ph b.
-  Exists top_ph bucks_ph lh b l m_node.
+  Exists m_node top_ph bucks_ph l lh b.
   split_pure_spatial.
-  - cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
-    cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
-    cancel (dll top_ph 0 l).
-    cancel (PtrArray.full bucks_ph 211 lh).
-    cancel (store_map store_sll b).
-    cancel (store_map store_name m_node).
+  - cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
+    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+    cbv delta [addr]; sepcon_right_assoc; cancel (dll top_ph 0 l).
+    cbv delta [addr]; sepcon_right_assoc; cancel (PtrArray.full bucks_ph 211 lh).
+    cbv delta [addr]; sepcon_right_assoc; cancel (store_map store_sll b).
+    cbv delta [addr]; sepcon_right_assoc; cancel (@store_map (list Z) Z store_name m_node).
   - split_pures.
     all: dump_pre_spatial; assumption.
 Qed.
@@ -249,10 +243,10 @@ Proof.
     subst head.
     Exists top_down l_tail.
     split_pure_spatial.
-    + cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
-      cancel (&(top_ph # "blist" ->ₛ "down") # Ptr |-> top_down).
-      cancel (&(top_ph # "blist" ->ₛ "up") # Ptr |-> 0).
-      cancel (dll top_down top_ph l_tail).
+    + cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(top_ph # "blist" ->ₛ "down") # Ptr |-> top_down).
+      cbv delta [addr]; sepcon_right_assoc; cancel (&(top_ph # "blist" ->ₛ "up") # Ptr |-> 0).
+      cbv delta [addr]; sepcon_right_assoc; cancel (dll top_down top_ph l_tail).
     + dump_pre_spatial.
       reflexivity.
 Qed.

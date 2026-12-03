@@ -1,0 +1,9 @@
+import SimpleC.EE.QCP_demos_tutorial.swap_simple4_strategy_proof
+
+namespace SimpleC.EE.QCP_demos_tutorial.swap_simple4_strategy_goal_check
+
+def swap_simple4_Strategy_Correctness : SimpleC.EE.QCP_demos_tutorial.swap_simple4_strategy_goal.swap_simple4_Strategy_Correct where
+  swap_simple4_strategy0_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple4_strategy_proof.swap_simple4_strategy0_correctness
+  swap_simple4_strategy1_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple4_strategy_proof.swap_simple4_strategy1_correctness
+
+end SimpleC.EE.QCP_demos_tutorial.swap_simple4_strategy_goal_check

@@ -28,8 +28,8 @@ Proof.
     unfold store_dll.
     Exists h pt.
     cancel.
-    cancel (&( node_pre # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
-    cancel (&( node_pre # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
+    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
+    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
 Qed.
 
 Lemma proof_of_LOS_ListEmpty_return_wit_1 : LOS_ListEmpty_return_wit_1.
@@ -78,7 +78,7 @@ Proof.
     -
     simpl.
     Intros z.
-    prop_apply (dup_store_ptr (&(node_pre # "LOS_DL_LIST" ->ₛ "pstPrev")) node_pre pt).
+    prop_apply (dup_store_ptr (&(node # "LOS_DL_LIST" ->ₛ "pstPrev")) node pt).
     LLM_pre_process ltac:(int_auto).
 Qed.
 
@@ -89,8 +89,8 @@ Proof.
     unfold store_dll.
     Exists h pt.
     cancel.
-    cancel (&( node_pre # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
-    cancel (&( node_pre # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
+    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
+    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
 Qed.
 
 Lemma proof_of_LOS_ListEmpty_return_wit_2 : LOS_ListEmpty_return_wit_2.

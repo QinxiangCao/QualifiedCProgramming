@@ -14,18 +14,12 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  assumption.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -35,13 +29,13 @@ Proof.
   assert (Hwant_i : 1 <= Znth i wants_data 0 <= 100).
   { apply PreH7. lia. }
   assert (Hturn :
-    (Znth i wants_data 0 + m_pre - 1) ÷ m_pre =
-    CandyTurns m_pre (Znth i wants_data 0)).
+    (Znth i wants_data 0 + m - 1) ÷ m =
+    CandyTurns m (Znth i wants_data 0)).
   { unfold CandyTurns.
     apply Z.quot_div_nonneg; lia. }
   apply (last_max_prefix_update_ge__prefix_updates
-    m_pre wants_data i best answer
-    ((Znth i wants_data 0 + m_pre - 1) ÷ m_pre)); try assumption; lia.
+    m wants_data i best answer
+    ((Znth i wants_data 0 + m - 1) ÷ m)); try assumption; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
@@ -57,18 +51,18 @@ Proof.
   assert (Hwant_i : 1 <= Znth i wants_data 0 <= 100).
   { apply PreH7. lia. }
   assert (Hturn :
-    (Znth i wants_data 0 + m_pre - 1) ÷ m_pre =
-    CandyTurns m_pre (Znth i wants_data 0)).
+    (Znth i wants_data 0 + m - 1) ÷ m =
+    CandyTurns m (Znth i wants_data 0)).
   { unfold CandyTurns.
     apply Z.quot_div_nonneg; lia. }
   assert (Hturn_nonneg :
-    0 <= (Znth i wants_data 0 + m_pre - 1) ÷ m_pre).
+    0 <= (Znth i wants_data 0 + m - 1) ÷ m).
   { rewrite Hturn.
     unfold CandyTurns.
     apply Z.div_pos; lia. }
   apply (last_max_prefix_update_lt__prefix_updates
-    m_pre wants_data i best answer
-    ((Znth i wants_data 0 + m_pre - 1) ÷ m_pre)); try assumption; lia.
+    m wants_data i best answer
+    ((Znth i wants_data 0 + m - 1) ÷ m)); try assumption; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

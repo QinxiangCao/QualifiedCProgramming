@@ -57,7 +57,7 @@ Definition mixed_ptr_array_strategy103 :=
     ).
 
 Definition mixed_ptr_array_strategy1 :=
-  forall (i : Z) (n : Z) (p : Z) (l : (@list (@option Z))),
+  forall (i : Z) (n : Z) (p : Z) (l : (@list (@option Z))) `((@Inhabited (@option Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -69,9 +69,9 @@ Definition mixed_ptr_array_strategy1 :=
     emp **
     ((PtrArray.mixed_missing_i p i 0 n l))
     ) ** (
-    ALL (v : Z) (v1 : Z) (__default_app1_Z : (@option Z)),
+    ALL (v : Z) (v1 : Z),
       TT &&
-      (“ ((Znth i l __default_app1_Z) = (@Some Z v1)) ”) &&
+      (“ ((Znth i l inhabitant) = (@Some Z v1)) ”) &&
       (“ (v = v1) ”) &&
       emp -*
       TT &&
@@ -135,7 +135,7 @@ Definition mixed_ptr_array_strategy6 :=
       ).
 
 Definition mixed_ptr_array_strategy7 :=
-  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list (@option Z))),
+  forall (i : Z) (y : Z) (x : Z) (p : Z) (l : (@list (@option Z))) `((@Inhabited (@option Z))),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
@@ -147,9 +147,9 @@ Definition mixed_ptr_array_strategy7 :=
     emp **
     ((PtrArray.mixed_missing_i p i x y l))
     ) ** (
-    ALL (v : Z) (v1 : Z) (__default_app1_Z : (@option Z)),
+    ALL (v : Z) (v1 : Z),
       TT &&
-      (“ ((@Some Z v1) = (Znth (i - x) l __default_app1_Z)) ”) &&
+      (“ ((@Some Z v1) = (Znth (i - x) l inhabitant)) ”) &&
       (“ (v = v1) ”) &&
       emp -*
       TT &&
@@ -239,12 +239,29 @@ Definition mixed_ptr_array_strategy13 :=
     ((poly_undef_store FET_ptr (p + (i * sizeof(PTR)))))
     ).
 
+Definition mixed_ptr_array_strategy104 :=
+  forall (p : Z) (l : (@list (@option Z))) (n : Z),
+    TT &&
+    emp **
+    ((PtrArray.mixed_full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((PtrArray.undef_full p n))
+    ).
+
 Definition mixed_ptr_array_strategy2 :=
-  forall (v : Z) (l : (@list (@option Z))) (i : Z) (__default_app1_Z : (@option Z)) (n : Z) (p : Z),
+  forall (v : Z) (l : (@list (@option Z))) (i : Z) (n : Z) (p : Z) `((@Inhabited (@option Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
-    (“ ((@Some Z v) = (Znth i l __default_app1_Z)) ”) &&
+    (“ ((@Some Z v) = (Znth i l inhabitant)) ”) &&
     emp **
     ((PtrArray.mixed_missing_i p i 0 n l)) **
     ((poly_store FET_ptr (p + (i * sizeof(PTR))) v))
@@ -261,11 +278,11 @@ Definition mixed_ptr_array_strategy2 :=
     ).
 
 Definition mixed_ptr_array_strategy11 :=
-  forall (v : Z) (l : (@list (@option Z))) (x : Z) (i : Z) (__default_app1_Z : (@option Z)) (y : Z) (p : Z),
+  forall (v : Z) (l : (@list (@option Z))) (x : Z) (i : Z) (y : Z) (p : Z) `((@Inhabited (@option Z))),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
-    (“ ((@Some Z v) = (Znth (i - x) l __default_app1_Z)) ”) &&
+    (“ ((@Some Z v) = (Znth (i - x) l inhabitant)) ”) &&
     emp **
     ((PtrArray.mixed_missing_i p i x y l)) **
     ((poly_store FET_ptr (p + (i * sizeof(PTR))) v))
@@ -395,6 +412,7 @@ Module Type mixed_ptr_array_Strategy_Correct.
   Axiom mixed_ptr_array_strategy9_correctness : mixed_ptr_array_strategy9.
   Axiom mixed_ptr_array_strategy10_correctness : mixed_ptr_array_strategy10.
   Axiom mixed_ptr_array_strategy13_correctness : mixed_ptr_array_strategy13.
+  Axiom mixed_ptr_array_strategy104_correctness : mixed_ptr_array_strategy104.
   Axiom mixed_ptr_array_strategy2_correctness : mixed_ptr_array_strategy2.
   Axiom mixed_ptr_array_strategy11_correctness : mixed_ptr_array_strategy11.
   Axiom mixed_ptr_array_strategy3_correctness : mixed_ptr_array_strategy3.

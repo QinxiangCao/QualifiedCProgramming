@@ -3,7 +3,8 @@
 QCP's command-line executable is `symexec`. It reads annotated C files and can
 generate Rocq/Coq proof artifacts, Lean proof artifacts, or both.
 
-Use the binary for your platform:
+First [download, verify, and extract the QCP 2.2.0 binaries](binaries.md);
+GitHub no longer includes them starting with 2.2.0. Use the binary for your platform:
 
 | Platform | Binary |
 | --- | --- |

@@ -54,8 +54,8 @@ Proof.
   sep_apply undef_store_ptr_align.
   sep_apply undef_store_ptr_align.
   sep_apply undef_store_uint_align4.
-  sep_apply undef_store_ptr_align.
   sep_apply store_align4_to_store_align.
+  sep_apply undef_store_ptr_align.
   sep_apply (store_align_merge (sizeof(PTR)) (sizeof(PTR))).
   sep_apply (store_align_merge ((sizeof(PTR) + sizeof(PTR))) (sizeof(PTR))).
   sep_apply (store_align_merge (((sizeof(PTR) + sizeof(PTR)) + sizeof(PTR))) (sizeof(PTR))).

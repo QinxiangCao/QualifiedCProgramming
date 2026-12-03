@@ -6,82 +6,82 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   ((( &( "cy" ) )) # Int  |->_)
   **  ((( &( "cx" ) )) # Int  |-> 0)
   **  ((( &( "y" ) )) # Int  |-> (-1))
-  **  (IntArray.full a_pre n_pre input )
+  **  (IntArray.full a n input )
   **  ((( &( "x" ) )) # Int  |-> (Znth 0 input 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   ((( &( "cx" ) )) # Int  |->_)
   **  ((( &( "y" ) )) # Int  |-> (-1))
-  **  (IntArray.full a_pre n_pre input )
+  **  (IntArray.full a n input )
   **  ((( &( "x" ) )) # Int  |-> (Znth 0 input 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   ((( &( "y" ) )) # Int  |->_)
-  **  (IntArray.full a_pre n_pre input )
+  **  (IntArray.full a n input )
   **  ((( &( "x" ) )) # Int  |-> (Znth 0 input 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   ((( &( "y" ) )) # Int  |->_)
-  **  (IntArray.full a_pre n_pre input )
+  **  (IntArray.full a n input )
   **  ((( &( "x" ) )) # Int  |-> (Znth 0 input 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   ((( &( "x" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "cy" ) )) # Int  |-> 0)
   **  ((( &( "cx" ) )) # Int  |-> 0)
   **  ((( &( "y" ) )) # Int  |-> (-1))
-  **  (IntArray.full a_pre n_pre input )
+  **  (IntArray.full a n input )
   **  ((( &( "x" ) )) # Int  |-> (Znth 0 input 0))
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -89,92 +89,92 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (inpu
 
 Definition solver_safety_wit_7 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cx + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cx + 1 )) ”
 ) \/
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cx + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cx + 1 )) ”
 ).
 
 Definition solver_safety_wit_7_split_goal_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cx + 1 ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_7_split_goal_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((INT_MIN) <= (cx + 1 )) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) <> x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) <> x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) <> x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) <> x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -182,202 +182,202 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i
 
 Definition solver_safety_wit_10 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cy + 1 )) ”
 ) \/
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cy + 1 )) ”
 ).
 
 Definition solver_safety_wit_10_split_goal_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy + 1 ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_10_split_goal_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((INT_MIN) <= (cy + 1 )) ”
 .
 
 Definition solver_safety_wit_11 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cy + 1 )) ”
 ) \/
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cy + 1 )) ”
 ).
 
 Definition solver_safety_wit_11_split_goal_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy + 1 ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_11_split_goal_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((INT_MIN) <= (cy + 1 )) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_13 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> (cx + 1 ))
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_14 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> (cy + 1 ))
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_15 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "cy" ) )) # Int  |-> (cy + 1 ))
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> (Znth i input 0))
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_16 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH8 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH8 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -385,72 +385,72 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i
 
 Definition solver_safety_wit_17 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy <> 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy <> 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cx - cy ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cx - cy )) ”
 ) \/
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy <> 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy <> 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cx - cy ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cx - cy )) ”
 ).
 
 Definition solver_safety_wit_17_split_goal_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy <> 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy <> 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cx - cy ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_17_split_goal_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy <> 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy <> 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((INT_MIN) <= (cx - cy )) ”
 .
 
 Definition solver_safety_wit_18 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy <> 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy <> 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -458,72 +458,72 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i
 
 Definition solver_safety_wit_19 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy - cx ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cy - cx )) ”
 ) \/
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy - cx ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cy - cx )) ”
 ).
 
 Definition solver_safety_wit_19_split_goal_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((cy - cx ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_19_split_goal_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((INT_MIN) <= (cy - cx )) ”
 .
 
 Definition solver_safety_wit_20 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) <= 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cy" ) )) # Int  |-> cy)
   **  ((( &( "cx" ) )) # Int  |-> cx)
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -531,57 +531,57 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i
 
 Definition solver_entail_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx_2: Z), (((0 <= idx_2) /\ (idx_2 < (Zlength (input)))) -> ((1 <= (Znth idx_2 input 0)) /\ ((Znth idx_2 input 0) <= 100000)))),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ (0 <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input 0 (Znth 0 input 0) (-1) 0 0 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx_2: Z), (((0 <= idx_2) /\ (idx_2 < (Zlength (input)))) -> ((1 <= (Znth idx_2 input 0)) /\ ((Znth idx_2 input 0) <= 100000)))),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   TT && emp 
 |--
   “ (PaintScanState input 0 (Znth 0 input 0) (-1) 0 0 ) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx_2: Z), (((0 <= idx_2) /\ (idx_2 < (Zlength (input)))) -> ((1 <= (Znth idx_2 input 0)) /\ ((Znth idx_2 input 0) <= 100000)))),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
   (PaintScanState input 0 (Znth 0 input 0) (-1) 0 0 )
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx_2: Z), (((0 <= idx_2) /\ (idx_2 < (Zlength (input)))) -> ((1 <= (Znth idx_2 input 0)) /\ ((Znth idx_2 input 0) <= 100000)))),
-  forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+  forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input (i + 1 ) x y (cx + 1 ) cy ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (PaintScanState input (i + 1 ) x y (cx + 1 ) cy ) ”
@@ -589,28 +589,28 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
   (PaintScanState input (i + 1 ) x y (cx + 1 ) cy )
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input (i + 1 ) x (Znth i input 0) cx (cy + 1 ) ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (PaintScanState input (i + 1 ) x (Znth i input 0) cx (cy + 1 ) ) ”
@@ -618,28 +618,28 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
   (PaintScanState input (i + 1 ) x (Znth i input 0) cx (cy + 1 ) )
 .
 
 Definition solver_entail_wit_2_3 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input (i + 1 ) x (Znth i input 0) cx (cy + 1 ) ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (PaintScanState input (i + 1 ) x y cx (cy + 1 ) ) ”
@@ -647,22 +647,22 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_entail_wit_2_3_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   (PaintScanState input (i + 1 ) x y cx (cy + 1 ) )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy = 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy = 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (Spec input 1 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy = 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy = 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (Spec input 1 ) ”
@@ -670,22 +670,22 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (cy = 0)) (PreH2 : (i >= n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (2 <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (cy = 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy )),
   (Spec input 1 )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cy - cx ) > 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cy - cx ) > 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (Spec input 0 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cy - cx ) > 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cy - cx ) > 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (Spec input 0 ) ”
@@ -693,22 +693,22 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cy - cx ) > 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cy - cx ) > 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   (Spec input 0 )
 .
 
 Definition solver_return_wit_3 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cy - cx ) <= 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cy - cx ) <= 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (Spec input 1 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cy - cx ) <= 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cy - cx ) <= 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (Spec input 1 ) ”
@@ -716,22 +716,22 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_return_wit_3_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cy - cx ) <= 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cy - cx ) <= 1)) (PreH2 : ((cx - cy ) <= 1)) (PreH3 : (cy <> 0)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   (Spec input 1 )
 .
 
 Definition solver_return_wit_4 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) > 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) > 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (Spec input 0 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) > 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) > 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (Spec input 0 ) ”
@@ -739,22 +739,22 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_return_wit_4_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((cx - cy ) > 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((cx - cy ) > 1)) (PreH2 : (cy <> 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
   (Spec input 0 )
 .
 
 Definition solver_return_wit_5 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (Spec input 0 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   TT && emp 
 |--
   “ (Spec input 0 ) ”
@@ -762,101 +762,101 @@ forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1
 ).
 
 Definition solver_return_wit_5_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+forall (input: (@list Z)) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) <> y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
   (Spec input 0 )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (2 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 100)) (PreH4 : forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (2 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 100)) (PreH4 : forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= (Zlength (input))) ”
-  &&  “ ((Zlength (input)) <= 100) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < (Zlength (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
-  &&  (((a_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 input 0))
-  **  (IntArray.missing_i a_pre 0 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= ((@Zlength Z) (input))) ”
+  &&  “ (((@Zlength Z) (input)) <= 100) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  (((a + (0 * sizeof(INT)))) # Int  |-> (Znth 0 input 0))
+  **  (IntArray.missing_i a 0 0 n input )
+  **  (IntArray.undef_seg a n 100 )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (2 <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH8 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH8 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
-  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input i x y cx cy ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
+  **  (IntArray.missing_i a i 0 n input )
+  **  (IntArray.undef_seg a n 100 )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y <> (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y <> (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (y <> (-1)) ”
   &&  “ ((Znth i input 0) <> x) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  &&  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input i x y cx cy ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
+  **  (IntArray.missing_i a i 0 n input )
+  **  (IntArray.undef_seg a n 100 )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n_pre)) (PreH4 : (n_pre = (Zlength (input)))) (PreH5 : (2 <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : (y = (-1))) (PreH2 : ((Znth i input 0) <> x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ (y = (-1)) ”
   &&  “ ((Znth i input 0) <> x) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  &&  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input i x y cx cy ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
+  **  (IntArray.missing_i a i 0 n input )
+  **  (IntArray.undef_seg a n 100 )
 .
 
 Definition solver_partial_solve_wit_5 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (x: Z) (y: Z) (cx: Z) (cy: Z) (i: Z) (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n_pre)) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (2 <= n_pre)) (PreH7 : (n_pre <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (cy: Z) (cx: Z) (y: Z) (x: Z)  (PreH1 : ((Znth i input 0) = y)) (PreH2 : (y <> (-1))) (PreH3 : ((Znth i input 0) <> x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 100 )
 |--
   “ ((Znth i input 0) = y) ”
   &&  “ (y <> (-1)) ”
   &&  “ ((Znth i input 0) <> x) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (2 <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
+  &&  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ forall (idx: Z), (((0 <= idx) /\ (idx < n_pre)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
+  &&  “ (i <= n) ”
+  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < n)) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
   &&  “ (PaintScanState input i x y cx cy ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 100 )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
+  **  (IntArray.missing_i a i 0 n input )
+  **  (IntArray.undef_seg a n 100 )
 .
 
 Module Type VC_Correct.

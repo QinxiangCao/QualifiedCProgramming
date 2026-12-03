@@ -28,20 +28,20 @@ Proof.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
-  assert (Hland0: Z.land 0 d0_pre = 0) by reflexivity.
-  assert (Hland1: Z.land 0 d1_pre = 0) by reflexivity.
-  assert (Hlow: unsigned_last_nbits (rpre0 + Z.land 0 d0_pre) 32 = rpre0).
+  assert (Hland0: Z.land 0 d0 = 0) by reflexivity.
+  assert (Hland1: Z.land 0 d1 = 0) by reflexivity.
+  assert (Hlow: unsigned_last_nbits (rpre0 + Z.land 0 d0) 32 = rpre0).
   { rewrite Hland0, Z.add_0_r.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
-  assert (Hhi_inner: unsigned_last_nbits (rpre1 + Z.land 0 d1_pre) 32 = rpre1).
+  assert (Hhi_inner: unsigned_last_nbits (rpre1 + Z.land 0 d1) 32 = rpre1).
   { rewrite Hland1, Z.add_0_r.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
   assert (Hhi: unsigned_last_nbits
-                 (unsigned_last_nbits (rpre1 + Z.land 0 d1_pre) 32 + 0) 32 = rpre1).
+                 (unsigned_last_nbits (rpre1 + Z.land 0 d1) 32 + 0) 32 = rpre1).
   { rewrite Hhi_inner, Z.add_0_r.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
@@ -58,21 +58,21 @@ Proof.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
-  assert (Hland0: Z.land 0 d0_pre = 0) by reflexivity.
-  assert (Hland1: Z.land 0 d1_pre = 0) by reflexivity.
-  assert (Hlow: unsigned_last_nbits (rpre0 + Z.land 0 d0_pre) 32 = rpre0).
+  assert (Hland0: Z.land 0 d0 = 0) by reflexivity.
+  assert (Hland1: Z.land 0 d1 = 0) by reflexivity.
+  assert (Hlow: unsigned_last_nbits (rpre0 + Z.land 0 d0) 32 = rpre0).
   { rewrite Hland0, Z.add_0_r.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
-  assert (Hhi_inner: unsigned_last_nbits (rpre1 + Z.land 0 d1_pre) 32 =
+  assert (Hhi_inner: unsigned_last_nbits (rpre1 + Z.land 0 d1) 32 =
                      rpre1).
   { rewrite Hland1, Z.add_0_r.
     apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
   assert (Hhi: unsigned_last_nbits
-                 (unsigned_last_nbits (rpre1 + Z.land 0 d1_pre) 32 + 0) 32 =
+                 (unsigned_last_nbits (rpre1 + Z.land 0 d1) 32 + 0) 32 =
                rpre1).
   { rewrite Hhi_inner, Z.add_0_r.
     apply unsigned_last_nbits_eq.
@@ -87,7 +87,7 @@ Lemma proof_of_gmp_udiv_qr_3by2_entail_wit_8_7_split_goal_3 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst m.
-  pose proof (unsigned_Lastnbits_range (rpre0 + Z.land 0 d0_pre) 32 ltac:(lia))
+  pose proof (unsigned_Lastnbits_range (rpre0 + Z.land 0 d0) 32 ltac:(lia))
     as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -100,7 +100,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst m.
   pose proof (unsigned_Lastnbits_range
-    (unsigned_last_nbits (rpre1 + Z.land 0 d1_pre) 32 + 0) 32 ltac:(lia))
+    (unsigned_last_nbits (rpre1 + Z.land 0 d1) 32 + 0) 32 ltac:(lia))
     as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -113,7 +113,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst m.
   pose proof (unsigned_Lastnbits_range
-    (unsigned_last_nbits (rpre1 + Z.land 0 d1_pre) 32 + 0) 32 ltac:(lia))
+    (unsigned_last_nbits (rpre1 + Z.land 0 d1) 32 + 0) 32 ltac:(lia))
     as Hrange.
   lia.
 Qed.
@@ -134,7 +134,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
   subst m.
-  replace (Z.land 0 d0_pre) with 0 in PreH1 by reflexivity.
+  replace (Z.land 0 d0) with 0 in PreH1 by reflexivity.
   rewrite Z.add_0_r in PreH1.
   rewrite unsigned_last_nbits_eq in PreH1 by
     (change (2 ^ 32) with 4294967296; lia).
@@ -149,48 +149,48 @@ Proof.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
-  assert (Hland0: Z.land 4294967295 d0_pre = d0_pre).
+  assert (Hland0: Z.land 4294967295 d0 = d0).
   { rewrite Z.land_comm.
     change 4294967295 with (Z.ones 32).
     rewrite Z.land_ones by abstract lia.
     rewrite Z.mod_small by abstract lia.
     reflexivity. }
-  assert (Hland1: Z.land 4294967295 d1_pre = d1_pre).
+  assert (Hland1: Z.land 4294967295 d1 = d1).
   { rewrite Z.land_comm.
     change 4294967295 with (Z.ones 32).
     rewrite Z.land_ones by abstract lia.
     rewrite Z.mod_small by abstract lia.
     reflexivity. }
-  assert (Hlow_lt: rpre0 + d0_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (rpre0 + d0_pre) 4294967296) as [Hlt | Hge]; [exact Hlt |].
+  assert (Hlow_lt: rpre0 + d0 < 4294967296).
+  { destruct (Z_lt_ge_dec (rpre0 + d0) 4294967296) as [Hlt | Hge]; [exact Hlt |].
     rewrite Hland0 in PreH1.
-    assert (Hbig: unsigned_last_nbits (rpre0 + d0_pre) 32 =
-                  rpre0 + d0_pre - 4294967296).
+    assert (Hbig: unsigned_last_nbits (rpre0 + d0) 32 =
+                  rpre0 + d0 - 4294967296).
     { apply unsigned_last_nbits_overflow_32. lia. }
     rewrite Hbig in PreH1.
     lia. }
-  assert (Hlow: unsigned_last_nbits (rpre0 + Z.land 4294967295 d0_pre) 32 =
-                rpre0 + d0_pre).
+  assert (Hlow: unsigned_last_nbits (rpre0 + Z.land 4294967295 d0) 32 =
+                rpre0 + d0).
   { rewrite Hland0. apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296. lia. }
-  assert (Hhi_ge: 4294967296 <= rpre1 + d1_pre) by nia.
+  assert (Hhi_ge: 4294967296 <= rpre1 + d1) by nia.
   assert (Hhi: unsigned_last_nbits
-                 (unsigned_last_nbits (rpre1 + Z.land 4294967295 d1_pre) 32 + 0) 32 =
-               rpre1 + d1_pre - 4294967296).
+                 (unsigned_last_nbits (rpre1 + Z.land 4294967295 d1) 32 + 0) 32 =
+               rpre1 + d1 - 4294967296).
   { rewrite Hland1, Z.add_0_r.
-    assert (Hinner_range: 4294967296 <= rpre1 + d1_pre < 2 * 4294967296) by abstract lia.
-    rewrite (unsigned_last_nbits_overflow_32 (rpre1 + d1_pre) Hinner_range).
-    assert (Houter_range: 0 <= rpre1 + d1_pre - 4294967296 < 4294967296) by abstract lia.
-    rewrite (unsigned_last_nbits_eq (rpre1 + d1_pre - 4294967296) 32)
+    assert (Hinner_range: 4294967296 <= rpre1 + d1 < 2 * 4294967296) by abstract lia.
+    rewrite (unsigned_last_nbits_overflow_32 (rpre1 + d1) Hinner_range).
+    assert (Houter_range: 0 <= rpre1 + d1 - 4294967296 < 4294967296) by abstract lia.
+    rewrite (unsigned_last_nbits_eq (rpre1 + d1 - 4294967296) 32)
       by (change (2 ^ 32) with 4294967296; exact Houter_range).
     reflexivity. }
   assert (Hq_eq: unsigned_last_nbits (qpre + 4294967295) 32 = qpre - 1).
   { rewrite unsigned_last_nbits_overflow_32 by nia. ring. }
   rewrite Hq_eq, Hhi, Hlow.
-  replace ((qpre - 1) * (d1_pre * 4294967296 + d0_pre) +
-           (rpre1 + d1_pre - 4294967296) * 4294967296 +
-           (rpre0 + d0_pre))
-    with (qpre * (d1_pre * 4294967296 + d0_pre) +
+  replace ((qpre - 1) * (d1 * 4294967296 + d0) +
+           (rpre1 + d1 - 4294967296) * 4294967296 +
+           (rpre0 + d0))
+    with (qpre * (d1 * 4294967296 + d0) +
           rpre1 * 4294967296 + rpre0 - 4294967296 ^ 2) by abstract ring.
   rewrite <- PreH29.
   ring.
@@ -204,46 +204,46 @@ Proof.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
   change (4294967296 ÷ 2) with 2147483648 in *.
-  assert (Hland0: Z.land 4294967295 d0_pre = d0_pre).
+  assert (Hland0: Z.land 4294967295 d0 = d0).
   { rewrite Z.land_comm.
     change 4294967295 with (Z.ones 32).
     rewrite Z.land_ones by abstract lia.
     rewrite Z.mod_small by abstract lia.
     reflexivity. }
-  assert (Hland1: Z.land 4294967295 d1_pre = d1_pre).
+  assert (Hland1: Z.land 4294967295 d1 = d1).
   { rewrite Z.land_comm.
     change 4294967295 with (Z.ones 32).
     rewrite Z.land_ones by abstract lia.
     rewrite Z.mod_small by abstract lia.
     reflexivity. }
-  assert (Hlow_lt: rpre0 + d0_pre < 4294967296).
-  { destruct (Z_lt_ge_dec (rpre0 + d0_pre) 4294967296) as [Hlt | Hge];
+  assert (Hlow_lt: rpre0 + d0 < 4294967296).
+  { destruct (Z_lt_ge_dec (rpre0 + d0) 4294967296) as [Hlt | Hge];
       [exact Hlt |].
     rewrite Hland0 in PreH1.
-    assert (Hbig: unsigned_last_nbits (rpre0 + d0_pre) 32 =
-                  rpre0 + d0_pre - 4294967296).
+    assert (Hbig: unsigned_last_nbits (rpre0 + d0) 32 =
+                  rpre0 + d0 - 4294967296).
     { apply unsigned_last_nbits_overflow_32. lia. }
     rewrite Hbig in PreH1.
     lia. }
   assert (Hlow: unsigned_last_nbits
-                 (rpre0 + Z.land 4294967295 d0_pre) 32 =
-               rpre0 + d0_pre).
+                 (rpre0 + Z.land 4294967295 d0) 32 =
+               rpre0 + d0).
   { rewrite Hland0. apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296. lia. }
-  assert (Hhi_ge: 4294967296 <= rpre1 + d1_pre) by nia.
+  assert (Hhi_ge: 4294967296 <= rpre1 + d1) by nia.
   assert (Hhi: unsigned_last_nbits
                  (unsigned_last_nbits
-                    (rpre1 + Z.land 4294967295 d1_pre) 32 + 0) 32 =
-               rpre1 + d1_pre - 4294967296).
+                    (rpre1 + Z.land 4294967295 d1) 32 + 0) 32 =
+               rpre1 + d1 - 4294967296).
   { rewrite Hland1, Z.add_0_r.
     assert (Hinner_range:
-      4294967296 <= rpre1 + d1_pre < 2 * 4294967296) by abstract lia.
+      4294967296 <= rpre1 + d1 < 2 * 4294967296) by abstract lia.
     rewrite (unsigned_last_nbits_overflow_32
-      (rpre1 + d1_pre) Hinner_range).
+      (rpre1 + d1) Hinner_range).
     assert (Houter_range:
-      0 <= rpre1 + d1_pre - 4294967296 < 4294967296) by abstract lia.
+      0 <= rpre1 + d1 - 4294967296 < 4294967296) by abstract lia.
     rewrite (unsigned_last_nbits_eq
-      (rpre1 + d1_pre - 4294967296) 32)
+      (rpre1 + d1 - 4294967296) 32)
       by (change (2 ^ 32) with 4294967296; exact Houter_range).
     reflexivity. }
   rewrite Hhi, Hlow.
@@ -255,7 +255,7 @@ Lemma proof_of_gmp_udiv_qr_3by2_entail_wit_8_9_split_goal_3 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst m.
-  pose proof (unsigned_Lastnbits_range (rpre0 + Z.land UINT_MAX d0_pre) 32 ltac:(lia))
+  pose proof (unsigned_Lastnbits_range (rpre0 + Z.land UINT_MAX d0) 32 ltac:(lia))
     as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -268,7 +268,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst m.
   pose proof (unsigned_Lastnbits_range
-    (unsigned_last_nbits (rpre1 + Z.land UINT_MAX d1_pre) 32 + 0) 32 ltac:(lia))
+    (unsigned_last_nbits (rpre1 + Z.land UINT_MAX d1) 32 + 0) 32 ltac:(lia))
     as Hrange.
   change UINT_MAX with 4294967295.
   change (2 ^ 32) with 4294967296 in Hrange.
@@ -281,7 +281,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst m.
   pose proof (unsigned_Lastnbits_range
-    (unsigned_last_nbits (rpre1 + Z.land UINT_MAX d1_pre) 32 + 0) 32 ltac:(lia))
+    (unsigned_last_nbits (rpre1 + Z.land UINT_MAX d1) 32 + 0) 32 ltac:(lia))
     as Hrange.
   lia.
 Qed.

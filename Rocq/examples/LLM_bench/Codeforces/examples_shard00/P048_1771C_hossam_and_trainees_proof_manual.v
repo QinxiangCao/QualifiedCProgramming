@@ -132,11 +132,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eapply PreH3; eauto.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -144,7 +144,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -157,7 +156,7 @@ Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (prime_prefix_table2_capacity__sieve_construction
-    i prime_data_2 composite_data_2 PreH14).
+    i prime_data composite_data PreH14).
   lia.
 Qed.
 
@@ -168,11 +167,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_4 : solver_entail_wit_2_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  eapply PreH7; eauto.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
@@ -180,7 +179,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
@@ -208,17 +206,12 @@ Proof.
   apply prime_mark_table2_finish__sieve_marking_exits with (next := j); auto; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_1_split_goal_2 : solver_entail_wit_4_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5; lia.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1.
@@ -231,7 +224,7 @@ Lemma proof_of_solver_entail_wit_4_2_split_goal_2 : solver_entail_wit_4_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (prime_prefix_table2_capacity__sieve_construction
-    i prime_data_2 composite_data_2 PreH14).
+    i prime_data composite_data PreH14).
   lia.
 Qed.
 
@@ -271,7 +264,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply prime_prefix_table2_complete__sieve_marking_exits with composite_data_2.
+  apply prime_prefix_table2_complete__sieve_marking_exits with composite_data.
   replace i with 31624 in * by lia.
   assumption.
 Qed.
@@ -281,11 +274,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_4 : solver_entail_wit_5_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6; lia.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
@@ -293,7 +286,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
@@ -323,11 +315,11 @@ Proof.
   - apply (proj1 (PreH5 i ltac:(lia))).
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_4 : solver_entail_wit_6_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5. exact H.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
@@ -335,7 +327,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_split_goal_1 : solver_entail_wit_7_split_goal_1.
@@ -377,11 +368,13 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_split_goal_5 : solver_entail_wit_7_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. exact H.
-Qed.
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
@@ -390,7 +383,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_7_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_8_split_goal_1 : solver_entail_wit_8_split_goal_1.
@@ -417,9 +409,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (factor_divide_state2_reduce__factor_scan_divide
-      a prime_data_2 i j x factor_data_2 PreH21
+      a prime_data i j x factor_data PreH21
       (complete_prime_table_mod_zero_divides__factor_scan_divide
-        prime_data_2 j x PreH19 ltac:(lia) PreH1))
+        prime_data j x PreH19 ltac:(lia) PreH1))
     as Hreduced.
   unfold FactorDivideState2 in Hreduced.
   destruct Hreduced as
@@ -437,9 +429,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (factor_divide_state2_reduce__factor_scan_divide
-      a prime_data_2 i j x factor_data_2 PreH21
+      a prime_data i j x factor_data PreH21
       (complete_prime_table_mod_zero_divides__factor_scan_divide
-        prime_data_2 j x PreH19 ltac:(lia) PreH1))
+        prime_data j x PreH19 ltac:(lia) PreH1))
     as Hreduced.
   unfold FactorDivideState2 in Hreduced.
   destruct Hreduced as
@@ -464,7 +456,7 @@ Proof.
   assert (Ha : Forall (fun y => 1 <= y <= 1000000000) a).
   { apply pointwise_bounds_Forall__factor_scan_advance. exact PreH5. }
   assert (Hnext :
-      FactorScanState2 a prime_data_2 i (j + 1) x factor_data_2).
+      FactorScanState2 a prime_data i (j + 1) x factor_data).
   { eapply factor_divide2_to_scan2_next__factor_scan_advance; eauto. }
   eapply factor_scan2_capacity_next__factor_scan_advance; eauto.
 Qed.
@@ -482,11 +474,11 @@ Proof.
   eapply factor_divide2_to_scan2_next__factor_scan_advance; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_9_1_split_goal_4 : solver_entail_wit_9_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5. assumption.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1.
 Proof.
@@ -494,7 +486,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_9_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_9_2_split_goal_1 : solver_entail_wit_9_2_split_goal_1.
@@ -503,7 +494,7 @@ Proof.
   assert (Ha : Forall (fun y => 1 <= y <= 1000000000) a).
   { apply pointwise_bounds_Forall__factor_scan_advance. exact PreH7. }
   assert (Hnext :
-      FactorScanState2 a prime_data_2 i (j + 1) x factor_data_2).
+      FactorScanState2 a prime_data i (j + 1) x factor_data).
   { eapply factor_scan2_to_scan2_next__factor_scan_advance; eauto; lia. }
   eapply factor_scan2_capacity_next__factor_scan_advance; eauto.
 Qed.
@@ -555,18 +546,15 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_1_split_goal_3 : solver_entail_wit_10_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_10_1 : solver_entail_wit_10_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_10_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_10_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_10_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_2_split_goal_1 : solver_entail_wit_10_2_split_goal_1.
@@ -575,7 +563,7 @@ Proof.
   eapply factor_scan2_residual_complete__factor_item_finish.
   - exact PreH23.
   - eapply (residual_prime_square_cutoff__factor_item_finish
-              prime_data_2 j x).
+              prime_data j x).
     + exact PreH21.
     + destruct PreH23 as
         (done & picked & Hfactors & Hbag & Hindex & Htested & Hrem_bounds &
@@ -596,18 +584,15 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_2_split_goal_3 : solver_entail_wit_10_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_10_2 : solver_entail_wit_10_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_10_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_10_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_10_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_3_split_goal_1 : solver_entail_wit_10_3_split_goal_1.
@@ -618,17 +603,12 @@ Proof.
   - lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_3_split_goal_2 : solver_entail_wit_10_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. exact H.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_10_3 : solver_entail_wit_10_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_10_3_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_10_3_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_4_split_goal_1 : solver_entail_wit_10_4_split_goal_1.
@@ -639,17 +619,12 @@ Proof.
   - lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_10_4_split_goal_2 : solver_entail_wit_10_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. exact H.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_10_4 : solver_entail_wit_10_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_10_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_10_4_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_split_goal_1 : solver_entail_wit_11_split_goal_1.
@@ -662,7 +637,7 @@ Lemma proof_of_solver_entail_wit_11_split_goal_2 : solver_entail_wit_11_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   eapply prime_factor_bag_prefix_permutation__duplicate_init_result; eauto.
-  replace n_pre with i by lia.
+  replace n with i by lia.
   exact PreH19.
 Qed.
 
@@ -677,11 +652,11 @@ Lemma proof_of_solver_entail_wit_12_split_goal_1 : solver_entail_wit_12_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   eapply (prime_factor_duplicate_spec__duplicate_init_result
-            a sorted_2 count ok).
+            a sorted count ok).
   - exact PreH13.
   - rewrite <- PreH2. exact PreH15.
   - apply (duplicate_scan_loop_exit__duplicate_init_result
-             sorted_2 count i ok).
+             sorted count i ok).
     + lia.
     + exact PreH16.
 Qed.
@@ -690,7 +665,7 @@ Lemma proof_of_solver_entail_wit_12_split_goal_2 : solver_entail_wit_12_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (duplicate_scan_loop_exit__duplicate_init_result
-           sorted_2 count i ok).
+           sorted count i ok).
   - lia.
   - exact PreH16.
 Qed.
@@ -738,8 +713,6 @@ Proof.
   replace (&( "primes" ) + 0 * sizeof (INT))
     with (&( "primes" )) by lia.
   replace (4000 - 0) with 4000 by lia.
-  sep_apply_l_atomic (UCharArray.full_to_undef_full
-                        (&( "composite" )) 31624 composite_data).
   cancel.
 Qed.
 

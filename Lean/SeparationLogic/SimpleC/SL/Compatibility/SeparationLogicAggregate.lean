@@ -37,9 +37,9 @@ abbrev store_2byte (self : AggregateRules) := DerivedPredSig.store_2byte self.En
 abbrev store_4byte (self : AggregateRules) := DerivedPredSig.store_4byte self.Endian self
 abbrev store_8byte (self : AggregateRules) := DerivedPredSig.store_8byte self.Endian self
 abbrev store_16byte (self : AggregateRules) := DerivedPredSig.store_16byte self.Endian self
-abbrev store_char (self : AggregateRules) := DerivedPredSig.store_char self.Arch self
+abbrev store_char (self : AggregateRules) := DerivedPredSig.store_char self.Arch self.Endian self
 abbrev undef_store_char (self : AggregateRules) := DerivedPredSig.undef_store_char self.Arch self
-abbrev store_uchar (self : AggregateRules) := DerivedPredSig.store_uchar self.Arch self
+abbrev store_uchar (self : AggregateRules) := DerivedPredSig.store_uchar self.Arch self.Endian self
 abbrev store_bool (self : AggregateRules) := DerivedPredSig.store_bool self.Arch self
 abbrev undef_store_bool (self : AggregateRules) := DerivedPredSig.undef_store_bool self.Arch self
 abbrev undef_store_uchar (self : AggregateRules) := DerivedPredSig.undef_store_uchar self.Arch self
@@ -151,17 +151,13 @@ abbrev vec1 (_self : AggregateRules) := DerivedPredSig.vec1
 abbrev vec2 (_self : AggregateRules) := DerivedPredSig.vec2
 abbrev vec4 (_self : AggregateRules) := DerivedPredSig.vec4
 abbrev vec8 (_self : AggregateRules) := DerivedPredSig.vec8
-abbrev ptr_size_32_or_64 (self : AggregateRules) := DerivedPredSig.ptr_size_32_or_64 self.Arch
 abbrev ptr_size_pos (self : AggregateRules) := DerivedPredSig.ptr_size_pos self.Arch
 abbrev ptr_align_pos (self : AggregateRules) := DerivedPredSig.ptr_align_pos self.Arch
-abbrev ptr_aligned_aligned_4 (self : AggregateRules) :=
-  DerivedPredSig.ptr_aligned_aligned_4 self.Arch
-abbrev addr_max_unsigned_ge_7 (self : AggregateRules) :=
-  DerivedPredSig.addr_max_unsigned_ge_7 self.Arch
-abbrev ptr_size_fits_addr (self : AggregateRules) :=
-  DerivedPredSig.ptr_size_fits_addr self.Arch
-abbrev int_max_fits_addr (self : AggregateRules) :=
-  DerivedPredSig.int_max_fits_addr self.Arch
+abbrev ptr_align_power_two (self : AggregateRules) := DerivedPredSig.ptr_align_power_two self.Arch
+abbrev addr_max_unsigned_nonneg (self : AggregateRules) := DerivedPredSig.addr_max_unsigned_nonneg self.Arch
+abbrev addr_max_unsigned_fits_ptr (self : AggregateRules) := DerivedPredSig.addr_max_unsigned_fits_ptr self.Arch
+abbrev valid_ptr_value_range (self : AggregateRules) := DerivedPredSig.valid_ptr_value_range self.Arch
+abbrev aligned_weaken (self : AggregateRules) := DerivedPredSig.aligned_weaken self.Arch
 abbrev merge_n_bytes_self (self : AggregateRules) :=
   DerivedPredSig.merge_n_bytes_self self.Endian
 abbrev merge_byte_equiv_merge_n_bytes (self : AggregateRules) :=
@@ -497,9 +493,9 @@ abbrev store_int_range (self : AggregateRules) :=
 abbrev store_int_undef_store_int (self : AggregateRules) :=
   StoreLibSig.store_int_undef_store_int (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_char_range (self : AggregateRules) :=
-  StoreLibSig.store_char_range (Arch := self.Arch) self
+  StoreLibSig.store_char_range (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_char_undef_store_char (self : AggregateRules) :=
-  StoreLibSig.store_char_undef_store_char (Arch := self.Arch) self
+  StoreLibSig.store_char_undef_store_char (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_short_range (self : AggregateRules) :=
   StoreLibSig.store_short_range (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_short_undef_store_short (self : AggregateRules) :=
@@ -513,9 +509,9 @@ abbrev store_uint_range (self : AggregateRules) :=
 abbrev store_uint_undef_store_uint (self : AggregateRules) :=
   StoreLibSig.store_uint_undef_store_uint (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_uchar_range (self : AggregateRules) :=
-  StoreLibSig.store_uchar_range (Arch := self.Arch) self
+  StoreLibSig.store_uchar_range (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_uchar_undef_store_uchar (self : AggregateRules) :=
-  StoreLibSig.store_uchar_undef_store_uchar (Arch := self.Arch) self
+  StoreLibSig.store_uchar_undef_store_uchar (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_bool_undef_store_bool (self : AggregateRules) :=
   StoreLibSig.store_bool_undef_store_bool (Arch := self.Arch) self
 abbrev valid_store_bool (self : AggregateRules) :=
@@ -573,9 +569,9 @@ abbrev dup_undef_store_ptr (self : AggregateRules) :=
 abbrev dup_store_ptr (self : AggregateRules) :=
   StoreLibSig.dup_store_ptr (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_char_cast (self : AggregateRules) :=
-  StoreLibSig.store_char_cast (Arch := self.Arch) self
+  StoreLibSig.store_char_cast (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_uchar_cast (self : AggregateRules) :=
-  StoreLibSig.store_uchar_cast (Arch := self.Arch) self
+  StoreLibSig.store_uchar_cast (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_short_cast (self : AggregateRules) :=
   StoreLibSig.store_short_cast (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_ushort_cast (self : AggregateRules) :=
@@ -597,9 +593,9 @@ abbrev undef_store_uint_undef_store_char (self : AggregateRules) :=
 abbrev undef_store_int_undef_store_char (self : AggregateRules) :=
   StoreLibSig.undef_store_int_undef_store_char (Arch := self.Arch) self
 abbrev valid_store_char (self : AggregateRules) :=
-  StoreLibSig.valid_store_char (Arch := self.Arch) self
+  StoreLibSig.valid_store_char (Arch := self.Arch) (Endian := self.Endian) self
 abbrev valid_store_uchar (self : AggregateRules) :=
-  StoreLibSig.valid_store_uchar (Arch := self.Arch) self
+  StoreLibSig.valid_store_uchar (Arch := self.Arch) (Endian := self.Endian) self
 abbrev valid_undef_store_char (self : AggregateRules) :=
   StoreLibSig.valid_undef_store_char (Arch := self.Arch) self
 abbrev valid_undef_store_uchar (self : AggregateRules) :=
@@ -656,13 +652,13 @@ abbrev valid_undef_store_ptr (self : AggregateRules) :=
 abbrev undef_store_char_align (self : AggregateRules) :=
   StoreLibSig.undef_store_char_align (Arch := self.Arch) self
 abbrev store_char_align (self : AggregateRules) :=
-  StoreLibSig.store_char_align (Arch := self.Arch) self
+  StoreLibSig.store_char_align (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_byte_align1 (self : AggregateRules) :=
   StoreLibSig.store_byte_align1 (Arch := self.Arch) self
 abbrev undef_store_uchar_align (self : AggregateRules) :=
   StoreLibSig.undef_store_uchar_align (Arch := self.Arch) self
 abbrev store_uchar_align (self : AggregateRules) :=
-  StoreLibSig.store_uchar_align (Arch := self.Arch) self
+  StoreLibSig.store_uchar_align (Arch := self.Arch) (Endian := self.Endian) self
 abbrev undef_store_bool_align (self : AggregateRules) :=
   StoreLibSig.undef_store_bool_align (Arch := self.Arch) self
 abbrev store_bool_align (self : AggregateRules) :=
@@ -1308,6 +1304,154 @@ abbrev store_map_missing_i_equiv (self : AggregateRules) {A B : Type} :=
   SimpleC.SL.MapLib.MapLibSig.store_map_missing_i_equiv (A := A) (B := B) self
 abbrev store_map_empty (self : AggregateRules) {A B : Type} :=
   SimpleC.SL.MapLib.MapLibSig.store_map_empty (A := A) (B := B) self
+
+/- Generic storage operations included by the concrete Rocq rule modules. -/
+abbrev store_bytes_Z (self : AggregateRules) :=
+  DerivedPredSig.store_bytes_Z (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev undef_store_byte (self : AggregateRules) :=
+  DerivedPredSig.undef_store_byte (CRules := self.toSeparationLogicSig)
+abbrev undef_store_bytes (self : AggregateRules) :=
+  DerivedPredSig.undef_store_bytes (CRules := self.toSeparationLogicSig)
+abbrev valid_signed_value (self : AggregateRules) :=
+  DerivedPredSig.valid_signed_value
+abbrev valid_unsigned_value (self : AggregateRules) :=
+  DerivedPredSig.valid_unsigned_value
+abbrev store_integer (self : AggregateRules) :=
+  DerivedPredSig.store_integer (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_uinteger (self : AggregateRules) :=
+  DerivedPredSig.store_uinteger (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev undef_store_integer (self : AggregateRules) :=
+  DerivedPredSig.undef_store_integer (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
+abbrev store_bytes_eqm (self : AggregateRules) :=
+  StoreLibSig.store_bytes_eqm (CRules := self.toSeparationLogicSig)
+abbrev store_bytes_append (self : AggregateRules) :=
+  StoreLibSig.store_bytes_append (C := self.toSeparationLogicSig)
+abbrev store_bytes_Z_split (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_split (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev byte_vector_ex (self : AggregateRules) :=
+  StoreLibSig.byte_vector_ex (CRules := self.toSeparationLogicSig)
+abbrev byte_vector_ex_equiv (self : AggregateRules) :=
+  StoreLibSig.byte_vector_ex_equiv (CRules := self.toSeparationLogicSig)
+abbrev store_bytes_Z_curried (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_curried (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_byte_undef_store_byte (self : AggregateRules) :=
+  StoreLibSig.store_byte_undef_store_byte (CRules := self.toSeparationLogicSig)
+abbrev store_bytes_undef_store_bytes (self : AggregateRules) :=
+  StoreLibSig.store_bytes_undef_store_bytes (CRules := self.toSeparationLogicSig)
+abbrev store_bytes_Z_undef_store_bytes (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_undef_store_bytes (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_byte_equiv_store_bytes_Z (self : AggregateRules) :=
+  StoreLibSig.store_byte_equiv_store_bytes_Z (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_int_expand (self : AggregateRules) :=
+  StoreLibSig.store_int_expand (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_uint_expand (self : AggregateRules) :=
+  StoreLibSig.store_uint_expand (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev undef_store_int_expand (self : AggregateRules) :=
+  StoreLibSig.undef_store_int_expand (A := self.Arch) (C := self.toSeparationLogicSig)
+abbrev store_bytes_Z_2_unfold (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_2_unfold (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_bytes_Z_4_unfold (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_4_unfold (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_bytes_Z_8_unfold (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_8_unfold (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_bytes_Z_value_eqm (self : AggregateRules) :=
+  StoreLibSig.store_bytes_Z_value_eqm (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_number_change (self : AggregateRules) :=
+  StoreLibSig.store_number_change (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_number_valid_object (self : AggregateRules) :=
+  StoreLibSig.store_number_valid_object (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_number_value_range (self : AggregateRules) :=
+  StoreLibSig.store_number_value_range (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_number_forget (self : AggregateRules) :=
+  StoreLibSig.store_number_forget (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_int_to_uint (self : AggregateRules) :=
+  StoreLibSig.store_int_to_uint (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_uint_to_int (self : AggregateRules) :=
+  StoreLibSig.store_uint_to_int (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_int_valid_object (self : AggregateRules) :=
+  StoreLibSig.store_int_valid_object (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_uint_valid_object (self : AggregateRules) :=
+  StoreLibSig.store_uint_valid_object (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev undef_store_int_valid_object (self : AggregateRules) :=
+  StoreLibSig.undef_store_int_valid_object (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
+abbrev store_int_value_range (self : AggregateRules) :=
+  StoreLibSig.store_int_value_range (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_uint_value_range (self : AggregateRules) :=
+  StoreLibSig.store_uint_value_range (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_int_forget (self : AggregateRules) :=
+  StoreLibSig.store_int_forget (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_uint_forget (self : AggregateRules) :=
+  StoreLibSig.store_uint_forget (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_bytes_as (self : AggregateRules) :=
+  StoreLibSig.store_bytes_as (C := self.toSeparationLogicSig)
+abbrev valid_object_byte_parts (self : AggregateRules) :=
+  StoreLibSig.valid_object_byte_parts (A := self.Arch)
+abbrev store_bytes_as_forward (self : AggregateRules) :=
+  StoreLibSig.store_bytes_as_forward (A := self.Arch) (C := self.toSeparationLogicSig)
+abbrev store_bytes_as_backward (self : AggregateRules) :=
+  StoreLibSig.store_bytes_as_backward (C := self.toSeparationLogicSig)
+abbrev bytes_eqm_map (self : AggregateRules) :=
+  StoreLibSig.bytes_eqm_map
+abbrev store_bytes_as_bounds (self : AggregateRules) :=
+  StoreLibSig.store_bytes_as_bounds (A := self.Arch) (C := self.toSeparationLogicSig)
+abbrev store_number_as_bytes (self : AggregateRules) :=
+  StoreLibSig.store_number_as_bytes (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev signed_byte_store_equiv (self : AggregateRules) :=
+  StoreLibSig.signed_byte_store_equiv (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev unsigned_byte_store_equiv (self : AggregateRules) :=
+  StoreLibSig.unsigned_byte_store_equiv (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev signed_byte_normalize (self : AggregateRules) :=
+  StoreLibSig.signed_byte_normalize
+abbrev unsigned_byte_normalize (self : AggregateRules) :=
+  StoreLibSig.unsigned_byte_normalize
+abbrev store_number_as_poly_bytes (self : AggregateRules) :=
+  StoreLibSig.store_number_as_poly_bytes (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_number_as_char_bytes (self : AggregateRules) :=
+  StoreLibSig.store_number_as_char_bytes (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev store_number_as_uchar_bytes (self : AggregateRules) :=
+  StoreLibSig.store_number_as_uchar_bytes (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev merge_bytes_split (self : AggregateRules) :=
+  StoreLibSig.merge_bytes_split (E := self.Endian)
+abbrev signed_value_of_bytes (self : AggregateRules) {n : Nat} (bytes : Vector Int n) :=
+  StoreLibSig.signed_value_of_bytes self.Endian bytes
+abbrev unsigned_value_of_bytes (self : AggregateRules) {n : Nat} (bytes : Vector Int n) :=
+  StoreLibSig.unsigned_value_of_bytes self.Endian bytes
+abbrev merge_signed_value_of_bytes (self : AggregateRules) :=
+  StoreLibSig.merge_signed_value_of_bytes (E := self.Endian)
+abbrev merge_unsigned_value_of_bytes (self : AggregateRules) :=
+  StoreLibSig.merge_unsigned_value_of_bytes (E := self.Endian)
+abbrev signed_value_of_bytes_range (self : AggregateRules) :=
+  StoreLibSig.signed_value_of_bytes_range (E := self.Endian)
+abbrev unsigned_value_of_bytes_range (self : AggregateRules) :=
+  StoreLibSig.unsigned_value_of_bytes_range (E := self.Endian)
+abbrev signed_value_of_bytes_spec (self : AggregateRules) :=
+  StoreLibSig.signed_value_of_bytes_spec (E := self.Endian)
+abbrev unsigned_value_of_bytes_spec (self : AggregateRules) :=
+  StoreLibSig.unsigned_value_of_bytes_spec (E := self.Endian)
+abbrev store_number_split (self : AggregateRules) :=
+  StoreLibSig.store_number_split (A := self.Arch) (E := self.Endian) (C := self.toSeparationLogicSig)
+abbrev valid_object_8_split_4 (self : AggregateRules) :=
+  StoreLibSig.valid_object_8_split_4 (Arch := self.Arch)
+abbrev signed64_object_facts (self : AggregateRules) :=
+  StoreLibSig.signed64_object_facts (Arch := self.Arch)
+abbrev unsigned64_object_facts (self : AggregateRules) :=
+  StoreLibSig.unsigned64_object_facts (Arch := self.Arch)
+abbrev dup_undef_store_byte (self : AggregateRules) :=
+  StoreLibSig.dup_undef_store_byte (CRules := self.toSeparationLogicSig)
+abbrev dup_undef_store_bytes (self : AggregateRules) :=
+  StoreLibSig.dup_undef_store_bytes (CRules := self.toSeparationLogicSig)
+abbrev undef_store_int_exclusive (self : AggregateRules) :=
+  StoreLibSig.undef_store_int_exclusive (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
+abbrev undef_store_bytes_align (self : AggregateRules) :=
+  StoreLibSig.undef_store_bytes_align (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
+abbrev undef_store_int_footprint (self : AggregateRules) :=
+  StoreLibSig.undef_store_int_footprint (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
+abbrev store_int_footprint (self : AggregateRules) :=
+  StoreLibSig.store_int_footprint (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_uint_footprint (self : AggregateRules) :=
+  StoreLibSig.store_uint_footprint (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
+abbrev store_align_n_range (self : AggregateRules) :=
+  StoreLibSig.store_align_n_range (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
 
 end AggregateRules
 

@@ -10,22 +10,22 @@ Local Open Scope sac.
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hk10 : k_pre <= 10).
-  { change (k_pre <= Z.min n_pre 10) in PreH6.
-    pose proof (Z.le_min_r n_pre 10). lia. }
-  assert (Hmul : (n_pre + 1) * (k_pre + 1) <= 200001 * 11).
+  assert (Hk10 : k <= 10).
+  { change (k <= Z.min n 10) in PreH6.
+    pose proof (Z.le_min_r n 10). lia. }
+  assert (Hmul : (n + 1) * (k + 1) <= 200001 * 11).
   { apply Z.mul_le_mono_nonneg; lia. }
-  assert (Hsize : unsigned_last_nbits ((n_pre + 1) * (k_pre + 1)) 32 =
-      (n_pre + 1) * (k_pre + 1)).
+  assert (Hsize : unsigned_last_nbits ((n + 1) * (k + 1)) 32 =
+      (n + 1) * (k + 1)).
   { apply unsigned_last_nbits_eq.
-    change (0 <= (n_pre + 1) * (k_pre + 1) < 4294967296).
+    change (0 <= (n + 1) * (k + 1) < 4294967296).
     split; [nia|]. eapply Z.le_lt_trans; [exact Hmul|lia]. }
   rewrite Hsize.
   pose proof (P082InitArrays_zero__initialization_semantics
-    n_pre k_pre ((n_pre + 1) * (k_pre + 1)) ltac:(lia) ltac:(lia)
+    n k ((n + 1) * (k + 1)) ltac:(lia) ltac:(lia)
     ltac:(reflexivity)) as [Hinit Hsem].
-  Exists (repeat_Z 0 ((n_pre + 1) * (k_pre + 1)))
-    (repeat_Z 0 ((n_pre + 1) * (k_pre + 1))).
+  Exists (repeat_Z 0 ((n + 1) * (k + 1)))
+    (repeat_Z 0 ((n + 1) * (k + 1))).
   split_pure_spatial.
   - cancel.
   - split_pures.
@@ -63,7 +63,7 @@ Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (P082InitRow_step__initialization_semantics
-    n_pre k_pre i dl_2 pl_2 PreH11 ltac:(lia) PreH10 PreH17 PreH18)
+    n k i dl pl PreH11 ltac:(lia) PreH10 PreH17 PreH18)
     as [_ Hsem].
   exact Hsem.
 Qed.
@@ -72,7 +72,7 @@ Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (P082InitRow_step__initialization_semantics
-    n_pre k_pre i dl_2 pl_2 PreH11 ltac:(lia) PreH10 PreH17 PreH18)
+    n k i dl pl PreH11 ltac:(lia) PreH10 PreH17 PreH18)
     as [Hstate _].
   exact Hstate.
 Qed.
@@ -87,8 +87,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre + 1) by lia. subst i.
-  apply (P082SemanticProgress_complete n_pre k_pre 1 dl_2 pl_2).
+  assert (i = n + 1) by lia. subst i.
+  apply (P082SemanticProgress_complete n k 1 dl pl).
   split.
   - unfold P082SemanticColumns. intros col row Hcol Hrow. lia.
   - exact PreH12.
@@ -97,7 +97,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre + 1) by lia. subst i.
+  assert (i = n + 1) by lia. subst i.
   unfold P082ColumnsState. split.
   - apply P082InitState_complete; [lia|exact PreH11].
   - intros col row Hcol Hrow. lia.
@@ -114,17 +114,17 @@ Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (P082SemanticColumns_start
-    n_pre k_pre j dl_2 pl_2 PreH12) as Hstart.
+    n k j dl pl PreH12) as Hstart.
   unfold P082SemanticProgress in *. destruct Hstart as [Hcols _].
   split; [exact Hcols|].
   intros row Hrow. assert (row = 0) by lia. subst row.
   destruct PreH11 as [[Hdl [Hpl [Hrange [Hone Hzero]]]] Hcells].
   specialize (Hzero j ltac:(lia)) as [Hdp Hpref].
   unfold P082SemanticCell. rewrite Hdp, Hpref. split.
-  - destruct (Z_lt_dec j k_pre) as [Hlt|Hge].
+  - destruct (Z_lt_dec j k) as [Hlt|Hge].
     + rewrite P082ExactCoreCount_zero_too_many by lia.
       unfold P082Norm, P082Modulus. reflexivity.
-    + assert (j = k_pre) by lia. subst j.
+    + assert (j = k) by lia. subst j.
       rewrite P082SaturatedCoreCount_zero_too_many by lia.
       unfold P082Norm, P082Modulus. reflexivity.
   - rewrite P082PrefixCoreCount_zero_too_many by lia.
@@ -311,16 +311,16 @@ Proof.
     specialize (Hcols col row ltac:(lia) Hrow).
     unfold P082SemanticCell in *.
     destruct Hcols as [Hd Hp].
-    assert (Htarget : 0 <= P082Index k_pre row col < (n_pre + 1) * (k_pre + 1)).
+    assert (Htarget : 0 <= P082Index k row col < (n + 1) * (k + 1)).
     { apply P082Index_bounds; lia. }
-    assert (Hneq : P082Index k_pre i k_pre <> P082Index k_pre row col).
+    assert (Hneq : P082Index k i k <> P082Index k row col).
     { intro Heq. unfold P082Index in Heq.
       destruct (Z_lt_ge_dec row i) as [Hri|Hri].
-      - assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+      - assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. }
         lia.
       - destruct (Z.eq_dec row i) as [->|Hne]; [lia|].
-        assert (Hmul : (i + 1) * (k_pre + 1) <= row * (k_pre + 1)).
+        assert (Hmul : (i + 1) * (k + 1) <= row * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. }
         lia. }
     split.
@@ -335,11 +335,11 @@ Proof.
     + specialize (Hrows row ltac:(lia)).
       unfold P082SemanticCell in *.
       destruct Hrows as [Hd Hp].
-      assert (Htarget : 0 <= P082Index k_pre row k_pre < (n_pre + 1) * (k_pre + 1)).
+      assert (Htarget : 0 <= P082Index k row k < (n + 1) * (k + 1)).
       { apply P082Index_bounds; lia. }
-      assert (Hneq : P082Index k_pre i k_pre <> P082Index k_pre row k_pre).
+      assert (Hneq : P082Index k i k <> P082Index k row k).
       { intro Heq. unfold P082Index in Heq.
-        assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+        assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. }
         lia. }
       split.
@@ -350,8 +350,8 @@ Proof.
         -- rewrite HlenP. unfold P082Index. lia.
         -- rewrite HlenP. exact Htarget.
     + assert (row = i) by lia. subst row.
-      pose proof (Hcols (k_pre - 1) (i - 1) ltac:(lia) ltac:(lia)) as Hkm1p.
-      pose proof (Hcols (k_pre - 1) (i - 2) ltac:(lia) ltac:(lia)) as Hkm1d.
+      pose proof (Hcols (k - 1) (i - 1) ltac:(lia) ltac:(lia)) as Hkm1p.
+      pose proof (Hcols (k - 1) (i - 2) ltac:(lia) ltac:(lia)) as Hkm1d.
       pose proof (Hrows (i - 1) ltac:(lia)) as Hkp.
       pose proof (Hrows (i - 2) ltac:(lia)) as Hkd.
       unfold P082SemanticCell in Hkm1p, Hkm1d, Hkp, Hkd |- *.
@@ -361,15 +361,15 @@ Proof.
       destruct Hkd as [Hkdd Hkdp].
       unfold P082Index in Hkm1pd, Hkm1pp, Hkm1dd, Hkm1dp,
         Hkpd, Hkpp, Hkdd, Hkdp.
-      destruct (Z_lt_dec (k_pre - 1) k_pre) as [Hyes|Hno]; [|lia].
-      destruct (Z_lt_dec k_pre k_pre) as [Hbad|Hnlt]; [lia|].
+      destruct (Z_lt_dec (k - 1) k) as [Hyes|Hno]; [|lia].
+      destruct (Z_lt_dec k k) as [Hbad|Hnlt]; [lia|].
       split.
       * rewrite Znth_replace_Znth_Same.
         2:{ rewrite HlenD. unfold P082Index. lia. }
         rewrite HCnorm.
         rewrite Hkm1pp, Hkm1dd, Hkpp, Hkdd.
         rewrite Hfour.
-        destruct (Z_le_dec k_pre i) as [Hki|Hki].
+        destruct (Z_le_dec k i) as [Hki|Hki].
         -- rewrite <- P082SaturatedCoreCount_recurrence_large by lia.
            reflexivity.
         -- repeat rewrite P082PrefixCoreCount_zero_too_many by lia.
@@ -389,7 +389,7 @@ Proof.
         end.
         rewrite Z.rem_mod_nonneg by lia.
         rewrite Hfour.
-        destruct (Z_le_dec k_pre i) as [Hki|Hki].
+        destruct (Z_le_dec k i) as [Hki|Hki].
         -- rewrite <- P082SaturatedCoreCount_recurrence_large by lia.
            unfold P082Norm.
            rewrite <- Zplus_mod.
@@ -412,11 +412,11 @@ Proof.
     try eassumption; try lia.
   - unfold P082RawCell, P082Index.
     destruct (Z_le_dec 3 i); [|lia].
-    destruct (Z.eq_dec k_pre k_pre); [|contradiction].
+    destruct (Z.eq_dec k k); [|contradiction].
     rewrite P082Norm_c_normalize__semantic_updates. f_equal. ring.
   - rewrite Znth_replace_Znth_Same.
     2:{ rewrite HlenD. unfold P082Index. lia. }
-    pose proof (Hrange (P082Index k_pre (i - 1) k_pre)
+    pose proof (Hrange (P082Index k (i - 1) k)
       ltac:(rewrite HlenD; apply P082Index_bounds; lia)) as [_ Holdrange].
     rewrite P082Norm_c_normalize__semantic_updates.
     match goal with
@@ -449,15 +449,15 @@ Proof.
     specialize (Hcols col row ltac:(lia) Hrow).
     unfold P082SemanticCell in *.
     destruct Hcols as [Hd Hp].
-    assert (Htarget : 0 <= P082Index k_pre row col < (n_pre + 1) * (k_pre + 1)).
+    assert (Htarget : 0 <= P082Index k row col < (n + 1) * (k + 1)).
     { apply P082Index_bounds; lia. }
-    assert (Hneq : P082Index k_pre i k_pre <> P082Index k_pre row col).
+    assert (Hneq : P082Index k i k <> P082Index k row col).
     { intro Heq. unfold P082Index in Heq.
       destruct (Z_lt_ge_dec row i) as [Hri|Hri].
-      - assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+      - assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia.
       - destruct (Z.eq_dec row i) as [->|Hne]; [lia|].
-        assert (Hmul : (i + 1) * (k_pre + 1) <= row * (k_pre + 1)).
+        assert (Hmul : (i + 1) * (k + 1) <= row * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia. }
     split.
     + rewrite Znth_replace_Znth_Diff; try assumption.
@@ -471,11 +471,11 @@ Proof.
     + specialize (Hrows row ltac:(lia)).
       unfold P082SemanticCell in *.
       destruct Hrows as [Hd Hp].
-      assert (Htarget : 0 <= P082Index k_pre row k_pre < (n_pre + 1) * (k_pre + 1)).
+      assert (Htarget : 0 <= P082Index k row k < (n + 1) * (k + 1)).
       { apply P082Index_bounds; lia. }
-      assert (Hneq : P082Index k_pre i k_pre <> P082Index k_pre row k_pre).
+      assert (Hneq : P082Index k i k <> P082Index k row k).
       { intro Heq. unfold P082Index in Heq.
-        assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+        assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia. }
       split.
       * rewrite Znth_replace_Znth_Diff; try assumption.
@@ -485,13 +485,13 @@ Proof.
         -- rewrite HlenP. unfold P082Index. lia.
         -- rewrite HlenP. exact Htarget.
     + assert (row = i) by lia. subst row.
-      pose proof (Hcols (k_pre - 1) (i - 1) ltac:(lia) ltac:(lia)) as Hkm1.
+      pose proof (Hcols (k - 1) (i - 1) ltac:(lia) ltac:(lia)) as Hkm1.
       pose proof (Hrows (i - 1) ltac:(lia)) as Hk.
       unfold P082SemanticCell in Hkm1, Hk |- *.
       destruct Hkm1 as [Hkm1d Hkm1p]. destruct Hk as [Hkd Hkp].
       unfold P082Index in Hkm1d, Hkm1p, Hkd, Hkp.
-      destruct (Z_lt_dec (k_pre - 1) k_pre); [|lia].
-      destruct (Z_lt_dec k_pre k_pre); [lia|].
+      destruct (Z_lt_dec (k - 1) k); [|lia].
+      destruct (Z_lt_dec k k); [lia|].
       split.
       * rewrite Znth_replace_Znth_Same.
         2:{ rewrite HlenD. unfold P082Index. lia. }
@@ -530,11 +530,11 @@ Proof.
     try eassumption; try lia.
   - unfold P082RawCell, P082Index.
     destruct (Z_le_dec 3 i); [lia|].
-    destruct (Z.eq_dec k_pre k_pre); [|contradiction].
+    destruct (Z.eq_dec k k); [|contradiction].
     rewrite P082Norm_c_normalize__semantic_updates. f_equal. ring.
   - rewrite Znth_replace_Znth_Same.
     2:{ rewrite HlenD. unfold P082Index. lia. }
-    pose proof (Hrange (P082Index k_pre (i - 1) k_pre)
+    pose proof (Hrange (P082Index k (i - 1) k)
       ltac:(rewrite HlenD; apply P082Index_bounds; lia)) as [_ Holdrange].
     rewrite P082Norm_c_normalize__semantic_updates.
     match goal with
@@ -567,15 +567,15 @@ Proof.
     specialize (Hcols col row ltac:(lia) Hrow).
     unfold P082SemanticCell in *.
     destruct Hcols as [Hd Hp].
-    assert (Htarget : 0 <= P082Index k_pre row col < (n_pre + 1) * (k_pre + 1)).
+    assert (Htarget : 0 <= P082Index k row col < (n + 1) * (k + 1)).
     { apply P082Index_bounds; lia. }
-    assert (Hneq : P082Index k_pre i j <> P082Index k_pre row col).
+    assert (Hneq : P082Index k i j <> P082Index k row col).
     { intro Heq. unfold P082Index in Heq.
       destruct (Z_lt_ge_dec row i) as [Hri|Hri].
-      - assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+      - assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia.
       - destruct (Z.eq_dec row i) as [->|Hne]; [lia|].
-        assert (Hmul : (i + 1) * (k_pre + 1) <= row * (k_pre + 1)).
+        assert (Hmul : (i + 1) * (k + 1) <= row * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia. }
     split.
     + rewrite Znth_replace_Znth_Diff; try assumption.
@@ -589,11 +589,11 @@ Proof.
     + specialize (Hrows row ltac:(lia)).
       unfold P082SemanticCell in *.
       destruct Hrows as [Hd Hp].
-      assert (Htarget : 0 <= P082Index k_pre row j < (n_pre + 1) * (k_pre + 1)).
+      assert (Htarget : 0 <= P082Index k row j < (n + 1) * (k + 1)).
       { apply P082Index_bounds; lia. }
-      assert (Hneq : P082Index k_pre i j <> P082Index k_pre row j).
+      assert (Hneq : P082Index k i j <> P082Index k row j).
       { intro Heq. unfold P082Index in Heq.
-        assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+        assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia. }
       split.
       * rewrite Znth_replace_Znth_Diff; try assumption.
@@ -611,8 +611,8 @@ Proof.
       destruct Hjm1d as [Hjm1dd Hjm1dp].
       destruct Hj as [Hjd Hjp].
       unfold P082Index in Hjm1pd, Hjm1pp, Hjm1dd, Hjm1dp, Hjd, Hjp.
-      destruct (Z_lt_dec (j - 1) k_pre); [|lia].
-      destruct (Z_lt_dec j k_pre); [|lia].
+      destruct (Z_lt_dec (j - 1) k); [|lia].
+      destruct (Z_lt_dec j k); [|lia].
       split.
       * rewrite Znth_replace_Znth_Same.
         2:{ rewrite HlenD. unfold P082Index. lia. }
@@ -651,7 +651,7 @@ Proof.
     try eassumption; try lia.
   - unfold P082RawCell, P082Index.
     destruct (Z_le_dec 3 i); [|lia].
-    destruct (Z.eq_dec j k_pre); [contradiction|].
+    destruct (Z.eq_dec j k); [contradiction|].
     rewrite P082Norm_c_normalize__semantic_updates. f_equal. ring.
   - match goal with
     | |- _ = Z.rem (_ + Znth ?idx (replace_Znth ?idx ?v ?l) 0) _ =>
@@ -682,15 +682,15 @@ Proof.
     specialize (Hcols col row ltac:(lia) Hrow).
     unfold P082SemanticCell in *.
     destruct Hcols as [Hd Hp].
-    assert (Htarget : 0 <= P082Index k_pre row col < (n_pre + 1) * (k_pre + 1)).
+    assert (Htarget : 0 <= P082Index k row col < (n + 1) * (k + 1)).
     { apply P082Index_bounds; lia. }
-    assert (Hneq : P082Index k_pre i j <> P082Index k_pre row col).
+    assert (Hneq : P082Index k i j <> P082Index k row col).
     { intro Heq. unfold P082Index in Heq.
       destruct (Z_lt_ge_dec row i) as [Hri|Hri].
-      - assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+      - assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia.
       - destruct (Z.eq_dec row i) as [->|Hne]; [lia|].
-        assert (Hmul : (i + 1) * (k_pre + 1) <= row * (k_pre + 1)).
+        assert (Hmul : (i + 1) * (k + 1) <= row * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia. }
     split.
     + rewrite Znth_replace_Znth_Diff; try assumption.
@@ -704,11 +704,11 @@ Proof.
     + specialize (Hrows row ltac:(lia)).
       unfold P082SemanticCell in *.
       destruct Hrows as [Hd Hp].
-      assert (Htarget : 0 <= P082Index k_pre row j < (n_pre + 1) * (k_pre + 1)).
+      assert (Htarget : 0 <= P082Index k row j < (n + 1) * (k + 1)).
       { apply P082Index_bounds; lia. }
-      assert (Hneq : P082Index k_pre i j <> P082Index k_pre row j).
+      assert (Hneq : P082Index k i j <> P082Index k row j).
       { intro Heq. unfold P082Index in Heq.
-        assert (Hmul : row * (k_pre + 1) <= (i - 1) * (k_pre + 1)).
+        assert (Hmul : row * (k + 1) <= (i - 1) * (k + 1)).
         { apply Z.mul_le_mono_nonneg_r; lia. } lia. }
       split.
       * rewrite Znth_replace_Znth_Diff; try assumption.
@@ -724,8 +724,8 @@ Proof.
       destruct Hjm1p as [Hjm1pd Hjm1pp].
       destruct Hj as [Hjd Hjp].
       unfold P082Index in Hjm1pd, Hjm1pp, Hjd, Hjp.
-      destruct (Z_lt_dec (j - 1) k_pre); [|lia].
-      destruct (Z_lt_dec j k_pre); [|lia].
+      destruct (Z_lt_dec (j - 1) k); [|lia].
+      destruct (Z_lt_dec j k); [|lia].
       split.
       * rewrite Znth_replace_Znth_Same.
         2:{ rewrite HlenD. unfold P082Index. lia. }
@@ -765,7 +765,7 @@ Proof.
     try eassumption; try lia.
   - unfold P082RawCell, P082Index.
     destruct (Z_le_dec 3 i); [lia|].
-    destruct (Z.eq_dec j k_pre); [contradiction|].
+    destruct (Z.eq_dec j k); [contradiction|].
     rewrite P082Norm_c_normalize__semantic_updates. f_equal. ring.
   - match goal with
     | |- _ = Z.rem (_ + Znth ?idx (replace_Znth ?idx ?v ?l) 0) _ =>
@@ -787,7 +787,7 @@ Lemma proof_of_solver_entail_wit_13_split_goal_1 : solver_entail_wit_13_split_go
 Proof.
   LLM_pre_process ltac:(
     eapply P082SemanticProgress_complete;
-    replace (n_pre + 1) with i by lia;
+    replace (n + 1) with i by lia;
     assumption).
 Qed.
 
@@ -795,7 +795,7 @@ Lemma proof_of_solver_entail_wit_13_split_goal_2 : solver_entail_wit_13_split_go
 Proof.
   LLM_pre_process ltac:(
     eapply P082ColumnProgress_complete;
-    replace (n_pre + 1) with i by lia;
+    replace (n + 1) with i by lia;
     assumption).
 Qed.
 
@@ -837,22 +837,22 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_split_goal_1 : solver_entail_wit_16_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hj : j = k_pre + 1) by lia.
+  assert (Hj : j = k + 1) by lia.
   subst W.
-  assert (Hkn : k_pre <= n_pre).
+  assert (Hkn : k <= n).
   { unfold Zmin in PreH15.
-    pose proof (Z.le_min_l n_pre 10).
+    pose proof (Z.le_min_l n 10).
     lia. }
   pose proof PreH20 as Hstate.
   unfold P082ColumnsState, P082BaseColumns in Hstate.
   destruct Hstate as [[Hdl [Hpl [Hrange [Hbase Hzero]]]] Hcells].
-  pose proof (Hrange (n_pre * (k_pre + 1) + k_pre)
+  pose proof (Hrange (n * (k + 1) + k)
     ltac:(rewrite Hdl; exact (conj PreH8 PreH9))) as [Hnonneg1 Hupper1].
-  pose proof (Hrange ((n_pre - 2) * (k_pre + 1) + (k_pre - 1))
+  pose proof (Hrange ((n - 2) * (k + 1) + (k - 1))
     ltac:(rewrite Hdl; exact (conj PreH1 PreH2))) as [Hnonneg2 Hupper2].
-  pose proof (Hrange ((n_pre - 2) * (k_pre + 1) + k_pre)
+  pose proof (Hrange ((n - 2) * (k + 1) + k)
     ltac:(rewrite Hdl; exact (conj PreH3 PreH4))) as [Hnonneg3 Hupper3].
-  pose proof (P082Semantic_final_cells n_pre k_pre dl pl_2
+  pose proof (P082Semantic_final_cells n k dl pl
     PreH14 PreH12 ltac:(rewrite <- Hj; exact PreH21)) as Hfinal_cells.
   unfold P082FinalValue.
   split.
@@ -860,8 +860,8 @@ Proof.
     rewrite Z.rem_mod_nonneg by lia.
     reflexivity.
   - rewrite Z.rem_mod_nonneg by lia.
-    change (Spec n_pre k_pre (P082FinalExpression k_pre n_pre dl)).
-    rewrite (P082Semantic_final_expression n_pre k_pre dl pl_2
+    change (Spec n k (P082FinalExpression k n dl)).
+    rewrite (P082Semantic_final_expression n k dl pl
       PreH14 PreH12).
     + apply P082Spec_CanonicalAnswer; lia.
     + rewrite <- Hj. exact PreH21.
@@ -889,7 +889,7 @@ Proof.
   LLM_pre_process ltac:(
     pose proof
       (unsigned_Lastnbits_range
-         ((n_pre + 1) * (k_pre + 1)) 32 ltac:(lia));
+         ((n + 1) * (k + 1)) 32 ltac:(lia));
     lia).
 Qed.
 
@@ -904,7 +904,7 @@ Proof.
   LLM_pre_process ltac:(
     pose proof
       (unsigned_Lastnbits_range
-         ((n_pre + 1) * (k_pre + 1)) 32 ltac:(lia));
+         ((n + 1) * (k + 1)) 32 ltac:(lia));
     lia).
 Qed.
 

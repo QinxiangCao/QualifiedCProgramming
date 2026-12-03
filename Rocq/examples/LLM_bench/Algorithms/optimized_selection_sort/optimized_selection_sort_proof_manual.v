@@ -43,27 +43,23 @@ Qed.
 Lemma proof_of_optimized_selection_sort_entail_wit_2_split_goal_1 : optimized_selection_sort_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  apply (proj2 (selection_minimum_index cur_2 i_2 (i_2 + 1) i_2 ltac:(lia) ltac:(lia))).
-  intros index Hindex. assert (index = i_2) by lia. subst index. lia.
+  apply (proj2 (selection_minimum_index cur i (i + 1) i ltac:(lia) ltac:(lia))).
+  intros index Hindex. assert (index = i) by lia. subst index. lia.
 Qed.
 
-Lemma proof_of_optimized_selection_sort_entail_wit_2_split_goal_2 : optimized_selection_sort_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-Qed.
+
 
 Lemma proof_of_optimized_selection_sort_entail_wit_2 : optimized_selection_sort_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_optimized_selection_sort_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_optimized_selection_sort_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_optimized_selection_sort_entail_wit_3_1_split_goal_1 : optimized_selection_sort_entail_wit_3_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto). selection_progress.
-  apply (proj2 (selection_minimum_index cur_2 i_2 (j_2 + 1) j_2 ltac:(lia) ltac:(lia))).
-  intros index Hindex. destruct (Z.eq_dec index j_2) as [Heq | Hneq].
+  apply (proj2 (selection_minimum_index cur i (j + 1) j ltac:(lia) ltac:(lia))).
+  intros index Hindex. destruct (Z.eq_dec index j) as [Heq | Hneq].
   - subst index. lia.
   - specialize (PreH16 index ltac:(lia)). lia.
 Qed.
@@ -77,8 +73,8 @@ Qed.
 Lemma proof_of_optimized_selection_sort_entail_wit_3_2_split_goal_1 : optimized_selection_sort_entail_wit_3_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto). selection_progress.
-  apply (proj2 (selection_minimum_index cur_2 i_2 (j_2 + 1) min_index_2 ltac:(lia) ltac:(lia))).
-  intros index Hindex. destruct (Z.eq_dec index j_2) as [Heq | Hneq].
+  apply (proj2 (selection_minimum_index cur i (j + 1) min_index ltac:(lia) ltac:(lia))).
+  intros index Hindex. destruct (Z.eq_dec index j) as [Heq | Hneq].
   - subst index. lia.
   - apply PreH16. lia.
 Qed.
@@ -92,13 +88,13 @@ Qed.
 Lemma proof_of_optimized_selection_sort_entail_wit_4_1_split_goal_1 : optimized_selection_sort_entail_wit_4_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto). selection_progress.
-  assert (Hj : j = n_pre) by lia. subst j.
-  destruct (Z.eq_dec p i_2) as [Heqp | Hneqp].
+  assert (Hj : j = n) by lia. subst j.
+  destruct (Z.eq_dec p i) as [Heqp | Hneqp].
   - subst p. selection_read_swap.
     destruct (Z.eq_dec q min_index) as [Heqq | Hneqq].
     + subst q. selection_read_swap. apply PreH17. lia.
     + selection_read_swap. apply PreH17. lia.
-  - assert (Hp : p < i_2) by lia. selection_read_swap.
+  - assert (Hp : p < i) by lia. selection_read_swap.
     destruct (Z.eq_dec q min_index) as [Heqq | Hneqq].
     + subst q. selection_read_swap. apply PreH16. lia.
     + selection_read_swap. apply PreH16. lia.
@@ -109,12 +105,12 @@ Proof.
   LLM_pre_process ltac:(int_auto). selection_progress.
   apply increasing_sublist_intro; try (repeat rewrite Zlength_replace_Znth; lia).
   intros p q [Hp [Hpq Hq]].
-  destruct (Z.eq_dec q i_2) as [Heqq | Hneqq].
-  - subst q. destruct (Z.eq_dec p i_2) as [Heqp | Hneqp].
+  destruct (Z.eq_dec q i) as [Heqq | Hneqq].
+  - subst q. destruct (Z.eq_dec p i) as [Heqp | Hneqp].
     + subst p. lia.
     + selection_read_swap. apply PreH16. lia.
   - selection_read_swap.
-    eapply (increasing_sublist_elim cur_2 0 i_2 p q); eauto; lia.
+    eapply (increasing_sublist_elim cur 0 i p q); eauto; lia.
 Qed.
 
 Lemma proof_of_optimized_selection_sort_entail_wit_4_1_split_goal_3 : optimized_selection_sort_entail_wit_4_1_split_goal_3.
@@ -135,8 +131,8 @@ Qed.
 Lemma proof_of_optimized_selection_sort_entail_wit_4_2_split_goal_1 : optimized_selection_sort_entail_wit_4_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto). selection_progress.
-  assert (Hj : j = n_pre) by lia. subst j.
-  destruct (Z.eq_dec p i_2) as [Heqp | Hneqp].
+  assert (Hj : j = n) by lia. subst j.
+  destruct (Z.eq_dec p i) as [Heqp | Hneqp].
   - subst p. subst min_index. apply PreH16. lia.
   - apply PreH15. lia.
 Qed.
@@ -147,11 +143,11 @@ Proof.
   subst min_index.
   apply increasing_sublist_intro; try lia.
   intros p q [Hp [Hpq Hq]].
-  destruct (Z.eq_dec q i_2) as [Heqq | Hneqq].
-  - subst q. destruct (Z.eq_dec p i_2) as [Heqp | Hneqp].
+  destruct (Z.eq_dec q i) as [Heqq | Hneqq].
+  - subst q. destruct (Z.eq_dec p i) as [Heqp | Hneqp].
     + subst p. lia.
     + apply PreH15. lia.
-  - eapply (increasing_sublist_elim cur_2 0 i_2 p q); eauto; lia.
+  - eapply (increasing_sublist_elim cur 0 i p q); eauto; lia.
 Qed.
 
 Lemma proof_of_optimized_selection_sort_entail_wit_4_2 : optimized_selection_sort_entail_wit_4_2.

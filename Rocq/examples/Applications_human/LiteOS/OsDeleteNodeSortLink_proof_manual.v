@@ -46,8 +46,8 @@ Proof.
     unfold storesortedLinkNode.
     Intros y.
     simpl.
-    apply addr_of_arrow_field_inv in H.
-    rewrite H.
+    apply sortlink_arrow_field_inv_equiv in H.
+    setoid_rewrite H.
     cancel.
 Qed.
 
@@ -152,11 +152,11 @@ Proof.
       subst.
       cancel.
       unfold storesortedLinkNode.
-      Exists sortList_pre.
+      Exists sortList.
       simpl.
       split_pure_spatial.
-      + cancel (storeA &( sortList_pre # "SortLinkList" ->ₛ "sortLinkNode") a).
-        cancel (&( sortList_pre # "SortLinkList" ->ₛ "responseTime")
+      + cancel (storeA &( sortList # "SortLinkList" ->ₛ "sortLinkNode") a).
+        cancel (&( sortList # "SortLinkList" ->ₛ "responseTime")
           # UInt64 |-> unsigned_last_nbits (-1) 64).
         cancel (&( x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
         cancel (&( x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).

@@ -22,7 +22,7 @@ Proof.
   Intros key_base.
   Intros data_base.
   unfold heap_tail.
-  destruct (Z_lt_dec n_pre heap_capacity) as [_ | Hnot].
+  destruct (Z_lt_dec n heap_capacity) as [_ | Hnot].
   2:{ lia. }
   unfold heap_spare.
   Exists key_base data_base.
@@ -32,10 +32,9 @@ Qed.
 Lemma proof_of_push_entail_wit_2 : push_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (push_appended_loop_state__push_initialization S_before key_base data_base n_pre data_x_pre key_x_pre PreH3) as Hloop.
-  pose proof (push_appended_source__push_initialization S_before key_base data_base n_pre data_x_pre key_x_pre PreH3) as Hsource.
-  Exists (key_base ++ key_x_pre :: nil) (data_base ++ data_x_pre :: nil)
-    (key_base ++ key_x_pre :: nil) (data_base ++ data_x_pre :: nil).
+  pose proof (push_appended_loop_state__push_initialization S_before key_base data_base n data_x key_x PreH3) as Hloop.
+  pose proof (push_appended_source__push_initialization S_before key_base data_base n data_x key_x PreH3) as Hsource.
+  Exists (key_base ++ key_x :: nil) (data_base ++ data_x :: nil) (key_base ++ key_x :: nil) (data_base ++ data_x :: nil).
   finish_entail.
 Qed.
 
@@ -44,9 +43,9 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof
     (heap_parent_positive_bounds__push_sift_up
-      child n_pre ltac:(lia) ltac:(lia))
+      child n ltac:(lia) ltac:(lia))
     as [Hparent_nonnegative [Hparent_lt Hparent_bound]].
-  Exists key_current_2 data_current_2 key_written_2 data_written_2.
+  Exists key_written data_written key_current data_current.
   finish_entail;
   unfold heap_parent in
     Hparent_nonnegative, Hparent_lt, Hparent_bound;
@@ -69,13 +68,10 @@ Lemma proof_of_push_entail_wit_5 : push_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (push_swap_advances_loop__push_sift_up
-    key_written_2 data_written_2 key_current_2 data_current_2
-    n_pre child parent data_x_pre key_x_pre PreH11 PreH4 PreH9 PreH1)
+    key_written data_written key_current data_current
+    n child parent data_x key_x PreH11 PreH4 PreH9 PreH1)
     as (Hkey_child & Hdata_child & Hloop).
-  Exists
-    (replace_Znth child (Znth parent key_current_2 0) (replace_Znth parent (Znth child key_current_2 0) key_current_2))
-    (replace_Znth child (Znth parent data_current_2 0) (replace_Znth parent (Znth child data_current_2 0) data_current_2))
-    key_written_2 data_written_2.
+  Exists key_written data_written (replace_Znth child (Znth parent key_current 0) (replace_Znth parent (Znth child key_current 0) key_current)) (replace_Znth child (Znth parent data_current 0) (replace_Znth parent (Znth child data_current 0) data_current)).
   finish_entail.
 Qed.
 
@@ -83,12 +79,12 @@ Lemma proof_of_push_return_wit_1_split_goal_spatial : push_return_wit_1_split_go
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hchild : child = 0) by lia; subst child.
-  pose proof (push_zero_exit_result__push_finalization S_before key_written data_written key_current data_current n_pre data_x_pre key_x_pre PreH6 PreH7) as Hresult.
-  assert (Hrep : heap_representation (multiset_insert S_before (heap_item key_x_pre data_x_pre)) key_current data_current (n_pre+1)).
+  pose proof (push_zero_exit_result__push_finalization S_before key_written data_written key_current data_current n data_x key_x PreH6 PreH7) as Hresult.
+  assert (Hrep : heap_representation (multiset_insert S_before (heap_item key_x data_x)) key_current data_current (n+1)).
   { apply push_result_representation__push_finalization; assumption. }
-  sep_apply (concrete_arrays_to_store_heap__build_finalization key_pre data_pre
-    (multiset_insert S_before (heap_item key_x_pre data_x_pre)) key_current data_current (n_pre+1) ltac:(lia) Hrep).
-  entailer!.
+  sep_apply (concrete_arrays_to_store_heap__build_finalization key data
+    (multiset_insert S_before (heap_item key_x data_x)) key_current data_current (n+1) ltac:(lia) Hrep).
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Lemma proof_of_push_return_wit_1 : push_return_wit_1.
@@ -100,11 +96,11 @@ Qed.
 Lemma proof_of_push_return_wit_2_split_goal_spatial : push_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hrep : heap_representation (multiset_insert S_before (heap_item key_x_pre data_x_pre)) key_current data_current (n_pre+1)).
+  assert (Hrep : heap_representation (multiset_insert S_before (heap_item key_x data_x)) key_current data_current (n+1)).
   { apply push_result_representation__push_finalization; assumption. }
-  sep_apply (concrete_arrays_to_store_heap__build_finalization key_pre data_pre
-    (multiset_insert S_before (heap_item key_x_pre data_x_pre)) key_current data_current (n_pre+1) ltac:(lia) Hrep).
-  entailer!.
+  sep_apply (concrete_arrays_to_store_heap__build_finalization key data
+    (multiset_insert S_before (heap_item key_x data_x)) key_current data_current (n+1) ltac:(lia) Hrep).
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Lemma proof_of_push_return_wit_2 : push_return_wit_2.
@@ -116,39 +112,39 @@ Qed.
 Lemma proof_of_build_entail_wit_1 : build_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  destruct (Z.eq_dec n_pre 0) as [Hzero | Hpositive].
-  - subst n_pre.
+  destruct (Z.eq_dec n 0) as [Hzero | Hpositive].
+  - subst n.
     Left.
     finish_entail.
   - Right.
-    assert (Hone : 1 <= n_pre) by lia.
+    assert (Hone : 1 <= n) by lia.
     pose proof
       (build_initial_prefix__build_progress
-        key_input data_input n_pre PreH3 PreH4 Hone)
+        key_input data_input n PreH3 PreH4 Hone)
       as [Hprefix Hrepresentation].
     sep_apply
       (IntArray.full_split_to_seg
-        key_pre 1 n_pre key_input);
+        key 1 n key_input);
       try lia.
     sep_apply
       (IntArray.full_split_to_seg
-        data_pre 1 n_pre data_input);
+        data 1 n data_input);
       try lia.
     Exists
-      (sublist 0 1 key_input)
-      (sublist 0 1 data_input)
       (list_to_multiset
-        (heap_item (Znth 0 key_input 0) (Znth 0 data_input 0) :: nil)).
+        (heap_item (Znth 0 key_input 0) (Znth 0 data_input 0) :: nil))
+      (sublist 0 1 key_input)
+      (sublist 0 1 data_input).
     sep_apply
       (IntArray.seg_to_full
-        key_pre 0 1 (sublist 0 1 key_input)).
+        key 0 1 (sublist 0 1 key_input)).
     sep_apply
       (IntArray.seg_to_full
-        data_pre 0 1 (sublist 0 1 data_input)).
+        data 0 1 (sublist 0 1 data_input)).
     finish_entail.
     all:
-      try (replace (key_pre + 0 * sizeof(INT)) with key_pre by lia);
-      try (replace (data_pre + 0 * sizeof(INT)) with data_pre by lia);
+      try (replace (key + 0 * sizeof(INT)) with key by lia);
+      try (replace (data + 0 * sizeof(INT)) with data by lia);
       try (replace (1 - 0) with 1 by lia);
       cancel.
 Qed.
@@ -157,14 +153,14 @@ Lemma proof_of_build_entail_wit_2 : build_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hdata_x :
-    Znth (i - i) (sublist i n_pre data_input) 0 =
+    Znth (i - i) (sublist i n data_input) 0 =
     Znth i data_input 0).
   {
     rewrite Znth_sublist by lia.
     f_equal; lia.
   }
   assert (Hkey_x :
-    Znth (i - i) (sublist i n_pre key_input) 0 =
+    Znth (i - i) (sublist i n key_input) 0 =
     Znth i key_input 0).
   {
     rewrite Znth_sublist by lia.
@@ -174,18 +170,14 @@ Proof.
   pose proof PreH9 as Hrep_lengths.
   destruct Hrep_lengths as
     [_ [_ [_ [Hkey_prefix_len [Hdata_prefix_len _]]]]].
-  Exists
-    (key_prefix ++ (Znth i key_input 0 :: nil))
-    (data_prefix ++ (Znth i data_input 0 :: nil))
-    (key_prefix ++ (Znth i key_input 0 :: nil))
-    (data_prefix ++ (Znth i data_input 0 :: nil)) S_prefix_2.
+  Exists S_prefix (key_prefix ++ (Znth i key_input 0 :: nil)) (data_prefix ++ (Znth i data_input 0 :: nil)) (key_prefix ++ (Znth i key_input 0 :: nil)) (data_prefix ++ (Znth i data_input 0 :: nil)).
   sep_apply
     (build_append_next_cell__build_progress
-      key_pre i n_pre key_prefix key_input);
+      key i n key_prefix key_input);
     try lia.
   sep_apply
     (build_append_next_cell__build_progress
-      data_pre i n_pre data_prefix data_input);
+      data i n data_prefix data_input);
     try lia.
   finish_entail;
     try (eapply push_appended_source__push_initialization; eauto);
@@ -199,8 +191,7 @@ Proof.
     (heap_parent_positive_bounds__push_sift_up
       child i ltac:(lia) ltac:(lia))
     as [Hparent_nonnegative [Hparent_lt Hparent_bound]].
-  Exists key_current_2 data_current_2
-    key_written_2 data_written_2 S_prefix_2.
+  Exists S_prefix key_written data_written key_current data_current.
   finish_entail;
   unfold heap_parent in
     Hparent_nonnegative, Hparent_lt, Hparent_bound;
@@ -210,8 +201,7 @@ Qed.
 Lemma proof_of_build_entail_wit_4 : build_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists data_current_2 key_written_2
-    data_written_2 S_prefix_2 key_current_2.
+  Exists S_prefix key_written data_written key_current data_current.
   finish_entail;
     try (eapply push_break_establishes_result__push_sift_up; eauto).
 Qed.
@@ -221,14 +211,11 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof
     (push_swap_advances_loop__push_sift_up
-      key_written_2 data_written_2 key_current_2 data_current_2
+      key_written data_written key_current data_current
       i child parent data_x key_x
       PreH18 PreH8 PreH13 PreH1)
     as (Hkey_child & Hdata_child & Hloop).
-  Exists
-    (replace_Znth child (Znth parent key_current_2 0) (replace_Znth parent (Znth child key_current_2 0) key_current_2))
-    (replace_Znth child (Znth parent data_current_2 0) (replace_Znth parent (Znth child data_current_2 0) data_current_2))
-    key_written_2 data_written_2 S_prefix_2.
+  Exists S_prefix key_written data_written (replace_Znth child (Znth parent key_current 0) (replace_Znth parent (Znth child key_current 0) key_current)) (replace_Znth child (Znth parent data_current 0) (replace_Znth parent (Znth child data_current 0) data_current)).
   finish_entail.
 Qed.
 
@@ -236,11 +223,11 @@ Lemma proof_of_build_entail_wit_6_1 : build_entail_wit_6_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hchild : child = 0) by lia; subst child.
-  pose proof (push_zero_exit_result__push_finalization S_prefix_2 key_written data_written key_current data_current i data_x key_x PreH13 PreH14) as Hresult.
-  pose proof (push_result_representation__push_finalization S_prefix_2 key_current data_current i data_x key_x ltac:(lia) Hresult) as Hrep.
-  assert (Hprefix : BuildPrefixState (multiset_insert S_prefix_2 (heap_item key_x data_x)) key_input data_input (i+1)).
+  pose proof (push_zero_exit_result__push_finalization S_prefix key_written data_written key_current data_current i data_x key_x PreH13 PreH14) as Hresult.
+  pose proof (push_result_representation__push_finalization S_prefix key_current data_current i data_x key_x ltac:(lia) Hresult) as Hrep.
+  assert (Hprefix : BuildPrefixState (multiset_insert S_prefix (heap_item key_x data_x)) key_input data_input (i+1)).
   { eapply build_prefix_extend__build_progress; eauto; lia. }
-  Exists key_current data_current (multiset_insert S_prefix_2 (heap_item key_x data_x)).
+  Exists (multiset_insert S_prefix (heap_item key_x data_x)) key_current data_current.
   finish_entail.
 Qed.
 
@@ -248,10 +235,10 @@ Lemma proof_of_build_entail_wit_6_2 : build_entail_wit_6_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof PreH18 as Hresult.
-  pose proof (push_result_representation__push_finalization S_prefix_2 key_current data_current i data_x key_x ltac:(lia) Hresult) as Hrep.
-  assert (Hprefix : BuildPrefixState (multiset_insert S_prefix_2 (heap_item key_x data_x)) key_input data_input (i+1)).
+  pose proof (push_result_representation__push_finalization S_prefix key_current data_current i data_x key_x ltac:(lia) Hresult) as Hrep.
+  assert (Hprefix : BuildPrefixState (multiset_insert S_prefix (heap_item key_x data_x)) key_input data_input (i+1)).
   { eapply build_prefix_extend__build_progress; eauto; lia. }
-  Exists key_current data_current (multiset_insert S_prefix_2 (heap_item key_x data_x)).
+  Exists (multiset_insert S_prefix (heap_item key_x data_x)) key_current data_current.
   finish_entail.
 Qed.
 
@@ -262,31 +249,22 @@ Lemma priority_queue_index_undef_pair_to_heap_tail_zero :
     heap_tail key 0 ** heap_tail data 0.
 Proof.
   intros key data.
-  apply derivable1_sepcon_mono;
-    apply undef_seg_to_heap_tail;
-    unfold heap_capacity; lia.
+  apply derivable1_sepcon_mono.
+  - apply (undef_seg_to_heap_tail key 0 ltac:(unfold heap_capacity; lia)).
+  - apply (undef_seg_to_heap_tail data 0 ltac:(unfold heap_capacity; lia)).
 Qed.
 
 Lemma proof_of_build_return_wit_1_split_goal_spatial : build_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst n_pre.
+  subst n.
   apply Zlength_nil_inv in PreH4.
   apply Zlength_nil_inv in PreH5.
   subst key_input data_input.
-  rewrite (IntArray.full_empty key_pre 0).
-  rewrite (IntArray.full_empty data_pre 0).
-  Intros.
-  Intros.
-  unfold store_heap.
-  Exists (@nil Z) (@nil Z).
-  rewrite (IntArray.full_empty key_pre 0).
-  rewrite (IntArray.full_empty data_pre 0).
-  eapply derivable1_trans with
-    (y := heap_tail key_pre 0 ** heap_tail data_pre 0).
-  - apply priority_queue_index_undef_pair_to_heap_tail_zero.
-  - finish_entail.
-    unfold heap_representation, heap_relation, heap_ordered,
+  rewrite !derivable1_sepcon_assoc1.
+  eapply concrete_arrays_to_store_heap__build_finalization.
+  - unfold heap_capacity; lia.
+  - unfold heap_representation, heap_relation, heap_ordered,
       multiset_size, list_to_multiset, heap_capacity.
     simpl.
     repeat split; try lia.
@@ -295,18 +273,18 @@ Qed.
 
 Lemma proof_of_build_return_wit_1 : build_return_wit_1.
 Proof.
-  left.
+  aggressive_pre_process.
   Goal_apply proof_of_build_return_wit_1_split_goal_spatial.
 Qed.
 
 Lemma proof_of_build_return_wit_2_split_goal_spatial : build_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   rewrite !Zsublist_nil by lia.
-  rewrite (IntArray.seg_empty key_pre n_pre n_pre).
-  rewrite (IntArray.seg_empty data_pre n_pre n_pre).
+  rewrite (IntArray.seg_empty key n n).
+  rewrite (IntArray.seg_empty data n n).
   assert (Hequiv :
     multiset_equiv S_prefix
       (list_to_multiset (pair_list key_input data_input))).
@@ -319,18 +297,18 @@ Proof.
   pose proof
     (store_heap_equiv_transport__build_finalization
       S_prefix (list_to_multiset (pair_list key_input data_input))
-      key_prefix data_prefix n_pre Hequiv PreH9)
+      key_prefix data_prefix n Hequiv PreH9)
     as Hrep_target.
   sep_apply
     (concrete_arrays_to_store_heap__build_finalization
-      key_pre data_pre (list_to_multiset (pair_list key_input data_input))
-      key_prefix data_prefix n_pre ltac:(lia) Hrep_target).
-  entailer!.
+      key data (list_to_multiset (pair_list key_input data_input))
+      key_prefix data_prefix n ltac:(lia) Hrep_target).
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Lemma proof_of_build_return_wit_2 : build_return_wit_2.
 Proof.
-  right.
+  aggressive_pre_process.
   Goal_apply proof_of_build_return_wit_2_split_goal_spatial.
 Qed.
 
@@ -342,28 +320,26 @@ Proof.
   Intros before_data.
   pose proof H as Hrep_bounds.
   destruct Hrep_bounds as [Hsize_nonnegative [Hcapacity_bound _]].
-  assert (Hbounds : 0 <= n_pre <= heap_capacity) by lia.
+  assert (Hbounds : 0 <= n <= heap_capacity) by lia.
   sep_apply_l_atomic
-    (heap_tail_to_undef_seg key_pre n_pre Hbounds).
+    (heap_tail_to_undef_seg key n Hbounds).
   sep_apply_l_atomic
-    (heap_tail_to_undef_seg data_pre n_pre Hbounds).
+    (heap_tail_to_undef_seg data n Hbounds).
   pose proof
     (heap_root_is_multiset_minimum__pop_initialization
-      S_before before_key before_data n_pre PreH1 H)
+      S_before before_key before_data n PreH1 H)
     as [Hprefix Hminimum].
   pose proof H as Hrepresentation.
   destruct Hrepresentation as [_ [Hcapacity _]].
-  Exists
-    (heap_item
-      (Znth 0 before_key 0) (Znth 0 before_data 0))
-    before_key before_data.
+  Exists before_key before_data (heap_item
+      (Znth 0 before_key 0) (Znth 0 before_data 0)).
   finish_entail.
 Qed.
 
 Lemma proof_of_pop_entail_wit_2 : pop_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists before_key before_data popped_2.
+  Exists before_key before_data popped.
   finish_entail.
   all:
     unfold PrefixMinimum in PreH4;
@@ -374,28 +350,24 @@ Qed.
 
 Lemma proof_of_pop_entail_wit_3 : pop_entail_wit_3.
 Proof.
-  right.
   LLM_pre_process ltac:(int_auto).
-  subst n_pre.
-  Exists popped_2.
-  eapply derivable1_trans with
-    (y := IntArray.full key_pre 1 before_key **
-      IntArray.undef_seg key_pre 1 heap_capacity **
-      IntArray.full data_pre 1 before_data **
-      IntArray.undef_seg data_pre 1 heap_capacity).
-  - repeat cancel.
-  - eapply derivable1_trans with
-      (y := store_heap key_pre data_pre
-        (multiset_remove S_before popped_2) 0).
-    + apply singleton_store_heap_after_remove__pop_singleton;
-        assumption.
-    + finish_entail.
+  subst n.
+  Exists popped.
+  split_pure_spatial.
+  - rewrite !derivable1_sepcon_assoc1.
+    apply derivable1_sepcon_mono.
+    + apply derivable1_sepcon_mono.
+      * apply (singleton_store_heap_after_remove__pop_singleton
+          key data S_before before_key before_data popped PreH6 PreH8).
+      * apply derivable1_refl.
+    + apply derivable1_refl.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma proof_of_pop_entail_wit_4 : pop_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists before_key_2 before_data_2 popped_2.
+  Exists before_key before_data popped.
   finish_entail.
   unfold heap_capacity in *.
   lia.
@@ -410,31 +382,26 @@ Proof.
      _ & Hordered).
   pose proof
     (pop_root_replacement_loop_state__pop_initialization
-      before_key_2 before_data_2 n_pre
+      before_key before_data n
       PreH3 Hkey_length Hdata_length Hordered)
     as Hloop.
-  Exists
-    (replace_Znth 0
-      (Znth (n_pre - 1) before_key_2 0) before_key_2)
-    (replace_Znth 0
-      (Znth (n_pre - 1) before_data_2 0) before_data_2)
-    before_key_2 before_data_2 popped_2.
+  Exists before_key before_data (replace_Znth 0
+      (Znth (n - 1) before_key 0) before_key) (replace_Znth 0
+      (Znth (n - 1) before_data 0) before_data) popped.
   finish_entail.
 Qed.
 
 Lemma proof_of_pop_entail_wit_6 : pop_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists current_key_2 current_data_2
-    before_key_2 before_data_2 popped_2.
+  Exists before_key before_data current_key current_data popped.
   finish_entail.
 Qed.
 
 Lemma proof_of_pop_entail_wit_7_1 : pop_entail_wit_7_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists current_data_2 before_key_2 before_data_2
-    current_key_2 popped_2.
+  Exists before_key before_data current_key current_data popped.
   subst smallest left right.
   finish_entail.
   replace (idx * 2 + 1 + 1) with (heap_right_child idx)
@@ -450,8 +417,7 @@ Qed.
 Lemma proof_of_pop_entail_wit_7_2 : pop_entail_wit_7_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists current_data_2 before_key_2 before_data_2
-    current_key_2 popped_2.
+  Exists before_key before_data current_key current_data popped.
   subst smallest left right.
   finish_entail.
   apply pop_select_left__pop_child_selection.
@@ -463,8 +429,7 @@ Qed.
 Lemma proof_of_pop_entail_wit_7_3 : pop_entail_wit_7_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists current_data_2 before_key_2 before_data_2
-    current_key_2 popped_2.
+  Exists before_key before_data current_key current_data popped.
   subst smallest left right.
   finish_entail.
   apply pop_select_left__pop_child_selection.
@@ -479,11 +444,10 @@ Qed.
 Lemma proof_of_pop_entail_wit_8 : pop_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists current_data_2 before_key_2 before_data_2
-    current_key_2 popped_2.
+  Exists before_key before_data current_key current_data popped.
   assert (Hready :
-    PopReadyState before_key_2 before_data_2
-      current_key_2 current_data_2 n_pre popped_2).
+    PopReadyState before_key before_data
+      current_key current_data n popped).
   {
     eapply pop_comparison_ready__pop_ready_exit; eauto.
   }
@@ -492,11 +456,11 @@ Proof.
     (_ & _ & _ & _ & _ & _ & Hselected_choice & _).
   subst left right.
   unfold heap_selected_child in Hselected_choice.
-  destruct (Z_lt_dec (heap_right_child idx) (n_pre - 1)).
+  destruct (Z_lt_dec (heap_right_child idx) (n - 1)).
   - destruct
       (Z.leb
-        (Znth (heap_left_child idx) current_key_2 0)
-        (Znth (heap_right_child idx) current_key_2 0));
+        (Znth (heap_left_child idx) current_key 0)
+        (Znth (heap_right_child idx) current_key 0));
       subst smallest;
       unfold heap_left_child, heap_right_child in *;
       finish_entail.
@@ -516,7 +480,7 @@ Proof.
      Hselected_parent & Hselected_choice & Hselected_dominates).
   pose proof
     (pop_next_index_arithmetic__pop_swap_transition
-      current_key_2 (n_pre - 1) idx smallest
+      current_key (n - 1) idx smallest
       PreH6 PreH11 Hselected_choice)
     as (Hleft_nonnegative & Hleft_bound &
         Hright_nonnegative & Hright_bound).
@@ -526,25 +490,22 @@ Proof.
     Hright_nonnegative, Hright_bound.
   pose proof
     (pop_swap_advances_loop__pop_swap_transition
-      before_key_2 before_data_2 current_key_2 current_data_2
-      n_pre idx smallest PreH16 PreH12 PreH1)
+      before_key before_data current_key current_data
+      n idx smallest PreH16 PreH12 PreH1)
     as (Hkey_read & Hdata_read & Hloop).
-  Exists
-    (replace_Znth smallest (Znth idx current_key_2 0) (replace_Znth idx (Znth smallest current_key_2 0) current_key_2))
-    (replace_Znth smallest (Znth idx current_data_2 0) (replace_Znth idx (Znth smallest current_data_2 0) current_data_2))
-    before_key_2 before_data_2 popped_2.
+  Exists before_key before_data (replace_Znth smallest (Znth idx current_key 0) (replace_Znth idx (Znth smallest current_key 0) current_key)) (replace_Znth smallest (Znth idx current_data 0) (replace_Znth idx (Znth smallest current_data 0) current_data)) popped.
   finish_entail; unfold heap_capacity in *; lia.
 Qed.
 
 Lemma proof_of_pop_return_wit_1 : pop_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hready : PopReadyState before_key before_data current_key current_data n_pre popped_2).
+  assert (Hready : PopReadyState before_key before_data current_key current_data n popped).
   { eapply pop_leaf_ready__pop_ready_exit; [exact PreH11 | exact PreH13 | unfold heap_left_child; lia]. }
-  assert (Hresult : PopResult S_before before_key before_data current_key current_data n_pre popped_2).
+  assert (Hresult : PopResult S_before before_key before_data current_key current_data n popped).
   { eapply pop_ready_write_result__pop_finalization; eauto. }
-  sep_apply_l_atomic (pop_result_store_retired_pair__pop_finalization key_pre data_pre S_before before_key before_data current_key current_data n_pre popped_2 ltac:(lia) Hresult).
-  Exists result_data popped_2 result_key.
+  sep_apply_l_atomic (pop_result_store_retired_pair__pop_finalization key data S_before before_key before_data current_key current_data n popped ltac:(lia) Hresult).
+  Exists popped result_key result_data.
   finish_entail.
 Qed.
 
@@ -552,18 +513,18 @@ Lemma proof_of_pop_return_wit_2 : pop_return_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof PreH20 as Hready.
-  assert (Hresult : PopResult S_before before_key before_data current_key current_data n_pre popped_2).
+  assert (Hresult : PopResult S_before before_key before_data current_key current_data n popped).
   { eapply pop_ready_write_result__pop_finalization; eauto. }
-  sep_apply_l_atomic (pop_result_store_retired_pair__pop_finalization key_pre data_pre S_before before_key before_data current_key current_data n_pre popped_2 ltac:(lia) Hresult).
-  Exists result_data popped_2 result_key.
+  sep_apply_l_atomic (pop_result_store_retired_pair__pop_finalization key data S_before before_key before_data current_key current_data n popped ltac:(lia) Hresult).
+  Exists popped result_key result_data.
   finish_entail.
 Qed.
 
 Lemma proof_of_pop_return_wit_3 : pop_return_wit_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists result_data popped_2 result_key.
-  subst n_pre.
+  Exists popped result_key result_data.
+  subst n.
   finish_entail.
   replace (1 - 1) with 0 by lia.
   repeat cancel.

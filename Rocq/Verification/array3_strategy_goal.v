@@ -3,7 +3,7 @@ Import naive_C_Rules.
 Local Open Scope sac.
 
 Definition array3_strategy1 :=
-  forall (ak : Z) (k : Z) (i : Z) (n : Z) (m : Z) (am : Z) (p : Z) (cubes : (@list (@list (@list Z)))),
+  forall (ak : Z) (k : Z) (i : Z) (n : Z) (m : Z) (am : Z) (p : Z) (cubes : (@list (@list (@list Z)))) `((@Inhabited (@list (@list Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -17,9 +17,9 @@ Definition array3_strategy1 :=
     emp **
     ((IntArray3.missing_i p i 0 n m k cubes))
     ) ** (
-    ALL (plane : (@list (@list Z))) (__default_app1_app1_Z : (@list (@list Z))),
+    ALL (plane : (@list (@list Z))),
       TT &&
-      (“ (plane = (Znth i cubes __default_app1_app1_Z)) ”) &&
+      (“ (plane = (Znth i cubes inhabitant)) ”) &&
       emp -*
       TT &&
       emp **
@@ -27,7 +27,7 @@ Definition array3_strategy1 :=
       ).
 
 Definition array3_strategy2 :=
-  forall (ak2 : Z) (k : Z) (am : Z) (m : Z) (n : Z) (i : Z) (j : Z) (l : Z) (ak : Z) (__default_app1_app1_Z : (@list (@list Z))) (p : Z) (cubes : (@list (@list (@list Z)))),
+  forall (ak2 : Z) (k : Z) (am : Z) (m : Z) (n : Z) (i : Z) (j : Z) (l : Z) (ak : Z) (p : Z) (cubes : (@list (@list (@list Z)))) `((@Inhabited (@list (@list Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -45,7 +45,7 @@ Definition array3_strategy2 :=
     TT &&
     emp **
     ((IntArray3.missing_i p i 0 n m k cubes)) **
-    ((IntArray2.full (p + (i * (am * (ak * sizeof(INT))))) m k (Znth i cubes __default_app1_app1_Z)))
+    ((IntArray2.full (p + (i * (am * (ak * sizeof(INT))))) m k (Znth i cubes inhabitant)))
     ) ** (
     ALL (v : Z),
       TT &&
@@ -57,7 +57,7 @@ Definition array3_strategy2 :=
       ).
 
 Definition array3_strategy6 :=
-  forall (ak2 : Z) (k : Z) (am : Z) (m : Z) (n : Z) (i : Z) (ak : Z) (p : Z) (cubes : (@list (@list (@list Z)))),
+  forall (ak2 : Z) (k : Z) (am : Z) (m : Z) (n : Z) (i : Z) (ak : Z) (p : Z) (cubes : (@list (@list (@list Z)))) `((@Inhabited (@list (@list Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -72,9 +72,9 @@ Definition array3_strategy6 :=
     emp **
     ((IntArray3.missing_i p i 0 n m k cubes))
     ) ** (
-    ALL (plane : (@list (@list Z))) (__default_app1_app1_Z : (@list (@list Z))),
+    ALL (plane : (@list (@list Z))),
       TT &&
-      (“ (plane = (Znth i cubes __default_app1_app1_Z)) ”) &&
+      (“ (plane = (Znth i cubes inhabitant)) ”) &&
       emp -*
       TT &&
       emp **
@@ -118,7 +118,7 @@ Definition array3_strategy5 :=
     ).
 
 Definition array3_strategy3 :=
-  forall (ak : Z) (k : Z) (i : Z) (n : Z) (m : Z) (am : Z) (p : Z) (cubes : (@list (@list (@list Z)))) (__default_app1_app1_Z : (@list (@list Z))),
+  forall (ak : Z) (k : Z) (i : Z) (n : Z) (m : Z) (am : Z) (p : Z) (cubes : (@list (@list (@list Z)))) `((@Inhabited (@list (@list Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -126,7 +126,7 @@ Definition array3_strategy3 :=
     (“ (ak = k) ”) &&
     emp **
     ((IntArray3.missing_i p i 0 n m k cubes)) **
-    ((IntArray2.full (p + (i * (am * (ak * sizeof(INT))))) m k (Znth i cubes __default_app1_app1_Z)))
+    ((IntArray2.full (p + (i * (am * (ak * sizeof(INT))))) m k (Znth i cubes inhabitant)))
     |--
     (
     TT &&
@@ -140,7 +140,7 @@ Definition array3_strategy3 :=
     ).
 
 Definition array3_strategy7 :=
-  forall (ak2 : Z) (k : Z) (am : Z) (m : Z) (n : Z) (i : Z) (ak : Z) (p : Z) (cubes : (@list (@list (@list Z)))) (__default_app1_app1_Z : (@list (@list Z))),
+  forall (ak2 : Z) (k : Z) (am : Z) (m : Z) (n : Z) (i : Z) (ak : Z) (p : Z) (cubes : (@list (@list (@list Z)))) `((@Inhabited (@list (@list Z)))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
@@ -149,7 +149,7 @@ Definition array3_strategy7 :=
     (“ (ak2 = k) ”) &&
     emp **
     ((IntArray3.missing_i p i 0 n m k cubes)) **
-    ((IntArray2.full ((p + (i * (am * (ak * sizeof(INT))))) + (0 * (ak2 * sizeof(INT)))) m k (Znth i cubes __default_app1_app1_Z)))
+    ((IntArray2.full ((p + (i * (am * (ak * sizeof(INT))))) + (0 * (ak2 * sizeof(INT)))) m k (Znth i cubes inhabitant)))
     |--
     (
     TT &&

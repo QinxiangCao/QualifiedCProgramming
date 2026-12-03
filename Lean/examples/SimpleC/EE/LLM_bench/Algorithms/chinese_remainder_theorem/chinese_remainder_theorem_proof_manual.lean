@@ -194,7 +194,7 @@ private theorem crt_input_from_annotation (remainders moduli : List Int)
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_1 : chinese_remainder_theorem_safety_wit_3_split_goal_1 := by
   unfold chinese_remainder_theorem_safety_wit_3_split_goal_1
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -212,7 +212,7 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_1 : chinese_r
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_2 : chinese_remainder_theorem_safety_wit_3_split_goal_2 := by
   unfold chinese_remainder_theorem_safety_wit_3_split_goal_2
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -231,17 +231,17 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_2 : chinese_r
 theorem proof_of_chinese_remainder_theorem_safety_wit_3 : chinese_remainder_theorem_safety_wit_3 := by
   unfold chinese_remainder_theorem_safety_wit_3
   right
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_1 moduli_l remainders_l n_pre remainders_pre moduli_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_2 moduli_l remainders_l n_pre remainders_pre moduli_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_1 remainders_l moduli_l n_pre remainders_pre moduli_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_2 remainders_l moduli_l n_pre remainders_pre moduli_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_1 : chinese_remainder_theorem_safety_wit_7_split_goal_1 := by
   unfold chinese_remainder_theorem_safety_wit_7_split_goal_1
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -257,7 +257,7 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_1 : chinese_r
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_2 : chinese_remainder_theorem_safety_wit_7_split_goal_2 := by
   unfold chinese_remainder_theorem_safety_wit_7_split_goal_2
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -273,17 +273,17 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_2 : chinese_r
 theorem proof_of_chinese_remainder_theorem_safety_wit_7 : chinese_remainder_theorem_safety_wit_7 := by
   unfold chinese_remainder_theorem_safety_wit_7
   right
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_1 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_2 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_1 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_2 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_1 : chinese_remainder_theorem_safety_wit_11_split_goal_1 := by
   unfold chinese_remainder_theorem_safety_wit_11_split_goal_1
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have input_valid_PreH5 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -302,7 +302,7 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_1 : chinese_
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_2 : chinese_remainder_theorem_safety_wit_11_split_goal_2 := by
   unfold chinese_remainder_theorem_safety_wit_11_split_goal_2
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have input_valid_PreH5 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -322,17 +322,17 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_2 : chinese_
 theorem proof_of_chinese_remainder_theorem_safety_wit_11 : chinese_remainder_theorem_safety_wit_11 := by
   unfold chinese_remainder_theorem_safety_wit_11
   right
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   have input_valid_PreH5 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_1 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21))
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_2 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_1 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_2 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21))
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_1 : chinese_remainder_theorem_safety_wit_17_split_goal_1 := by
   unfold chinese_remainder_theorem_safety_wit_17_split_goal_1
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have input_valid_PreH6 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -349,7 +349,7 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_1 : chinese_
 
 theorem proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_2 : chinese_remainder_theorem_safety_wit_17_split_goal_2 := by
   unfold chinese_remainder_theorem_safety_wit_17_split_goal_2
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have input_valid_PreH6 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -367,17 +367,17 @@ theorem proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_2 : chinese_
 theorem proof_of_chinese_remainder_theorem_safety_wit_17 : chinese_remainder_theorem_safety_wit_17 := by
   unfold chinese_remainder_theorem_safety_wit_17
   right
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have input_valid_PreH6 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_1 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22))
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_2 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_1 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_2 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22))
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 : chinese_remainder_theorem_entail_wit_1_split_goal_1 := by
   unfold chinese_remainder_theorem_entail_wit_1_split_goal_1
-  intro moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro remainders_l moduli_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   have input_valid_PreH2 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -388,36 +388,22 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 : chinese_r
     |
       exact PreH3.1.2
 
-theorem proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_2 : chinese_remainder_theorem_entail_wit_1_split_goal_2 := by
-  unfold chinese_remainder_theorem_entail_wit_1_split_goal_2
-  intro moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-  have input_valid_PreH2 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
-  first
-    | solve | assumption
-    | solve | omega
-    | solve | exact crt_unprocessed_zero_init moduli_l
-    | solve | exact crt_consistent_prefix_init remainders_l moduli_l
-    | solve | simp [CRTProduct, sublist, CRTConsistentPrefix, CRTProcessedCongruences, CRTUnprocessedZero, Z.modulo]
-    |
-      exact PreH3.1.1
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_1 : chinese_remainder_theorem_entail_wit_1 := by
   unfold chinese_remainder_theorem_entail_wit_1
   right
-  intro moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro remainders_l moduli_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   have input_valid_PreH2 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_2 moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_2 moduli_l remainders_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 remainders_l moduli_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 remainders_l moduli_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 : chinese_remainder_theorem_entail_wit_2_split_goal_1 := by
   unfold chinese_remainder_theorem_entail_wit_2_split_goal_1
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -433,7 +419,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 : chinese_r
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_2 : chinese_remainder_theorem_entail_wit_2_split_goal_2 := by
   unfold chinese_remainder_theorem_entail_wit_2_split_goal_2
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -449,7 +435,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_2 : chinese_r
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_3 : chinese_remainder_theorem_entail_wit_2_split_goal_3 := by
   unfold chinese_remainder_theorem_entail_wit_2_split_goal_3
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -464,22 +450,22 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_3 : chinese_r
 theorem proof_of_chinese_remainder_theorem_entail_wit_2 : chinese_remainder_theorem_entail_wit_2 := by
   unfold chinese_remainder_theorem_entail_wit_2
   right
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_2 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_2 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_3 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_3 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_2 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_2 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_3 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_3 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1 : chinese_remainder_theorem_entail_wit_3_split_goal_1 := by
   unfold chinese_remainder_theorem_entail_wit_3_split_goal_1
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -493,7 +479,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1 : chinese_r
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2 : chinese_remainder_theorem_entail_wit_3_split_goal_2 := by
   unfold chinese_remainder_theorem_entail_wit_3_split_goal_2
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -507,7 +493,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2 : chinese_r
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3 : chinese_remainder_theorem_entail_wit_3_split_goal_3 := by
   unfold chinese_remainder_theorem_entail_wit_3_split_goal_3
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -523,22 +509,22 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3 : chinese_r
 theorem proof_of_chinese_remainder_theorem_entail_wit_3 : chinese_remainder_theorem_entail_wit_3 := by
   unfold chinese_remainder_theorem_entail_wit_3
   right
-  intro moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
-    | exact (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3 moduli_l remainders_l n_pre product i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15))
+    | exact (proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3 remainders_l moduli_l n_pre i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15)
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_1 : chinese_remainder_theorem_entail_wit_4_1_split_goal_1 := by
   unfold chinese_remainder_theorem_entail_wit_4_1_split_goal_1
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have hv := crt_input_from_annotation remainders_l moduli_l PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have h := update_unprocessed remainders_l moduli_l result i product x_v 1
@@ -547,7 +533,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_1 : chinese
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_2 : chinese_remainder_theorem_entail_wit_4_1_split_goal_2 := by
   unfold chinese_remainder_theorem_entail_wit_4_1_split_goal_2
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have hv := crt_input_from_annotation remainders_l moduli_l PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have hm := (hv.2.2.1 i (by omega)).1
@@ -567,7 +553,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_2 : chinese
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_3 : chinese_remainder_theorem_entail_wit_4_1_split_goal_3 := by
   unfold chinese_remainder_theorem_entail_wit_4_1_split_goal_3
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have ht := AUXLib.rem_bounds (Z.rem (x_v * Z.quot product (Znth i moduli_l 0)) product * Znth i remainders_l 0) product (by omega)
   have hb := AUXLib.rem_nonneg_bounds (result + (Z.rem (Z.rem (x_v * Z.quot product (Znth i moduli_l 0)) product * Znth i remainders_l 0) product + product)) product (by omega) (by omega)
@@ -575,7 +561,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_3 : chinese
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_4 : chinese_remainder_theorem_entail_wit_4_1_split_goal_4 := by
   unfold chinese_remainder_theorem_entail_wit_4_1_split_goal_4
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have ht := AUXLib.rem_bounds (Z.rem (x_v * Z.quot product (Znth i moduli_l 0)) product * Znth i remainders_l 0) product (by omega)
   have hb := AUXLib.rem_nonneg_bounds (result + (Z.rem (Z.rem (x_v * Z.quot product (Znth i moduli_l 0)) product * Znth i remainders_l 0) product + product)) product (by omega) (by omega)
@@ -584,21 +570,21 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_4 : chinese
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_1 : chinese_remainder_theorem_entail_wit_4_1 := by
   unfold chinese_remainder_theorem_entail_wit_4_1
   right
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_1 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_2 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_3 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_4 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_1 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_2 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_3 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_4 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
       | assumption
       | omega
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_1 : chinese_remainder_theorem_entail_wit_4_2_split_goal_1 := by
   unfold chinese_remainder_theorem_entail_wit_4_2_split_goal_1
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have hv := crt_input_from_annotation remainders_l moduli_l PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have h := update_unprocessed remainders_l moduli_l result i product x_v 0
@@ -607,7 +593,7 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_1 : chinese
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_2 : chinese_remainder_theorem_entail_wit_4_2_split_goal_2 := by
   unfold chinese_remainder_theorem_entail_wit_4_2_split_goal_2
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have hv := crt_input_from_annotation remainders_l moduli_l PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have hm := (hv.2.2.1 i (by omega)).1
@@ -627,14 +613,14 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_2 : chinese
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_3 : chinese_remainder_theorem_entail_wit_4_2_split_goal_3 := by
   unfold chinese_remainder_theorem_entail_wit_4_2_split_goal_3
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have hb := AUXLib.rem_nonneg_bounds (result + Z.rem (Z.rem (x_v * Z.quot product (Znth i moduli_l 0)) product * Znth i remainders_l 0) product) product (by omega) (by omega)
   omega
 
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_4 : chinese_remainder_theorem_entail_wit_4_2_split_goal_4 := by
   unfold chinese_remainder_theorem_entail_wit_4_2_split_goal_4
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   rw [small_rem_cast32 _ product PreH15 PreH16] at PreH1 ⊢
   have hb := AUXLib.rem_nonneg_bounds (result + Z.rem (Z.rem (x_v * Z.quot product (Znth i moduli_l 0)) product * Znth i remainders_l 0) product) product (by omega) (by omega)
   omega
@@ -642,21 +628,21 @@ theorem proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_4 : chinese
 theorem proof_of_chinese_remainder_theorem_entail_wit_4_2 : chinese_remainder_theorem_entail_wit_4_2 := by
   unfold chinese_remainder_theorem_entail_wit_4_2
   right
-  intro moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_1 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_2 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_3 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_4 moduli_l remainders_l n_pre result i product y_v x_v retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_1 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_2 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_3 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+      | exact proof_of_chinese_remainder_theorem_entail_wit_4_2_split_goal_4 remainders_l moduli_l n_pre product i result retval x_v y_v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
       | assumption
       | omega
 
 theorem proof_of_chinese_remainder_theorem_return_wit_1_split_goal_1 : chinese_remainder_theorem_return_wit_1_split_goal_1 := by
   unfold chinese_remainder_theorem_return_wit_1_split_goal_1
-  intro moduli_l remainders_l n_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro remainders_l moduli_l n_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   refine ⟨⟨PreH16, by omega⟩, ?_⟩
   have hc := (prefix_indexed remainders_l moduli_l i result PreH3 (by omega)).mp PreH18
   intro k hk
@@ -665,18 +651,18 @@ theorem proof_of_chinese_remainder_theorem_return_wit_1_split_goal_1 : chinese_r
 theorem proof_of_chinese_remainder_theorem_return_wit_1 : chinese_remainder_theorem_return_wit_1 := by
   unfold chinese_remainder_theorem_return_wit_1
   right
-  intro moduli_l remainders_l n_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro remainders_l moduli_l n_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have input_valid_PreH3 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals try (apply dump_spatial_left)
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_return_wit_1_split_goal_1 moduli_l remainders_l n_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
-    | exact (proof_of_chinese_remainder_theorem_return_wit_1_split_goal_1 moduli_l remainders_l n_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19)
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_return_wit_1_split_goal_1 remainders_l moduli_l n_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
+    | exact (proof_of_chinese_remainder_theorem_return_wit_1_split_goal_1 remainders_l moduli_l n_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19)
     | trivial
 
 theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_1 : chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_1 := by
   unfold chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_1
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have input_valid_PreH13 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -693,7 +679,7 @@ theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_1
 
 theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_2 : chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_2 := by
   unfold chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_2
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have input_valid_PreH13 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -709,7 +695,7 @@ theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_2
 
 theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_3 : chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_3 := by
   unfold chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_3
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have input_valid_PreH13 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   first
     | solve | assumption
@@ -726,13 +712,13 @@ theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_3
 theorem proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure : chinese_remainder_theorem_partial_solve_wit_4_pure := by
   unfold chinese_remainder_theorem_partial_solve_wit_4_pure
   right
-  intro moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have input_valid_PreH13 : (CRTInputValid remainders_l moduli_l) := crt_input_from_annotation _ _ (by assumption) (by assumption) (by assumption) (by assumption) (by assumption) (by assumption)
   aggressive_pre_process
   all_goals first
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_1 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29))
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_2 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29))
-    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_3 moduli_l remainders_l n_pre remainders_pre moduli_pre result i product PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_1 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_2 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29))
+    | (solve | Goal_apply (proof_of_chinese_remainder_theorem_partial_solve_wit_4_pure_split_goal_3 remainders_l moduli_l n_pre remainders_pre moduli_pre product i result PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29))
     | trivial
 
 end SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_manual

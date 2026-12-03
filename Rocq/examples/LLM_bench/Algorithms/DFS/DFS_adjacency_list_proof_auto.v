@@ -20,9 +20,6 @@ Proof. Admitted.
 Lemma proof_of_dfs_adjacency_list_partial_solve_wit_1 : dfs_adjacency_list_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_dfs_adjacency_list_partial_solve_wit_2_pure : dfs_adjacency_list_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_dfs_adjacency_list_partial_solve_wit_2 : dfs_adjacency_list_partial_solve_wit_2.
 Proof. Admitted.
 

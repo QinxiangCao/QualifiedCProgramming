@@ -34,14 +34,16 @@ theorem avl_strategy12_correctness : SimpleC.EE.QCP_demos_LLM.generated.avl_stra
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem avl_strategy25_correctness : SimpleC.EE.QCP_demos_LLM.generated.avl_strategy_goal.avl_strategy25 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.avl_strategy_goal.avl_strategy25
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!)
+  have h : valid_object naive_C_Rules.Arch p (Int.ofNat 1) 1 ∧ valid_unsigned_value 1 x := by assumption
+  have hv : (0 : Int) ≤ x ∧ x < 256 := h.2
+  entailer!
 
 theorem avl_strategy26_correctness : SimpleC.EE.QCP_demos_LLM.generated.avl_strategy_goal.avl_strategy26 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.avl_strategy_goal.avl_strategy26
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!)
+  have h : valid_object naive_C_Rules.Arch p (Int.ofNat 1) 1 ∧ valid_unsigned_value 1 x := by assumption
+  have hv : (0 : Int) ≤ x ∧ x < 256 := h.2
+  entailer!
 
 theorem avl_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.avl_strategy_goal.avl_strategy7 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.avl_strategy_goal.avl_strategy7

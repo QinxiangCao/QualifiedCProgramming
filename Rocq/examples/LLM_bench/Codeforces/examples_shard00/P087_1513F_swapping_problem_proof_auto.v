@@ -89,9 +89,6 @@ Proof. Admitted.
 Lemma proof_of_overlap_partial_solve_wit_1 : overlap_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_overlap_partial_solve_wit_2_pure : overlap_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_overlap_partial_solve_wit_2 : overlap_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -105,9 +102,6 @@ Lemma proof_of_overlap_partial_solve_wit_5 : overlap_partial_solve_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_overlap_partial_solve_wit_6 : overlap_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_overlap_partial_solve_wit_7_pure : overlap_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_overlap_partial_solve_wit_7 : overlap_partial_solve_wit_7.
@@ -191,13 +185,7 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_9_pure : solver_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_10_pure : solver_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10.

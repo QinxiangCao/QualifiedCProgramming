@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib.Spec */
 /*
  * Codeforces 1721/D - Maximum AND  (rating 1800, BITMASKS)
  *
@@ -12,6 +15,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P058-solver-support */
 /*@ Import Coq Require Import AUXLib.MonotonicList */
+/*@ Import Lean import AUXLib.MonotonicList */
+/*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib */
 /*@ Extern Coq
       (Spec : list Z -> list Z -> Z -> Prop)

@@ -10,22 +10,22 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function mpz_init -----*)
 
 Definition mpz_init_safety_wit_1 :=
-forall (x_pre: Z),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+forall (x: Z) ,
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition mpz_init_safety_wit_2 :=
-forall (x_pre: Z),
-  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+forall (x: Z) ,
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -33,29 +33,29 @@ forall (x_pre: Z),
 
 Definition mpz_init_return_wit_1 :=
 (
-forall (x_pre: Z),
-  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ( &( "mpz_dummy_limb" ) ))
+forall (x: Z) ,
+  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ( &( "mpz_dummy_limb" ) ))
 |--
-  (store_Z_dummy x_pre ( &( "mpz_dummy_limb" ) ) )
+  (store_Z_dummy x ( &( "mpz_dummy_limb" ) ) )
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)),
-  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ( &( "mpz_dummy_limb" ) ))
+forall (x: Z)  (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)),
+  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ( &( "mpz_dummy_limb" ) ))
 |--
-  (store_Z_dummy x_pre ( &( "mpz_dummy_limb" ) ) )
+  (store_Z_dummy x ( &( "mpz_dummy_limb" ) ) )
 ).
 
 Definition mpz_init_return_wit_1_split_goal_spatial :=
-forall (x_pre: Z) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)),
-  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ( &( "mpz_dummy_limb" ) ))
+forall (x: Z)  (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)),
+  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ( &( "mpz_dummy_limb" ) ))
 |--
-  (store_Z_dummy x_pre ( &( "mpz_dummy_limb" ) ) )
+  (store_Z_dummy x ( &( "mpz_dummy_limb" ) ) )
 .
 
 (* Shallow FunAssertion specs for mpz_init. *)
@@ -64,38 +64,38 @@ Definition mpz_init_sig : FuncSig := ([ * struct "__mpz_struct"], void)%ctype.
 Definition mpz_init_abs : Spec mpz_init_sig :=
   fun F =>
 HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x_pre =>
-  (((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
-  (fun x_pre (_retval : unit) =>
-  ((store_Z x_pre 0 )))
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun x (_ : unit) =>
+  ((store_Z x 0 )))
   F.
 
 Definition mpz_init_dummy : Spec mpz_init_sig :=
   fun F =>
 HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x_pre =>
-  (((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
-  (fun x_pre (_retval : unit) =>
-  ((store_Z_dummy x_pre ( &( "mpz_dummy_limb" ) ) )))
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun x (_ : unit) =>
+  ((store_Z_dummy x ( &( "mpz_dummy_limb" ) ) )))
   F.
 
 Definition mpz_init_dummy_entail_abs :=
-forall (x_pre: Z),
-  (((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_))
+forall (x: Z) ,
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_))
 |--
-  (((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x_pre)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_))
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_))
   **
-  (  ((store_Z_dummy x_pre ( &( "mpz_dummy_limb" ) ) ))
+  (  ((store_Z_dummy x ( &( "mpz_dummy_limb" ) ) ))
   -*
-  ((store_Z x_pre 0 )))
+  ((store_Z x 0 )))
 .
 
 Module Type VC_Correct.

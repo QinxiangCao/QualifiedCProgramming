@@ -26,26 +26,34 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  rewrite (Z.quot_div_nonneg days m_pre ltac:(lia) ltac:(lia)).
-  rewrite (Z.quot_div_nonneg (days + 1) m_pre ltac:(lia) ltac:(lia)).
-  rewrite (Z.rem_mod_nonneg (days + 1) m_pre ltac:(lia) ltac:(lia)) in PreH1.
-  pose proof (Z.mod_pos_bound days m_pre ltac:(lia)) as Hmod_days.
-  pose proof (Z.div_mod (days + 1) m_pre ltac:(lia)) as Hdiv_next.
-  assert (Hquot : (days + 1) / m_pre - 1 = days / m_pre).
-  { apply Z.div_unique_pos with (r := m_pre - 1).
-    - lia.
-    - nia. }
-  nia.
+  unfold solver_entail_wit_2_1_split_goal_1. intros.
+  destruct (Z_le_gt_dec d days) as [Hle|Hgt].
+  - apply PreH12; lia.
+  - assert (d - 1 = days) as Heq by lia. rewrite Heq. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_2 : solver_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite (Z.quot_div_nonneg days m_pre ltac:(lia) ltac:(lia)) in PreH11.
-  pose proof (Z.mod_pos_bound days m_pre ltac:(lia)) as Hmod_days.
-  pose proof (Z.div_mod days m_pre ltac:(lia)) as Hdiv_days.
-  pose proof (Z.div_pos days m_pre ltac:(lia) ltac:(lia)) as Hdiv_nonneg.
+  rewrite (Z.quot_div_nonneg days m ltac:(lia) ltac:(lia)).
+  rewrite (Z.quot_div_nonneg (days + 1) m ltac:(lia) ltac:(lia)).
+  rewrite (Z.rem_mod_nonneg (days + 1) m ltac:(lia) ltac:(lia)) in PreH1.
+  pose proof (Z.mod_pos_bound days m ltac:(lia)) as Hmod_days.
+  pose proof (Z.div_mod (days + 1) m ltac:(lia)) as Hdiv_next.
+  assert (Hquot : (days + 1) / m - 1 = days / m).
+  { apply Z.div_unique_pos with (r := m - 1).
+    - lia.
+    - nia. }
+  nia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_1_split_goal_3 : solver_entail_wit_2_1_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (Z.quot_div_nonneg days m ltac:(lia) ltac:(lia)) in PreH11.
+  pose proof (Z.mod_pos_bound days m ltac:(lia)) as Hmod_days.
+  pose proof (Z.div_mod days m ltac:(lia)) as Hdiv_days.
+  pose proof (Z.div_pos days m ltac:(lia) ltac:(lia)) as Hdiv_nonneg.
   nia.
 Qed.
 
@@ -54,37 +62,46 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_2_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  rewrite (Z.quot_div_nonneg days m_pre ltac:(lia) ltac:(lia)).
-  rewrite (Z.quot_div_nonneg (days + 1) m_pre ltac:(lia) ltac:(lia)).
-  rewrite (Z.rem_mod_nonneg (days + 1) m_pre ltac:(lia) ltac:(lia)) in PreH1.
-  pose proof (Z.mod_pos_bound days m_pre ltac:(lia)) as Hmod_days.
-  pose proof (Z.div_mod days m_pre ltac:(lia)) as Hdiv_days.
-  destruct (Z.eq_dec (days mod m_pre + 1) m_pre) as [Hwrap | Hnowrap].
-  - assert (Hzero : (days + 1) mod m_pre = 0).
-    { symmetry. apply Z.mod_unique_pos with (q := days / m_pre + 1).
-      + lia.
-      + nia. }
-    contradiction.
-  - assert (Hbound : 0 <= days mod m_pre + 1 < m_pre) by lia.
-    assert (Hquot : days / m_pre = (days + 1) / m_pre).
-    { apply Z.div_unique_pos with (r := days mod m_pre + 1).
-      + exact Hbound.
-      + nia. }
-    nia.
+  unfold solver_entail_wit_2_2_split_goal_1. intros.
+  destruct (Z_le_gt_dec d days) as [Hle|Hgt].
+  - apply PreH12; lia.
+  - assert (d - 1 = days) as Heq by lia. rewrite Heq. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_2_split_goal_2 : solver_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite (Z.quot_div_nonneg days m_pre ltac:(lia) ltac:(lia)) in PreH11.
-  pose proof (Z.mod_pos_bound days m_pre ltac:(lia)) as Hmod_days.
-  pose proof (Z.div_mod days m_pre ltac:(lia)) as Hdiv_days.
-  pose proof (Z.div_pos days m_pre ltac:(lia) ltac:(lia)) as Hdiv_nonneg.
+  rewrite (Z.quot_div_nonneg days m ltac:(lia) ltac:(lia)).
+  rewrite (Z.quot_div_nonneg (days + 1) m ltac:(lia) ltac:(lia)).
+  rewrite (Z.rem_mod_nonneg (days + 1) m ltac:(lia) ltac:(lia)) in PreH1.
+  pose proof (Z.mod_pos_bound days m ltac:(lia)) as Hmod_days.
+  pose proof (Z.div_mod days m ltac:(lia)) as Hdiv_days.
+  destruct (Z.eq_dec (days mod m + 1) m) as [Hwrap | Hnowrap].
+  - assert (Hzero : (days + 1) mod m = 0).
+    { symmetry. apply Z.mod_unique_pos with (q := days / m + 1).
+      + lia.
+      + nia. }
+    contradiction.
+  - assert (Hbound : 0 <= days mod m + 1 < m) by lia.
+    assert (Hquot : days / m = (days + 1) / m).
+    { apply Z.div_unique_pos with (r := days mod m + 1).
+      + exact Hbound.
+      + nia. }
+    nia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2_2_split_goal_3 : solver_entail_wit_2_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (Z.quot_div_nonneg days m ltac:(lia) ltac:(lia)) in PreH11.
+  pose proof (Z.mod_pos_bound days m ltac:(lia)) as Hmod_days.
+  pose proof (Z.div_mod days m ltac:(lia)) as Hdiv_days.
+  pose proof (Z.div_pos days m ltac:(lia) ltac:(lia)) as Hdiv_nonneg.
   nia.
 Qed.
 
@@ -93,15 +110,16 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_2_2_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hn : n = 0) by lia.
-  assert (Hquot : days ÷ m_pre = days / m_pre).
+  assert (Hn : n_2 = 0) by lia.
+  assert (Hquot : days ÷ m = days / m).
   { apply Z.quot_div_nonneg; lia. }
-  assert (Hdiv : 0 <= days / m_pre).
+  assert (Hdiv : 0 <= days / m).
   { apply Z_div_nonneg_nonneg; lia. }
   assert (Hdays : 1 <= days) by lia.
   unfold Spec.

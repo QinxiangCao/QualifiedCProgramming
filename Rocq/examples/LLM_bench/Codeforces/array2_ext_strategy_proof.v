@@ -3,6 +3,7 @@ Require Import Coq.Bool.Bool.
 Require Import Coq.Lists.List.
 Require Import Coq.Strings.String.
 Require Import Coq.micromega.Psatz.
+From AUXLib Require Import Inhabited.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 Import naive_C_Rules.
@@ -21,18 +22,18 @@ Proof.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (IntArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (IntArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (INT)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
     by (rewrite sizeof_int; nia).
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   Intros_r v.
   apply derivable1s_wand_sepcon_adjoint.
   Intros_p Hval.
@@ -51,18 +52,18 @@ Proof.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (IntArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (IntArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (INT)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
     by (rewrite sizeof_int; nia).
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   Intros_r v.
   apply derivable1s_wand_sepcon_adjoint.
   Intros_p Hval.
@@ -82,7 +83,7 @@ Proof.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (IntArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i __default_app1_app1_Z nil) by lia.
+  rewrite (Znth_indep rows i inhabitant nil) by lia.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m
             (Znth i rows nil))
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m
@@ -111,20 +112,20 @@ Proof.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (IntArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (IntArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (INT)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   apply derivable1s_wand_sepcon_adjoint.
   sep_apply (IntArray.mixedstoreA_to_undefstoreA
                (p + i * m * sizeof (INT)) j
-               (Znth j (Znth i rows __default_app1_app1_Z) None)).
+               (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (INT) + j * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
     by (rewrite sizeof_int; nia).
   cancel.
@@ -136,22 +137,22 @@ Proof.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (IntArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (IntArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (INT)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
     by (rewrite sizeof_int; nia).
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   apply derivable1s_wand_sepcon_adjoint.
   sep_apply (IntArray.mixedstoreA_to_undefstoreA
                (p + i * m * sizeof (INT)) j
-               (Znth j (Znth i rows __default_app1_app1_Z) None)).
+               (Znth j (Znth i rows inhabitant) None)).
   replace (p + (i * m + j) * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
     by (rewrite sizeof_int; nia).
   replace (p + (i * m + j) * sizeof (INT))
@@ -174,22 +175,22 @@ Proof.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (IntArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (IntArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (INT)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * (m * sizeof (INT)))
     with (p + i * m * sizeof (INT)) by nia.
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   apply derivable1s_wand_sepcon_adjoint.
   sep_apply (IntArray.mixedstoreA_to_undefstoreA
                (p + i * m * sizeof (INT)) j
-               (Znth j (Znth i rows __default_app1_app1_Z) None)).
+               (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (INT) + j * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
     by (rewrite sizeof_int; nia).
   cancel.
@@ -374,18 +375,18 @@ Proof.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (CharArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (CharArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (CHAR)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   Intros_r v.
   apply derivable1s_wand_sepcon_adjoint.
   Intros_p Hval.
@@ -404,18 +405,18 @@ Proof.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (CharArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (CharArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (CHAR)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   Intros_r v.
   apply derivable1s_wand_sepcon_adjoint.
   Intros_p Hval.
@@ -445,18 +446,18 @@ Proof.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (CharArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (CharArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (CHAR)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * (m * sizeof (CHAR)))
     with (p + i * m * sizeof (CHAR)) by nia.
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   Intros_r v.
   apply derivable1s_wand_sepcon_adjoint.
   Intros_p Hval.
@@ -475,22 +476,22 @@ Proof.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (CharArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (CharArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (CHAR)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   apply derivable1s_wand_sepcon_adjoint.
   sep_apply (CharArray.mixedstoreA_to_undefstoreA
                (p + i * m * sizeof (CHAR)) j
-               (Znth j (Znth i rows __default_app1_app1_Z) None)).
+               (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (CHAR) + j * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   cancel.
@@ -502,22 +503,22 @@ Proof.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (CharArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (CharArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (CHAR)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   apply derivable1s_wand_sepcon_adjoint.
   sep_apply (CharArray.mixedstoreA_to_undefstoreA
                (p + i * m * sizeof (CHAR)) j
-               (Znth j (Znth i rows __default_app1_app1_Z) None)).
+               (Znth j (Znth i rows inhabitant) None)).
   replace (p + (i * m + j) * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   replace (p + (i * m + j) * sizeof (CHAR))
@@ -540,22 +541,22 @@ Proof.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
   cancel (CharArray2.mixed_missing_i p i 0 n m rows).
-  rewrite (Znth_indep rows i nil __default_app1_app1_Z) by lia.
+  rewrite (Znth_indep rows i nil inhabitant) by lia.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m
-            (Znth i rows __default_app1_app1_Z))
+            (Znth i rows inhabitant))
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   sep_apply (CharArray.mixed_full_split_to_mixed_missing_i
                (p + i * m * sizeof (CHAR)) j m
-               (Znth i rows __default_app1_app1_Z) None); try lia.
+               (Znth i rows inhabitant) None); try lia.
   replace (p + i * (m * sizeof (CHAR)))
     with (p + i * m * sizeof (CHAR)) by nia.
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
-            (Znth i rows __default_app1_app1_Z)).
+            (Znth i rows inhabitant)).
   apply derivable1s_wand_sepcon_adjoint.
   sep_apply (CharArray.mixedstoreA_to_undefstoreA
                (p + i * m * sizeof (CHAR)) j
-               (Znth j (Znth i rows __default_app1_app1_Z) None)).
+               (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (CHAR) + j * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
     by (rewrite sizeof_char; nia).
   cancel.

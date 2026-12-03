@@ -28,32 +28,34 @@ Lemma proof_of_hashtbl_find_entail_wit_2 : hashtbl_find_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hidx : 0 <= retval % 211 < 211) by lia.
-  prop_apply_p (PtrArray.full_Zlength bucks_ph 211 lh_2).
+  prop_apply_p (PtrArray.full_Zlength bucks_ph 211 lh).
   Intros_p Hlen.
-  assert (Hidxlen : 0 <= retval % 211 < Zlength lh_2) by lia.
+  assert (Hidxlen : 0 <= retval % 211 < Zlength lh) by lia.
   assert (Hbucket : exists l2,
-             b_2 (retval % 211) =
-               Some (Znth (retval % 211) lh_2 0, l2)).
+             b (retval % 211) =
+               Some (Znth (retval % 211) lh 0, l2)).
   {
     apply (proj2 (PreH8 (retval % 211)
-                    (Znth (retval % 211) lh_2 0))).
+                    (Znth (retval % 211) lh 0))).
     split; [exact Hidxlen | reflexivity].
   }
   destruct Hbucket as [l2 Hb].
   sep_apply_l_atomic
     (PtrArray.full_split_to_missing_i
-       bucks_ph (retval % 211) 211 lh_2 0 Hidx).
+       bucks_ph (retval % 211) 211 lh 0 Hidx).
+  pose proof (store_map_split store_sll (retval % 211)
+       (Znth (retval % 211) lh 0, l2) b Hb) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   sep_apply_l_atomic
-    (store_map_split store_sll (retval % 211)
-       (Znth (retval % 211) lh_2 0, l2) b_2 Hb).
-  sep_apply_l_atomic
-    (sll_Znth0__find_setup (Znth (retval % 211) lh_2 0) l2).
+    (sll_Znth0__find_setup (Znth (retval % 211) lh 0) l2).
   Intros_p Hhead.
-  Exists (Znth (retval % 211) lh_2 0) (@nil Z) l2
-    b_2 lh_2 l_2 bucks_ph top_ph_2 m_node_2.
+  Exists m_node (@nil Z) l2 top_ph bucks_ph l lh b (Znth (retval % 211) lh 0).
   simpl sllbseg.
   split_pure_spatial.
-  - repeat cancel.
+  - sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     + dump_pre_spatial. exact PreH1.
     + dump_pre_spatial. exact PreH2.
@@ -75,50 +77,56 @@ Qed.
 Lemma proof_of_hashtbl_find_entail_wit_3 : hashtbl_find_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct l2_2 as [|i_v_head l_tail].
+  destruct l2 as [|i_v_head l_tail].
   - simpl sll.
     Intros_p Hzero.
     contradiction.
   - simpl sll.
     Intros p_next.
     assert (Hnext_nonnull :
-              &(i_v_3 # "blist" ->ₛ "next") <> 0) by assumption.
+              &(i_v # "blist" ->ₛ "next") <> 0) by assumption.
     subst i_v_head.
-    assert (Hin_bucket : In i_v_3 (l1_2 ++ i_v_3 :: l_tail)).
+    assert (Hin_bucket : In i_v (l1 ++ i_v :: l_tail)).
     {
       apply in_or_app.
       right; simpl; auto.
     }
     assert (Hkey : exists k_cur,
                hash_string k_cur mod NBUCK = ind /\
-               m_node_2 k_cur = Some i_v_3).
+               m_node k_cur = Some i_v).
     {
-      apply (proj2 (PreH11 ind i_v_3)).
-      exists (Znth ind lh_2 0), (l1_2 ++ i_v_3 :: l_tail).
+      apply (proj2 (PreH11 ind i_v)).
+      exists (Znth ind lh 0), (l1 ++ i_v :: l_tail).
       split; [exact PreH7 | exact Hin_bucket].
     }
     destruct Hkey as [k_cur [Hkey_hash Hkey]].
     destruct
       (map_composable_node_value_lookup__find_traversal
-         m_node_2 m1 m2 k_cur i_v_3 PreH6 PreH5 Hkey)
+         m_node m1 m2 k_cur i_v PreH6 PreH5 Hkey)
       as [vp Hvp].
-    sep_apply_l_atomic
-      (store_map_split store_name k_cur i_v_3 m_node_2 Hkey).
+    pose proof (store_map_split store_name k_cur i_v m_node Hkey) as Hmap_normalized.
+    cbv delta [addr] in Hmap_normalized.
+    cbv delta [addr].
+    sep_apply_l_atomic Hmap_normalized.
+    clear Hmap_normalized.
     unfold store_name.
     Intros kp.
-    sep_apply_l_atomic
-      (store_map_split store_uint
-         (&(i_v_3 # "blist" ->ₛ "val")) vp m2 Hvp).
-    destruct l1_2 as [|h_val t_l1].
+    pose proof (store_map_split store_uint
+         (&(i_v # "blist" ->ₛ "val")) vp m2 Hvp) as Hmap_normalized.
+    cbv delta [addr] in Hmap_normalized.
+    cbv delta [addr].
+    sep_apply_l_atomic Hmap_normalized.
+    clear Hmap_normalized.
+    destruct l1 as [|h_val t_l1].
     + simpl sllbseg.
       Intros_p Hcell_nonnull.
       Intros_p Hcell_eq.
       Right.
-      Exists p_next kp vp (@nil Z) b_2 lh_2 l_2 bucks_ph_2
-        top_ph_2 k_cur i_v_3 l_tail (i_v_3 :: l_tail) m_node_2.
+      Exists m_node (@nil Z) (i_v :: l_tail) top_ph bucks_ph l lh b
+        kp vp p_next k_cur l_tail i_v.
       simpl sllbseg.
       split_pure_spatial.
-      * repeat cancel.
+      * sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
       * split_pures;
           dump_pre_spatial;
           simpl in *;
@@ -130,19 +138,18 @@ Proof.
       Intros_p Hcell_nonnull.
       Intros_p Hhval_nonnull.
       Left.
-      Exists p_next kp vp h_val t_l1 (h_val :: t_l1) b_2 lh_2 l_2
-        bucks_ph_2 top_ph_2 k_cur i_v_3 l_tail (i_v_3 :: l_tail)
-        m_node_2.
+      Exists m_node (h_val :: t_l1) (i_v :: l_tail) top_ph bucks_ph l lh b
+        kp vp p_next k_cur l_tail i_v h_val t_l1.
       split_pure_spatial.
-      * cancel (i # Ptr |-> i_v_3).
-        cancel (&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> top_ph_2).
-        cancel (&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph_2).
-        cancel (dll top_ph_2 0 l_2).
-        cancel (PtrArray.missing_i bucks_ph_2 ind 0 211 lh_2).
-        cancel (store_map_missing_i store_sll b_2 ind).
-        cancel ((bucks_ph_2 + ind * Z.of_nat 4) # Ptr |-> h_val).
-        cancel (sllbseg &(h_val # "blist" ->ₛ "next") i t_l1).
-        cancel.
+      * cbv delta [addr]; sepcon_right_assoc; cancel (i # Ptr |-> i_v).
+        cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
+        cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+        cbv delta [addr]; sepcon_right_assoc; cancel (dll top_ph 0 l).
+        cbv delta [addr]; sepcon_right_assoc; cancel (PtrArray.missing_i bucks_ph ind 0 211 lh).
+        cbv delta [addr]; sepcon_right_assoc; cancel (@store_map_missing_i Z (Z * list Z) store_sll b ind).
+        cbv delta [addr]; sepcon_right_assoc; cancel ((bucks_ph + ind * Z.of_nat 4) # Ptr |-> h_val).
+        cbv delta [addr]; sepcon_right_assoc; cancel (sllbseg &(h_val # "blist" ->ₛ "next") i t_l1).
+        cbv delta [addr]; sepcon_right_assoc; cancel; LLM_pre_process ltac:(lia || int_auto).
       * split_pures;
           dump_pre_spatial;
           simpl in *;
@@ -157,42 +164,42 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
   prop_apply_p
-    (PtrArray.full_Zlength bucks_ph_2 211
-       (replace_Znth ind h_val lh_2)).
+    (PtrArray.full_Zlength bucks_ph 211
+       (replace_Znth ind h_val lh)).
   Intros_p Hlen.
   rewrite Zlength_replace_Znth in Hlen.
-  assert (Hrange : 0 <= ind < Zlength lh_2) by lia.
-  assert (Hreplace : replace_Znth ind h_val lh_2 = lh_2).
-  { apply (replace_Znth_id__find_return_found lh_2 ind 0 h_val);
+  assert (Hrange : 0 <= ind < Zlength lh) by lia.
+  assert (Hreplace : replace_Znth ind h_val lh = lh).
+  { apply (replace_Znth_id__find_return_found lh ind 0 h_val);
       [exact Hrange | symmetry; exact PreH14]. }
   rewrite Hreplace.
 
-  assert (Hin_bucket : In h_val (l1_2 ++ l2_2)).
+  assert (Hin_bucket : In h_val (l1 ++ l2)).
   { rewrite PreH13. simpl. auto. }
   assert (Hkey_hval : exists key,
       hash_string key mod NBUCK = ind /\
-      m_node_2 key = Some h_val).
+      m_node key = Some h_val).
   { apply (proj2 (PreH17 ind h_val)).
-    exists (Znth ind lh_2 0), (l1_2 ++ l2_2).
+    exists (Znth ind lh 0), (l1 ++ l2).
     split; assumption. }
   destruct Hkey_hval as [key_hval [_ Hmap_hval]].
-  assert (Hin_hval : In h_val l_2).
+  assert (Hin_hval : In h_val l).
   { apply (proj1 (PreH15 h_val)).
     exists key_hval. exact Hmap_hval. }
   prop_apply_p
     (dll_member_nonnull__find_return
-       top_ph_2 0 l_2 h_val Hin_hval).
+       top_ph 0 l h_val Hin_hval).
   Intros_p Hhval.
 
-  assert (Hin_current : In i_v_2 l_2).
-  { apply (proj1 (PreH15 i_v_2)).
+  assert (Hin_current : In i_v l).
+  { apply (proj1 (PreH15 i_v)).
     exists k_cur. exact PreH9. }
   prop_apply_p
     (dll_member_nonnull__find_return
-       top_ph_2 0 l_2 i_v_2 Hin_current).
+       top_ph 0 l i_v Hin_current).
   Intros_p Hcurrent.
 
-  assert (Hcell : bucks_ph_2 + ind * sizeof(PTR) <> NULL).
+  assert (Hcell : bucks_ph + ind * sizeof(PTR) <> NULL).
   { apply PreH19. unfold NBUCK. lia. }
   prop_apply_p
     (sllbseg_start_nonnull
@@ -201,49 +208,54 @@ Proof.
 
   sep_apply_l_atomic
     (PtrArray.full_split_to_missing_i
-       bucks_ph_2 ind 211 lh_2 0 ltac:(lia)).
+       bucks_ph ind 211 lh 0 ltac:(lia)).
   rewrite <- PreH14.
   sep_apply_l_atomic
     (sllbseg_len1
-       (bucks_ph_2 + ind * sizeof(PTR)) h_val
+       (bucks_ph + ind * sizeof(PTR)) h_val
        Hcell Hhval Hhnext).
   sep_apply_l_atomic
     (sllbseg_snoc__findref_traversal
-       &(h_val # "blist" ->ₛ "next") i i_v_2 t_l1
+       &(h_val # "blist" ->ₛ "next") i i_v t_l1
        Hcurrent PreH21).
   sep_apply_l_atomic
-    (ptr_string_name__findref_traversal i_v_2 kp k_cur).
-  sep_apply_l_atomic
-    (store_map_merge store_name k_cur i_v_2 m_node_2 PreH9).
-  sep_apply_l_atomic
-    (store_map_merge store_uint
-       &(i_v_2 # "blist" ->ₛ "val") vp m2 PreH22).
+    (ptr_string_name__findref_traversal i_v kp k_cur).
+  pose proof (store_map_merge store_name k_cur i_v m_node PreH9) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
+  pose proof (store_map_merge store_uint
+       &(i_v # "blist" ->ₛ "val") vp m2 PreH22) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   prop_apply_p
     (not_key_snoc__find_traversal
-       k l1_2 m_node_2 k_cur i_v_2 PreH18 PreH2 PreH9).
+       k l1 m_node k_cur i_v PreH18 PreH2 PreH9).
   Intros_p Hnot_next.
   rewrite PreH13 in Hnot_next.
 
   assert (Hb_next :
-      b_2 ind = Some
-        (Znth ind lh_2 0,
-         ((h_val :: t_l1) ++ i_v_2 :: nil) ++ l_tail)).
+      b ind = Some
+        (Znth ind lh 0,
+         ((h_val :: t_l1) ++ i_v :: nil) ++ l_tail)).
   { rewrite <- app_assoc.
-    change (b_2 ind = Some
-      (Znth ind lh_2 0, (h_val :: t_l1) ++ i_v_2 :: l_tail)).
+    change (b ind = Some
+      (Znth ind lh 0, (h_val :: t_l1) ++ i_v :: l_tail)).
     rewrite <- PreH13, <- PreH8.
     exact PreH10. }
   assert (Hhead_next :
-      Znth 0 (((h_val :: t_l1) ++ i_v_2 :: nil) ++ l_tail) 0 =
-      Znth ind lh_2 0).
+      Znth 0 (((h_val :: t_l1) ++ i_v :: nil) ++ l_tail) 0 =
+      Znth ind lh 0).
   { rewrite <- app_assoc.
-    change (Znth 0 ((h_val :: t_l1) ++ i_v_2 :: l_tail) 0 =
-      Znth ind lh_2 0).
+    change (Znth 0 ((h_val :: t_l1) ++ i_v :: l_tail) 0 =
+      Znth ind lh 0).
     rewrite <- PreH13, <- PreH8.
     exact PreH11. }
 
-  Exists p_next ((h_val :: nil) ++ (t_l1 ++ i_v_2 :: nil)) l_tail
-    b_2 lh_2 l_2 bucks_ph_2 top_ph_2 m_node_2.
+  Exists m_node ((h_val :: nil) ++ (t_l1 ++ i_v :: nil)) l_tail top_ph bucks_ph l lh b p_next.
   split_pure_spatial.
   - simpl sllbseg.
     Intros_p Hcell_sp.
@@ -251,22 +263,8 @@ Proof.
     Intros_p Hhnext_sp.
     Intros_p Heq_sp.
     split_pure_spatial.
-    + cancel (store_map store_name m_node_2).
-      cancel.
-      change
-        (sllbseg
-           &(h_val # "blist" ->ₛ "next")
-           &(i_v_2 # "blist" ->ₛ "next")
-           (t_l1 +:: i_v_2)%list
-         |--
-         sllbseg
-           &(h_val # "blist" ->ₛ "next")
-           &(i_v_2 # "blist" ->ₛ "next")
-           (t_l1 +:: i_v_2)%list).
-      cancel (sllbseg
-        &(h_val # "blist" ->ₛ "next")
-        &(i_v_2 # "blist" ->ₛ "next")
-        (t_l1 +:: i_v_2)%list).
+    + cbv delta [addr]; sepcon_right_assoc; cancel (@store_map (list Z) Z store_name m_node).
+      cbv delta [addr]; sepcon_right_assoc; cancel.
     + split_pures; dump_pre_spatial; auto.
   - split_pures; dump_pre_spatial; eauto.
 Qed.
@@ -274,52 +272,57 @@ Qed.
 Lemma proof_of_hashtbl_find_entail_wit_6_2 : hashtbl_find_entail_wit_6_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst l1_2.
+  subst l1.
   subst i.
 
-  assert (Hin_current : In i_v_2 l_2).
-  { apply (proj1 (PreH14 i_v_2)).
+  assert (Hin_current : In i_v l).
+  { apply (proj1 (PreH14 i_v)).
     exists k_cur. exact PreH9. }
   prop_apply_p
     (dll_member_nonnull__find_return
-       top_ph_2 0 l_2 i_v_2 Hin_current).
+       top_ph 0 l i_v Hin_current).
   Intros_p Hcurrent.
 
   sep_apply_l_atomic
-    (ptr_string_name__findref_traversal i_v_2 kp k_cur).
-  sep_apply_l_atomic
-    (store_map_merge store_name k_cur i_v_2 m_node_2 PreH9).
-  sep_apply_l_atomic
-    (store_map_merge store_uint
-       &(i_v_2 # "blist" ->ₛ "val") vp m2 PreH21).
+    (ptr_string_name__findref_traversal i_v kp k_cur).
+  pose proof (store_map_merge store_name k_cur i_v m_node PreH9) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
+  pose proof (store_map_merge store_uint
+       &(i_v # "blist" ->ₛ "val") vp m2 PreH21) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   prop_apply_p
     (not_key_snoc__find_traversal
-       k nil m_node_2 k_cur i_v_2 PreH17 PreH2 PreH9).
+       k nil m_node k_cur i_v PreH17 PreH2 PreH9).
   Intros_p Hnot_next.
 
   assert (Hb_next :
-      b_2 ind = Some
-        (Znth ind lh_2 0, (i_v_2 :: nil) ++ l_tail)).
-  { change (b_2 ind = Some
-      (Znth ind lh_2 0, i_v_2 :: l_tail)).
+      b ind = Some
+        (Znth ind lh 0, (i_v :: nil) ++ l_tail)).
+  { change (b ind = Some
+      (Znth ind lh 0, i_v :: l_tail)).
     rewrite <- PreH8.
     exact PreH10. }
   assert (Hhead_next :
-      Znth 0 ((i_v_2 :: nil) ++ l_tail) 0 =
-      Znth ind lh_2 0).
-  { change (Znth 0 (i_v_2 :: l_tail) 0 = Znth ind lh_2 0).
+      Znth 0 ((i_v :: nil) ++ l_tail) 0 =
+      Znth ind lh 0).
+  { change (Znth 0 (i_v :: l_tail) 0 = Znth ind lh 0).
     rewrite <- PreH8.
     exact PreH11. }
 
-  Exists p_next (i_v_2 :: nil) l_tail b_2 lh_2 l_2
-    bucks_ph_2 top_ph_2 m_node_2.
+  Exists m_node (i_v :: nil) l_tail top_ph bucks_ph l lh b p_next.
   split_pure_spatial.
   - simpl sllbseg.
     Intros_p Hcell_sp.
     Intros_p Heq_sp.
     split_pure_spatial.
-    + cancel (store_map store_name m_node_2).
-      cancel.
+    + cbv delta [addr]; sepcon_right_assoc; cancel (@store_map (list Z) Z store_name m_node).
+      cbv delta [addr]; sepcon_right_assoc; cancel.
     + split_pures; dump_pre_spatial; auto.
   - split_pures; dump_pre_spatial; eauto.
 Qed.
@@ -361,11 +364,14 @@ Proof.
       Exists m_node l lh top_ph bucks_ph b.
       split_pure_spatial.
       * unfold NBUCK, NULL.
-        repeat cancel.
-        sep_apply_r_atomic
-          (store_map_merge store_sll ind (head, l1) b Hb_head).
+        sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+        pose proof (store_map_merge store_sll ind (head, l1) b Hb_head) as Hmap_normalized.
+        cbv delta [addr] in Hmap_normalized.
+        cbv delta [addr].
+        sep_apply_r_atomic Hmap_normalized.
+        clear Hmap_normalized.
         unfold store_sll.
-        repeat cancel.
+        sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
       * split_pures.
         -- dump_pre_spatial. exact PreH6.
         -- dump_pre_spatial. exact PreH9.
@@ -462,19 +468,28 @@ Proof.
     destruct (Z.eq_dec j ind); congruence. }
   sep_apply_l_atomic Hmissing_b.
   change (sll i_v new_l) with (store_sll ind (i_v, new_l)).
-  sep_apply_l_atomic
-    (store_map_merge store_sll ind (i_v, new_l) b1
+  pose proof (store_map_merge store_sll ind (i_v, new_l) b1
       ltac:(unfold b1; destruct (Z.eq_dec ind ind);
-            [reflexivity | contradiction])).
+            [reflexivity | contradiction])) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   sep_apply_l_atomic
     (ptr_string_name__findref_traversal i_v kp k).
-  sep_apply_l_atomic
-    (store_map_merge store_name k i_v m_node Hnode_value).
-  sep_apply_l_atomic
-    (store_map_merge store_uint
-      (&(i_v # "blist" ->ₛ "val")) vp m2 PreH22).
+  pose proof (store_map_merge store_name k i_v m_node Hnode_value) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
+  pose proof (store_map_merge store_uint
+      (&(i_v # "blist" ->ₛ "val")) vp m2 PreH22) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   Right.
-  Exists vp (&(i_v # "blist" ->ₛ "val")).
+  Exists (&(i_v # "blist" ->ₛ "val")) vp.
   split_pure_spatial.
   - unfold store_hash_skeleton.
     Exists m_node l (replace_Znth ind i_v lh)
@@ -483,7 +498,7 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH7.
@@ -551,17 +566,26 @@ Proof.
     reflexivity. }
   change (sll i_v (i_v :: l_tail))
     with (store_sll ind (i_v, i_v :: l_tail)).
-  sep_apply_l_atomic
-    (store_map_merge store_sll ind (i_v, i_v :: l_tail) b Hbcurrent).
+  pose proof (store_map_merge store_sll ind (i_v, i_v :: l_tail) b Hbcurrent) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   sep_apply_l_atomic
     (ptr_string_name__findref_traversal i_v kp k).
-  sep_apply_l_atomic
-    (store_map_merge store_name k i_v m_node Hnode_value).
-  sep_apply_l_atomic
-    (store_map_merge store_uint
-      (&(i_v # "blist" ->ₛ "val")) vp m2 PreH21).
+  pose proof (store_map_merge store_name k i_v m_node Hnode_value) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
+  pose proof (store_map_merge store_uint
+      (&(i_v # "blist" ->ₛ "val")) vp m2 PreH21) as Hmap_normalized.
+  cbv delta [addr] in Hmap_normalized.
+  cbv delta [addr].
+  sep_apply_l_atomic Hmap_normalized.
+  clear Hmap_normalized.
   Right.
-  Exists vp (&(i_v # "blist" ->ₛ "val")).
+  Exists (&(i_v # "blist" ->ₛ "val")) vp.
   split_pure_spatial.
   - unfold store_hash_skeleton.
     Exists m_node l lh top_ph bucks_ph b.
@@ -569,7 +593,7 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      repeat cancel.
+      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH7.
@@ -595,14 +619,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_hash_skeleton.
   Intros m_node l lh top_ph bucks_ph b.
-  Exists lh b l bucks_ph top_ph m_node.
+  Exists m_node top_ph bucks_ph l lh b.
   split_pure_spatial.
-  - cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
-    cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
-    cancel (dll top_ph 0 l).
-    cancel (PtrArray.full bucks_ph 211 lh).
-    cancel (store_map store_sll b).
-    cancel (store_map store_name m_node).
+  - cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
+    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+    cbv delta [addr]; sepcon_right_assoc; cancel (dll top_ph 0 l).
+    cbv delta [addr]; sepcon_right_assoc; cancel (PtrArray.full bucks_ph 211 lh).
+    cbv delta [addr]; sepcon_right_assoc; cancel (store_map store_sll b).
+    cbv delta [addr]; sepcon_right_assoc; cancel (@store_map (list Z) Z store_name m_node).
   - split_pures.
     all: dump_pre_spatial; assumption.
 Qed.

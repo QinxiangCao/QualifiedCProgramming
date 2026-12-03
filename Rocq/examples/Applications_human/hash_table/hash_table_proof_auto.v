@@ -23,9 +23,6 @@ Proof. Admitted.
 Lemma proof_of_ht_int_hash_safety_wit_2 : ht_int_hash_safety_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_ht_init_partial_solve_wit_1_pure : ht_init_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_ht_init_partial_solve_wit_1 : ht_init_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -122,9 +119,6 @@ Proof. Admitted.
 Lemma proof_of_ht_add_partial_solve_wit_3 : ht_add_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_ht_add_partial_solve_wit_4_pure : ht_add_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_ht_add_partial_solve_wit_4 : ht_add_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -135,9 +129,6 @@ Lemma proof_of_ht_add_partial_solve_wit_6 : ht_add_partial_solve_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_ht_add_partial_solve_wit_7 : ht_add_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_ht_add_partial_solve_wit_8_pure : ht_add_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_ht_add_partial_solve_wit_8 : ht_add_partial_solve_wit_8.
@@ -227,9 +218,6 @@ Proof. Admitted.
 Lemma proof_of_ht_find_partial_solve_wit_3 : ht_find_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_ht_find_partial_solve_wit_4_pure : ht_find_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_ht_find_partial_solve_wit_4 : ht_find_partial_solve_wit_4.
 Proof. Admitted.
 
@@ -240,9 +228,6 @@ Lemma proof_of_ht_find_partial_solve_wit_6 : ht_find_partial_solve_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_ht_find_partial_solve_wit_7 : ht_find_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_ht_find_partial_solve_wit_8_pure : ht_find_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_ht_find_partial_solve_wit_8 : ht_find_partial_solve_wit_8.
@@ -314,16 +299,10 @@ Proof. Admitted.
 Lemma proof_of_ht_remove_partial_solve_wit_3 : ht_remove_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_ht_remove_partial_solve_wit_4_pure : ht_remove_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_ht_remove_partial_solve_wit_4 : ht_remove_partial_solve_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_ht_remove_partial_solve_wit_5 : ht_remove_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_ht_remove_partial_solve_wit_6_pure : ht_remove_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_ht_remove_partial_solve_wit_6 : ht_remove_partial_solve_wit_6.

@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_lib.Spec */
 
 #include "int_ptr_array2_def.h"
 

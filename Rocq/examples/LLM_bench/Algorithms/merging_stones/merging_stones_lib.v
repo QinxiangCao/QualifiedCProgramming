@@ -901,3 +901,59 @@ Proof.
 Qed.
 
 Arguments Zlength {A}.
+
+
+Lemma stone_prefix_interval_facts__interval_progress :
+  forall stones prefix table n len left,
+    1 <= n <= 8 ->
+    Forall (Z.le 1) stones -> Forall (Z.ge 1000) stones ->
+    StonePrefixDone stones prefix n ->
+    2 <= len -> 0 <= left -> left + len <= n ->
+    StoneLeftProgress stones table n len left ->
+    let diff := Znth (left + len) prefix 0 - Znth left prefix 0 in
+    diff = sum (sublist left (left + len) stones) /\ 2 <= diff <= 8000.
+Proof.
+  intros stones prefix table n len left Hn Hlo Hhi Hprefix Hlen Hleft Hend Hprogress.
+  assert (Hsize : n <= Zlength stones).
+  { destruct Hprogress as [Hdone _].
+    specialize (Hdone 1 (n - 1) (n - 1) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)).
+    unfold StoneIntervalMin, min_value_of_subset, min_object_of_subset in Hdone.
+    destruct Hdone as [cost [[Hplan _] _]].
+    inversion Hplan; lia.
+  }
+  cbn zeta.
+  assert (Heq : Znth (left + len) prefix 0 - Znth left prefix 0 =
+                sum (sublist left (left + len) stones)).
+  { rewrite Hprefix, Hprefix by lia.
+    rewrite (sublist_split 0 (left + len) left stones) by lia.
+    rewrite sum_app. lia.
+  }
+  split; [exact Heq | rewrite Heq].
+  pose proof (StoneMassesBounded_sublist_sum_bounds__prefix_math
+    stones (Zlength stones) left (left + len)
+    (conj eq_refl (stone_mass_bounds stones Hlo Hhi)) ltac:(lia) ltac:(lia)) as Hbounds.
+  lia.
+Qed.
+Lemma stone_zero_next_row_general__zero_rows : forall table n row,
+  0 <= n -> 0 <= row ->
+  Forall (eq n) (map (@Zlength Z) table) ->
+  StoneZeroProgress table row n -> StoneZeroRows table (row + 1).
+Proof.
+  intros table n row Hn Hrow Hshape [Hbefore Hcurrent].
+  destruct (Z_lt_dec row (Zlength table)) as [Hin | Hout].
+  - rewrite Forall_map, (Forall_Znth _ []) in Hshape.
+    pose proof (Hshape row ltac:(lia)) as Hrowlen.
+    rewrite sublist_self in Hcurrent by lia.
+    rewrite stone_zero_rows_iff in Hbefore by lia.
+    rewrite stone_zero_rows_iff by lia.
+    intros r Hr.
+    destruct (Z.eq_dec r row) as [-> | Hneq].
+    + exact Hcurrent.
+    + apply Hbefore. lia.
+  - unfold StoneZeroRows, sublist in Hbefore |- *.
+    simpl in Hbefore |- *.
+    rewrite Zlength_correct in Hout.
+    rewrite firstn_all2 in Hbefore by lia.
+    rewrite firstn_all2 by lia.
+    exact Hbefore.
+Qed.

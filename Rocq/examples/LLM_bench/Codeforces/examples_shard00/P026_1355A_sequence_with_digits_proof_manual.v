@@ -22,12 +22,12 @@ Qed.
 Lemma proof_of_step_entail_wit_2_1_split_goal_1 : step_entail_wit_2_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_decimal_remainder_bounds__step_transitions x PreH5) as Hd.
-  assert (Hsigned : signed_last_nbits (Z.rem x 10) 32 = Z.rem x 10).
+  pose proof (signed_decimal_remainder_bounds__step_transitions x_2 PreH5) as Hd.
+  assert (Hsigned : signed_last_nbits (Z.rem x_2 10) 32 = Z.rem x_2 10).
   { apply signed_last_nbits_eq; lia. }
   rewrite Hsigned in *.
   pose proof (digit_scan_state_advance__step_transitions
-    x_pre x mn mx PreH11 PreH5 PreH12) as Hadvance.
+    x x_2 mn mx PreH11 PreH5 PreH12) as Hadvance.
   rewrite Z.min_r in Hadvance by lia.
   rewrite Z.max_r in Hadvance by lia.
   exact Hadvance.
@@ -37,7 +37,7 @@ Lemma proof_of_step_entail_wit_2_1_split_goal_2 : step_entail_wit_2_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
-  assert (x / 10 <= x) by (apply Z.div_le_upper_bound; lia).
+  assert (x_2 / 10 <= x_2) by (apply Z.div_le_upper_bound; lia).
   lia.
 Qed.
 
@@ -59,12 +59,12 @@ Qed.
 Lemma proof_of_step_entail_wit_2_2_split_goal_1 : step_entail_wit_2_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_decimal_remainder_bounds__step_transitions x PreH5) as Hd.
-  assert (Hsigned : signed_last_nbits (Z.rem x 10) 32 = Z.rem x 10).
+  pose proof (signed_decimal_remainder_bounds__step_transitions x_2 PreH5) as Hd.
+  assert (Hsigned : signed_last_nbits (Z.rem x_2 10) 32 = Z.rem x_2 10).
   { apply signed_last_nbits_eq; lia. }
   rewrite Hsigned in *.
   pose proof (digit_scan_state_advance__step_transitions
-    x_pre x mn mx PreH11 PreH5 PreH12) as Hadvance.
+    x x_2 mn mx PreH11 PreH5 PreH12) as Hadvance.
   rewrite Z.min_l in Hadvance by lia.
   rewrite Z.max_r in Hadvance by lia.
   exact Hadvance.
@@ -73,8 +73,8 @@ Qed.
 Lemma proof_of_step_entail_wit_2_2_split_goal_2 : step_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_decimal_remainder_bounds__step_transitions x PreH5) as Hd.
-  assert (Hsigned : signed_last_nbits (Z.rem x 10) 32 = Z.rem x 10).
+  pose proof (signed_decimal_remainder_bounds__step_transitions x_2 PreH5) as Hd.
+  assert (Hsigned : signed_last_nbits (Z.rem x_2 10) 32 = Z.rem x_2 10).
   { apply signed_last_nbits_eq; lia. }
   rewrite Hsigned.
   lia.
@@ -84,7 +84,7 @@ Lemma proof_of_step_entail_wit_2_2_split_goal_3 : step_entail_wit_2_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
-  assert (x / 10 <= x) by (apply Z.div_le_upper_bound; lia).
+  assert (x_2 / 10 <= x_2) by (apply Z.div_le_upper_bound; lia).
   lia.
 Qed.
 
@@ -107,12 +107,12 @@ Qed.
 Lemma proof_of_step_entail_wit_2_3_split_goal_1 : step_entail_wit_2_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_decimal_remainder_bounds__step_transitions x PreH5) as Hd.
-  assert (Hsigned : signed_last_nbits (Z.rem x 10) 32 = Z.rem x 10).
+  pose proof (signed_decimal_remainder_bounds__step_transitions x_2 PreH5) as Hd.
+  assert (Hsigned : signed_last_nbits (Z.rem x_2 10) 32 = Z.rem x_2 10).
   { apply signed_last_nbits_eq; lia. }
   rewrite Hsigned in *.
   pose proof (digit_scan_state_advance__step_transitions
-    x_pre x mn mx PreH11 PreH5 PreH12) as Hadvance.
+    x x_2 mn mx PreH11 PreH5 PreH12) as Hadvance.
   rewrite Z.min_r in Hadvance by lia.
   rewrite Z.max_l in Hadvance by lia.
   exact Hadvance.
@@ -121,8 +121,8 @@ Qed.
 Lemma proof_of_step_entail_wit_2_3_split_goal_2 : step_entail_wit_2_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_decimal_remainder_bounds__step_transitions x PreH5) as Hd.
-  assert (Hsigned : signed_last_nbits (Z.rem x 10) 32 = Z.rem x 10).
+  pose proof (signed_decimal_remainder_bounds__step_transitions x_2 PreH5) as Hd.
+  assert (Hsigned : signed_last_nbits (Z.rem x_2 10) 32 = Z.rem x_2 10).
   { apply signed_last_nbits_eq; lia. }
   rewrite Hsigned.
   lia.
@@ -132,7 +132,7 @@ Lemma proof_of_step_entail_wit_2_3_split_goal_3 : step_entail_wit_2_3_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
-  assert (x / 10 <= x) by (apply Z.div_le_upper_bound; lia).
+  assert (x_2 / 10 <= x_2) by (apply Z.div_le_upper_bound; lia).
   lia.
 Qed.
 
@@ -155,12 +155,12 @@ Qed.
 Lemma proof_of_step_entail_wit_2_4_split_goal_1 : step_entail_wit_2_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_decimal_remainder_bounds__step_transitions x PreH5) as Hd.
-  assert (Hsigned : signed_last_nbits (Z.rem x 10) 32 = Z.rem x 10).
+  pose proof (signed_decimal_remainder_bounds__step_transitions x_2 PreH5) as Hd.
+  assert (Hsigned : signed_last_nbits (Z.rem x_2 10) 32 = Z.rem x_2 10).
   { apply signed_last_nbits_eq; lia. }
   rewrite Hsigned in *.
   pose proof (digit_scan_state_advance__step_transitions
-    x_pre x mn mx PreH11 PreH5 PreH12) as Hadvance.
+    x x_2 mn mx PreH11 PreH5 PreH12) as Hadvance.
   rewrite Z.min_l in Hadvance by lia.
   rewrite Z.max_l in Hadvance by lia.
   exact Hadvance.
@@ -170,7 +170,7 @@ Lemma proof_of_step_entail_wit_2_4_split_goal_2 : step_entail_wit_2_4_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Z.quot_div_nonneg by lia.
-  assert (x / 10 <= x) by (apply Z.div_le_upper_bound; lia).
+  assert (x_2 / 10 <= x_2) by (apply Z.div_le_upper_bound; lia).
   lia.
 Qed.
 
@@ -219,12 +219,12 @@ Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   try subst retval.
-  try subst a_pre.
+  try subst a.
   eapply sequence_fixed_point_spec__solver_results with (i := i).
   - exact PreH11.
   - exact PreH12.
   - exact PreH16.
-  - replace (a + 0) with a in PreH4 by lia.
+  - replace (a_2 + 0) with a_2 in PreH4 by lia.
     exact PreH4.
 Qed.
 
@@ -237,7 +237,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst a_pre.
+  subst a.
   eapply sequence_prefix_extend__solver_prefix; eauto.
 Qed.
 
@@ -250,8 +250,8 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace a_pre with a1 by lia.
-  replace k_pre with i by lia.
+  replace a with a1 by lia.
+  replace k with i by lia.
   apply sequence_prefix_index_spec__solver_results.
   exact PreH12.
 Qed.

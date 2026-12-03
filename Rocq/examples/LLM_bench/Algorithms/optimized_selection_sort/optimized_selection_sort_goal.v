@@ -6,69 +6,69 @@ Local Open Scope sac.
 (*----- Function optimized_selection_sort -----*)
 
 Definition optimized_selection_sort_safety_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full a n input )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition optimized_selection_sort_safety_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)) (PreH4 : ((Zlength (cur)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (i < INT_MAX)) (PreH8 : (Permutation input cur )) (PreH9 : (increasing (sublist (0) (i) (cur)) )) (PreH10 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)) (PreH4 : (((@Zlength Z) (cur)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (i < INT_MAX)) (PreH8 : (Permutation input cur )) (PreH9 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH10 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition optimized_selection_sort_safety_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)) (PreH4 : ((Zlength (cur)) = n_pre)) (PreH5 : (0 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : (i < INT_MAX)) (PreH8 : (Permutation input cur )) (PreH9 : (increasing (sublist (0) (i) (cur)) )) (PreH10 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)) (PreH4 : (((@Zlength Z) (cur)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (i < INT_MAX)) (PreH8 : (Permutation input cur )) (PreH9 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH10 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition optimized_selection_sort_safety_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((i + 1 ) < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing (sublist (0) (i) (cur)) )) (PreH11 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "min_index" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition optimized_selection_sort_safety_wit_5 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((i + 1 ) < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing (sublist (0) (i) (cur)) )) (PreH11 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "min_index" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition optimized_selection_sort_safety_wit_6 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((Znth j cur 0) < (Znth min_index cur 0))) (PreH2 : (j < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) < (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "min_index" ) )) # Int  |-> j)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -78,10 +78,10 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cu
 .
 
 Definition optimized_selection_sort_safety_wit_7 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((Znth j cur 0) >= (Znth min_index cur 0))) (PreH2 : (j < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) >= (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "min_index" ) )) # Int  |-> min_index)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -91,10 +91,10 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cu
 .
 
 Definition optimized_selection_sort_safety_wit_8 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (min_index <> i)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre (replace_Znth (min_index) ((Znth i cur 0)) ((replace_Znth (i) ((Znth min_index cur 0)) (cur)))) )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index <> i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n ((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -102,11 +102,11 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cu
 .
 
 Definition optimized_selection_sort_safety_wit_9 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (min_index = i)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -114,297 +114,291 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cu
 
 Definition optimized_selection_sort_entail_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)),
   ((( &( "i" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full a n input )
 |--
-  EX (i: Z) (cur: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  EX (cur: (@list Z))  (i: Z) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (i < INT_MAX) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)),
   TT && emp 
 |--
-  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < 0)) /\ (0 <= q)) /\ (q < n_pre)) -> ((Znth (p) (input) (0)) <= (Znth (q) (input) (0)))) ”
-  &&  “ (increasing (sublist (0) (0) (input)) ) ”
+  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < 0)) /\ (0 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (input) (0)) <= ((@Znth Z) (q) (input) (0)))) ”
+  &&  “ (increasing ((@sublist Z) (0) (0) (input)) ) ”
   &&  “ (Permutation input input ) ”
   &&  emp
 ).
 
 Definition optimized_selection_sort_entail_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)),
-  forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < 0)) /\ (0 <= q)) /\ (q < n_pre)) -> ((Znth (p) (input) (0)) <= (Znth (q) (input) (0))))
+forall (input: (@list Z)) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)),
+  forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < 0)) /\ (0 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (input) (0)) <= ((@Znth Z) (q) (input) (0))))
 .
 
 Definition optimized_selection_sort_entail_wit_1_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)),
-  (increasing (sublist (0) (0) (input)) )
+forall (input: (@list Z)) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)),
+  (increasing ((@sublist Z) (0) (0) (input)) )
 .
 
 Definition optimized_selection_sort_entail_wit_1_split_goal_3 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : (n_pre <= INT_MAX)) (PreH3 : ((Zlength (input)) = n_pre)),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength Z) (input)) = n)),
   (Permutation input input )
 .
 
 Definition optimized_selection_sort_entail_wit_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((i_2 + 1 ) < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur_2)) = n_pre)) (PreH6 : (0 <= i_2)) (PreH7 : (i_2 <= n_pre)) (PreH8 : (i_2 < INT_MAX)) (PreH9 : (Permutation input cur_2 )) (PreH10 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH11 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))),
-  ((( &( "j" ) )) # Int  |-> (i_2 + 1 ))
-  **  ((( &( "min_index" ) )) # Int  |-> i_2)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i_2)
-  **  (IntArray.full a_pre n_pre cur_2 )
-|--
-  EX (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
-  &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (i <= min_index) ”
-  &&  “ (min_index < j) ”
-  &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
+  ((( &( "j" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "min_index" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n cur )
+|--
+  EX (cur_2: (@list Z))  (i_2: Z)  (min_index: Z)  (j: Z) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur_2)) = n) ”
+  &&  “ (0 <= i_2) ”
+  &&  “ ((i_2 + 1 ) < n) ”
+  &&  “ (i_2 <= min_index) ”
+  &&  “ (min_index < j) ”
+  &&  “ ((i_2 + 1 ) <= j) ”
+  &&  “ (j <= n) ”
+  &&  “ (Permutation input cur_2 ) ”
+  &&  “ (increasing ((@sublist Z) (0) (i_2) (cur_2)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur_2) (0)) <= ((@Znth Z) (q) (cur_2) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i_2) (j) (cur_2)) ((@Znth Z) (min_index) (cur_2) (0)) ) ”
+  &&  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
   **  ((( &( "min_index" ) )) # Int  |-> min_index)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full a_pre n_pre cur )
+  **  (IntArray.full a n cur_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((i_2 + 1 ) < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur_2)) = n_pre)) (PreH6 : (0 <= i_2)) (PreH7 : (i_2 <= n_pre)) (PreH8 : (i_2 < INT_MAX)) (PreH9 : (Permutation input cur_2 )) (PreH10 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH11 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
   TT && emp 
 |--
-  “ (selection_minimum (sublist (i_2) ((i_2 + 1 )) (cur_2)) (Znth (i_2) (cur_2) (0)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0)))) ”
+  “ (selection_minimum ((@sublist Z) (i) ((i + 1 )) (cur)) ((@Znth Z) (i) (cur) (0)) ) ”
   &&  emp
 ).
 
 Definition optimized_selection_sort_entail_wit_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((i_2 + 1 ) < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur_2)) = n_pre)) (PreH6 : (0 <= i_2)) (PreH7 : (i_2 <= n_pre)) (PreH8 : (i_2 < INT_MAX)) (PreH9 : (Permutation input cur_2 )) (PreH10 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH11 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))),
-  (selection_minimum (sublist (i_2) ((i_2 + 1 )) (cur_2)) (Znth (i_2) (cur_2) (0)) )
-.
-
-Definition optimized_selection_sort_entail_wit_2_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((i_2 + 1 ) < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur_2)) = n_pre)) (PreH6 : (0 <= i_2)) (PreH7 : (i_2 <= n_pre)) (PreH8 : (i_2 < INT_MAX)) (PreH9 : (Permutation input cur_2 )) (PreH10 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH11 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))),
-  forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
+  (selection_minimum ((@sublist Z) (i) ((i + 1 )) (cur)) ((@Znth Z) (i) (cur) (0)) )
 .
 
 Definition optimized_selection_sort_entail_wit_3_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j_2: Z) (min_index_2: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Znth j_2 cur_2 0) < (Znth min_index_2 cur_2 0))) (PreH2 : (j_2 < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index_2)) (PreH10 : (min_index_2 < j_2)) (PreH11 : ((i_2 + 1 ) <= j_2)) (PreH12 : (j_2 <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j_2) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )),
-  (IntArray.full a_pre n_pre cur_2 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i_2)
-  **  ((( &( "min_index" ) )) # Int  |-> j_2)
-  **  ((( &( "j" ) )) # Int  |-> (j_2 + 1 ))
-|--
-  EX (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
-  &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (i <= min_index) ”
-  &&  “ (min_index < j) ”
-  &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) < (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "min_index" ) )) # Int  |-> min_index)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full a_pre n_pre cur )
+  **  ((( &( "min_index" ) )) # Int  |-> j)
+  **  ((( &( "j" ) )) # Int  |-> (j + 1 ))
+|--
+  EX (cur_2: (@list Z))  (i_2: Z)  (min_index_2: Z)  (j_2: Z) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur_2)) = n) ”
+  &&  “ (0 <= i_2) ”
+  &&  “ ((i_2 + 1 ) < n) ”
+  &&  “ (i_2 <= min_index_2) ”
+  &&  “ (min_index_2 < j_2) ”
+  &&  “ ((i_2 + 1 ) <= j_2) ”
+  &&  “ (j_2 <= n) ”
+  &&  “ (Permutation input cur_2 ) ”
+  &&  “ (increasing ((@sublist Z) (0) (i_2) (cur_2)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur_2) (0)) <= ((@Znth Z) (q) (cur_2) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i_2) (j_2) (cur_2)) ((@Znth Z) (min_index_2) (cur_2) (0)) ) ”
+  &&  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  ((( &( "min_index" ) )) # Int  |-> min_index_2)
+  **  ((( &( "j" ) )) # Int  |-> j_2)
+  **  (IntArray.full a n cur_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (j_2: Z) (min_index_2: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Znth j_2 cur_2 0) < (Znth min_index_2 cur_2 0))) (PreH2 : (j_2 < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index_2)) (PreH10 : (min_index_2 < j_2)) (PreH11 : ((i_2 + 1 ) <= j_2)) (PreH12 : (j_2 <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j_2) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) < (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
   TT && emp 
 |--
-  “ (selection_minimum (sublist (i_2) ((j_2 + 1 )) (cur_2)) (Znth (j_2) (cur_2) (0)) ) ”
+  “ (selection_minimum ((@sublist Z) (i) ((j + 1 )) (cur)) ((@Znth Z) (j) (cur) (0)) ) ”
   &&  emp
 ).
 
 Definition optimized_selection_sort_entail_wit_3_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (j_2: Z) (min_index_2: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Znth j_2 cur_2 0) < (Znth min_index_2 cur_2 0))) (PreH2 : (j_2 < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index_2)) (PreH10 : (min_index_2 < j_2)) (PreH11 : ((i_2 + 1 ) <= j_2)) (PreH12 : (j_2 <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j_2) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )),
-  (selection_minimum (sublist (i_2) ((j_2 + 1 )) (cur_2)) (Znth (j_2) (cur_2) (0)) )
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) < (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (selection_minimum ((@sublist Z) (i) ((j + 1 )) (cur)) ((@Znth Z) (j) (cur) (0)) )
 .
 
 Definition optimized_selection_sort_entail_wit_3_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j_2: Z) (min_index_2: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Znth j_2 cur_2 0) >= (Znth min_index_2 cur_2 0))) (PreH2 : (j_2 < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index_2)) (PreH10 : (min_index_2 < j_2)) (PreH11 : ((i_2 + 1 ) <= j_2)) (PreH12 : (j_2 <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j_2) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )),
-  (IntArray.full a_pre n_pre cur_2 )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i_2)
-  **  ((( &( "min_index" ) )) # Int  |-> min_index_2)
-  **  ((( &( "j" ) )) # Int  |-> (j_2 + 1 ))
-|--
-  EX (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
-  &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (i <= min_index) ”
-  &&  “ (min_index < j) ”
-  &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) >= (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "min_index" ) )) # Int  |-> min_index)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full a_pre n_pre cur )
+  **  ((( &( "j" ) )) # Int  |-> (j + 1 ))
+|--
+  EX (cur_2: (@list Z))  (i_2: Z)  (min_index_2: Z)  (j_2: Z) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur_2)) = n) ”
+  &&  “ (0 <= i_2) ”
+  &&  “ ((i_2 + 1 ) < n) ”
+  &&  “ (i_2 <= min_index_2) ”
+  &&  “ (min_index_2 < j_2) ”
+  &&  “ ((i_2 + 1 ) <= j_2) ”
+  &&  “ (j_2 <= n) ”
+  &&  “ (Permutation input cur_2 ) ”
+  &&  “ (increasing ((@sublist Z) (0) (i_2) (cur_2)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur_2) (0)) <= ((@Znth Z) (q) (cur_2) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i_2) (j_2) (cur_2)) ((@Znth Z) (min_index_2) (cur_2) (0)) ) ”
+  &&  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  ((( &( "min_index" ) )) # Int  |-> min_index_2)
+  **  ((( &( "j" ) )) # Int  |-> j_2)
+  **  (IntArray.full a n cur_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (j_2: Z) (min_index_2: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Znth j_2 cur_2 0) >= (Znth min_index_2 cur_2 0))) (PreH2 : (j_2 < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index_2)) (PreH10 : (min_index_2 < j_2)) (PreH11 : ((i_2 + 1 ) <= j_2)) (PreH12 : (j_2 <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j_2) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) >= (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
   TT && emp 
 |--
-  “ (selection_minimum (sublist (i_2) ((j_2 + 1 )) (cur_2)) (Znth (min_index_2) (cur_2) (0)) ) ”
+  “ (selection_minimum ((@sublist Z) (i) ((j + 1 )) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
   &&  emp
 ).
 
 Definition optimized_selection_sort_entail_wit_3_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (j_2: Z) (min_index_2: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Znth j_2 cur_2 0) >= (Znth min_index_2 cur_2 0))) (PreH2 : (j_2 < n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index_2)) (PreH10 : (min_index_2 < j_2)) (PreH11 : ((i_2 + 1 ) <= j_2)) (PreH12 : (j_2 <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j_2) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )),
-  (selection_minimum (sublist (i_2) ((j_2 + 1 )) (cur_2)) (Znth (min_index_2) (cur_2) (0)) )
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : ((Znth j cur 0) >= (Znth min_index cur 0))) (PreH2 : (j < n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (selection_minimum ((@sublist Z) (i) ((j + 1 )) (cur)) ((@Znth Z) (min_index) (cur) (0)) )
 .
 
 Definition optimized_selection_sort_entail_wit_4_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : (min_index <> i_2)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i_2 + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  (IntArray.full a_pre n_pre (replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))) )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> (i_2 + 1 ))
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index <> i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n ((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
 |--
-  EX (i: Z) (cur: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
-  &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (i < INT_MAX) ”
-  &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  EX (cur_2: (@list Z))  (i_2: Z) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur_2)) = n) ”
+  &&  “ (0 <= i_2) ”
+  &&  “ (i_2 <= n) ”
+  &&  “ (i_2 < INT_MAX) ”
+  &&  “ (Permutation input cur_2 ) ”
+  &&  “ (increasing ((@sublist Z) (0) (i_2) (cur_2)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur_2) (0)) <= ((@Znth Z) (q) (cur_2) (0)))) ”
+  &&  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  (IntArray.full a n cur_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Zlength ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))))) = n_pre)) (PreH2 : (min_index <> i_2)) (PreH3 : (j >= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : ((Zlength (cur_2)) = n_pre)) (PreH8 : (0 <= i_2)) (PreH9 : ((i_2 + 1 ) < n_pre)) (PreH10 : (i_2 <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i_2 + 1 ) <= j)) (PreH13 : (j <= n_pre)) (PreH14 : (Permutation input cur_2 )) (PreH15 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH16 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH17 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (((@Zlength Z) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))))) = n)) (PreH2 : (min_index <> i)) (PreH3 : (j >= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (((@Zlength Z) (cur)) = n)) (PreH8 : (0 <= i)) (PreH9 : ((i + 1 ) < n)) (PreH10 : (i <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i + 1 ) <= j)) (PreH13 : (j <= n)) (PreH14 : (Permutation input cur )) (PreH15 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH16 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH17 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
   TT && emp 
 |--
-  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < (i_2 + 1 ))) /\ ((i_2 + 1 ) <= q)) /\ (q < n_pre)) -> ((Znth (p) ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2))))) (0)) <= (Znth (q) ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2))))) (0)))) ”
-  &&  “ (increasing (sublist (0) ((i_2 + 1 )) ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))))) ) ”
-  &&  “ (Permutation input (replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))) ) ”
+  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < (i + 1 ))) /\ ((i + 1 ) <= q)) /\ (q < n)) -> (((@Znth Z) (p) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur))))) (0)) <= ((@Znth Z) (q) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur))))) (0)))) ”
+  &&  “ (increasing ((@sublist Z) (0) ((i + 1 )) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))))) ) ”
+  &&  “ (Permutation input ((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))) ) ”
   &&  emp
 ).
 
 Definition optimized_selection_sort_entail_wit_4_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Zlength ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))))) = n_pre)) (PreH2 : (min_index <> i_2)) (PreH3 : (j >= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : ((Zlength (cur_2)) = n_pre)) (PreH8 : (0 <= i_2)) (PreH9 : ((i_2 + 1 ) < n_pre)) (PreH10 : (i_2 <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i_2 + 1 ) <= j)) (PreH13 : (j <= n_pre)) (PreH14 : (Permutation input cur_2 )) (PreH15 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH16 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH17 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < (i_2 + 1 ))) /\ ((i_2 + 1 ) <= q)) /\ (q < n_pre)) -> ((Znth (p) ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2))))) (0)) <= (Znth (q) ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2))))) (0))))
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (((@Zlength Z) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))))) = n)) (PreH2 : (min_index <> i)) (PreH3 : (j >= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (((@Zlength Z) (cur)) = n)) (PreH8 : (0 <= i)) (PreH9 : ((i + 1 ) < n)) (PreH10 : (i <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i + 1 ) <= j)) (PreH13 : (j <= n)) (PreH14 : (Permutation input cur )) (PreH15 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH16 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH17 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < (i + 1 ))) /\ ((i + 1 ) <= q)) /\ (q < n)) -> (((@Znth Z) (p) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur))))) (0)) <= ((@Znth Z) (q) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur))))) (0))))
 .
 
 Definition optimized_selection_sort_entail_wit_4_1_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Zlength ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))))) = n_pre)) (PreH2 : (min_index <> i_2)) (PreH3 : (j >= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : ((Zlength (cur_2)) = n_pre)) (PreH8 : (0 <= i_2)) (PreH9 : ((i_2 + 1 ) < n_pre)) (PreH10 : (i_2 <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i_2 + 1 ) <= j)) (PreH13 : (j <= n_pre)) (PreH14 : (Permutation input cur_2 )) (PreH15 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH16 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH17 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  (increasing (sublist (0) ((i_2 + 1 )) ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))))) )
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (((@Zlength Z) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))))) = n)) (PreH2 : (min_index <> i)) (PreH3 : (j >= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (((@Zlength Z) (cur)) = n)) (PreH8 : (0 <= i)) (PreH9 : ((i + 1 ) < n)) (PreH10 : (i <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i + 1 ) <= j)) (PreH13 : (j <= n)) (PreH14 : (Permutation input cur )) (PreH15 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH16 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH17 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (increasing ((@sublist Z) (0) ((i + 1 )) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))))) )
 .
 
 Definition optimized_selection_sort_entail_wit_4_1_split_goal_3 :=
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : ((Zlength ((replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))))) = n_pre)) (PreH2 : (min_index <> i_2)) (PreH3 : (j >= n_pre)) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= INT_MAX)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : ((Zlength (cur_2)) = n_pre)) (PreH8 : (0 <= i_2)) (PreH9 : ((i_2 + 1 ) < n_pre)) (PreH10 : (i_2 <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i_2 + 1 ) <= j)) (PreH13 : (j <= n_pre)) (PreH14 : (Permutation input cur_2 )) (PreH15 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH16 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH17 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  (Permutation input (replace_Znth (min_index) ((Znth i_2 cur_2 0)) ((replace_Znth (i_2) ((Znth min_index cur_2 0)) (cur_2)))) )
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (((@Zlength Z) (((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))))) = n)) (PreH2 : (min_index <> i)) (PreH3 : (j >= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (((@Zlength Z) (cur)) = n)) (PreH8 : (0 <= i)) (PreH9 : ((i + 1 ) < n)) (PreH10 : (i <= min_index)) (PreH11 : (min_index < j)) (PreH12 : ((i + 1 ) <= j)) (PreH13 : (j <= n)) (PreH14 : (Permutation input cur )) (PreH15 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH16 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH17 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (Permutation input ((@replace_Znth Z) (min_index) ((Znth i cur 0)) (((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)))) )
 .
 
 Definition optimized_selection_sort_entail_wit_4_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : (min_index = i_2)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i_2 + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> (i_2 + 1 ))
-  **  (IntArray.full a_pre n_pre cur_2 )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  (IntArray.full a n cur )
 |--
-  EX (i: Z) (cur: (@list Z)),
-  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
-  &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  “ (i < INT_MAX) ”
-  &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre cur )
+  EX (cur_2: (@list Z))  (i_2: Z) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur_2)) = n) ”
+  &&  “ (0 <= i_2) ”
+  &&  “ (i_2 <= n) ”
+  &&  “ (i_2 < INT_MAX) ”
+  &&  “ (Permutation input cur_2 ) ”
+  &&  “ (increasing ((@sublist Z) (0) (i_2) (cur_2)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i_2)) /\ (i_2 <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur_2) (0)) <= ((@Znth Z) (q) (cur_2) (0)))) ”
+  &&  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  (IntArray.full a n cur_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : (min_index = i_2)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i_2 + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
   TT && emp 
 |--
-  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < (i_2 + 1 ))) /\ ((i_2 + 1 ) <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0)))) ”
-  &&  “ (increasing (sublist (0) ((min_index + 1 )) (cur_2)) ) ”
+  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < (i + 1 ))) /\ ((i + 1 ) <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (increasing ((@sublist Z) (0) ((i + 1 )) (cur)) ) ”
   &&  emp
 ).
 
 Definition optimized_selection_sort_entail_wit_4_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : (min_index = i_2)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i_2 + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < (i_2 + 1 ))) /\ ((i_2 + 1 ) <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur_2) (0)) <= (Znth (q) (cur_2) (0))))
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < (i + 1 ))) /\ ((i + 1 ) <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))
 .
 
 Definition optimized_selection_sort_entail_wit_4_2_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (j: Z) (min_index: Z) (i_2: Z) (cur_2: (@list Z)) (PreH1 : (min_index = i_2)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur_2)) = n_pre)) (PreH7 : (0 <= i_2)) (PreH8 : ((i_2 + 1 ) < n_pre)) (PreH9 : (i_2 <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i_2 + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur_2 )) (PreH14 : (increasing (sublist (0) (i_2) (cur_2)) )) (PreH15 : forall (p_2: Z), forall (q_2: Z), (((((0 <= p_2) /\ (p_2 < i_2)) /\ (i_2 <= q_2)) /\ (q_2 < n_pre)) -> ((Znth (p_2) (cur_2) (0)) <= (Znth (q_2) (cur_2) (0))))) (PreH16 : (selection_minimum (sublist (i_2) (j) (cur_2)) (Znth (min_index) (cur_2) (0)) )),
-  (increasing (sublist (0) ((min_index + 1 )) (cur_2)) )
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (increasing ((@sublist Z) (0) ((i + 1 )) (cur)) )
 .
 
 Definition optimized_selection_sort_return_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((i + 1 ) >= n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing (sublist (0) (i) (cur)) )) (PreH11 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
-  (IntArray.full a_pre n_pre cur )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
+  (IntArray.full a n cur )
 |--
-  EX (output: (@list Z)),
+  EX (output: (@list Z)) ,
   “ (optimized_selection_sort_result input output ) ”
-  &&  (IntArray.full a_pre n_pre output )
+  &&  (IntArray.full a n output )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((i + 1 ) >= n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing (sublist (0) (i) (cur)) )) (PreH11 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
   TT && emp 
 |--
   “ (optimized_selection_sort_result input cur ) ”
@@ -412,150 +406,150 @@ forall (input: (@list Z)) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((i + 1 ) 
 ).
 
 Definition optimized_selection_sort_return_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (cur: (@list Z)) (PreH1 : ((i + 1 ) >= n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing (sublist (0) (i) (cur)) )) (PreH11 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))),
+forall (input: (@list Z)) (n: Z) (cur: (@list Z)) (i: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (i < INT_MAX)) (PreH9 : (Permutation input cur )) (PreH10 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH11 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))),
   (optimized_selection_sort_result input cur )
 .
 
 Definition optimized_selection_sort_partial_solve_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (j < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : ((i + 1 ) < n_pre)) (PreH8 : (i <= min_index)) (PreH9 : (min_index < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= n_pre)) (PreH12 : (Permutation input cur )) (PreH13 : (increasing (sublist (0) (i) (cur)) )) (PreH14 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH15 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (j < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : ((i + 1 ) < n)) (PreH8 : (i <= min_index)) (PreH9 : (min_index < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= n)) (PreH12 : (Permutation input cur )) (PreH13 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH14 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH15 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
 |--
-  “ (j < n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  “ (j < n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (i <= min_index) ”
   &&  “ (min_index < j) ”
   &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
+  &&  “ (j <= n) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  (((a_pre + (j * sizeof(INT)))) # Int  |-> (Znth j cur 0))
-  **  (IntArray.missing_i a_pre j 0 n_pre cur )
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
+  &&  (((a + (j * sizeof(INT)))) # Int  |-> (Znth j cur 0))
+  **  (IntArray.missing_i a j 0 n cur )
 .
 
 Definition optimized_selection_sort_partial_solve_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (j < n_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (n_pre <= INT_MAX)) (PreH4 : ((Zlength (input)) = n_pre)) (PreH5 : ((Zlength (cur)) = n_pre)) (PreH6 : (0 <= i)) (PreH7 : ((i + 1 ) < n_pre)) (PreH8 : (i <= min_index)) (PreH9 : (min_index < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= n_pre)) (PreH12 : (Permutation input cur )) (PreH13 : (increasing (sublist (0) (i) (cur)) )) (PreH14 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH15 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (j < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (cur)) = n)) (PreH6 : (0 <= i)) (PreH7 : ((i + 1 ) < n)) (PreH8 : (i <= min_index)) (PreH9 : (min_index < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= n)) (PreH12 : (Permutation input cur )) (PreH13 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH14 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH15 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
 |--
-  “ (j < n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  “ (j < n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (i <= min_index) ”
   &&  “ (min_index < j) ”
   &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
+  &&  “ (j <= n) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  (((a_pre + (min_index * sizeof(INT)))) # Int  |-> (Znth min_index cur 0))
-  **  (IntArray.missing_i a_pre min_index 0 n_pre cur )
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
+  &&  (((a + (min_index * sizeof(INT)))) # Int  |-> (Znth min_index cur 0))
+  **  (IntArray.missing_i a min_index 0 n cur )
 .
 
 Definition optimized_selection_sort_partial_solve_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (min_index <> i)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index <> i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
 |--
   “ (min_index <> i) ”
-  &&  “ (j >= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  &&  “ (j >= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (i <= min_index) ”
   &&  “ (min_index < j) ”
   &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
+  &&  “ (j <= n) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i cur 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre cur )
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i cur 0))
+  **  (IntArray.missing_i a i 0 n cur )
 .
 
 Definition optimized_selection_sort_partial_solve_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (min_index <> i)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index <> i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
 |--
   “ (min_index <> i) ”
-  &&  “ (j >= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  &&  “ (j >= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (i <= min_index) ”
   &&  “ (min_index < j) ”
   &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
+  &&  “ (j <= n) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  (((a_pre + (min_index * sizeof(INT)))) # Int  |-> (Znth min_index cur 0))
-  **  (IntArray.missing_i a_pre min_index 0 n_pre cur )
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
+  &&  (((a + (min_index * sizeof(INT)))) # Int  |-> (Znth min_index cur 0))
+  **  (IntArray.missing_i a min_index 0 n cur )
 .
 
 Definition optimized_selection_sort_partial_solve_wit_5 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (min_index <> i)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre cur )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index <> i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n cur )
 |--
   “ (min_index <> i) ”
-  &&  “ (j >= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  &&  “ (j >= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (i <= min_index) ”
   &&  “ (min_index < j) ”
   &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
+  &&  “ (j <= n) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i a_pre i 0 n_pre cur )
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i a i 0 n cur )
 .
 
 Definition optimized_selection_sort_partial_solve_wit_6 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (j: Z) (min_index: Z) (i: Z) (cur: (@list Z)) (PreH1 : (min_index <> i)) (PreH2 : (j >= n_pre)) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= INT_MAX)) (PreH5 : ((Zlength (input)) = n_pre)) (PreH6 : ((Zlength (cur)) = n_pre)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n_pre)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n_pre)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing (sublist (0) (i) (cur)) )) (PreH15 : forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0))))) (PreH16 : (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) )),
-  (IntArray.full a_pre n_pre (replace_Znth (i) ((Znth min_index cur 0)) (cur)) )
+forall (input: (@list Z)) (a: Z) (n: Z) (cur: (@list Z)) (i: Z) (min_index: Z) (j: Z)  (PreH1 : (min_index <> i)) (PreH2 : (j >= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (((@Zlength Z) (cur)) = n)) (PreH7 : (0 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1 ) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur )) (PreH14 : (increasing ((@sublist Z) (0) (i) (cur)) )) (PreH15 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0))))) (PreH16 : (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) )),
+  (IntArray.full a n ((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)) )
 |--
   “ (min_index <> i) ”
-  &&  “ (j >= n_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= INT_MAX) ”
-  &&  “ ((Zlength (input)) = n_pre) ”
-  &&  “ ((Zlength (cur)) = n_pre) ”
+  &&  “ (j >= n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  “ (0 <= i) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (i <= min_index) ”
   &&  “ (min_index < j) ”
   &&  “ ((i + 1 ) <= j) ”
-  &&  “ (j <= n_pre) ”
+  &&  “ (j <= n) ”
   &&  “ (Permutation input cur ) ”
-  &&  “ (increasing (sublist (0) (i) (cur)) ) ”
-  &&  “ forall (p: Z), forall (q: Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n_pre)) -> ((Znth (p) (cur) (0)) <= (Znth (q) (cur) (0)))) ”
-  &&  “ (selection_minimum (sublist (i) (j) (cur)) (Znth (min_index) (cur) (0)) ) ”
-  &&  (((a_pre + (min_index * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i a_pre min_index 0 n_pre (replace_Znth (i) ((Znth min_index cur 0)) (cur)) )
+  &&  “ (increasing ((@sublist Z) (0) (i) (cur)) ) ”
+  &&  “ forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < i)) /\ (i <= q)) /\ (q < n)) -> (((@Znth Z) (p) (cur) (0)) <= ((@Znth Z) (q) (cur) (0)))) ”
+  &&  “ (selection_minimum ((@sublist Z) (i) (j) (cur)) ((@Znth Z) (min_index) (cur) (0)) ) ”
+  &&  (((a + (min_index * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i a min_index 0 n ((@replace_Znth Z) (i) ((Znth min_index cur 0)) (cur)) )
 .
 
 Module Type VC_Correct.

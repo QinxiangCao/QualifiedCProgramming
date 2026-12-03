@@ -2228,11 +2228,6 @@ clause *solver_propagate(solver* s)
                                       jj, scan_current,
                                       candidate_post_memory))
                      */
-                    /*@ Given Mentry source_words Mscan watch_memory candidate_post_memory
-                              logical_words scan_wm
-                              retained moved rest garbage ii jj
-                              prop_count simp_count scan_current raw_suffix clause_contents
-                              watch0 */
                     /*@ exists unit_ret,
                                 unit_ret != 0 &&
                                 solver_propagation_scan_semantics(

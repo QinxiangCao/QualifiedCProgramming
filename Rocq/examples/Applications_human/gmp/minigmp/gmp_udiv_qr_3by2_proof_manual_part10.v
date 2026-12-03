@@ -26,16 +26,16 @@ Proof.
   intros.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
-  assert (Hlow: unsigned_last_nbits (rmid0 - d0_pre) 32 = rmid0 - d0_pre).
+  assert (Hlow: unsigned_last_nbits (rmid0 - d0) 32 = rmid0 - d0).
   { apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
-  assert (HNlt: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre <
-                 (d1_pre * 4294967296 + d0_pre) * 4294967296).
-  { assert (n2_pre * 4294967296 + n1_pre <=
-            d1_pre * 4294967296 + d0_pre - 1) by abstract lia.
+  assert (HNlt: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 <
+                 (d1 * 4294967296 + d0) * 4294967296).
+  { assert (n2 * 4294967296 + n1 <=
+            d1 * 4294967296 + d0 - 1) by abstract lia.
     nia. }
-  assert (HRgeD: d1_pre * 4294967296 + d0_pre <= rmid1 * 4294967296 + rmid0) by nia.
+  assert (HRgeD: d1 * 4294967296 + d0 <= rmid1 * 4294967296 + rmid0) by nia.
   assert (Hq_lt: qmid < 4294967295).
   { destruct (Z_lt_ge_dec qmid 4294967295) as [Hlt | Hge]; [exact Hlt |].
     assert (qmid = 4294967295) by abstract lia.
@@ -46,22 +46,22 @@ Proof.
   { apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
-  assert (Hrem: ((rmid1 - d1_pre) - 0) * 4294967296 + (rmid0 - d0_pre) =
-                (rmid1 * 4294967296 + rmid0) - (d1_pre * 4294967296 + d0_pre)) by abstract ring.
+  assert (Hrem: ((rmid1 - d1) - 0) * 4294967296 + (rmid0 - d0) =
+                (rmid1 * 4294967296 + rmid0) - (d1 * 4294967296 + d0)) by abstract ring.
   assert (Hupdate:
-    n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
-    unsigned_last_nbits (qmid + 1) 32 * (d1_pre * 4294967296 + d0_pre) +
-      ((rmid1 - d1_pre) - 0) * 4294967296 +
-      unsigned_last_nbits (rmid0 - d0_pre) 32).
+    n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
+    unsigned_last_nbits (qmid + 1) 32 * (d1 * 4294967296 + d0) +
+      ((rmid1 - d1) - 0) * 4294967296 +
+      unsigned_last_nbits (rmid0 - d0) 32).
   { rewrite Hq, Hlow, PreH24. ring. }
   assert (Hres:
-    ((rmid1 - d1_pre) - 0) * 4294967296 +
-      unsigned_last_nbits (rmid0 - d0_pre) 32 <
-    d1_pre * 4294967296 + d0_pre).
+    ((rmid1 - d1) - 0) * 4294967296 +
+      unsigned_last_nbits (rmid0 - d0) 32 <
+    d1 * 4294967296 + d0).
   { rewrite Hlow, Hrem. lia. }
-  assert (Hlow_hi: unsigned_last_nbits (rmid0 - d0_pre) 32 <= 4294967295) by (rewrite Hlow; lia).
-  assert (Hlow_lo: 0 <= unsigned_last_nbits (rmid0 - d0_pre) 32) by (rewrite Hlow; lia).
-  assert (Hhi_hi: (rmid1 - d1_pre) - 0 <= 4294967295) by abstract lia.
+  assert (Hlow_hi: unsigned_last_nbits (rmid0 - d0) 32 <= 4294967295) by (rewrite Hlow; lia).
+  assert (Hlow_lo: 0 <= unsigned_last_nbits (rmid0 - d0) 32) by (rewrite Hlow; lia).
+  assert (Hhi_hi: (rmid1 - d1) - 0 <= 4294967295) by abstract lia.
   assert (Hq_hi: unsigned_last_nbits (qmid + 1) 32 <= 4294967295) by (rewrite Hq; lia).
   assert (Hq_lo: 0 <= unsigned_last_nbits (qmid + 1) 32) by (rewrite Hq; lia).
   clear PreH24 HNlt HRgeD Hq_lt Hrem.
@@ -86,19 +86,19 @@ Proof.
   intros.
   change UINT_MOD with 4294967296 in *.
   change UINT_MAX with 4294967295 in *.
-  assert (Hlow: unsigned_last_nbits (rmid0 - d0_pre) 32 =
-                rmid0 - d0_pre + 4294967296).
-  { replace (rmid0 - d0_pre) with
-      ((rmid0 - d0_pre + 4294967296) - 4294967296) by ring.
+  assert (Hlow: unsigned_last_nbits (rmid0 - d0) 32 =
+                rmid0 - d0 + 4294967296).
+  { replace (rmid0 - d0) with
+      ((rmid0 - d0 + 4294967296) - 4294967296) by ring.
     rewrite unsigned_last_nbits_underflow_32 by lia.
     ring. }
-  set (D := d1_pre * 4294967296 + d0_pre).
+  set (D := d1 * 4294967296 + d0).
   set (R := rmid1 * 4294967296 + rmid0).
-  assert (HNlt: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre <
+  assert (HNlt: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 <
                  D * 4294967296).
   { subst D.
-    assert (n2_pre * 4294967296 + n1_pre <=
-            d1_pre * 4294967296 + d0_pre - 1) by lia.
+    assert (n2 * 4294967296 + n1 <=
+            d1 * 4294967296 + d0 - 1) by lia.
     nia. }
   assert (HRgeD: D <= R).
   { subst D R. lia. }
@@ -112,17 +112,17 @@ Proof.
   { apply unsigned_last_nbits_eq.
     change (2 ^ 32) with 4294967296.
     lia. }
-  assert (Hrem_eq: ((rmid1 - d1_pre) - 1) * 4294967296 +
-                     unsigned_last_nbits (rmid0 - d0_pre) 32 = R - D).
+  assert (Hrem_eq: ((rmid1 - d1) - 1) * 4294967296 +
+                     unsigned_last_nbits (rmid0 - d0) 32 = R - D).
   { rewrite Hlow. subst D R. ring. }
   assert (Hupdate:
-    n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre =
+    n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 =
       unsigned_last_nbits (qmid + 1) 32 * D +
-      ((rmid1 - d1_pre) - 1) * 4294967296 +
-      unsigned_last_nbits (rmid0 - d0_pre) 32).
+      ((rmid1 - d1) - 1) * 4294967296 +
+      unsigned_last_nbits (rmid0 - d0) 32).
   { rewrite Hq.
-    replace ((qmid + 1) * D + ((rmid1 - d1_pre) - 1) * 4294967296 +
-               unsigned_last_nbits (rmid0 - d0_pre) 32)
+    replace ((qmid + 1) * D + ((rmid1 - d1) - 1) * 4294967296 +
+               unsigned_last_nbits (rmid0 - d0) 32)
       with (qmid * D + R) by (rewrite Hlow; subst D R; ring).
     fold D R in PreH24.
     subst R.
@@ -130,10 +130,10 @@ Proof.
       with (qmid * D + rmid1 * 4294967296 + rmid0) by ring.
     exact PreH24. }
   assert (Hres:
-    ((rmid1 - d1_pre) - 1) * 4294967296 +
-      unsigned_last_nbits (rmid0 - d0_pre) 32 < D).
-  { replace (((rmid1 - d1_pre) - 1) * 4294967296 +
-               unsigned_last_nbits (rmid0 - d0_pre) 32)
+    ((rmid1 - d1) - 1) * 4294967296 +
+      unsigned_last_nbits (rmid0 - d0) 32 < D).
+  { replace (((rmid1 - d1) - 1) * 4294967296 +
+               unsigned_last_nbits (rmid0 - d0) 32)
       with (R - D) by (rewrite <- Hrem_eq; ring).
     lia. }
   split_pure_spatial.
@@ -164,10 +164,10 @@ Proof.
     lia.
   - dump_pre_spatial.
     change UINT_MOD with 4294967296 in *.
-    assert (HDpos: 0 < d1_pre * 4294967296 + d0_pre) by nia.
-    assert (HNlt: n2_pre * 4294967296 ^ 2 + n1_pre * 4294967296 + n0_pre <
-                   (d1_pre * 4294967296 + d0_pre) * 4294967296) by nia.
-    assert (HRgeD: d1_pre * 4294967296 + d0_pre <= rmid1 * 4294967296 + rmid0) by nia.
+    assert (HDpos: 0 < d1 * 4294967296 + d0) by nia.
+    assert (HNlt: n2 * 4294967296 ^ 2 + n1 * 4294967296 + n0 <
+                   (d1 * 4294967296 + d0) * 4294967296) by nia.
+    assert (HRgeD: d1 * 4294967296 + d0 <= rmid1 * 4294967296 + rmid0) by nia.
     assert (Hq_lt: qmid < 4294967295) by nia.
     rewrite unsigned_last_nbits_eq by abstract lia.
     nia.

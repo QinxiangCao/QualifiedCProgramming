@@ -18,7 +18,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
   Exists nil.
-  Exists l1_low_level_spec.
+  Exists l1.
   Exists nil.
   split_pure_spatial.
   - simpl.
@@ -39,16 +39,13 @@ Lemma proof_of_glibc_slist_clean_copy_entail_wit_2 : glibc_slist_clean_copy_enta
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists l3.
-  Exists l1.
-  Exists x.
-  Exists l0.
+  Exists l1 l0 l3 x.
   split_pure_spatial.
   - simpl.
     Exists 0.
     cancel.
     repeat (split_pure_spatial || split_pures).
-    + cancel (sllseg src_pre node l1).
+    + cancel (sllseg src node l1).
       cancel (&( node # "list" ->ₛ "data") # Int |-> x).
       cancel (&( node # "list" ->ₛ "next") # Ptr |-> y).
       cancel (&( retval # "list" ->ₛ "data") # Int |-> x).
@@ -80,10 +77,10 @@ Proof.
   subst_eqs.
   Exists (lprefix +:: v).
   Exists lrest.
-  Exists l3_2.
+  Exists l3.
   split_pure_spatial.
   - sep_apply_left (sllseg_len1 node v y PreH2).
-    sep_apply_left (sllseg_sllseg src_pre node y lprefix (v :: nil)).
+    sep_apply_left (sllseg_sllseg src node y lprefix (v :: nil)).
     cancel.
     apply store_ptr_undef_store_ptr.
   - split_pure_and_solve.
@@ -99,13 +96,13 @@ Lemma proof_of_glibc_slist_clean_copy_return_wit_1 : glibc_slist_clean_copy_retu
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists (l1 ++ l2_2).
-  Exists l3_2.
+  Exists (l1 ++ l2).
+  Exists l3.
   split_pure_spatial.
-  - sep_apply_left (sllseg_sll src_pre 0 l1 l2_2).
+  - sep_apply_left (sllseg_sll src 0 l1 l2).
     cancel.
   - split_pure_and_solve.
-    sep_apply_left (sll_zero 0 l2_2 eq_refl).
+    sep_apply_left (sll_zero 0 l2 eq_refl).
     Intros.
     subst_eqs.
     unfold glibc_slist_clean_copy_M_loop in PreH2 at 1.
@@ -134,15 +131,15 @@ Lemma proof_of_glibc_slist_clean_copy_low_level_spec_entail_high_level_spec : gl
 Proof.
   LLM_pre_process ltac:(int_auto).
   Exists (MonadErr.nrm
-    (glibc_slist_clean_copy_M l1_high_level_spec) tt).
-  Exists l1_high_level_spec.
+    (glibc_slist_clean_copy_M l1) tt).
+  Exists l1.
   apply sepcon_cancel_end.
   - split_pure_spatial.
     + cancel.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
       destruct (glibc_slist_clean_copy_M_Hoare
-        l1_high_level_spec) as [_ Herr].
+        l1) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact I | exact Herr0].
   - Intros_r retval.
@@ -154,14 +151,14 @@ Proof.
     Exists l3.
     destruct (@Hoare_safeexec_compose unit (list Z * list Z)
                 ATrue
-                (glibc_slist_clean_copy_M l1_high_level_spec)
+                (glibc_slist_clean_copy_M l1)
                 (fun r _ =>
                   let '(src_ret, copied_ret) := r in
-                  src_ret = l1_high_level_spec /\
+                  src_ret = l1 /\
                   glibc_slist_clean_copy_result
-                    l1_high_level_spec copied_ret)
+                    l1 copied_ret)
                 (glibc_slist_clean_copy_M_Hoare
-                  l1_high_level_spec)
+                  l1)
                 ATrue (maketuple l2_2 l3) tt H I)
       as [sigma' [Hret _]].
     unfold maketuple in Hret.

@@ -1361,7 +1361,7 @@ Proof.
     rewrite Zsublist_Zsublist by lia.
     f_equal; lia.
   }
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 Lemma build_prefix_extend__build_progress :
   forall (prefix : multiset Z) (input : list Z) i x,
@@ -1694,7 +1694,7 @@ Proof.
       rewrite IntArray.full_empty.
       sep_apply IntArray.full_to_seg.
       sep_apply IntArray.seg_to_undef_seg.
-      entailer!.
+      Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
     + rewrite !Zlength_cons in Hlength.
       pose proof (Zlength_nonneg before).
       lia.
@@ -2519,7 +2519,7 @@ Proof.
       p (size - 1) size (sublist (size - 1) size result)).
   replace (p + 0 * sizeof(INT)) with p by lia.
   replace (size - 1 - 0) with (size - 1) by lia.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma heap_sort_spare_is_write_slot__heap_sort_write :
@@ -2530,7 +2530,7 @@ Proof.
   intros p i.
   unfold heap_spare.
   replace (i - 1 + 1) with i by lia.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma heap_sort_written_slot_split__heap_sort_write :
@@ -2679,7 +2679,7 @@ Proof.
   replace (p + 0 * sizeof(INT)) with p by lia.
   replace (n - 0) with n by lia.
   simpl.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 End HeapProofFacts.
@@ -2912,7 +2912,7 @@ Lemma store_heap_forget : forall p S n,
   HeapProofFacts.store_heap p S n |-- store_heap p S n.
 Proof.
   intros. unfold HeapProofFacts.store_heap, store_heap. Intros l. Exists l.
-  entailer!. now apply heap_representation_forget.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia. now apply heap_representation_forget.
 Qed.
 
 Lemma store_heap_to_internal : forall p S n,
@@ -2920,7 +2920,7 @@ Lemma store_heap_to_internal : forall p S n,
   store_heap p S n |-- HeapProofFacts.store_heap p S n.
 Proof.
   intros. unfold HeapProofFacts.store_heap, store_heap. Intros l. Exists l.
-  entailer!. apply heap_representation_compat; auto.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia. apply heap_representation_compat; auto.
 Qed.
 
 Lemma multiset_maximum_selector : forall S v,

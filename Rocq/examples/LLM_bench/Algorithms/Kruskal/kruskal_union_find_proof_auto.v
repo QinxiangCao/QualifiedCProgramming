@@ -62,19 +62,10 @@ Proof. Admitted.
 Lemma proof_of_quickByWeightRange_safety_wit_4 : quickByWeightRange_safety_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_quickByWeightRange_partial_solve_wit_1_pure : quickByWeightRange_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_quickByWeightRange_partial_solve_wit_1 : quickByWeightRange_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_quickByWeightRange_partial_solve_wit_2_pure : quickByWeightRange_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_quickByWeightRange_partial_solve_wit_2 : quickByWeightRange_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_quickByWeightRange_partial_solve_wit_3_pure : quickByWeightRange_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_quickByWeightRange_partial_solve_wit_3 : quickByWeightRange_partial_solve_wit_3.
@@ -90,9 +81,6 @@ Lemma proof_of_quickByWeight_safety_wit_3 : quickByWeight_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_quickByWeight_safety_wit_4 : quickByWeight_safety_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_quickByWeight_partial_solve_wit_1_pure : quickByWeight_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_quickByWeight_partial_solve_wit_1 : quickByWeight_partial_solve_wit_1.
@@ -134,31 +122,16 @@ Proof. Admitted.
 Lemma proof_of_kruskal_safety_wit_12 : kruskal_safety_wit_12.
 Proof. Admitted.
 
-Lemma proof_of_kruskal_partial_solve_wit_1_pure : kruskal_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_kruskal_partial_solve_wit_1 : kruskal_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_kruskal_partial_solve_wit_2_pure : kruskal_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_kruskal_partial_solve_wit_2 : kruskal_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_kruskal_partial_solve_wit_3_pure : kruskal_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_kruskal_partial_solve_wit_3 : kruskal_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_kruskal_partial_solve_wit_4_pure : kruskal_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_kruskal_partial_solve_wit_4 : kruskal_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_kruskal_partial_solve_wit_5_pure : kruskal_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_kruskal_partial_solve_wit_5 : kruskal_partial_solve_wit_5.
@@ -186,9 +159,6 @@ Lemma proof_of_kruskal_partial_solve_wit_12 : kruskal_partial_solve_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_kruskal_partial_solve_wit_13 : kruskal_partial_solve_wit_13.
-Proof. Admitted.
-
-Lemma proof_of_kruskal_partial_solve_wit_14_pure : kruskal_partial_solve_wit_14_pure.
 Proof. Admitted.
 
 Lemma proof_of_kruskal_partial_solve_wit_14 : kruskal_partial_solve_wit_14.

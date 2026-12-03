@@ -152,7 +152,7 @@ Proof.
   pose proof (IntPtrArray2.missing_i_merge_to_full matrix i n row_ptr rows (Znth i rows d) Hi) as Hmerge_rows.
   rewrite replace_Znth_Znth in Hmerge_rows.
   sep_apply_r_atomic Hmerge_rows.
-  entailer!.
+  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
 
 Lemma adjacency_matrix_model_row_length__dfs_2darray_core :

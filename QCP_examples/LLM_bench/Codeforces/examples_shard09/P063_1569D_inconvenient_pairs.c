@@ -12,6 +12,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P063-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_lib */
+/*@ Import Lean open CF09P063 */
 /*@ Extern Coq
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
@@ -21,6 +23,8 @@
 /* QCP_INSERT_END:shard09-P063-solver-support */
 
 /*@ Import Coq Require Import AUXLib.MonotonicList */
+/*@ Import Lean import AUXLib.MonotonicList */
+/*@ Printing Lean Name mono_inc := AUXLib.mono_inc */
 
 /*@ Extern Coq
       (SiftChildrenBelowParentItems : list Z -> list Z -> Z -> Z -> Z -> Prop)

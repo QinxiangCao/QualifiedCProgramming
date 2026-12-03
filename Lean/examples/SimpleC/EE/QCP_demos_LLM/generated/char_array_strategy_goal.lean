@@ -18,47 +18,67 @@ open scoped SimpleC.SL.SAC
 
 local instance char_arrayStrategyGoalSacContext : SacContext := { CRules := naive_C_Rules }
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 
 noncomputable def char_array_strategy101 : Prop :=
-  forall (l : (List Int)) (n : Int) (p : Int),
+  forall (l : (@List Int)) (n : Int) (p : Int),
     TT &&
     emp **
     ((charArray.full p n l))
@@ -77,7 +97,7 @@ noncomputable def char_array_strategy101 : Prop :=
     )
 
 noncomputable def char_array_strategy102 : Prop :=
-  forall (l : (List Int)) (x : Int) (y : Int) (p : Int),
+  forall (l : (@List Int)) (x : Int) (y : Int) (p : Int),
     TT &&
     emp **
     ((charArray.seg p x y l))
@@ -96,7 +116,7 @@ noncomputable def char_array_strategy102 : Prop :=
     )
 
 noncomputable def char_array_strategy103 : Prop :=
-  forall (l : (List Int)) (x : Int) (y : Int) (p : Int) (i : Int),
+  forall (l : (@List Int)) (x : Int) (y : Int) (p : Int) (i : Int),
     TT &&
     emp **
     ((charArray.missing_i p i x y l))
@@ -115,7 +135,7 @@ noncomputable def char_array_strategy103 : Prop :=
     )
 
 noncomputable def char_array_strategy1 : Prop :=
-  forall (i : Int) (n : Int) (p : Int) (l : (List Int)),
+  forall (i : Int) (n : Int) (p : Int) (l : (@List Int)),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -134,11 +154,11 @@ noncomputable def char_array_strategy1 : Prop :=
       emp) -* (
       TT &&
       emp **
-      (((p + i * sizeof(CHAR)) # CHAR |-> (v))))
+      (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
       )
 
 noncomputable def char_array_strategy4 : Prop :=
-  forall (p : Int) (l1 : (List Int)) (n : Int),
+  forall (p : Int) (l1 : (@List Int)) (n : Int),
     TT &&
     emp **
     ((charArray.full p n l1))
@@ -147,7 +167,7 @@ noncomputable def char_array_strategy4 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l2 : (List Int), 
+    ALL l2 : (@List Int), 
 (
       TT &&
       (“ (l1 = l2) ”) &&
@@ -158,7 +178,7 @@ noncomputable def char_array_strategy4 : Prop :=
       )
 
 noncomputable def char_array_strategy5 : Prop :=
-  forall (p : Int) (v : Int) (l : (List Int)) (n : Int) (i : Int),
+  forall (p : Int) (v : Int) (l : (@List Int)) (n : Int) (i : Int),
     TT &&
     emp **
     ((charArray.missing_i p i v n l))
@@ -176,7 +196,7 @@ noncomputable def char_array_strategy5 : Prop :=
     )
 
 noncomputable def char_array_strategy6 : Prop :=
-  forall (p : Int) (y : Int) (l1 : (List Int)) (x : Int),
+  forall (p : Int) (y : Int) (l1 : (@List Int)) (x : Int),
     TT &&
     emp **
     ((charArray.seg p x y l1))
@@ -185,7 +205,7 @@ noncomputable def char_array_strategy6 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l2 : (List Int), 
+    ALL l2 : (@List Int), 
 (
       TT &&
       (“ (l1 = l2) ”) &&
@@ -196,7 +216,7 @@ noncomputable def char_array_strategy6 : Prop :=
       )
 
 noncomputable def char_array_strategy17 : Prop :=
-  forall (i : Int) (n : Int) (p : Int) (l1 : (List Int)),
+  forall (i : Int) (n : Int) (p : Int) (l1 : (@List Int)),
     TT &&
     (“ (i = n) ”) &&
     emp **
@@ -206,7 +226,7 @@ noncomputable def char_array_strategy17 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l2 : (List Int), 
+    ALL l2 : (@List Int), 
 (
       TT &&
       (“ (l1 = l2) ”) &&
@@ -217,7 +237,7 @@ noncomputable def char_array_strategy17 : Prop :=
       )
 
 noncomputable def char_array_strategy7 : Prop :=
-  forall (i : Int) (y : Int) (x : Int) (p : Int) (l : (List Int)),
+  forall (i : Int) (y : Int) (x : Int) (p : Int) (l : (@List Int)),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
@@ -236,11 +256,11 @@ noncomputable def char_array_strategy7 : Prop :=
       emp) -* (
       TT &&
       emp **
-      (((p + i * sizeof(CHAR)) # CHAR |-> (v))))
+      (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
       )
 
 noncomputable def char_array_strategy8 : Prop :=
-  forall (x : Int) (y : Int) (z : Int) (l1 : (List Int)) (p : Int) (l2 : (List Int)),
+  forall (x : Int) (y : Int) (z : Int) (l1 : (@List Int)) (p : Int) (l2 : (@List Int)),
     TT &&
     (“ (y <= z) ”) &&
     (“ (x <= y) ”) &&
@@ -252,7 +272,7 @@ noncomputable def char_array_strategy8 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l3 : (List Int), 
+    ALL l3 : (@List Int), 
 (
       TT &&
       (“ (l3 = (@List.append Int l1 l2)) ”) &&
@@ -263,7 +283,7 @@ noncomputable def char_array_strategy8 : Prop :=
       )
 
 noncomputable def char_array_strategy9 : Prop :=
-  forall (x : Int) (y : Int) (z : Int) (p : Int) (l3 : (List Int)),
+  forall (x : Int) (y : Int) (z : Int) (p : Int) (l3 : (@List Int)),
     TT &&
     (“ (y <= z) ”) &&
     (“ (x <= y) ”) &&
@@ -274,7 +294,7 @@ noncomputable def char_array_strategy9 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l1 : (List Int), ALL l2 : (List Int), 
+    ALL l1 : (@List Int), ALL l2 : (@List Int), 
 (
       TT &&
       (“ (l3 = (@List.append Int l1 l2)) ”) &&
@@ -294,7 +314,7 @@ noncomputable def char_array_strategy10 : Prop :=
   TT &&
   emp
   ) ** (
-  ALL l : (List Int), ALL p : Int, ALL x : Int, 
+  ALL l : (@List Int), ALL p : Int, ALL x : Int, 
 (
     TT &&
     (“ (l = (@List.nil Int)) ”) &&
@@ -314,7 +334,7 @@ noncomputable def char_array_strategy13 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l : (List Int), ALL p : Int, 
+    ALL l : (@List Int), ALL p : Int, 
 (
       TT &&
       (“ (l = (@List.nil Int)) ”) &&
@@ -324,14 +344,32 @@ noncomputable def char_array_strategy13 : Prop :=
       ((charArray.full p n l)))
       )
 
+noncomputable def char_array_strategy104 : Prop :=
+  forall (p : Int) (l : (@List Int)) (n : Int),
+    TT &&
+    emp **
+    ((charArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+(
+    TT &&
+    emp) -* (
+    TT &&
+    emp **
+    ((charArray.undef_full p n)))
+    )
+
 noncomputable def char_array_strategy2 : Prop :=
-  forall (i : Int) (n : Int) (l : (List Int)) (p : Int),
+  forall (i : Int) (n : Int) (l : (@List Int)) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray.missing_i p i (0 : Int) n l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> ((Znth i l (0 : Int)))))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> ((Znth i l (0 : Int)))))
     |--
     (
     TT &&
@@ -346,13 +384,13 @@ noncomputable def char_array_strategy2 : Prop :=
     )
 
 noncomputable def char_array_strategy11 : Prop :=
-  forall (i : Int) (y : Int) (x : Int) (l : (List Int)) (p : Int),
+  forall (i : Int) (y : Int) (x : Int) (l : (@List Int)) (p : Int),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
     ((charArray.missing_i p i x y l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> ((Znth (i - x) l (0 : Int)))))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> ((Znth (i - x) l (0 : Int)))))
     |--
     (
     TT &&
@@ -367,13 +405,13 @@ noncomputable def char_array_strategy11 : Prop :=
     )
 
 noncomputable def char_array_strategy31 : Prop :=
-  forall (i : Int) (n : Int) (l : (List Int)) (p : Int),
+  forall (i : Int) (n : Int) (l : (@List Int)) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray.missing_i p i (0 : Int) n l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> ((@Znth Int i l (0 : Int)))))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> ((@Znth Int i l (0 : Int)))))
     |--
     (
     TT &&
@@ -388,13 +426,13 @@ noncomputable def char_array_strategy31 : Prop :=
     )
 
 noncomputable def char_array_strategy3 : Prop :=
-  forall (i : Int) (n : Int) (l : (List Int)) (v : Int) (p : Int),
+  forall (i : Int) (n : Int) (l : (@List Int)) (v : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray.missing_i p i (0 : Int) n l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> (v)))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v)))
     |--
     (
     TT &&
@@ -409,13 +447,13 @@ noncomputable def char_array_strategy3 : Prop :=
     )
 
 noncomputable def char_array_strategy12 : Prop :=
-  forall (i : Int) (y : Int) (x : Int) (l : (List Int)) (v : Int) (p : Int),
+  forall (i : Int) (y : Int) (x : Int) (l : (@List Int)) (v : Int) (p : Int),
     TT &&
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
     ((charArray.missing_i p i x y l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> (v)))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v)))
     |--
     (
     TT &&
@@ -430,12 +468,12 @@ noncomputable def char_array_strategy12 : Prop :=
     )
 
 noncomputable def char_array_strategy14 : Prop :=
-  forall (i : Int) (n : Int) (l : (List Int)) (v : Int) (p : Int),
+  forall (i : Int) (n : Int) (l : (@List Int)) (v : Int) (p : Int),
     TT &&
     (“ (i = n) ”) &&
     emp **
     ((charArray.full p n l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> (v)))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v)))
     |--
     (
     TT &&
@@ -450,12 +488,12 @@ noncomputable def char_array_strategy14 : Prop :=
     )
 
 noncomputable def char_array_strategy15 : Prop :=
-  forall (i : Int) (y : Int) (x : Int) (l : (List Int)) (v : Int) (p : Int),
+  forall (i : Int) (y : Int) (x : Int) (l : (@List Int)) (v : Int) (p : Int),
     TT &&
     (“ (i = y) ”) &&
     emp **
     ((charArray.seg p x y l)) **
-    (((p + i * sizeof(CHAR)) # CHAR |-> (v)))
+    (((p + i * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v)))
     |--
     (
     TT &&
@@ -470,17 +508,17 @@ noncomputable def char_array_strategy15 : Prop :=
     )
 
 noncomputable def char_array_strategy16 : Prop :=
-  forall (i : Int) (n : Int) (l : (List Int)) (v : Int) (p : Int),
+  forall (i : Int) (n : Int) (l : (@List Int)) (v : Int) (p : Int),
     TT &&
     (“ ((0 : Int) < i) ”) &&
     emp **
-    ((charArray.full (p + i * sizeof(CHAR)) n l)) **
-    (((p + (i - (1 : Int)) * sizeof(CHAR)) # CHAR |-> (v)))
+    ((charArray.full (p + i * (CNotationContext.sizeof_front_end_type FET_char)) n l)) **
+    (((p + (i - (1 : Int)) * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v)))
     |--
     (
     TT &&
     emp **
-    ((charArray.full (p + (i - (1 : Int)) * sizeof(CHAR)) (n + (1 : Int)) (@List.cons Int v l)))
+    ((charArray.full (p + (i - (1 : Int)) * (CNotationContext.sizeof_front_end_type FET_char)) (n + (1 : Int)) (@List.cons Int v l)))
     ) ** (
 (
     TT &&
@@ -503,6 +541,7 @@ structure char_array_Strategy_Correct : Type where
   char_array_strategy9_correctness : char_array_strategy9
   char_array_strategy10_correctness : char_array_strategy10
   char_array_strategy13_correctness : char_array_strategy13
+  char_array_strategy104_correctness : char_array_strategy104
   char_array_strategy2_correctness : char_array_strategy2
   char_array_strategy11_correctness : char_array_strategy11
   char_array_strategy31_correctness : char_array_strategy31

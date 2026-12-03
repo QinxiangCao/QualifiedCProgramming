@@ -9,6 +9,14 @@ From SimpleC.Verification.BuiltIn Require Import char_array_strategy_goal.
 Import naive_C_Rules.
 Local Open Scope Z_scope.
 Local Open Scope sac.
+
+Lemma char_array_strategy104_correctness : char_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply (CharArray.full_to_undef_full p n l).
+  cancel.
+Qed.
+
 Local Open Scope string.
 
 Lemma char_array_strategy1_correctness : char_array_strategy1.

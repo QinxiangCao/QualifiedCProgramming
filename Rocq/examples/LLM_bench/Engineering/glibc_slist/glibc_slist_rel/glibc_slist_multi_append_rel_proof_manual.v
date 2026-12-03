@@ -22,7 +22,7 @@ Lemma proof_of_glibc_slist_clean_multi_append_entail_wit_2 : glibc_slist_clean_m
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists l3.
+  Exists l3_2.
   split_pure_spatial.
   - cancel.
   - split_pure_and_solve.
@@ -52,10 +52,10 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   Exists (MonadErr.nrm
     (glibc_slist_clean_multi_append_M
-      l1_high_level_spec l2_high_level_spec l3_high_level_spec) tt).
-  Exists l1_high_level_spec.
-  Exists l2_high_level_spec.
-  Exists l3_high_level_spec.
+      l1 l2 l3) tt).
+  Exists l1.
+  Exists l2.
+  Exists l3.
   apply sepcon_cancel_end.
   - split_pure_spatial.
     + cancel.
@@ -63,7 +63,7 @@ Proof.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
       destruct (glibc_slist_clean_multi_append_M_Hoare
-        l1_high_level_spec l2_high_level_spec l3_high_level_spec) as [_ Herr].
+        l1 l2 l3) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact I | exact Herr0].
   - Intros_r retval.
@@ -73,12 +73,12 @@ Proof.
     destruct (@Hoare_safeexec_compose unit (list Z)
                 ATrue
                 (glibc_slist_clean_multi_append_M
-                  l1_high_level_spec l2_high_level_spec l3_high_level_spec)
+                  l1 l2 l3)
                 (fun r _ =>
-                  r = app (app l1_high_level_spec l2_high_level_spec)
-                    l3_high_level_spec)
+                  r = app (app l1 l2)
+                    l3)
                 (glibc_slist_clean_multi_append_M_Hoare
-                  l1_high_level_spec l2_high_level_spec l3_high_level_spec)
+                  l1 l2 l3)
                 ATrue l4 tt H I) as [sigma' [Hret _]].
     subst l4.
     cancel.

@@ -19,22 +19,12 @@ Proof.
   msat_split_after_llm.
   bind_fact ( lvl_next = levels_entry ) as H_lvl_next.
   Right.
-  Exists trl_next rsn_next simp_count_next prop_count_next next_wm
-    logical_next source_words_next moved_next garbage_next memory_next ii_next jj_next
-    retained_next rest_next Mentry_next.
-  Exists Mnext.
+  Exists Mnext memory_next logical_next next_wm retained_next moved_next rest_next
+    garbage_next ii_next jj_next prop_count_next simp_count_next rsn_next trl_next
+    Mentry_next source_words_next.
   msat_propagate_binary_keep_close H_lvl_next.
 Qed.
 
-
-
-Lemma proof_of_solver_propagate_partial_solve_wit_53_scan_same_pure : solver_propagate_partial_solve_wit_53_scan_same_pure.
-Abort.
-
-
-
-Lemma proof_of_solver_propagate_partial_solve_wit_86_binary_keep_pure : solver_propagate_partial_solve_wit_86_binary_keep_pure.
-Abort.
 
 
 Lemma proof_of_solver_propagate_partial_solve_wit_93_binary_keep_pure : solver_propagate_partial_solve_wit_93_binary_keep_pure.
@@ -61,8 +51,6 @@ Lemma proof_of_solver_propagate_partial_solve_wit_442_unit_move_pure : solver_pr
 Proof.
   LLM_pre_process ltac:(idtac).
   split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
-  - rewrite propagation_normalized_clause_length by lia.
-    rewrite <- PreH42. exact PreH9.
   - rewrite propagation_normalized_clause_length by lia.
     exact PreH9.
 Qed.
@@ -174,7 +162,7 @@ Proof.
   pose proof (minisat_propagation_reuse_binary_conflict__api_reentry
     n F A_arr K M0 Mscan p retained scan_current raw_suffix
     Hsem_initial Hreuse_initial Htagged Hcurrent_false ltac:(lia)) as Hreuse_route.
-  Exists s_reasons s_trail Mroute tail' (retained ++ rest).
+  Exists Mroute (retained ++ rest) tail' s_trail s_reasons.
   subst Mroute.
   cbn [msolver_propagation_binary_conflict msolver_propagation_overlay msolver_propagation_update ] in *.
   clear - Hexit Hiend Hjend H_ms_wm Hp_lo Hp_hi H_ws H_endvar
@@ -539,7 +527,7 @@ Proof.
   rewrite ?Z.mul_0_l, ?Z.mul_1_l, ?Z.add_0_r.
   cancel.
   split_pure_spatial.
-  - cancel (solver_propagate_frame s_pre Mscan).
+  - cancel (solver_propagate_frame s Mscan).
     cancel.
   - split_pures; dump_pre_spatial.
     all: lazymatch goal with
@@ -586,8 +574,7 @@ Proof.
   sep_apply (Vecp.rep_ptr_intro ws begin tagged_enqueue_conflict_memory cap);
     [ | first [lia | vec_buf_solve] .. ].
   cancel.
-  Exists tagged_enqueue_conflict_memory (jj + 1) (ii + 1)
-         (retval_2 :: lit_neg_c p :: nil) scratch_base0.
+  Exists scratch_base0 (retval_2 :: lit_neg_c p :: nil) tagged_enqueue_conflict_memory (ii + 1) (jj + 1).
   cancel.
   unfold IntArray.full, IntArray.seg, store_array.
   split_pure_spatial.
@@ -598,7 +585,7 @@ Proof.
     + change (sizeof (INT)) with 4 in *.
       cancel.
       cancel.
-      cancel (solver_propagate_frame s_pre Mscan).
+      cancel (solver_propagate_frame s Mscan).
       repeat cancel.
     + split_pures; dump_pre_spatial; reflexivity.
   - split_pures; dump_pre_spatial;
@@ -662,10 +649,9 @@ Proof.
   msat_split_after_llm.
   bind_fact ( lvl_next = levels_entry ) as H_lvl_next.
   Right.
-  Exists trl_next rsn_next simp_count_next prop_count_next next_wm
-    logical_next source_words_next moved_next garbage_next memory_next ii_next jj_next
-    retained_next rest_next Mentry_next.
-  Exists Mnext.
+  Exists Mnext memory_next logical_next next_wm retained_next moved_next rest_next
+    garbage_next ii_next jj_next prop_count_next simp_count_next rsn_next trl_next
+    Mentry_next source_words_next.
   msat_propagate_binary_keep_close H_lvl_next.
 Qed.
 
@@ -713,7 +699,7 @@ destruct Hloop as [Hframe [[Hzero Hinv] | [Hnonzero Hconflict]]].
   assert (Hdrained : mt_qhead (ms_core Mcur) = ms_qtail Mcur) by lia.
   assert (Hlive : minisat_propagation_reuse_live M0 Mcur).
   { split. intro Hentry. exact (proj1 (Hcompleted Hentry) Hzero). exact Hresident. }
-  sep_apply (solver_propagation_open_refold__propagate s_pre Mcur assigns_entry rsn levels_entry trl wlists_entry Hshape).
+  sep_apply (solver_propagation_open_refold__propagate s Mcur assigns_entry rsn levels_entry trl wlists_entry Hshape).
   Exists Mcur. msat_manual_entailer_with ltac:(lia || tauto).
 - contradiction.
 Qed.
@@ -794,8 +780,7 @@ bind_fact ( solver_propagation_scan_semantics n F A_arr K Mscan p 0 retained res
         n (ms_core Mscan) p (tag_lit scan_current) Htwf Hqwf Hfocus_cell Hqtrue). }
     destruct Hphysical as [garbage_route [memory_route Hphysical]].
     subst assigns' levels' reasons' trail' qtail'.
-    Exists garbage_route memory_route Mscan raw_suffix
-      (retained ++ scan_current :: nil).
+    Exists Mscan (retained ++ scan_current :: nil) raw_suffix garbage_route memory_route.
     unfold propagation_binary_keep_transition.
     Exists (ms_qtail Mscan) (mt_assigns (ms_core Mscan))
       (mt_levels (ms_core Mscan)) (ms_reason_words Mscan)
@@ -830,8 +815,7 @@ bind_fact ( solver_propagation_scan_semantics n F A_arr K Mscan p 0 retained res
       left. exact Hfreshcell. }
     destruct Hphysical as [garbage_route [memory_route Hphysical]].
     subst assigns' levels' reasons' trail' qtail'.
-    Exists garbage_route memory_route Mpost raw_suffix
-      (retained ++ scan_current :: nil).
+    Exists Mpost (retained ++ scan_current :: nil) raw_suffix garbage_route memory_route.
     unfold propagation_binary_keep_transition.
     Exists (ms_qtail Mscan + 1)
       (replace_Znth (lit_var_c q) (lit_sig q)
@@ -907,10 +891,9 @@ Proof.
   sep_apply (store_ptr_undef_store_ptr (&("k"))).
   sep_apply (store_ptr_undef_store_ptr (&("stop"))).
   sep_apply (store_ptr_undef_store_ptr (&("lits"))).
-  Exists (msolver_propagation_db_wmap_update Mscan prob_after learnt_after
+  Exists prob_after learnt_after (msolver_propagation_db_wmap_update Mscan prob_after learnt_after
       (propagation_move_wmap p (lit_neg_c candidate) scan_wm
-      (retained ++ raw_suffix) scan_current)) (garbage ++ (scan_current :: nil))
-      raw_suffix (moved ++ (scan_current :: nil)) prob_after learnt_after.
+      (retained ++ raw_suffix) scan_current)) (moved ++ (scan_current :: nil)) raw_suffix (garbage ++ (scan_current :: nil)).
   msat_manual_entailer_with ltac:(first [assumption | reflexivity]).
 Qed.
 

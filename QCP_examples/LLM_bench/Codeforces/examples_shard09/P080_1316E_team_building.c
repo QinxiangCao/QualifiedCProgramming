@@ -13,6 +13,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P080-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_lib */
+/*@ Import Lean open CF09P080 */
 /*@ Extern Coq
       (Pre : Z -> list Z -> list(list Z) -> Prop)
       (Spec : Z -> list Z -> list(list Z) -> Z -> Prop)

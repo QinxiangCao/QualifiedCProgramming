@@ -62,7 +62,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite Z.rem_mod_nonneg by (first [lia | apply Z.mul_nonneg_nonneg; lia]).
-  pose proof (Z.mod_pos_bound (denominator * i) prime_pre ltac:(lia)). lia.
+  pose proof (Z.mod_pos_bound (denominator * i) prime ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_binomial_digit_mod_prime_entail_wit_2_split_goal_3 : binomial_digit_mod_prime_entail_wit_2_split_goal_3.
@@ -70,7 +70,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite Z.rem_mod_nonneg by (first [lia | apply Z.mul_nonneg_nonneg; lia]).
-  pose proof (Z.mod_pos_bound (denominator * i) prime_pre ltac:(lia)). lia.
+  pose proof (Z.mod_pos_bound (denominator * i) prime ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_binomial_digit_mod_prime_entail_wit_2_split_goal_4 : binomial_digit_mod_prime_entail_wit_2_split_goal_4.
@@ -78,7 +78,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite Z.rem_mod_nonneg by (first [lia | apply Z.mul_nonneg_nonneg; lia]).
-  pose proof (Z.mod_pos_bound (numerator * (upper_pre - lower + i)) prime_pre ltac:(lia)). lia.
+  pose proof (Z.mod_pos_bound (numerator * (upper - lower_2 + i)) prime ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_binomial_digit_mod_prime_entail_wit_2_split_goal_5 : binomial_digit_mod_prime_entail_wit_2_split_goal_5.
@@ -86,7 +86,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite Z.rem_mod_nonneg by (first [lia | apply Z.mul_nonneg_nonneg; lia]).
-  pose proof (Z.mod_pos_bound (numerator * (upper_pre - lower + i)) prime_pre ltac:(lia)). lia.
+  pose proof (Z.mod_pos_bound (numerator * (upper - lower_2 + i)) prime ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_binomial_digit_mod_prime_entail_wit_2 : binomial_digit_mod_prime_entail_wit_2.
@@ -103,18 +103,18 @@ Lemma proof_of_binomial_digit_mod_prime_return_wit_1_split_goal_1 : binomial_dig
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
-  assert (Hretval : 0 <= retval < prime_pre).
+  assert (Hretval : 0 <= retval < prime).
   { unfold ModularPower in PreH1. rewrite PreH1.
     apply Z.mod_pos_bound. lia. }
 
-  assert (Hi : i = lower + 1) by lia.
+  assert (Hi : i = lower_2 + 1) by lia.
   rewrite Hi in PreH18.
   unfold BinomialDigitResidue.
   rewrite Z.rem_mod_nonneg by (first [lia | apply Z.mul_nonneg_nonneg; lia]).
-  transitivity (LucasBinomialCoefficient upper_pre lower mod prime_pre).
+  transitivity (LucasBinomialCoefficient upper lower_2 mod prime).
   - eapply digit_multiplicative_residue__digit_final_residue; eauto; lia.
   - rewrite PreH9.
-    destruct (Z_le_dec lower_pre (upper_pre - lower_pre)).
+    destruct (Z_le_dec lower (upper - lower)).
     + rewrite Z.min_l by lia. reflexivity.
     + rewrite Z.min_r by lia.
       rewrite <- lucas_binomial_symmetry_z__digit_final_residue by lia.
@@ -150,7 +150,7 @@ Lemma proof_of_lucas_theorem_entail_wit_2_split_goal_1 : lucas_theorem_entail_wi
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
-  assert (Hretval : 0 <= retval < prime_pre).
+  assert (Hretval : 0 <= retval < prime).
   { unfold BinomialDigitResidue in PreH1. rewrite PreH1.
     apply Z.mod_pos_bound. lia. }
 
@@ -161,11 +161,11 @@ Lemma proof_of_lucas_theorem_entail_wit_2_split_goal_2 : lucas_theorem_entail_wi
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
-  assert (Hretval : 0 <= retval < prime_pre).
+  assert (Hretval : 0 <= retval < prime).
   { unfold BinomialDigitResidue in PreH1. rewrite PreH1.
     apply Z.mod_pos_bound. lia. }
 
-  pose proof (Z.rem_bound_pos (result * retval) prime_pre ltac:(apply Z.mul_nonneg_nonneg; lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (result * retval) prime ltac:(apply Z.mul_nonneg_nonneg; lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -173,11 +173,11 @@ Lemma proof_of_lucas_theorem_entail_wit_2_split_goal_3 : lucas_theorem_entail_wi
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
-  assert (Hretval : 0 <= retval < prime_pre).
+  assert (Hretval : 0 <= retval < prime).
   { unfold BinomialDigitResidue in PreH1. rewrite PreH1.
     apply Z.mod_pos_bound. lia. }
 
-  pose proof (Z.rem_bound_pos (result * retval) prime_pre ltac:(apply Z.mul_nonneg_nonneg; lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos (result * retval) prime ltac:(apply Z.mul_nonneg_nonneg; lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -229,7 +229,7 @@ Proof.
   destruct PreH12 as [processed [Hprocessed [Hupper [Hlower [Hresult Hresidue]]]]].
   rewrite Hresidue.
   pose proof (lucas_binomial_zero_from_low_digit__lucas_digit_transition
-    upper lower prime_pre ltac:(lia) ltac:(lia) PreH7 ltac:(lia)) as Hzero.
+    upper lower prime ltac:(lia) ltac:(lia) PreH7 ltac:(lia)) as Hzero.
   rewrite Zmult_mod, Hzero, Z.mul_0_r, Zmod_0_l. reflexivity.
 Qed.
 
@@ -243,7 +243,7 @@ Lemma proof_of_lucas_theorem_partial_solve_wit_1_pure_split_goal_1 : lucas_theor
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
-  pose proof (Z.rem_bound_pos lower prime_pre ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos lower prime ltac:(lia) ltac:(lia)).
   dump_pre_spatial. lia.
 Qed.
 
@@ -251,7 +251,7 @@ Lemma proof_of_lucas_theorem_partial_solve_wit_1_pure_split_goal_2 : lucas_theor
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite !modular_residue_int in * by lia).
-  pose proof (Z.rem_bound_pos upper prime_pre ltac:(lia) ltac:(lia)).
+  pose proof (Z.rem_bound_pos upper prime ltac:(lia) ltac:(lia)).
   dump_pre_spatial. lia.
 Qed.
 

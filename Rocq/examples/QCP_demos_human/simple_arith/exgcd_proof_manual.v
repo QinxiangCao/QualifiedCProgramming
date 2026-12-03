@@ -1,373 +1,503 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import exgcd_goal.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import exgcd_proof_auto.
 Import naive_C_Rules.
 Local Open Scope sac.
 
-Lemma Zabs_triangle: forall a b, Zabs(a - b) <= Zabs a + Zabs b.
-Proof. lia. Qed.
-
-Lemma Z_gcd_divide_l: forall a b, exists a', a = a' * (Zgcd a b).
+Lemma proof_of_exgcd_safety_wit_15_split_goal_1 : exgcd_safety_wit_15_split_goal_1.
 Proof.
-  intros.
-  pose proof Z.gcd_divide_l a b.
-  unfold Z.divide in H.
-  exact H.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  subst x_v.
+  pose proof (proj2 (Z.abs_pos b) PreH7) as Hb.
+  pose proof (Z.abs_nonneg a) as Han.
+  assert (Hq : Z.abs (Z.quot a b) <= Z.abs a).
+  { rewrite <- Z.quot_abs by exact PreH7.
+    apply Z.quot_le_upper_bound; nia. }
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hqn.
+  destruct (Z.abs_spec a); destruct (Z.abs_spec (Z.quot a b));
+  destruct (Z.abs_spec y_v); nia.
 Qed.
 
-Lemma Z_gcd_divide_r: forall a b, exists b', b = b' * (Zgcd a b).
+Lemma proof_of_exgcd_safety_wit_15_split_goal_2 : exgcd_safety_wit_15_split_goal_2.
 Proof.
-  intros.
-  pose proof Z.gcd_divide_r a b.
-  unfold Z.divide in H.
-  exact H.
-Qed.
-
-Lemma Z_abs_quot_rem:
-  forall a b: Z, b <> 0 -> Zabs (a % (b)) + Zabs (a ÷ b) * Zabs b = Zabs a.
-Proof.
-  intros.
-  assert(Zabs b <> 0) by lia.
-  pose proof Z.quot_rem (Zabs a) (Zabs b) H0.
-  rewrite <- Z.quot_abs. 2 : lia.
-  rewrite <- Z.rem_abs. 2 : lia.
-  lia.
-Qed.
-
-Lemma Z_gcd_pos_l:
-  forall a b, a <> 0 -> Zgcd a b > 0.
-Proof.
-  intros.
-  assert(Zgcd a b <> 0). {
-    intros. intro.
-    pose proof Z.gcd_eq_0_l a b.
-    lia.
-  }
-  pose proof Z.gcd_nonneg a b.
-  lia.
-Qed.
-
-Lemma Z_gcd_pos_r:
-  forall a b, b <> 0 -> Zgcd a b > 0.
-Proof.
-  intros.
-  assert(Zgcd a b <> 0). {
-    intros. intro.
-    pose proof Z.gcd_eq_0_r a b.
-    lia.
-  }
-  pose proof Z.gcd_nonneg a b.
-  lia.
-Qed.
-
-(* Proof goal: 
-  |x'| <= |(a % b) / g|
-  |y'| <= |b / g|
-  x = y'
-  y = x' - (a / b) * y'
-  ===> 
-  |x| <= |b / g|
-  |y| <= |a / g|
-
-  informal Proof:
-  |y| =  |x' - (a / b) * y'|
-      <= |x'| + |a / b| * |y'|
-      <= |(a % b) / g| + |a / b| * |b / g|
-      =  |(|a % b| + |a / b| * |b|) / g|     (since g | (a % b) and g | b)
-      =  |a / g|
-*)
-
-Lemma exgcd_reduction_pre:
-  forall a b y, 
-  b <> 0 ->
-  Zabs y <= Zabs b ÷ Zgcd b (a % (b)) ->
-  Zabs (a ÷ b * y) <= Zabs (a ÷ b) * (Zabs b ÷ Zgcd b (a % (b))).
-Proof.
-  intros.
-  rewrite Z.abs_mul. nia.
-Qed.
-
-Lemma exgcd_reduction':
-  forall a b x y, 
-  b <> 0 ->
-  Zabs x <= Zabs (a % (b)) ÷ Zgcd b (a % (b)) -> 
-  Zabs y <= Zabs b ÷ Zgcd b (a % (b)) ->
-  Zabs (x) + Zabs (a ÷ b * y) <= Zabs a ÷ Zgcd b (a % (b)).
-Proof.
-  intros.
-  eapply Z.le_trans. 1: apply (Zplus_le_compat_r _ _ _ H0).
-  pose proof exgcd_reduction_pre a b y H H1.
-  eapply Z.le_trans. 1: apply (Zplus_le_compat_l _ _ _ H2).
-  replace (Zabs (a % (b)) ÷ Zgcd b (a % (b)) + 
-          Zabs (a ÷ b) * (Zabs b ÷ Zgcd b (a % (b)))) 
-    with (Zabs(((Zabs(a % (b))) + Zabs(a ÷ b) * Zabs(b)) ÷ Zgcd b (a % (b)))).
-  2: {
-    replace (Zgcd b (a % (b))) with (Zgcd a b) in *.
-    2: { rewrite Z.gcd_comm. rewrite <- Z.gcd_rem. rewrite Z.gcd_comm. lia. lia. }
-    pose proof Z_gcd_divide_l a b as H_adiv.
-    pose proof Z_gcd_divide_r a b as H_bdiv.
-    destruct H_adiv as [a' H_adiv].
-    destruct H_bdiv as [b' H_bdiv].
-    pose proof Z_gcd_pos_r a b H.
-    set (g := Zgcd a b) in *.
-    replace (a % (b)) with (a' % (b') * g).
-    2: { rewrite H_adiv, H_bdiv. rewrite Zquot.Zmult_rem_distr_r. reflexivity. }
-    replace (a ÷ b) with (a' ÷ b').
-    2: { rewrite H_adiv, H_bdiv. rewrite Zquot.Zquot_mult_cancel_r; lia. }
-    replace (Zabs (a' ÷ b') * (Zabs b ÷ g)) with (Zabs (a' ÷ b') * Zabs b ÷ g).
-    2: { rewrite Z.divide_quot_mul_exact; try lia. 
-        unfold Z.divide.
-        exists (Z.abs b').
-        rewrite H_bdiv.
-        replace g with (Zabs g) at 2 by lia.
-        apply Z.abs_mul. }
-    replace (Zabs ((Zabs (a' % (b') * g) + Zabs (a' ÷ b') * Zabs b) ÷ g)) 
-      with ((Zabs (a' % (b') * g) + Zabs (a' ÷ b') * Zabs b) ÷ g).
-    2: {
-      pose proof Z.abs_eq_iff ((Zabs (a' % (b') * g) + Zabs (a' ÷ b') * Zabs b) ÷ g) as H_abspos.
-      rewrite (proj2 H_abspos). 1 : reflexivity.
-      assert((Zabs (a' % (b') * g) + Zabs (a' ÷ b') * Zabs b) >= 0) by lia.
-      apply Z.quot_pos; lia.
-    }
-    replace (Zabs b) with (Zabs b' * g) by lia.
-    rewrite Z.mul_assoc.
-    rewrite Zquot.Z_quot_plus.
-    + rewrite Z.quot_mul; lia.
-    + lia.
-    + lia. 
-  }
-  pose proof Z_gcd_pos_l b (a % (b)) H.
-  rewrite <- Z.quot_abs by ltac:(lia).
-  rewrite Z_abs_quot_rem by ltac:(lia).
-  rewrite Z.abs_idemp.
-  replace (Zabs (Zgcd b (a % (b)))) with (Zgcd b (a % (b))) by lia.
-  lia.
-Qed.
-
-Lemma exgcd_reduction:
-  forall a b x y, 
-  b <> 0 ->
-  Zabs x <= Zabs (a % (b)) ÷ Zgcd b (a % (b)) -> 
-  Zabs y <= Zabs b ÷ Zgcd b (a % (b)) ->
-  Zabs (x - a ÷ b * y) <= Zabs a ÷ Zgcd b (a % (b)).
-Proof.
-  intros.
-  eapply Z.le_trans. 1: apply Zabs_triangle.
-  apply (exgcd_reduction' _ _ _ _ H H0 H1).
-Qed.
-
-Lemma proof_of_exgcd_return_wit_6_split_goal_1 : exgcd_return_wit_6_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_exgcd_return_wit_6_split_goal_2 : exgcd_return_wit_6_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). subst. rewrite Z.gcd_0_r. lia. Qed.
-
-Lemma proof_of_exgcd_return_wit_6_split_goal_3 : exgcd_return_wit_6_split_goal_3.
-Proof. LLM_pre_process ltac:(int_auto). subst. rewrite Z.gcd_0_r. lia. Qed.
-
-Lemma proof_of_exgcd_return_wit_6 : exgcd_return_wit_6.
-Proof.
-  aggressive_pre_process.
-  + Goal_apply proof_of_exgcd_return_wit_6_split_goal_1.
-  + Goal_apply proof_of_exgcd_return_wit_6_split_goal_2.
-  + Goal_apply proof_of_exgcd_return_wit_6_split_goal_3.
-Qed.
-
-Lemma proof_of_exgcd_return_wit_5_split_goal_1 : exgcd_return_wit_5_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_exgcd_return_wit_5_split_goal_2 : exgcd_return_wit_5_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_exgcd_return_wit_5_split_goal_3 : exgcd_return_wit_5_split_goal_3.
-Proof. LLM_pre_process ltac:(int_auto). subst. rewrite Z.gcd_0_r. lia. Qed.
-
-Lemma proof_of_exgcd_return_wit_5 : exgcd_return_wit_5.
-Proof.
-  aggressive_pre_process.
-  + Goal_apply proof_of_exgcd_return_wit_5_split_goal_1.
-  + Goal_apply proof_of_exgcd_return_wit_5_split_goal_2.
-  + Goal_apply proof_of_exgcd_return_wit_5_split_goal_3.
-Qed.
-
-Lemma proof_of_exgcd_return_wit_4_split_goal_1 : exgcd_return_wit_4_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_exgcd_return_wit_4_split_goal_2 : exgcd_return_wit_4_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). subst. rewrite Z.gcd_0_r. lia. Qed.
-
-Lemma proof_of_exgcd_return_wit_4_split_goal_3 : exgcd_return_wit_4_split_goal_3.
-Proof. LLM_pre_process ltac:(int_auto). subst. rewrite Z.gcd_0_r. lia. Qed.
-
-Lemma proof_of_exgcd_return_wit_4 : exgcd_return_wit_4.
-Proof.
-  aggressive_pre_process.
-  + Goal_apply proof_of_exgcd_return_wit_4_split_goal_1.
-  + Goal_apply proof_of_exgcd_return_wit_4_split_goal_2.
-  + Goal_apply proof_of_exgcd_return_wit_4_split_goal_3.
-Qed.
-
-Lemma proof_of_exgcd_return_wit_1_split_goal_1 : exgcd_return_wit_1_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_exgcd_return_wit_1_split_goal_2 : exgcd_return_wit_1_split_goal_2.
-Proof. 
-  LLM_pre_process ltac:(int_auto).
-  rewrite Z.gcd_comm.
-  rewrite <- (Z.gcd_rem a_pre b_pre PreH6).
-  rewrite Z.gcd_comm. 
-  lia. 
-Qed.
-
-Lemma proof_of_exgcd_return_wit_1_split_goal_3 : exgcd_return_wit_1_split_goal_3.
-Proof. 
-  LLM_pre_process ltac:(int_auto).
-  rewrite Z.gcd_comm.
-  rewrite <- (Z.gcd_rem a_pre b_pre PreH6).
-  rewrite Z.gcd_comm. 
-  lia. 
-Qed.
-
-
-Lemma proof_of_exgcd_return_wit_1 : exgcd_return_wit_1.
-Proof.
-  aggressive_pre_process.
-  + Goal_apply proof_of_exgcd_return_wit_1_split_goal_1.
-  + Goal_apply proof_of_exgcd_return_wit_1_split_goal_2.
-  + Goal_apply proof_of_exgcd_return_wit_1_split_goal_3.
-Qed.
-
-Lemma proof_of_exgcd_return_wit_2 : exgcd_return_wit_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists (x_v_4 - a_pre ÷ b_pre * y_v_4) y_v_4.
-  subst x_v_4.
-  rewrite Z.gcd_comm.
-  rewrite <- (Z.gcd_rem a_pre b_pre PreH7).
-  rewrite Z.gcd_comm.
-  replace (0 - a_pre ÷ b_pre * y_v_4) with (-(a_pre ÷ b_pre * y_v_4)) by lia.
-  replace (Zabs (-(a_pre ÷ b_pre * y_v_4))) with (Zabs(a_pre ÷ b_pre * y_v_4)) by lia.
-  replace (Zgcd b_pre (a_pre % (b_pre))) with (Zabs (a_pre % (b_pre))) in *.
-  2: { rewrite Z.gcd_comm.
-      rewrite <- (Z.gcd_rem b_pre (a_pre % (b_pre)) ltac:(lia)).
-      rewrite PreH4.
-      symmetry.
-      apply Z.gcd_0_l.  }
-  repeat (split_pure_spatial || split_pures).
-  - cancel.
-  - dump_pre_spatial.
-    lia.
-  - dump_pre_spatial.
-    pose proof Z.quot_rem a_pre b_pre PreH7.
-    rewrite <- PreH2.
-    pose proof (Z.quot_rem a_pre b_pre ltac:(lia)).
-    lia.
-  - dump_pre_spatial; lia.
-  - dump_pre_spatial; lia.
-  - dump_pre_spatial.
-    apply (Z.le_trans _ (Zabs b_pre ÷ Zabs b_pre)).
-    1: { rewrite Z.quot_same; lia. }
-    pose proof Z.rem_bound_abs a_pre b_pre PreH7.
-    apply Z.quot_le_compat_l; lia.
-  - dump_pre_spatial.
-    rewrite Z.abs_mul.
-    apply (Z.le_trans _ (Zabs (a_pre ÷ b_pre))).
-    1: nia.
-    pose proof Z.rem_bound_abs a_pre b_pre PreH7.
-    rewrite <- (Z.quot_abs _ _ PreH7).
-    pose proof Z.abs_nonneg a_pre.
-    apply Z.quot_le_compat_l; lia.
-Qed.
-
-Lemma proof_of_exgcd_return_wit_3 : exgcd_return_wit_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists (x_v_4 - a_pre ÷ b_pre * y_v_4) y_v_4.
-  rewrite Z.gcd_comm.
-  rewrite <- (Z.gcd_rem a_pre b_pre PreH7).
-  rewrite Z.gcd_comm.
-  repeat (split_pure_spatial || split_pures).
-  - cancel.
-  - dump_pre_spatial.
-    exact PreH1.
-  - dump_pre_spatial.
-    rewrite <- PreH2.
-    pose proof (Z.quot_rem a_pre b_pre ltac:(lia)).
-    lia.
-  - dump_pre_spatial. exact PreH7.
-  - dump_pre_spatial. exact PreH3.
-  - dump_pre_spatial. exact PreH6.
-  - dump_pre_spatial.
-    apply (exgcd_reduction _ _ _ _ PreH7 PreH5 PreH6).
-Qed.
-
-Lemma proof_of_exgcd_partial_solve_wit_4_pure : exgcd_partial_solve_wit_4_pure.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  pose proof Z.rem_bound_abs a_pre b_pre PreH1.
-  repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; lia.
-Qed.
-
-Lemma proof_of_exgcd_safety_wit_18 : exgcd_safety_wit_18.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  pose proof exgcd_reduction a_pre b_pre x_v y_v PreH7 PreH5 PreH6.
-  assert(Zgcd b_pre (a_pre % (b_pre)) >= 1). {
-    pose proof (Z_gcd_pos_l b_pre (a_pre % (b_pre)) PreH7).
-    lia.
-  }
-  assert(Zabs a_pre ÷ Zgcd b_pre (a_pre % (b_pre)) <= 2147483647). {
-    apply Z.quot_le_upper_bound; lia.
-  }
-  repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; lia.
-Qed.
-
-Lemma proof_of_exgcd_safety_wit_19 : exgcd_safety_wit_19.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  pose proof exgcd_reduction' a_pre b_pre x_v y_v PreH7 PreH5 PreH6.
-  assert(Zgcd b_pre (a_pre % (b_pre)) >= 1). {
-    pose proof (Z_gcd_pos_l b_pre (a_pre % (b_pre)) PreH7).
-    nia.
-  }
-  assert(Zabs a_pre ÷ Zgcd b_pre (a_pre % (b_pre)) <= 2147483647). {
-    apply Z.quot_le_upper_bound; lia.
-  }
-  assert(Zabs (a_pre ÷ b_pre * y_v) <= Zabs x_v + Zabs (a_pre ÷ b_pre * y_v)) by lia.
-  repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  subst x_v.
+  pose proof (proj2 (Z.abs_pos b) PreH7) as Hb.
+  pose proof (Z.abs_nonneg a) as Han.
+  assert (Hq : Z.abs (Z.quot a b) <= Z.abs a).
+  { rewrite <- Z.quot_abs by exact PreH7.
+    apply Z.quot_le_upper_bound; nia. }
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hqn.
+  destruct (Z.abs_spec a); destruct (Z.abs_spec (Z.quot a b));
+  destruct (Z.abs_spec y_v); nia.
 Qed.
 
 Lemma proof_of_exgcd_safety_wit_15 : exgcd_safety_wit_15.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert(Zabs(a_pre ÷ b_pre * y_v) <= 2147483647). {
-    rewrite Z.abs_mul.
-    rewrite <- Z.quot_abs by ltac:(lia).
-    pose proof Z.quot_le_upper_bound (Zabs(a_pre)) (Zabs(b_pre)) 2147483647 ltac:(lia) ltac:(lia).
-    nia.
-  }
-  repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_safety_wit_15_split_goal_1.
+  - Goal_apply proof_of_exgcd_safety_wit_15_split_goal_2.
+Qed.
+
+Lemma proof_of_exgcd_safety_wit_16_split_goal_1 : exgcd_safety_wit_16_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  subst x_v.
+  pose proof (proj2 (Z.abs_pos b) PreH7) as Hb.
+  pose proof (Z.abs_nonneg a) as Han.
+  assert (Hq : Z.abs (Z.quot a b) <= Z.abs a).
+  { rewrite <- Z.quot_abs by exact PreH7.
+    apply Z.quot_le_upper_bound; nia. }
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hqn.
+  destruct (Z.abs_spec a); destruct (Z.abs_spec (Z.quot a b));
+  destruct (Z.abs_spec y_v); nia.
+Qed.
+
+Lemma proof_of_exgcd_safety_wit_16_split_goal_2 : exgcd_safety_wit_16_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  subst x_v.
+  pose proof (proj2 (Z.abs_pos b) PreH7) as Hb.
+  pose proof (Z.abs_nonneg a) as Han.
+  assert (Hq : Z.abs (Z.quot a b) <= Z.abs a).
+  { rewrite <- Z.quot_abs by exact PreH7.
+    apply Z.quot_le_upper_bound; nia. }
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hqn.
+  destruct (Z.abs_spec a); destruct (Z.abs_spec (Z.quot a b));
+  destruct (Z.abs_spec y_v); nia.
 Qed.
 
 Lemma proof_of_exgcd_safety_wit_16 : exgcd_safety_wit_16.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert(Zabs(a_pre ÷ b_pre * y_v) <= 2147483647). {
-    rewrite Z.abs_mul.
-    rewrite <- Z.quot_abs by ltac:(lia).
-    pose proof Z.quot_le_upper_bound (Zabs(a_pre)) (Zabs(b_pre)) 2147483647 ltac:(lia) ltac:(lia).
-    nia.
-  }
-  repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_safety_wit_16_split_goal_1.
+  - Goal_apply proof_of_exgcd_safety_wit_16_split_goal_2.
 Qed.
 
-Lemma proof_of_exgcd_Proof_entail_Inter: exgcd_Proof_entail_Inter.
+Lemma proof_of_exgcd_safety_wit_18_split_goal_1 : exgcd_safety_wit_18_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  entailer!.
-  Intros_r r.
-  apply derivable1_wand_sepcon_adjoint.
-  Split; [|Split].
-  - Intros y_v x_v; Exists y_v x_v; entailer!.
-  - Intros y_v x_v; Exists y_v x_v; entailer!.
-  - Intros y_v x_v; Exists y_v x_v; entailer!.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (Z.gcd_nonneg b (Z.rem a b)) as Hd0.
+  assert (Hd : 0 < Z.gcd b (Z.rem a b)).
+  { destruct (Z.eq_dec (Z.gcd b (Z.rem a b)) 0) as [Hz|Hz]; [apply Z.gcd_eq_0_l in Hz|]; lia. }
+  pose proof (Z.quot_rem (Z.abs a) (Z.abs b) ltac:(pose proof (proj2 (Z.abs_pos b) PreH7); lia)) as Ha.
+  rewrite Z.quot_abs, Z.rem_abs in Ha by exact PreH7.
+  pose proof (Z.mul_quot_le (Z.abs (Z.rem a b)) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hr.
+  pose proof (Z.mul_quot_le (Z.abs b) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hb.
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hq.
+  pose proof (Z.abs_nonneg x_v) as Hx.
+  pose proof (Z.abs_nonneg y_v) as Hy.
+  pose proof (Z.abs_nonneg (Z.rem a b)) as Hrem.
+  assert (Hdx : Z.gcd b (Z.rem a b) * Z.abs x_v <= Z.abs (Z.rem a b)) by (clear - Hd PreH5 Hr; nia).
+  assert (Hdy : Z.gcd b (Z.rem a b) * Z.abs y_v <= Z.abs b) by (clear - Hd PreH6 Hb; nia).
+  assert (Hproduct : Z.gcd b (Z.rem a b) * Z.abs (Z.quot a b * y_v) <= Z.abs a).
+  { rewrite Z.abs_mul. clear - Hdy Hq Hrem Ha; nia. }
+  assert (Hsum : Z.gcd b (Z.rem a b) * Z.abs (x_v - Z.quot a b * y_v) <= Z.abs a).
+  { pose proof (Z.abs_triangle x_v (- (Z.quot a b * y_v))) as Htri.
+    rewrite Z.abs_opp, Z.abs_mul in Htri.
+    change (Z.abs (x_v - Z.quot a b * y_v) <= Z.abs x_v + Z.abs (Z.quot a b) * Z.abs y_v) in Htri.
+    clear - Hd Hdx Hdy Hq Ha Htri; nia. }
+  assert (HaBound : Z.abs a <= INT_MAX).
+  { apply Z.abs_le. lia. }
+  pose proof (Z.abs_nonneg (x_v - Z.quot a b * y_v)) as Habs.
+  assert (Hfinal : Z.abs (x_v - Z.quot a b * y_v) <= INT_MAX) by (clear - Hd Hsum Hproduct Habs HaBound; nia).
+  apply Z.abs_le in Hfinal. lia.
 Qed.
+
+Lemma proof_of_exgcd_safety_wit_18_split_goal_2 : exgcd_safety_wit_18_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (Z.gcd_nonneg b (Z.rem a b)) as Hd0.
+  assert (Hd : 0 < Z.gcd b (Z.rem a b)).
+  { destruct (Z.eq_dec (Z.gcd b (Z.rem a b)) 0) as [Hz|Hz]; [apply Z.gcd_eq_0_l in Hz|]; lia. }
+  pose proof (Z.quot_rem (Z.abs a) (Z.abs b) ltac:(pose proof (proj2 (Z.abs_pos b) PreH7); lia)) as Ha.
+  rewrite Z.quot_abs, Z.rem_abs in Ha by exact PreH7.
+  pose proof (Z.mul_quot_le (Z.abs (Z.rem a b)) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hr.
+  pose proof (Z.mul_quot_le (Z.abs b) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hb.
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hq.
+  pose proof (Z.abs_nonneg x_v) as Hx.
+  pose proof (Z.abs_nonneg y_v) as Hy.
+  pose proof (Z.abs_nonneg (Z.rem a b)) as Hrem.
+  assert (Hdx : Z.gcd b (Z.rem a b) * Z.abs x_v <= Z.abs (Z.rem a b)) by (clear - Hd PreH5 Hr; nia).
+  assert (Hdy : Z.gcd b (Z.rem a b) * Z.abs y_v <= Z.abs b) by (clear - Hd PreH6 Hb; nia).
+  assert (Hproduct : Z.gcd b (Z.rem a b) * Z.abs (Z.quot a b * y_v) <= Z.abs a).
+  { rewrite Z.abs_mul. clear - Hdy Hq Hrem Ha; nia. }
+  assert (Hsum : Z.gcd b (Z.rem a b) * Z.abs (x_v - Z.quot a b * y_v) <= Z.abs a).
+  { pose proof (Z.abs_triangle x_v (- (Z.quot a b * y_v))) as Htri.
+    rewrite Z.abs_opp, Z.abs_mul in Htri.
+    change (Z.abs (x_v - Z.quot a b * y_v) <= Z.abs x_v + Z.abs (Z.quot a b) * Z.abs y_v) in Htri.
+    clear - Hd Hdx Hdy Hq Ha Htri; nia. }
+  assert (HaBound : Z.abs a <= INT_MAX).
+  { apply Z.abs_le. lia. }
+  pose proof (Z.abs_nonneg (x_v - Z.quot a b * y_v)) as Habs.
+  assert (Hfinal : Z.abs (x_v - Z.quot a b * y_v) <= INT_MAX) by (clear - Hd Hsum Hproduct Habs HaBound; nia).
+  apply Z.abs_le in Hfinal. lia.
+Qed.
+
+Lemma proof_of_exgcd_safety_wit_18 : exgcd_safety_wit_18.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_exgcd_safety_wit_18_split_goal_2.
+Qed.
+
+Lemma proof_of_exgcd_safety_wit_19_split_goal_1 : exgcd_safety_wit_19_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (Z.gcd_nonneg b (Z.rem a b)) as Hd0.
+  assert (Hd : 0 < Z.gcd b (Z.rem a b)).
+  { destruct (Z.eq_dec (Z.gcd b (Z.rem a b)) 0) as [Hz|Hz]; [apply Z.gcd_eq_0_l in Hz|]; lia. }
+  pose proof (Z.quot_rem (Z.abs a) (Z.abs b) ltac:(pose proof (proj2 (Z.abs_pos b) PreH7); lia)) as Ha.
+  rewrite Z.quot_abs, Z.rem_abs in Ha by exact PreH7.
+  pose proof (Z.mul_quot_le (Z.abs (Z.rem a b)) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hr.
+  pose proof (Z.mul_quot_le (Z.abs b) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hb.
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hq.
+  pose proof (Z.abs_nonneg x_v) as Hx.
+  pose proof (Z.abs_nonneg y_v) as Hy.
+  pose proof (Z.abs_nonneg (Z.rem a b)) as Hrem.
+  assert (Hdx : Z.gcd b (Z.rem a b) * Z.abs x_v <= Z.abs (Z.rem a b)) by (clear - Hd PreH5 Hr; nia).
+  assert (Hdy : Z.gcd b (Z.rem a b) * Z.abs y_v <= Z.abs b) by (clear - Hd PreH6 Hb; nia).
+  assert (Hproduct : Z.gcd b (Z.rem a b) * Z.abs (Z.quot a b * y_v) <= Z.abs a).
+  { rewrite Z.abs_mul. clear - Hdy Hq Hrem Ha; nia. }
+  assert (Hsum : Z.gcd b (Z.rem a b) * Z.abs (x_v - Z.quot a b * y_v) <= Z.abs a).
+  { pose proof (Z.abs_triangle x_v (- (Z.quot a b * y_v))) as Htri.
+    rewrite Z.abs_opp, Z.abs_mul in Htri.
+    change (Z.abs (x_v - Z.quot a b * y_v) <= Z.abs x_v + Z.abs (Z.quot a b) * Z.abs y_v) in Htri.
+    clear - Hd Hdx Hdy Hq Ha Htri; nia. }
+  assert (HaBound : Z.abs a <= INT_MAX).
+  { apply Z.abs_le. lia. }
+  pose proof (Z.abs_nonneg (Z.quot a b * y_v)) as Habs.
+  assert (Hfinal : Z.abs (Z.quot a b * y_v) <= INT_MAX) by (clear - Hd Hsum Hproduct Habs HaBound; nia).
+  apply Z.abs_le in Hfinal. lia.
+Qed.
+
+Lemma proof_of_exgcd_safety_wit_19_split_goal_2 : exgcd_safety_wit_19_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (Z.gcd_nonneg b (Z.rem a b)) as Hd0.
+  assert (Hd : 0 < Z.gcd b (Z.rem a b)).
+  { destruct (Z.eq_dec (Z.gcd b (Z.rem a b)) 0) as [Hz|Hz]; [apply Z.gcd_eq_0_l in Hz|]; lia. }
+  pose proof (Z.quot_rem (Z.abs a) (Z.abs b) ltac:(pose proof (proj2 (Z.abs_pos b) PreH7); lia)) as Ha.
+  rewrite Z.quot_abs, Z.rem_abs in Ha by exact PreH7.
+  pose proof (Z.mul_quot_le (Z.abs (Z.rem a b)) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hr.
+  pose proof (Z.mul_quot_le (Z.abs b) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hb.
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hq.
+  pose proof (Z.abs_nonneg x_v) as Hx.
+  pose proof (Z.abs_nonneg y_v) as Hy.
+  pose proof (Z.abs_nonneg (Z.rem a b)) as Hrem.
+  assert (Hdx : Z.gcd b (Z.rem a b) * Z.abs x_v <= Z.abs (Z.rem a b)) by (clear - Hd PreH5 Hr; nia).
+  assert (Hdy : Z.gcd b (Z.rem a b) * Z.abs y_v <= Z.abs b) by (clear - Hd PreH6 Hb; nia).
+  assert (Hproduct : Z.gcd b (Z.rem a b) * Z.abs (Z.quot a b * y_v) <= Z.abs a).
+  { rewrite Z.abs_mul. clear - Hdy Hq Hrem Ha; nia. }
+  assert (Hsum : Z.gcd b (Z.rem a b) * Z.abs (x_v - Z.quot a b * y_v) <= Z.abs a).
+  { pose proof (Z.abs_triangle x_v (- (Z.quot a b * y_v))) as Htri.
+    rewrite Z.abs_opp, Z.abs_mul in Htri.
+    change (Z.abs (x_v - Z.quot a b * y_v) <= Z.abs x_v + Z.abs (Z.quot a b) * Z.abs y_v) in Htri.
+    clear - Hd Hdx Hdy Hq Ha Htri; nia. }
+  assert (HaBound : Z.abs a <= INT_MAX).
+  { apply Z.abs_le. lia. }
+  pose proof (Z.abs_nonneg (Z.quot a b * y_v)) as Habs.
+  assert (Hfinal : Z.abs (Z.quot a b * y_v) <= INT_MAX) by (clear - Hd Hsum Hproduct Habs HaBound; nia).
+  apply Z.abs_le in Hfinal. lia.
+Qed.
+
+Lemma proof_of_exgcd_safety_wit_19 : exgcd_safety_wit_19.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_safety_wit_19_split_goal_1.
+  - Goal_apply proof_of_exgcd_safety_wit_19_split_goal_2.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_1_split_goal_1 : exgcd_return_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  replace (x_v - (a ÷ b) * 0) with x_v by ring.
+  assumption.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_1_split_goal_2 : exgcd_return_wit_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  assert (Hg : Z.gcd b (Z.rem a b) = Z.gcd a b).
+  { rewrite Z.gcd_comm, Z.gcd_rem by assumption. apply Z.gcd_comm. }
+  rewrite <- Hg.
+  nia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_1_split_goal_3 : exgcd_return_wit_1_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  assert (Hg : Z.gcd b (Z.rem a b) = Z.gcd a b).
+  { rewrite Z.gcd_comm, Z.gcd_rem by assumption. apply Z.gcd_comm. }
+  congruence.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_1 : exgcd_return_wit_1.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_return_wit_1_split_goal_1.
+  - Goal_apply proof_of_exgcd_return_wit_1_split_goal_2.
+  - Goal_apply proof_of_exgcd_return_wit_1_split_goal_3.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_2_split_goal_1 : exgcd_return_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (Z.gcd_nonneg a b) as Hgn.
+  assert (Hgp : 0 < Z.gcd a b).
+  { assert (Z.gcd a b <> 0) by (intro H; apply Z.gcd_eq_0_r in H; contradiction).
+    lia. }
+  pose proof (proj2 (Z.abs_pos b) PreH7) as Hb.
+  assert (Hgb : Z.gcd a b <= Z.abs b).
+  { apply Z.divide_pos_le; [exact Hb|].
+    apply Z.divide_abs_r, Z.gcd_divide_r. }
+  pose proof (Z.quot_rem (Z.abs a) (Z.abs b) ltac:(lia)) as Hqr.
+  rewrite Z.quot_abs, Z.rem_abs in Hqr by exact PreH7.
+  pose proof (Z.abs_nonneg (Z.rem a b)) as Hr.
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hq.
+  pose proof (Z.abs_nonneg y_v) as Hy.
+  replace (0 - Z.quot a b * y_v) with (- (Z.quot a b * y_v)) by ring.
+  rewrite Z.abs_opp, Z.abs_mul.
+  apply Z.quot_le_lower_bound; [exact Hgp|].
+  eapply Z.le_trans with (Z.gcd a b * Z.abs (Z.quot a b)).
+  - apply Z.mul_le_mono_nonneg_l; [lia|nia].
+  - nia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_2_split_goal_2 : exgcd_return_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (Z.gcd_nonneg a b) as Hgn.
+  assert (Hgp : 0 < Z.gcd a b).
+  { assert (Z.gcd a b <> 0) by (intro H; apply Z.gcd_eq_0_r in H; contradiction).
+    lia. }
+  pose proof (proj2 (Z.abs_pos b) PreH7) as Hb.
+  assert (Hgb : Z.gcd a b <= Z.abs b).
+  { apply Z.divide_pos_le; [exact Hb|].
+    apply Z.divide_abs_r, Z.gcd_divide_r. }
+  eapply Z.le_trans; [exact PreH6|].
+  apply Z.quot_le_lower_bound; nia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_2_split_goal_3 : exgcd_return_wit_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hg : Z.gcd b (Z.rem a b) = Z.gcd a b).
+  { rewrite Z.gcd_comm, Z.gcd_rem by exact PreH7.
+    apply Z.gcd_comm. }
+  pose proof (Z.quot_rem a b PreH7) as Hqr.
+  subst x_v. rewrite Hg in PreH2. nia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_2_split_goal_4 : exgcd_return_wit_2_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hg : Z.gcd b (Z.rem a b) = Z.gcd a b).
+  { rewrite Z.gcd_comm, Z.gcd_rem by exact PreH7.
+    apply Z.gcd_comm. }
+  rewrite Hg in PreH1. exact PreH1.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_2 : exgcd_return_wit_2.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_return_wit_2_split_goal_1.
+  - Goal_apply proof_of_exgcd_return_wit_2_split_goal_2.
+  - Goal_apply proof_of_exgcd_return_wit_2_split_goal_3.
+  - Goal_apply proof_of_exgcd_return_wit_2_split_goal_4.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_3_split_goal_1 : exgcd_return_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  assert (Hg : Z.gcd a b = Z.gcd b (Z.rem a b)).
+  { rewrite (Z.gcd_comm a b), <- (Z.gcd_rem a b PreH7).
+    apply Z.gcd_comm. }
+  pose proof (Z.gcd_nonneg b (Z.rem a b)) as Hd0.
+  assert (Hd : 0 < Z.gcd b (Z.rem a b)).
+  { destruct (Z.eq_dec (Z.gcd b (Z.rem a b)) 0) as [Hz|Hz]; [apply Z.gcd_eq_0_l in Hz|]; lia. }
+  pose proof (Z.quot_rem (Z.abs a) (Z.abs b) ltac:(pose proof (proj2 (Z.abs_pos b) PreH7); lia)) as Ha.
+  rewrite Z.quot_abs, Z.rem_abs in Ha by exact PreH7.
+  pose proof (Z.mul_quot_le (Z.abs (Z.rem a b)) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hr.
+  pose proof (Z.mul_quot_le (Z.abs b) (Z.gcd b (Z.rem a b)) (Z.abs_nonneg _) ltac:(lia)) as Hb.
+  pose proof (Z.abs_nonneg (Z.quot a b)) as Hq.
+  pose proof (Z.abs_nonneg x_v) as Hx.
+  pose proof (Z.abs_nonneg y_v) as Hy.
+  pose proof (Z.abs_nonneg (Z.rem a b)) as Hrem.
+  assert (Hdx : Z.gcd b (Z.rem a b) * Z.abs x_v <= Z.abs (Z.rem a b)) by (clear - Hd PreH5 Hr; nia).
+  assert (Hdy : Z.gcd b (Z.rem a b) * Z.abs y_v <= Z.abs b) by (clear - Hd PreH6 Hb; nia).
+  assert (Hproduct : Z.gcd b (Z.rem a b) * Z.abs (Z.quot a b * y_v) <= Z.abs a).
+  { rewrite Z.abs_mul. clear - Hdy Hq Hrem Ha; nia. }
+  assert (Hsum : Z.gcd b (Z.rem a b) * Z.abs (x_v - Z.quot a b * y_v) <= Z.abs a).
+  { pose proof (Z.abs_triangle x_v (- (Z.quot a b * y_v))) as Htri.
+    rewrite Z.abs_opp, Z.abs_mul in Htri.
+    change (Z.abs (x_v - Z.quot a b * y_v) <= Z.abs x_v + Z.abs (Z.quot a b) * Z.abs y_v) in Htri.
+    clear - Hd Hdx Hdy Hq Ha Htri; nia. }
+  rewrite Hg. apply Z.quot_le_lower_bound; assumption.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_3_split_goal_2 : exgcd_return_wit_3_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  assert (Hg : Z.gcd a b = Z.gcd b (Z.rem a b)).
+  { rewrite (Z.gcd_comm a b), <- (Z.gcd_rem a b PreH7).
+    apply Z.gcd_comm. }
+  rewrite Hg. exact PreH6.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_3_split_goal_3 : exgcd_return_wit_3_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  assert (Hg : Z.gcd a b = Z.gcd b (Z.rem a b)).
+  { rewrite (Z.gcd_comm a b), <- (Z.gcd_rem a b PreH7).
+    apply Z.gcd_comm. }
+  rewrite Hg. pose proof (Z.quot_rem a b PreH7) as Hquot. clear - PreH2 Hquot; nia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_3_split_goal_4 : exgcd_return_wit_3_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  assert (Hg : Z.gcd a b = Z.gcd b (Z.rem a b)).
+  { rewrite (Z.gcd_comm a b), <- (Z.gcd_rem a b PreH7).
+    apply Z.gcd_comm. }
+  rewrite Hg. exact PreH1.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_3 : exgcd_return_wit_3.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_return_wit_3_split_goal_1.
+  - Goal_apply proof_of_exgcd_return_wit_3_split_goal_2.
+  - Goal_apply proof_of_exgcd_return_wit_3_split_goal_3.
+  - Goal_apply proof_of_exgcd_return_wit_3_split_goal_4.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_4_split_goal_1 : exgcd_return_wit_4_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia); cbn; lia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_4_split_goal_2 : exgcd_return_wit_4_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia).
+  rewrite Z.gcd_0_r, Z.abs_neq by lia. ring.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_4_split_goal_3 : exgcd_return_wit_4_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia).
+  rewrite Z.gcd_0_r. assumption.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_4 : exgcd_return_wit_4.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_return_wit_4_split_goal_1.
+  - Goal_apply proof_of_exgcd_return_wit_4_split_goal_2.
+  - Goal_apply proof_of_exgcd_return_wit_4_split_goal_3.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_5_split_goal_1 : exgcd_return_wit_5_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia); cbn; lia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_5_split_goal_2 : exgcd_return_wit_5_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia); subst; reflexivity.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_5_split_goal_3 : exgcd_return_wit_5_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia).
+  subst. reflexivity.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_5 : exgcd_return_wit_5.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_return_wit_5_split_goal_1.
+  - Goal_apply proof_of_exgcd_return_wit_5_split_goal_2.
+  - Goal_apply proof_of_exgcd_return_wit_5_split_goal_3.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_6_split_goal_1 : exgcd_return_wit_6_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia); cbn; lia.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_6_split_goal_2 : exgcd_return_wit_6_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia).
+  rewrite Z.gcd_0_r, Z.abs_eq by lia. ring.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_6_split_goal_3 : exgcd_return_wit_6_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia).
+  rewrite Z.gcd_0_r. assumption.
+Qed.
+
+Lemma proof_of_exgcd_return_wit_6 : exgcd_return_wit_6.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_return_wit_6_split_goal_1.
+  - Goal_apply proof_of_exgcd_return_wit_6_split_goal_2.
+  - Goal_apply proof_of_exgcd_return_wit_6_split_goal_3.
+Qed.
+
+Lemma proof_of_exgcd_partial_solve_wit_4_pure_split_goal_1 : exgcd_partial_solve_wit_4_pure_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_abs a b PreH3) as Hrem.
+
+
+
+  destruct (Z.abs_spec b); destruct (Z.abs_spec (Z.rem a b)); lia.
+Qed.
+
+Lemma proof_of_exgcd_partial_solve_wit_4_pure_split_goal_2 : exgcd_partial_solve_wit_4_pure_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_abs a b PreH3) as Hrem.
+
+
+  destruct (Z.abs_spec b); destruct (Z.abs_spec (Z.rem a b)); lia.
+Qed.
+
+Lemma proof_of_exgcd_partial_solve_wit_4_pure : exgcd_partial_solve_wit_4_pure.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_exgcd_partial_solve_wit_4_pure_split_goal_1.
+  - Goal_apply proof_of_exgcd_partial_solve_wit_4_pure_split_goal_2.
+Qed.
+
+Lemma proof_of_exgcd_Proof_entail_Inter : exgcd_Proof_entail_Inter.
+Proof.
+  LLM_pre_process ltac:(lia).
+  cancel.
+  do 4 (apply _derivable1_andp_intros; [dump_pre_spatial; assumption | ]).
+  cancel.
+  Intros_r retval.
+  apply derivable1_wand_sepcon_adjoint.
+  normalize.
+  Split.
+  - Intros u v. Exists u v.
+    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; assumption].
+  - Split.
+    + Intros u v. Exists u v.
+      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; assumption].
+    + Intros u v. Exists u v.
+      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; assumption].
+Qed.
+

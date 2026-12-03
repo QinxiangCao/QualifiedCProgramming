@@ -127,6 +127,12 @@ Proof. Admitted.
 Lemma proof_of_energyNecklace_safety_wit_45 : energyNecklace_safety_wit_45.
 Proof. Admitted.
 
+Lemma proof_of_energyNecklace_entail_wit_13 : energyNecklace_entail_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_entail_wit_21 : energyNecklace_entail_wit_21.
+Proof. Admitted.
+
 Lemma proof_of_energyNecklace_return_wit_1 : energyNecklace_return_wit_1.
 Proof. Admitted.
 

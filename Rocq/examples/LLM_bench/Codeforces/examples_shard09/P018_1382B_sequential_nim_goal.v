@@ -6,21 +6,21 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (piles)))),
+forall (piles: (@list Z)) (a: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (piles)))),
   ((( &( "c" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre piles )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full a n piles )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
-  (IntArray.full a_pre n_pre piles )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  (IntArray.full a n piles )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
 |--
   “ (1 <= INT_MAX) ”
@@ -28,10 +28,10 @@ forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c < n_pre)) (Pr
 .
 
 Definition solver_safety_wit_3 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0) = 1)) (PreH2 : (c < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n_pre)) (PreH9 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
-  (IntArray.full a_pre n_pre piles )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  (IntArray.full a n piles )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
 |--
   “ ((c + 1 ) <= INT_MAX) ”
@@ -39,66 +39,66 @@ forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0
 .
 
 Definition solver_safety_wit_4 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c = n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n_pre)) (PreH7 : (LeadingOnes piles c )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full a_pre n_pre piles )
+  **  (IntArray.full a n piles )
 |--
-  “ ((n_pre <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((n <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c = n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n_pre)) (PreH7 : (LeadingOnes piles c )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full a_pre n_pre piles )
+  **  (IntArray.full a n piles )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c = n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n_pre)) (PreH7 : (LeadingOnes piles c )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full a_pre n_pre piles )
+  **  (IntArray.full a n piles )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c <> n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n_pre)) (PreH7 : (LeadingOnes piles c )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c <> n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full a_pre n_pre piles )
+  **  (IntArray.full a n piles )
 |--
   “ ((c <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c <> n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n_pre)) (PreH7 : (LeadingOnes piles c )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c <> n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full a_pre n_pre piles )
+  **  (IntArray.full a n piles )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c <> n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n_pre)) (PreH7 : (LeadingOnes piles c )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c <> n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : (0 <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full a_pre n_pre piles )
+  **  (IntArray.full a n piles )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -106,66 +106,73 @@ forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c <> n_pre)) (P
 
 Definition solver_entail_wit_1 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 piles 0)) /\ ((Znth i_3 piles 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (piles)))),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (piles)))),
+  (IntArray.full a n piles )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (piles))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (piles))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < 0)) -> ((Znth i_2 piles 0) = 1)) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  “ (0 <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < 0)) -> ((Znth i piles 0) = 1)) ”
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 piles 0)) /\ ((Znth i_3 piles 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (piles)))),
+forall (piles: (@list Z)) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (piles)))),
   TT && emp 
 |--
-  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < 0)) -> ((Znth i_2 piles 0) = 1)) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
+  “ forall (i : Z), (((0 <= i) /\ (i < 0)) -> ((Znth i piles 0) = 1)) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (piles: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 piles 0)) /\ ((Znth i_3 piles 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (piles)))),
-  forall (i_2: Z), (((0 <= i_2) /\ (i_2 < 0)) -> ((Znth i_2 piles 0) = 1))
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (piles: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : forall (i_3: Z), (((0 <= i_3) /\ (i_3 < n_pre)) -> ((1 <= (Znth i_3 piles 0)) /\ ((Znth i_3 piles 0) <= 1000000000)))) (PreH4 : (n_pre = (Zlength (piles)))),
-  forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))
+forall (piles: (@list Z)) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH4 : (n = ((@Zlength Z) (piles)))),
+  forall (i : Z), (((0 <= i) /\ (i < 0)) -> ((Znth i piles 0) = 1))
 .
 
 Definition solver_entail_wit_2 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0) = 1)) (PreH2 : (c < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n_pre)) (PreH9 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
-  (IntArray.full a_pre n_pre piles )
+(
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  (IntArray.full a n piles )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (piles))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (piles))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
   &&  “ (0 <= (c + 1 )) ”
-  &&  “ ((c + 1 ) <= n_pre) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < (c + 1 ))) -> ((Znth i_2 piles 0) = 1)) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  “ ((c + 1 ) <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (c + 1 ))) -> ((Znth i piles 0) = 1)) ”
+  &&  (IntArray.full a n piles )
+) \/
+(
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  TT && emp 
+|--
+  “ forall (i : Z), (((0 <= i) /\ (i < (c + 1 ))) -> ((Znth i piles 0) = 1)) ”
+  &&  emp
+).
+
+Definition solver_entail_wit_2_split_goal_1 :=
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  forall (i : Z), (((0 <= i) /\ (i < (c + 1 ))) -> ((Znth i piles 0) = 1))
 .
 
 Definition solver_entail_wit_3_1 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  (IntArray.full a n piles )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (piles))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (piles))) ”
   &&  “ (0 <= c) ”
-  &&  “ (c <= n_pre) ”
+  &&  “ (c <= n) ”
   &&  “ (LeadingOnes piles c ) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : (c >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : (c >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
   TT && emp 
 |--
   “ (LeadingOnes piles c ) ”
@@ -173,25 +180,25 @@ forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : (c >= n_pre)) (PreH2 : (1 <
 ).
 
 Definition solver_entail_wit_3_1_split_goal_1 :=
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : (c >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : (c >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
   (LeadingOnes piles c )
 .
 
 Definition solver_entail_wit_3_2 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0) <> 1)) (PreH2 : (c < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n_pre)) (PreH9 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) <> 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  (IntArray.full a n piles )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (piles))) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (piles))) ”
   &&  “ (0 <= c) ”
-  &&  “ (c <= n_pre) ”
+  &&  “ (c <= n) ”
   &&  “ (LeadingOnes piles c ) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0) <> 1)) (PreH2 : (c < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n_pre)) (PreH9 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) <> 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
   TT && emp 
 |--
   “ (LeadingOnes piles c ) ”
@@ -199,25 +206,25 @@ forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0) <> 1)) (P
 ).
 
 Definition solver_entail_wit_3_2_split_goal_1 :=
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((Znth c piles 0) <> 1)) (PreH2 : (c < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n_pre)) (PreH9 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((Znth c piles 0) <> 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH7 : (0 <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
   (LeadingOnes piles c )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((c % ( 2 ) ) <> 0)) (PreH2 : (c <> n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((c % ( 2 ) ) <> 0)) (PreH2 : (c <> n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
+  (IntArray.full a n piles )
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 0 ) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((c % ( 2 ) ) <> 0)) (PreH2 : (c <> n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((c % ( 2 ) ) <> 0)) (PreH2 : (c <> n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
   TT && emp 
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 0 ) ”
   &&  emp
@@ -225,19 +232,19 @@ forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((c % ( 2 ) ) <> 0)) (PreH2
 
 Definition solver_return_wit_2 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((c % ( 2 ) ) = 0)) (PreH2 : (c <> n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((c % ( 2 ) ) = 0)) (PreH2 : (c <> n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
+  (IntArray.full a n piles )
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((c % ( 2 ) ) = 0)) (PreH2 : (c <> n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((c % ( 2 ) ) = 0)) (PreH2 : (c <> n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
   TT && emp 
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
   &&  emp
@@ -245,19 +252,19 @@ forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((c % ( 2 ) ) = 0)) (PreH2 
 
 Definition solver_return_wit_3 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((n_pre % ( 2 ) ) <> 1)) (PreH2 : (c = n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((n % ( 2 ) ) <> 1)) (PreH2 : (c = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
+  (IntArray.full a n piles )
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 0 ) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((n_pre % ( 2 ) ) <> 1)) (PreH2 : (c = n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((n % ( 2 ) ) <> 1)) (PreH2 : (c = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
   TT && emp 
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 0 ) ”
   &&  emp
@@ -265,38 +272,38 @@ forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((n_pre % ( 2 ) ) <> 1)) (P
 
 Definition solver_return_wit_4 :=
 (
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : ((n_pre % ( 2 ) ) = 1)) (PreH2 : (c = n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : ((n % ( 2 ) ) = 1)) (PreH2 : (c = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
+  (IntArray.full a n piles )
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
-  &&  (IntArray.full a_pre n_pre piles )
+  &&  (IntArray.full a n piles )
 ) \/
 (
-forall (piles: (@list Z)) (n_pre: Z) (c: Z) (PreH1 : ((n_pre % ( 2 ) ) = 1)) (PreH2 : (c = n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : (n_pre = (Zlength (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : (LeadingOnes piles c )),
+forall (piles: (@list Z)) (n: Z) (c: Z)  (PreH1 : ((n % ( 2 ) ) = 1)) (PreH2 : (c = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (piles)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : (LeadingOnes piles c )),
   TT && emp 
 |--
-  EX (out: Z),
+  EX (out: Z) ,
   “ (Spec piles out ) ”
   &&  “ (SolverReturnBridge out 1 ) ”
   &&  emp
 ).
 
 Definition solver_partial_solve_wit_1 :=
-forall (piles: (@list Z)) (a_pre: Z) (n_pre: Z) (c: Z) (PreH1 : (c < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : (n_pre = (Zlength (piles)))) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n_pre)) (PreH8 : forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1))),
-  (IntArray.full a_pre n_pre piles )
+forall (piles: (@list Z)) (a: Z) (n: Z) (c: Z)  (PreH1 : (c < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (piles)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000)))) (PreH6 : (0 <= c)) (PreH7 : (c <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1))),
+  (IntArray.full a n piles )
 |--
-  “ (c < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 100000) ”
-  &&  “ (n_pre = (Zlength (piles))) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
+  “ (c < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (piles))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i piles 0)) /\ ((Znth i piles 0) <= 1000000000))) ”
   &&  “ (0 <= c) ”
-  &&  “ (c <= n_pre) ”
-  &&  “ forall (i_2: Z), (((0 <= i_2) /\ (i_2 < c)) -> ((Znth i_2 piles 0) = 1)) ”
-  &&  (((a_pre + (c * sizeof(INT)))) # Int  |-> (Znth c piles 0))
-  **  (IntArray.missing_i a_pre c 0 n_pre piles )
+  &&  “ (c <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < c)) -> ((Znth i piles 0) = 1)) ”
+  &&  (((a + (c * sizeof(INT)))) # Int  |-> (Znth c piles 0))
+  **  (IntArray.missing_i a c 0 n piles )
 .
 
 Module Type VC_Correct.

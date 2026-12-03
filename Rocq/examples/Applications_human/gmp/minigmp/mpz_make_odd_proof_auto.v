@@ -25,6 +25,12 @@ Proof. Admitted.
 Lemma proof_of_mpn_common_scan_entail_wit_4 : mpn_common_scan_entail_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_mpn_common_scan_entail_wit_5_1 : mpn_common_scan_entail_wit_5_1.
+Proof. Admitted.
+
+Lemma proof_of_mpn_common_scan_entail_wit_5_2 : mpn_common_scan_entail_wit_5_2.
+Proof. Admitted.
+
 Lemma proof_of_mpn_common_scan_partial_solve_wit_1 : mpn_common_scan_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -77,9 +83,6 @@ Lemma proof_of_mpz_make_odd_partial_solve_wit_1_pure : mpz_make_odd_partial_solv
 Proof. Admitted.
 
 Lemma proof_of_mpz_make_odd_partial_solve_wit_1 : mpz_make_odd_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_mpz_make_odd_partial_solve_wit_2_pure : mpz_make_odd_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_make_odd_partial_solve_wit_2 : mpz_make_odd_partial_solve_wit_2.

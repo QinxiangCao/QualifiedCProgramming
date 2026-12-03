@@ -10,13 +10,13 @@ Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (repeat None (Z.to_nat 201) ::
-    repeat UnwrittenRow (Z.to_nat n_pre)).
+    repeat UnwrittenRow (Z.to_nat n)).
   sep_apply_l_atomic
-    (Array2Convert.char_undef_full_to_mixed_full out_pre (n_pre + 1) 201).
+    (Array2Convert.char_undef_full_to_mixed_full out (n + 1) 201).
   unfold Array2Convert.undef_rows.
   rewrite undef_to_initial_mixed__initialization by lia.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre prefix_lengths).
+  - cancel (IntArray.full a n prefix_lengths).
     cancel.
   - split_pures.
     + dump_pre_spatial. assumption.
@@ -53,8 +53,8 @@ Proof.
   assert (Hj : j = 200) by lia.
   subst j.
   unfold Array2.replace_mixed_row.
-  apply (initial_row_finish__initialization n_pre prefix_lengths rows_2
-    __default__List__App_option_Z).
+  apply (initial_row_finish__initialization n prefix_lengths rows
+    inhabitant).
   - lia.
   - assumption.
   - assumption.
@@ -93,11 +93,11 @@ Proof.
     reflexivity. }
   assert
     (Hsrcrow :
-      Znth i rows_2 __default__List__App_option_Z =
+      Znth i rows inhabitant =
         EncodedRow (Znth i out nil)).
   { apply
-      (copy_progress_source_row__copy_progress prefix_lengths i j rows_2 out
-        __default__List__App_option_Z);
+      (copy_progress_source_row__copy_progress prefix_lengths i j rows out
+        inhabitant);
       try assumption; try lia. }
   assert (Hbin : BinaryAnswerString (Znth i out nil)).
   { apply BinaryAnswer_Znth__copy_progress with (out := out).
@@ -107,7 +107,7 @@ Proof.
   destruct Hbin as [Hslen _].
   assert
     (Hsrcdef :
-      Array2.mixed_def (Znth i rows_2 __default__List__App_option_Z) j).
+      Array2.mixed_def (Znth i rows inhabitant) j).
   { rewrite Hsrcrow.
     unfold Array2.mixed_def.
     exists (Znth j (Znth i out nil ++ 0 :: nil) 0).
@@ -122,8 +122,8 @@ Proof.
         (replace_Znth j
           (Some
             (Array2.mixed_val
-              (Znth i rows_2 __default__List__App_option_Z) j))
-          (Znth i rows_2 __default__List__App_option_Z)) rows_2 = rows_2).
+              (Znth i rows inhabitant) j))
+          (Znth i rows inhabitant)) rows = rows).
   { unfold Array2.replace_mixed_row.
     rewrite <- Hsrcval.
     rewrite replace_Znth_Znth.
@@ -142,21 +142,21 @@ Proof.
         (replace_Znth j
           (Some
             (Array2.mixed_val
-              (Znth i rows_2 __default__List__App_option_Z) j))
+              (Znth i rows inhabitant) j))
           (Znth (i + 1)
             (Array2.replace_mixed_row i
               (replace_Znth j
                 (Some
                   (Array2.mixed_val
-                    (Znth i rows_2 __default__List__App_option_Z) j))
-                (Znth i rows_2 __default__List__App_option_Z)) rows_2)
-            __default__List__App_option_Z))
+                    (Znth i rows inhabitant) j))
+                (Znth i rows inhabitant)) rows)
+            inhabitant))
         (Array2.replace_mixed_row i
           (replace_Znth j
             (Some
               (Array2.mixed_val
-                (Znth i rows_2 __default__List__App_option_Z) j))
-            (Znth i rows_2 __default__List__App_option_Z)) rows_2) =
+                (Znth i rows inhabitant) j))
+            (Znth i rows inhabitant)) rows) =
       map EncodedRow out ++ CopyRowPrefix (Znth i out nil) (j + 1) ::
         repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))).
   { rewrite Hround.
@@ -165,7 +165,7 @@ Proof.
     rewrite Hrows.
     assert (Hindex : i + 1 >= Zlength (map EncodedRow out)) by lia.
     rewrite
-      (@app_Znth2 (list (option Z)) __default__List__App_option_Z
+      (@app_Znth2 (list (option Z)) inhabitant
         (map EncodedRow out)
         (CopyRowPrefix (Znth i out nil) j ::
           repeat UnwrittenRow
@@ -245,11 +245,11 @@ Proof.
     { rewrite !Zlength_correct. rewrite length_map. reflexivity. }
     rewrite Hmap, Houtlen. reflexivity.
   }
-  assert (Hrowi : Znth i rows_2 __default__List__App_option_Z =
+  assert (Hrowi : Znth i rows inhabitant =
     EncodedRow (Znth i out (nil : list Z))).
   {
     rewrite Hrows, Hcopy.
-    rewrite (app_Znth1 __default__List__App_option_Z (map EncodedRow out)
+    rewrite (app_Znth1 inhabitant (map EncodedRow out)
       (EncodedRow (Znth i out (nil : list Z)) ::
         repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))) i)
       by (rewrite Hmapoutlen; lia).
@@ -274,11 +274,11 @@ Proof.
   assert (Hround :
     Array2.replace_mixed_row i
       (replace_Znth k
-        (Some (Array2.mixed_val (Znth i rows_2 __default__List__App_option_Z) k))
-        (Znth i rows_2 __default__List__App_option_Z)) rows_2 = rows_2).
+        (Some (Array2.mixed_val (Znth i rows inhabitant) k))
+        (Znth i rows inhabitant)) rows = rows).
   {
     assert (Hcellrows :
-      Znth k (Znth i rows_2 __default__List__App_option_Z) None = Some 97).
+      Znth k (Znth i rows inhabitant) None = Some 97).
     { rewrite Hrowi. exact Hcell. }
     rewrite PreH1.
     rewrite <- Hcellrows.
@@ -286,15 +286,15 @@ Proof.
   }
   assert (Hfinal :
     Array2.replace_mixed_row (i + 1)
-      (replace_Znth k (Some 98) (Znth (i + 1) rows_2 __default__List__App_option_Z))
-      rows_2 =
+      (replace_Znth k (Some 98) (Znth (i + 1) rows inhabitant))
+      rows =
     map EncodedRow out ++
       EncodedRow (replace_Znth k 98 (Znth i out (nil : list Z))) ::
       repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))).
   {
     unfold Array2.replace_mixed_row.
     rewrite Hrows, Hcopy.
-    rewrite (app_Znth2 __default__List__App_option_Z (map EncodedRow out)
+    rewrite (app_Znth2 inhabitant (map EncodedRow out)
       (EncodedRow (Znth i out (nil : list Z)) ::
         repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))) (i + 1))
       by (rewrite Hmapoutlen; lia).
@@ -374,11 +374,11 @@ Proof.
     { rewrite !Zlength_correct. rewrite length_map. reflexivity. }
     rewrite Hmap, Houtlen. reflexivity.
   }
-  assert (Hrowi : Znth i rows_2 __default__List__App_option_Z =
+  assert (Hrowi : Znth i rows inhabitant =
     EncodedRow (Znth i out (nil : list Z))).
   {
     rewrite Hrows, Hcopy.
-    rewrite (app_Znth1 __default__List__App_option_Z (map EncodedRow out)
+    rewrite (app_Znth1 inhabitant (map EncodedRow out)
       (EncodedRow (Znth i out (nil : list Z)) ::
         repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))) i)
       by (rewrite Hmapoutlen; lia).
@@ -408,14 +408,14 @@ Proof.
   assert (Hround :
     Array2.replace_mixed_row i
       (replace_Znth k
-        (Some (Array2.mixed_val (Znth i rows_2 __default__List__App_option_Z) k))
-        (Znth i rows_2 __default__List__App_option_Z)) rows_2 = rows_2).
+        (Some (Array2.mixed_val (Znth i rows inhabitant) k))
+        (Znth i rows inhabitant)) rows = rows).
   {
     assert (Hmixedrows :
-      Array2.mixed_val (Znth i rows_2 __default__List__App_option_Z) k = 98).
+      Array2.mixed_val (Znth i rows inhabitant) k = 98).
     { rewrite Hrowi. exact Hmixed. }
     assert (Hcellrows :
-      Znth k (Znth i rows_2 __default__List__App_option_Z) None = Some 98).
+      Znth k (Znth i rows inhabitant) None = Some 98).
     { rewrite Hrowi. exact Hcell. }
     rewrite Hmixedrows.
     rewrite <- Hcellrows.
@@ -423,15 +423,15 @@ Proof.
   }
   assert (Hfinal :
     Array2.replace_mixed_row (i + 1)
-      (replace_Znth k (Some 97) (Znth (i + 1) rows_2 __default__List__App_option_Z))
-      rows_2 =
+      (replace_Znth k (Some 97) (Znth (i + 1) rows inhabitant))
+      rows =
     map EncodedRow out ++
       EncodedRow (replace_Znth k 97 (Znth i out (nil : list Z))) ::
       repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))).
   {
     unfold Array2.replace_mixed_row.
     rewrite Hrows, Hcopy.
-    rewrite (app_Znth2 __default__List__App_option_Z (map EncodedRow out)
+    rewrite (app_Znth2 inhabitant (map EncodedRow out)
       (EncodedRow (Znth i out (nil : list Z)) ::
         repeat UnwrittenRow (Z.to_nat (Zlength prefix_lengths - i - 1))) (i + 1))
       by (rewrite Hmapoutlen; lia).
@@ -475,33 +475,33 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i_3 = n_pre) by lia.
-  subst i_3.
+  assert (Hi : i = n) by lia.
+  subst i.
   assert (Hprod : ProducedRows prefix_lengths (Zlength prefix_lengths + 1) rows).
   { rewrite <- PreH4. exact PreH8. }
   destruct (produced_rows_to_spec__final_return prefix_lengths rows Hprod)
-    as [out [Hrows [Hspec [Houtlen [Hrowlen [Houtrowslen Houtrows]]]]]].
+    as [out_rows [Hrows [Hspec [Houtlen [Hrowlen [Houtrowslen Houtrows]]]]]].
   assert (Hsome :
-    rows = Array2.some_rows (map (fun s : list Z => s ++ (0 :: nil)) out)).
+    rows = Array2.some_rows (map (fun s : list Z => s ++ (0 :: nil)) out_rows)).
   { unfold Array2.some_rows. exact Hrows. }
-  Exists (map (fun s : list Z => s ++ (0 :: nil)) out) out.
+  Exists out_rows (map (fun s : list Z => s ++ (0 :: nil)) out_rows).
   rewrite Hsome.
   sep_apply_l_atomic
-    (Array2Convert.char_mixed_full_to_full out_pre (n_pre + 1) 201
-      (map (fun s : list Z => s ++ (0 :: nil)) out)).
+    (Array2Convert.char_mixed_full_to_full out (n + 1) 201
+      (map (fun s : list Z => s ++ (0 :: nil)) out_rows)).
   split_pure_spatial.
   - cancel.
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. rewrite PreH4. exact Houtlen.
     + dump_pre_spatial. intros j Hj.
-      rewrite (Znth_indep out j __default__List_Z (@nil Z)) by
+      rewrite (Znth_indep out_rows j inhabitant (@nil Z)) by
         (rewrite Houtlen; rewrite PreH4 in Hj; exact Hj).
       apply Hrowlen.
       rewrite PreH4 in Hj. exact Hj.
     + dump_pre_spatial. rewrite PreH4. exact Houtrowslen.
     + dump_pre_spatial. intros j Hj.
-      apply (Houtrows __default__List_Z j).
+      apply (Houtrows inhabitant j).
       rewrite PreH4 in Hj. exact Hj.
 Qed.
 
@@ -536,3 +536,4 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_partial_solve_wit_6_pure_split_goal_1.
 Qed.
+

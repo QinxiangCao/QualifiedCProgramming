@@ -17,7 +17,7 @@ Proof.
   split_pure_spatial.
   - sep_apply (IntArray.seg_single (&( "dp" )) 0 1).
     replace (0 + 1) with 1 by lia.
-    sep_apply_l_atomic (IntArray.undef_seg_split_to_undef_seg (&( "dp" )) 1 (amount_pre + 1) 100001 ltac:(lia)).
+    sep_apply_l_atomic (IntArray.undef_seg_split_to_undef_seg (&( "dp" )) 1 (amount + 1) 100001 ltac:(lia)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     split; [reflexivity | change (Forall (eq 0) (@nil Z)); constructor].
@@ -26,11 +26,12 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_2 : coinChange_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.seg_Zlength (&( "dp" )) 0 (j + 1) (dp_l_2 ++ 0 :: nil)).
+  prop_apply (IntArray.seg_Zlength (&( "dp" )) 0 (j + 1) (dp_l ++ 0 :: nil)).
   Intros.
-  Exists (dp_l_2 ++ 0 :: nil).
+  Exists (dp_l ++ 0 :: nil).
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     eapply DpPrefixZeroed_snoc_zero; eauto; lia.
 Qed.
@@ -38,29 +39,32 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_3 : coinChange_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.seg_Zlength (&( "dp" )) 0 j dp_l_2). Intros.
-  assert (j = amount_pre + 1) by lia. subst j.
-  Exists dp_l_2.
+  prop_apply (IntArray.seg_Zlength (&( "dp" )) 0 j dp_l). Intros.
+  assert (j = amount + 1) by lia. subst j.
+  Exists dp_l.
   split_pure_spatial.
-  - sep_apply_l_atomic (IntArray.seg_to_full (&( "dp" )) 0 (amount_pre + 1) dp_l_2).
+  - sep_apply_l_atomic (IntArray.seg_to_full (&( "dp" )) 0 (amount + 1) dp_l).
     replace ((&( "dp" )) + 0 * sizeof(INT)) with (&( "dp" )) by lia.
-    replace (amount_pre + 1 - 0) with (amount_pre + 1) by lia.
-    rewrite (IntArray.undef_seg_empty (&( "dp" )) (amount_pre + 1)) by lia.
-    entailer!.
+    replace (amount + 1 - 0) with (amount + 1) by lia.
+    rewrite (IntArray.undef_seg_empty (&( "dp" )) (amount + 1)) by lia.
+    cancel (IntArray.full coins coinsSize coins_l).
+    cancel (IntArray.undef_seg (&( "dp" )) (amount + 1) 100001).
+    LLM_pre_process ltac:(lia || int_auto).
   - split_pures; dump_pre_spatial; try assumption; try lia.
-    change (DpReachableTable nil dp_l_2 (amount_pre + 1)).
+    change (DpReachableTable nil dp_l (amount + 1)).
     eapply DpPrefixZeroed_to_DpReachableTable_nil; eauto; lia.
 Qed.
 
 Lemma proof_of_coinChange_entail_wit_4 : coinChange_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.full_Zlength coins_pre coinsSize_pre coins_l). Intros.
+  prop_apply (IntArray.full_Zlength coins coinsSize coins_l). Intros.
   assert (Hcoin : 1 <= Znth i coins_l 0).
   { apply (proj1 (Forall_Znth (Z.le 1) 0 _) PreH8); lia. }
-  Exists dp_l_2.
+  Exists dp_l.
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     destruct PreH9 as [Hbool Htable]. split; [exact Hbool |].
     split; intros k Hk.
@@ -71,11 +75,12 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_5_1 : coinChange_entail_wit_5_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.full_Zlength (&( "dp" )) (amount_pre + 1) (replace_Znth j 1 dp_l_2)).
+  prop_apply (IntArray.full_Zlength (&( "dp" )) (amount + 1) (replace_Znth j 1 dp_l)).
   Intros.
-  Exists (replace_Znth j 1 dp_l_2).
+  Exists (replace_Znth j 1 dp_l).
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     eapply DpCoinInnerProgress_replace_current; eauto; try lia.
     rewrite Zlength_replace_Znth in H. lia.
@@ -84,9 +89,10 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_5_2 : coinChange_entail_wit_5_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists dp_l_2.
+  Exists dp_l.
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     destruct PreH13 as [Hbool [Hprefix Hsuffix]].
     split; [exact Hbool |]. split; intros k Hk.
@@ -107,10 +113,11 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_6_1 : coinChange_entail_wit_6_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.full_Zlength coins_pre coinsSize_pre coins_l). Intros.
-  Exists dp_l_2.
+  prop_apply (IntArray.full_Zlength coins coinsSize coins_l). Intros.
+  Exists dp_l.
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     rewrite (sublist_0_succ_app 0 coins_l i) by lia.
     rewrite <- PreH7.
@@ -121,10 +128,11 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_6_2 : coinChange_entail_wit_6_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.full_Zlength coins_pre coinsSize_pre coins_l). Intros.
-  Exists dp_l_2.
+  prop_apply (IntArray.full_Zlength coins coinsSize coins_l). Intros.
+  Exists dp_l.
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     rewrite (sublist_0_succ_app 0 coins_l i) by lia.
     destruct PreH9 as [Hbool Htable].
@@ -136,10 +144,11 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_7 : coinChange_entail_wit_7.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (IntArray.full_Zlength coins_pre coinsSize_pre coins_l). Intros.
-  Exists dp_l_2.
+  prop_apply (IntArray.full_Zlength coins coinsSize coins_l). Intros.
+  Exists dp_l.
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     + replace i with (Zlength coins_l) in PreH8 by lia.
       rewrite sublist_self in PreH8 by reflexivity. exact PreH8.
@@ -149,9 +158,10 @@ Qed.
 Lemma proof_of_coinChange_entail_wit_8 : coinChange_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists dp_l_2.
+  Exists dp_l.
   split_pure_spatial.
-  - entailer!.
+  - cancel (IntArray.full coins coinsSize coins_l).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     intros k Hk Hreach.
     destruct (Z.eq_dec k res) as [-> | Hneq].
@@ -164,10 +174,10 @@ Lemma proof_of_coinChange_entail_wit_9_1 : coinChange_entail_wit_9_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pure_spatial.
-  - prop_apply (IntArray.undef_seg_valid (&( "dp" )) (amount_pre + 1) 100001). Intros.
-    sep_apply_l_atomic (IntArray.full_to_undef_full (&( "dp" )) (amount_pre + 1) dp_l).
-    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "dp" )) (amount_pre + 1)).
-    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (amount_pre + 1) 100001 ltac:(lia)).
+  - prop_apply (IntArray.undef_seg_valid (&( "dp" )) (amount + 1) 100001). Intros.
+    sep_apply_l_atomic (IntArray.full_to_undef_full (&( "dp" )) (amount + 1) dp_l).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "dp" )) (amount + 1)).
+    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (amount + 1) 100001 ltac:(lia)).
     simpl. replace ((&( "dp" )) + 0) with (&( "dp" )) by lia.
     cancel.
   - dump_pre_spatial.
@@ -179,10 +189,10 @@ Lemma proof_of_coinChange_entail_wit_9_2 : coinChange_entail_wit_9_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pure_spatial.
-  - prop_apply (IntArray.undef_seg_valid (&( "dp" )) (amount_pre + 1) 100001). Intros.
-    sep_apply_l_atomic (IntArray.full_to_undef_full (&( "dp" )) (amount_pre + 1) dp_l).
-    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "dp" )) (amount_pre + 1)).
-    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (amount_pre + 1) 100001 ltac:(lia)).
+  - prop_apply (IntArray.undef_seg_valid (&( "dp" )) (amount + 1) 100001). Intros.
+    sep_apply_l_atomic (IntArray.full_to_undef_full (&( "dp" )) (amount + 1) dp_l).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "dp" )) (amount + 1)).
+    sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 (amount + 1) 100001 ltac:(lia)).
     simpl. replace ((&( "dp" )) + 0) with (&( "dp" )) by lia.
     cancel.
   - dump_pre_spatial.

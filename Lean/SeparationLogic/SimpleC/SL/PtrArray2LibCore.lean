@@ -1,3 +1,4 @@
+import ListLib.General.Length
 import SimpleC.SL.ArrayLib
 
 namespace SimpleC.SL.PtrArray2LibCore
@@ -45,95 +46,35 @@ abbrev ElemArray (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) :
       Arch Endian CRules DePredSig SLibSig :=
   ⟨ES⟩
 
-def remove_Znth {B : Type} (i : Int) (l : List B) : List B :=
-  firstn i.toNat l ++ skipn (Nat.succ i.toNat) l
+/-- Compatibility names for the helpers moved to ListLib in the source. -/
+abbrev remove_Znth {B : Type} (i : Int) (l : List B) : List B :=
+  ListLib.remove_Znth i l
 
 theorem replace_nth_decomp {B : Type} (n : Nat) (l : List B) (v : B)
     (h : n < l.length) :
-    replace_nth n l v = firstn n l ++ v :: skipn (Nat.succ n) l := by
-  induction l generalizing n with
-  | nil => simp at h
-  | cons x xs ih =>
-      cases n with
-      | zero => simp [replace_nth, firstn, skipn]
-      | succ n =>
-          simp only [List.length_cons, Nat.succ_lt_succ_iff] at h
-          simp only [replace_nth, firstn, skipn]
-          exact congrArg (fun ys => x :: ys) (ih n h)
+    replace_nth n l v = firstn n l ++ v :: skipn (Nat.succ n) l :=
+  ListLib.replace_nth_decomp n l v h
 
 theorem replace_Znth_decomp {B : Type} (i : Int) (l : List B) (v : B)
     (h : 0 <= i ∧ i < Zlength l) :
     replace_Znth i v l =
-      firstn i.toNat l ++ v :: skipn (Nat.succ i.toNat) l := by
-  unfold replace_Znth
-  apply replace_nth_decomp
-  apply Int.ofNat_lt.mp
-  rw [Int.toNat_of_nonneg h.1]
-  exact h.2
+      firstn i.toNat l ++ v :: skipn (Nat.succ i.toNat) l :=
+  ListLib.replace_Znth_decomp i l v h
 
 theorem Znth_combine {B C : Type} (i : Int) (l1 : List B) (l2 : List C)
     (d1 : B) (d2 : C) (hi : 0 <= i ∧ i < Zlength l1)
     (hlen : Zlength l1 = Zlength l2) :
     Znth i (combine l1 l2) (d1, d2) =
-      (Znth i l1 d1, Znth i l2 d2) := by
-  induction l1 generalizing i l2 with
-  | nil =>
-      simp [Zlength] at hi
-      omega
-  | cons b l1 ih =>
-      cases l2 with
-      | nil =>
-          simp [Zlength] at hlen
-          omega
-      | cons c l2 =>
-          by_cases hzero : i = 0
-          · subst i
-            simp [combine, Znth]
-          · have hpos : i > 0 := by omega
-            change Znth i ((b, c) :: combine l1 l2) (d1, d2) =
-              (Znth i (b :: l1) d1, Znth i (c :: l2) d2)
-            rw [Znth_cons (d1, d2) i (b, c) (combine l1 l2) hpos]
-            rw [Znth_cons d1 i b l1 hpos]
-            rw [Znth_cons d2 i c l2 hpos]
-            apply ih (i := i - 1) (l2 := l2)
-            · simp only [Zlength_cons] at hi
-              omega
-            · simp only [Zlength_cons] at hlen
-              omega
+      (Znth i l1 d1, Znth i l2 d2) :=
+  ListLib.Znth_combine i l1 l2 d1 d2 hi (by change 0 ≤ i ∧ i < Zlength l2; rwa [← hlen])
 
 theorem combine_replace_Znth_r {B C : Type} (i : Int)
     (l1 : List B) (l2 : List C) (d1 : B) (v : C)
     (hi : 0 <= i ∧ i < Zlength l1)
     (hlen : Zlength l1 = Zlength l2) :
     combine l1 (replace_Znth i v l2) =
-      replace_Znth i (Znth i l1 d1, v) (combine l1 l2) := by
-  induction l1 generalizing i l2 with
-  | nil =>
-      simp [Zlength] at hi
-      omega
-  | cons b l1 ih =>
-      cases l2 with
-      | nil =>
-          simp [Zlength] at hlen
-          omega
-      | cons c l2 =>
-          by_cases hzero : i = 0
-          · subst i
-            rfl
-          · have hpos : i > 0 := by omega
-            rw [replace_Znth_cons i v c l2 hpos]
-            change combine (b :: l1) (c :: replace_Znth (i - 1) v l2) =
-              replace_Znth i (Znth i (b :: l1) d1, v)
-                ((b, c) :: combine l1 l2)
-            rw [replace_Znth_cons i (Znth i (b :: l1) d1, v)
-              (b, c) (combine l1 l2) hpos]
-            rw [Znth_cons d1 i b l1 hpos]
-            exact congrArg (fun ys => (b, c) :: ys)
-              (ih (i := i - 1) (l2 := l2) (by
-                simp only [Zlength_cons] at hi
-                omega) (by
-                simp only [Zlength_cons] at hlen
-                omega))
+      replace_Znth i (Znth i l1 d1, v) (combine l1 l2) :=
+  (ListLib.replace_Znth_combine_r i l1 l2 d1 v).symm
 
 theorem single_to_iter_sepcon (CRules : SeparationLogicSig) (P : CRules.expr) :
     CRules.derivable1 P (CRules.toContext.iter_sepcon [P]) := by
@@ -141,103 +82,15 @@ theorem single_to_iter_sepcon (CRules : SeparationLogicSig) (P : CRules.expr) :
     (CRules.toContext.derivable1_sepcon_emp_r P)
     (CRules.toContext.derivable1_sepcon_comm P CRules.emp)
 
-private theorem iter_sepcon_single_to (CRules : SeparationLogicSig)
-    (P : CRules.expr) :
-    CRules.derivable1 (CRules.toContext.iter_sepcon [P]) P := by
-  exact CRules.toContext.derivable1_trans _ _ _
-    (CRules.toContext.derivable1_sepcon_comm CRules.emp P)
-    (CRules.toContext.derivable1_sepcon_emp_l P)
-
-private theorem logic_equiv_sepcon_swap_middle (CRules : SeparationLogicSig)
-    (P Q R : CRules.expr) :
-    CRules.logic_equiv
-      (CRules.sepcon P (CRules.sepcon Q R))
-      (CRules.sepcon (CRules.sepcon P R) Q) := by
-  constructor
-  · exact CRules.toContext.derivable1_trans _ _ _
-      (CRules.toContext.logic_equiv_sepcon_assoc P Q R).left <|
-      CRules.toContext.derivable1_trans _ _ _
-        (CRules.toContext.derivable1_sepcon_comm (CRules.sepcon P Q) R) <|
-        CRules.toContext.derivable1_trans _ _ _
-          (CRules.toContext.logic_equiv_sepcon_assoc R P Q).left <|
-          CRules.toContext.derivable1_sepcon_mono _ _ _ _
-            (CRules.toContext.derivable1_sepcon_comm R P)
-            (CRules.toContext.derivable1_refl Q)
-  · exact CRules.toContext.derivable1_trans _ _ _
-      (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-        (CRules.toContext.derivable1_sepcon_comm P R)
-        (CRules.toContext.derivable1_refl Q)) <|
-      CRules.toContext.derivable1_trans _ _ _
-        (CRules.toContext.logic_equiv_sepcon_assoc R P Q).right <|
-        CRules.toContext.derivable1_trans _ _ _
-          (CRules.toContext.derivable1_sepcon_comm R (CRules.sepcon P Q)) <|
-          (CRules.toContext.logic_equiv_sepcon_assoc P Q R).right
-
-private theorem iter_sepcon_extract_middle_left (CRules : SeparationLogicSig)
-    (xs zs : List CRules.expr) (P : CRules.expr) :
-    CRules.derivable1
-      (CRules.toContext.iter_sepcon (xs ++ P :: zs))
-      (CRules.sepcon P (CRules.toContext.iter_sepcon (xs ++ zs))) := by
-  exact CRules.toContext.derivable1_trans _ _ _
-    (CRules.toContext.derivable1_sepcon_iter_sepcon2 xs (P :: zs)) <|
-    CRules.toContext.derivable1_trans _ _ _
-      (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-        (CRules.toContext.derivable1_refl _)
-        (CRules.toContext.derivable1_sepcon_iter_sepcon2 [P] zs)) <|
-      CRules.toContext.derivable1_trans _ _ _
-        (logic_equiv_sepcon_swap_middle CRules _ _ _).left <|
-        CRules.toContext.derivable1_trans _ _ _
-          (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-            (CRules.toContext.derivable1_sepcon_iter_sepcon1 xs zs)
-            (iter_sepcon_single_to CRules P))
-          (CRules.toContext.derivable1_sepcon_comm _ P)
-
-private theorem iter_sepcon_insert_middle_left (CRules : SeparationLogicSig)
-    (xs zs : List CRules.expr) (P : CRules.expr) :
-    CRules.derivable1
-      (CRules.sepcon P (CRules.toContext.iter_sepcon (xs ++ zs)))
-      (CRules.toContext.iter_sepcon (xs ++ P :: zs)) := by
-  exact CRules.toContext.derivable1_trans _ _ _
-    (CRules.toContext.derivable1_sepcon_comm P _) <|
-    CRules.toContext.derivable1_trans _ _ _
-      (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-        (CRules.toContext.derivable1_sepcon_iter_sepcon2 xs zs)
-        (single_to_iter_sepcon CRules P)) <|
-      CRules.toContext.derivable1_trans _ _ _
-        (logic_equiv_sepcon_swap_middle CRules _ _ _).right <|
-        CRules.toContext.derivable1_trans _ _ _
-          (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-            (CRules.toContext.derivable1_refl _)
-            (CRules.toContext.derivable1_sepcon_iter_sepcon1 [P] zs))
-          (CRules.toContext.derivable1_sepcon_iter_sepcon1 xs (P :: zs))
-
 theorem iter_sepcon_split_remove_Znth (CRules : SeparationLogicSig)
     {B : Type} (P : B -> CRules.expr) (i : Int) (l : List B) (d : B)
     (h : 0 <= i ∧ i < Zlength l) :
     CRules.derivable1 (CRules.toContext.iter_sepcon (l.map P))
       (CRules.sepcon (P (Znth i l d))
         (CRules.toContext.iter_sepcon ((remove_Znth i l).map P))) := by
-  have hnat : i.toNat < l.length := by
-    apply Int.ofNat_lt.mp
-    rw [Int.toNat_of_nonneg h.1]
-    exact h.2
-  have hdecomp := firstn_skipSn d i.toNat l hnat
-  have hmapDecomp : l.map P =
-      List.map P (firstn i.toNat l) ++
-        P (nth i.toNat l d) :: List.map P (skipn i.toNat.succ l) := by
-    calc
-      l.map P =
-          (firstn i.toNat l ++ nth i.toNat l d :: skipn i.toNat.succ l).map P :=
-        congrArg (List.map P) hdecomp
-      _ = List.map P (firstn i.toNat l) ++
-          P (nth i.toNat l d) :: List.map P (skipn i.toNat.succ l) := by
-        simp only [List.map_append, List.map_cons]
-  rw [hmapDecomp]
-  simp only [remove_Znth, Znth, List.map_append]
-  exact iter_sepcon_extract_middle_left CRules
-    (List.map P (firstn i.toNat l))
-    (List.map P (skipn i.toNat.succ l))
-    (P (nth i.toNat l d))
+  have hm : 0 ≤ i ∧ i < Zlength (l.map P) := by simpa only [ListLib.Zlength_map] using h
+  simpa only [remove_Znth, ListLib.map_remove_Znth, ListLib.Znth_map P l i d (P d) h] using
+    CRules.iter_sepcon_split_remove_Znth i (l.map P) (P d) hm
 
 theorem iter_sepcon_merge_remove_Znth (CRules : SeparationLogicSig)
     {B : Type} (P : B -> CRules.expr) (i : Int) (l : List B) (v : B)
@@ -246,11 +99,9 @@ theorem iter_sepcon_merge_remove_Znth (CRules : SeparationLogicSig)
       (CRules.sepcon (P v)
         (CRules.toContext.iter_sepcon ((remove_Znth i l).map P)))
       (CRules.toContext.iter_sepcon ((replace_Znth i v l).map P)) := by
-  rw [replace_Znth_decomp i l v h]
-  simp only [List.map_append, List.map_cons, remove_Znth]
-  exact iter_sepcon_insert_middle_left CRules
-    (List.map P (firstn i.toNat l))
-    (List.map P (skipn i.toNat.succ l)) (P v)
+  have hm : 0 ≤ i ∧ i < Zlength (l.map P) := by simpa only [ListLib.Zlength_map] using h
+  simpa only [remove_Znth, ListLib.map_remove_Znth, ListLib.map_replace_Znth] using
+    CRules.iter_sepcon_merge_remove_Znth i (l.map P) (P v) hm
 
 def row_block (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
     (pr : addr × List ES.A) : CRules.expr :=
@@ -429,6 +280,31 @@ theorem mixed_row_blocks_missing_i_merge_to_full
   have hreplace := combine_replace_Znth_r i row_ptrs rows 0 row hi hlen
   simpa only [mixed_row_blocks, mixed_row_blocks_missing_i,
     mixed_row_block, hreplace] using hmerge
+
+private theorem logic_equiv_sepcon_swap_middle (CRules : SeparationLogicSig)
+    (P Q R : CRules.expr) :
+    CRules.logic_equiv
+      (CRules.sepcon P (CRules.sepcon Q R))
+      (CRules.sepcon (CRules.sepcon P R) Q) := by
+  constructor
+  · exact CRules.toContext.derivable1_trans _ _ _
+      (CRules.toContext.logic_equiv_sepcon_assoc P Q R).left <|
+      CRules.toContext.derivable1_trans _ _ _
+        (CRules.toContext.derivable1_sepcon_comm (CRules.sepcon P Q) R) <|
+        CRules.toContext.derivable1_trans _ _ _
+          (CRules.toContext.logic_equiv_sepcon_assoc R P Q).left <|
+          CRules.toContext.derivable1_sepcon_mono _ _ _ _
+            (CRules.toContext.derivable1_sepcon_comm R P)
+            (CRules.toContext.derivable1_refl Q)
+  · exact CRules.toContext.derivable1_trans _ _ _
+      (CRules.toContext.derivable1_sepcon_mono _ _ _ _
+        (CRules.toContext.derivable1_sepcon_comm P R)
+        (CRules.toContext.derivable1_refl Q)) <|
+      CRules.toContext.derivable1_trans _ _ _
+        (CRules.toContext.logic_equiv_sepcon_assoc R P Q).right <|
+        CRules.toContext.derivable1_trans _ _ _
+          (CRules.toContext.derivable1_sepcon_comm R (CRules.sepcon P Q)) <|
+          (CRules.toContext.logic_equiv_sepcon_assoc P Q R).right
 
 private theorem sepcon_interchange (CRules : SeparationLogicSig)
     (P Q R S : CRules.expr) :

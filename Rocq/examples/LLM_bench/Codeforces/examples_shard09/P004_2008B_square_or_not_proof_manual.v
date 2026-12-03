@@ -5,32 +5,19 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
@@ -38,22 +25,14 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_2 : solver_entail_wit_4_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_goal_1.
@@ -115,16 +94,12 @@ Proof.
     split; [exact Hy0 | lia].
 Qed.
 
-Lemma proof_of_solver_entail_wit_6_split_goal_2 : solver_entail_wit_6_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_6_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_6_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
@@ -277,4 +252,79 @@ Lemma proof_of_solver_return_wit_7 : solver_return_wit_7.
 Proof.
   aggressive_pre_process.
   Goal_apply proof_of_solver_return_wit_7_split_goal_1.
+Qed.
+
+Lemma proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1.
+Proof.
+  unfold solver_entail_wit_7_1_split_goal_1; intros.
+  destruct (Z.eq_dec y j) as [Heq | Hneq].
+  - subst y; tauto.
+  - match goal with
+    | Hprev : forall y : Z, 0 <= y /\ y < j -> _ |- _ => apply Hprev; lia
+    end.
+Qed.
+Lemma proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_7_1_split_goal_1.
+Qed.
+
+Lemma proof_of_solver_entail_wit_7_2_split_goal_1 : solver_entail_wit_7_2_split_goal_1.
+Proof.
+  unfold solver_entail_wit_7_2_split_goal_1; intros.
+  destruct (Z.eq_dec y j) as [Heq | Hneq].
+  - subst y; tauto.
+  - match goal with
+    | Hprev : forall y : Z, 0 <= y /\ y < j -> _ |- _ => apply Hprev; lia
+    end.
+Qed.
+Lemma proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_7_2_split_goal_1.
+Qed.
+
+Lemma proof_of_solver_entail_wit_7_3_split_goal_1 : solver_entail_wit_7_3_split_goal_1.
+Proof.
+  unfold solver_entail_wit_7_3_split_goal_1; intros.
+  destruct (Z.eq_dec y j) as [Heq | Hneq].
+  - subst y; tauto.
+  - match goal with
+    | Hprev : forall y : Z, 0 <= y /\ y < j -> _ |- _ => apply Hprev; lia
+    end.
+Qed.
+Lemma proof_of_solver_entail_wit_7_3 : solver_entail_wit_7_3.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_7_3_split_goal_1.
+Qed.
+
+Lemma proof_of_solver_entail_wit_7_4_split_goal_1 : solver_entail_wit_7_4_split_goal_1.
+Proof.
+  unfold solver_entail_wit_7_4_split_goal_1; intros.
+  destruct (Z.eq_dec y j) as [Heq | Hneq].
+  - subst y; tauto.
+  - match goal with
+    | Hprev : forall y : Z, 0 <= y /\ y < j -> _ |- _ => apply Hprev; lia
+    end.
+Qed.
+Lemma proof_of_solver_entail_wit_7_4 : solver_entail_wit_7_4.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_7_4_split_goal_1.
+Qed.
+
+Lemma proof_of_solver_entail_wit_7_5_split_goal_1 : solver_entail_wit_7_5_split_goal_1.
+Proof.
+  unfold solver_entail_wit_7_5_split_goal_1; intros.
+  destruct (Z.eq_dec y j) as [Heq | Hneq].
+  - subst y; tauto.
+  - match goal with
+    | Hprev : forall y : Z, 0 <= y /\ y < j -> _ |- _ => apply Hprev; lia
+    end.
+Qed.
+Lemma proof_of_solver_entail_wit_7_5 : solver_entail_wit_7_5.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_7_5_split_goal_1.
 Qed.

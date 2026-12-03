@@ -1,5 +1,7 @@
 # Annotation Design, Authoring, and Repair
 
+For a standalone spec audit, follow [read-only specification review](../docs/spec-review.md). The writes and symexec steps below apply to controller-assigned verification attempts.
+
 One annotation owner handles the whole run:
 
     read the handoff, problem, and current files

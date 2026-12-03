@@ -4,6 +4,9 @@
 #include "safeexecE_def.h"
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_contracts */
+/*@ Import Lean open Kosaraju */
+/*@ Import Lean open SumLib */
 
 /*@ Extern Coq (KSt :: *) (AdjGraph :: *) (unit :: *) */
 /*@ Extern Coq

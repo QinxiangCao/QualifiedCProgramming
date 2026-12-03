@@ -23,7 +23,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (0 <= Z.lxor l_pre r_pre).
+  assert (0 <= Z.lxor l r).
   { rewrite Z.lxor_nonneg. lia. }
   lia.
 Qed.
@@ -41,7 +41,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (highest_bit_scan_zero_step__bit_scan_transitions
-       l_pre r_pre x b ltac:(lia) ltac:(lia) PreH9 PreH1) as [_ Hscan].
+       l r x b ltac:(lia) ltac:(lia) PreH9 PreH1) as [_ Hscan].
   exact Hscan.
 Qed.
 
@@ -50,7 +50,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (highest_bit_scan_zero_step__bit_scan_transitions
-       l_pre r_pre x b ltac:(lia) ltac:(lia) PreH9 PreH1) as [Hb _].
+       l r x b ltac:(lia) ltac:(lia) PreH9 PreH1) as [Hb _].
   lia.
 Qed.
 
@@ -119,17 +119,17 @@ Qed.
 Lemma proof_of_solver_return_wit_3_split_goal_1 : solver_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (proj1 (Z.lxor_eq_0_iff l_pre r_pre)) in PreH1.
+  apply (proj1 (Z.lxor_eq_0_iff l r)) in PreH1.
   rewrite <- PreH1.
   unfold Spec, MaxMin.max_value_of_subset, MaxMin.max_object_of_subset.
   exists 0. split.
   - split.
-    + exists l_pre, l_pre. repeat split; try lia.
+    + exists l, l. repeat split; try lia.
       symmetry. apply Z.lxor_nilpotent.
     + intros v Hv.
       destruct Hv as [a [d [[Hla Had] [Hdl Hv]]]].
-      assert (a = l_pre) by lia.
-      assert (d = l_pre) by lia.
+      assert (a = l) by lia.
+      assert (d = l) by lia.
       subst a; subst d; subst v.
       rewrite Z.lxor_nilpotent. lia.
   - reflexivity.

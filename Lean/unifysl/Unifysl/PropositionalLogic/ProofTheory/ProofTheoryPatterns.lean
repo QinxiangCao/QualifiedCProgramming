@@ -13,7 +13,7 @@ Coq inventory from `PropositionalLogic/ProofTheory/ProofTheoryPatterns.v`:
   adjointness, monotonicity, associativity, fold/permutation behavior, and
   `Build_LeftUnit'`, `Build_RightUnit'`, `Build_Associativity'`.
 - Root derived rules: `falsep_andp`, `andp_falsep`,
-  `andp_orp_distr_l`, `andp_orp_distr_r`,
+  `provable_andp_orp_distr_l`, `provable_andp_orp_distr_r`,
   `provable_iter_andp_sepc_right`,
   `provable_iter_andp_unfold_right_assoc`,
   `provable_iter_andp_unfold_left_assoc`, `iter_andp_multi_imp`.
@@ -742,7 +742,10 @@ theorem andp_falsep :
   exact PropositionalLogic.ProofTheoryPatterns.P.prodp_falsep
     (prodp := andp) (funcp := impp) x
 
-theorem andp_orp_distr_l :
+omit [FalseLanguage L] [NegLanguage L] [TrueLanguage L]
+  [FalseAxiomatization L Gamma] [IntuitionisticNegAxiomatization L Gamma]
+  [TrueAxiomatization L Gamma] in
+theorem provable_andp_orp_distr_l :
     forall x y z : @Language.expr L,
       |-- (((x || y) && z) ⟷ ((x && z) || (y && z))) := by
   intro x y z
@@ -750,7 +753,10 @@ theorem andp_orp_distr_l :
   exact PropositionalLogic.ProofTheoryPatterns.P.prodp_orp_distr_l
     (prodp := andp) (funcp := impp) x y z
 
-theorem andp_orp_distr_r :
+omit [FalseLanguage L] [NegLanguage L] [TrueLanguage L]
+  [FalseAxiomatization L Gamma] [IntuitionisticNegAxiomatization L Gamma]
+  [TrueAxiomatization L Gamma] in
+theorem provable_andp_orp_distr_r :
     forall x y z : @Language.expr L,
       |-- ((x && (y || z)) ⟷ ((x && y) || (x && z))) := by
   intro x y z
@@ -758,6 +764,39 @@ theorem andp_orp_distr_r :
   letI : ProofTheoryPatternsP.Commutativity L Gamma andp := andp_Comm
   exact PropositionalLogic.ProofTheoryPatterns.P.prodp_orp_distr_r
     (prodp := andp) (funcp := impp) x y z
+
+section DistributionLogicEquiv
+
+variable [GammaD1 : Derivable1 L] [GammaE : LogicEquiv L]
+variable [Derivable1FromProvable L Gamma GammaD1] [EquivDerivable1 L GammaD1 GammaE]
+
+omit [FalseLanguage L] [NegLanguage L] [TrueLanguage L]
+  [FalseAxiomatization L Gamma] [IntuitionisticNegAxiomatization L Gamma]
+  [TrueAxiomatization L Gamma] in
+theorem logic_equiv_andp_orp_distr_l (x y z : @Language.expr L) :
+    logic_equiv ((x || y) && z) ((x && z) || (y && z)) := by
+  apply (__logic_equiv_derivable1 _ _).mpr
+  exact ⟨(__derivable1_provable _ _).mpr
+      (MinimumAxiomatization.modus_ponens _ _
+        (IffAxiomatization.provable_iffp_elim1 _ _) (provable_andp_orp_distr_l x y z)),
+    (__derivable1_provable _ _).mpr
+      (MinimumAxiomatization.modus_ponens _ _
+        (IffAxiomatization.provable_iffp_elim2 _ _) (provable_andp_orp_distr_l x y z))⟩
+
+omit [FalseLanguage L] [NegLanguage L] [TrueLanguage L]
+  [FalseAxiomatization L Gamma] [IntuitionisticNegAxiomatization L Gamma]
+  [TrueAxiomatization L Gamma] in
+theorem logic_equiv_andp_orp_distr_r (x y z : @Language.expr L) :
+    logic_equiv (x && (y || z)) ((x && y) || (x && z)) := by
+  apply (__logic_equiv_derivable1 _ _).mpr
+  exact ⟨(__derivable1_provable _ _).mpr
+      (MinimumAxiomatization.modus_ponens _ _
+        (IffAxiomatization.provable_iffp_elim1 _ _) (provable_andp_orp_distr_r x y z)),
+    (__derivable1_provable _ _).mpr
+      (MinimumAxiomatization.modus_ponens _ _
+        (IffAxiomatization.provable_iffp_elim2 _ _) (provable_andp_orp_distr_r x y z))⟩
+
+end DistributionLogicEquiv
 
 variable [IterAndLanguage L]
 variable [IterAndAxiomatization_left L Gamma]
@@ -1044,7 +1083,7 @@ theorem orp_funcp {L : Language.{u}} [OrLanguage L] [AndLanguage L]
     Unifysl.Adjoint2Mono (prodp := prodp) (funcp := funcp)
   let A : @Language.expr L := funcp x z && funcp y z
   have hleft : funcp (x || y) z |-- A :=
-    AndDeduction.derivable1s_truep_intros
+    AndDeduction.derivable1s_andp_intros
       (GammaD1 := GammaD1) (funcp (x || y) z) (funcp x z) (funcp y z)
       (Unifysl.funcp_mono (prodp := prodp) (funcp := funcp)
         (x || y) z x z (OrDeduction.derivable1_orp_intros1 x y)
@@ -1087,7 +1126,7 @@ theorem funcp_andp_distr_r {L : Language.{u}} [AndLanguage L]
   intro x y z
   let A : @Language.expr L := funcp x y && funcp x z
   have hleft : funcp x (y && z) |-- A :=
-    AndDeduction.derivable1s_truep_intros
+    AndDeduction.derivable1s_andp_intros
       (GammaD1 := GammaD1) (funcp x (y && z)) (funcp x y) (funcp x z)
       (Unifysl.funcp_mono2 (prodp := prodp) (funcp := funcp)
         x (y && z) y
@@ -1107,7 +1146,7 @@ theorem funcp_andp_distr_r {L : Language.{u}} [AndLanguage L]
         (AndDeduction.derivable1_andp_elim2
           (GammaD1 := GammaD1) (funcp x y) (funcp x z))
     have hprod : prodp A x |-- (y && z) :=
-      AndDeduction.derivable1s_truep_intros
+      AndDeduction.derivable1s_andp_intros
         (GammaD1 := GammaD1) (prodp A x) y z hycase hzcase
     exact (Unifysl.adjoint (prodp := prodp) (funcp := funcp)
       A x (y && z)).mp hprod

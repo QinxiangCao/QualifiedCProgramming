@@ -10,9 +10,9 @@ Lemma proof_of_power_entail_wit_1_split_goal_1 : power_entail_wit_1_split_goal_1
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold PowerLoopState.
-  destruct (rem_eq_mod_nonneg__power_modexp b_pre 1000000007 ltac:(lia) ltac:(lia)) as [Hrb Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp b 1000000007 ltac:(lia) ltac:(lia)) as [Hrb Hbnd].
   rewrite Hrb.
-  rewrite (Z.mod_small b_pre 1000000007) by lia.
+  rewrite (Z.mod_small b 1000000007) by lia.
   rewrite Z.mul_1_l.
   reflexivity.
 Qed.
@@ -20,14 +20,14 @@ Qed.
 Lemma proof_of_power_entail_wit_1_split_goal_2 : power_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp b_pre 1000000007 ltac:(lia) ltac:(lia)) as [Hrb Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp b 1000000007 ltac:(lia) ltac:(lia)) as [Hrb Hbnd].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_1_split_goal_3 : power_entail_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp b_pre 1000000007 ltac:(lia) ltac:(lia)) as [Hrb Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp b 1000000007 ltac:(lia) ltac:(lia)) as [Hrb Hbnd].
   lia.
 Qed.
 
@@ -43,17 +43,17 @@ Lemma proof_of_power_entail_wit_2_1_split_goal_1 : power_entail_wit_2_1_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold PowerLoopState in PreH11 |- *.
-  destruct (shiftr_land1_decompose__power_modexp e ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
-  assert (He : e = 2 * Z.shiftr e 1 + 1) by lia.
-  remember (Z.shiftr e 1) as q eqn:Hqdef.
+  destruct (shiftr_land1_decompose__power_modexp e_2 ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
+  assert (He : e_2 = 2 * Z.shiftr e_2 1 + 1) by lia.
+  remember (Z.shiftr e_2 1) as q eqn:Hqdef.
   clear Hqdef Hs Hdec Hcase.
-  destruct (rem_eq_mod_nonneg__power_modexp (r * b) 1000000007 ltac:(nia) ltac:(lia)) as [Hrb _].
-  destruct (rem_eq_mod_nonneg__power_modexp (b * b) 1000000007 ltac:(nia) ltac:(lia)) as [Hbb _].
+  destruct (rem_eq_mod_nonneg__power_modexp (r * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [Hrb _].
+  destruct (rem_eq_mod_nonneg__power_modexp (b_2 * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [Hbb _].
   rewrite Hrb, Hbb.
-  rewrite (Zmult_mod ((r * b) mod 1000000007) (((b * b) mod 1000000007) ^ q) 1000000007).
-  rewrite (Zmod_mod (r * b) 1000000007).
-  rewrite (pow_mod_square_step__power_modexp b 1000000007 q ltac:(lia) ltac:(lia)).
-  rewrite <- (Zmult_mod (r * b) (b ^ (2 * q)) 1000000007).
+  rewrite (Zmult_mod ((r * b_2) mod 1000000007) (((b_2 * b_2) mod 1000000007) ^ q) 1000000007).
+  rewrite (Zmod_mod (r * b_2) 1000000007).
+  rewrite (pow_mod_square_step__power_modexp b_2 1000000007 q ltac:(lia) ltac:(lia)).
+  rewrite <- (Zmult_mod (r * b_2) (b_2 ^ (2 * q)) 1000000007).
   rewrite <- PreH11.
   f_equal.
   rewrite He.
@@ -65,42 +65,42 @@ Qed.
 Lemma proof_of_power_entail_wit_2_1_split_goal_2 : power_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (shiftr_land1_decompose__power_modexp e ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
+  destruct (shiftr_land1_decompose__power_modexp e_2 ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_1_split_goal_3 : power_entail_wit_2_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (shiftr_land1_decompose__power_modexp e ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
+  destruct (shiftr_land1_decompose__power_modexp e_2 ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_1_split_goal_4 : power_entail_wit_2_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp (r * b) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp (r * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_1_split_goal_5 : power_entail_wit_2_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp (r * b) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp (r * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_1_split_goal_6 : power_entail_wit_2_1_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp (b * b) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp (b_2 * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_1_split_goal_7 : power_entail_wit_2_1_split_goal_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp (b * b) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp (b_2 * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
   lia.
 Qed.
 
@@ -120,15 +120,15 @@ Lemma proof_of_power_entail_wit_2_2_split_goal_1 : power_entail_wit_2_2_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold PowerLoopState in PreH11 |- *.
-  destruct (shiftr_land1_decompose__power_modexp e ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
-  assert (He : e = 2 * Z.shiftr e 1) by lia.
-  remember (Z.shiftr e 1) as q eqn:Hqdef.
+  destruct (shiftr_land1_decompose__power_modexp e_2 ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
+  assert (He : e_2 = 2 * Z.shiftr e_2 1) by lia.
+  remember (Z.shiftr e_2 1) as q eqn:Hqdef.
   clear Hqdef Hs Hdec Hcase.
-  destruct (rem_eq_mod_nonneg__power_modexp (b * b) 1000000007 ltac:(nia) ltac:(lia)) as [Hbb _].
+  destruct (rem_eq_mod_nonneg__power_modexp (b_2 * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [Hbb _].
   rewrite Hbb.
-  rewrite (Zmult_mod r (((b * b) mod 1000000007) ^ q) 1000000007).
-  rewrite (pow_mod_square_step__power_modexp b 1000000007 q ltac:(lia) ltac:(lia)).
-  rewrite <- (Zmult_mod r (b ^ (2 * q)) 1000000007).
+  rewrite (Zmult_mod r (((b_2 * b_2) mod 1000000007) ^ q) 1000000007).
+  rewrite (pow_mod_square_step__power_modexp b_2 1000000007 q ltac:(lia) ltac:(lia)).
+  rewrite <- (Zmult_mod r (b_2 ^ (2 * q)) 1000000007).
   rewrite <- PreH11.
   f_equal.
   rewrite He.
@@ -138,28 +138,28 @@ Qed.
 Lemma proof_of_power_entail_wit_2_2_split_goal_2 : power_entail_wit_2_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (shiftr_land1_decompose__power_modexp e ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
+  destruct (shiftr_land1_decompose__power_modexp e_2 ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_2_split_goal_3 : power_entail_wit_2_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (shiftr_land1_decompose__power_modexp e ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
+  destruct (shiftr_land1_decompose__power_modexp e_2 ltac:(lia)) as [Hs [[Hq0 Hqe] [Hdec Hcase]]].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_2_split_goal_4 : power_entail_wit_2_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp (b * b) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp (b_2 * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
   lia.
 Qed.
 
 Lemma proof_of_power_entail_wit_2_2_split_goal_5 : power_entail_wit_2_2_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (rem_eq_mod_nonneg__power_modexp (b * b) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
+  destruct (rem_eq_mod_nonneg__power_modexp (b_2 * b_2) 1000000007 ltac:(nia) ltac:(lia)) as [_ Hbnd].
   lia.
 Qed.
 
@@ -349,7 +349,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (znth_bounds_perm_transfer__solver_loop_setup values l1_2 n_pre 1 1000000000
+  pose proof (znth_bounds_perm_transfer__solver_loop_setup values l1 n 1 1000000000
                 PreH1 (eq_sym PreH6) PreH5) as [Hlen Hb].
   apply Hb. exact H.
 Qed.
@@ -357,7 +357,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (znth_bounds_perm_transfer__solver_loop_setup values l1_2 n_pre 1 1000000000
+  pose proof (znth_bounds_perm_transfer__solver_loop_setup values l1 n 1 1000000000
                 PreH1 (eq_sym PreH6) PreH5) as [Hlen Hb].
   exact Hlen.
 Qed.
@@ -374,17 +374,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5. exact H.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
@@ -437,14 +432,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_3 : solver_entail_wit_4_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (n_pre + 1) with i by lia. exact PreH13.
+  replace (n + 1) with i by lia. exact PreH13.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_4 : solver_entail_wit_4_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. exact H.
-Qed.
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
@@ -452,7 +447,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
@@ -460,17 +454,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. exact H.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1.
@@ -478,68 +467,68 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold ContribPrefixSum in *.
   unfold FactorialModState in PreH21.
-  replace (n_pre + 1 - 1) with n_pre in PreH21 by lia.
+  replace (n + 1 - 1) with n in PreH21 by lia.
   replace (j - 1 + 1) with j by lia.
-  assert (Hv : 1 <= Znth i l1_2 0 <= 1000000000) by (apply PreH11; lia).
+  assert (Hv : 1 <= Znth i l1 0 <= 1000000000) by (apply PreH11; lia).
   assert (Hij : i < j).
   { assert (i <> j) by (intro Heq; apply PreH5; rewrite Heq; reflexivity). lia. }
-  assert (Hle : Znth i l1_2 0 <= Znth j l1_2 0) by (apply PreH13; lia).
-  assert (Hguard : existsb (fun w => Z.ltb (Znth i l1_2 0) w) l1_2 = true).
-  { apply existsb_exists. exists (Znth j l1_2 0). split.
+  assert (Hle : Znth i l1 0 <= Znth j l1 0) by (apply PreH13; lia).
+  assert (Hguard : existsb (fun w => Z.ltb (Znth i l1 0) w) l1 = true).
+  { apply existsb_exists. exists (Znth j l1 0). split.
     - apply Znth_In__group_contribution_step. lia.
     - apply Z.ltb_lt. lia. }
-  assert (Hcount : count_ge l1_2 (Znth i l1_2 0) = n_pre - i).
-  { pose proof (count_ge_sorted_group__group_contribution_step l1_2 i
+  assert (Hcount : count_ge l1 (Znth i l1 0) = n - i).
+  { pose proof (count_ge_sorted_group__group_contribution_step l1 i
                   PreH13 PreH24 ltac:(lia)) as Hc. lia. }
-  assert (Hcontrib : contrib l1_2 (Znth i l1_2 0)
-                   = Znth i l1_2 0 * (Zfact n_pre / (n_pre - i))).
+  assert (Hcontrib : contrib l1 (Znth i l1 0)
+                   = Znth i l1 0 * (Zfact n / (n - i))).
   { unfold contrib. rewrite Hguard, Hcount, PreH10. reflexivity. }
-  assert (Hext : fold_right Z.add 0 (sublist 0 j (contrib_list l1_2))
-               = fold_right Z.add 0 (sublist 0 i (contrib_list l1_2))
-                 + (j - i) * contrib l1_2 (Znth i l1_2 0)).
+  assert (Hext : fold_right Z.add 0 (sublist 0 j (contrib_list l1))
+               = fold_right Z.add 0 (sublist 0 i (contrib_list l1))
+                 + (j - i) * contrib l1 (Znth i l1 0)).
   { apply contrib_prefix_extend__group_contribution_step;
       [ lia | lia | exact PreH18 ]. }
-  assert (Hquot : (Zfact n_pre / (n_pre - i)) mod 1000000007
+  assert (Hquot : (Zfact n / (n - i)) mod 1000000007
                 = (fact * retval) mod 1000000007).
-  { assert (Hrem1 : Z.rem (n_pre - i) 1000000007 = n_pre - i)
+  { assert (Hrem1 : Z.rem (n - i) 1000000007 = n - i)
       by (rewrite Z.rem_mod_nonneg by lia; apply Z.mod_small; lia).
-    assert (Hb1 : 0 < n_pre - i <= n_pre) by lia.
-    assert (Hb2 : n_pre <= 1000000) by lia.
+    assert (Hb1 : 0 < n - i <= n) by lia.
+    assert (Hb2 : n <= 1000000) by lia.
     unfold ModPower in PreH3.
     rewrite Hrem1 in PreH3.
     pose proof (exact_quotient_mod_inverse__group_contribution_step
-                  n_pre (n_pre - i) Hb1 Hb2) as [_ Heq].
+                  n (n - i) Hb1 Hb2) as [_ Heq].
     rewrite Heq, <- PreH21, <- PreH3. reflexivity. }
   assert (Rji : Z.rem (j - i) 1000000007 = j - i)
     by (rewrite Z.rem_mod_nonneg by lia; apply Z.mod_small; lia).
-  assert (Rv : Z.rem (Znth i l1_2 0) 1000000007 = Znth i l1_2 0)
+  assert (Rv : Z.rem (Znth i l1 0) 1000000007 = Znth i l1 0)
     by (rewrite Z.rem_mod_nonneg by lia; apply Z.mod_small; lia).
   assert (Rf : Z.rem fact 1000000007 = fact)
     by (rewrite Z.rem_mod_nonneg by lia; apply Z.mod_small; lia).
   rewrite Rji, Rv, Rf.
-  assert (RA : Z.rem ((j - i) * Znth i l1_2 0) 1000000007
-             = ((j - i) * Znth i l1_2 0) mod 1000000007)
+  assert (RA : Z.rem ((j - i) * Znth i l1 0) 1000000007
+             = ((j - i) * Znth i l1 0) mod 1000000007)
     by (apply Z.rem_mod_nonneg; [nia | lia]).
   assert (RB : Z.rem (fact * retval) 1000000007
              = (fact * retval) mod 1000000007)
     by (apply Z.rem_mod_nonneg; [nia | lia]).
   rewrite RA, RB.
-  assert (RO : Z.rem (total + ((j - i) * Znth i l1_2 0) mod 1000000007
+  assert (RO : Z.rem (total + ((j - i) * Znth i l1 0) mod 1000000007
                               * ((fact * retval) mod 1000000007)) 1000000007
-             = (total + ((j - i) * Znth i l1_2 0) mod 1000000007
+             = (total + ((j - i) * Znth i l1 0) mod 1000000007
                               * ((fact * retval) mod 1000000007))
                mod 1000000007).
   { apply Z.rem_mod_nonneg; [| lia].
-    pose proof (Z.mod_pos_bound ((j - i) * Znth i l1_2 0) 1000000007
+    pose proof (Z.mod_pos_bound ((j - i) * Znth i l1 0) 1000000007
                   ltac:(lia)).
     pose proof (Z.mod_pos_bound (fact * retval) 1000000007 ltac:(lia)).
     nia. }
   rewrite RO.
   rewrite Hext, Hcontrib, PreH25.
   rewrite Zplus_mod_idemp_l.
-  assert (Hcore : (((j - i) * Znth i l1_2 0) mod 1000000007
+  assert (Hcore : (((j - i) * Znth i l1 0) mod 1000000007
                    * ((fact * retval) mod 1000000007)) mod 1000000007
-                = ((j - i) * (Znth i l1_2 0 * (Zfact n_pre / (n_pre - i))))
+                = ((j - i) * (Znth i l1 0 * (Zfact n / (n - i))))
                   mod 1000000007).
   { rewrite <- Hquot, <- Zmult_mod. f_equal. symmetry. apply Z.mul_assoc. }
   rewrite Zplus_mod, Hcore, <- Zplus_mod.
@@ -552,8 +541,8 @@ Proof.
   replace (j - 1 + 1) with j by lia.
   assert (Hij : i < j).
   { assert (i <> j) by (intro Heq; apply PreH5; rewrite Heq; reflexivity). lia. }
-  assert (Hprev : Znth (j - 1) l1_2 0 = Znth i l1_2 0) by (apply PreH18; lia).
-  assert (Hle : Znth i l1_2 0 <= Znth j l1_2 0) by (apply PreH13; lia).
+  assert (Hprev : Znth (j - 1) l1 0 = Znth i l1 0) by (apply PreH18; lia).
+  assert (Hle : Znth i l1 0 <= Znth j l1 0) by (apply PreH13; lia).
   unfold GroupBoundary. right. right.
   split; [lia | rewrite Hprev; lia].
 Qed.
@@ -561,13 +550,13 @@ Qed.
 Lemma proof_of_solver_entail_wit_7_1_split_goal_3 : solver_entail_wit_7_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : 1 <= Znth i l1_2 0 <= 1000000000) by (apply PreH11; lia).
+  assert (Hv : 1 <= Znth i l1 0 <= 1000000000) by (apply PreH11; lia).
   pose proof (rem_eq_mod_nonneg__group_contribution_step (j - i) 1000000007
                 ltac:(lia) ltac:(lia)) as [_ R1].
-  pose proof (rem_eq_mod_nonneg__group_contribution_step (Znth i l1_2 0) 1000000007
+  pose proof (rem_eq_mod_nonneg__group_contribution_step (Znth i l1 0) 1000000007
                 ltac:(lia) ltac:(lia)) as [_ R2].
   pose proof (rem_eq_mod_nonneg__group_contribution_step
-                (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1_2 0) 1000000007)
+                (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007)
                 1000000007 ltac:(nia) ltac:(lia)) as [_ R3].
   pose proof (rem_eq_mod_nonneg__group_contribution_step fact 1000000007
                 ltac:(lia) ltac:(lia)) as [_ R4].
@@ -577,7 +566,7 @@ Proof.
   pose proof (rem_eq_mod_nonneg__group_contribution_step
                 (total
                  + Z.rem (Z.rem (j - i) 1000000007
-                          * Z.rem (Znth i l1_2 0) 1000000007) 1000000007
+                          * Z.rem (Znth i l1 0) 1000000007) 1000000007
                    * Z.rem (Z.rem fact 1000000007 * retval) 1000000007)
                 1000000007 ltac:(nia) ltac:(lia)) as [_ R6].
   lia.
@@ -586,13 +575,13 @@ Qed.
 Lemma proof_of_solver_entail_wit_7_1_split_goal_4 : solver_entail_wit_7_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hv : 1 <= Znth i l1_2 0 <= 1000000000) by (apply PreH11; lia).
+  assert (Hv : 1 <= Znth i l1 0 <= 1000000000) by (apply PreH11; lia).
   pose proof (rem_eq_mod_nonneg__group_contribution_step (j - i) 1000000007
                 ltac:(lia) ltac:(lia)) as [_ R1].
-  pose proof (rem_eq_mod_nonneg__group_contribution_step (Znth i l1_2 0) 1000000007
+  pose proof (rem_eq_mod_nonneg__group_contribution_step (Znth i l1 0) 1000000007
                 ltac:(lia) ltac:(lia)) as [_ R2].
   pose proof (rem_eq_mod_nonneg__group_contribution_step
-                (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1_2 0) 1000000007)
+                (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007)
                 1000000007 ltac:(nia) ltac:(lia)) as [_ R3].
   pose proof (rem_eq_mod_nonneg__group_contribution_step fact 1000000007
                 ltac:(lia) ltac:(lia)) as [_ R4].
@@ -602,17 +591,19 @@ Proof.
   pose proof (rem_eq_mod_nonneg__group_contribution_step
                 (total
                  + Z.rem (Z.rem (j - i) 1000000007
-                          * Z.rem (Znth i l1_2 0) 1000000007) 1000000007
+                          * Z.rem (Znth i l1 0) 1000000007) 1000000007
                    * Z.rem (Z.rem fact 1000000007 * retval) 1000000007)
                 1000000007 ltac:(nia) ltac:(lia)) as [_ R6].
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_1_split_goal_5 : solver_entail_wit_7_1_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH11. exact H.
-Qed.
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1.
 Proof.
@@ -621,7 +612,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_7_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_7_1_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_7_1_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_7_1_split_goal_5.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_7_2_split_goal_1 : solver_entail_wit_7_2_split_goal_1.
@@ -629,11 +619,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold ContribPrefixSum in *.
   replace (j - 1 + 1) with j by lia.
-  assert (Hzero : contrib l1_2 (Znth i l1_2 0) = 0).
+  assert (Hzero : contrib l1 (Znth i l1 0) = 0).
   { apply contrib_zero_on_max_group__group_contribution_step;
       [ exact PreH9 | lia | ].
     intros q Hq. apply PreH14. lia. }
-  rewrite (contrib_prefix_extend__group_contribution_step l1_2 i j
+  rewrite (contrib_prefix_extend__group_contribution_step l1 i j
              ltac:(lia) ltac:(lia) PreH14).
   rewrite Hzero, Z.mul_0_r, Z.add_0_r.
   exact PreH21.
@@ -646,18 +636,15 @@ Proof.
   unfold GroupBoundary. right. left. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_2_split_goal_3 : solver_entail_wit_7_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7. exact H.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_7_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_7_2_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_7_2_split_goal_3.
 Qed. 
 
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
@@ -680,7 +667,7 @@ Lemma proof_of_solver_partial_solve_wit_4_pure_split_goal_1 : solver_partial_sol
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (rem_nonneg_bound__solver_arith_safety (n_pre - i) 1000000007 ltac:(lia) ltac:(lia)).
+  pose proof (rem_nonneg_bound__solver_arith_safety (n - i) 1000000007 ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -688,7 +675,7 @@ Lemma proof_of_solver_partial_solve_wit_4_pure_split_goal_2 : solver_partial_sol
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (rem_nonneg_bound__solver_arith_safety (n_pre - i) 1000000007 ltac:(lia) ltac:(lia)).
+  pose proof (rem_nonneg_bound__solver_arith_safety (n - i) 1000000007 ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -697,4 +684,15 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_partial_solve_wit_4_pure_split_goal_1.
   - Goal_apply proof_of_solver_partial_solve_wit_4_pure_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
+Proof.
+  aggressive_pre_process.
+  intros k Hk.
+    destruct (Z.eq_dec k j) as [Heq | Hneq].
+  - subst k.
+      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
+      tauto.
+  - match goal with H : forall k : Z, i <= k < j -> _ |- _ => apply H; lia end.
 Qed.

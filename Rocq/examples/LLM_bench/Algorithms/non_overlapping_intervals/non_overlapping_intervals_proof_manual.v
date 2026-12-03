@@ -7,15 +7,15 @@ Local Open Scope sac.
 Lemma proof_of_swap_intervals_return_wit_1 : swap_intervals_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre n
-    (replace_Znth j_pre (Znth i_pre st_l 0)
-      (replace_Znth i_pre (Znth j_pre st_l 0) st_l))).
+  prop_apply (IntArray.full_Zlength st n
+    (replace_Znth j (Znth i st_l 0)
+      (replace_Znth i (Znth j st_l 0) st_l))).
   Intros_p Hstlen.
-  Exists (replace_Znth j_pre (Znth i_pre st_l 0)
-    (replace_Znth i_pre (Znth j_pre st_l 0) st_l))
-    (replace_Znth j_pre (Znth i_pre ed_l 0)
-    (replace_Znth i_pre (Znth j_pre ed_l 0) ed_l))
-    (interval_swap ps i_pre j_pre).
+  Exists (replace_Znth j (Znth i st_l 0)
+    (replace_Znth i (Znth j st_l 0) st_l))
+    (replace_Znth j (Znth i ed_l 0)
+    (replace_Znth i (Znth j ed_l 0) ed_l))
+    (interval_swap ps i j).
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial.
@@ -27,9 +27,9 @@ Qed.
 Lemma proof_of_partition_intervals_entail_wit_1 : partition_intervals_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st_l).
+  prop_apply (IntArray.full_Zlength st intervalsSize st_l).
   Intros_p Hstlen.
-  Exists st_l ps ed_l.
+  Exists st_l ed_l ps.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try lia; try reflexivity; try assumption.
@@ -39,26 +39,26 @@ Qed.
 Lemma proof_of_partition_intervals_entail_wit_2_1 : partition_intervals_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1_3).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1_2).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    st1_2 ed1_2 ps1_2 PreH12) as [_ [Hlen_old Hfields_old]].
+    st1 ed1 ps1 PreH12) as [_ [Hlen_old Hfields_old]].
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    st1_3 ed1_3 ps1_3 PreH1) as [_ [Hlen_new Hfields_new]].
-  assert (Hsame_len : Zlength ps1_3 = Zlength ps1_2).
+    st1_2 ed1_2 ps1_2 PreH1) as [_ [Hlen_new Hfields_new]].
+  assert (Hsame_len : Zlength ps1_2 = Zlength ps1).
   { rewrite PreH2. apply interval_swap_length__partition_lomuto. }
-  assert (Hswap_perm : IntervalPermutation ps1_2 ps1_3).
+  assert (Hswap_perm : IntervalPermutation ps1 ps1_2).
   { rewrite PreH2. apply interval_swap_permutation__swap_records; lia. }
-  assert (Hguard : interval_end (Znth j ps1_2 default_interval) <= pivot_end).
+  assert (Hguard : interval_end (Znth j ps1 default_interval) <= pivot_end).
   { rewrite (proj2 (Hfields_old j ltac:(lia))). exact PreH3. }
-  assert (Hnext : LomutoScanState ps ps1_3 low_pre high_pre
+  assert (Hnext : LomutoScanState ps ps1_2 low high
     (i + 1) (j + 1) pivot_end).
   { eapply lomuto_scan_accept__partition_lomuto; eauto; lia. }
-  assert (Hpivot : pivot_end = Znth high_pre ed1_3 0).
+  assert (Hpivot : pivot_end = Znth high ed1_2 0).
   { pose proof Hnext as [_ [_ [Hlogical _]]].
-    rewrite (proj2 (Hfields_new high_pre ltac:(lia))) in Hlogical.
+    rewrite (proj2 (Hfields_new high ltac:(lia))) in Hlogical.
     symmetry. exact Hlogical. }
-  Exists st1_3 ps1_3 ed1_3.
+  Exists st1_2 ed1_2 ps1_2.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -67,15 +67,15 @@ Qed.
 Lemma proof_of_partition_intervals_entail_wit_2_2 : partition_intervals_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1_2).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    st1_2 ed1_2 ps1_2 PreH10) as [_ [Hlen Hfields]].
-  assert (Hguard : pivot_end < interval_end (Znth j ps1_2 default_interval)).
+    st1 ed1 ps1 PreH10) as [_ [Hlen Hfields]].
+  assert (Hguard : pivot_end < interval_end (Znth j ps1 default_interval)).
   { rewrite (proj2 (Hfields j ltac:(lia))). lia. }
-  assert (Hnext : LomutoScanState ps ps1_2 low_pre high_pre i (j + 1) pivot_end).
+  assert (Hnext : LomutoScanState ps ps1 low high i (j + 1) pivot_end).
   { eapply lomuto_scan_skip__partition_lomuto; eauto. }
-  Exists st1_2 ps1_2 ed1_2.
+  Exists st1 ed1 ps1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
@@ -84,22 +84,22 @@ Qed.
 Lemma proof_of_partition_intervals_return_wit_1 : partition_intervals_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1_3).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1_2).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    st1_2 ed1_2 ps1_2 PreH11) as [_ [Hlen_old _]].
+    st1 ed1 ps1 PreH11) as [_ [Hlen_old _]].
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    st1_3 ed1_3 ps1_3 PreH1) as [_ [Hlen_new _]].
-  assert (Hsame_len : Zlength ps1_3 = Zlength ps1_2).
+    st1_2 ed1_2 ps1_2 PreH1) as [_ [Hlen_new _]].
+  assert (Hsame_len : Zlength ps1_2 = Zlength ps1).
   { rewrite PreH2. apply interval_swap_length__partition_lomuto. }
-  assert (Hswap_perm : IntervalPermutation ps1_2 ps1_3).
+  assert (Hswap_perm : IntervalPermutation ps1 ps1_2).
   { rewrite PreH2. apply interval_swap_permutation__swap_records; lia. }
-  assert (Hfinish : IntervalPermutation ps ps1_3 /\
-    IntervalSameOutsideRange ps ps1_3 low_pre high_pre /\
-    IntervalPartitionedAt ps1_3 low_pre high_pre (i + 1)).
+  assert (Hfinish : IntervalPermutation ps ps1_2 /\
+    IntervalSameOutsideRange ps ps1_2 low high /\
+    IntervalPartitionedAt ps1_2 low high (i + 1)).
   { eapply lomuto_scan_finish__partition_lomuto; eauto; lia. }
   destruct Hfinish as [Hperm [Houtside Hpartition]].
-  Exists st1_3 ed1_3 ps1_3.
+  Exists st1_2 ed1_2 ps1_2.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; assumption.
@@ -108,17 +108,17 @@ Qed.
 Lemma proof_of_quicksort_intervals_range_entail_wit_1_1 : quicksort_intervals_range_entail_wit_1_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto || auto).
-  prop_apply (IntArray.full_length st_pre intervalsSize_pre st1_2).
+  prop_apply (IntArray.full_length st intervalsSize st1_2).
   Intros_p Hst1_2_len.
   pose proof (proj1 PreH9) as Hpivot_range.
-  assert (Hps1_2_len : Zlength ps1_2 = intervalsSize_pre).
+  assert (Hps1_2_len : Zlength ps1_2 = intervalsSize).
   {
     apply pair_intervals_indexed in PreH1.
     destruct PreH1 as [_ [Hps_st _]].
     rewrite Hps_st, Zlength_correct.
     exact Hst1_2_len.
   }
-  assert (Hps1_len : Zlength ps1 = intervalsSize_pre).
+  assert (Hps1_len : Zlength ps1 = intervalsSize).
   {
     pose proof PreH3 as Hsame_left.
     destruct Hsame_left as [Hperm_len _].
@@ -132,7 +132,7 @@ Proof.
     - exact PreH2.
   }
   assert (Houtside :
-    IntervalSameOutsideRange ps ps1_2 left_pre right_pre).
+    IntervalSameOutsideRange ps ps1_2 left right).
   {
     eapply outside_range_compose_nested__quicksort_left.
     - exact PreH8.
@@ -140,7 +140,7 @@ Proof.
     - lia.
   }
   assert (Hpartition :
-    IntervalPartitionedAt ps1_2 left_pre right_pre retval).
+    IntervalPartitionedAt ps1_2 left right retval).
   {
     eapply partition_preserved_by_left_sort__quicksort_left.
     - exact PreH2.
@@ -161,9 +161,9 @@ Lemma proof_of_quicksort_intervals_range_entail_wit_1_2 : quicksort_intervals_ra
 Proof.
   LLM_pre_process ltac:(lia || int_auto || auto).
   pose proof (proj1 PreH5) as Hpivot_range.
-  assert (Hretval : retval = left_pre) by lia.
+  assert (Hretval : retval = left) by lia.
   assert (Hsorted :
-    IntervalsEndSortedRange ps1 left_pre (retval - 1)).
+    IntervalsEndSortedRange ps1 left (retval - 1)).
   {
     apply sorted_range_empty__quicksort_left.
     lia.
@@ -179,23 +179,23 @@ Qed.
 Lemma proof_of_quicksort_intervals_range_return_wit_1 : quicksort_intervals_range_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto || auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1_2).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1).
   Intros_p Hstlen.
-  assert (Hps1len : Zlength ps1_2 = intervalsSize_pre).
+  assert (Hps1len : Zlength ps1 = intervalsSize).
   {
     pose proof PreH1 as Hpair.
     apply pair_intervals_indexed in Hpair.
     destruct Hpair as [_ [Hpsst _]].
     lia.
   }
-  assert (Hcurrentlen : Zlength current_ps = intervalsSize_pre).
+  assert (Hcurrentlen : Zlength current_ps = intervalsSize).
   {
     pose proof PreH3 as Hsamecopy.
     destruct Hsamecopy as [Hlen _].
     lia.
   }
   assert (Hpartition :
-      IntervalPartitionedAt ps1_2 left_pre right_pre pivot).
+      IntervalPartitionedAt ps1 left right pivot).
   {
     eapply right_sort_preserves_left_partition__quicksort_finish.
     - exact PreH2.
@@ -206,7 +206,7 @@ Proof.
     - exact PreH15.
   }
   assert (Hleftsorted :
-      IntervalsEndSortedRange ps1_2 left_pre (pivot - 1)).
+      IntervalsEndSortedRange ps1 left (pivot - 1)).
   {
     eapply sorted_range_preserved_on_left__quicksort_finish.
     - exact PreH3.
@@ -215,20 +215,20 @@ Proof.
     - lia.
     - exact PreH16.
   }
-  assert (Hsorted : IntervalsEndSortedRange ps1_2 left_pre right_pre).
+  assert (Hsorted : IntervalsEndSortedRange ps1 left right).
   {
     eapply partition_merge_sorted_ranges__quicksort_finish.
     - exact Hpartition.
     - exact Hleftsorted.
     - exact PreH4.
   }
-  assert (Hperm : IntervalPermutation ps ps1_2).
+  assert (Hperm : IntervalPermutation ps ps1).
   {
     unfold IntervalPermutation in *.
     eapply Permutation_trans; eauto.
   }
   assert (Houtside :
-      IntervalSameOutsideRange ps ps1_2 left_pre right_pre).
+      IntervalSameOutsideRange ps ps1 left right).
   {
     eapply outside_range_compose_nested__quicksort_finish
       with (middle := current_ps) (inner_left := pivot + 1).
@@ -236,7 +236,7 @@ Proof.
     - exact PreH14.
     - exact PreH3.
   }
-  Exists st1_2; Exists ed1_2; Exists ps1_2.
+  Exists st1; Exists ed1; Exists ps1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -249,15 +249,15 @@ Qed.
 Lemma proof_of_quicksort_intervals_range_return_wit_2 : quicksort_intervals_range_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto || auto).
-  assert (Hpivot : pivot = right_pre) by lia.
+  assert (Hpivot : pivot = right) by lia.
   assert (Hrightsorted :
-      IntervalsEndSortedRange current_ps (pivot + 1) right_pre).
+      IntervalsEndSortedRange current_ps (pivot + 1) right).
   {
     apply sorted_range_trivial__quicksort_finish.
     lia.
   }
   assert (Hsorted :
-      IntervalsEndSortedRange current_ps left_pre right_pre).
+      IntervalsEndSortedRange current_ps left right).
   {
     eapply partition_merge_sorted_ranges__quicksort_finish.
     - exact PreH11.
@@ -277,9 +277,9 @@ Qed.
 Lemma proof_of_quicksort_intervals_range_return_wit_3 : quicksort_intervals_range_return_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto || auto).
-  assert (Houtside : IntervalSameOutsideRange ps ps left_pre right_pre).
+  assert (Houtside : IntervalSameOutsideRange ps ps left right).
   { apply same_outside_refl__quicksort_finish. }
-  assert (Hsorted : IntervalsEndSortedRange ps left_pre right_pre).
+  assert (Hsorted : IntervalsEndSortedRange ps left right).
   { apply sorted_range_trivial__quicksort_finish. exact PreH1. }
   Exists st_l; Exists ed_l; Exists ps.
   split_pure_spatial.
@@ -307,22 +307,22 @@ Qed.
 Lemma proof_of_quicksort_intervals_return_wit_1 : quicksort_intervals_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto || auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1_2).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1).
   Intros_p Hstlen.
-  assert (Hpslen : Zlength ps1_2 = intervalsSize_pre).
+  assert (Hpslen : Zlength ps1 = intervalsSize).
   {
     pose proof PreH1 as Hpair.
     apply pair_intervals_indexed in Hpair.
     destruct Hpair as [_ [Hpsst _]].
     lia.
   }
-  assert (Hsorted : IntervalsEndSorted ps1_2).
+  assert (Hsorted : IntervalsEndSorted ps1).
   {
     eapply sorted_full_range__quicksort_finish.
     - exact Hpslen.
     - exact PreH4.
   }
-  Exists st1_2; Exists ed1_2; Exists ps1_2.
+  Exists st1; Exists ed1; Exists ps1.
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -334,7 +334,7 @@ Qed.
 Lemma proof_of_eraseOverlapIntervals_entail_wit_1 : eraseOverlapIntervals_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
     st1 ed1 ps1 PreH2) as [_ [Hpslen Hfields]].
@@ -357,19 +357,19 @@ Qed.
 Lemma proof_of_eraseOverlapIntervals_entail_wit_2_1 : eraseOverlapIntervals_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre sorted_st_2).
+  prop_apply (IntArray.full_Zlength st intervalsSize sorted_st).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    sorted_st_2 sorted_ed_2 sorted_ps_2 PreH7) as [_ [Hpslen Hfields]].
-  assert (Hi : 0 <= i < Zlength sorted_ps_2) by lia.
+    sorted_st sorted_ed sorted_ps PreH7) as [_ [Hpslen Hfields]].
+  assert (Hi : 0 <= i < Zlength sorted_ps) by lia.
   pose proof (Hfields i ltac:(lia)) as [Hstart Hend].
   assert (Hbounds : Forall (fun p => -10000 <= interval_start p /\
-    interval_start p < interval_end p /\ interval_end p <= 10000) sorted_ps_2).
+    interval_start p < interval_end p /\ interval_end p <= 10000) sorted_ps).
   { apply (proj1 (pair_intervals_bounds_iff
-      sorted_st_2 sorted_ed_2 sorted_ps_2 PreH7)). repeat split; assumption. }
-  pose proof (greedy_prefix_accept__greedy_prefix sorted_ps_2 i kept last_end
+      sorted_st sorted_ed sorted_ps PreH7)). repeat split; assumption. }
+  pose proof (greedy_prefix_accept__greedy_prefix sorted_ps i kept last_end
     Hi Hbounds PreH13 ltac:(lia)) as Hnext.
-  Exists sorted_st_2 sorted_ed_2 sorted_ps_2.
+  Exists sorted_st sorted_ed sorted_ps.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -379,19 +379,19 @@ Qed.
 Lemma proof_of_eraseOverlapIntervals_entail_wit_2_2 : eraseOverlapIntervals_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre sorted_st_2).
+  prop_apply (IntArray.full_Zlength st intervalsSize sorted_st).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    sorted_st_2 sorted_ed_2 sorted_ps_2 PreH7) as [_ [Hpslen Hfields]].
-  assert (Hi : 0 <= i < Zlength sorted_ps_2) by lia.
+    sorted_st sorted_ed sorted_ps PreH7) as [_ [Hpslen Hfields]].
+  assert (Hi : 0 <= i < Zlength sorted_ps) by lia.
   pose proof (Hfields i ltac:(lia)) as [Hstart Hend].
   assert (Hbounds : Forall (fun p => -10000 <= interval_start p /\
-    interval_start p < interval_end p /\ interval_end p <= 10000) sorted_ps_2).
+    interval_start p < interval_end p /\ interval_end p <= 10000) sorted_ps).
   { apply (proj1 (pair_intervals_bounds_iff
-      sorted_st_2 sorted_ed_2 sorted_ps_2 PreH7)). repeat split; assumption. }
-  pose proof (greedy_prefix_skip__greedy_prefix sorted_ps_2 i kept last_end
+      sorted_st sorted_ed sorted_ps PreH7)). repeat split; assumption. }
+  pose proof (greedy_prefix_skip__greedy_prefix sorted_ps i kept last_end
     Hi Hbounds PreH12 PreH13 ltac:(lia)) as Hnext.
-  Exists sorted_st_2 sorted_ed_2 sorted_ps_2.
+  Exists sorted_st sorted_ed sorted_ps.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; lia.
@@ -404,7 +404,7 @@ Proof. Abort.
 Lemma proof_of_eraseOverlapIntervals_return_wit_1 : eraseOverlapIntervals_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre sorted_st).
+  prop_apply (IntArray.full_Zlength st intervalsSize sorted_st).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
     sorted_st sorted_ed sorted_ps PreH6) as [_ [Hpslen _]].
@@ -414,10 +414,10 @@ Proof.
   { replace (Zlength ps) with i by lia. exact PreH12. }
   pose proof (greedy_prefix_yields_minimum_removals__optimum_returns
     ps sorted_ps kept last_end Hinputlen PreH10 Hfull) as Hminimum.
-  Exists sorted_ed sorted_st.
+  Exists sorted_st sorted_ed.
   split_pure_spatial.
   - repeat cancel.
-  - dump_pre_spatial. replace intervalsSize_pre with (Zlength ps) by lia.
+  - dump_pre_spatial. replace intervalsSize with (Zlength ps) by lia.
     exact Hminimum.
 Qed.
 
@@ -428,12 +428,12 @@ Proof. Abort.
 Lemma proof_of_eraseOverlapIntervals_return_wit_2 : eraseOverlapIntervals_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (IntArray.full_Zlength st_pre intervalsSize_pre st1_2).
+  prop_apply (IntArray.full_Zlength st intervalsSize st1).
   Intros_p Hstlen.
   pose proof (pair_intervals_lengths_and_fields__partition_lomuto
-    st1_2 ed1_2 ps1 PreH2) as [_ [Hpslen _]].
+    st1 ed1 ps1 PreH2) as [_ [Hpslen _]].
   pose proof (Permutation_length PreH3) as Hpermlen.
-  Exists ed1_2 st1_2.
+  Exists st1 ed1.
   split_pure_spatial.
   - repeat cancel.
   - dump_pre_spatial. apply minimum_removals_empty__optimum_returns.

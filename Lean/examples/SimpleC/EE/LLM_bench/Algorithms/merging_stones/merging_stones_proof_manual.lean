@@ -10,8 +10,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open merging_stones_goal merging_stones_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev array2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
 private theorem merge_cell (addr n row col value : Int) (table : List (List Int)) (d : List Int)
     (hr : 0 ≤ row ∧ row < n) (hc : 0 ≤ col ∧ col < n) :
     (((addr+(row*n+col)*sizeof(INT)) # Int |-> value) **
@@ -89,8 +89,7 @@ private theorem scratch_flat_to_rows_rec (k : Nat) (x lo m : Int) (l : List Int)
     simp only [store_array_rec, Zlength_cons]
     change _ |-- _ && (intArray.full (x+lo*m*sizeof(INT)) m (sublist 0 m l) ** _)
     split_pure_spatial
-    · cancel
-      exact naive_C_Rules.toContext.derivable1_refl _
+    · cancel <;> exact naive_C_Rules.toContext.derivable1_refl _
     · dump_pre_spatial
       refine ⟨by omega, ?_⟩
       have hrows := hr.2
@@ -235,14 +234,10 @@ theorem proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3 := by
   · change _ |-- ((intArray.seg (&("prefix")) 0 1 [0] **
       intArray.undef_seg (&("prefix")) 1 (n+1)) ** array2.full (&("dp")) n n rows) **
       intArray.undef_seg (&("prefix")) (n+1) 9
-    have hstore : DerivedPredSig.store_4byte SacContext.endian SacContext.rules (&("prefix")) 0 |--
+    have hstore : store_bytes_Z SacContext.endian SacContext.rules (&("prefix")) 4 0 |--
         ((&("prefix")) # Int |-> (0 : Int)) := by
-      change _ |-- “ (DerivedPredSig.isvalidptr_int SacContext.arch (&("prefix")) ∧
-        0 ≤ Int.max_signed ∧ 0 ≥ Int.min_signed) ” && _
-      split_pure_spatial
-      · exact naive_C_Rules.toContext.derivable1_refl _
-      · dump_pre_spatial
-        assumption
+      intro state hbytes
+      exact ⟨by assumption, hbytes⟩
     have hseg : ((&("prefix")) # Int |-> (0 : Int)) |-- intArray.seg (&("prefix")) 0 1 [0] := by
       have hs := intArray.seg_single (&("prefix")) 0 (0 : Int)
       change (((&("prefix"))+0*sizeof(INT)) # Int |-> (0 : Int)) |--
@@ -262,7 +257,7 @@ theorem proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3 := by
 theorem proof_of_mergingStones_entail_wit_4 : mergingStones_entail_wit_4 := by
   unfold mergingStones_entail_wit_4
   left
-  intro stones stones_addr n pre i table hi hn hnmax hb hu hrows hi0 hin hp
+  intro stones stones_addr n pre table i hi hn hnmax hb hu hrows hi0 hin hp
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   prop_apply (intArray.seg_Zlength (&("prefix")) 0 (i+1+1)
@@ -280,7 +275,7 @@ theorem proof_of_mergingStones_entail_wit_4 : mergingStones_entail_wit_4 := by
 theorem proof_of_mergingStones_entail_wit_5 : mergingStones_entail_wit_5 := by
   unfold mergingStones_entail_wit_5
   right
-  intro stones n pre i table hi hn hnmax hb hu hrows hi0 hin hp
+  intro stones n pre table i hi hn hnmax hb hu hrows hi0 hin hp
   have he : i = n := by omega
   have hdone : StonePrefixDone stones pre n := by simpa only [he] using hp
   have hzero : StoneZeroRows table 0 := by
@@ -293,7 +288,7 @@ theorem proof_of_mergingStones_entail_wit_5 : mergingStones_entail_wit_5 := by
 theorem proof_of_mergingStones_entail_wit_6 : mergingStones_entail_wit_6 := by
   unfold mergingStones_entail_wit_6
   right
-  intro stones n row pre table hr hn hnmax hb hu hrows hp hr0 hrn hz
+  intro stones n pre table row hr hn hnmax hb hu hrows hp hr0 hrn hz
   split_pure_spatial
   · cancel
   · dump_pre_spatial
@@ -367,7 +362,7 @@ private theorem prefix_interval_bounds (stones pre : List Int) (n lo hi : Int)
 theorem proof_of_mergingStones_entail_wit_7 : mergingStones_entail_wit_7 := by
   unfold mergingStones_entail_wit_7
   left
-  intro stones stones_addr n col row pre table d hc hn hnmax hb hu hmap hp hr0 hrn hc0 hcn hz
+  intro stones stones_addr n pre table row col d hc hn hnmax hb hu hmap hp hr0 hrn hc0 hcn hz
   prop_apply (array2.missing_i_Zlength (&("dp")) row 0 n n table)
   Intros_p htable
   simp only [Int.sub_zero] at htable
@@ -386,7 +381,7 @@ theorem proof_of_mergingStones_entail_wit_7 : mergingStones_entail_wit_7 := by
 theorem proof_of_mergingStones_entail_wit_8 : mergingStones_entail_wit_8 := by
   unfold mergingStones_entail_wit_8
   left
-  intro stones stones_addr n col row pre table hc hn hnmax hb hu hmap hp hr0 hrn hc0 hcn hz
+  intro stones stones_addr n pre table row col hc hn hnmax hb hu hmap hp hr0 hrn hc0 hcn hz
   prop_apply (array2.full_Zlength (&("dp")) n n table)
   Intros_p htable
   have hs := stone_shape table n htable hmap
@@ -408,7 +403,7 @@ theorem proof_of_mergingStones_entail_wit_8 : mergingStones_entail_wit_8 := by
 theorem proof_of_mergingStones_entail_wit_9 : mergingStones_entail_wit_9 := by
   unfold mergingStones_entail_wit_9
   left
-  intro stones stones_addr n row pre table hr hn hnmax hb hu hmap hp hr0 hrn hz
+  intro stones stones_addr n pre table row hr hn hnmax hb hu hmap hp hr0 hrn hz
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   prop_apply (array2.full_Zlength (&("dp")) n n table)
@@ -427,7 +422,7 @@ theorem proof_of_mergingStones_entail_wit_9 : mergingStones_entail_wit_9 := by
 theorem proof_of_mergingStones_entail_wit_10 : mergingStones_entail_wit_10 := by
   unfold mergingStones_entail_wit_10
   right
-  intro stones n len pre table hl hn hnmax hb hu hmap hp hl0 hln hd
+  intro stones n pre table len hl hn hnmax hb hu hmap hp hl0 hln hd
   split_pure_spatial
   · cancel
   · dump_pre_spatial
@@ -438,7 +433,7 @@ theorem proof_of_mergingStones_entail_wit_10 : mergingStones_entail_wit_10 := by
 theorem proof_of_mergingStones_entail_wit_11 : mergingStones_entail_wit_11 := by
   unfold mergingStones_entail_wit_11
   left
-  intro stones stones_addr n left len pre table hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
+  intro stones stones_addr n pre table len left hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   have hm := stone_mass stones n hstones hb hu
@@ -474,7 +469,7 @@ private theorem split_progress_current (stones : List Int) (table : List (List I
 theorem proof_of_mergingStones_entail_wit_12 : mergingStones_entail_wit_12 := by
   unfold mergingStones_entail_wit_12
   right
-  intro stones n best interval_sum split right left len pre table d hmax hmin hk hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress
+  intro stones n pre table len left right split interval_sum best d hmax hmin hk hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress
   Exists table
   sep_apply (restore_cell (&("dp")) n left split table d ⟨hl, by omega⟩ ⟨by omega, by omega⟩)
   split_pure_spatial
@@ -536,7 +531,7 @@ theorem proof_of_mergingStones_entail_wit_13_2 : mergingStones_entail_wit_13_2 :
 theorem proof_of_mergingStones_entail_wit_15 : mergingStones_entail_wit_15 := by
   unfold mergingStones_entail_wit_15
   right
-  intro stones n left len pre table hleft hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
+  intro stones n pre table len left hleft hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
   split_pure_spatial
   · cancel
   · dump_pre_spatial
@@ -550,7 +545,7 @@ theorem proof_of_mergingStones_entail_wit_15 : mergingStones_entail_wit_15 := by
 theorem proof_of_mergingStones_entail_wit_14 : mergingStones_entail_wit_14 := by
   unfold mergingStones_entail_wit_14
   left
-  intro stones stones_addr n best interval_sum split right left len pre table d hk hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress
+  intro stones stones_addr n pre table len left right split interval_sum best d hk hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   prop_apply (array2.missing_i_Zlength (&("dp")) left 0 n n table)
@@ -584,7 +579,7 @@ theorem proof_of_mergingStones_entail_wit_14 : mergingStones_entail_wit_14 := by
 theorem proof_of_mergingStones_entail_wit_16 : mergingStones_entail_wit_16 := by
   unfold mergingStones_entail_wit_16
   left
-  intro stones stones_addr n len pre table d hlen hn hnmax hb hu hmap hp hlen0 hln hdone
+  intro stones stones_addr n pre table len d hlen hn hnmax hb hu hmap hp hlen0 hln hdone
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   prop_apply (array2.missing_i_Zlength (&("dp")) 0 0 n n table)
@@ -612,7 +607,7 @@ theorem proof_of_mergingStones_entail_wit_16 : mergingStones_entail_wit_16 := by
 theorem proof_of_mergingStones_safety_wit_10 : mergingStones_safety_wit_10 := by
   unfold mergingStones_safety_wit_10
   left
-  intro stones stones_addr n pre i table hi hn hnmax hb hu hmap hi0 hin hp
+  intro stones stones_addr n pre table i hi hn hnmax hb hu hmap hi0 hin hp
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   have hm := stone_mass stones n hstones hb hu
@@ -624,7 +619,7 @@ theorem proof_of_mergingStones_safety_wit_10 : mergingStones_safety_wit_10 := by
 theorem proof_of_mergingStones_safety_wit_25 : mergingStones_safety_wit_25 := by
   unfold mergingStones_safety_wit_25
   left
-  intro stones stones_addr n left len pre table hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
+  intro stones stones_addr n pre table len left hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
   prop_apply (intArray.full_Zlength stones_addr n stones)
   Intros_p hstones
   have hm := stone_mass stones n hstones hb hu

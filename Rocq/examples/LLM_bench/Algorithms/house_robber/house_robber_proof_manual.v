@@ -8,7 +8,7 @@ Local Open Scope sac.
 Lemma proof_of_rob_safety_wit_4 : rob_safety_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hrange : forall k, 0 <= k < n_pre ->
+  assert (Hrange : forall k, 0 <= k < n ->
       0 <= Znth k l 0 <= 10000).
   { rewrite (Forall_Znth _ 0 _) in PreH4.
     rewrite (Forall_Znth _ 0 _) in PreH5.
@@ -16,12 +16,12 @@ Proof.
     specialize (PreH4 k ltac:(lia)).
     specialize (PreH5 k ltac:(lia)).
     lia. }
-  pose proof (house_robber_take_value_bound l n_pre i prev2 prev1
+  pose proof (house_robber_take_value_bound l n i prev2 prev1
     PreH3 PreH2 Hrange PreH6 PreH1 PreH8) as Hupper.
   assert (Hprev2 : 0 <= prev2).
   { destruct PreH8 as [_ [[Hi0 Hp0] | [Hi Hopt]]].
     - lia.
-    - pose proof (rob_prefix_opt_bound_by_len l (i - 1) prev2 n_pre
+    - pose proof (rob_prefix_opt_bound_by_len l (i - 1) prev2 n
         ltac:(lia) Hrange Hopt) as [Hnonneg _].
       exact Hnonneg. }
   pose proof (Hrange i ltac:(lia)) as [Hcurrent _].
@@ -48,7 +48,7 @@ Proof.
   - cancel.
   - split_pures.
     all: dump_pre_spatial; auto; try lia.
-    apply house_robber_dp_step_take with (n := n_pre); auto; lia.
+    apply house_robber_dp_step_take with (n := n); auto; lia.
 Qed.
 
 Lemma proof_of_rob_entail_wit_2_2 : rob_entail_wit_2_2.

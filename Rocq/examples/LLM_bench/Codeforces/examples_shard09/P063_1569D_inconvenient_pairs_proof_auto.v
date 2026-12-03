@@ -461,9 +461,6 @@ Proof. Admitted.
 Lemma proof_of_count_pairs_safety_wit_34 : count_pairs_safety_wit_34.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_partial_solve_wit_1_pure : count_pairs_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_count_pairs_partial_solve_wit_1 : count_pairs_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -507,6 +504,15 @@ Lemma proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_3_3 : solver_entail_wit_3_3.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

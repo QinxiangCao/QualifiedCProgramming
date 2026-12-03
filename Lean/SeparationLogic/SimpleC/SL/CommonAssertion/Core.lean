@@ -1,5 +1,6 @@
 import AUXLib.IntAuto
 import AUXLib.ListLib
+import ListLib.Base.Positional
 import SimpleC.SL.CNotation
 import SimpleC.SL.IntLib
 import SimpleC.SL.Mem
@@ -75,8 +76,102 @@ abbrev coq_prop (CRules : SeparationLogicSig) := CRules.toContext.coq_prop
 abbrev truep (CRules : SeparationLogicSig) := CRules.toContext.truep
 abbrev derivable1 (CRules : SeparationLogicSig) := CRules.toContext.derivable1
 abbrev logic_equiv (CRules : SeparationLogicSig) := CRules.toContext.logic_equiv
+abbrev iter_sepcon (CRules : SeparationLogicSig) := CRules.toContext.iter_sepcon
+
+private theorem equiv_eq (CRules : SeparationLogicSig) {P Q : CRules.expr}
+    (h : CRules.logic_equiv P Q) : P = Q :=
+  funext fun m => propext ⟨h.1 m, h.2 m⟩
+
+private theorem sep_swap (CRules : SeparationLogicSig) (P Q R : CRules.expr) :
+    CRules.sepcon P (CRules.sepcon Q R) = CRules.sepcon Q (CRules.sepcon P R) := by
+  have assoc (P Q R : CRules.expr) :
+      CRules.sepcon P (CRules.sepcon Q R) = CRules.sepcon (CRules.sepcon P Q) R :=
+    equiv_eq CRules (CRules.toContext.logic_equiv_sepcon_assoc P Q R)
+  have comm (P Q : CRules.expr) : CRules.sepcon P Q = CRules.sepcon Q P :=
+    equiv_eq CRules (CRules.toContext.logic_equiv_sepcon_comm P Q)
+  rw [assoc P Q R, comm P Q, ← assoc Q P R]
+
+theorem iter_sepcon_remove_nth (CRules : SeparationLogicSig) (n : Nat)
+    (l : List CRules.expr) (d : CRules.expr) (h : n < l.length) :
+    CRules.logic_equiv (CRules.iter_sepcon l)
+      (CRules.sepcon (AUXLib.nth n l d) (CRules.iter_sepcon (ListLib.remove_nth n l))) := by
+  have cons (P : CRules.expr) (l : List CRules.expr) :
+      CRules.iter_sepcon (P :: l) = CRules.sepcon P (CRules.iter_sepcon l) :=
+    equiv_eq CRules (CRules.toContext.logic_equiv_iter_sepcon_cons P l)
+  suffices he : CRules.iter_sepcon l =
+      CRules.sepcon (AUXLib.nth n l d) (CRules.iter_sepcon (ListLib.remove_nth n l)) by
+    rw [he]; exact ⟨fun _ h => h, fun _ h => h⟩
+  induction l generalizing n with
+  | nil => simp at h
+  | cons a l ih =>
+    cases n with
+    | zero => exact cons a l
+    | succ n =>
+      have hi := ih n (by simp only [List.length_cons] at h; omega)
+      simp only [AUXLib.nth, List.getD_cons_succ, ListLib.remove_nth]
+      rw [cons, hi, cons, sep_swap]
+
+theorem iter_sepcon_replace_nth (CRules : SeparationLogicSig) (n : Nat)
+    (l : List CRules.expr) (v : CRules.expr) (h : n < l.length) :
+    CRules.logic_equiv (CRules.iter_sepcon (AUXLib.replace_nth n l v))
+      (CRules.sepcon v (CRules.iter_sepcon (ListLib.remove_nth n l))) := by
+  have cons (P : CRules.expr) (l : List CRules.expr) :
+      CRules.iter_sepcon (P :: l) = CRules.sepcon P (CRules.iter_sepcon l) :=
+    equiv_eq CRules (CRules.toContext.logic_equiv_iter_sepcon_cons P l)
+  suffices he : CRules.iter_sepcon (AUXLib.replace_nth n l v) =
+      CRules.sepcon v (CRules.iter_sepcon (ListLib.remove_nth n l)) by
+    rw [he]; exact ⟨fun _ h => h, fun _ h => h⟩
+  induction l generalizing n with
+  | nil => simp at h
+  | cons a l ih =>
+    cases n with
+    | zero => exact cons v l
+    | succ n =>
+      have hi := ih n (by simp only [List.length_cons] at h; omega)
+      simp only [AUXLib.replace_nth, ListLib.remove_nth]
+      rw [cons, hi, cons, sep_swap]
+
+theorem iter_sepcon_split_remove_nth (CRules : SeparationLogicSig) (n : Nat)
+    (l : List CRules.expr) (d : CRules.expr) (h : n < l.length) :
+    CRules.derivable1 (CRules.iter_sepcon l)
+      (CRules.sepcon (AUXLib.nth n l d) (CRules.iter_sepcon (ListLib.remove_nth n l))) :=
+  (CRules.iter_sepcon_remove_nth n l d h).1
+
+theorem iter_sepcon_merge_remove_nth (CRules : SeparationLogicSig) (n : Nat)
+    (l : List CRules.expr) (v : CRules.expr) (h : n < l.length) :
+    CRules.derivable1 (CRules.sepcon v (CRules.iter_sepcon (ListLib.remove_nth n l)))
+      (CRules.iter_sepcon (AUXLib.replace_nth n l v)) :=
+  (CRules.iter_sepcon_replace_nth n l v h).2
+
+theorem iter_sepcon_split_remove_Znth (CRules : SeparationLogicSig) (i : Int)
+    (l : List CRules.expr) (d : CRules.expr) (h : 0 ≤ i ∧ i < AUXLib.Zlength l) :
+    CRules.derivable1 (CRules.iter_sepcon l)
+      (CRules.sepcon (AUXLib.Znth i l d) (CRules.iter_sepcon (ListLib.remove_Znth i l))) := by
+  apply CRules.iter_sepcon_split_remove_nth
+  change 0 ≤ i ∧ i < (l.length : Int) at h
+  omega
+
+theorem iter_sepcon_merge_remove_Znth (CRules : SeparationLogicSig) (i : Int)
+    (l : List CRules.expr) (v : CRules.expr) (h : 0 ≤ i ∧ i < AUXLib.Zlength l) :
+    CRules.derivable1 (CRules.sepcon v (CRules.iter_sepcon (ListLib.remove_Znth i l)))
+      (CRules.iter_sepcon (AUXLib.replace_Znth i v l)) := by
+  apply CRules.iter_sepcon_merge_remove_nth
+  change 0 ≤ i ∧ i < (l.length : Int) at h
+  omega
 
 end SeparationLogicSig
+
+/-- The list-splitting module has no additional implementation assumptions. -/
+structure IterSepconLibSig (_CRules : SeparationLogicSig) : Type where
+
+namespace IterSepconLibSig
+abbrev iter_sepcon_remove_nth := SeparationLogicSig.iter_sepcon_remove_nth
+abbrev iter_sepcon_replace_nth := SeparationLogicSig.iter_sepcon_replace_nth
+abbrev iter_sepcon_split_remove_nth := SeparationLogicSig.iter_sepcon_split_remove_nth
+abbrev iter_sepcon_merge_remove_nth := SeparationLogicSig.iter_sepcon_merge_remove_nth
+abbrev iter_sepcon_split_remove_Znth := SeparationLogicSig.iter_sepcon_split_remove_Znth
+abbrev iter_sepcon_merge_remove_Znth := SeparationLogicSig.iter_sepcon_merge_remove_Znth
+end IterSepconLibSig
 
 def aligned_2 (x : Int) : Prop := x % 2 = 0
 

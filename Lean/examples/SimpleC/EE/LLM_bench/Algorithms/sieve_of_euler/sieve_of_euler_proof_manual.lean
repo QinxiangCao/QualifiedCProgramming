@@ -12,7 +12,8 @@ open sieve_of_euler_goal sieve_of_euler_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
@@ -58,7 +59,7 @@ theorem proof_of_get_prime_entail_wit_3 : get_prime_entail_wit_3 := by
 theorem proof_of_get_prime_entail_wit_4 : get_prime_entail_wit_4 := by
   unfold get_prime_entail_wit_4
   right
-  intro prime0 n_pre flag_l_2 i tot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro prime0 n_pre flag_l_2 tot i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   have old : Legacy.EulerInitPrefix n_pre i flag_l_2 := ⟨PreH8, PreH7⟩
   have hs := init_prefix_math _ _ _ (Legacy.EulerInitPrefix_step__core_invariants n_pre i flag_l_2 PreH1 PreH5 old)
   split_pure_spatial
@@ -72,7 +73,7 @@ theorem proof_of_get_prime_entail_wit_4 : get_prime_entail_wit_4 := by
 theorem proof_of_get_prime_entail_wit_5 : get_prime_entail_wit_5 := by
   unfold get_prime_entail_wit_5
   right
-  intro prime0 n_pre flag_l_2 i tot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro prime0 n_pre flag_l_2 tot i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   have old : Legacy.EulerInitPrefix n_pre i flag_l_2 := ⟨PreH8, PreH7⟩
   have hs := outer_state_math _ _ _ _ _
     (Legacy.EulerInitPrefix_finish_outer__core_invariants n_pre i flag_l_2 prime0 PreH1 PreH3 PreH9 old)
@@ -88,7 +89,7 @@ theorem proof_of_get_prime_entail_wit_5 : get_prime_entail_wit_5 := by
 theorem proof_of_get_prime_entail_wit_6_1 : get_prime_entail_wit_6_1 := by
   unfold get_prime_entail_wit_6_1
   right
-  intro n_pre flag_l_2 prime_l_2 tot i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro n_pre flag_l_2 prime_l_2 i tot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have old := (outer_state_facts n_pre i tot flag_l_2 prime_l_2).mpr
     ⟨PreH10, PreH11, ⟨PreH5, PreH6⟩, ⟨PreH7, PreH8⟩, PreH9⟩
   have hp := Legacy.EulerOuterState_self_inner_start__core_invariants n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 old
@@ -106,7 +107,7 @@ theorem proof_of_get_prime_entail_wit_6_1 : get_prime_entail_wit_6_1 := by
 theorem proof_of_get_prime_entail_wit_6_2 : get_prime_entail_wit_6_2 := by
   unfold get_prime_entail_wit_6_2
   right
-  intro n_pre flag_l_2 prime_l_2 tot i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro n_pre flag_l_2 prime_l_2 i tot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have old := (outer_state_facts n_pre i tot flag_l_2 prime_l_2).mpr
     ⟨PreH10, PreH11, ⟨PreH5, PreH6⟩, ⟨PreH7, PreH8⟩, PreH9⟩
   have hp := Legacy.EulerOuterState_nonself_inner_start__core_invariants n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 old
@@ -124,7 +125,7 @@ theorem proof_of_get_prime_entail_wit_6_2 : get_prime_entail_wit_6_2 := by
 theorem proof_of_get_prime_entail_wit_7 : get_prime_entail_wit_7 := by
   unfold get_prime_entail_wit_7
   right
-  intro n_pre flag_l_2 prime_l_2 j tot i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro n_pre flag_l_2 prime_l_2 i tot j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have old := (inner_state_facts n_pre i j tot flag_l_2 prime_l_2).mpr
     ⟨PreH14, PreH15, ⟨PreH5, PreH6⟩, ⟨PreH9, PreH10⟩, ⟨by omega, PreH8⟩, PreH16, PreH11⟩
   have hp := Legacy.EulerInnerState_mark_product__core_invariants n_pre i j tot flag_l_2 prime_l_2
@@ -201,7 +202,7 @@ theorem proof_of_get_prime_entail_wit_11_1 : get_prime_entail_wit_11_1 := by
 theorem proof_of_get_prime_entail_wit_12 : get_prime_entail_wit_12 := by
   unfold get_prime_entail_wit_12
   right
-  intro n_pre flag_l prime_l tot i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro n_pre flag_l prime_l i tot PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have hi : i = n_pre+1 := by omega
   have hprefix : PrimePrefixList n_pre tot prime_l := by
     have hp := PreH8.2

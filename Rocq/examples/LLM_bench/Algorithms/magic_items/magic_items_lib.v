@@ -958,3 +958,129 @@ Proof.
     pose proof (Hnonneg _ Hv). lia.
   - intros ->. exists 0. repeat split; auto.
 Qed.
+
+(* Knapsack recurrence over the exact profitable-selection specification. *)
+Definition magic_candidates c (a b : list Z) upto capital value :=
+  value = 10000001 \/ exists selected : Z -> Prop,
+    (forall i, 0 <= i < upto -> selected i -> 0 < Znth i b 0 - Znth i a 0 - c) /\
+    capital <= Sum.sum (fun i : Z => 0 <= i < upto /\ selected i) (fun i => Znth i a 0) /\
+    value = Sum.sum (fun i : Z => 0 <= i < upto /\ selected i) (fun i => Znth i b 0 - Znth i a 0 - c).
+Lemma magic_minimum_characterization c a b upto q loss :
+  MinimumSacrifice c a b upto q loss <->
+  magic_candidates c a b upto q loss /\
+  (forall v, magic_candidates c a b upto q v -> loss <= v).
+Proof.
+  unfold MinimumSacrifice, min_value_of_subset, min_object_of_subset, magic_candidates.
+  split.
+  - intros [v [[Hv Hmin] Heq]]; subst; auto.
+  - intros [Hv Hmin]; exists loss; auto.
+Qed.
+Lemma magic_selected_snoc upto (S : Z -> Prop) f :
+  0 <= upto ->
+  Sum.sum (fun j => 0 <= j < upto+1 /\ S j) f =
+  Sum.sum (fun j => 0 <= j < upto /\ S j) f +
+  (if Sum.prop_dec (S upto) then f upto else 0).
+Proof.
+  intros Hi. rewrite !magic_sum_selected__maximum_revenue.
+  rewrite (sum_Z_range_split 0 upto (upto+1)) by lia.
+  rewrite sum_Z_range_single. reflexivity.
+Qed.
+Lemma magic_selected_ext upto (S T : Z -> Prop) f :
+  (forall j, 0 <= j < upto -> (S j <-> T j)) ->
+  Sum.sum (fun j => 0 <= j < upto /\ S j) f =
+  Sum.sum (fun j => 0 <= j < upto /\ T j) f.
+Proof.
+  intros H. rewrite !magic_sum_selected__maximum_revenue.
+  apply sum_Z_range_ext; intros j Hj; specialize (H j Hj).
+  destruct (Sum.prop_dec (S j)), (Sum.prop_dec (T j)); tauto.
+Qed.
+Lemma magic_candidate_skip c a b i q v :
+  0 <= i -> magic_candidates c a b i q v -> magic_candidates c a b (i+1) q v.
+Proof.
+  intros Hi [Hv | [S [Hp [Hcap Hv]]]]; [left; exact Hv|].
+  right; exists (fun j => j < i /\ S j).
+  assert (Hsum : forall f : Z -> Z,
+    Sum.sum (fun j => 0 <= j < i+1 /\ (j<i /\ S j)) f =
+    Sum.sum (fun j => 0 <= j < i /\ S j) f).
+  { intros f. rewrite magic_selected_snoc by lia.
+    destruct (Sum.prop_dec (i<i /\ S i)); [lia|].
+    rewrite Z.add_0_r. apply magic_selected_ext. intros; tauto. }
+  split; [intros j Hj [Hji Hs]; apply Hp; auto; lia|].
+  rewrite !Hsum; auto.
+Qed.
+Lemma magic_candidate_take c a b i q r v :
+  0 <= i -> 0 < Znth i b 0 - Znth i a 0 - c -> q - Znth i a 0 <= r ->
+  magic_candidates c a b i r v -> v < 10000001 ->
+  magic_candidates c a b (i+1) q (v + (Znth i b 0 - Znth i a 0 - c)).
+Proof.
+  intros Hi Hd Hr [Hv | [S [Hp [Hcap Hv]]]] Hvlt; [lia|].
+  right; exists (fun j => j=i \/ S j).
+  assert (Hsum : forall f : Z -> Z,
+    Sum.sum (fun j => 0 <= j < i+1 /\ (j=i \/ S j)) f =
+    Sum.sum (fun j => 0 <= j < i /\ S j) f + f i).
+  { intros f. rewrite magic_selected_snoc by lia.
+    destruct (Sum.prop_dec (i=i \/ S i)); [|tauto].
+    f_equal; apply magic_selected_ext; intros; intuition lia. }
+  split.
+  - intros j Hj [->|Hs]; [exact Hd|].
+    destruct (Z.eq_dec j i); [subst; exact Hd|apply Hp; auto; lia].
+  - rewrite !Hsum; split; lia.
+Qed.
+Lemma magic_minimum_step c a b i q x y :
+  0 <= i -> 0 <= q ->
+  (forall j, 0 <= j < i -> 0 <= Znth j a 0) ->
+  0 < Znth i b 0 - Znth i a 0 - c ->
+  MinimumSacrifice c a b i q x ->
+  MinimumSacrifice c a b i (Z.max 0 (q - Znth i a 0)) y ->
+  MinimumSacrifice c a b (i+1) q (Z.min x (y + (Znth i b 0 - Znth i a 0 - c))).
+Proof.
+  intros Hi Hq Ha Hd Hx Hy.
+  apply magic_minimum_characterization in Hx, Hy.
+  destruct Hx as [Hx Hxmin], Hy as [Hy Hymin].
+  assert (Hxcap : x <= 10000001) by (apply Hxmin; left; reflexivity).
+  apply magic_minimum_characterization; split.
+  - destruct (Z_le_dec x (y + (Znth i b 0 - Znth i a 0 - c))).
+    + rewrite Z.min_l by lia. apply magic_candidate_skip; auto.
+    + rewrite Z.min_r by lia. apply magic_candidate_take with (r:=Z.max 0 (q-Znth i a 0)); auto; try lia.
+  - intros v [Hv | [S [Hp [Hcap Hv]]]].
+    + subst v; eapply Z.le_trans; [apply Z.le_min_l|exact Hxcap].
+    + rewrite magic_selected_snoc in Hcap, Hv by lia.
+      destruct (Sum.prop_dec (S i)) as [HSi|HSi].
+      * assert (Hyold : magic_candidates c a b i (Z.max 0 (q-Znth i a 0))
+          (Sum.sum (fun j => 0 <= j < i /\ S j) (fun j => Znth j b 0 - Znth j a 0 - c))).
+        { right; exists S; split.
+          - intros; apply Hp; auto; lia.
+          - split; [|reflexivity]. apply Z.max_lub; [|lia].
+            apply Sum.sum_nonneg; intros j [Hj _]; apply Ha; exact Hj. }
+        specialize (Hymin _ Hyold). pose proof (Z.le_min_r x (y+(Znth i b 0-Znth i a 0-c))); lia.
+      * assert (Hxold : magic_candidates c a b i q
+          (Sum.sum (fun j => 0 <= j < i /\ S j) (fun j => Znth j b 0 - Znth j a 0 - c))).
+        { right; exists S; split; [intros; apply Hp; auto; lia|]; split; [lia|reflexivity]. }
+        specialize (Hxmin _ Hxold). pose proof (Z.le_min_l x (y+(Znth i b 0-Znth i a 0-c))); lia.
+Qed.
+
+Lemma magic_minimum_nonprofit c a b i q loss :
+  0 <= i -> Znth i b 0 - Znth i a 0 - c <= 0 ->
+  MinimumSacrifice c a b i q loss -> MinimumSacrifice c a b (i+1) q loss.
+Proof.
+  intros Hi Hd Hmin. apply magic_minimum_characterization in Hmin.
+  destruct Hmin as [Hcand Hmin]. apply magic_minimum_characterization; split.
+  - apply magic_candidate_skip; auto.
+  - intros v [Hv | [S [Hp [Hcap Hv]]]]; apply Hmin; [left; exact Hv|].
+    assert (HSi : ~ S i) by (intro H; specialize (Hp i ltac:(lia) H); lia).
+    rewrite magic_selected_snoc in Hcap, Hv by lia.
+    destruct (Sum.prop_dec (S i)); [contradiction|].
+    right; exists S; split; [intros; apply Hp; auto; lia|]; split; lia.
+Qed.
+
+Lemma magic_nth_update_other {A : Type} (xs : list A) i j value default :
+  (i <> j)%nat -> nth j (replace_nth i xs value) default = nth j xs default.
+Proof.
+  revert i j; induction xs as [|x xs IH]; intros [|i] [|j] Hne; simpl; auto; try lia.
+Qed.
+Lemma magic_Znth_update_other {A : Type} (xs : list A) i j value default :
+  0 <= i -> 0 <= j -> i <> j ->
+  Znth j (replace_Znth i value xs) default = Znth j xs default.
+Proof.
+  intros; unfold Znth, replace_Znth; apply magic_nth_update_other; lia.
+Qed.

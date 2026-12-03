@@ -3252,3 +3252,108 @@ Qed.
 End Modern.
 
 Export Legacy Modern.
+
+
+Lemma stock_cell_bounded__sell_safety table days max_stock row stock (default_row : list Z) :
+  Legacy.StockTableShape table days max_stock ->
+  Forall (Forall (Z.le (-1000000000))) table ->
+  Forall (Forall (Z.ge 1000000000)) table ->
+  0 <= row < days + 1 -> 0 <= stock <= max_stock ->
+  -1000000000 <= Znth stock (Znth row table default_row) 0 <= 1000000000.
+Proof.
+  intros Hshape Hlo Hhi Hr Hs.
+  pose proof (proj2 (stock_bounds_explicit table days max_stock Hshape)
+    (conj Hlo Hhi)) as Hb.
+  destruct Hshape as [Hlen Hrows].
+  assert (Heq : Znth row table default_row = Znth row table nil) by (apply Znth_indep; lia).
+  rewrite Heq.
+  apply Hb; lia.
+Qed.
+Lemma stock_cell_bounded__buy_safety table days max_stock source index (default_row : list Z) :
+  Zlength table = days + 1 ->
+  Forall (eq (max_stock + 1)) (map StockRowLength table) ->
+  Forall (Forall (Z.le (-1000000000))) table ->
+  Forall (Forall (Z.ge 1000000000)) table ->
+  0 <= source < days + 1 ->
+  0 <= index <= max_stock ->
+  -1000000000 <= Znth index (Znth source table default_row) 0 <= 1000000000.
+Proof.
+  intros Hlen Hrows Hlo Hhi Hsource Hindex.
+  assert (Hshape : Legacy.StockTableShape table days max_stock).
+  { apply (proj2 (stock_shape_explicit table days max_stock)). split; assumption. }
+  assert (Hbounds : Legacy.StockTableValuesBounded table days max_stock).
+  { apply (proj2 (stock_bounds_explicit table days max_stock Hshape)). split; assumption. }
+  assert (Heq : Znth source table default_row = Znth source table []).
+  { apply Znth_indep. lia. }
+  rewrite Heq. apply Hbounds; lia.
+Qed.
+Lemma buy_expiring_empty__buy_expire :
+ forall table queue source price lower upper head tail,
+ Legacy.StockBuyQueueExpiring table queue source price lower upper head tail ->
+ head >= tail -> Legacy.StockBuyQueue table queue source price lower upper head tail.
+Proof.
+ intros table queue source price lower upper head tail [HQ|HQ] Hemp; [|exact HQ].
+ unfold Legacy.StockBuyQueue in *.
+ destruct HQ as [Hb [He [Ho Hc]]].
+ split; [lia|]. split; [intros; lia|]. split; [intros; lia|].
+ intros c Hc'. destruct (Hc c) as [p [Hp _]].
+ - unfold StockFiniteIndexInWindow in *. tauto || (repeat split; intuition lia).
+ - lia.
+Qed.
+Lemma buy_expiring_bounded__buy_expire :
+ forall table queue source price lower upper head tail,
+ Legacy.StockBuyQueueExpiring table queue source price lower upper head tail ->
+ head < tail -> lower <= Znth head queue 0 ->
+ Legacy.StockBuyQueue table queue source price lower upper head tail.
+Proof.
+ intros table queue source price lower upper head tail [HQ|HQ] Hht Hhead; [|exact HQ].
+ unfold Legacy.StockBuyQueue in *.
+ destruct HQ as [Hb [He [Ho Hc]]].
+ split; [exact Hb|]. split.
+ - intros p Hp. pose proof (He p Hp) as Hv.
+   unfold StockFiniteIndexInWindow in *.
+   destruct (Z.eq_dec p head) as [->|Hne].
+   + repeat split; intuition lia.
+   + pose proof (Ho head p ltac:(lia)) as [Hi Hs]. repeat split; intuition lia.
+ - split; [exact Ho|]. intros c Hc'. apply Hc.
+   unfold StockFiniteIndexInWindow in *. repeat split; intuition lia.
+Qed.
+Lemma buy_expiring_drop__buy_expire :
+ forall table queue source price lower upper head tail,
+ Legacy.StockBuyQueueExpiring table queue source price lower upper head tail ->
+ head < tail -> Znth head queue 0 < lower ->
+ Legacy.StockBuyQueue table queue source price lower upper (head+1) tail.
+Proof.
+ intros table queue source price lower upper head tail [HQ|HQ] Hht Hhead.
+ - unfold Legacy.StockBuyQueue in *.
+   destruct HQ as [Hb [He [Ho Hc]]].
+   split; [lia|]. split.
+   + intros p Hp. pose proof (He p ltac:(lia)) as Hv.
+     pose proof (He head ltac:(lia)) as Hvh.
+     pose proof (Ho head p ltac:(lia)) as [Hi Hs].
+     unfold StockFiniteIndexInWindow in *. repeat split; intuition lia.
+   + split.
+     * intros p q Hp. apply Ho. lia.
+     * intros c Hc'. destruct (Hc c) as [p [Hp [Hi Hs]]].
+       { unfold StockFiniteIndexInWindow in *. repeat split; intuition lia. }
+       exists p. repeat split; try assumption.
+       unfold StockFiniteIndexInWindow in Hc'.
+       destruct (Z.eq_dec p head); subst; intuition lia.
+       lia.
+ - unfold Legacy.StockBuyQueue in HQ.
+   destruct HQ as [Hb [He _]]. specialize (He head ltac:(lia)).
+   unfold StockFiniteIndexInWindow in He. intuition lia.
+Qed.
+Lemma stock_append__buy_append table queue source price lower incoming head tail :
+  0 <= head <= tail -> tail < Zlength queue -> lower <= incoming ->
+  Modern.StockBuyQueuePending table queue source price lower incoming head tail ->
+  Modern.StockBuyQueue table (replace_Znth tail incoming queue)
+    source price lower incoming head (tail + 1).
+Proof.
+  intros Hht Hcap Hlower HP.
+  apply stock_buy_queue_ready_math.
+  - rewrite Zlength_replace_Znth. lia.
+  - apply Legacy.StockBuyQueuePending_append__buy_pop_append; [|exact Hlower].
+    apply (proj2 (stock_buy_queue_pending_facts table queue source price lower incoming head tail Hcap)).
+    split; assumption.
+Qed.

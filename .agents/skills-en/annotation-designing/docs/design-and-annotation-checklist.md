@@ -1,6 +1,10 @@
 # Annotation Checklist
 
+For a read-only audit use the Spec, Predicate, Function Contracts and applicable resource checks. Record each evidence layer as described in [specification review](spec-review.md).
+
 This checklist checks artifact requirements from [the knowledge rules](spec-and-contract-knowledge.md); it adds no workflow stages or report fields.
+
+The same annotation owner checks mathematical meaning and resources separately, then checks how the contract connects them. Check every item initially; after an edit, revisit changes and affected predicates, calls, and paths. Still run the tool checks required by the handoff. Record necessary conclusions in the existing `agent_output.md`, without additional review states, reports, or approval steps.
 
 ## Specification
 
@@ -17,6 +21,7 @@ This checklist checks artifact requirements from [the knowledge rules](spec-and-
 ## Predicates
 
 - Current dependencies, the canonical case library, and shared libraries were searched before adding a definition.
+- Reused definitions have checked signatures, applicable conditions, and proof evidence. Examples or pending interfaces are not treated as proved results, and the trusted boundary was not expanded independently.
 - Existing list, Forall, Permutation, monotonicity, sum, extrema, path, and array-resource interfaces are reused.
 - Extrema use min_value_of_subset / max_value_of_subset from MaxMinLib, with no custom IsMinimum / IsMaximum. Necessary case predicates directly reuse those semantics, and empty-candidate branches follow the problem.
 - Sums and enumeration use sum_range / sum / sum_set_R and Zrange without recursive redefinitions. Imports, argument types, Finite instances, and closed/half-open endpoints have been checked.
@@ -32,16 +37,26 @@ This checklist checks artifact requirements from [the knowledge rules](spec-and-
 - Every new predicate states clear mathematics, names a problem or interface concept or replaces repeated formulas, and has minimal parameters.
 - The specification, helpers, and invariants refer to the same definition for the same property.
 - Result, helper, and progress pure predicates and Records contain no spatial ownership, input-range bundles, or implementation-safety conditions; a different name does not hide the same range wrapper.
+- Nontrivial or cross-function definitions have adjacent comments explaining parameters, corresponding objects, and applicable limits; reports do not copy formal definitions.
 
 ## Function Contracts
 
+- Unfold pure predicates in Require, substitute array lengths, and locate each size bound. Check element ranges, quantified indices and cross-array endpoints separately. Justify duplicate constraints and verify whole-entry domain equivalence for authorized edits.
+
 - Logical values in With, Require, and Ensure correspond to resources.
+- Statement guarantees were inventoried first and mapped to active clauses. An omitted complete Pre call has an equivalent-expansion coverage record; its definition was not automatically changed. Logical binders do not capture or ambiguously shadow C names in the actual scope.
+- Index bases, character codes, units, terminators and sentinels were checked under §6.2. Bridges preserve all legal inputs, order and old/new meaning, and every output connects to a real channel.
 - Input ranges, element ranges, overflow, and execution-safety conditions are expanded directly.
-- Require owns entry resources and Ensure returns them.
+- Require owns entry resources and Ensure accounts for their return, release, or transfer.
 - The top-level function connects directly to the problem Spec.
+- For callers branching on a result with distinct mathematical conclusions or resources, use top-level `||` with the actual return-value test, mathematical conclusion and resources in each branch. Check success/failure and null/non-null paths. Forwarding with identical resources may keep an overall relation; inspect sufficient exact-value equalities or direct scalar relations under §6.8. Record visibility in a real or minimal caller and distinguish static inspection from executed checks.
 - The mathematical part of Ensure promises only required final properties, without copying input ranges, loop-control state, safety conditions, or intermediate construction. Required resources are returned separately.
 - A helper promises only the abstract result used by its caller.
 - Workspace contents become a public mathematical promise only when the caller depends on them.
+- Relevant return paths under the active configuration and Require have been checked. Old/new state agrees with output channels, without missing necessary failure results or resource changes.
+- Every actual load/store has matching ownership. Initialization and reclamation distinguish unknown values, uninitialized memory, and missing permissions, without duplicate owners or omitted resources.
+- Pointers are classified as cells, buffers or address values. Each exit resource follows from preservation, writes or a callee contract. Written extents match actual counts, partial initialization does not claim whole-region full_shape, and unwritten contents are preserved as required. Two-dimensional interfaces follow current exports.
+- Caller contracts agree with formal callee interfaces. Unresolved calls or missing interfaces are recorded explicitly, and the current case is not presented as complete module verification.
 
 ## Loop Invariants
 

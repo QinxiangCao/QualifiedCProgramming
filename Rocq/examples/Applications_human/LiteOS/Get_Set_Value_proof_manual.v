@@ -12,7 +12,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     unfold storesortedLinkNode.
-    Exists sortList_pre.
+    Exists sortList.
     split_pure_spatial.
     - cancel.
       simpl.
@@ -34,8 +34,8 @@ Proof.
     intros.
     unfold storesortedLinkNode.
     Intros y.
-    apply addr_of_arrow_field_inv in H.
-    rewrite H.
+    apply sortlink_arrow_field_inv_equiv in H.
+    setoid_rewrite H.
     cancel.
     simpl.
     cancel.
@@ -53,7 +53,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     unfold storesortedLinkNode.
-    Exists sortList_pre.
+    Exists sortList.
     split_pure_spatial.
     - cancel.
       simpl.
@@ -75,8 +75,8 @@ Proof.
     intros.
     unfold storesortedLinkNode.
     Intros y.
-    apply addr_of_arrow_field_inv in H.
-    rewrite H.
+    apply sortlink_arrow_field_inv_equiv in H.
+    setoid_rewrite H.
     cancel.
     simpl.
     cancel.

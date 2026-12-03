@@ -12,9 +12,6 @@ Require Import glibc_slist_lib.
 Require Import glibc_slist_app_rel_lib.
 Local Open Scope sac.
 
-Lemma proof_of_glibc_slist_clean_app_partial_solve_wit_1_pure : glibc_slist_clean_app_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_glibc_slist_clean_app_partial_solve_wit_1 : glibc_slist_clean_app_partial_solve_wit_1.
 Proof. Admitted.
 

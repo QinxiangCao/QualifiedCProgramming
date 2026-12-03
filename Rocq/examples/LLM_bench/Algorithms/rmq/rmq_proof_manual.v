@@ -8,7 +8,7 @@ Local Open Scope sac.
 Lemma proof_of_build_safety_wit_12_split_goal_1 : build_safety_wit_12_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (worker_Power2_bound_lt_30 j K_pre ltac:(lia) ltac:(lia)).
+  pose proof (worker_Power2_bound_lt_30 j K ltac:(lia) ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
@@ -29,7 +29,7 @@ Qed.
 Lemma proof_of_build_safety_wit_28_split_goal_1 : build_safety_wit_28_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (worker_Power2_double_int_bound_30 j K_pre ltac:(lia) ltac:(lia)).
+  pose proof (worker_Power2_double_int_bound_30 j K ltac:(lia) ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
@@ -69,15 +69,15 @@ Qed.
 
 Lemma proof_of_build_entail_wit_5 : build_entail_wit_5.
 Proof.
-  pre_process.
-  prop_apply (IntArray.full_Zlength arr_pre n_pre l). Intros_p Hl.
-  prop_apply (IntArray.full_Zlength st_pre (n_pre * K_pre)
-    (replace_Znth (i * K_pre) (Znth i l 0) st_l_2)). Intros_p Hst.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  prop_apply (IntArray.full_Zlength arr n l). Intros_p Hl.
+  prop_apply (IntArray.full_Zlength st (n * K)
+    (replace_Znth (i * K) (Znth i l 0) st_l)). Intros_p Hst.
   rewrite Zlength_replace_Znth in Hst.
-  pose proof (worker_STBasePrefix_write_base_step l st_l_2 K_pre n_pre i
+  pose proof (worker_STBasePrefix_write_base_step l st_l K n i
     Hl Hst ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) PreH10) as Hnext.
-  Exists (replace_Znth (i * K_pre) (Znth i l 0) st_l_2).
-  entailer!.
+  Exists (replace_Znth (i * K) (Znth i l 0) st_l).
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
 Lemma proof_of_build_entail_wit_6_split_goal_1 : build_entail_wit_6_split_goal_1.
@@ -157,62 +157,62 @@ Qed.
 
 Lemma proof_of_build_entail_wit_9_1 : build_entail_wit_9_1.
 Proof.
-  pre_process.
-  prop_apply (IntArray.full_Zlength st_pre (n_pre * K_pre)
-    (replace_Znth (i * K_pre + j) (Znth (i * K_pre + j - 1) st_l_2 0) st_l_2)). Intros_p Hst.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  prop_apply (IntArray.full_Zlength st (n * K)
+    (replace_Znth (i * K + j) (Znth (i * K + j - 1) st_l 0) st_l)). Intros_p Hst.
   rewrite Zlength_replace_Znth in Hst.
   pose proof (Power2_pos (j - 1) ltac:(lia)) as Hhalf.
   pose proof (Power2_sub1_double j ltac:(lia)) as Hdouble.
-  assert (Hleft : STCellRangeMax l st_l_2 K_pre i (j - 1)).
+  assert (Hleft : STCellRangeMax l st_l K i (j - 1)).
   { apply PreH19; repeat split; lia. }
-  assert (Hright : STCellRangeMax l st_l_2 K_pre (i + half) (j - 1)).
+  assert (Hright : STCellRangeMax l st_l K (i + half) (j - 1)).
   { apply PreH19; repeat split; lia. }
   assert (Hbuilt : STBuiltBeforeLevel l
-    (replace_Znth (i * K_pre + j) (Znth (i * K_pre + j - 1) st_l_2 0) st_l_2) K_pre n_pre j).
+    (replace_Znth (i * K + j) (Znth (i * K + j - 1) st_l 0) st_l) K n j).
   { eapply STBuiltBeforeLevel_replace_level_cell; eauto.
     - rewrite Hst; lia.
     - intros row col (Hrow & Hcol & Hcolj & Hrange).
       pose proof (Power2_pos col Hcol). rewrite Hst; split; nia. }
   assert (Hprefix : STLevelPrefix l
-    (replace_Znth (i * K_pre + j) (Znth (i * K_pre + j - 1) st_l_2 0) st_l_2) K_pre n_pre j (i + 1)).
+    (replace_Znth (i * K + j) (Znth (i * K + j - 1) st_l 0) st_l) K n j (i + 1)).
   { eapply STLevelPrefix_extend_by_left_max with
-      (half := half) (a := Znth (i * K_pre + j - 1) st_l_2 0)
-      (b := Znth ((i + half) * K_pre + j - 1) st_l_2 0); eauto.
+      (half := half) (a := Znth (i * K + j - 1) st_l 0)
+      (b := Znth ((i + half) * K + j - 1) st_l 0); eauto.
     - rewrite Hst; lia.
     - f_equal; lia.
     - f_equal; lia. }
-  Exists (replace_Znth (i * K_pre + j) (Znth (i * K_pre + j - 1) st_l_2 0) st_l_2).
-  entailer!; lia.
+  Exists (replace_Znth (i * K + j) (Znth (i * K + j - 1) st_l 0) st_l).
+  LLM_pre_process ltac:(lia || nia || int_auto); lia.
 Qed.
 
 Lemma proof_of_build_entail_wit_9_2 : build_entail_wit_9_2.
 Proof.
-  pre_process.
-  prop_apply (IntArray.full_Zlength st_pre (n_pre * K_pre)
-    (replace_Znth (i * K_pre + j) (Znth ((i + half) * K_pre + j - 1) st_l_2 0) st_l_2)). Intros_p Hst.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  prop_apply (IntArray.full_Zlength st (n * K)
+    (replace_Znth (i * K + j) (Znth ((i + half) * K + j - 1) st_l 0) st_l)). Intros_p Hst.
   rewrite Zlength_replace_Znth in Hst.
   pose proof (Power2_pos (j - 1) ltac:(lia)) as Hhalf.
   pose proof (Power2_sub1_double j ltac:(lia)) as Hdouble.
-  assert (Hleft : STCellRangeMax l st_l_2 K_pre i (j - 1)).
+  assert (Hleft : STCellRangeMax l st_l K i (j - 1)).
   { apply PreH19; repeat split; lia. }
-  assert (Hright : STCellRangeMax l st_l_2 K_pre (i + half) (j - 1)).
+  assert (Hright : STCellRangeMax l st_l K (i + half) (j - 1)).
   { apply PreH19; repeat split; lia. }
   assert (Hbuilt : STBuiltBeforeLevel l
-    (replace_Znth (i * K_pre + j) (Znth ((i + half) * K_pre + j - 1) st_l_2 0) st_l_2) K_pre n_pre j).
+    (replace_Znth (i * K + j) (Znth ((i + half) * K + j - 1) st_l 0) st_l) K n j).
   { eapply STBuiltBeforeLevel_replace_level_cell; eauto.
     - rewrite Hst; lia.
     - intros row col (Hrow & Hcol & Hcolj & Hrange).
       pose proof (Power2_pos col Hcol). rewrite Hst; split; nia. }
   assert (Hprefix : STLevelPrefix l
-    (replace_Znth (i * K_pre + j) (Znth ((i + half) * K_pre + j - 1) st_l_2 0) st_l_2) K_pre n_pre j (i + 1)).
+    (replace_Znth (i * K + j) (Znth ((i + half) * K + j - 1) st_l 0) st_l) K n j (i + 1)).
   { eapply STLevelPrefix_extend_by_right_max with
-      (half := half) (a := Znth (i * K_pre + j - 1) st_l_2 0)
-      (b := Znth ((i + half) * K_pre + j - 1) st_l_2 0); eauto.
+      (half := half) (a := Znth (i * K + j - 1) st_l 0)
+      (b := Znth ((i + half) * K + j - 1) st_l 0); eauto.
     - rewrite Hst; lia.
     - f_equal; lia.
     - f_equal; lia. }
-  Exists (replace_Znth (i * K_pre + j) (Znth ((i + half) * K_pre + j - 1) st_l_2 0) st_l_2).
-  entailer!; lia.
+  Exists (replace_Znth (i * K + j) (Znth ((i + half) * K + j - 1) st_l 0) st_l).
+  LLM_pre_process ltac:(lia || nia || int_auto); lia.
 Qed.
 
 Lemma proof_of_build_entail_wit_10_split_goal_1 : build_entail_wit_10_split_goal_1.
@@ -240,7 +240,7 @@ Qed.
 
 Lemma proof_of_build_return_wit_1_split_goal_1 : build_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto). unfold STBuilt. assert (j = K_pre) by lia. subst j; assumption.
+  LLM_pre_process ltac:(lia || nia || int_auto). unfold STBuilt. assert (j = K) by lia. subst j; assumption.
 Qed.
 
 Lemma proof_of_build_return_wit_1 : build_return_wit_1.
@@ -269,7 +269,7 @@ Lemma proof_of_query_entail_wit_2_split_goal_2 : query_entail_wit_2_split_goal_2
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (Power2_step k ltac:(lia)).
-  assert (k + 1 < K_pre \/ k + 1 = K_pre) as [Hlt | Heq] by lia.
+  assert (k + 1 < K \/ k + 1 = K) as [Hlt | Heq] by lia.
   - exact Hlt.
   - rewrite Heq in H. lia.
 Qed.
@@ -306,10 +306,10 @@ Qed.
 
 Lemma proof_of_query_return_wit_1_split_goal_1 : query_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  eapply (RangeMaxValue_sparse_query_right l st_l K_pre n_pre) with
+  unfold query_return_wit_1_split_goal_1. intros.
+  eapply (RangeMaxValue_sparse_query_right l st_l K n) with
     (len := len) (j := k) (pow := pow)
-    (a := Znth (left_pre * K_pre + k) st_l 0); eauto.
+    (a := Znth (left * K + k) st_l 0); eauto.
   - pose proof (Power2_step_query k ltac:(lia)); repeat split; lia.
   - apply PreH21; repeat split; lia.
   - apply PreH21; repeat split; lia.
@@ -323,10 +323,10 @@ Qed.
 
 Lemma proof_of_query_return_wit_2_split_goal_1 : query_return_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  eapply (RangeMaxValue_sparse_query_left l st_l K_pre n_pre) with
+  unfold query_return_wit_2_split_goal_1. intros.
+  eapply (RangeMaxValue_sparse_query_left l st_l K n) with
     (len := len) (j := k) (pow := pow)
-    (b := Znth ((right_pre - pow + 1) * K_pre + k) st_l 0); eauto.
+    (b := Znth ((right - pow + 1) * K + k) st_l 0); eauto.
   - pose proof (Power2_step_query k ltac:(lia)); repeat split; lia.
   - apply PreH21; repeat split; lia.
   - apply PreH21; repeat split; lia.

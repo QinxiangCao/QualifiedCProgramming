@@ -9,7 +9,11 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P012_1326A_bad_ugly_numbers_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P012_1326A_bad_ugly_numbers_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+
+private theorem nth_append_left (xs ys : List Int) (i : Int)
+    (hi : 0 ≤ i ∧ i < Zlength xs) : Znth i (xs ++ ys) 0 = Znth i xs 0 := by
+  exact ListLib.app_Znth1 0 xs ys i hi
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   right
@@ -24,14 +28,21 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
 
 theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1 := by
   intro n_pre chars_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
-  cases chars_2 with
-  | nil => change 0=i at PreH6;omega
-  | cons x xs => exact PreH7
+  intro k hk
+  by_cases h : k < i
+  · rw [nth_append_left chars_2 [51] k (by omega)]
+    exact PreH8 k (by omega)
+  · have he : k = Zlength chars_2 := by omega
+    rw [he, app_Znth2 0 chars_2 [51] (Zlength chars_2) (Int.le_refl _)]
+    simp only [Int.sub_self]
+    rfl
+
 
 theorem proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2 := by
   intro n_pre chars_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
-  simp only [Zlength_app,Zlength_cons,Zlength_nil]
-  omega
+  rw [nth_append_left chars_2 [51] 0 (by omega)]
+  exact PreH7
+
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   right
@@ -40,6 +51,7 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
+      | (simp only [Zlength_app, Zlength_cons, Zlength_nil]; omega)
       | exact proof_of_solver_entail_wit_2_split_goal_1 n_pre chars_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
       | exact proof_of_solver_entail_wit_2_split_goal_2 n_pre chars_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
 
@@ -57,8 +69,8 @@ theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
       have hh := PreH8 k (by omega)
       omega
   have hspec : Spec n_pre (Some (chars_2.map (fun c => c-48))) := Or.inl ⟨_,rfl,hbad⟩
-  refine Automation.exp_right_rule (CRules := SacContext.rules) chars_2 ?_
   refine Automation.exp_right_rule (CRules := SacContext.rules) (chars_2.map (fun c => c-48)) ?_
+  refine Automation.exp_right_rule (CRules := SacContext.rules) chars_2 ?_
   sep_apply (charArray.seg_to_full out_pre 0 (i_2+1) (chars_2++[0]))
   simp only [Int.zero_mul,Int.add_zero,Int.sub_zero]
   split_pure_spatial

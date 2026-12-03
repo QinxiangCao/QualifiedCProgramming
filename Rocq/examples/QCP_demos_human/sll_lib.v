@@ -55,12 +55,10 @@ Lemma sll_zero: forall x l,
   x = NULL ->
   sll x l |-- “ l = nil ” && emp.
 Proof.
-  intros.
-  destruct l.
-  + entailer!.
-  + simpl.
-    Intros. Intros x0.
-    entailer!.
+  intros. destruct l.
+  + simpl. Intros.
+    split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
+  + simpl. Intros x0. tauto.
 Qed.
 
 Lemma sll_not_zero: forall x l,
@@ -72,30 +70,19 @@ Lemma sll_not_zero: forall x l,
       &(x # "list" ->ₛ "next") # Ptr |-> y **
       sll y l0.
 Proof.
-  intros.
-  destruct l.
-  + simpl.
-    Intros.
-    tauto.
-  + simpl. Intros.
-    Intros y.
-    Exists y z l.
-    entailer!.
+  intros. destruct l.
+  + simpl. Intros. tauto.
+  + simpl. Intros y. Exists y z l.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma sll_not_zero': forall x l,
   x <> NULL ->
   sll x l |-- “ l <> nil ”.
 Proof.
-  intros.
-  destruct l.
-  + simpl.
-    Intros.
-    tauto.
-  + simpl. Intros.
-    Intros y.
-    entailer!.
-    congruence.
+  intros. destruct l.
+  + simpl. Intros. tauto.
+  + simpl. Intros y. dump_pre_spatial. congruence.
 Qed.
 
 Lemma sllseg_len1: forall x a y,
@@ -104,57 +91,39 @@ Lemma sllseg_len1: forall x a y,
   &(x # "list" ->ₛ "next") # Ptr |-> y |--
   sllseg x y [a].
 Proof.
-  intros.
-  simpl sllseg.
-  Exists y.
-  entailer!.
+  intros. simpl sllseg. Exists y.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Lemma sllseg_sllseg: forall x y z l1 l2,
   sllseg x y l1 ** sllseg y z l2 |--
   sllseg x z (l1 ++ l2).
 Proof.
-  intros.
-  revert x; induction l1; simpl sllseg; intros.
-  + Intros.
-    subst y.
-    entailer!.
-  + Intros. Intros z0.
-    Exists z0.
-    sep_apply IHl1.
-    entailer!.
+  intros. revert x; induction l1; simpl sllseg; intros.
+  + Intros. subst y. cancel.
+  + Intros z0. Exists z0. sep_apply IHl1.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
 
 Lemma sllseg_sll: forall x y l1 l2,
   sllseg x y l1 ** sll y l2 |--
   sll x (l1 ++ l2).
 Proof.
-  intros.
-  revert x; induction l1; simpl sllseg; simpl sll; intros.
-  + Intros.
-    subst y.
-    entailer!.
-  + Intros. Intros z0.
-    Exists z0.
-    sep_apply IHl1.
-    entailer!.
+  intros. revert x; induction l1; simpl sllseg; simpl sll; intros.
+  + Intros. subst y. cancel.
+  + Intros z0. Exists z0. sep_apply IHl1.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
 
 Lemma sllbseg_2_sllseg: forall x y z l,
   sllbseg x y l ** y # Ptr |-> z |--
   EX y': addr, x # Ptr |-> y' ** sllseg y' z l.
 Proof.
-  intros.
-  revert x; induction l; simpl; intros.
-  + Intros.
-    subst x.
-    Exists z; entailer!.
-  + Intros x_v.
-    Exists x_v.
-    sep_apply IHl.
-    Intros y'.
-    Exists y'.
-    entailer!.
+  intros. revert x; induction l; simpl; intros.
+  + Intros. subst x. Exists z.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
+  + Intros x_v. Exists x_v. sep_apply IHl. Intros y'. Exists y'.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
 
 Lemma sllbseg_len1: forall (x y: addr) (a: Z),
@@ -163,33 +132,26 @@ Lemma sllbseg_len1: forall (x y: addr) (a: Z),
   &( y # "list" ->ₛ "data") # Int |-> a |--
   sllbseg x (&( y # "list" ->ₛ "next")) [a].
 Proof.
-  intros.
-  simpl.
-  Exists y.
-  entailer!.
+  intros. simpl. Exists y.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Lemma sllbseg_sllbseg: forall x y z l1 l2,
   sllbseg x y l1 ** sllbseg y z l2 |--
   sllbseg x z (l1 ++ l2).
 Proof.
-  intros.
-  revert x; induction l1; simpl; intros.
-  + entailer!.
-    subst x.
-    entailer!.
-  + Intros u.
-    Exists u.
-    entailer!.
+  intros. revert x; induction l1; simpl; intros.
+  + Intros. subst x. cancel.
+  + Intros u. Exists u. sep_apply IHl1.
+    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed.
 
 Lemma sllseg_0_sll: forall x l,
   sllseg x 0 l |-- sll x l.
 Proof.
-  intros. revert x. 
-  induction l; try easy.
-  simpl. intros. 
-  Intros z. Exists z. entailer!.
+  intros. revert x. induction l; try easy.
+  simpl. intros. Intros z. Exists z. sep_apply IHl.
+  split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
 Qed. 
 
 
@@ -199,8 +161,10 @@ Proof.
   intros.
   revert x.
   induction l; simpl; intros.
-  - Exists nil. entailer!.
-    constructor.
+  - Intros. Exists nil.
+    split_pure_spatial.
+    + cbn [store_align4_list]. cancel.
+    + dump_pre_spatial. repeat split; constructor.
   - Intros. Intros y.
     sep_apply IHl.
     sep_apply store_int_align4.
@@ -208,7 +172,7 @@ Proof.
     sep_apply store_align4_merge.
     sep_apply (store_align4_merge (1 + 1) (Zlength l * 2)).
     assert ( 1 + 1 + Zlength l * 2 = Zlength (a :: l) * 2) by (rewrite Zlength_cons ; lia).
-    rewrite H0. entailer!.
+    rewrite H0. cancel.
 Qed.
    
 Lemma sll_length_max : forall x l, 
@@ -219,5 +183,5 @@ Proof.
   prop_apply store_align4_n_valid.
   Intros.
   replace addr_max_unsigned with Int.max_unsigned in H by solve_arch.
-  entailer!.
+  dump_pre_spatial. assumption.
 Qed. 

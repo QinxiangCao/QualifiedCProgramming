@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem p053_next_edge_meta (n cap : Int) (hs ns ts ws : List Int) (e : Int)
     (he : -1 ≤ e ∧ e < 2*cap) (hr : ForwardStarRanges n cap hs ns ts ws) :
@@ -22,7 +22,7 @@ private theorem p053_next_edge_meta (n cap : Int) (hs ns ts ws : List Int) (e : 
   exact ⟨⟨⟨ht,hw⟩,hn.1⟩,hn.2⟩
 
 theorem proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 e c1 c0 top cs_2 u total s __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 ns_2 ts_2 ws_2 before_2 cs_2 ks_2 finished_2 s total u top c0 c1 e __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   have htop := PreH27 ⟨PreH2,PreH1⟩
   obtain ⟨⟨⟨hv,hw⟩,hnlo⟩,hnhi⟩ := PreH26 PreH2
   have hlen := PreH38.1.1.1
@@ -52,15 +52,16 @@ theorem proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1 := by
     · rw [Znth_replace_Znth_Diff 0 ks_2 top j _ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ he]
       exact PreH28 j ⟨hj.1,by omega⟩
   Left
-  Exists hs_2 finished_2 before_2 (replace_Znth top (Znth e ts_2 0) ks_2) ns_2 ws_2 ts_2
+  Exists hs_2 ns_2 ts_2 ws_2 before_2
     (replace_Znth (Znth e ts_2 0) (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2)
+    (replace_Znth top (Znth e ts_2 0) ks_2) finished_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega | (intro hh; exact hpostlt)
 
 theorem proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 e c1 c0 top cs_2 u total s __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 ns_2 ts_2 ws_2 before_2 cs_2 ks_2 finished_2 s total u top c0 c1 e __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   have htop := PreH27 ⟨PreH2,PreH1⟩
   obtain ⟨⟨⟨hv,hw⟩,hnlo⟩,hnhi⟩ := PreH26 PreH2
   have hlen := PreH38.1.1.1
@@ -90,15 +91,16 @@ theorem proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2 := by
     · rw [Znth_replace_Znth_Diff 0 ks_2 top j _ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ he]
       exact PreH28 j ⟨hj.1,by omega⟩
   Right
-  Exists hs_2 finished_2 before_2 (replace_Znth top (Znth e ts_2 0) ks_2) ns_2 ws_2 ts_2
+  Exists hs_2 ns_2 ts_2 ws_2 before_2
     (replace_Znth (Znth e ts_2 0) (Z.lxor (Znth u cs_2 0) (Znth e ws_2 0)) cs_2)
+    (replace_Znth top (Znth e ts_2 0) ks_2) finished_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega | (intro hh; exact hpostlt)
 
 theorem proof_of_solver_entail_wit_11_3 : solver_entail_wit_11_3 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 e c1 c0 top cs_2 u total s __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 ns_2 ts_2 ws_2 before_2 cs_2 ks_2 finished_2 s total u top c0 c1 e __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   obtain ⟨⟨⟨hv,hw⟩,hnlo⟩,hnhi⟩ := PreH27 PreH3
   have hedge := p053_next_edge_meta _ _ _ _ _ _ _ ⟨hnlo,hnhi⟩ PreH41
   have htop := component_scan_pending_top_lt__scan_edge_transitions _ _ _ _ _ _ _ _ _ _ _ _
@@ -107,14 +109,14 @@ theorem proof_of_solver_entail_wit_11_3 : solver_entail_wit_11_3 := by
   have hpost := component_scan_advance_existing__scan_edge_transitions n_pre comments ns_2 before_2 cs_2 finished_2 (sublist 0 top ks_2) u e c0 c1 ts_2 ws_2
     PreH3 ⟨by omega,by omega⟩ hobs.1 hobs.2 PreH2 PreH1 PreH39
   Left
-  Exists hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 cs_2
+  Exists hs_2 ns_2 ts_2 ws_2 before_2 cs_2 ks_2 finished_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega | (intro hh; exact htop)
 
 theorem proof_of_solver_entail_wit_11_4 : solver_entail_wit_11_4 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 e c1 c0 top cs_2 u total s __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre comment_u_pre comment_v_pre comment_diff_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre hs_2 ns_2 ts_2 ws_2 before_2 cs_2 ks_2 finished_2 s total u top c0 c1 e __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   obtain ⟨⟨⟨hv,hw⟩,hnlo⟩,hnhi⟩ := PreH27 PreH3
   have hedge := p053_next_edge_meta _ _ _ _ _ _ _ ⟨hnlo,hnhi⟩ PreH41
   have htop := component_scan_pending_top_lt__scan_edge_transitions _ _ _ _ _ _ _ _ _ _ _ _
@@ -123,7 +125,7 @@ theorem proof_of_solver_entail_wit_11_4 : solver_entail_wit_11_4 := by
   have hpost := component_scan_advance_existing__scan_edge_transitions n_pre comments ns_2 before_2 cs_2 finished_2 (sublist 0 top ks_2) u e c0 c1 ts_2 ws_2
     PreH3 ⟨by omega,by omega⟩ hobs.1 hobs.2 PreH2 PreH1 PreH39
   Right
-  Exists hs_2 finished_2 before_2 ks_2 ns_2 ws_2 ts_2 cs_2
+  Exists hs_2 ns_2 ts_2 ws_2 before_2 cs_2 ks_2 finished_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial

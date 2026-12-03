@@ -29,9 +29,6 @@ theorem proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_go
   intro values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   rwa [nth_append 0 values [0] 0 (by omega)] at PreH2
 
-theorem proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4 := by
-  intro values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-  exact PreH6
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
@@ -44,7 +41,6 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
       | exact proof_of_solver_entail_wit_1_split_goal_1 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
       | exact proof_of_solver_entail_wit_1_split_goal_2 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
       | exact proof_of_solver_entail_wit_1_split_goal_3 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-      | exact proof_of_solver_entail_wit_1_split_goal_4 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
 
 theorem proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1 := by
   intro values n_pre i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11

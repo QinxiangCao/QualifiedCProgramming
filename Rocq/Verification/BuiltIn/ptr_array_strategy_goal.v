@@ -256,6 +256,23 @@ Definition ptr_array_strategy13 :=
       ((PtrArray.full p n l))
       ).
 
+Definition ptr_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((PtrArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((PtrArray.undef_full p n))
+    ).
+
 Definition ptr_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type ptr_array_Strategy_Correct.
   Axiom ptr_array_strategy9_correctness : ptr_array_strategy9.
   Axiom ptr_array_strategy10_correctness : ptr_array_strategy10.
   Axiom ptr_array_strategy13_correctness : ptr_array_strategy13.
+  Axiom ptr_array_strategy104_correctness : ptr_array_strategy104.
   Axiom ptr_array_strategy2_correctness : ptr_array_strategy2.
   Axiom ptr_array_strategy11_correctness : ptr_array_strategy11.
   Axiom ptr_array_strategy31_correctness : ptr_array_strategy31.

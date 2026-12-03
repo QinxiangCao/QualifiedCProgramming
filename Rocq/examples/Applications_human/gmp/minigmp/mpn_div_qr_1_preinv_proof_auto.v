@@ -172,19 +172,10 @@ Proof. Admitted.
 Lemma proof_of_mpn_div_qr_1_preinv_entail_wit_8_4 : mpn_div_qr_1_preinv_entail_wit_8_4.
 Proof. Admitted.
 
-Lemma proof_of_mpn_div_qr_1_preinv_partial_solve_wit_1_pure : mpn_div_qr_1_preinv_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_div_qr_1_preinv_partial_solve_wit_1 : mpn_div_qr_1_preinv_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpn_div_qr_1_preinv_partial_solve_wit_2_pure : mpn_div_qr_1_preinv_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_div_qr_1_preinv_partial_solve_wit_2 : mpn_div_qr_1_preinv_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_mpn_div_qr_1_preinv_partial_solve_wit_3_pure : mpn_div_qr_1_preinv_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_div_qr_1_preinv_partial_solve_wit_3 : mpn_div_qr_1_preinv_partial_solve_wit_3.

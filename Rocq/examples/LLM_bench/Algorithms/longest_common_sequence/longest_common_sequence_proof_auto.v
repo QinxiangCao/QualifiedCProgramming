@@ -154,9 +154,6 @@ Proof. Admitted.
 Lemma proof_of_longest_common_sequence_partial_solve_wit_4 : longest_common_sequence_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_longest_common_sequence_partial_solve_wit_5_pure : longest_common_sequence_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_longest_common_sequence_partial_solve_wit_5 : longest_common_sequence_partial_solve_wit_5.
 Proof. Admitted.
 
@@ -164,9 +161,6 @@ Lemma proof_of_longest_common_sequence_partial_solve_wit_6 : longest_common_sequ
 Proof. Admitted.
 
 Lemma proof_of_longest_common_sequence_partial_solve_wit_7 : longest_common_sequence_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_longest_common_sequence_partial_solve_wit_8_pure : longest_common_sequence_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_longest_common_sequence_partial_solve_wit_8 : longest_common_sequence_partial_solve_wit_8.

@@ -12,7 +12,7 @@ Proof.
   split; [lia |].
   split.
   - replace (1 : Z) with (0 + 1) by lia.
-    rewrite (sublist_single 0 0 sorted_2) by lia.
+    rewrite (sublist_single 0 0 sorted) by lia.
     simpl.
     lia.
   - split; [exact PreH1 |].

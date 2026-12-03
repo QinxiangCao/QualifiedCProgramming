@@ -12,25 +12,25 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_queue_strategy_proof.
 
 Definition enqueue_entail_wit_1 :=
 (
-forall (l: (@list Z)) (q_pre: Z),
-  (store_queue q_pre l )
+forall (l: (@list Z)) (q: Z) ,
+  (store_queue q l )
 |--
-  EX (v: Z) (u: Z) (qhead: Z) (qtail: Z),
+  EX (qhead: Z)  (qtail: Z)  (u: Z)  (v: Z) ,
   “ (qtail <> 0) ”
-  &&  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+  &&  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qhead qtail l )
 ) \/
 (
-forall (l: (@list Z)) (q_pre: Z),
-  (store_queue q_pre l )
+forall (l: (@list Z)) (q: Z) ,
+  (store_queue q l )
 |--
-  EX (v: Z) (u: Z) (qhead: Z) (qtail: Z),
+  EX (qhead: Z)  (qtail: Z)  (u: Z)  (v: Z) ,
   “ (qtail <> 0) ”
-  &&  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+  &&  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qhead qtail l )
@@ -38,54 +38,54 @@ forall (l: (@list Z)) (q_pre: Z),
 
 Definition enqueue_return_wit_1 :=
 (
-forall (l: (@list Z)) (q_pre: Z) (x_pre: Z) (qhead: Z) (qtail: Z) (retval_data: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_data = 0)) (PreH4 : (qtail <> 0)),
+forall (l: (@list Z)) (q: Z) (x: Z) (qhead: Z) (qtail: Z) (retval: Z) (retval_next: Z) (retval_data: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_data = 0)) (PreH4 : (qtail <> 0)),
   ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> retval_data)
-  **  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> retval)
-  **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> x_pre)
+  **  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> retval)
+  **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg qhead qtail l )
 |--
-  (store_queue q_pre (app (l) ((cons (x_pre) ((@nil Z))))) )
+  (store_queue q ((@app Z) (l) (((@cons Z) (x) ((@nil Z))))) )
 ) \/
 (
-forall (l: (@list Z)) (q_pre: Z) (x_pre: Z) (qhead: Z) (qtail: Z) (retval_data: Z) (retval_next: Z) (retval: Z) (PreH1 : (x_pre <= INT_MAX)) (PreH2 : (retval_data <= INT_MAX)) (PreH3 : (x_pre >= INT_MIN)) (PreH4 : (retval_data >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (retval_data = 0)) (PreH8 : (qtail <> 0)),
+forall (l: (@list Z)) (q: Z) (x: Z) (qhead: Z) (qtail: Z) (retval: Z) (retval_next: Z) (retval_data: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (retval_data <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (retval_data >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (retval_data = 0)) (PreH8 : (qtail <> 0)),
   ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> retval_data)
-  **  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> retval)
-  **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> x_pre)
+  **  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> retval)
+  **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg qhead qtail l )
 |--
-  (store_queue q_pre (app (l) ((cons (x_pre) ((@nil Z))))) )
+  (store_queue q ((@app Z) (l) (((@cons Z) (x) ((@nil Z))))) )
 ).
 
 Definition enqueue_return_wit_1_split_goal_spatial :=
-forall (l: (@list Z)) (q_pre: Z) (x_pre: Z) (qhead: Z) (qtail: Z) (retval_data: Z) (retval_next: Z) (retval: Z) (PreH1 : (x_pre <= INT_MAX)) (PreH2 : (retval_data <= INT_MAX)) (PreH3 : (x_pre >= INT_MIN)) (PreH4 : (retval_data >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (retval_data = 0)) (PreH8 : (qtail <> 0)),
+forall (l: (@list Z)) (q: Z) (x: Z) (qhead: Z) (qtail: Z) (retval: Z) (retval_next: Z) (retval_data: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (retval_data <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (retval_data >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval_next = 0)) (PreH7 : (retval_data = 0)) (PreH8 : (qtail <> 0)),
   ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> retval_data)
-  **  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> retval)
-  **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> x_pre)
+  **  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> retval)
+  **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg qhead qtail l )
 |--
-  (store_queue q_pre (app (l) ((cons (x_pre) ((@nil Z))))) )
+  (store_queue q ((@app Z) (l) (((@cons Z) (x) ((@nil Z))))) )
 .
 
 Definition enqueue_partial_solve_wit_1 :=
-forall (l: (@list Z)) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (PreH1 : (qtail <> 0)),
-  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+forall (l: (@list Z)) (q: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z)  (PreH1 : (qtail <> 0)),
+  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qhead qtail l )
 |--
   “ (qtail <> 0) ”
-  &&  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+  &&  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qhead qtail l )
@@ -95,14 +95,14 @@ forall (l: (@list Z)) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (PreH1 : (q
 
 Definition dequeue_entail_wit_1 :=
 (
-forall (l: (@list Z)) (x: Z) (q_pre: Z),
-  (store_queue q_pre (cons (x) (l)) )
+forall (x: Z) (l: (@list Z)) (q: Z) ,
+  (store_queue q ((@cons Z) (x) (l)) )
 |--
-  EX (v: Z) (u: Z) (qheadnext: Z) (qtail: Z) (qhead: Z),
+  EX (qhead: Z)  (qtail: Z)  (u: Z)  (v: Z)  (qheadnext: Z) ,
   “ (qhead <> 0) ”
   &&  “ (qtail <> 0) ”
-  &&  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+  &&  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qhead)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((qhead)  # "list" ->ₛ "next")) # Ptr  |-> qheadnext)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
@@ -110,14 +110,14 @@ forall (l: (@list Z)) (x: Z) (q_pre: Z),
   **  (sllseg qheadnext qtail l )
 ) \/
 (
-forall (l: (@list Z)) (x: Z) (q_pre: Z),
-  (store_queue q_pre (cons (x) (l)) )
+forall (x: Z) (l: (@list Z)) (q: Z) ,
+  (store_queue q ((@cons Z) (x) (l)) )
 |--
-  EX (v: Z) (u: Z) (qheadnext: Z) (qtail: Z) (qhead: Z),
+  EX (qhead: Z)  (qtail: Z)  (u: Z)  (v: Z)  (qheadnext: Z) ,
   “ (qhead <> 0) ”
   &&  “ (qtail <> 0) ”
-  &&  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+  &&  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qhead)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qhead)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((qhead)  # "list" ->ₛ "next")) # Ptr  |-> qheadnext)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
@@ -127,42 +127,42 @@ forall (l: (@list Z)) (x: Z) (q_pre: Z),
 
 Definition dequeue_return_wit_1 :=
 (
-forall (l: (@list Z)) (x: Z) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z) (PreH1 : (qhead <> 0)) (PreH2 : (qtail <> 0)),
-  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+forall (x: Z) (l: (@list Z)) (q: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z)  (PreH1 : (qhead <> 0)) (PreH2 : (qtail <> 0)),
+  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qheadnext qtail l )
 |--
   “ (x = x) ”
-  &&  (store_queue q_pre l )
+  &&  (store_queue q l )
 ) \/
 (
-forall (l: (@list Z)) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z) (PreH1 : (u <= INT_MAX)) (PreH2 : (u >= INT_MIN)) (PreH3 : (qhead <> 0)) (PreH4 : (qtail <> 0)),
-  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+forall (l: (@list Z)) (q: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z)  (PreH1 : (u <= INT_MAX)) (PreH2 : (u >= INT_MIN)) (PreH3 : (qhead <> 0)) (PreH4 : (qtail <> 0)),
+  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qheadnext qtail l )
 |--
-  (store_queue q_pre l )
+  (store_queue q l )
 ).
 
 Definition dequeue_return_wit_1_split_goal_spatial :=
-forall (l: (@list Z)) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z) (PreH1 : (u <= INT_MAX)) (PreH2 : (u >= INT_MIN)) (PreH3 : (qhead <> 0)) (PreH4 : (qtail <> 0)),
-  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+forall (l: (@list Z)) (q: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z)  (PreH1 : (u <= INT_MAX)) (PreH2 : (u >= INT_MIN)) (PreH3 : (qhead <> 0)) (PreH4 : (qtail <> 0)),
+  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qheadnext qtail l )
 |--
-  (store_queue q_pre l )
+  (store_queue q l )
 .
 
 Definition dequeue_partial_solve_wit_1 :=
-forall (l: (@list Z)) (x: Z) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z) (PreH1 : (qhead <> 0)) (PreH2 : (qtail <> 0)),
-  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+forall (x: Z) (l: (@list Z)) (q: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qheadnext: Z)  (PreH1 : (qhead <> 0)) (PreH2 : (qtail <> 0)),
+  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qhead)  # "list" ->ₛ "data")) # Int  |-> x)
   **  ((&((qhead)  # "list" ->ₛ "next")) # Ptr  |-> qheadnext)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
@@ -173,8 +173,8 @@ forall (l: (@list Z)) (x: Z) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qhe
   &&  “ (qtail <> 0) ”
   &&  ((&((qhead)  # "list" ->ₛ "next")) # Ptr  |-> qheadnext)
   **  ((&((qhead)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((q_pre)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
-  **  ((&((q_pre)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
+  **  ((&((q)  # "queue" ->ₛ "head")) # Ptr  |-> qheadnext)
+  **  ((&((q)  # "queue" ->ₛ "tail")) # Ptr  |-> qtail)
   **  ((&((qtail)  # "list" ->ₛ "data")) # Int  |-> u)
   **  ((&((qtail)  # "list" ->ₛ "next")) # Ptr  |-> v)
   **  (sllseg qheadnext qtail l )
@@ -184,7 +184,7 @@ forall (l: (@list Z)) (x: Z) (q_pre: Z) (qhead: Z) (qtail: Z) (u: Z) (v: Z) (qhe
 
 Definition init_empty_queue_return_wit_1 :=
 (
-forall (retval_tail: Z) (retval_head: Z) (retval: Z) (retval_data: Z) (retval_next: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_data = 0)) (PreH4 : (retval <> 0)) (PreH5 : (retval_head = 0)) (PreH6 : (retval_tail = 0)),
+forall (retval: Z) (retval_head: Z) (retval_tail: Z) (retval_2: Z) (retval_next: Z) (retval_data: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_data = 0)) (PreH4 : (retval <> 0)) (PreH5 : (retval_head = 0)) (PreH6 : (retval_tail = 0)),
   ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> retval_data)
   **  ((&((retval)  # "queue" ->ₛ "head")) # Ptr  |-> retval_2)
@@ -193,7 +193,7 @@ forall (retval_tail: Z) (retval_head: Z) (retval: Z) (retval_data: Z) (retval_ne
   (store_queue retval (@nil Z) )
 ) \/
 (
-forall (retval_tail: Z) (retval_head: Z) (retval: Z) (retval_data: Z) (retval_next: Z) (retval_2: Z) (PreH1 : (retval_data <= INT_MAX)) (PreH2 : (retval_data >= INT_MIN)) (PreH3 : (retval_2 <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (retval_data = 0)) (PreH6 : (retval <> 0)) (PreH7 : (retval_head = 0)) (PreH8 : (retval_tail = 0)),
+forall (retval: Z) (retval_head: Z) (retval_tail: Z) (retval_2: Z) (retval_next: Z) (retval_data: Z)  (PreH1 : (retval_data <= INT_MAX)) (PreH2 : (retval_data >= INT_MIN)) (PreH3 : (retval_2 <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (retval_data = 0)) (PreH6 : (retval <> 0)) (PreH7 : (retval_head = 0)) (PreH8 : (retval_tail = 0)),
   ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> retval_data)
   **  ((&((retval)  # "queue" ->ₛ "head")) # Ptr  |-> retval_2)
@@ -203,7 +203,7 @@ forall (retval_tail: Z) (retval_head: Z) (retval: Z) (retval_data: Z) (retval_ne
 ).
 
 Definition init_empty_queue_return_wit_1_split_goal_spatial :=
-forall (retval_tail: Z) (retval_head: Z) (retval: Z) (retval_data: Z) (retval_next: Z) (retval_2: Z) (PreH1 : (retval_data <= INT_MAX)) (PreH2 : (retval_data >= INT_MIN)) (PreH3 : (retval_2 <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (retval_data = 0)) (PreH6 : (retval <> 0)) (PreH7 : (retval_head = 0)) (PreH8 : (retval_tail = 0)),
+forall (retval: Z) (retval_head: Z) (retval_tail: Z) (retval_2: Z) (retval_next: Z) (retval_data: Z)  (PreH1 : (retval_data <= INT_MAX)) (PreH2 : (retval_data >= INT_MIN)) (PreH3 : (retval_2 <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (retval_data = 0)) (PreH6 : (retval <> 0)) (PreH7 : (retval_head = 0)) (PreH8 : (retval_tail = 0)),
   ((&((retval_2)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval_2)  # "list" ->ₛ "data")) # Int  |-> retval_data)
   **  ((&((retval)  # "queue" ->ₛ "head")) # Ptr  |-> retval_2)
@@ -219,7 +219,7 @@ Definition init_empty_queue_partial_solve_wit_1 :=
 .
 
 Definition init_empty_queue_partial_solve_wit_2 :=
-forall (retval_tail: Z) (retval_head: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_head = 0)) (PreH3 : (retval_tail = 0)),
+forall (retval: Z) (retval_head: Z) (retval_tail: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_head = 0)) (PreH3 : (retval_tail = 0)),
   ((&((retval)  # "queue" ->ₛ "head")) # Ptr  |-> retval_head)
   **  ((&((retval)  # "queue" ->ₛ "tail")) # Ptr  |-> retval_tail)
 |--

@@ -113,7 +113,7 @@ Definition CDCL_qcp_strategy10 :=
     ).
 
 Definition CDCL_qcp_strategy3 :=
-  forall (i : Z) (live : Z) (__default_app1_Z : (@list Z)) (p : Z) (cap : Z) (rows : (@list (@list Z))),
+  forall (i : Z) (live : Z) (p : Z) (cap : Z) (rows : (@list (@list Z))) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < live) ”) &&
@@ -125,7 +125,7 @@ Definition CDCL_qcp_strategy3 :=
       TT &&
       emp **
       ((IntPtrArray2.missing_i p live i row_ptr rows)) **
-      ((IntArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z))) **
+      ((IntArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant))) **
       ((PtrArray.undef_seg p live cap))
       ) ** (
       ALL (v : Z),
@@ -1846,13 +1846,13 @@ Definition CDCL_qcp_strategy80 :=
       ).
 
 Definition CDCL_qcp_strategy4 :=
-  forall (i : Z) (live : Z) (row_ptr : Z) (__default_app1_Z : (@list Z)) (rows : (@list (@list Z))) (p : Z) (cap : Z),
+  forall (i : Z) (live : Z) (row_ptr : Z) (rows : (@list (@list Z))) (p : Z) (cap : Z) `((@Inhabited (@list Z))),
     TT &&
     (“ (0 <= i) ”) &&
     (“ (i < live) ”) &&
     emp **
     ((IntPtrArray2.missing_i p live i row_ptr rows)) **
-    ((IntArray.full row_ptr (@Zlength Z (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z))) **
+    ((IntArray.full row_ptr (@Zlength Z (Znth i rows inhabitant)) (Znth i rows inhabitant))) **
     ((poly_store FET_ptr (p + (i * sizeof(PTR))) row_ptr)) **
     ((PtrArray.undef_seg p live cap))
     |--

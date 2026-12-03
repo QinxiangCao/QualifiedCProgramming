@@ -11,12 +11,12 @@ Proof.
   LLM_pre_process ltac:(
     specialize (PreH9 i ltac:(lia)); destruct PreH9; nia).
   specialize (PreH9 i ltac:(lia)).
-  assert (0 <= n_pre ÷ 2) by (apply Z.quot_pos; lia).
+  assert (0 <= n ÷ 2) by (apply Z.quot_pos; lia).
   dump_pre_spatial.
-  assert (i - n_pre ÷ 2 <= 200000) by lia.
-  assert ((i - n_pre ÷ 2) * 2000000000 <= 400000000000000) by nia.
+  assert (i - n ÷ 2 <= 200000) by lia.
+  assert ((i - n ÷ 2) * 2000000000 <= 400000000000000) by nia.
   assert (need <= 400000000000000) by lia.
-  assert (m_pre - Znth i sorted 0 <= 2000000000) by lia.
+  assert (m - Znth i sorted 0 <= 2000000000) by lia.
   lia.
 Qed.
 
@@ -53,11 +53,11 @@ Proof.
   apply Z.quot_pos; lia.
 Qed.
 
-Lemma proof_of_cost_entail_wit_1_split_goal_4 : cost_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(assumption).
-  exact (PreH7 j H).
-Qed.
+
+
+
+
+
 
 Lemma proof_of_cost_entail_wit_1 : cost_entail_wit_1.
 Proof.
@@ -65,7 +65,6 @@ Proof.
   - Goal_apply proof_of_cost_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_cost_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_cost_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_cost_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_cost_entail_wit_2_split_goal_1 : cost_entail_wit_2_split_goal_1.
@@ -98,17 +97,12 @@ Proof.
   - exact PreH14.
 Qed.
 
-Lemma proof_of_cost_entail_wit_3_1_split_goal_2 : cost_entail_wit_3_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(assumption).
-  exact (PreH8 j H).
-Qed.
+
 
 Lemma proof_of_cost_entail_wit_3_1 : cost_entail_wit_3_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_cost_entail_wit_3_1_split_goal_1.
-  - Goal_apply proof_of_cost_entail_wit_3_1_split_goal_2.
 Qed.
 
 Lemma proof_of_cost_entail_wit_3_2_split_goal_1 : cost_entail_wit_3_2_split_goal_1.
@@ -127,17 +121,12 @@ Proof.
   - exact PreH15.
 Qed.
 
-Lemma proof_of_cost_entail_wit_3_2_split_goal_2 : cost_entail_wit_3_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(assumption).
-  exact (PreH9 j H).
-Qed.
+
 
 Lemma proof_of_cost_entail_wit_3_2 : cost_entail_wit_3_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_cost_entail_wit_3_2_split_goal_1.
-  - Goal_apply proof_of_cost_entail_wit_3_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_goal_1.
@@ -211,7 +200,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (permutation_preserves_zindexed_bounds__solver_sort
-      values l1 n_pre 1 1000000000 PreH1 PreH9 PreH8) as [_ Hbounds].
+      values l1 n 1 1000000000 PreH1 PreH9 PreH8) as [_ Hbounds].
   apply Hbounds.
   exact H.
 Qed.
@@ -221,7 +210,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (permutation_preserves_zindexed_bounds__solver_sort
-      values l1 n_pre 1 1000000000 PreH1 PreH9 PreH8) as [Hlength _].
+      values l1 n 1 1000000000 PreH1 PreH9 PreH8) as [Hlength _].
   exact Hlength.
 Qed.
 
@@ -250,7 +239,7 @@ Proof.
       rewrite <- PreH6. reflexivity.
   - intros candidate Hcandidate Hreach.
     pose proof (median_raise_cost_le_of_reach__search_semantics
-      values sorted k_pre candidate PreH9 PreH10 Hreach) as Hcost.
+      values sorted k candidate PreH9 PreH10 Hreach) as Hcost.
     assert (Hhalf : 0 <= Zlength sorted / 2 < Zlength sorted).
     { rewrite PreH7. exact (conj PreH11 PreH12). }
     assert (Hupper : forall j, 0 <= j < Zlength sorted ->
@@ -262,17 +251,12 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  exact (PreH8 j H).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
-  Goal_apply proof_of_solver_entail_wit_2_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_1_split_goal_1 : solver_entail_wit_3_1_split_goal_1.
@@ -282,11 +266,11 @@ Proof.
   rewrite Z.quot_div_nonneg in PreH2 by lia.
   unfold MedianSearchBounds in PreH17 |- *.
   destruct PreH17 as [HloReach HhiExclude]. split.
-  - assert (Hhalf : 0 <= Zlength sorted_2 / 2 < Zlength sorted_2).
+  - assert (Hhalf : 0 <= Zlength sorted / 2 < Zlength sorted).
     { rewrite PreH10. split.
       - apply Z.div_pos; lia.
       - apply Z.div_lt_upper_bound; lia. }
-    assert (Hbase : Znth (Zlength sorted_2 / 2) sorted_2 0 <= lo).
+    assert (Hbase : Znth (Zlength sorted / 2) sorted 0 <= lo).
     { eapply reach_median_ge_original__search_semantics; eauto. }
     eapply median_raise_cost_reaches__search_semantics; eauto.
     + assert (0 <= (hi - lo + 1) / 2) by (apply Z.div_pos; lia). lia.
@@ -329,8 +313,8 @@ Proof.
   - exact HloReach.
   - intros candidate Hcandidate Hreach.
     pose proof (median_raise_cost_le_of_reach__search_semantics
-      values sorted_2 k_pre candidate PreH12 PreH13 Hreach) as HcandidateCost.
-    pose proof (median_raise_cost_monotone__search_semantics sorted_2
+      values sorted k candidate PreH12 PreH13 Hreach) as HcandidateCost.
+    pose proof (median_raise_cost_monotone__search_semantics sorted
       (lo + (hi - lo + 1) / 2) candidate ltac:(lia)) as HmonoCost.
     lia.
 Qed.
@@ -407,15 +391,13 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_partial_solve_wit_3_pure_split_goal_3 : solver_partial_solve_wit_3_pure_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
+
+
 
 Lemma proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_partial_solve_wit_3_pure_split_goal_1.
   - Goal_apply proof_of_solver_partial_solve_wit_3_pure_split_goal_2.
-  - Goal_apply proof_of_solver_partial_solve_wit_3_pure_split_goal_3.
 Qed.

@@ -15,23 +15,24 @@ Proof.
   LLM_pre_process ltac:(apply prefix_window_zero__initialization).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(exact PreH9).
-Qed.
-
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold IntArray.full, store_array.
   simpl store_array_rec.
   replace (1 - 0) with 1 by lia.
-  replace (row_pre + 0) with row_pre by lia.
-  replace (col_pre + 0) with col_pre by lia.
+  replace (row + 0) with row by lia.
+  replace (col + 0) with col by lia.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; auto; lia.
 Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -39,7 +40,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_spatial.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -1147,16 +1147,12 @@ Proof.
   split; assumption.
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1.
@@ -1170,16 +1166,12 @@ Proof.
   eapply optimal_prefix_at_end__termination_optimality; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_1_split_goal_2 : solver_entail_wit_4_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1.
@@ -1188,16 +1180,12 @@ Proof.
   eapply optimal_prefix_before_overflow__termination_optimality; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_2_split_goal_2 : solver_entail_wit_4_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_2_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_3_split_goal_1 : solver_entail_wit_4_3_split_goal_1.
@@ -1206,16 +1194,12 @@ Proof.
   eapply optimal_prefix_before_overflow__termination_optimality; eauto.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_3_split_goal_2 : solver_entail_wit_4_3_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_4_3 : solver_entail_wit_4_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_4_3_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_3_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
@@ -1228,11 +1212,11 @@ Proof.
   - cbn [fst snd].
     repeat rewrite IntArray.full_unfold.
     repeat rewrite IntArray.seg_empty.
-    cancel (CharArray.full s_pre (Zlength moves + 1) (moves +:: 0)).
-    replace (row_pre + 0 * sizeof(INT)) with row_pre by lia.
-    replace (col_pre + 0 * sizeof(INT)) with col_pre by lia.
-    cancel (row_pre # Int |-> rr).
-    cancel (col_pre # Int |-> cc).
+    cancel (CharArray.full s (Zlength moves + 1) (moves +:: 0)).
+    replace (row + 0 * sizeof(INT)) with row by lia.
+    replace (col + 0 * sizeof(INT)) with col by lia.
+    cancel (row # Int |-> rr).
+    cancel (col # Int |-> cc).
     split_pure_spatial.
     + cancel emp.
     + split_pures; dump_pre_spatial; lia.

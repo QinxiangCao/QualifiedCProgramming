@@ -5,63 +5,63 @@ Local Open Scope sac.
 (*----- Function delta -----*)
 
 Definition delta_safety_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre < y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (x: Z) (y: Z)  (PreH1 : (x < y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
 |--
-  “ ((y_pre - x_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (y_pre - x_pre )) ”
+  “ ((y - x ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (y - x )) ”
 .
 
 Definition delta_safety_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre >= y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
-  **  ((( &( "y" ) )) # Int  |-> y_pre)
+forall (x: Z) (y: Z)  (PreH1 : (x >= y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
+  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
 |--
-  “ ((x_pre - y_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x_pre - y_pre )) ”
+  “ ((x - y ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x - y )) ”
 .
 
 Definition delta_return_wit_1 :=
 (
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre >= y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (x >= y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
   TT && emp 
 |--
-  “ ((x_pre - y_pre ) = (Z.abs ((x_pre - y_pre )))) ”
+  “ ((x - y ) = (Z.abs ((x - y )))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre >= y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (x >= y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
   TT && emp 
 |--
-  “ ((x_pre - y_pre ) = (Z.abs ((x_pre - y_pre )))) ”
+  “ ((x - y ) = (Z.abs ((x - y )))) ”
   &&  emp
 ).
 
 Definition delta_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre >= y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
-  ((x_pre - y_pre ) = (Z.abs ((x_pre - y_pre ))))
+forall (x: Z) (y: Z)  (PreH1 : (x >= y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
+  ((x - y ) = (Z.abs ((x - y ))))
 .
 
 Definition delta_return_wit_2 :=
 (
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre < y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (x < y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
   TT && emp 
 |--
-  “ ((y_pre - x_pre ) = (Z.abs ((x_pre - y_pre )))) ”
+  “ ((y - x ) = (Z.abs ((x - y )))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre < y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
+forall (x: Z) (y: Z)  (PreH1 : (x < y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
   TT && emp 
 |--
-  “ ((y_pre - x_pre ) = (Z.abs ((x_pre - y_pre )))) ”
+  “ ((y - x ) = (Z.abs ((x - y )))) ”
   &&  emp
 ).
 
 Definition delta_return_wit_2_split_goal_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre < y_pre)) (PreH2 : (0 <= x_pre)) (PreH3 : (x_pre <= 100)) (PreH4 : (0 <= y_pre)) (PreH5 : (y_pre <= 100)),
-  ((y_pre - x_pre ) = (Z.abs ((x_pre - y_pre ))))
+forall (x: Z) (y: Z)  (PreH1 : (x < y)) (PreH2 : (0 <= x)) (PreH3 : (x <= 100)) (PreH4 : (0 <= y)) (PreH5 : (y <= 100)),
+  ((y - x ) = (Z.abs ((x - y ))))
 .
 
 Module Type VC_Correct.

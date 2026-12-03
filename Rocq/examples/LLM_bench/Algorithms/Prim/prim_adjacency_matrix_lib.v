@@ -174,7 +174,11 @@ Lemma int_ptr_array2_missing_store_row_merge_to_full :
 Proof.
   intros x i n row_ptr rows row Hi.
   sep_apply_r_atomic (IntPtrArray2.missing_i_merge_to_full x i n row_ptr rows row Hi).
-  entailer!.
+  unfold StorePtrAsElement.storeA.
+  change IntPtrArray2.ElemArray.full with IntArray.full.
+  cancel (IntPtrArray2.missing_i x n i row_ptr rows).
+  cancel ((x + i * sizeof (PTR)) # Ptr |-> row_ptr).
+  cancel (IntArray.full row_ptr (Zlength row) row).
 Qed.
 
 Lemma Zlength_replace_Znth_local :

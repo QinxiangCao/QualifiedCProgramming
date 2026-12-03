@@ -224,6 +224,10 @@ def acceptsDerivedPredModule (CRules : SeparationLogicSig)
 #check fun (P : Int -> Assertion) => (ALL x : Int, P x)
 #check fun (x value : Int) => x # INT |-> value
 #check fun (x : Int) => x # INT |->_
+example (x : Int) : (x # CHAR |->_) = undef_store_char SacContext.arch SacContext.rules x := rfl
+example (x : Int) : (x # Char |->_) = undef_store_char SacContext.arch SacContext.rules x := rfl
+example (x : Int) : (x # UCHAR |->_) = undef_store_uchar SacContext.arch SacContext.rules x := rfl
+example (x : Int) : (x # UChar |->_) = undef_store_uchar SacContext.arch SacContext.rules x := rfl
 #check fun (x value : Int) => x # INT128 |-> value
 #check fun (x value : Int) => x # UINT128 |-> value
 #check fun (x : Int) => x # INT128 |->_
@@ -1119,9 +1123,9 @@ example (x : Int) (value : fp32) :
     store_float TestRules x value =
       TestRules.andp
         (TestRules.coq_prop
-          (SimpleC.SL.CommonAssertion.isvalidptr_float x ∧ 0 <= bits_of_fp32 value ∧
+          (valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ 0 <= bits_of_fp32 value ∧
             bits_of_fp32 value <= Int.max_unsigned))
-        (store_4byte TestRules x (bits_of_fp32 value)) := rfl
+        (DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 (bits_of_fp32 value)) := rfl
 
 example (x : Int) (value : fp64) :
     store_finite_double TestRules x value =
@@ -1146,9 +1150,8 @@ example (P : Prop) (x : Int) (value : fp64) :
       TestRules.andp (TestRules.coq_prop P) (store_double TestRules x value) := rfl
 
 example (x value : Int)
-    (hRange : SimpleC.SL.CommonAssertion.isvalidptr_int x ∧ value <= Int.max_signed ∧
-      value >= Int.min_signed) :
-    store_4byte TestRules x value |-- store_int TestRules x value := by
+    (hRange : valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ valid_signed_value 4 value) :
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- store_int TestRules x value := by
   entailer!
 
 example (ty : front_end_type) (x : Int) :
@@ -1307,17 +1310,14 @@ example (P : Assertion) :
 -- pre_process exports store guards, while sep_apply still matches a rule
 -- stated with the original canonical store wrappers.
 example (x value ptrAddr ptrValue : Int) (P : Assertion)
-    (hInt : SimpleC.SL.CommonAssertion.isvalidptr_int x ∧ value <= Int.max_signed ∧
-      value >= Int.min_signed)
-    (hPtr : SimpleC.SL.CommonAssertion.isvalidptr ptrAddr ∧ ptrValue >= 0 ∧
-      ptrValue <= Int.max_unsigned)
+    (hInt : valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ valid_signed_value 4 value)
+    (hPtr : valid_object SimpleC.SL.CArch.Arch32 ptrAddr 4 4 ∧ DerivedPredSig.valid_ptr_value SimpleC.SL.CArch.Arch32 ptrValue)
     (hRule : DerivedPredSig.store_int SimpleC.SL.CArch.Arch32
       SimpleC.SL.CArch.BigEndian TestRules x value **
       DerivedPredSig.store_ptr SimpleC.SL.CArch.Arch32
         SimpleC.SL.CArch.BigEndian TestRules ptrAddr ptrValue |-- P) :
-    DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules x value **
-      DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules
-        ptrAddr ptrValue |-- P := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value **
+      DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules ptrAddr 4 ptrValue |-- P := by
   sep_apply hRule
   simpl_auto
 
@@ -1366,53 +1366,45 @@ noncomputable def wrappedStorePair
   wrappedStoreInt x value ** wrappedStorePtr ptrAddr ptrValue
 
 example (x value ptrAddr ptrValue : Int) (P : Assertion)
-    (hInt : SimpleC.SL.CommonAssertion.isvalidptr_int x ∧ value <= Int.max_signed ∧
-      value >= Int.min_signed)
-    (hPtr : SimpleC.SL.CommonAssertion.isvalidptr ptrAddr ∧ ptrValue >= 0 ∧
-      ptrValue <= Int.max_unsigned)
+    (hInt : valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ valid_signed_value 4 value)
+    (hPtr : valid_object SimpleC.SL.CArch.Arch32 ptrAddr 4 4 ∧ DerivedPredSig.valid_ptr_value SimpleC.SL.CArch.Arch32 ptrValue)
     (hRule : wrappedStoreInt x value ** wrappedStorePtr ptrAddr ptrValue |-- P) :
-    DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules x value **
-      DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules
-        ptrAddr ptrValue |-- P := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value **
+      DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules ptrAddr 4 ptrValue |-- P := by
   sep_apply hRule
   simpl_auto
 
 -- Guard removal runs after a transparent composite predicate is normalized.
 example (x value ptrAddr ptrValue : Int) (P : Assertion)
-    (hInt : SimpleC.SL.CommonAssertion.isvalidptr_int x ∧ value <= Int.max_signed ∧
-      value >= Int.min_signed)
-    (hPtr : SimpleC.SL.CommonAssertion.isvalidptr ptrAddr ∧ ptrValue >= 0 ∧
-      ptrValue <= Int.max_unsigned)
+    (hInt : valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ valid_signed_value 4 value)
+    (hPtr : valid_object SimpleC.SL.CArch.Arch32 ptrAddr 4 4 ∧ DerivedPredSig.valid_ptr_value SimpleC.SL.CArch.Arch32 ptrValue)
     (hRule : wrappedStorePair x value ptrAddr ptrValue |-- P) :
-    DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules x value **
-      DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules
-        ptrAddr ptrValue |-- P := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value **
+      DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules ptrAddr 4 ptrValue |-- P := by
   sep_apply hRule
   simpl_auto
 
 -- Coq unification follows transparent aliases without a small fixed depth.
 -- Cover both four- and five-link alias chains.
 example (x value : Int) (P : Assertion)
-    (hInt : SimpleC.SL.CommonAssertion.isvalidptr_int x ∧ value <= Int.max_signed ∧
-      value >= Int.min_signed)
+    (hInt : valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ valid_signed_value 4 value)
     (hRule : wrappedStoreInt4 x value |-- P) :
-    DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules x value |-- P := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- P := by
   sep_apply hRule
   simpl_auto
 
 example (x value : Int) (P : Assertion)
-    (hInt : SimpleC.SL.CommonAssertion.isvalidptr_int x ∧ value <= Int.max_signed ∧
-      value >= Int.min_signed)
+    (hInt : valid_object SimpleC.SL.CArch.Arch32 x 4 4 ∧ valid_signed_value 4 value)
     (hRule : wrappedStoreInt5 x value |-- P) :
-    DerivedPredSig.store_4byte SimpleC.SL.CArch.BigEndian TestRules x value |-- P := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- P := by
   sep_apply hRule
   simpl_auto
 
 -- The selected SAC rule projection and its concrete value denote the same
 -- finite store atom.
 example (x value : Int) (P : Assertion)
-    (hRule : store_4byte SacContext.rules x value |-- P) :
-    store_4byte TestRules x value |-- P := by
+    (hRule : DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian SacContext.rules x 4 value |-- P) :
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- P := by
   sep_apply hRule
   entailer!
 
@@ -1420,22 +1412,22 @@ example (x value : Int) (P : Assertion)
 -- addresses, values, or store widths.
 set_option linter.unusedVariables false in
 example (x y value : Int) (hxy : x ≠ y)
-    (hRule : store_4byte TestRules x value |-- emp) :
-    store_4byte TestRules y value |-- store_4byte TestRules y value := by
+    (hRule : DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- emp) :
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules y 4 value |-- DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules y 4 value := by
   fail_if_success sep_apply hRule
   exact TestRules.toContext.derivable1_refl _
 
 set_option linter.unusedVariables false in
 example (x value other : Int) (hvalue : value ≠ other)
-    (hRule : store_4byte TestRules x value |-- emp) :
-    store_4byte TestRules x other |-- store_4byte TestRules x other := by
+    (hRule : DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- emp) :
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 other |-- DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 other := by
   fail_if_success sep_apply hRule
   exact TestRules.toContext.derivable1_refl _
 
 set_option linter.unusedVariables false in
 example (x value : Int)
     (hRule : store_2byte TestRules x value |-- emp) :
-    store_4byte TestRules x value |-- store_4byte TestRules x value := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value := by
   fail_if_success sep_apply hRule
   exact TestRules.toContext.derivable1_refl _
 
@@ -1453,7 +1445,7 @@ example (x value : Int)
 set_option linter.unusedVariables false in
 example (x value : Int)
     (hRule : store_4byte_noninit TestRules x |-- emp) :
-    store_4byte TestRules x value |-- store_4byte TestRules x value := by
+    DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value |-- DerivedPredSig.store_bytes_Z SimpleC.SL.CArch.BigEndian TestRules x 4 value := by
   fail_if_success sep_apply hRule
   exact TestRules.toContext.derivable1_refl _
 
@@ -1477,6 +1469,26 @@ example (x value : Int)
     store_ptr TestRules x value |-- store_ptr TestRules x value := by
   fail_if_success sep_apply hRule
   exact TestRules.toContext.derivable1_refl _
+
+example (P Q : SacContext.Assertion) : P |-- P := by
+  sepcon_contains P (Q ** P)
+  fail_if_success sepcon_contains emp (Q ** P)
+  exact TestRules.toContext.derivable1_refl _
+
+example (P : Int → SacContext.Assertion) (Q : SacContext.Assertion)
+    (h : ∀ n, P n |-- Q) : (EX n : Int, P n) |-- Q := by
+  apply_exp_left
+  exact h
+
+example (P : SacContext.Assertion) (Q : Int → SacContext.Assertion)
+    (h : ∀ n, P |-- Q n) : P |-- (ALL n : Int, Q n) := by
+  apply_allp_right
+  exact h
+
+example (P Q R S : SacContext.Assertion) (h : ((P ** Q) ** R) |-- S) :
+    (P ** (Q ** R)) |-- S := by
+  sepcon_assoc_change_in h
+  exact h
 
 #print axioms merge_int_equiv
 #print axioms store_16byte

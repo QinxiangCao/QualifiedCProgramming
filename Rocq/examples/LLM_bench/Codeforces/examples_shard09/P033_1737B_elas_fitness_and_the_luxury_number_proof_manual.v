@@ -101,7 +101,7 @@ Proof.
   pose proof (Z.div_mod ((hi - lo) + 1) 2 ltac:(lia)) as Hdiv.
   pose proof (Z.mod_pos_bound ((hi - lo) + 1) 2 ltac:(lia)) as Hmod.
   assert (Hmidpos : 0 < lo + ((hi - lo) + 1) / 2) by lia.
-  rewrite (zdiv_equiv v_pre (lo + ((hi - lo) + 1) / 2)) in PreH1 by lia.
+  rewrite (zdiv_equiv v (lo + ((hi - lo) + 1) / 2)) in PreH1 by lia.
   unfold SqrtSearchBounds in *.
   split.
   - apply div_upper_implies_square_le__isqrt_invariant; assumption.
@@ -141,15 +141,15 @@ Proof.
   pose proof (Z.div_mod ((hi - lo) + 1) 2 ltac:(lia)) as Hdiv.
   pose proof (Z.mod_pos_bound ((hi - lo) + 1) 2 ltac:(lia)) as Hmod.
   assert (Hmidpos : 0 < lo + ((hi - lo) + 1) / 2) by lia.
-  rewrite (zdiv_equiv v_pre (lo + ((hi - lo) + 1) / 2)) in PreH1 by lia.
+  rewrite (zdiv_equiv v (lo + ((hi - lo) + 1) / 2)) in PreH1 by lia.
   unfold SqrtSearchBounds in *.
   split.
   - exact (proj1 PreH8).
   - assert (Hlower :
-        v_pre / (lo + ((hi - lo) + 1) / 2) < lo + ((hi - lo) + 1) / 2) by lia.
+        v / (lo + ((hi - lo) + 1) / 2) < lo + ((hi - lo) + 1) / 2) by lia.
     pose proof
       (div_lower_implies_square_gt__isqrt_invariant
-         v_pre (lo + ((hi - lo) + 1) / 2) PreH3 Hmidpos Hlower) as Hsquare.
+         v (lo + ((hi - lo) + 1) / 2) PreH3 Hmidpos Hlower) as Hsquare.
     nia.
 Qed.
 
@@ -197,7 +197,7 @@ Lemma proof_of_count_upto_safety_wit_3_split_goal_1 : count_upto_safety_wit_3_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   dump_pre_spatial.
@@ -208,7 +208,7 @@ Lemma proof_of_count_upto_safety_wit_3_split_goal_2 : count_upto_safety_wit_3_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   dump_pre_spatial.
@@ -226,7 +226,7 @@ Lemma proof_of_count_upto_safety_wit_4_split_goal_1 : count_upto_safety_wit_4_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   dump_pre_spatial.
@@ -237,7 +237,7 @@ Lemma proof_of_count_upto_safety_wit_4_split_goal_2 : count_upto_safety_wit_4_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   dump_pre_spatial.
@@ -288,7 +288,7 @@ Lemma proof_of_count_upto_entail_wit_1_split_goal_2 : count_upto_entail_wit_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   lia.
@@ -298,7 +298,7 @@ Lemma proof_of_count_upto_entail_wit_1_split_goal_3 : count_upto_entail_wit_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   lia.
@@ -308,7 +308,7 @@ Lemma proof_of_count_upto_entail_wit_1_split_goal_4 : count_upto_entail_wit_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   lia.
@@ -318,7 +318,7 @@ Lemma proof_of_count_upto_entail_wit_1_split_goal_5 : count_upto_entail_wit_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
-    (isqrt_root_range__count_setup x_pre retval ltac:(lia) PreH4 PreH1)
+    (isqrt_root_range__count_setup x retval ltac:(lia) PreH4 PreH1)
     as Hrange.
   destruct Hrange as [Hlo Hhi].
   lia.
@@ -339,7 +339,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst base.
   pose proof (luxury_block_prefix_hit_step__count_transitions
-    x_pre s m cnt PreH5 (conj PreH9 PreH2) PreH14 PreH1) as Hstep.
+    x s m cnt PreH5 (conj PreH9 PreH2) PreH14 PreH1) as Hstep.
   exact (proj1 Hstep).
 Qed.
 
@@ -348,7 +348,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst base.
   pose proof (luxury_block_prefix_hit_step__count_transitions
-    x_pre s m cnt PreH5 (conj PreH9 PreH2) PreH14 PreH1) as Hstep.
+    x s m cnt PreH5 (conj PreH9 PreH2) PreH14 PreH1) as Hstep.
   pose proof (proj2 Hstep) as Hbound.
   lia.
 Qed.
@@ -358,7 +358,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst base.
   pose proof (luxury_block_prefix_hit_step__count_transitions
-    x_pre s m cnt PreH5 (conj PreH9 PreH2) PreH14 PreH1) as Hstep.
+    x s m cnt PreH5 (conj PreH9 PreH2) PreH14 PreH1) as Hstep.
   exact (proj2 Hstep).
 Qed.
 
@@ -375,7 +375,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst base.
   apply (luxury_block_prefix_miss_step__count_transitions
-    x_pre s m cnt PreH5 (conj PreH9 PreH2) PreH14).
+    x s m cnt PreH5 (conj PreH9 PreH2) PreH14).
   lia.
 Qed.
 
@@ -402,8 +402,8 @@ Qed.
 Lemma proof_of_count_upto_return_wit_2_split_goal_1 : count_upto_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (x_pre = 0) by lia.
-  subst x_pre.
+  assert (x = 0) by lia.
+  subst x.
   unfold LuxuryCountUpto.
   symmetry.
   apply set_card_empty__count_final.

@@ -16,11 +16,11 @@ Proof.
     (Znth i cubes nil)) with
     (IntArray2.full (p + i * m * k * sizeof (INT)) m k
       (Znth i cubes nil)).
-  Intros_r plane __default_app1_app1_Z.
+  Intros_r plane.
   apply_sepcon_adjoint.
   Intros.
   subst plane.
-  rewrite (Znth_indep cubes i __default_app1_app1_Z nil) by lia.
+  rewrite (Znth_indep cubes i inhabitant nil) by lia.
   cancel.
 Qed.
 
@@ -33,7 +33,7 @@ Proof.
   prop_apply (IntArray3.full_Zlength p n m k cubes). Intros.
   sep_apply (IntArray3.full_split_to_missing_i p i n m k cubes) ; try lia.
   cancel (IntArray3.missing_i p i 0 n m k cubes).
-  rewrite (Znth_indep cubes i __default_app1_app1_Z nil) by lia.
+  rewrite (Znth_indep cubes i inhabitant nil) by lia.
   change (IntArray3.PlaneArray.full (IntArray3.plane_addr p m k i) m k
     (Znth i cubes nil)) with
     (IntArray2.full (p + i * m * k * sizeof (INT)) m k
@@ -57,11 +57,11 @@ Proof.
     (Znth i cubes nil)) with
     (IntArray2.full (p + i * m * k * sizeof (INT)) m k
       (Znth i cubes nil)).
-  Intros_r plane __default_app1_app1_Z.
+  Intros_r plane.
   apply_sepcon_adjoint.
   Intros.
   subst plane.
-  rewrite (Znth_indep cubes i __default_app1_app1_Z nil) by lia.
+  rewrite (Znth_indep cubes i inhabitant nil) by lia.
   cancel.
 Qed.
 
@@ -86,11 +86,11 @@ Proof.
   prop_apply (IntArray3.missing_i_Zlength p i 0 n m k cubes).
   Intros.
   pose proof (IntArray3.missing_i_merge_to_full
-        p i n m k cubes (Znth i cubes __default_app1_app1_Z)) as Hmerge.
+        p i n m k cubes (Znth i cubes inhabitant)) as Hmerge.
   change (IntArray3.PlaneArray.full (IntArray3.plane_addr p m k i) m k
-    (Znth i cubes __default_app1_app1_Z)) with
+    (Znth i cubes inhabitant)) with
     (IntArray2.full (p + i * m * k * sizeof (INT)) m k
-      (Znth i cubes __default_app1_app1_Z)) in Hmerge.
+      (Znth i cubes inhabitant)) in Hmerge.
   sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
@@ -104,11 +104,11 @@ Proof.
   prop_apply (IntArray3.missing_i_Zlength p i 0 n m k cubes).
   Intros.
   pose proof (IntArray3.missing_i_merge_to_full
-        p i n m k cubes (Znth i cubes __default_app1_app1_Z)) as Hmerge.
+        p i n m k cubes (Znth i cubes inhabitant)) as Hmerge.
   change (IntArray3.PlaneArray.full (IntArray3.plane_addr p m k i) m k
-    (Znth i cubes __default_app1_app1_Z)) with
+    (Znth i cubes inhabitant)) with
     (IntArray2.full (p + i * m * k * sizeof (INT)) m k
-      (Znth i cubes __default_app1_app1_Z)) in Hmerge.
+      (Znth i cubes inhabitant)) in Hmerge.
   sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.

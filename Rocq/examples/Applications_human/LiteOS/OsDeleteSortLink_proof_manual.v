@@ -57,24 +57,24 @@ Proof.
   split_pure_spatial.
   - unfold store_dll.
     pose proof dllseg_shift_rev_to_dllseg
-      (storesortedLinkNode storeA) v_5 v_pstPrev x (map sortedLinkNodeMapping l2)
+      (storesortedLinkNode storeA) v_2 v_pstPrev x (map sortedLinkNodeMapping l2)
       as Hshift_rev.
     sep_apply Hshift_rev.
     Intros py.
     pose proof dllseg_shift_to_dllseg
-      (storesortedLinkNode storeA) x v_6 v_pstNext (map sortedLinkNodeMapping l1)
+      (storesortedLinkNode storeA) x v v_pstNext (map sortedLinkNodeMapping l1)
       as Hshift.
     sep_apply Hshift.
     Intros x0.
     Exists x0 py.
     pose proof storesortedLinkNode_split A storeA
-      &( node_pre # "SortLinkList" ->ₛ "sortLinkNode") node_pre a t
+      &( node # "SortLinkList" ->ₛ "sortLinkNode") node a t
       as Hnode.
     simpl in Hnode.
     sep_apply Hnode.
     pose proof dllseg_head_insert
       (sortedLinkNode A) (storesortedLinkNode storeA)
-      v_6 v_pstPrev v_5 x py (mksortedLinkNode a t)
+      v v_pstPrev v_2 x py (mksortedLinkNode a t)
       (map sortedLinkNodeMapping l2) as Hinsert.
     rewrite PreH5 in Hinsert.
     rewrite PreH5.
@@ -83,11 +83,11 @@ Proof.
       intros Hinsert.
       sep_apply Hinsert.
       pose proof dllseg_concat
-        (storesortedLinkNode storeA) x0 x v_pstNext v_6 x py
+        (storesortedLinkNode storeA) x0 x v_pstNext v x py
         (map sortedLinkNodeMapping l1)
         ({|
           data := {| sl_data := a; responseTime := t |};
-          ptr := &( node_pre # "SortLinkList" ->ₛ "sortLinkNode")
+          ptr := &( node # "SortLinkList" ->ₛ "sortLinkNode")
         |} :: map sortedLinkNodeMapping l2) as Hconcat.
       rewrite PreH4 in Hconcat.
       rewrite PreH4.
@@ -154,7 +154,7 @@ Proof.
     pose proof dllseg_to_dllseg_shift (storesortedLinkNode storeA) h x &( node # "SortLinkList" ->ₛ "sortLinkNode") py (map sortedLinkNodeMapping l1).
     sep_apply (H0).
 
-    Exists &( node # "SortLinkList" ->ₛ "sortLinkNode") z &( node # "SortLinkList" ->ₛ "sortLinkNode") py.
+    Exists py &( node # "SortLinkList" ->ₛ "sortLinkNode") z &( node # "SortLinkList" ->ₛ "sortLinkNode").
     split_pure_spatial.
     - csimpl.
       cancel (&( &( node # "SortLinkList" ->ₛ "sortLinkNode") ->ₛ "pstPrev") # Ptr |-> py).
@@ -178,8 +178,8 @@ Proof.
     unfold storesortedLinkNode.
     Intros y.
     simpl.
-    apply addr_of_arrow_field_inv in H.
-    rewrite H.
+    apply sortlink_arrow_field_inv_equiv in H.
+    setoid_rewrite H.
     cancel.
 Qed.
 

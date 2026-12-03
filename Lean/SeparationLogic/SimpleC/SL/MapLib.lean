@@ -88,15 +88,15 @@ private theorem iter_sepcon_extract_middle (CRules : SeparationLogicSig)
       (CRules.toContext.iter_sepcon (xs ++ P :: zs))
       (CRules.sepcon (CRules.toContext.iter_sepcon (xs ++ zs)) P) := by
   exact CRules.toContext.derivable1_trans _ _ _
-    (CRules.toContext.derivable1_sepcon_iter_sepcon2 xs (P :: zs)) <|
+    (CRules.toContext.derivable1_iter_sepcon_app2 xs (P :: zs)) <|
     CRules.toContext.derivable1_trans _ _ _
       (CRules.toContext.derivable1_sepcon_mono _ _ _ _
         (CRules.toContext.derivable1_refl _)
-        (CRules.toContext.derivable1_sepcon_iter_sepcon2 [P] zs)) <|
+        (CRules.toContext.derivable1_iter_sepcon_app2 [P] zs)) <|
       CRules.toContext.derivable1_trans _ _ _
         (logic_equiv_sepcon_swap_middle CRules _ _ _).left <|
         CRules.toContext.derivable1_sepcon_mono _ _ _ _
-          (CRules.toContext.derivable1_sepcon_iter_sepcon1 xs zs)
+          (CRules.toContext.derivable1_iter_sepcon_app1 xs zs)
           (iter_sepcon_single_equiv CRules P).left
 
 private theorem iter_sepcon_insert_middle (CRules : SeparationLogicSig)
@@ -106,15 +106,15 @@ private theorem iter_sepcon_insert_middle (CRules : SeparationLogicSig)
       (CRules.toContext.iter_sepcon (xs ++ P :: zs)) := by
   exact CRules.toContext.derivable1_trans _ _ _
     (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-      (CRules.toContext.derivable1_sepcon_iter_sepcon2 xs zs)
+      (CRules.toContext.derivable1_iter_sepcon_app2 xs zs)
       (iter_sepcon_single_equiv CRules P).right) <|
     CRules.toContext.derivable1_trans _ _ _
       (logic_equiv_sepcon_swap_middle CRules _ _ _).right <|
       CRules.toContext.derivable1_trans _ _ _
         (CRules.toContext.derivable1_sepcon_mono _ _ _ _
           (CRules.toContext.derivable1_refl _)
-          (CRules.toContext.derivable1_sepcon_iter_sepcon1 [P] zs)) <|
-        CRules.toContext.derivable1_sepcon_iter_sepcon1 xs (P :: zs)
+          (CRules.toContext.derivable1_iter_sepcon_app1 [P] zs)) <|
+        CRules.toContext.derivable1_iter_sepcon_app1 xs (P :: zs)
 
 private theorem iter_sepcon_all_emp (CRules : SeparationLogicSig)
     (xs : List CRules.expr)
@@ -132,7 +132,7 @@ private theorem iter_sepcon_all_emp (CRules : SeparationLogicSig)
       have hxs := ih htail
       constructor
       · exact CRules.toContext.derivable1_trans _ _ _
-          (CRules.toContext.derivable1_sepcon_iter_sepcon2 [x] xs) <|
+          (CRules.toContext.derivable1_iter_sepcon_app2 [x] xs) <|
           CRules.toContext.derivable1_trans _ _ _
             (CRules.toContext.derivable1_sepcon_mono _ _ _ _
               (CRules.toContext.derivable1_trans _ _ _
@@ -146,7 +146,7 @@ private theorem iter_sepcon_all_emp (CRules : SeparationLogicSig)
               (CRules.toContext.derivable1_trans _ _ _
                 hx.right (iter_sepcon_single_equiv CRules x).right)
               hxs.right)
-            (CRules.toContext.derivable1_sepcon_iter_sepcon1 [x] xs)
+            (CRules.toContext.derivable1_iter_sepcon_app1 [x] xs)
 
 theorem store_map_split (CRules : SeparationLogicSig) {A B : Type}
     (P : A -> B -> CRules.expr) (a : A) (b : B) (m : A -> Option B)

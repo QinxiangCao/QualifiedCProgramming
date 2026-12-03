@@ -52,19 +52,10 @@ theorem proof_of_exgcd_safety_wit_17 : SimpleC.EE.QCP_demos_LLM.generated.exgcd_
 theorem proof_of_exgcd_safety_wit_20 : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_safety_wit_20 := by
   sorry
 
-theorem proof_of_exgcd_partial_solve_wit_1_pure : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_exgcd_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_exgcd_partial_solve_wit_2_pure : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_exgcd_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_exgcd_partial_solve_wit_3_pure : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_exgcd_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.exgcd_goal.exgcd_partial_solve_wit_3 := by

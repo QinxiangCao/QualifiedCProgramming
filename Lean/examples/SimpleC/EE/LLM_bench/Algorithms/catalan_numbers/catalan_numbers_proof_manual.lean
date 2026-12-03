@@ -26,7 +26,8 @@ private theorem sum_cell_int_range (n : Int) (table : List Int) (row col : Int)
   exact StackCellBound_int_range__cell_dp row col _ (by omega) (by omega) hb
 
 -- Previously proved auxiliary statements retained for proof audits.
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 private theorem prefix_bounds (n : Int) (table : List Int) (written : Int)
     (hp : StackTablePrefix n table written) :
     ∀ r c, ((((0 ≤ r ∧ r ≤ n) ∧ 0 ≤ c) ∧ c ≤ n) ∧ (r*(n+1)+c < written)) →
@@ -116,10 +117,10 @@ theorem proof_of_solve_entail_wit_1 : solve_entail_wit_1 := by
   have hbounds := prefix_bounds n [] 0 hp
   Exists ([] : List Int)
   simp only [Int.zero_mul]
-  sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("f")) 64)
-  sep_apply (naive_C_Rules.IntArray.undef_seg_split_to_undef_seg (&("f")) 0 ((n+1)*(n+1)) 64 hsize)
+  sep_apply (intArray.undef_full_to_undef_seg (&("f")) 64)
+  sep_apply (intArray.undef_seg_split_to_undef_seg (&("f")) 0 ((n+1)*(n+1)) 64 hsize)
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (naive_C_Rules.IntArray.seg_empty (&("f")) 0 0)).2)
+    (intArray.seg_empty (&("f")) 0 0)).2)
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -141,32 +142,14 @@ theorem proof_of_solve_entail_wit_2 : solve_entail_wit_2 := by
 
 theorem proof_of_solve_entail_wit_3_split_goal_2 : solve_entail_wit_3_split_goal_2 := by
   unfold solve_entail_wit_3_split_goal_2
-  intro n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    simp only [Int.sub_mul, Int.one_mul]
-    omega
-
-theorem proof_of_solve_entail_wit_3_split_goal_3 : solve_entail_wit_3_split_goal_3 := by
-  unfold solve_entail_wit_3_split_goal_3
-  intro n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    have PreH7 : (i <= n_pre) := NewPreH7
-    have hm := Int.mul_le_mul_of_nonneg_right PreH7 (show 0 ≤ n_pre + 1 by omega)
-    simp only [Int.add_mul, Int.one_mul]
-    omega
+  intro n_pre table_2 i j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+  have hm := Int.mul_le_mul_of_nonneg_right NewPreH7 (show 0 ≤ n_pre + 1 by omega)
+  nlinarith
 
 theorem proof_of_solve_entail_wit_3 : solve_entail_wit_3 := by
   unfold solve_entail_wit_3
   right
-  intro n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+  intro n_pre table_2 i j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
   have PreH1 : (j = (0 : Int)) := NewPreH1
   have PreH2 : (i ≠ (0 : Int)) := NewPreH2
   have PreH3 : (j <= n_pre) := NewPreH3
@@ -184,37 +167,19 @@ theorem proof_of_solve_entail_wit_3 : solve_entail_wit_3 := by
       | assumption
       | omega
       | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-      | exact proof_of_solve_entail_wit_3_split_goal_2 n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
-      | exact proof_of_solve_entail_wit_3_split_goal_3 n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+      | (solve | simp only [Int.sub_mul, Int.one_mul]; omega)
+      | exact proof_of_solve_entail_wit_3_split_goal_2 n_pre table_2 i j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
 
 theorem proof_of_solve_entail_wit_4_split_goal_2 : solve_entail_wit_4_split_goal_2 := by
   unfold solve_entail_wit_4_split_goal_2
-  intro n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    simp only [Int.sub_mul, Int.one_mul]
-    omega
-
-theorem proof_of_solve_entail_wit_4_split_goal_3 : solve_entail_wit_4_split_goal_3 := by
-  unfold solve_entail_wit_4_split_goal_3
-  intro n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    have PreH7 : (i <= n_pre) := NewPreH7
-    have hm := Int.mul_le_mul_of_nonneg_right PreH7 (show 0 ≤ n_pre + 1 by omega)
-    simp only [Int.add_mul, Int.one_mul]
-    omega
+  intro n_pre table_2 i j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+  have hm := Int.mul_le_mul_of_nonneg_right NewPreH7 (show 0 ≤ n_pre + 1 by omega)
+  nlinarith
 
 theorem proof_of_solve_entail_wit_4 : solve_entail_wit_4 := by
   unfold solve_entail_wit_4
   right
-  intro n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+  intro n_pre table_2 i j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
   have PreH1 : (j ≠ (0 : Int)) := NewPreH1
   have PreH2 : (i ≠ (0 : Int)) := NewPreH2
   have PreH3 : (j <= n_pre) := NewPreH3
@@ -232,8 +197,8 @@ theorem proof_of_solve_entail_wit_4 : solve_entail_wit_4 := by
       | assumption
       | omega
       | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-      | exact proof_of_solve_entail_wit_4_split_goal_2 n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
-      | exact proof_of_solve_entail_wit_4_split_goal_3 n_pre table_2 j i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+      | (solve | simp only [Int.sub_mul, Int.one_mul]; omega)
+      | exact proof_of_solve_entail_wit_4_split_goal_2 n_pre table_2 i j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
 
 theorem aux_solve_entail_wit_5_1_split_goal_1 : (forall (n_pre : Int) (table_2 : (List Int)) (j : Int) (i : Int) (retval : Int) (PreH1 : (retval = ((i * (n_pre + 1)) + j))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= ((n_pre + 1) * (n_pre + 1)))) (PreH4 : (i = (0 : Int))) (PreH5 : (j <= n_pre)) (PreH6 : ((0 : Int) <= n_pre)) (PreH7 : (n_pre <= 7)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n_pre)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (n_pre + 1))) (PreH12 : (StackRowProgress n_pre table_2 i j)) ,
   (StackRowProgress n_pre (table_2 ++ (1 :: (@List.nil Int))) (0 : Int) (j + 1))) := by
@@ -251,7 +216,7 @@ theorem aux_solve_entail_wit_5_1_split_goal_1 : (forall (n_pre : Int) (table_2 :
 theorem proof_of_solve_entail_wit_5_1 : solve_entail_wit_5_1 := by
   unfold solve_entail_wit_5_1
   right
-  intro n_pre table_2 j i retval NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
+  intro n_pre table_2 i j retval NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11
   have PreH1 : (retval = ((i * (n_pre + 1)) + j)) := NewPreH1
   have PreH2 : ((0 : Int) <= retval) := by first | assumption | (simp_all only [Int.zero_mul, Int.mul_zero, Int.zero_add, Int.add_zero] <;> nlinarith)
   have PreH3 : (retval <= ((n_pre + 1) * (n_pre + 1))) := by first | assumption | (simp_all only [Int.zero_mul, Int.mul_zero, Int.zero_add, Int.add_zero] <;> nlinarith)
@@ -369,7 +334,7 @@ theorem proof_of_solve_entail_wit_5_3 : solve_entail_wit_5_3 := by
 theorem proof_of_solve_entail_wit_6 : solve_entail_wit_6 := by
   unfold solve_entail_wit_6
   right
-  intro n table j i hj hn0 hn hi0 hin hj0 hjn hp hv
+  intro n table i j hj hn0 hn hi0 hin hj0 hjn hp hv
   have he : j = n+1 := by omega
   have hp' : StackTablePrefix n table ((i+1)*(n+1)) := by
     simpa only [he, Int.add_mul, Int.one_mul] using hp
@@ -398,8 +363,8 @@ theorem proof_of_solve_entail_wit_7 : solve_entail_wit_7 := by
     simpa only [StackCellIndex, Int.add_zero] using hcorrect (by omega)
   Exists table
   sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (naive_C_Rules.IntArray.undef_seg_empty (&("f")) ((n+1)*(n+1)))).1)
-  sep_apply (naive_C_Rules.IntArray.seg_to_full (&("f")) 0 ((n+1)*(n+1)) table)
+    (intArray.undef_seg_empty (&("f")) ((n+1)*(n+1)))).1)
+  sep_apply (intArray.seg_to_full (&("f")) 0 ((n+1)*(n+1)) table)
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   split_pure_spatial
   · cancel
@@ -415,9 +380,9 @@ theorem proof_of_solve_entail_wit_8 : solve_entail_wit_8 := by
     · exact Int.mul_nonneg (by omega) (by omega)
     · nlinarith
   split_pure_spatial
-  · sep_apply (naive_C_Rules.IntArray.full_to_undef_full (&("f")) ((n+1)*(n+1)) table)
-    sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("f")) ((n+1)*(n+1)))
-    sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("f")) 0 ((n+1)*(n+1)) 64 hsize)
+  · sep_apply (intArray.full_to_undef_full (&("f")) ((n+1)*(n+1)) table)
+    sep_apply (intArray.undef_full_to_undef_seg (&("f")) ((n+1)*(n+1)))
+    sep_apply (intArray.undef_seg_merge_to_undef_full (&("f")) 0 ((n+1)*(n+1)) 64 hsize)
     simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
     exact naive_C_Rules.toContext.derivable1_refl _
   · dump_pre_spatial

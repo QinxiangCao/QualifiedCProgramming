@@ -36,7 +36,7 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (result * a) modulus_pre ltac:(lia)) as Hresult_mod.
+    (Z.mod_pos_bound (result * a_2) modulus ltac:(lia)) as Hresult_mod.
   lia.
 Qed.
 
@@ -46,7 +46,7 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (result * a) modulus_pre ltac:(lia)) as Hresult_mod.
+    (Z.mod_pos_bound (result * a_2) modulus ltac:(lia)) as Hresult_mod.
   lia.
 Qed.
 
@@ -64,7 +64,7 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (a * a) modulus_pre ltac:(lia)) as Ha_mod.
+    (Z.mod_pos_bound (a_2 * a_2) modulus ltac:(lia)) as Ha_mod.
   lia.
 Qed.
 
@@ -74,7 +74,7 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (a * a) modulus_pre ltac:(lia)) as Ha_mod.
+    (Z.mod_pos_bound (a_2 * a_2) modulus ltac:(lia)) as Ha_mod.
   lia.
 Qed.
 
@@ -96,8 +96,8 @@ Proof.
   rewrite Z.rem_mod_nonneg in PreH1 by lia.
   rewrite !Z.rem_mod_nonneg by lia.
   rewrite zdiv_equiv by lia.
-  pose proof (Z.mod_pos_bound b 2 ltac:(lia)) as Hb_mod.
-  assert (b mod 2 = 0) by lia.
+  pose proof (Z.mod_pos_bound b_2 2 ltac:(lia)) as Hb_mod.
+  assert (b_2 mod 2 = 0) by lia.
   eapply modular_power_progress_even_step__loop_transitions; eauto; lia.
 Qed.
 
@@ -115,7 +115,7 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (a * a) modulus_pre ltac:(lia)) as Ha_mod.
+    (Z.mod_pos_bound (a_2 * a_2) modulus ltac:(lia)) as Ha_mod.
   lia.
 Qed.
 
@@ -125,7 +125,7 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (a * a) modulus_pre ltac:(lia)) as Ha_mod.
+    (Z.mod_pos_bound (a_2 * a_2) modulus ltac:(lia)) as Ha_mod.
   lia.
 Qed.
 
@@ -144,8 +144,8 @@ Proof.
   all: try (rewrite !modular_residue_int in * by lia).
   unfold ModularPowerProgress in PreH9.
   unfold ModularPower.
-  assert (b = 0) by lia.
-  subst b.
+  assert (b_2 = 0) by lia.
+  subst b_2.
   simpl in PreH9.
   rewrite Z.mul_1_r in PreH9.
   rewrite Z.mod_small in PreH9 by lia.

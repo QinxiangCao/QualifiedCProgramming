@@ -12,12 +12,14 @@ all: build
 
 build:
 	cd compcert_lib && $(LAKE) build
-	cd unifysl && $(LAKE) build Unifysl
+	cd unifysl && $(LAKE) build
 	cd auxlibs && $(LAKE) build
 	cd sets && $(LAKE) build
 	cd listlib && $(LAKE) build
 	cd fixedpoints && $(LAKE) build
 	cd maxminlib && $(LAKE) build
+	cd sumlib && $(LAKE) build
+	cd graphlib && $(LAKE) build
 	cd flocq && $(LAKE) build
 	cd SeparationLogic && $(LAKE) build
 	cd MonadLib && $(LAKE) build
@@ -47,6 +49,8 @@ clean:
 	cd MonadLib && $(LAKE) clean
 	cd SeparationLogic && $(LAKE) clean
 	cd flocq && $(LAKE) clean
+	cd graphlib && $(LAKE) clean
+	cd sumlib && $(LAKE) clean
 	cd maxminlib && $(LAKE) clean
 	cd fixedpoints && $(LAKE) clean
 	cd listlib && $(LAKE) clean

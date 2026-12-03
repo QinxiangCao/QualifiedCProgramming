@@ -223,7 +223,7 @@ Check (fun (step : Z -> Z -> Prop) =>
 
 ### CDCLLib 谓词
 
-literal、clause、CNF、valuation 与 SAT/UNSAT 判定必须使用 CDCLLib（`Rocq/cdcllib`，logical root `CDCLLib`），不另定义 literal 类型、clause 类型、满足关系或 `satisfiable`。`formal_case_lib` 用 Export 导入，使 generated files 也能看到这些名称。dune 模式下，该导入要求 case 的 dune `coq.theory` 列出 `CDCLLib`（如 `Rocq/examples/Applications_human/dune`）；其他 theory 中的 case 把它交回 main。CDCLLib 只在局部打开 `Z_scope` 并导入 ListLib，用到 `Znth` 或 `Zlength` 的 case lib 需自行导入并打开：
+literal、clause、CNF、valuation 与 SAT/UNSAT 判定必须使用 CDCLLib（`Rocq/examples/Applications_human/cdcllib`，logical root `CDCLLib`），不另定义 literal 类型、clause 类型、满足关系或 `satisfiable`。`formal_case_lib` 用 Export 导入，使 generated files 也能看到这些名称。dune 模式下，该导入要求 case 的 dune `coq.theory` 列出 `CDCLLib`（如 `Rocq/examples/Applications_human/dune`）；其他 theory 中的 case 把它交回 main。CDCLLib 只在局部打开 `Z_scope` 并导入 ListLib，用到 `Znth` 或 `Zlength` 的 case lib 需自行导入并打开：
 
 ```coq
 From CDCLLib Require Export sat_shared_lib.   (* cdcl_shared_lib 另含求解器状态 cdcl_view *)

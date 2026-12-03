@@ -107,6 +107,19 @@ Definition storesortedLinkTaskNode (task_storeA: StableGlobVars -> addr -> TaskI
     EX y, “ x = &(y # "SortLinkList" ->ₛ "sortLinkNode") ” && task_storeA sg x a.(sl_data) ** 
     &(y # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> a.(responseTime).
     
+(* Field-address equality gives semantic base equivalence, not syntax equality. *)
+Lemma sortlink_arrow_field_inv_equiv : forall x y F,
+  eval_addr_expr (RE_addr_of (LE_arrow_field x F)) =
+  eval_addr_expr (RE_addr_of (LE_arrow_field y F)) ->
+  rvalue_expr_equiv x y.
+Proof.
+  intros x y F H.
+  apply addr_of_arrow_field_inv in H.
+  transitivity (RE_const (eval_addr_expr x) FET_ptr).
+  - symmetry. apply eval_addr.
+  - rewrite H. apply eval_addr.
+Qed.
+
 Definition storesortedLinkNode {A: Type} (storeA: addr -> A -> Assertion) (x: addr) (a: sortedLinkNode A): Assertion :=
     EX y, “ x = &(y # "SortLinkList" ->ₛ "sortLinkNode") ” && storeA x a.(sl_data) ** 
     &(y # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> a.(responseTime).

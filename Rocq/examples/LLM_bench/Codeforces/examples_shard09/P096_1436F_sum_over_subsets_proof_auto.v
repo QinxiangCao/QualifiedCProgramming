@@ -175,13 +175,7 @@ Proof. Admitted.
 Lemma proof_of_pool_sum_safety_wit_45 : pool_sum_safety_wit_45.
 Proof. Admitted.
 
-Lemma proof_of_pool_sum_partial_solve_wit_1_pure : pool_sum_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_pool_sum_partial_solve_wit_1 : pool_sum_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_pool_sum_partial_solve_wit_2_pure : pool_sum_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_pool_sum_partial_solve_wit_2 : pool_sum_partial_solve_wit_2.
@@ -253,6 +247,9 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof. Admitted.
 
+Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -260,9 +257,6 @@ Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_4_pure : solver_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4.

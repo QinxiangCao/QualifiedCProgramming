@@ -9,5 +9,7 @@ struct list {
  */
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.sll_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.sll_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
 /*@ include strategies "sll.strategies" */

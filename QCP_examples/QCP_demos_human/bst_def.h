@@ -32,6 +32,9 @@ struct tree {
                */ 
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.bst_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.bst_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM.Bst */
 /*@ Import Coq Import get_right_most*/
 
 /*@ include strategies "bst.strategies"*/

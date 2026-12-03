@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_lib.Spec */
 #include "safeexec_def.h"
 #include "int_array_def.h"
 #include "sll_def.h"

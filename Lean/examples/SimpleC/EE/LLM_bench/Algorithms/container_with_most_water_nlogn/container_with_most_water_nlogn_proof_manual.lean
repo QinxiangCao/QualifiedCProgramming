@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open container_with_most_water_nlogn_goal container_with_most_water_nlogn_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_1_split_goal_1 : (forall (right_pre : Int) (middle_pre : Int) (left_pre : Int) (count_pre : Int) (dest0_i : (List Int)) (dest0_h : (List Int)) (source_i : (List Int)) (source_h : (List Int)) (PreH1 : ((Zlength (source_h)) = count_pre)) (PreH2 : ((Zlength (source_i)) = count_pre)) (PreH3 : ((Zlength (dest0_h)) = count_pre)) (PreH4 : ((Zlength (dest0_i)) = count_pre)) (PreH5 : ((0 : Int) <= left_pre)) (PreH6 : (left_pre <= middle_pre)) (PreH7 : (middle_pre <= right_pre)) (PreH8 : (right_pre <= count_pre)) (PreH9 : (HeightIndexRangeDescendingNLogN source_h left_pre middle_pre)) (PreH10 : (HeightIndexRangeDescendingNLogN source_h middle_pre right_pre)) ,
@@ -360,7 +360,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_2_pure_split_g
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_1 : mergeHeightIndexRunsNLogN_entail_wit_1 := by
   right
-  intro dest0_i dest0_h source_i source_h count_pre left_pre middle_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro source_h source_i dest0_h dest0_i count_pre left_pre middle_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -370,7 +370,7 @@ theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_1 : mergeHeightIndexR
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_2_1 : mergeHeightIndexRunsNLogN_entail_wit_2_1 := by
   right
-  intro dest0_i dest0_h source_i source_h count_pre left_pre middle_pre right_pre output j i dest_i_2 dest_h_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro source_h source_i dest0_h dest0_i count_pre left_pre middle_pre right_pre dest_h_2 dest_i_2 i j output PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -382,7 +382,7 @@ theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_2_1 : mergeHeightInde
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_2_2 : mergeHeightIndexRunsNLogN_entail_wit_2_2 := by
   right
-  intro dest0_i dest0_h source_i source_h count_pre left_pre middle_pre right_pre output j i dest_i_2 dest_h_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro source_h source_i dest0_h dest0_i count_pre left_pre middle_pre right_pre dest_h_2 dest_i_2 i j output PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -393,13 +393,13 @@ theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_2_2 : mergeHeightInde
 
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_4 : mergeHeightIndexRunsNLogN_entail_wit_4 := by
-  intro dest0_i dest0_h source_i source_h sourceHeight_pre sourceIndex_pre destinationHeight_pre destinationIndex_pre count_pre left_pre middle_pre right_pre output i j dest_i_2 dest_h_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro source_h source_i dest0_h dest0_i sourceHeight_pre sourceIndex_pre destinationHeight_pre destinationIndex_pre count_pre left_pre middle_pre right_pre dest_h_2 dest_i_2 j i output PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   have hnext : MergePrefixStateNLogN source_h source_i dest0_h dest0_i (replace_Znth output (Znth i source_h 0) dest_h_2) (replace_Znth output (Znth i source_i 0) dest_i_2) left_pre middle_pre right_pre (i+1) j (output+1) := by
     apply merge_prefix_take_left__merge_core source_h source_i dest0_h dest0_i dest_h_2 dest_i_2 left_pre middle_pre right_pre i j output
     all_goals first | assumption | omega | (left; exact PreH8)
   Right
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth output (Znth i source_i 0) dest_i_2) ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth output (Znth i source_h 0) dest_h_2) ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth output (Znth i source_i 0) dest_i_2) ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -409,7 +409,7 @@ theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_4 : mergeHeightIndexR
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_6 : mergeHeightIndexRunsNLogN_entail_wit_6 := by
   right
-  intro dest0_i dest0_h source_i source_h count_pre left_pre middle_pre right_pre output j i dest_i_2 dest_h_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro source_h source_i dest0_h dest0_i count_pre left_pre middle_pre right_pre dest_h_2 dest_i_2 i j output PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -421,7 +421,7 @@ theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_6 : mergeHeightIndexR
 
 theorem container_aux_mergeHeightIndexRunsNLogN_return_wit_1 : mergeHeightIndexRunsNLogN_return_wit_1 := by
   right
-  intro dest0_i dest0_h source_i source_h count_pre left_pre middle_pre right_pre output j i dest_i_2 dest_h_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro source_h source_i dest0_h dest0_i count_pre left_pre middle_pre right_pre dest_h_2 dest_i_2 i j output PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -431,7 +431,7 @@ theorem container_aux_mergeHeightIndexRunsNLogN_return_wit_1 : mergeHeightIndexR
 
 theorem container_aux_sortHeightIndexRangeNLogN_safety_wit_3 : sortHeightIndexRangeNLogN_safety_wit_3 := by
   right
-  intro buffer0_i buffer0_h work0_i work0_h workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   split_pures
   all_goals first
     | exact (container_aux_sortHeightIndexRangeNLogN_safety_wit_3_split_goal_1 right_pre left_pre count_pre bufferIndex_pre bufferHeight_pre workIndex_pre workHeight_pre buffer0_i buffer0_h work0_i work0_h PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
@@ -440,7 +440,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_safety_wit_3 : sortHeightIndexRa
 
 theorem container_aux_sortHeightIndexRangeNLogN_return_wit_1 : sortHeightIndexRangeNLogN_return_wit_1 := by
   right
-  intro buffer0_i buffer0_h work0_i work0_h count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro work0_h work0_i buffer0_h buffer0_i count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -450,7 +450,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_return_wit_1 : sortHeightIndexRa
 
 theorem container_aux_sortHeightIndexRangeNLogN_return_wit_2 : sortHeightIndexRangeNLogN_return_wit_2 := by
   right
-  intro work0_i work0_h count_pre left_pre right_pre buffer0_h buffer0_i k buffer_i_2 buffer_h_2 work_i1 work_h1 work_i_2 work_h_2 work_mid_i work_mid_h middle PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro work0_h work0_i count_pre left_pre right_pre work_mid_h work_mid_i work_h_2 work_i_2 buffer0_h buffer0_i buffer_h_2 buffer_i_2 work_h1 work_i1 middle k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -460,7 +460,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_return_wit_2 : sortHeightIndexRa
 
 theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure : sortHeightIndexRangeNLogN_partial_solve_wit_1_pure := by
   right
-  intro buffer0_i buffer0_h work0_i work0_h workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   split_pures
   all_goals first
     | exact (container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure_split_goal_1 right_pre left_pre count_pre bufferIndex_pre bufferHeight_pre workIndex_pre workHeight_pre buffer0_i buffer0_h work0_i work0_h PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
@@ -469,7 +469,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure : sortH
 
 theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_2_pure : sortHeightIndexRangeNLogN_partial_solve_wit_2_pure := by
   right
-  intro buffer0_i buffer0_h work0_i work0_h workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre buffer_i buffer_h work_h work_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_h work_i buffer_h buffer_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pures
   all_goals first
     | exact (container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_2_pure_split_goal_1 right_pre left_pre count_pre bufferIndex_pre bufferHeight_pre workIndex_pre workHeight_pre buffer0_i buffer0_h work0_i work0_h buffer_i buffer_h work_h work_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18)
@@ -1211,8 +1211,8 @@ theorem proof_of_mergeHeightIndexRunsNLogN_entail_wit_4 : mergeHeightIndexRunsNL
 theorem proof_of_mergeHeightIndexRunsNLogN_entail_wit_1 : mergeHeightIndexRunsNLogN_entail_wit_1 := container_aux_mergeHeightIndexRunsNLogN_entail_wit_1
 
 theorem proof_of_sortHeightIndexRangeNLogN_entail_wit_2 : sortHeightIndexRangeNLogN_entail_wit_2 := by
-  right
-  intro work0_i work0_h count_pre left_pre right_pre buffer0_h_2 buffer0_i_2 k buffer_i_2 buffer_h_2 work_i1_2 work_h1_2 work_i_2 work_h_2 work_mid_i_2 work_mid_h_2 middle PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  left
+  intro work0_h work0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_mid_h_2 work_mid_i_2 work_h_2 work_i_2 buffer0_h_2 buffer0_i_2 buffer_h_2 buffer_i_2 work_h1_2 work_i1_2 middle k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   have hkh : 0 ≤ k ∧ k < Zlength work_h1_2 := ⟨by omega,by omega⟩
   have hki : 0 ≤ k ∧ k < Zlength work_i1_2 := ⟨by omega,by omega⟩
   have hc : CopyHeightIndexPrefixNLogN buffer_h_2 buffer_i_2 work_h_2 work_i_2 (replace_Znth k (Znth k buffer_h_2 0) work_h1_2) (replace_Znth k (Znth k buffer_i_2 0) work_i1_2) left_pre right_pre (k+1) := by
@@ -1230,12 +1230,16 @@ theorem proof_of_sortHeightIndexRangeNLogN_entail_wit_2 : sortHeightIndexRangeNL
       rcases hout with h | h
       · exact Or.inl h
       · exact Or.inr (by omega)
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_mid_h_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_mid_i_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer0_h_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer0_i_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_mid_i_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_mid_h_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth k (Znth k buffer_h_2 0) work_h1_2) ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth k (Znth k buffer_i_2 0) work_i1_2) ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -1244,7 +1248,7 @@ theorem proof_of_sortHeightIndexRangeNLogN_entail_wit_2 : sortHeightIndexRangeNL
 
 theorem proof_of_sortHeightIndexRangeNLogN_entail_wit_1 : sortHeightIndexRangeNLogN_entail_wit_1 := by
   left
-  intro buffer0_i_2 buffer0_h_2 work0_i work0_h workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_h_2 work_i_2 buffer_i_2 buffer_h_2 work_h_3 work_i_3 dest_h dest_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro work0_h work0_i buffer0_h_2 buffer0_i_2 workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_h_2 work_i_2 work_h_3 work_i_3 buffer_h_2 buffer_i_2 dest_h dest_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   prop_apply (intArray.full_Zlength bufferHeight_pre count_pre dest_h)
   Intros_p len_dest_h
   change Zlength dest_h = count_pre at len_dest_h
@@ -1259,16 +1263,16 @@ theorem proof_of_sortHeightIndexRangeNLogN_entail_wit_1 : sortHeightIndexRangeNL
     constructor
     · intro p hp; omega
     · intro p hp hout; exact ⟨rfl,rfl⟩
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_3 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_3 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) dest_i ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) dest_h ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_3 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) dest_i ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_3 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_3 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_3 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h_2 ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -1276,7 +1280,7 @@ theorem proof_of_sortHeightIndexRangeNLogN_entail_wit_1 : sortHeightIndexRangeNL
 
 theorem proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_3_pure : sortHeightIndexRangeNLogN_partial_solve_wit_3_pure := by
   right
-  intro buffer0_i buffer0_h work0_i work0_h workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_h_2 work_i_2 buffer_i buffer_h work_h work_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_h_2 work_i_2 work_h work_i buffer_h buffer_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   prop_apply (intArray.full_Zlength workHeight_pre count_pre work_h)
   Intros_p len_work_h
   change Zlength work_h = count_pre at len_work_h
@@ -1304,21 +1308,21 @@ private theorem nth_property (l : List Int) (P : Int → Prop) (h : Forall P l) 
 
 theorem proof_of_maxAreaNLogN_safety_wit_12 : maxAreaNLogN_safety_wit_12 := by
   right
-  intro l height_pre heightSize_pre buffer_i buffer_h sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l height_pre heightSize_pre sorted_h sorted_i buffer_h buffer_i k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH12 ⟨by omega,by omega⟩
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX,INT_MIN]; omega
 
 theorem proof_of_maxAreaNLogN_safety_wit_13 : maxAreaNLogN_safety_wit_13 := by
   right
-  intro l height_pre heightSize_pre buffer_i buffer_h sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l height_pre heightSize_pre sorted_h sorted_i buffer_h buffer_i k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH12 ⟨by omega,by omega⟩
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX,INT_MIN]; omega
 
 theorem proof_of_maxAreaNLogN_entail_wit_6_1 : maxAreaNLogN_entail_wit_6_1 := by
   right
-  intro l heightSize_pre sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro l heightSize_pre sorted_h sorted_i k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH15 ⟨by omega,by omega⟩
   have hn := nth_property l (fun x => 0 ≤ x) PreH18 (Znth k sorted_i 0) hl.1
   have hu := nth_property l (fun x => x ≤ 10000) PreH19 (Znth k sorted_i 0) hl.1
@@ -1331,7 +1335,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_1 : maxAreaNLogN_entail_wit_6_1 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_6_2 : maxAreaNLogN_entail_wit_6_2 := by
   unfold maxAreaNLogN_entail_wit_6_2
-  intro l height_pre heightSize_pre buffer_i_2 buffer_h_2 sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro l height_pre heightSize_pre sorted_h sorted_i buffer_h_2 buffer_i_2 k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH15 ⟨by omega,by omega⟩
   have hn := nth_property l (fun x => 0 ≤ x) PreH18 (Znth k sorted_i 0) hl.1
   have hu := nth_property l (fun x => x ≤ 10000) PreH19 (Znth k sorted_i 0) hl.1
@@ -1340,20 +1344,20 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_2 : maxAreaNLogN_entail_wit_6_2 := by
   first
   | solve
     | Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
         all_goals first | assumption | exact hl.2 | rfl | omega
   | solve
     | Right
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1361,7 +1365,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_2 : maxAreaNLogN_entail_wit_6_2 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_6_3 : maxAreaNLogN_entail_wit_6_3 := by
   unfold maxAreaNLogN_entail_wit_6_3
-  intro l height_pre heightSize_pre buffer_i_2 buffer_h_2 sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro l height_pre heightSize_pre sorted_h sorted_i buffer_h_2 buffer_i_2 k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH15 ⟨by omega,by omega⟩
   have hn := nth_property l (fun x => 0 ≤ x) PreH18 (Znth k sorted_i 0) hl.1
   have hu := nth_property l (fun x => x ≤ 10000) PreH19 (Znth k sorted_i 0) hl.1
@@ -1370,20 +1374,20 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_3 : maxAreaNLogN_entail_wit_6_3 := by
   first
   | solve
     | Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
         all_goals first | assumption | exact hl.2 | rfl | omega
   | solve
     | Right
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1391,7 +1395,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_3 : maxAreaNLogN_entail_wit_6_3 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_6_4 : maxAreaNLogN_entail_wit_6_4 := by
   unfold maxAreaNLogN_entail_wit_6_4
-  intro l height_pre heightSize_pre buffer_i_2 buffer_h_2 sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro l height_pre heightSize_pre sorted_h sorted_i buffer_h_2 buffer_i_2 k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH15 ⟨by omega,by omega⟩
   have hn := nth_property l (fun x => 0 ≤ x) PreH18 (Znth k sorted_i 0) hl.1
   have hu := nth_property l (fun x => x ≤ 10000) PreH19 (Znth k sorted_i 0) hl.1
@@ -1400,20 +1404,20 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_4 : maxAreaNLogN_entail_wit_6_4 := by
   first
   | solve
     | Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
         all_goals first | assumption | exact hl.2 | rfl | omega
   | solve
     | Right
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1421,7 +1425,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_4 : maxAreaNLogN_entail_wit_6_4 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
   unfold maxAreaNLogN_entail_wit_6_5
-  intro l height_pre heightSize_pre buffer_i_2 buffer_h_2 sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro l height_pre heightSize_pre sorted_h sorted_i buffer_h_2 buffer_i_2 k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH15 ⟨by omega,by omega⟩
   have hn := nth_property l (fun x => 0 ≤ x) PreH18 (Znth k sorted_i 0) hl.1
   have hu := nth_property l (fun x => x ≤ 10000) PreH19 (Znth k sorted_i 0) hl.1
@@ -1430,10 +1434,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
   first
   | solve
     | Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1441,10 +1445,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
   | solve
     | Right
       Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1453,10 +1457,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
     | Right
       Right
       Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1466,10 +1470,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
       Right
       Right
       Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1480,10 +1484,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
       Right
       Right
       Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1495,10 +1499,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
       Right
       Right
       Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1511,10 +1515,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
       Right
       Right
       Left
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1527,10 +1531,10 @@ theorem proof_of_maxAreaNLogN_entail_wit_6_5 : maxAreaNLogN_entail_wit_6_5 := by
       Right
       Right
       Right
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_h ?_
       refine Automation.exp_right_rule (CRules := naive_C_Rules) sorted_i ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+      refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
       split_pure_spatial
       · cancel
       · split_pures <;> dump_pre_spatial
@@ -1689,7 +1693,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_1 : maxAreaNLogN_entail_wit_1 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_2 : maxAreaNLogN_entail_wit_2 := by
   right
-  intro l heightSize_pre buffer_i_2 buffer_h_2 work_i_2 work_h_2 k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro l heightSize_pre work_h_2 work_i_2 buffer_h_2 buffer_i_2 k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hw := workspace_prefix_snoc__max_init l work_h_2 work_i_2 k PreH7 PreH8 PreH11 (by omega)
   have hb := workspace_prefix_snoc__max_init l buffer_h_2 buffer_i_2 k PreH9 PreH10 PreH12 (by omega)
   split_pure_spatial
@@ -1699,13 +1703,13 @@ theorem proof_of_maxAreaNLogN_entail_wit_2 : maxAreaNLogN_entail_wit_2 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_3 : maxAreaNLogN_entail_wit_3 := by
   right
-  intro l heightSize_pre buffer_i buffer_h work_i work_h k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro l heightSize_pre work_h work_i buffer_h buffer_i k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hk : k=heightSize_pre := by omega
   rw [hk] at PreH11 PreH12 ⊢
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i ?_
   split_pure_spatial
   · simp only [Int.zero_mul,Int.add_zero]
     cancel
@@ -1714,12 +1718,12 @@ theorem proof_of_maxAreaNLogN_entail_wit_3 : maxAreaNLogN_entail_wit_3 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_4 : maxAreaNLogN_entail_wit_4 := by
   right
-  intro l heightSize_pre work0_h work0_i buffer0_h buffer0_i buffer_i_2 buffer_h_2 work_h work_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro l heightSize_pre work0_h work0_i buffer0_h buffer0_i work_h work_i buffer_h_2 buffer_i_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   have hs := full_sort_workspace__max_loop_setup l work0_h work0_i work_h work_i heightSize_pre PreH4 PreH5 PreH6 PreH9 PreH1
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) work_h ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) work_i ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_h_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) buffer_i_2 ?_
   split_pure_spatial
   · simp only [Int.zero_mul,Int.add_zero]
     cancel
@@ -1744,7 +1748,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_5 : maxAreaNLogN_entail_wit_5 := by
 
 theorem proof_of_maxAreaNLogN_entail_wit_10 : maxAreaNLogN_entail_wit_10 := by
   right
-  intro l heightSize_pre buffer_i buffer_h sorted_h sorted_i maximumArea maximumIndex minimumIndex k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro l heightSize_pre sorted_h sorted_i buffer_h buffer_i k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hk : k=Zlength l := by omega
   rw [hk] at PreH14
   have hm := processed_full_prefix_maximum__max_final_result l sorted_h sorted_i maximumArea (by omega) PreH12.1 PreH14 (fun i hi => nth_property l (fun x => 0 ≤ x) PreH15 i hi)

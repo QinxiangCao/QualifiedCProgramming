@@ -11,13 +11,7 @@ Local Open Scope sac.
 Lemma proof_of_OsSortLinkResponseTimeConvertFreq_return_wit_1 : OsSortLinkResponseTimeConvertFreq_return_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_OsSortLinkResponseTimeConvertFreq_partial_solve_wit_1_pure : OsSortLinkResponseTimeConvertFreq_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_OsSortLinkResponseTimeConvertFreq_partial_solve_wit_1 : OsSortLinkResponseTimeConvertFreq_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_OsSortLinkResponseTimeConvertFreq_partial_solve_wit_2_pure : OsSortLinkResponseTimeConvertFreq_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_OsSortLinkResponseTimeConvertFreq_partial_solve_wit_2 : OsSortLinkResponseTimeConvertFreq_partial_solve_wit_2.

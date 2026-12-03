@@ -23,6 +23,9 @@ Proof. Admitted.
 Lemma proof_of_feasible_safety_wit_6 : feasible_safety_wit_6.
 Proof. Admitted.
 
+Lemma proof_of_feasible_entail_wit_3 : feasible_entail_wit_3.
+Proof. Admitted.
+
 Lemma proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -35,13 +38,7 @@ Proof. Admitted.
 Lemma proof_of_feasible_partial_solve_wit_4 : feasible_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_feasible_partial_solve_wit_5_pure : feasible_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_feasible_partial_solve_wit_5 : feasible_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_feasible_partial_solve_wit_6_pure : feasible_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_feasible_partial_solve_wit_6 : feasible_partial_solve_wit_6.

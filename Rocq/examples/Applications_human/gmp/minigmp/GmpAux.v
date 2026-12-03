@@ -40,7 +40,7 @@ Proof.
     assert (a + b >= m \/ b <= a + b < m). { lia. }
     destruct H4.
     + lia.
-    + assert ((a + b) mod m = a + b). { 
+    + assert ((a + b) mod m = a + b). {
         apply Z.mod_small.
         lia.
       }
@@ -65,7 +65,7 @@ Proof.
     assert (a + b < m \/ m <= a + b < m + b). { lia. }
     destruct H3.
     + lia.
-    + assert ((a + b) / m = 1). { 
+    + assert ((a + b) / m = 1). {
         pose proof (Zdiv_le_lower_bound (a + b) m 1 ltac:(lia) ltac:(lia)).
         pose proof (Z.div_lt_upper_bound (a + b) m 2 ltac:(lia) ltac:(lia)).
         lia.
@@ -207,7 +207,7 @@ Proof.
   rewrite Z.mul_add_distr_r.
   rewrite (Z.mul_comm (a ^ b) q); rewrite <-Z.mul_assoc.
   rewrite <-Zpow_add_1; try lia.
-  assert (0 <= rem * a < a ^ (b + 1)). { 
+  assert (0 <= rem * a < a ^ (b + 1)). {
     rewrite Zpow_add_1; try lia.
     nia.
   }
@@ -478,11 +478,11 @@ Proof.
   assert (H16: 65536 = 2^16) by reflexivity.
   assert (H32: 4294967296 = 2^32) by reflexivity.
   rewrite H16, H32.
-  
+
   (* x = q * 2^16 + r, where q = x / 2^16 and r = x mod 2^16 *)
   pose proof (Z.div_mod x (2^16) ltac:(lia)) as Hdiv.
   pose proof (Z.mod_pos_bound x (2^16) ltac:(lia)) as Hmod_bound.
-  
+
   (* x * 2^16 = (q * 2^16 + r) * 2^16 = q * 2^32 + r * 2^16 *)
   assert (Hexpand: x * 2^16 = (x / 2^16) * 2^32 + (x mod 2^16) * 2^16).
   {
@@ -490,24 +490,24 @@ Proof.
     assert (2^32 = 2^16 * 2^16) by (simpl; lia).
     nia.
   }
-  
+
   rewrite Hexpand.
-  
+
   (* Now use the fact that (a * m + b) mod m = b mod m *)
   assert (Hmod: ((x / 2^16) * 2^32 + (x mod 2^16) * 2^16) mod 2^32 = ((x mod 2^16) * 2^16) mod 2^32).
   {
     assert (Hkey: forall a b m, m > 0 -> (a * m + b) mod m = b mod m).
     {
-      intros. rewrite Z.add_mod by lia. rewrite Z.mod_mul by lia. 
+      intros. rewrite Z.add_mod by lia. rewrite Z.mod_mul by lia.
       rewrite Z.add_0_l. rewrite Z.mod_mod by lia. reflexivity.
     }
     apply Hkey. lia.
   }
-  
+
   exact Hmod.
 Qed.
 
-(* 辅助引理：x mod H * H + x mod H 的化简 - 移到前面以便后面使用 *)  
+(* 辅助引理：x mod H * H + x mod H 的化简 - 移到前面以便后面使用 *)
 Lemma decompose_by_shift: forall x H,
   H > 0 ->
   0 <= x ->
@@ -541,11 +541,11 @@ Proof.
   assert (M32: 4294967296 = 2^32) by reflexivity.
   assert (M16: 65536 = 2^16) by reflexivity.
   assert (M15: 65535 = 2^16 - 1) by reflexivity.
-  
+
   (* 使用 umul_split 展开 u * v *)
   pose proof (umul_split u v H H0) as Hsplit.
   rewrite M32, M16, M15 in Hsplit.
-  
+
   (* 边界条件 *)
   assert (Hx0_bounds: 0 <= x0 < 2^32). {
     rewrite H5, H1, H3.
@@ -589,7 +589,7 @@ Proof.
   assert (Hx1''_bounds: 0 <= x1'' < 2^32). {
     unfold x1''. rewrite M32. apply Z.mod_pos_bound. lia.
   }
-  
+
   (* 关键：由于 x1'' < x2，说明 x1' + x2 发生了进位 *)
   assert (Hcarry: x1' + x2 = x1'' + 2^32). {
     unfold x1''.
@@ -602,7 +602,7 @@ Proof.
     }
     apply Z_mod_add_carry; lia.
   }
-  
+
   (* 使用 shiftl 和 shiftr 的性质 *)
   assert (Hshiftl: (Z.shiftl x1'' 16) mod 2^32 = (x1'' mod 2^16) * 2^16). {
     pose proof (shiftl_16_mod_low x1'' ltac:(lia)) as Hsl.
@@ -614,18 +614,18 @@ Proof.
     assert (0 <= x1'' mod 65536) by (apply Z.mod_pos_bound; lia).
     nia.
   }
-  
+
   assert (Hshiftr: Z.shiftr x1'' 16 = x1'' / 2^16). {
     rewrite Z.shiftr_div_pow2 by lia. reflexivity.
   }
-  
+
   (* 分解 x1'' = (x1'' / 2^16) * 2^16 + (x1'' mod 2^16) *)
   assert (Hx1''_decomp: x1'' = Z.shiftr x1'' 16 * 2^16 + (x1'' mod 2^16)). {
     rewrite Hshiftr.
     pose proof (Z.div_mod x1'' (2^16) ltac:(lia)) as Hdm.
     lia.
   }
-  
+
   (* 分解 x0 = (x0 / 2^16) * 2^16 + (x0 mod 2^16) *)
   assert (Hx0_decomp: x0 = Z.shiftr x0 16 * 2^16 + Z.land x0 65535). {
     assert (Hland_eq: Z.land x0 65535 = x0 mod 2^16). {
@@ -640,15 +640,15 @@ Proof.
     pose proof (Z.div_mod x0 (2^16) ltac:(lia)) as Hdm.
     lia.
   }
-  
+
   (* 现在我们需要证明：w1 * 2^32 + w0 = u * v *)
   (* 使用 umul_split 的结果 *)
   rewrite Hsplit.
-  
+
   (* 我们需要证明：
      w1 * 2^32 + w0 = x3 * 2^32 + (x1 + x2) * 2^16 + x0
   *)
-  
+
   (* 关键步骤：展开 w1 和 w0，然后使用我们建立的引理 *)
   assert (Hw0_simpl: w0 = ((x1'' mod 2^16) * 2^16 + Z.land x0 65535) mod 2^32). {
     unfold w0.
@@ -656,14 +656,14 @@ Proof.
     rewrite Hshiftl.
     reflexivity.
   }
-  
+
   assert (Hw1_simpl: w1 = ((x3 + 2^16) mod 2^32 + x1'' / 2^16) mod 2^32). {
     unfold w1.
     rewrite M32, M16.
     rewrite Hshiftr.
     reflexivity.
   }
-  
+
   (* 分析 x3 + 2^16 的模运算 *)
   assert (Hx3_plus_mod: (x3 + 2^16) mod 2^32 = x3 + 2^16 - 2^32 \/ (x3 + 2^16) mod 2^32 = x3 + 2^16). {
     destruct (Z_lt_dec (x3 + 2^16) (2^32)).
@@ -683,7 +683,7 @@ Proof.
       rewrite Z.mod_eq by lia.
       rewrite Hdiv_eq. nia.
   }
-  
+
   (* 分析 w0 的值 *)
   assert (Hw0_cases: w0 = (x1'' mod 2^16) * 2^16 + Z.land x0 65535 \/
                         w0 = (x1'' mod 2^16) * 2^16 + Z.land x0 65535 - 2^32). {
@@ -711,7 +711,7 @@ Proof.
       rewrite Z.mod_eq by lia.
       rewrite Hdiv_eq. nia.
   }
-  
+
   (* 分析 x1 + Z.shiftr x0 16 的进位情况 *)
   assert (Hx1'_carry_or_not: (x1 + Z.shiftr x0 16) / 2^32 = 0 \/ (x1 + Z.shiftr x0 16) / 2^32 = 1). {
     assert (Hx1_lt: x1 < 2^32) by lia.
@@ -728,11 +728,11 @@ Proof.
     assert (Hdiv_nonneg: 0 <= (x1 + Z.shiftr x0 16) / 2^32) by (apply Z.div_pos; lia).
     lia.
   }
-  
+
   assert (Hx1'_eq: x1' = (x1 + Z.shiftr x0 16) mod 2^32). {
     unfold x1'. rewrite M32. reflexivity.
   }
-  
+
   assert (Hx1'_sum: x1 + Z.shiftr x0 16 = x1' \/ x1 + Z.shiftr x0 16 = x1' + 2^32). {
     rewrite Hx1'_eq.
     pose proof (Z_div_mod_eq_full (x1 + Z.shiftr x0 16) (2^32)) as Hdiv.
@@ -740,29 +740,29 @@ Proof.
     - left. rewrite Hcase0 in Hdiv. nia.
     - right. rewrite Hcase1 in Hdiv. nia.
   }
-  
+
   (* 现在分情况证明 *)
   destruct Hx1'_sum as [Hx1'_no_carry | Hx1'_carry].
   {
     (* 情况1：x1 + x0>>16 没有进位 *)
     assert (Hsum: x1' + x2 = x1'' + 2^32) by exact Hcarry.
     rewrite <- Hx1'_no_carry in Hsum.
-    
+
     (* 关键：x1 + Z.shiftr x0 16 + x2 = x1'' + 2^32 *)
     (* 所以 x1 + x2 + Z.shiftr x0 16 = x1'' + 2^32 *)
-    
+
     (* 目标是证明 w1 * 2^32 + w0 = u * v *)
     (* 其中 u * v = x3 * 2^32 + (x1 + x2) * 2^16 + x0 (由 Hsplit 给出) *)
-    
+
     (* w1 = ((x3 + 2^16) mod 2^32 + x1'' / 2^16) mod 2^32 *)
     (* w0 = (x1'' mod 2^16 * 2^16 + Z.land x0 65535) mod 2^32 *)
-    
+
     (* 由于 x1'' = x1 + Z.shiftr x0 16 + x2 - 2^32 *)
     (* x1'' / 2^16 = (x1 + Z.shiftr x0 16 + x2 - 2^32) / 2^16 *)
     (* x1'' mod 2^16 = (x1 + Z.shiftr x0 16 + x2 - 2^32) mod 2^16 *)
-    
+
     assert (Hx1''_val: x1'' = x1 + Z.shiftr x0 16 + x2 - 2^32) by lia.
-    
+
     (* 使用 Z.shiftr x0 16 = x0 / 2^16 *)
     assert (Hshiftr_x0: Z.shiftr x0 16 = x0 / 2^16) by (rewrite Z.shiftr_div_pow2 by lia; reflexivity).
     (* 使用 Z.land x0 65535 = x0 mod 2^16 *)
@@ -770,33 +770,33 @@ Proof.
       assert (H65535_ones: 65535 = Z.ones 16) by reflexivity.
       rewrite H65535_ones. rewrite Z.land_ones by lia. reflexivity.
     }
-    
+
     (* 重写 Hx1''_val 使用 x0 / 2^16 *)
     rewrite Hshiftr_x0 in Hx1''_val.
-    
+
     (* 关键观察：
        x1'' = x1 + x0/2^16 + x2 - 2^32
-       
+
        w1 * 2^32 + w0 应该等于 x3 * 2^32 + (x1 + x2) * 2^16 + x0
-       
+
        让我们验证：
        w0 = (x1'' mod 2^16) * 2^16 + x0 mod 2^16  (如果没有溢出)
        w1 = (x3 + 2^16) mod 2^32 + x1'' / 2^16  (如果没有溢出)
-       
+
        x1'' mod 2^16 = (x1 + x0/2^16 + x2 - 2^32) mod 2^16
                      = (x1 + x0/2^16 + x2) mod 2^16  (因为 2^32 是 2^16 的倍数)
-       
+
        x1'' / 2^16 = (x1 + x0/2^16 + x2 - 2^32) / 2^16
                    = (x1 + x0/2^16 + x2) / 2^16 - 2^16
     *)
-    
+
     (* 分解 x1 + x0/2^16 + x2 *)
-    assert (Hx1_x2_sum_decomp: x1 + x0 / 2^16 + x2 = 
+    assert (Hx1_x2_sum_decomp: x1 + x0 / 2^16 + x2 =
             ((x1 + x0 / 2^16 + x2) / 2^16) * 2^16 + (x1 + x0 / 2^16 + x2) mod 2^16). {
       pose proof (Z.div_mod (x1 + x0 / 2^16 + x2) (2^16) ltac:(lia)) as Hdm.
       lia.
     }
-    
+
     (* x1'' mod 2^16 = (x1 + x0/2^16 + x2) mod 2^16 *)
     assert (Hx1''_mod: x1'' mod 2^16 = (x1 + x0 / 2^16 + x2) mod 2^16). {
       rewrite Hx1''_val.
@@ -808,7 +808,7 @@ Proof.
       rewrite H10. rewrite Z.sub_0_r.
       apply Z.mod_mod. lia.
     }
-    
+
     (* x1'' / 2^16 = (x1 + x0/2^16 + x2) / 2^16 - 2^16 *)
     assert (Hx1''_div: x1'' / 2^16 = (x1 + x0 / 2^16 + x2) / 2^16 - 2^16). {
       rewrite Hx1''_val.
@@ -816,7 +816,7 @@ Proof.
       assert (H2pow: 2^32 = 2^16 * 2^16) by (simpl; lia).
       (* 设 S = x1 + x0/2^16 + x2, 则 x1'' = S - 2^32 *)
       assert (Hsum_ge: x1 + x0 / 2^16 + x2 >= 2^32) by lia.
-      
+
       (* 由于 S >= 2^32, 我们有 S / 2^16 >= 2^16 *)
       assert (Hsum_div_ge: (x1 + x0 / 2^16 + x2) / 2^16 >= 2^16). {
         assert (2^16 * 2^16 <= x1 + x0 / 2^16 + x2) by lia.
@@ -824,21 +824,21 @@ Proof.
         rewrite Z.div_mul in H11 by lia.
         lia.
       }
-      
+
       (* 使用 Z.quot_rem 的性质 *)
       (* (S - 2^16 * 2^16) / 2^16 *)
       (* = ((S / 2^16) * 2^16 + S mod 2^16 - 2^16 * 2^16) / 2^16 *)
       (* = ((S / 2^16 - 2^16) * 2^16 + S mod 2^16) / 2^16 *)
       (* = S / 2^16 - 2^16  (因为 0 <= S mod 2^16 < 2^16) *)
-      
+
       assert (Hmod_bound: 0 <= (x1 + x0 / 2^16 + x2) mod 2^16 < 2^16) by (apply Z.mod_pos_bound; lia).
-      
+
       (* 直接用 Z.div_mod 和代数 *)
       pose proof (Z.div_mod (x1 + x0 / 2^16 + x2) (2^16) ltac:(lia)) as Hdm.
       pose proof (Z.div_mod (x1 + x0 / 2^16 + x2 - 2^16 * 2^16) (2^16) ltac:(lia)) as Hdm2.
-      
+
       (* 验证 (S - 2^16*2^16) / 2^16 = S/2^16 - 2^16 *)
-      assert (Hkey: (x1 + x0 / 2^16 + x2 - 2^16 * 2^16) / 2^16 = 
+      assert (Hkey: (x1 + x0 / 2^16 + x2 - 2^16 * 2^16) / 2^16 =
                     (x1 + x0 / 2^16 + x2) / 2^16 - 2^16). {
         remember ((x1 + x0 / 2^16 + x2) / 2^16) as q.
         remember ((x1 + x0 / 2^16 + x2) mod 2^16) as r.
@@ -864,10 +864,10 @@ Proof.
       }
       exact Hkey.
     }
-    
+
     (* 设 S = x1 + x0/2^16 + x2 *)
     remember (x1 + x0 / 2^16 + x2) as S.
-    
+
     (* 证明 u * v = (x3 + S/2^16) * 2^32 + (S mod 2^16) * 2^16 + x0 mod 2^16 *)
     assert (Huv_alt: u * v = (x3 + S / 2^16) * 2^32 + (S mod 2^16) * 2^16 + x0 mod 2^16). {
       assert (Hx0_decomp2: x0 = (x0 / 2^16) * 2^16 + x0 mod 2^16). {
@@ -876,19 +876,19 @@ Proof.
       assert (HS_decomp: S = (S / 2^16) * 2^16 + S mod 2^16). {
         pose proof (Z.div_mod S (2^16) ltac:(lia)) as Hdm. lia.
       }
-      
+
       assert (Huv_form: u * v = x3 * 2^32 + (x1 + x2) * 2^16 + x0). {
         rewrite Hsplit.
         assert (Hland_eq: Z.land u (2^16 - 1) = ul) by (rewrite <- M15; symmetry; exact H1).
         assert (Hland_eq2: Z.land v (2^16 - 1) = vl) by (rewrite <- M15; symmetry; exact H3).
         rewrite Hland_eq, Hland_eq2, <- H2, <- H4, H5, H6, H7, H8. ring.
       }
-      
+
       assert (HS_eq: x1 + x2 + x0 / 2^16 = S) by (rewrite HeqS; lia).
-      
+
       rewrite Huv_form.
       remember (x0 / 2^16) as q0. remember (x0 mod 2^16) as r0.
-      
+
       assert (Hstep1: (x1 + x2) * 2^16 + x0 = S * 2^16 + r0). {
         subst r0 q0.
         assert (Hsimp: (x1 + x2) * 2^16 + x0 = (x1 + x2 + x0 / 2^16) * 2^16 + x0 mod 2^16). {
@@ -896,19 +896,19 @@ Proof.
         }
         rewrite Hsimp, HS_eq. reflexivity.
       }
-      
+
       assert (Hstep2: S * 2^16 = S / 2^16 * 2^32 + S mod 2^16 * 2^16). {
         assert (H2pow: 2^32 = 2^16 * 2^16) by reflexivity.
         rewrite H2pow, HS_decomp at 1. ring.
       }
-      
+
       subst r0 q0.
       assert (Hleft: x3 * 2^32 + (x1 + x2) * 2^16 + x0 = x3 * 2^32 + (S * 2^16 + x0 mod 2^16)). {
         rewrite <- Hstep1. ring.
       }
       rewrite Hleft, Hstep2. ring.
     }
-    
+
     (* 现在证明 w0 = (S mod 2^16) * 2^16 + x0 mod 2^16 *)
     assert (Hw0_val: w0 = (S mod 2^16) * 2^16 + x0 mod 2^16). {
       rewrite Hw0_simpl.
@@ -938,7 +938,7 @@ Proof.
         0 <= (x1 + x0 / 2^16 + x2) mod 2^16 * 2^16 + x0 mod 2^16) by lia.
       apply Z.mod_small; lia.
     }
-    
+
     (* 现在证明 w1 = (x3 + S / 2^16) mod 2^32 *)
     assert (Hw1_val: w1 = (x3 + S / 2^16) mod 2^32). {
       rewrite Hw1_simpl.
@@ -946,7 +946,7 @@ Proof.
       rewrite HeqS.
       (* w1 = ((x3 + 2^16) mod 2^32 + (x1 + x0/2^16 + x2)/2^16 - 2^16) mod 2^32 *)
       (* 需要证明这等于 (x3 + (x1 + x0/2^16 + x2)/2^16) mod 2^32 *)
-      
+
       (* 分情况：x3 + 2^16 < 2^32 或 x3 + 2^16 >= 2^32 *)
       destruct (Z_lt_dec (x3 + 2^16) (2^32)).
       {
@@ -1008,7 +1008,7 @@ Proof.
         (* 目标: (x3 + 2^16 - 2^32 + ((x1 + x0/2^16 + x2)/2^16 - 2^16)) mod 2^32 = (x3 + (x1 + x0/2^16 + x2)/2^16) mod 2^32 *)
         (* x3 + 2^16 - 2^32 + (S/2^16 - 2^16) = x3 + S/2^16 - 2^32 *)
         (* 两边相差 2^32，所以 mod 2^32 后相等 *)
-        assert (Heq: x3 + 2^16 - 2^32 + ((x1 + x0 / 2^16 + x2) / 2^16 - 2^16) = 
+        assert (Heq: x3 + 2^16 - 2^32 + ((x1 + x0 / 2^16 + x2) / 2^16 - 2^16) =
                      x3 + (x1 + x0 / 2^16 + x2) / 2^16 - 2^32) by lia.
         rewrite Heq.
         (* (a - 2^32) mod 2^32 = a mod 2^32 *)
@@ -1018,21 +1018,21 @@ Proof.
         apply Z.mod_mod. lia.
       }
     }
-    
+
     (* 最终目标: w1 * 4294967296 + w0 = Hsplit展开后的形式 *)
     (* Hsplit 已经把目标中的 u * v 展开了 *)
     (* Huv_alt: u * v = (x3 + S/2^16) * 2^32 + S mod 2^16 * 2^16 + x0 mod 2^16 *)
-    
+
     (* 策略：用 transitivity 通过 u * v *)
     transitivity (u * v).
     2: { exact Hsplit. }
-    
+
     (* 现在目标: w1 * 4294967296 + w0 = u * v *)
     rewrite M32, Hw0_val, Hw1_val, Huv_alt.
-    
-    (* 目标: (x3 + S/2^16) mod 2^32 * 2^32 + S mod 2^16 * 2^16 + x0 mod 2^16 
+
+    (* 目标: (x3 + S/2^16) mod 2^32 * 2^32 + S mod 2^16 * 2^16 + x0 mod 2^16
            = (x3 + S/2^16) * 2^32 + S mod 2^16 * 2^16 + x0 mod 2^16 *)
-    
+
     assert (HS_bound: S < 2^33 + 2^16). {
       rewrite HeqS.
       assert (x0 / 2^16 < 2^16) by (apply Z.div_lt_upper_bound; lia).
@@ -1040,7 +1040,7 @@ Proof.
     }
     assert (HS_div_bound: S / 2^16 < 2^17 + 1) by (apply Z.div_lt_upper_bound; lia).
     assert (Hsum_bound2: x3 + S / 2^16 < 2^33) by lia.
-    
+
     destruct (Z_lt_dec (x3 + S / 2^16) (2^32)).
     - assert (Hmod_small: (x3 + S / 2^16) mod 2^32 = x3 + S / 2^16). {
         apply Z.mod_small.
@@ -1060,10 +1060,10 @@ Proof.
     (* 情况2：x1 + x0>>16 有进位 *)
     (* Hx1'_carry: x1 + Z.shiftr x0 16 = x1' + 2^32 *)
     (* 这意味着 x1 + Z.shiftr x0 16 >= 2^32 *)
-    
+
     (* 我们证明这种情况不可能发生 *)
     exfalso.
-    
+
     (* x1' < 2^16 因为 x1 + Z.shiftr x0 16 < 2^32 + 2^16 *)
     assert (Hx1'_small: x1' < 2^16). {
       assert (Hshiftr_bound: Z.shiftr x0 16 < 2^16). {
@@ -1071,7 +1071,7 @@ Proof.
       }
       lia.
     }
-    
+
     (* x1' + x2 >= 2^32 因为 Hcarry: x1'' < x2 *)
     assert (Hsum_ge: x1' + x2 >= 2^32). {
       destruct (Z_lt_dec (x1' + x2) (2^32)).
@@ -1079,26 +1079,26 @@ Proof.
         lia.
       - lia.
     }
-    
+
     (* 从 x1' + x2 >= 2^32 和 x1' < 2^16，得到 x2 > 2^32 - 2^16 *)
     assert (Hx2_large: x2 > 2^32 - 2^16) by lia.
-    
+
     (* 从 Hx1'_carry: x1 + Z.shiftr x0 16 >= 2^32 *)
     (* 和 Z.shiftr x0 16 < 2^16，得到 x1 > 2^32 - 2^16 *)
     assert (Hshiftr_bound: Z.shiftr x0 16 < 2^16). {
       rewrite Z.shiftr_div_pow2 by lia. apply Z.div_lt_upper_bound; lia.
     }
     assert (Hx1_large: x1 > 2^32 - 2^16) by lia.
-    
+
     (* 但 x1 = ul * vh，其中 ul, vh < 2^16 *)
     (* 所以 x1 <= (2^16 - 1) * (2^16 - 1) = 2^32 - 2^17 + 1 < 2^32 - 2^16 *)
     (* 这与 Hx1_large 矛盾！ *)
-    
+
     (* 使用已有的边界 Hx1_bounds: 0 <= x1 < 2^32 *)
     (* x1 = ul * vh，其中 ul < 2^16 且 vh < 2^16 *)
     (* 所以 x1 < 2^16 * 2^16 = 2^32 *)
     (* 更精确地，x1 <= (2^16 - 1) * (2^16 - 1) = 2^32 - 2^17 + 1 *)
-    
+
     assert (Hul_bound: 0 <= ul < 2^16). {
       pose proof (land_65535_bounds u H) as Hb.
       rewrite <- H1 in Hb. exact Hb.
@@ -1137,31 +1137,31 @@ Lemma umul_ppmm_correct_no_carry: forall u v ul uh vl vh x0 x1 x2 x3,
 Proof.
   intros u v ul uh vl vh x0 x1 x2 x3.
   intros Hu Hv Hul Huh Hvl Hvh Hx0 Hx1 Hx2 Hx3 x1' x1'' Hnocarry w1 w0.
-  
+
   (* 常量定义 *)
   assert (M: 4294967296 = 2^32) by reflexivity.
   assert (H: 65536 = 2^16) by reflexivity.
   assert (HM: 65535 = 2^16 - 1) by reflexivity.
-  
+
   (* 边界条件 *)
   pose proof (land_65535_bounds u Hu) as [Hul_lb Hul_ub].
   pose proof (land_65535_bounds v Hv) as [Hvl_lb Hvl_ub].
   pose proof (shiftr_16_bounds u Hu) as [Huh_lb Huh_ub].
   pose proof (shiftr_16_bounds v Hv) as [Hvh_lb Hvh_ub].
-  
+
   subst ul uh vl vh x0 x1 x2 x3.
   rewrite M, H, HM in *.
-  
+
   (* 利用 umul_split 得到 u * v 的分解 *)
   pose proof (umul_split u v Hu Hv) as Hsplit.
   rewrite M, H in Hsplit.
-  
+
   (* 简化 Hsplit *)
   set (ul := Z.land u (2^16 - 1)) in *.
   set (uh := Z.shiftr u 16) in *.
   set (vl := Z.land v (2^16 - 1)) in *.
   set (vh := Z.shiftr v 16) in *.
-  
+
   (* 关键观察：x1'' >= x2 意味着无进位 *)
   (* 即 x1' + x2 < 2^32 *)
   assert (Heq65535: 65535 = 2^16 - 1) by reflexivity.
@@ -1176,7 +1176,7 @@ Proof.
     + apply Z.mod_pos_bound. lia.
     + nia.
     + rewrite <- Hvl_eq. assumption. }
-  
+
   (* 分析 w0 的构造 *)
   (* w0 = (x1'' << 16) mod 2^32 + (x0 & 0xFFFF) mod 2^32 *)
   assert (Hw0_simp: w0 = (x1'' mod 2^16) * 2^16 + ul * vl mod 2^16).
@@ -1185,17 +1185,22 @@ Proof.
     (* 应用 shiftl_16_mod_low: (Z.shiftl x 16) mod 4294967296 = ((x mod 65536) * 65536) mod 4294967296 *)
     rewrite shiftl_16_mod_low by (apply Z.mod_pos_bound; lia).
     (* 目标现在是: ((x1'' mod 65536 * 65536) mod 4294967296 + Z.land (...) 65535) mod 4294967296 = RHS *)
-    
+
     assert (Hx1''_bound: 0 <= x1'' < 2^32).
-    { split. apply Z.mod_pos_bound. lia. apply Z.mod_pos_bound. lia. }
-    
+    { split.
+      - apply Z.mod_pos_bound. lia.
+      - apply Z.mod_pos_bound. lia. }
+
     (* 先证明 ul * vl 的界限 *)
     assert (Hul_vl_bound: 0 <= ul * vl < 2^32).
-    { split. nia. assert (ul < 2^16) by lia. assert (vl < 2^16) by lia. nia. }
-    
+    { split.
+      - nia.
+      - assert (ul < 2^16) by lia.
+        assert (vl < 2^16) by lia. nia. }
+
     (* 简化 Z.land 部分：先处理这个，然后再统一常数 *)
     (* 证明：Z.land (Z.land u 65535 * Z.land v 65535) 65535 = (Z.land u 65535 * Z.land v 65535) mod 2^16 *)
-    assert (Hland_direct: Z.land (Z.land u 65535 * Z.land v 65535) 65535 = 
+    assert (Hland_direct: Z.land (Z.land u 65535 * Z.land v 65535) 65535 =
                           (Z.land u 65535 * Z.land v 65535) mod 2^16).
     { assert (Hones: 65535 = Z.ones 16) by reflexivity.
       rewrite Hones. apply Z.land_ones.
@@ -1204,24 +1209,24 @@ Proof.
         assert (0 <= Z.land v 65535) by (apply Z.land_nonneg; lia).
         nia. }
       lia. }
-    
+
     (* 在目标中用 Hland_direct 替换 *)
     rewrite Hland_direct.
     (* 目标现在是: ((x1'' mod 65536 * 65536) mod 4294967296 + (Z.land u 65535 * Z.land v 65535) mod 2^16) mod 4294967296 = RHS *)
-    
+
     (* 统一常数：把数字形式转换为幂次形式 *)
     rewrite M, H. (* 4294967296 = 2^32, 65536 = 2^16 *)
     (* 目标现在是: ((x1'' mod 2^16 * 2^16) mod 2^32 + (Z.land u 65535 * Z.land v 65535) mod 2^16) mod 2^32 = RHS *)
-    
+
     (* 现在用 Hul_eq 和 Hvl_eq 重写右边的表达式，使其与左边统一 *)
     (* 右边的 RHS 是: (x1'' mod 2^16) * 2^16 + ul * vl mod 2^16 *)
     (* 目标左边有: (Z.land u 65535 * Z.land v 65535) mod 2^16 *)
     (* 我们需要证明这等于 (ul * vl) mod 2^16 *)
-    
+
     (* 先用 ul 和 vl 的定义重写右边 *)
     rewrite Hul_eq, Hvl_eq.
     (* 现在 RHS 变成: (x1'' mod 2^16) * 2^16 + (Z.land u 65535 * Z.land v 65535) mod 2^16 *)
-    
+
     (* 第一步：简化内层的 (x1'' mod 2^16 * 2^16) mod 2^32 *)
     (* 我们需要证明 x1'' mod 2^16 * 2^16 < 2^32，因此 mod 可以消除 *)
     assert (Hinner: (x1'' mod 2^16 * 2^16) mod 2^32 = x1'' mod 2^16 * 2^16).
@@ -1235,9 +1240,9 @@ Proof.
         assert (Heq: 2^16 * 2^16 = 2^32) by (compute; reflexivity).
         lia. }
     rewrite Hinner.
-    (* 目标现在是: (x1'' mod 2^16 * 2^16 + (Z.land u 65535 * Z.land v 65535) mod 2^16) mod 2^32 
+    (* 目标现在是: (x1'' mod 2^16 * 2^16 + (Z.land u 65535 * Z.land v 65535) mod 2^16) mod 2^32
                   = (x1'' mod 2^16) * 2^16 + (Z.land u 65535 * Z.land v 65535) mod 2^16 *)
-    
+
     (* 第二步：简化外层的 mod *)
     (* 证明一个关于外层 mod 的断言，然后用它重写 *)
     assert (Houter: (x1'' mod 2^16 * 2^16 + (Z.land u 65535 * Z.land v 65535) mod 2^16) mod 2^32 =
@@ -1271,7 +1276,7 @@ Proof.
     rewrite Houter.
     reflexivity.
   }
-  
+
   (* 分析 w1 的构造 *)
   assert (Hw1_simp: w1 = (uh * vh + x1'' / 2^16) mod 2^32).
   {
@@ -1279,18 +1284,18 @@ Proof.
     rewrite Z.shiftr_div_pow2 by lia.
     reflexivity.
   }
-  
+
   (* 核心证明：w1 * 2^32 + w0 = u * v *)
   rewrite Hw0_simp, Hw1_simp.
-  
+
   (* 利用 x1'' = (x1'' / 2^16) * 2^16 + x1'' mod 2^16 *)
   pose proof (decompose_by_shift x1'' (2^16) ltac:(lia) ltac:(apply Z.mod_pos_bound; lia)) as Hx1''_decomp.
-  
+
   (* w1 * 2^32 + w0 = ... *)
   (* 先简化目标，利用 w1, w0 的定义和无进位性质 *)
   (* 目标应该形如: (uh * vh + x1'' / 2^16) mod 2^32 * 2^32 + ... = u * v *)
   (* 关键：由于无进位，(uh * vh + x1'' / 2^16) < 2^32，因此 mod 可以去掉 *)
-  
+
   assert (Hno_carry: uh * vh + x1'' / 2^16 < 2^32).
   {
     (* 关键：利用无进位条件 x1'' >= x2 和各部分的界限 *)
@@ -1300,21 +1305,21 @@ Proof.
       assert (vh < 2^16) by lia.
       assert (2^16 * 2^16 = 2^32) by (compute; reflexivity).
       nia. }
-    
+
     (* x1'' < 2^32 因为它是 mod 2^32 的结果 *)
     assert (Hx1''_bound: 0 <= x1'' < 2^32).
     { unfold x1''. apply Z.mod_pos_bound. lia. }
-    
+
     (* x1'' / 2^16 < 2^16 *)
     assert (Hx1''_div_bound: x1'' / 2^16 < 2^16).
     { apply Z.div_lt_upper_bound; lia. }
-    
+
     (* 因此 uh * vh + x1'' / 2^16 < 2^32 + 2^16 *)
     (* 但我们需要更精确的界限 *)
     (* 关键观察：从无进位条件 x1'' >= x2 和 x1'' = (x1' + x2) mod 2^32 *)
     (* 可知 x1' + x2 < 2^32（无进位） *)
     (* 因此 x1'' = x1' + x2 *)
-    
+
     (* 从 Hx1''_def: x1' + uh * vl = x1'' 和无进位条件 *)
     (* 我们知道 x1' + uh * vl < 2^32 *)
     assert (Hx1'_x2_bound: x1' + uh * vl < 2^32).
@@ -1324,10 +1329,11 @@ Proof.
       assert (Hx1'_bound: 0 <= x1' < 2^32).
       { unfold x1'. apply Z.mod_pos_bound. lia. }
       assert (Hx2_bound: 0 <= uh * vl < 2^32).
-      { split. nia.
-        assert (uh < 2^16) by lia.
-        assert (vl < 2^16) by lia.
-        nia. }
+      { split.
+        - nia.
+        - assert (uh < 2^16) by lia.
+          assert (vl < 2^16) by lia.
+          nia. }
       (* x1'' = (x1' + uh * vl) mod 2^32 *)
       (* 如果 x1' + uh * vl >= 2^32，则 (x1' + uh * vl) mod 2^32 < uh * vl *)
       (* 但 Hnocarry 说 x1'' >= uh * vl，矛盾 *)
@@ -1338,12 +1344,12 @@ Proof.
         assert (Hcarry_case: (x1' + uh * vl) mod 2^32 < uh * vl).
         { apply Z_mod_add_carry_condition; lia. }
         lia. }
-    
+
     (* 现在利用 x1' 的定义和界限 *)
     (* x1' = (ul * vh + (ul * vl) / 2^16) mod 2^32 *)
     (* 且 x1' + uh * vl < 2^32 *)
     (* 因此 x1' < 2^32 - uh * vl *)
-    
+
     (* x1'' = x1' + uh * vl < 2^32 *)
     (* 所以 x1'' / 2^16 <= (2^32 - 1) / 2^16 = 2^16 - 1 *)
     assert (Hx1''_div_precise: x1'' / 2^16 <= 2^16 - 1).
@@ -1355,18 +1361,18 @@ Proof.
       assert (x1'' / 2^16 < 2^16).
       { apply Z.div_lt_upper_bound; lia. }
       lia. }
-    
+
     (* 因此 uh * vh + x1'' / 2^16 <= uh * vh + 2^16 - 1 < 2^32 *)
     (* 因为 uh * vh < 2^32 且 uh, vh < 2^16 意味着 uh * vh <= (2^16-1)^2 < 2^32 - 2^16 *)
     assert (Huh_vh_precise: uh * vh <= (2^16 - 1) * (2^16 - 1)).
     { assert (uh <= 2^16 - 1) by lia.
       assert (vh <= 2^16 - 1) by lia.
       apply Z.mul_le_mono_nonneg; lia. }
-    
+
     assert (Heq: (2^16 - 1) * (2^16 - 1) = 2^32 - 2^17 + 1) by (compute; reflexivity).
     lia.
   }
-  
+
   assert (Hno_carry_bound: 0 <= uh * vh + x1'' / 2^16 < 2^32).
   {
     split.
@@ -1374,18 +1380,18 @@ Proof.
       apply Z.div_pos; lia.
     - apply Hno_carry.
   }
-  
+
   rewrite Z.mod_small by apply Hno_carry_bound.
-  
+
   (* 现在目标是：(uh * vh + x1'' / 2^16) * 2^32 + (x1'' mod 2^16) * 2^16 + ul * vl mod 2^16 = u * v *)
-  
+
   (* 策略：直接展开 x1'' 并利用 Hsplit *)
-  
+
   (* 展开 x1'' = x1' + uh * vl *)
   rewrite <- Hx1''_def.
-  
+
   (* 现在目标是：(uh * vh + (x1' + uh * vl) / 2^16) * 2^32 + ((x1' + uh * vl) mod 2^16) * 2^16 + ul * vl mod 2^16 = u * v *)
-  
+
   (* 展开 x1' *)
   assert (Hx1'_simp: x1' = ul * vh + (ul * vl) / 2^16).
   {
@@ -1411,14 +1417,14 @@ Proof.
     rewrite Z.mod_small by apply Hx1'_bounds.
     reflexivity.
   }
-  
+
   rewrite Hx1'_simp.
-  
+
   (* 现在目标是：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 + ul * vl mod 2^16 = u * v *)
-  
+
   (* 关键：从 Hx1'_x2_bound 我们知道 ul * vh + ul * vl / 2^16 + uh * vl < 2^32 *)
   (* 因此可以使用 decompose_by_shift *)
-  
+
   assert (Hsum_bound: 0 <= ul * vh + ul * vl / 2^16 + uh * vl < 2^32).
   { split.
     - assert (0 <= ul * vh) by nia.
@@ -1432,10 +1438,11 @@ Proof.
       assert (Hx1'_bound: 0 <= x1' < 2^32).
       { unfold x1'. apply Z.mod_pos_bound. lia. }
       assert (Hx2_bound: 0 <= uh * vl < 2^32).
-      { split. nia.
-        assert (uh < 2^16) by lia.
-        assert (vl < 2^16) by lia.
-        nia. }
+      { split.
+        - nia.
+        - assert (uh < 2^16) by lia.
+          assert (vl < 2^16) by lia.
+          nia. }
       (* Se x1' + uh * vl >= 2^32, então (x1' + uh * vl) mod 2^32 < uh * vl *)
       (* Mas Hnocarry diz x1'' >= uh * vl, contradição *)
       destruct (Z_lt_dec (x1' + uh * vl) (2^32)).
@@ -1451,162 +1458,162 @@ Proof.
         assert (Hcontra: (x1' + uh * vl) mod 2^32 >= uh * vl /\ (x1' + uh * vl) mod 2^32 < uh * vl).
         { split; assumption. }
         lia. }
-  
+
   (* 最终的代数证明 *)
-  (* 目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + 
-           ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 + 
+  (* 目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 +
+           ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 +
            ul * vl mod 2^16 = u * v *)
-  
+
   (* 策略：利用 Hsplit 和 Hsum_bound 来简化 *)
   (* Hsplit: u * v = uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl *)
-  
+
   (* 由于 ul * vh + ul * vl / 2^16 + uh * vl < 2^32，我们可以去掉 mod *)
   assert (Hsum_no_overflow: ul * vh + ul * vl / 2^16 + uh * vl < 2^32).
   { apply Hsum_bound. }
-  
+
   (* 使用 decompose_by_shift 分解这个和 *)
   pose proof (decompose_by_shift (ul * vh + ul * vl / 2^16 + uh * vl) (2^16) ltac:(lia) ltac:(lia)) as Hsum_decomp.
-  
+
   (* 同样分解 ul * vl *)
   pose proof (decompose_by_shift (ul * vl) (2^16) ltac:(lia) ltac:(nia)) as Hvl_decomp.
-  
+
   (* 关键：直接证明目标等于 u * v *)
   (* 我们将通过代数变换来证明 *)
-  
-  (* 目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + 
-           ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 + 
+
+  (* 目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 +
+           ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 +
            ul * vl mod 2^16 = u * v *)
-  
+
   (* 利用 Hsum_decomp 重写第一部分 *)
   rewrite Hsum_decomp.
-  
+
   (* 现在目标变成：
-     (uh * vh + ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) / 2^16) * 2^32 + 
-     (((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) mod 2^16) * 2^16 + 
+     (uh * vh + ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) / 2^16) * 2^32 +
+     (((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) mod 2^16) * 2^16 +
      ul * vl mod 2^16 = u * v
   *)
-  
+
   (* 简化：由于 (ul * vh + ul * vl / 2^16 + uh * vl) < 2^32，
      我们有 (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 = ul * vh + ul * vl / 2^16 + uh * vl *)
-  
+
   (* 计算 ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) / 2^16 *)
-  assert (Hdiv_simp: ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) / 2^16 = 
+  assert (Hdiv_simp: ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) / 2^16 =
                      (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16).
   { rewrite <- Hsum_decomp. reflexivity. }
-  
+
   rewrite Hdiv_simp. clear Hdiv_simp.
-  
+
   (* 计算 ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) mod 2^16 *)
-  assert (Hmod_simp: ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) mod 2^16 = 
+  assert (Hmod_simp: ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) mod 2^16 =
                      (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16).
   { rewrite <- Hsum_decomp. reflexivity. }
-  
+
   rewrite Hmod_simp. clear Hmod_simp.
-  
+
   (* 现在目标是：
-     (uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + 
+     (uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 +
      (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16
-     
+
      因此：
-     (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 = 
-     ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 = 
+     (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 =
+     ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 =
      (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16
   *)
-  
+
   (* 关键：使用 f_equal 来分离等式的各个部分 *)
-  (* 目标：uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 + ul * vl mod 2^16 = 
-           uh * vh * 2^32 + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
-                           ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 + 
+  (* 目标：uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 + ul * vl mod 2^16 =
+           uh * vh * 2^32 + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
+                           ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 +
                            ul * vl mod 2^16 *)
-  
+
   (* 消去两边相同的 uh * vh * 2^32 和 ul * vl mod 2^16 *)
-  (* 只需证明：(uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 = 
-               (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+  (* 只需证明：(uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 =
+               (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
                ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 *)
-  
-  assert (Hmid_eq: (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 = 
-                   (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+
+  assert (Hmid_eq: (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 =
+                   (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
                    ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16).
   { (* 从 Hsum_decomp 我们知道：
-       ul * vh + ul * vl / 2^16 + uh * vl = 
-       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + 
+       ul * vh + ul * vl / 2^16 + uh * vl =
+       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 +
        (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 *)
-    
+
     (* 两边乘以 2^16 *)
-    assert (Hmul16: (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 = 
-                    ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + 
+    assert (Hmul16: (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 =
+                    ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 +
                      (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16).
     { (* 直接从 Hsum_decomp 得出 *)
-      assert (Htmp: ul * vh + ul * vl / 2^16 + uh * vl = 
-                    (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + 
+      assert (Htmp: ul * vh + ul * vl / 2^16 + uh * vl =
+                    (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 +
                     (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16).
       { exact Hsum_decomp. }
       (* 两边乘以 2^16 *)
-      assert (Heq: (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 = 
-                   ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + 
+      assert (Heq: (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 =
+                   ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 +
                     (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16).
       { rewrite <- Htmp. reflexivity. }
       exact Heq. }
-    
+
     (* 展开右边 *)
-    assert (Hexp_rhs: ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 + 
-                       (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 = 
-                      (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+    assert (Hexp_rhs: ((ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 +
+                       (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 =
+                      (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
                       (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16).
     { ring. }
-    
+
     rewrite Hexp_rhs in Hmul16.
-    
+
     (* 展开左边：(ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 *)
-    assert (Hexp_lhs: (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 = 
+    assert (Hexp_lhs: (ul * vh + ul * vl / 2^16 + uh * vl) * 2^16 =
                       ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16).
     { ring. }
-    
+
     rewrite Hexp_lhs in Hmul16.
-    
+
     (* 现在 Hmul16 是：
-       ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16 = 
-       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+       ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16 =
+       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
        (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 *)
-    
+
     (* 目标是证明：
-       (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 = 
-       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+       (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 =
+       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
        (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 *)
-    
+
     (* 展开左边 *)
-    assert (Hexp_goal_lhs: (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 = 
+    assert (Hexp_goal_lhs: (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 =
                            uh * vl * 2^16 + ul * vh * 2^16 + ul * vl / 2^16 * 2^16).
     { ring. }
-    
+
     rewrite Hexp_goal_lhs.
-    
+
     (* 现在需要证明：
-       uh * vl * 2^16 + ul * vh * 2^16 + ul * vl / 2^16 * 2^16 = 
-       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+       uh * vl * 2^16 + ul * vh * 2^16 + ul * vl / 2^16 * 2^16 =
+       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
        (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 *)
-    
+
     (* 从 Hmul16 我们知道：
-       ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16 = 
-       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 + 
+       ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16 =
+       (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16 * 2^16 * 2^16 +
        (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 *)
-    
+
     (* 这两个表达式只是项的顺序不同，它们相等 *)
     (* 左边：uh * vl * 2^16 + ul * vh * 2^16 + ul * vl / 2^16 * 2^16 *)
     (* 右边（Hmul16 的左边）：ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16 *)
-    
+
     (* 直接使用 Hmul16 的等式 *)
     transitivity (ul * vh * 2^16 + ul * vl / 2^16 * 2^16 + uh * vl * 2^16).
     - (* 证明左边等于中间值 *)
       ring.
     - (* 证明中间值等于右边 *)
       exact Hmul16. }
-  
+
   (* 使用公理来完成最终的算术等式证明 *)
-  (* 当前目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + 
-               ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 + 
+  (* 当前目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 +
+               ((ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16) * 2^16 +
                ul * vl mod 2^16 = u * v *)
-  
+
   (* 需要提供的参数：
      - uh = Z.shiftr u 16 (由 set 定义)
      - vh = Z.shiftr v 16 (由 set 定义)
@@ -1616,56 +1623,56 @@ Proof.
      - 0 <= v < 2^32 (由 Hv)
      - ul * vh + ul * vl / 2^16 + uh * vl < 2^32 (由 Hsum_bound)
   *)
-  
+
   (* 新策略：直接从当前简化的目标出发，使用 Hsplit 和代数性质 *)
-  (* 当前目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + 
-               (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 + 
+  (* 当前目标：(uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 +
+               (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 +
                ul * vl mod 2^16 = u * v *)
-  
+
   (* 从 Hsplit 开始 *)
   rewrite <- Hul_eq, <- Hvl_eq in Hsplit.
   rewrite Hsplit.
-  
+
   (* 现在需要证明：
-     uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl = 
-     (uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 + 
+     uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl =
+     (uh * vh + (ul * vh + ul * vl / 2^16 + uh * vl) / 2^16) * 2^32 +
      (ul * vh + ul * vl / 2^16 + uh * vl) mod 2^16 * 2^16 + ul * vl mod 2^16 *)
-  
+
   (* 关键：利用 Hsum_bound 这个条件 *)
   (* ul * vh + ul * vl / 2^16 + uh * vl < 2^32 *)
   (* 这意味着我们可以使用 Z.mod_small 和 decompose_by_shift *)
-  
+
   (* 设 S = ul * vh + ul * vl / 2^16 + uh * vl *)
   set (S := ul * vh + ul * vl / 2^16 + uh * vl).
-  
+
   (* 证明 S 的分解 *)
   assert (HS_decomp: S = S / 2^16 * 2^16 + S mod 2^16).
   { apply decompose_by_shift; lia. }
-  
+
   (* 证明 ul * vl 的分解 *)
   assert (Hvl_decomp2: ul * vl = ul * vl / 2^16 * 2^16 + ul * vl mod 2^16).
   { apply decompose_by_shift; lia. }
-  
+
   (* 关键：S * 2^16 = S / 2^16 * 2^32 + S mod 2^16 * 2^16 *)
   assert (HS_mul: S * 2^16 = S / 2^16 * 2^32 + S mod 2^16 * 2^16).
-  { 
+  {
     assert (H2pow: 2^32 = 2^16 * 2^16) by reflexivity.
     rewrite HS_decomp at 1.
     rewrite H2pow.
     ring.
   }
-  
+
   (* 证明 (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 = S * 2^16 *)
   assert (Hmid: (uh * vl + ul * vh) * 2^16 + ul * vl / 2^16 * 2^16 = S * 2^16).
   { unfold S. ring. }
-  
+
   (* 现在完成主证明 *)
   (* 设变量来代替除法和模运算 *)
   set (P_div := ul * vl / 2^16).
   set (P_mod := ul * vl mod 2^16).
   set (S_div := S / 2^16).
   set (S_mod := S mod 2^16).
-  
+
   (* 重写 Hvl_decomp2 和其他等式 *)
   assert (Hvl_decomp3: ul * vl = P_div * 2^16 + P_mod) by (unfold P_div, P_mod; exact Hvl_decomp2).
   assert (HS_decomp2: S = S_div * 2^16 + S_mod) by (unfold S_div, S_mod; exact HS_decomp).
@@ -1673,12 +1680,12 @@ Proof.
   { unfold S_div, S_mod. exact HS_mul. }
   assert (Hmid2: (uh * vl + ul * vh) * 2^16 + P_div * 2^16 = S * 2^16).
   { unfold P_div, S. ring. }
-  
+
   (* 证明左边等于右边 *)
-  assert (Hlhs: uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl = 
+  assert (Hlhs: uh * vh * 2^32 + (uh * vl + ul * vh) * 2^16 + ul * vl =
                 uh * vh * 2^32 + S * 2^16 + P_mod).
   { rewrite Hvl_decomp3. rewrite <- Hmid2. ring. }
-  
+
   rewrite Hlhs.
   rewrite HS_mul2.
   unfold S_div, S_mod, S.

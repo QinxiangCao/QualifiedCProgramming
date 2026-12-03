@@ -1,66 +1,53 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Data_structures.binary_indexed_tree Require Import binary_indexed_tree_goal.
+From SimpleC.EE.LLM_bench.Data_structures.binary_indexed_tree Require Import binary_indexed_tree_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Data_structures.binary_indexed_tree.binary_indexed_tree_lib.
 Local Open Scope sac.
 
 Lemma proof_of_lowbit_return_wit_1_split_goal_1 : lowbit_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  LLM_pre_process ltac:(reflexivity).
 Qed.
 
 Lemma proof_of_lowbit_return_wit_1 : lowbit_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_lowbit_return_wit_1_split_goal_1.
+  Goal_apply proof_of_lowbit_return_wit_1_split_goal_1.
 Qed.
 
 Lemma proof_of_add_safety_wit_1_split_goal_1 : add_safety_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply FenwickAddProgress_unfold in PreH10.
-  destruct PreH10 as [Hcur_len [Hcur_zero [Hcursor_cover Hprogress]]].
-  specialize (Hcursor_cover PreH1).
-  specialize (Hprogress pos ltac:(lia)).
-  destruct Hprogress as [Hupdated Hold].
-  assert (Hcur : Znth pos bit_cur 0 = Znth pos bit_l 0).
-  { apply Hold. right. lia. }
-  unfold FenwickRep in PreH8.
-  destruct PreH8 as [Ha_len [Hbit_len [Ha_zero Hnodes]]].
-  specialize (Hnodes pos ltac:(lia)).
-  pose proof (FenwickNodeSum_add_point__add_node_update
-                a pos_pre delta_pre pos ltac:(lia) ltac:(lia)) as Hpoint.
-  destruct Hpoint as [Hpoint_cover Hpoint_outside].
-  specialize (Hpoint_cover Hcursor_cover).
-  pose proof (FenwickNodeLo_bounds pos ltac:(lia)) as Hlo.
-  specialize (PreH9 (FenwickNodeLo pos) pos ltac:(lia)).
-  unfold FenwickNodeSum in Hnodes, Hpoint_cover.
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  lia.
+  destruct PreH8 as [Ha [Hbit [Hzero Hnodes]]].
+  apply FenwickAddProgress_unfold in PreH10.
+  destruct PreH10 as [Hlen [Hslot [Hcovers Hprogress]]].
+  rewrite (proj2 (Hprogress pos_2 ltac:(lia)) (or_intror (Z.le_refl pos_2))).
+  rewrite Hnodes by lia.
+  pose proof (proj1 (FenwickNodeSum_add_point__add_node_update
+    a pos delta pos_2 ltac:(lia) ltac:(lia)) (Hcovers PreH1)) as Hsum.
+  rewrite <- Hsum.
+  unfold FenwickNodeSum.
+  pose proof (FenwickNodeLo_bounds pos_2 ltac:(lia)).
+  exact (proj2 (PreH9 (FenwickNodeLo pos_2) pos_2 ltac:(lia))).
 Qed.
 
 Lemma proof_of_add_safety_wit_1_split_goal_2 : add_safety_wit_1_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  apply FenwickAddProgress_unfold in PreH10.
-  destruct PreH10 as [Hcur_len [Hcur_zero [Hcursor_cover Hprogress]]].
-  specialize (Hcursor_cover PreH1).
-  specialize (Hprogress pos ltac:(lia)).
-  destruct Hprogress as [Hupdated Hold].
-  assert (Hcur : Znth pos bit_cur 0 = Znth pos bit_l 0).
-  { apply Hold. right. lia. }
-  unfold FenwickRep in PreH8.
-  destruct PreH8 as [Ha_len [Hbit_len [Ha_zero Hnodes]]].
-  specialize (Hnodes pos ltac:(lia)).
-  pose proof (FenwickNodeSum_add_point__add_node_update
-                a pos_pre delta_pre pos ltac:(lia) ltac:(lia)) as Hpoint.
-  destruct Hpoint as [Hpoint_cover Hpoint_outside].
-  specialize (Hpoint_cover Hcursor_cover).
-  pose proof (FenwickNodeLo_bounds pos ltac:(lia)) as Hlo.
-  specialize (PreH9 (FenwickNodeLo pos) pos ltac:(lia)).
-  unfold FenwickNodeSum in Hnodes, Hpoint_cover.
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  lia.
+  destruct PreH8 as [Ha [Hbit [Hzero Hnodes]]].
+  apply FenwickAddProgress_unfold in PreH10.
+  destruct PreH10 as [Hlen [Hslot [Hcovers Hprogress]]].
+  rewrite (proj2 (Hprogress pos_2 ltac:(lia)) (or_intror (Z.le_refl pos_2))).
+  rewrite Hnodes by lia.
+  pose proof (proj1 (FenwickNodeSum_add_point__add_node_update
+    a pos delta pos_2 ltac:(lia) ltac:(lia)) (Hcovers PreH1)) as Hsum.
+  rewrite <- Hsum.
+  unfold FenwickNodeSum.
+  pose proof (FenwickNodeLo_bounds pos_2 ltac:(lia)).
+  exact (proj1 (PreH9 (FenwickNodeLo pos_2) pos_2 ltac:(lia))).
 Qed.
 
 Lemma proof_of_add_safety_wit_1 : add_safety_wit_1.
@@ -72,18 +59,18 @@ Qed.
 
 Lemma proof_of_add_safety_wit_2_split_goal_1 : add_safety_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
+  pose proof (Fenwick_add_index_increases pos_2 ltac:(lia)).
   lia.
 Qed.
 
 Lemma proof_of_add_safety_wit_2_split_goal_2 : add_safety_wit_2_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  lia.
+  pose proof (Fenwick_add_index_increases pos_2 ltac:(lia)).
+  int_auto.
 Qed.
 
 Lemma proof_of_add_safety_wit_2 : add_safety_wit_2.
@@ -95,128 +82,43 @@ Qed.
 
 Lemma proof_of_add_entail_wit_1_split_goal_1 : add_entail_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   apply FenwickAddProgress_unfold.
+  split; [reflexivity |].
+  split; [reflexivity |].
   split.
-  - reflexivity.
-  - split.
-    + reflexivity.
-    + split.
-      * intros _.
-        apply FenwickCovers_self.
-        lia.
-      * intros node Hnode.
-        split.
-        -- intros [Hcovers Hlt].
-           unfold FenwickCovers in Hcovers.
-           lia.
-        -- intros _.
-           reflexivity.
-Qed.
-
-Lemma proof_of_add_entail_wit_1_split_goal_2 : add_entail_wit_1_split_goal_2.
-Proof.
-  unfold add_entail_wit_1_split_goal_2. intros. eauto.
+  - intros. apply FenwickCovers_self; lia.
+  - intros node Hnode. split.
+    + intros [Hcovers Hbefore]. unfold FenwickCovers in Hcovers. lia.
+    + intros. reflexivity.
 Qed.
 
 Lemma proof_of_add_entail_wit_1 : add_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_add_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_add_entail_wit_1_split_goal_2.
+  Goal_apply proof_of_add_entail_wit_1_split_goal_1.
 Qed.
 
 Lemma proof_of_add_entail_wit_2_split_goal_1 : add_entail_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   subst retval.
-  match goal with
-  | Hrep : FenwickRep a bit_l n_pre |- _ =>
-      unfold FenwickRep in Hrep;
-      destruct Hrep as [Halen [Hbitlen [Ha0 Hnodes]]]
-  end.
-  match goal with
-  | Hprogress : FenwickAddProgress bit_l bit_cur_2 n_pre
-        pos_pre pos delta_pre |- _ =>
-      apply FenwickAddProgress_unfold in Hprogress;
-      destruct Hprogress as [Hcurlen [Hcurzero [Hlive Hold]]]
-  end.
-  apply FenwickAddProgress_unfold.
-  assert (Hposrange : 0 <= pos < Zlength bit_cur_2) by lia.
-  split.
-  - rewrite Zlength_replace_Znth.
-    exact Hcurlen.
-  - split.
-    + rewrite Znth_replace_Znth_Diff.
-      * exact Hcurzero.
-      * exact Hposrange.
-      * lia.
-      * lia.
-    + split.
-      * intros Hsuccessor_live.
-        apply Fenwick_add_successor_covers__add_progress_bitwise.
-        -- lia.
-        -- apply Hlive.
-           lia.
-      * intros node Hnode.
-        assert (Hnoderange : 0 <= node < Zlength bit_cur_2) by lia.
-        specialize (Hold node Hnode) as [Hold_updated Hold_unchanged].
-        split.
-        -- intros [Hnode_covers Hnode_before_successor].
-           destruct (Z.lt_trichotomy node pos) as
-               [Hnode_before | [Hnode_at | Hnode_after]].
-           ++ rewrite Znth_replace_Znth_Diff.
-              ** apply Hold_updated.
-                 split; assumption.
-              ** exact Hposrange.
-              ** exact Hnoderange.
-              ** lia.
-           ++ subst node.
-              rewrite Znth_replace_Znth_Same by exact Hposrange.
-              rewrite Hold_unchanged.
-              ** reflexivity.
-              ** right; lia.
-           ++ exfalso.
-              assert (Hpos_covers : FenwickCovers pos pos_pre).
-              { apply Hlive; lia. }
-              pose proof
-                (Fenwick_add_successor_gap__add_progress_bitwise
-                   pos node ltac:(lia) ltac:(lia)) as Hgap.
-              unfold FenwickCovers in Hpos_covers, Hnode_covers.
-              lia.
-        -- intros Hnode_unchanged.
-           destruct (Z.eq_dec node pos) as [Hnode_at | Hnode_away].
-           ++ subst node.
-              assert (Hpos_covers : FenwickCovers pos pos_pre).
-              { apply Hlive; lia. }
-              destruct Hnode_unchanged as [Hnotcovers | Hsuccessor_before].
-              ** contradiction.
-              ** pose proof (FenwickLowbit_positive pos ltac:(lia)).
-                 lia.
-           ++ rewrite Znth_replace_Znth_Diff.
-              ** apply Hold_unchanged.
-                 destruct Hnode_unchanged as [Hnotcovers | Hsuccessor_before].
-                 --- left; exact Hnotcovers.
-                 --- right.
-                     pose proof (FenwickLowbit_positive pos ltac:(lia)).
-                     lia.
-              ** exact Hposrange.
-              ** exact Hnoderange.
-              ** lia.
+  apply FenwickAddProgress_step__add_progress; [|lia|exact PreH11].
+  unfold FenwickRep in PreH9. tauto.
 Qed.
 
 Lemma proof_of_add_entail_wit_2_split_goal_2 : add_entail_wit_2_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
-  lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst retval.
+  pose proof (Fenwick_add_index_increases pos_2 ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_add_entail_wit_2_split_goal_3 : add_entail_wit_2_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
-  lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst retval.
+  pose proof (FenwickLowbit_positive pos_2 ltac:(lia)). lia.
 Qed.
 
 Lemma proof_of_add_entail_wit_2 : add_entail_wit_2.
@@ -229,85 +131,52 @@ Qed.
 
 Lemma proof_of_add_return_wit_1_split_goal_1 : add_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  unfold FenwickRep in PreH8 |- *.
-  unfold FenwickAddArray.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct PreH8 as [Ha [Hbit [Hzero Hnodes]]].
   apply FenwickAddProgress_unfold in PreH10.
-  destruct PreH8 as [Ha_len [Hbit_len [Ha_zero Hnodes]]].
-  destruct PreH10 as [Hcur_len [Hcur_zero [Hcursor_cover Hprogress]]].
-  repeat split.
-  - rewrite Zlength_replace_Znth, Ha_len.
-    reflexivity.
-  - lia.
-  - rewrite (Znth_replace_Znth_Diff 0) by lia.
-    exact Ha_zero.
-  - intros node Hnode.
-    specialize (Hnodes node Hnode).
-    specialize (Hprogress node Hnode).
-    destruct Hprogress as [Hupdated Hold].
-    pose proof (FenwickNodeSum_add_point__add_node_update
-                  a pos_pre delta_pre node ltac:(lia) ltac:(lia)) as Hpoint.
-    destruct Hpoint as [Hpoint_cover Hpoint_outside].
-    destruct (Z_le_gt_dec (FenwickNodeLo node) pos_pre) as [Hlo | Hlo];
-      destruct (Z_le_gt_dec pos_pre node) as [Hhi | Hhi].
-    + assert (Hcovers : FenwickCovers node pos_pre).
-      { unfold FenwickCovers. lia. }
-      rewrite Hupdated by (split; [exact Hcovers | lia]).
-      rewrite Hnodes.
-      symmetry.
-      apply Hpoint_cover.
-      exact Hcovers.
-    + assert (Hnotcovers : ~ FenwickCovers node pos_pre).
-      { unfold FenwickCovers. lia. }
-      rewrite Hold by (left; exact Hnotcovers).
-      rewrite Hnodes.
-      symmetry.
-      apply Hpoint_outside.
-      exact Hnotcovers.
-    + assert (Hnotcovers : ~ FenwickCovers node pos_pre).
-      { unfold FenwickCovers. lia. }
-      rewrite Hold by (left; exact Hnotcovers).
-      rewrite Hnodes.
-      symmetry.
-      apply Hpoint_outside.
-      exact Hnotcovers.
-    + assert (Hnotcovers : ~ FenwickCovers node pos_pre).
-      { unfold FenwickCovers. lia. }
-      rewrite Hold by (left; exact Hnotcovers).
-      rewrite Hnodes.
-      symmetry.
-      apply Hpoint_outside.
-      exact Hnotcovers.
+  destruct PreH10 as [Hlen [Hslot [Hcovers Hprogress]]].
+  unfold FenwickRep.
+  split.
+  - unfold FenwickAddArray. rewrite Zlength_replace_Znth. exact Ha.
+  - split; [lia|]. split.
+    + unfold FenwickAddArray. rewrite Znth_replace_Znth_Diff by lia. exact Hzero.
+    + intros node Hnode.
+      pose proof (FenwickNodeSum_add_point__add_node_update
+        a pos delta node ltac:(lia) ltac:(lia)) as [Hupdated Hunchanged].
+      assert (Hdec : FenwickCovers node pos \/ ~ FenwickCovers node pos).
+      { unfold FenwickCovers.
+        destruct (Z_le_dec (FenwickNodeLo node) pos);
+          destruct (Z_le_dec pos node); [left; lia | right; lia | right; lia | right; lia]. }
+      destruct Hdec as [Hcov|Hcov].
+      * assert (Hpast : node < pos_2) by lia.
+        rewrite (proj1 (Hprogress node Hnode) (conj Hcov Hpast)).
+        rewrite Hnodes by lia. symmetry. apply Hupdated. exact Hcov.
+      * rewrite (proj2 (Hprogress node Hnode) (or_introl Hcov)).
+        rewrite Hnodes by lia. symmetry. apply Hunchanged. exact Hcov.
 Qed.
 
 Lemma proof_of_add_return_wit_1 : add_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_add_return_wit_1_split_goal_1.
+  Goal_apply proof_of_add_return_wit_1_split_goal_1.
 Qed.
 
 Lemma proof_of_query_safety_wit_3_split_goal_1 : query_safety_wit_3_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof
-    (Fenwick_query_step_int_safe__query_step
-       a bit_l n pos_pre pos sum
-       PreH9 PreH10 ltac:(lia) ltac:(lia) ltac:(lia) PreH11)
-    as Hsafe.
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  lia.
+  pose proof (Fenwick_query_step_int_safe__query_step a bit_l n pos pos_2 sum_2
+    PreH9 PreH10 ltac:(lia) PreH5 PreH6 PreH11) as Hsafe.
+  exact (proj2 Hsafe).
 Qed.
 
 Lemma proof_of_query_safety_wit_3_split_goal_2 : query_safety_wit_3_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof
-    (Fenwick_query_step_int_safe__query_step
-       a bit_l n pos_pre pos sum
-       PreH9 PreH10 ltac:(lia) ltac:(lia) ltac:(lia) PreH11)
-    as Hsafe.
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  lia.
+  pose proof (Fenwick_query_step_int_safe__query_step a bit_l n pos pos_2 sum_2
+    PreH9 PreH10 ltac:(lia) PreH5 PreH6 PreH11) as Hsafe.
+  exact (proj1 Hsafe).
 Qed.
 
 Lemma proof_of_query_safety_wit_3 : query_safety_wit_3.
@@ -319,18 +188,18 @@ Qed.
 
 Lemma proof_of_query_safety_wit_4_split_goal_1 : query_safety_wit_4_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
+  pose proof (Fenwick_query_index_decreases pos_2 ltac:(lia)).
   lia.
 Qed.
 
 Lemma proof_of_query_safety_wit_4_split_goal_2 : query_safety_wit_4_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  lia.
+  pose proof (Fenwick_query_index_decreases pos_2 ltac:(lia)).
+  int_auto.
 Qed.
 
 Lemma proof_of_query_safety_wit_4 : query_safety_wit_4.
@@ -342,66 +211,49 @@ Qed.
 
 Lemma proof_of_query_entail_wit_1_split_goal_1 : query_entail_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(apply FenwickQueryState_initial || lia || nia || int_auto).
-Qed.
-
-Lemma proof_of_query_entail_wit_1_split_goal_2 : query_entail_wit_1_split_goal_2.
-Proof.
-  unfold query_entail_wit_1_split_goal_2. intros. eauto.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_query_entail_wit_1 : query_entail_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_query_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_query_entail_wit_1_split_goal_2.
+  Goal_apply proof_of_query_entail_wit_1_split_goal_1.
 Qed.
 
 Lemma proof_of_query_entail_wit_2_split_goal_1 : query_entail_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   subst retval.
-  eapply FenwickQueryState_step.
-  - exact PreH10.
-  - lia.
-  - exact PreH12.
+  apply (FenwickQueryState_step a bit_l n pos pos_2 sum_2 PreH10 ltac:(lia) PreH12).
 Qed.
 
 Lemma proof_of_query_entail_wit_2_split_goal_2 : query_entail_wit_2_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  subst retval.
-  pose proof
-    (Fenwick_query_step_int_safe__query_step
-       a bit_l n pos_pre pos sum
-       PreH10 PreH11 ltac:(lia) ltac:(lia) ltac:(lia) PreH12)
-    as Hsafe.
-  lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (Fenwick_query_step_int_safe__query_step a bit_l n pos pos_2 sum_2
+    PreH10 PreH11 ltac:(lia) PreH6 PreH7 PreH12) as Hsafe.
+  exact (proj2 Hsafe).
 Qed.
 
 Lemma proof_of_query_entail_wit_2_split_goal_3 : query_entail_wit_2_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  subst retval.
-  pose proof
-    (Fenwick_query_step_int_safe__query_step
-       a bit_l n pos_pre pos sum
-       PreH10 PreH11 ltac:(lia) ltac:(lia) ltac:(lia) PreH12)
-    as Hsafe.
-  lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (Fenwick_query_step_int_safe__query_step a bit_l n pos pos_2 sum_2
+    PreH10 PreH11 ltac:(lia) PreH6 PreH7 PreH12) as Hsafe.
+  exact (proj1 Hsafe).
 Qed.
 
 Lemma proof_of_query_entail_wit_2_split_goal_4 : query_entail_wit_2_split_goal_4.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (Fenwick_query_index_decreases pos_2 ltac:(lia)).
   lia.
 Qed.
 
 Lemma proof_of_query_entail_wit_2_split_goal_5 : query_entail_wit_2_split_goal_5.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  pose proof (FenwickLowbit_bounds pos ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (Fenwick_query_index_decreases pos_2 ltac:(lia)).
   lia.
 Qed.
 
@@ -417,17 +269,17 @@ Qed.
 
 Lemma proof_of_query_return_wit_1_split_goal_1 : query_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (pos = 0) by lia.
-  subst pos.
-  unfold FenwickQueryState in *.
-  rewrite FenwickPrefixSum_zero in *.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (pos_2 = 0) by lia.
+  subst pos_2.
+  unfold FenwickQueryState in PreH11.
+  rewrite FenwickPrefixSum_zero in PreH11.
   lia.
 Qed.
 
 Lemma proof_of_query_return_wit_1 : query_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_query_return_wit_1_split_goal_1.
+  Goal_apply proof_of_query_return_wit_1_split_goal_1.
 Qed.
 

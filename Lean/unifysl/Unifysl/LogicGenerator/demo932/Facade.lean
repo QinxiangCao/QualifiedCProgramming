@@ -212,8 +212,8 @@ abbrev derivable1_orp_intros2 (ctx : Context.{u, v}) :=
 abbrev derivable1_orp_elim (ctx : Context.{u, v}) :=
   ctx.baseTheorems.derivable1_orp_elim
 
-abbrev derivable1s_truep_intros (ctx : Context.{u, v}) :=
-  ctx.baseTheorems.derivable1s_truep_intros
+abbrev derivable1s_andp_intros (ctx : Context.{u, v}) :=
+  ctx.baseTheorems.derivable1s_andp_intros
 
 abbrev derivable1_andp_intros (ctx : Context.{u, v}) :=
   LogicTheoremSig.derivable1_andp_intros ctx.baseTheorems
@@ -275,11 +275,11 @@ abbrev derivable1_iter_sepcon_flatten (ctx : Context.{u, v}) :=
 abbrev derivable1_iter_sepcon_coq_prop_andp_l (ctx : Context.{u, v}) :=
   LogicTheoremSig.derivable1_iter_sepcon_coq_prop_andp_l ctx.baseTheorems
 
-abbrev derivable1_sepcon_iter_sepcon1 (ctx : Context.{u, v}) :=
-  ctx.baseTheorems.derivable1_sepcon_iter_sepcon1
+abbrev derivable1_iter_sepcon_app1 (ctx : Context.{u, v}) :=
+  ctx.baseTheorems.derivable1_iter_sepcon_app1
 
-abbrev derivable1_sepcon_iter_sepcon2 (ctx : Context.{u, v}) :=
-  ctx.baseTheorems.derivable1_sepcon_iter_sepcon2
+abbrev derivable1_iter_sepcon_app2 (ctx : Context.{u, v}) :=
+  ctx.baseTheorems.derivable1_iter_sepcon_app2
 
 abbrev derivable1_wand_elim1 (ctx : Context.{u, v}) :=
   LogicTheoremSig.derivable1_wand_elim1 ctx.baseTheorems
@@ -814,6 +814,95 @@ abbrev logic_equiv_wand_proper_inst (ctx : Context.{u, v}) :=
 
 abbrev derivable1s_wand_proper_inst (ctx : Context.{u, v}) :=
   ctx.Theorems.derivable1s_wand_proper_inst
+
+abbrev falsep (ctx : Context.{u, v}) : ctx.expr :=
+  DerivedNamesSig.falsep ctx.DerivedNames
+
+abbrev corable (ctx : Context.{u, v}) : ctx.expr → Prop :=
+  DerivedNamesSig.corable ctx.DerivedNames
+
+abbrev logic_equiv_impp_rewrite (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_impp_rewrite ctx.baseTheorems
+
+abbrev provable_andp_orp_distr_l (ctx : Context.{u, v}) :=
+  LogicTheoremSig.provable_andp_orp_distr_l ctx.baseTheorems
+
+abbrev provable_andp_orp_distr_r (ctx : Context.{u, v}) :=
+  LogicTheoremSig.provable_andp_orp_distr_r ctx.baseTheorems
+
+abbrev logic_equiv_andp_orp_distr_l (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_andp_orp_distr_l ctx.baseTheorems
+
+abbrev logic_equiv_andp_orp_distr_r (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_andp_orp_distr_r ctx.baseTheorems
+
+abbrev impp_stable (ctx : Context.{u, v}) := LogicTheoremSig.impp_stable ctx.baseTheorems
+abbrev andp_stable (ctx : Context.{u, v}) := LogicTheoremSig.andp_stable ctx.baseTheorems
+abbrev orp_stable (ctx : Context.{u, v}) := LogicTheoremSig.orp_stable ctx.baseTheorems
+abbrev falsep_stable (ctx : Context.{u, v}) := LogicTheoremSig.falsep_stable ctx.baseTheorems
+abbrev sepcon_stable (ctx : Context.{u, v}) := LogicTheoremSig.sepcon_stable ctx.baseTheorems
+abbrev wand_stable (ctx : Context.{u, v}) := LogicTheoremSig.wand_stable ctx.baseTheorems
+abbrev corable_impp (ctx : Context.{u, v}) := LogicTheoremSig.corable_impp ctx.baseTheorems
+abbrev corable_andp (ctx : Context.{u, v}) := LogicTheoremSig.corable_andp ctx.baseTheorems
+abbrev corable_orp (ctx : Context.{u, v}) := LogicTheoremSig.corable_orp ctx.baseTheorems
+abbrev corable_iffp (ctx : Context.{u, v}) := LogicTheoremSig.corable_iffp ctx.baseTheorems
+abbrev corable_falsep (ctx : Context.{u, v}) := LogicTheoremSig.corable_falsep ctx.baseTheorems
+abbrev corable_sepcon (ctx : Context.{u, v}) := LogicTheoremSig.corable_sepcon ctx.baseTheorems
+abbrev corable_wand (ctx : Context.{u, v}) := LogicTheoremSig.corable_wand ctx.baseTheorems
+
+abbrev corable_coq_prop (ctx : Context.{u, v}) :=
+  LogicTheoremSig.corable_coq_prop ctx.baseTheorems
+
+abbrev corable_preserved' (ctx : Context.{u, v}) :=
+  LogicTheoremSig.corable_preserved' ctx.baseTheorems
+
+abbrev corable_andp_sepcon1 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.corable_andp_sepcon1 ctx.baseTheorems
+
+abbrev corable_sepcon_andp2 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.corable_sepcon_andp2 ctx.baseTheorems
+
+abbrev corable_sepcon_andp1 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.corable_sepcon_andp1 ctx.baseTheorems
+
+abbrev corable_andp_sepcon2 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.corable_andp_sepcon2 ctx.baseTheorems
+
+abbrev logic_equiv_corable_andp_sepcon1 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_corable_andp_sepcon1 ctx.baseTheorems
+
+abbrev logic_equiv_corable_sepcon_andp2 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_corable_sepcon_andp2 ctx.baseTheorems
+
+abbrev logic_equiv_corable_sepcon_andp1 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_corable_sepcon_andp1 ctx.baseTheorems
+
+abbrev logic_equiv_corable_andp_sepcon2 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_corable_andp_sepcon2 ctx.baseTheorems
+
+abbrev provable_coq_prop_andp_sepcon1 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.provable_coq_prop_andp_sepcon1 ctx.baseTheorems
+
+abbrev provable_coq_prop_sepcon_andp1 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.provable_coq_prop_sepcon_andp1 ctx.baseTheorems
+
+abbrev provable_coq_prop_sepcon_andp2 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.provable_coq_prop_sepcon_andp2 ctx.baseTheorems
+
+abbrev provable_coq_prop_andp_sepcon2 (ctx : Context.{u, v}) :=
+  LogicTheoremSig.provable_coq_prop_andp_sepcon2 ctx.baseTheorems
+
+abbrev logic_equiv_iter_sepcon_nil (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_iter_sepcon_nil ctx.baseTheorems
+
+abbrev logic_equiv_iter_sepcon_single (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_iter_sepcon_single ctx.baseTheorems
+
+abbrev logic_equiv_iter_sepcon_app (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_iter_sepcon_app ctx.baseTheorems
+
+abbrev logic_equiv_iter_sepcon_cons (ctx : Context.{u, v}) :=
+  LogicTheoremSig.logic_equiv_iter_sepcon_cons ctx.baseTheorems
 
 end Context
 

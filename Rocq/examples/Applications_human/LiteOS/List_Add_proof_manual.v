@@ -13,12 +13,12 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     unfold dllseg_shift.
-    Exists node_pre.
+    Exists node.
     split_pure_spatial.
     - simpl.
-      cancel (storeA_low_level_spec node_pre a_low_level_spec).
-      cancel (&( node_pre # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> list_pre).
-      cancel (&( list_pre # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> node_pre).
+      cancel (storeA node a).
+      cancel (&( node # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> list_2).
+      cancel (&( list_2 # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> node).
     - split_pures.
       + dump_pre_spatial.
         reflexivity.
@@ -37,10 +37,10 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     unfold store_dll.
-    sep_apply(dllseg_shift_concat storeA list_pre list_pstPrev node_pre).
+    sep_apply(dllseg_shift_concat storeA list_2 list_pstPrev node).
     sep_apply(dllseg_shift_to_dllseg storeA).
     Intros x.
-    Exists x node_pre.
+    Exists x node.
     cancel.
 Qed. 
 
@@ -51,31 +51,31 @@ Proof.
     intros.
     unfold store_dll.
     Intros h pt.
-    pose proof dllseg_to_dllseg_shift storeA h list list pt.
+    pose proof dllseg_to_dllseg_shift storeA h list_2 list_2 pt.
     sep_apply H.
     Exists pt.
     cancel.
-    cancel (&( pt # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> list).
+    cancel (&( pt # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> list_2).
 Qed. 
 
 Lemma proof_of_LOS_ListAdd_low_level_spec_entail_high_level_spec : LOS_ListAdd_low_level_spec_entail_high_level_spec.
 Proof. 
     LLM_pre_process ltac:(int_auto).
     Intros un pu.
-    Exists A storeA1_high_level_spec a_high_level_spec.
+    Exists A storeA1 a.
     unfold store_dll at 1.
     Intros h pt.
     Exists h un pu.
-    sep_apply(dllseg_to_dllseg_shift_rev storeA1_high_level_spec).
+    sep_apply(dllseg_to_dllseg_shift_rev storeA1).
     cancel.
     rewrite <- derivable1_wand_sepcon_adjoint.
     unfold store_dll.
-    sep_apply(dllseg_shift_to_dllseg_shift_rev storeA1_high_level_spec).
+    sep_apply(dllseg_shift_to_dllseg_shift_rev storeA1).
     Intros x.
-    sep_apply (dllseg_shift_rev_concat storeA1_high_level_spec).
-    assert(H:(({| data := a_high_level_spec; ptr := node_pre |} :: nil) ++ l_high_level_spec)=({| data := a_high_level_spec; ptr := node_pre |} :: l_high_level_spec)) by (auto).
+    sep_apply (dllseg_shift_rev_concat storeA1).
+    assert(H:(({| data := a; ptr := node |} :: nil) ++ l)=({| data := a; ptr := node |} :: l)) by (auto).
     rewrite H.
-    sep_apply (dllseg_shift_rev_to_dllseg storeA1_high_level_spec x list_pre list_pre ).
+    sep_apply (dllseg_shift_rev_to_dllseg storeA1 x list_2 list_2 ).
     Intros py.
     Exists x py.
     cancel.

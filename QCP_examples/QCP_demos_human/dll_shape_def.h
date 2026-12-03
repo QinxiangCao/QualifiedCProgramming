@@ -10,5 +10,7 @@ struct list {
  */
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.dll_shape_lib */
+/*@ Import Lean import SimpleC.EE.QCP_demos_LLM.dll_shape_lib */
+/*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
 /*@ include strategies "dll_shape.strategies" */

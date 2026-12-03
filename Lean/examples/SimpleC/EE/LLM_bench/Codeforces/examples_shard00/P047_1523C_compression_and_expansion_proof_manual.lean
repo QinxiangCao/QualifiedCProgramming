@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P047_1523C_compression_and_expansion_goal P047_1523C_compression_and_expansion_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem split_cell (ptr i n : Int) (cells : List (Option Int)) (default : Option Int) (v : Int)
     (hi : 0≤i ∧ i<n) (hv : Znth i cells default=some v) :
@@ -27,7 +27,7 @@ private theorem merge_cell (ptr i n : Int) (cells : List (Option Int)) (v : Int)
 
 theorem proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_goal_1 := by
   unfold solver_safety_wit_7_split_goal_1
-  intro last_numbers values_pre n_pre flat_pre lengths_pre cells lengths_data flat_data total active depth target x line items __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  intro last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   dump_pre_spatial
   have h := BoundedItem_Znth n_pre active (depth-1) PreH18 (by omega)
   simp only [INT_MAX,INT_MIN]
@@ -35,7 +35,7 @@ theorem proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_go
 
 theorem proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_goal_2 := by
   unfold solver_safety_wit_7_split_goal_2
-  intro last_numbers values_pre n_pre flat_pre lengths_pre cells lengths_data flat_data total active depth target x line items __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  intro last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   dump_pre_spatial
   have h := BoundedItem_Znth n_pre active (depth-1) PreH18 (by omega)
   simp only [INT_MAX,INT_MIN]
@@ -44,10 +44,10 @@ theorem proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_go
 theorem proof_of_solver_safety_wit_7 : solver_safety_wit_7 := by
   unfold solver_safety_wit_7
   right
-  intro last_numbers values_pre n_pre flat_pre lengths_pre cells lengths_data flat_data total active depth target x line items __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  intro last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   split_pures
-  · exact proof_of_solver_safety_wit_7_split_goal_1 last_numbers values_pre n_pre flat_pre lengths_pre cells lengths_data flat_data total active depth target x line items __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
-  · exact proof_of_solver_safety_wit_7_split_goal_2 last_numbers values_pre n_pre flat_pre lengths_pre cells lengths_data flat_data total active depth target x line items __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  · exact proof_of_solver_safety_wit_7_split_goal_1 last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  · exact proof_of_solver_safety_wit_7_split_goal_2 last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
@@ -57,9 +57,9 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   have hs : Spec last_numbers items := hitems
   have hlen : Zlength (List.replicate 1005 (none : Option Int))=1005 := by simp only [Zlength,List.length_replicate]; rfl
   have hilen := hitems.1
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) items ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (List.replicate 1005 (none : Option Int)) ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) ([] : List Int) ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) items ?_
   split_pure_spatial
   · exact intArray.undef_full_to_mixed_full _ _
   · split_pures <;> dump_pre_spatial
@@ -72,7 +72,7 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   unfold solver_entail_wit_2
   right
-  intro last_numbers n_pre cells_2 lengths_data_2 flat_data_2 total active_2 depth line items_2 __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro last_numbers n_pre items_2 cells_2 active_2 flat_data_2 lengths_data_2 line depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   rcases Spec_nonone_pop__semantic_transitions last_numbers items_2 active_2 line PreH8 PreH15 (by omega) PreH1 with ⟨hline,hpop⟩
   have hd : 1≤depth := by
     rcases hpop with ⟨pre,last,suf,he,rest⟩
@@ -80,9 +80,9 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
     have h1:=Zlength_nonneg pre
     have h2:=Zlength_nonneg suf
     omega
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) cells_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) active_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   have hc := PreH23 (depth-1) (by omega)
   sep_apply (split_cell (&("stack")) (depth-1) 1005 cells_2 __default__App_option_Z _ (by omega) hc)
   split_pure_spatial
@@ -92,16 +92,16 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
 theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
   unfold solver_entail_wit_4
   right
-  intro last_numbers n_pre cells_2 lengths_data_2 flat_data_2 total active_2 depth target_2 x line items_2 __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro last_numbers n_pre items_2 cells_2 active_2 target_2 flat_data_2 lengths_data_2 line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   rcases PopTarget_remove_last__semantic_transitions n_pre active_2 target_2 x PreH21 PreH20 (by rw [←PreH19]; exact PreH3) with ⟨hlen,hrlen,hpop,hbound,hprefix⟩
   have hpop' : PopTarget active_2.dropLast (Znth line items_2 []) x := by rw [←PreH16]; exact hpop
   have hc : ∀k,(0≤k ∧ k<depth-1) → Znth k cells_2 __default__App_option_Z=some (Znth k active_2.dropLast 0) := by
     intro k hk
     rw [hprefix k (by omega)]
     exact PreH28 k (by omega)
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) cells_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) active_2.dropLast ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   sep_apply (merge_cell (&("stack")) (depth-1) 1005 cells_2 (Znth (depth-1) active_2 0) (by omega))
   change Znth (depth-1) cells_2 __default__App_option_Z=some (Znth (depth-1) active_2 0) at PreH29
   rw [←PreH29,replace_Znth_Znth]
@@ -114,14 +114,14 @@ theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
 theorem proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 := by
   unfold solver_entail_wit_5_1
   right
-  intro last_numbers n_pre cells_2 lengths_data_2 flat_data_2 total active_2 depth line items_2 __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro last_numbers n_pre items_2 cells_2 active_2 flat_data_2 lengths_data_2 line depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have ha := Spec_one_append__semantic_transitions n_pre last_numbers items_2 active_2 line PreH8 PreH15 (by omega) PreH16 PreH3 PreH1
   rcases stack_append_one_invariant__semantic_transitions cells_2 active_2 depth __default__App_option_Z PreH14 (by omega) PreH23 with ⟨hlen,hcells⟩
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega |
+    all_goals first | assumption | omega | (simpa only [Zlength_replace_Znth] using PreH22) |
       (rw [ha,Zlength_app,Zlength_cons,Zlength_nil]; omega) |
       (rw [ha,←PreH5]; exact BoundedItem_append_one n_pre active_2 PreH3 PreH16) |
       (rw [←PreH14]; omega) |
@@ -130,7 +130,7 @@ theorem proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 := by
 theorem proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 := by
   unfold solver_entail_wit_5_2
   right
-  intro last_numbers n_pre cells_2 lengths_data_2 flat_data_2 total active_2 depth target x line items_2 __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro last_numbers n_pre items_2 cells_2 active_2 target flat_data_2 lengths_data_2 line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have hx := PreH8 line (by omega)
   rw [←PreH14] at hx
   rcases PopTarget_last_match__semantic_transitions n_pre active_2 target x PreH21 hx PreH20 (by rw [←PreH19]; exact PreH3) with ⟨ht,hbound⟩
@@ -142,8 +142,8 @@ theorem proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 := by
       rw [Znth_replace_Znth_Same _ _ _ _ (by omega),Znth_replace_Znth_Same _ _ _ _ (by omega)]
     · rw [Znth_replace_Znth_Diff _ _ _ _ _ (by omega) (by omega) (Ne.symm he),Znth_replace_Znth_Diff _ _ _ _ _ (by omega) (by omega) (Ne.symm he)]
       exact PreH28 k hk
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth (depth-1) (some x) cells_2) ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth (depth-1) (some x) cells_2) ?_
   sep_apply (merge_cell (&("stack")) (depth-1) 1005 cells_2 x (by omega))
   split_pure_spatial
   · cancel
@@ -159,8 +159,8 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
   rw [←PreH10] at hl
   have hm : (line+1)*n_pre≤n_pre*n_pre := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
   have hsum : total+depth≤(line+1)*n_pre := by nlinarith
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_data_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_data_2 ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -172,10 +172,10 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
 theorem proof_of_solver_entail_wit_7 : solver_entail_wit_7 := by
   unfold solver_entail_wit_7
   right
-  intro last_numbers n_pre cells_2 lengths_data_2 total flat_data_2 flat_before_2 i depth active_2 line items_2 __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro last_numbers n_pre items_2 cells_2 active_2 flat_before_2 flat_data_2 lengths_data_2 line depth i total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hc := PreH27 i (by omega)
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_before_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_before_2 ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -189,8 +189,8 @@ theorem proof_of_solver_entail_wit_8 : solver_entail_wit_8 := by
   have hs := sublist_snoc_Znth__flattening_and_completion Int 0 i active_2 (by omega)
   have hf : flat_before_2++sublist 0 (i+1) active_2=flat_data_2++[Znth i active_2 0] := by rw [hs,PreH19,List.append_assoc]
   have hflen : Zlength (flat_before_2++sublist 0 (i+1) active_2)=Zlength flat_data_2+1 := by rw [hf,Zlength_app]; rfl
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_before_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_before_2 ?_
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -200,14 +200,13 @@ theorem proof_of_solver_entail_wit_8 : solver_entail_wit_8 := by
 theorem proof_of_solver_entail_wit_9 : solver_entail_wit_9 := by
   unfold solver_entail_wit_9
   right
-  intro last_numbers n_pre cells_2 lengths_data_2 total flat_data_2 flat_before i depth active_2 line items_2 __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro last_numbers n_pre items_2 cells_2 active_2 flat_before flat_data_2 lengths_data_2 line depth i total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hi:i=depth := by omega
   have hs : sublist 0 i active_2=active_2 := by rw [hi,PreH15]; exact sublist_self _ _ rfl
   have hf : FlatPrefix items_2 (line+1) (flat_before++sublist 0 i active_2) := by
     rw [hs,PreH11]
     exact FlatPrefix_snoc__flattening_and_completion items_2 line flat_before PreH19 (by omega)
   have hc : CurrentItem items_2 (line+1) active_2 := Or.inr ⟨by omega,by rw [Int.add_sub_cancel]; exact PreH11⟩
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) active_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   split_pure_spatial
   · cancel
@@ -218,7 +217,7 @@ theorem proof_of_solver_entail_wit_9 : solver_entail_wit_9 := by
 theorem proof_of_solver_entail_wit_10 : solver_entail_wit_10 := by
   unfold solver_entail_wit_10
   right
-  intro last_numbers n_pre cells lengths_data_2 flat_data_2 total active depth line items_2 __default__App_option_Z __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro last_numbers n_pre items_2 cells active flat_data_2 lengths_data_2 line depth total __default__App_option_Z __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   have he:line=n_pre := by omega
   have hf := FlatPrefix_full__flattening_and_completion items_2 line flat_data_2 PreH19 (by omega)
   rcases LengthsPrefix_full__flattening_and_completion items_2 line lengths_data_2 (by omega) PreH20 with ⟨hl,hn⟩
@@ -228,9 +227,9 @@ theorem proof_of_solver_entail_wit_10 : solver_entail_wit_10 := by
     exact hn k (by omega)
   refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
   split_pure_spatial
-  · exact intArray.mixed_full_to_undef_full (&("stack")) 1005 cells
+  · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | exact PreH16.trans (congrArg Zlength hf)
+    all_goals first | assumption | omega | exact congrArg Zlength hf | (simpa only [PreH4] using hnd)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

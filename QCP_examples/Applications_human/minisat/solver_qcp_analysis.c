@@ -676,10 +676,8 @@ void solver_analyze(solver* s, clause* c, veci* learnt)
           store(&l_Undef, char, 0) * store(&l_True, char, 1) * store(&lit_Undef, int, -2) * store(&true, int, 1) * store(&false, int, 0)
      */
     do{
-        /*@ exists (Mcur : msolver)
-                              (phase : analyze_resolution_phase)
-                              (Ccur : clause) (words : list Z)
-                              reasons_loop trail_loop tags_loop,
+        /*@ Given Mcur phase Ccur words */
+        /*@ exists reasons_loop trail_loop tags_loop,
               reasons == reasons_loop && trail == trail_loop &&
               tags == tags_loop &&
               analysis_core_equiv(M, Mcur) &&
@@ -697,7 +695,6 @@ void solver_analyze(solver* s, clause* c, veci* learnt)
               has_permission(&j) * has_permission(&minl) *
               has_permission(&tagged)
          */
-        /*@ Given Mcur phase Ccur words */
         /*@ ms_size(Mcur) == anz_n &&
             solver_rep_analyze_at(
               s, Mcur, reasons, levels, trail, tags, anz_wl)

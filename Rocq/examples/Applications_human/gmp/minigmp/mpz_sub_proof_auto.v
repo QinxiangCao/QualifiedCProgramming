@@ -37,16 +37,10 @@ Proof. Admitted.
 Lemma proof_of_mpz_sub_partial_solve_wit_5_nonalias : mpz_sub_partial_solve_wit_5_nonalias.
 Proof. Admitted.
 
-Lemma proof_of_mpz_sub_partial_solve_wit_6_r_eq_a_pure : mpz_sub_partial_solve_wit_6_r_eq_a_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_sub_partial_solve_wit_6_r_eq_a : mpz_sub_partial_solve_wit_6_r_eq_a.
 Proof. Admitted.
 
 Lemma proof_of_mpz_sub_partial_solve_wit_7_nonalias : mpz_sub_partial_solve_wit_7_nonalias.
-Proof. Admitted.
-
-Lemma proof_of_mpz_sub_partial_solve_wit_8_r_eq_a_pure : mpz_sub_partial_solve_wit_8_r_eq_a_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_sub_partial_solve_wit_8_r_eq_a : mpz_sub_partial_solve_wit_8_r_eq_a.

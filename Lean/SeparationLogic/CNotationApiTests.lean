@@ -97,6 +97,7 @@ elab_rules : command
 #check FET_union
 #check FET_enum
 #check FET_alias
+#check FET_bool
 #check FET_int
 #check FET_char
 #check FET_int64
@@ -126,7 +127,7 @@ elab_rules : command
 #check sizeof_union_type
 #check sizeof_enum_type
 #check sizeof_alias_type
-#check sizeof_front_end_type_of_ptr_size
+#check CNotationSig.sizeof_ptr_pos
 #check sizeof_front_end_type
 #check struct_or_union
 #check Struct
@@ -235,21 +236,21 @@ example (p : addr) :
 
 -- Fixed-width types are independent of pointer width; named composite sizes
 -- remain exactly the corresponding source parameters.
-example : sizeof_front_end_type_of_ptr_size 4 FET_int = 4 := rfl
-example : sizeof_front_end_type_of_ptr_size 8 FET_int128 = 16 := rfl
-example : sizeof_front_end_type_of_ptr_size 4 FET_float = 4 := rfl
-example : sizeof_front_end_type_of_ptr_size 8 FET_double = 8 := rfl
-example : sizeof_front_end_type_of_ptr_size 4 FET_long_double = 16 := rfl
-example : sizeof_front_end_type_of_ptr_size 4 FET_ptr = 4 := rfl
-example : sizeof_front_end_type_of_ptr_size 8 FET_ptr = 8 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch32 FET_int = 4 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 FET_int128 = 16 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch32 FET_float = 4 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 FET_double = 8 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch32 FET_long_double = 16 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch32 FET_ptr = 4 := rfl
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 FET_ptr = 8 := rfl
 example (s : String) :
-    sizeof_front_end_type_of_ptr_size 8 (FET_struct s) = sizeof_struct_type s := rfl
+    CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 (FET_struct s) = sizeof_struct_type s := rfl
 example (s : String) :
-    sizeof_front_end_type_of_ptr_size 8 (FET_union s) = sizeof_union_type s := rfl
+    CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 (FET_union s) = sizeof_union_type s := rfl
 example (s : String) :
-    sizeof_front_end_type_of_ptr_size 8 (FET_enum s) = sizeof_enum_type s := rfl
+    CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 (FET_enum s) = sizeof_enum_type s := rfl
 example (s : String) :
-    sizeof_front_end_type_of_ptr_size 8 (FET_alias s) = sizeof_alias_type s := rfl
+    CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 (FET_alias s) = sizeof_alias_type s := rfl
 
 namespace Arch32Behavior
 
@@ -429,6 +430,8 @@ example (p : addr) :
   csimpl
   rfl
 
+/- Temporarily suspended, matching the commented Rocq example after weakening
+   addr_of_arrow_field_inv.
 example (p q : addr) :
     &(q # "TaskCB" ->ₛ "pend_list") =
       &((p # "TaskCB" + 10) ->ₛ "pend_list") ->
@@ -439,6 +442,23 @@ example (p q : addr) :
   intro h
   have h' := addr_of_arrow_field_inv _ _ _ h
   cases h'
+-/
+
+-- Equal field addresses do not identify expression constructors. The old
+-- inversion axiom turned this pair into a constructor contradiction.
+example :
+    let r := RE_addr_of (LE_var "x")
+    let c := RE_const (eval_addr_expr r) FET_int
+    eval_addr_expr c = eval_addr_expr r ∧ c ≠ r := by
+  dsimp
+  have hr := CNotationSig.eval_addr SimpleC.SL.CArch.Arch32
+    (RE_addr_of (LE_var "x")) FET_int
+  have hf := LE_arrow_field_congr.proper _ _ hr "f" "f" rfl
+  have he := eval_addr_expr_congr.proper _ _ (RE_addr_of_congr.proper _ _ hf)
+  constructor
+  · exact addr_of_arrow_field_inv _ _ "f" he
+  · intro h
+    cases h
 
 example :
     let q := eval_addr_expr (RE_addr_of ("x" : lvalue_expr))
@@ -459,6 +479,7 @@ end SourceTestNotations
   FET_union,
   FET_enum,
   FET_alias,
+  FET_bool,
   FET_int,
   FET_char,
   FET_int64,
@@ -490,7 +511,7 @@ end SourceTestNotations
   sizeof_union_type,
   sizeof_enum_type,
   sizeof_alias_type,
-  sizeof_front_end_type_of_ptr_size,
+  CNotationSig.sizeof_ptr_pos,
   struct_or_union,
   struct_or_union.rec,
   Struct,
@@ -524,6 +545,7 @@ end SourceTestNotations
   eval_addr_expr_congr,
   CNotationSig.sizeof_front_end_type,
   CNotationSig.sizeof_int,
+  CNotationSig.sizeof_bool,
   CNotationSig.sizeof_char,
   CNotationSig.sizeof_int64,
   CNotationSig.sizeof_short,
@@ -582,9 +604,32 @@ end SourceTestNotations
   RE_sub_pi_inv_r,
   const_array_simpl_alias_rule,
   const_array_simpl_alias_rule'
-] => 12192039065174674218
+] => 8370617031405057957
 
 #print axioms rvalue_expr_equiv_equiv
 #print axioms lvalue_expr_equiv_equiv
 #print axioms CNotationSig.sizeof_ptr
 #print axioms sizeof_ptr
+
+example (A : SimpleC.SL.CArch.CArchSig) :
+    0 < CNotationSig.sizeof_front_end_type A FET_ptr := CNotationSig.sizeof_ptr_pos A
+
+example (A : SimpleC.SL.CArch.CArchSig) (h : A.ptr_size_Z > 0) :
+    CNotationSig.sizeof_front_end_type A FET_ptr > 0 := by
+  normalize_ptr_size
+  exact h
+
+example (A : SimpleC.SL.CArch.CArchSig) (x : Int)
+    (h : x = CNotationSig.sizeof_front_end_type A FET_ptr + 4) :
+    x = CNotationSig.sizeof_front_end_type A FET_ptr + CNotationSig.sizeof_front_end_type A FET_int := by
+  simpl_nonptr_sizeof
+  exact h
+
+example : CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch64 FET_ptr = 8 := by
+  eval_ptr_size
+  rfl
+
+example (A : SimpleC.SL.CArch.CArchSig) :
+    CNotationSig.sizeof_front_end_type A FET_int = 4 := by
+  simpl_nonptr_sizeof
+  rfl

@@ -223,7 +223,7 @@ It includes the zero-step identity and any finite number of steps. A fixed numbe
 
 ### CDCLLib
 
-Literals, clauses, CNFs, valuations, and SAT/UNSAT verdicts must use CDCLLib (`Rocq/cdcllib`, logical root `CDCLLib`). Do not define another literal type, clause type, satisfaction relation, or `satisfiable`. `formal_case_lib` imports it with Export so that generated files also see the names. Under dune, the import needs the case's dune `coq.theory` to list `CDCLLib` (as `Rocq/examples/Applications_human/dune` does); a case in another theory hands it back to main. CDCLLib opens `Z_scope` and imports ListLib only locally, so a case lib that uses `Znth` or `Zlength` imports and opens them itself:
+Literals, clauses, CNFs, valuations, and SAT/UNSAT verdicts must use CDCLLib (`Rocq/examples/Applications_human/cdcllib`, logical root `CDCLLib`). Do not define another literal type, clause type, satisfaction relation, or `satisfiable`. `formal_case_lib` imports it with Export so that generated files also see the names. Under dune, the import needs the case's dune `coq.theory` to list `CDCLLib` (as `Rocq/examples/Applications_human/dune` does); a case in another theory hands it back to main. CDCLLib opens `Z_scope` and imports ListLib only locally, so a case lib that uses `Znth` or `Zlength` imports and opens them itself:
 
 ```coq
 From CDCLLib Require Export sat_shared_lib.   (* cdcl_shared_lib adds the solver state cdcl_view *)

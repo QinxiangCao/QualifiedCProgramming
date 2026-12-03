@@ -43,10 +43,10 @@ Lemma proof_of_mpn_addmul_1_entail_wit_1_split_goal_spatial :
   mpn_addmul_1_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply_l_atomic (UIntArray.full_split_to_seg rp_pre 0 n_pre l_rp).
+  sep_apply_l_atomic (UIntArray.full_split_to_seg rp 0 n l_rp).
   - dump_pre_spatial; lia.
   - rewrite Zsublist_nil by lia.
-    replace n_pre with (Zlength l_rp) by lia.
+    replace n with (Zlength l_rp) by lia.
     rewrite (sublist_self l_rp (Zlength l_rp)) by lia.
     rewrite UIntArray.seg_empty.
     Intros.
@@ -109,8 +109,8 @@ Proof.
   pose proof Hinv as H17.
   pose proof Hprod as H18.
   pose proof (unsigned_Lastnbits_range (lpl + cl) 32 ltac:(lia)) as Hlo_range.
-  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
-  Exists (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
+  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
+  Exists (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
   Intros.
   assert (Hrp_bound: 0 <= Znth i l_rp 0 < UINT_MOD).
   {
@@ -124,11 +124,11 @@ Proof.
     - split; [exact H3 | rewrite H13; exact H4].
     - exact H16.
   }
-  assert (Hsub_rp_i: Znth (i - i) (sublist i n_pre l_rp) 0 = Znth i l_rp 0).
+  assert (Hsub_rp_i: Znth (i - i) (sublist i n l_rp) 0 = Znth i l_rp 0).
   { rewrite Znth_sublist by lia. f_equal; lia. }
   assert (Hhpl_upper: hpl <= UINT_MOD - 2).
   {
-    assert (Znth i l_up 0 * vl_pre <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
+    assert (Znth i l_up 0 * vl <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
     unfold UINT_MOD in *.
     nia.
   }
@@ -139,10 +139,10 @@ Proof.
   }
   assert (Hreplace_tail:
     replace_Znth (i - i)
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
-      (sublist i n_pre l_rp) =
-    unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-    sublist (i + 1) n_pre l_rp).
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
+      (sublist i n l_rp) =
+    unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+    sublist (i + 1) n l_rp).
   {
     replace (i - i) with 0 by lia.
     apply replace_Znth_sublist_head.
@@ -150,15 +150,15 @@ Proof.
   }
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre i (i + 1) n_pre
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-       sublist (i + 1) n_pre l_rp)).
-    dump_pre_spatial; lia.
-    replace (i + 1 - i) with 1 by lia.
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp i (i + 1) n
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+       sublist (i + 1) n l_rp)).
+    + dump_pre_spatial; lia.
+    + replace (i + 1 - i) with 1 by lia.
     assert (Hlen_cons:
-      n_pre - i =
-      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-               sublist (i + 1) n_pre l_rp)).
+      n - i =
+      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+               sublist (i + 1) n l_rp)).
     {
       rewrite Zlength_cons.
       rewrite Zlength_sublist.
@@ -168,14 +168,14 @@ Proof.
     rewrite Hlen_cons.
     rewrite sublist_cons_head.
     rewrite sublist_cons_tail_all.
-    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp_pre 0 i (i + 1) l_done_2
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
-    dump_pre_spatial; lia.
-    cancel.
-    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
+    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp 0 i (i + 1) l_done
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
+    * dump_pre_spatial; lia.
+    * cancel.
+    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
     sep_apply (store_uint_undef_store_uint &("hpl") hpl).
     sep_apply (store_uint_undef_store_uint &("ul") (Znth i l_up 0)).
-    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n_pre l_rp) 0)).
+    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n l_rp) 0)).
     cancel.
   - Intros.
     repeat split_pures; dump_pre_spatial; try assumption; try lia.
@@ -198,12 +198,12 @@ Proof.
       rewrite (list_to_Z_list_append UINT_MOD ltac:(unfold UINT_MOD; lia) l_up i).
       2: { split; [exact H3 | rewrite H13; exact H4]. }
       2: { exact H16. }
-      replace ((list_to_Z UINT_MOD (sublist 0 i l_up) + Znth i l_up 0 * UINT_MOD ^ i) * vl_pre)
-        with (list_to_Z UINT_MOD (sublist 0 i l_up) * vl_pre + (Znth i l_up 0 * vl_pre) * UINT_MOD ^ i) by ring.
+      replace ((list_to_Z UINT_MOD (sublist 0 i l_up) + Znth i l_up 0 * UINT_MOD ^ i) * vl)
+        with (list_to_Z UINT_MOD (sublist 0 i l_up) * vl + (Znth i l_up 0 * vl) * UINT_MOD ^ i) by ring.
       rewrite <- H18.
       replace (list_to_Z UINT_MOD (sublist 0 i l_rp) + Znth i l_rp 0 * UINT_MOD ^ i +
-        (list_to_Z UINT_MOD (sublist 0 i l_up) * vl_pre + (hpl * UINT_MOD + lpl) * UINT_MOD ^ i))
-        with ((list_to_Z UINT_MOD (sublist 0 i l_rp) + list_to_Z UINT_MOD (sublist 0 i l_up) * vl_pre) +
+        (list_to_Z UINT_MOD (sublist 0 i l_up) * vl + (hpl * UINT_MOD + lpl) * UINT_MOD ^ i))
+        with ((list_to_Z UINT_MOD (sublist 0 i l_rp) + list_to_Z UINT_MOD (sublist 0 i l_up) * vl) +
               (Znth i l_rp 0 + hpl * UINT_MOD + lpl) * UINT_MOD ^ i) by ring.
       rewrite <- H17.
       assert (H3add:
@@ -262,8 +262,8 @@ Proof.
   pose proof Hinv as H17.
   pose proof Hprod as H18.
   pose proof (unsigned_Lastnbits_range (lpl + cl) 32 ltac:(lia)) as Hlo_range.
-  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
-  Exists (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
+  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
+  Exists (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
   Intros.
   assert (Hrp_bound: 0 <= Znth i l_rp 0 < UINT_MOD).
   { apply (list_within_bound_Znth_bound UINT_MOD l_rp i).
@@ -273,11 +273,11 @@ Proof.
   { apply (list_within_bound_Znth_bound UINT_MOD l_up i).
     - split; [exact H3 | rewrite H13; exact H4].
     - exact H16. }
-  assert (Hsub_rp_i: Znth (i - i) (sublist i n_pre l_rp) 0 = Znth i l_rp 0).
+  assert (Hsub_rp_i: Znth (i - i) (sublist i n l_rp) 0 = Znth i l_rp 0).
   { rewrite Znth_sublist by lia.
     f_equal; lia. }
   assert (Hhpl_upper: hpl <= UINT_MOD - 2).
-  { assert (Znth i l_up 0 * vl_pre <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
+  { assert (Znth i l_up 0 * vl <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
     unfold UINT_MOD in *.
     nia. }
   assert (Hhpl_succ: unsigned_last_nbits (0 + hpl + 1) 32 = hpl + 1).
@@ -285,38 +285,38 @@ Proof.
     rewrite Z.mod_small; lia. }
   assert (Hreplace_tail:
     replace_Znth (i - i)
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
-      (sublist i n_pre l_rp) =
-    unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-    sublist (i + 1) n_pre l_rp).
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
+      (sublist i n l_rp) =
+    unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+    sublist (i + 1) n l_rp).
   { replace (i - i) with 0 by lia.
     apply replace_Znth_sublist_head.
     split; [exact H3 | split; [exact H4 | rewrite H12; lia]]. }
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre i (i + 1) n_pre
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-       sublist (i + 1) n_pre l_rp)).
-    dump_pre_spatial; lia.
-    replace (i + 1 - i) with 1 by lia.
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp i (i + 1) n
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+       sublist (i + 1) n l_rp)).
+    + dump_pre_spatial; lia.
+    + replace (i + 1 - i) with 1 by lia.
     assert (Hlen_cons:
-      n_pre - i =
-      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-               sublist (i + 1) n_pre l_rp)).
+      n - i =
+      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+               sublist (i + 1) n l_rp)).
     { rewrite Zlength_cons. rewrite Zlength_sublist.
       - lia.
       - split; [lia | rewrite H12; lia]. }
     rewrite Hlen_cons.
     rewrite sublist_cons_head.
     rewrite sublist_cons_tail_all.
-    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp_pre 0 i (i + 1) l_done_2
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
-    dump_pre_spatial; lia.
-    cancel.
-    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
+    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp 0 i (i + 1) l_done
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
+    * dump_pre_spatial; lia.
+    * cancel.
+    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
     sep_apply (store_uint_undef_store_uint &("hpl") hpl).
     sep_apply (store_uint_undef_store_uint &("ul") (Znth i l_up 0)).
-    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n_pre l_rp) 0)).
+    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n l_rp) 0)).
     cancel.
   - Intros.
     rewrite Hhpl_succ.
@@ -337,12 +337,12 @@ Proof.
       rewrite (list_to_Z_list_append UINT_MOD ltac:(unfold UINT_MOD; lia) l_up i).
       2: { split; [exact H3 | rewrite H13; exact H4]. }
       2: { exact H16. }
-      replace ((list_to_Z UINT_MOD (sublist 0 i l_up) + Znth i l_up 0 * UINT_MOD ^ i) * vl_pre)
-        with (list_to_Z UINT_MOD (sublist 0 i l_up) * vl_pre + (Znth i l_up 0 * vl_pre) * UINT_MOD ^ i) by ring.
+      replace ((list_to_Z UINT_MOD (sublist 0 i l_up) + Znth i l_up 0 * UINT_MOD ^ i) * vl)
+        with (list_to_Z UINT_MOD (sublist 0 i l_up) * vl + (Znth i l_up 0 * vl) * UINT_MOD ^ i) by ring.
       rewrite <- H18.
       replace (list_to_Z UINT_MOD (sublist 0 i l_rp) + Znth i l_rp 0 * UINT_MOD ^ i +
-        (list_to_Z UINT_MOD (sublist 0 i l_up) * vl_pre + (hpl * UINT_MOD + lpl) * UINT_MOD ^ i))
-        with ((list_to_Z UINT_MOD (sublist 0 i l_rp) + list_to_Z UINT_MOD (sublist 0 i l_up) * vl_pre) +
+        (list_to_Z UINT_MOD (sublist 0 i l_up) * vl + (hpl * UINT_MOD + lpl) * UINT_MOD ^ i))
+        with ((list_to_Z UINT_MOD (sublist 0 i l_rp) + list_to_Z UINT_MOD (sublist 0 i l_up) * vl) +
               (Znth i l_rp 0 + hpl * UINT_MOD + lpl) * UINT_MOD ^ i) by ring.
       rewrite <- H17.
       assert (H3add:
@@ -399,8 +399,8 @@ Proof.
   pose proof Hinv as H17.
   pose proof Hprod as H18.
   pose proof (unsigned_Lastnbits_range (lpl + cl) 32 ltac:(lia)) as Hlo_range.
-  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
-  Exists (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
+  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
+  Exists (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
   Intros.
   assert (Hrp_bound: 0 <= Znth i l_rp 0 < UINT_MOD).
   { apply (list_within_bound_Znth_bound UINT_MOD l_rp i).
@@ -410,11 +410,11 @@ Proof.
   { apply (list_within_bound_Znth_bound UINT_MOD l_up i).
     - split; [exact H3 | rewrite H13; exact H4].
     - exact H16. }
-  assert (Hsub_rp_i: Znth (i - i) (sublist i n_pre l_rp) 0 = Znth i l_rp 0).
+  assert (Hsub_rp_i: Znth (i - i) (sublist i n l_rp) 0 = Znth i l_rp 0).
   { rewrite Znth_sublist by lia.
     f_equal; lia. }
   assert (Hhpl_upper: hpl <= UINT_MOD - 2).
-  { assert (Znth i l_up 0 * vl_pre <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
+  { assert (Znth i l_up 0 * vl <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
     unfold UINT_MOD in *.
     nia. }
   assert (Hhpl_succ: unsigned_last_nbits (1 + hpl) 32 + 0 = hpl + 1).
@@ -422,57 +422,57 @@ Proof.
     rewrite Z.mod_small; lia. }
   assert (Hreplace_tail:
     replace_Znth (i - i)
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
-      (sublist i n_pre l_rp) =
-    unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-    sublist (i + 1) n_pre l_rp).
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
+      (sublist i n l_rp) =
+    unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+    sublist (i + 1) n l_rp).
   { replace (i - i) with 0 by lia.
     apply replace_Znth_sublist_head.
     split; [exact H3 | split; [exact H4 | rewrite H12; lia]]. }
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre i (i + 1) n_pre
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-       sublist (i + 1) n_pre l_rp)).
-    dump_pre_spatial; lia.
-    replace (i + 1 - i) with 1 by lia.
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp i (i + 1) n
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+       sublist (i + 1) n l_rp)).
+    + dump_pre_spatial; lia.
+    + replace (i + 1 - i) with 1 by lia.
     assert (Hlen_cons:
-      n_pre - i =
-      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-               sublist (i + 1) n_pre l_rp)).
+      n - i =
+      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+               sublist (i + 1) n l_rp)).
     { rewrite Zlength_cons. rewrite Zlength_sublist.
       - lia.
       - split; [lia | rewrite H12; lia]. }
     rewrite Hlen_cons.
     rewrite sublist_cons_head.
     rewrite sublist_cons_tail_all.
-    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp_pre 0 i (i + 1) l_done_2
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
-    dump_pre_spatial; lia.
-    cancel.
-    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
+    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp 0 i (i + 1) l_done
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
+    * dump_pre_spatial; lia.
+    * cancel.
+    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
     sep_apply (store_uint_undef_store_uint &("hpl") hpl).
     sep_apply (store_uint_undef_store_uint &("ul") (Znth i l_up 0)).
-    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n_pre l_rp) 0)).
+    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n l_rp) 0)).
     cancel.
   - Intros.
     rewrite Hhpl_succ.
     change UINT_MOD with 4294967296 in *.
     assert (Hdone_len:
-      Zlength (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) = i + 1).
+      Zlength (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) = i + 1).
     { rewrite Zlength_app. rewrite Zlength_cons. rewrite Zlength_nil. rewrite H11. lia. }
     assert (Hdone_bound:
       list_within_bound 4294967296
-        (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
+        (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
     { apply list_within_bound_concat.
       - exact H14.
       - simpl. change (2 ^ 32) with 4294967296 in Hout_range. lia. }
     assert (Heq_main:
       list_to_Z 4294967296
-        (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) +
+        (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) +
       (hpl + 1) * 4294967296 ^ (i + 1) =
       list_to_Z 4294967296 (sublist 0 (i + 1) l_rp) +
-      list_to_Z 4294967296 (sublist 0 (i + 1) l_up) * vl_pre).
+      list_to_Z 4294967296 (sublist 0 (i + 1) l_up) * vl).
     { rewrite Hsub_rp_i in *.
       rewrite (list_to_Z_concat_r 4294967296 ltac:(lia)).
       2: { change (2 ^ 32) with 4294967296 in Hout_range. exact Hout_range. }
@@ -483,12 +483,12 @@ Proof.
       rewrite (list_to_Z_list_append 4294967296 ltac:(lia) l_up i).
       2: { split; [exact H3 | rewrite H13; exact H4]. }
       2: { exact H16. }
-      replace ((list_to_Z 4294967296 (sublist 0 i l_up) + Znth i l_up 0 * 4294967296 ^ i) * vl_pre)
-        with (list_to_Z 4294967296 (sublist 0 i l_up) * vl_pre + (Znth i l_up 0 * vl_pre) * 4294967296 ^ i) by ring.
+      replace ((list_to_Z 4294967296 (sublist 0 i l_up) + Znth i l_up 0 * 4294967296 ^ i) * vl)
+        with (list_to_Z 4294967296 (sublist 0 i l_up) * vl + (Znth i l_up 0 * vl) * 4294967296 ^ i) by ring.
       rewrite <- H18.
       replace (list_to_Z 4294967296 (sublist 0 i l_rp) + Znth i l_rp 0 * 4294967296 ^ i +
-        (list_to_Z 4294967296 (sublist 0 i l_up) * vl_pre + (hpl * 4294967296 + lpl) * 4294967296 ^ i))
-        with ((list_to_Z 4294967296 (sublist 0 i l_rp) + list_to_Z 4294967296 (sublist 0 i l_up) * vl_pre) +
+        (list_to_Z 4294967296 (sublist 0 i l_up) * vl + (hpl * 4294967296 + lpl) * 4294967296 ^ i))
+        with ((list_to_Z 4294967296 (sublist 0 i l_rp) + list_to_Z 4294967296 (sublist 0 i l_up) * vl) +
               (Znth i l_rp 0 + hpl * 4294967296 + lpl) * 4294967296 ^ i) by ring.
       rewrite <- H17.
       assert (H3add:
@@ -545,8 +545,8 @@ Proof.
   pose proof Hinv as H17.
   pose proof Hprod as H18.
   pose proof (unsigned_Lastnbits_range (lpl + cl) 32 ltac:(lia)) as Hlo_range.
-  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
-  Exists (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
+  pose proof (unsigned_Lastnbits_range (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ltac:(lia)) as Hout_range.
+  Exists (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil).
   Intros.
   assert (Hrp_bound: 0 <= Znth i l_rp 0 < UINT_MOD).
   { apply (list_within_bound_Znth_bound UINT_MOD l_rp i).
@@ -556,7 +556,7 @@ Proof.
   { apply (list_within_bound_Znth_bound UINT_MOD l_up i).
     - split; [exact H3 | rewrite H13; exact H4].
     - exact H16. }
-  assert (Hsub_rp_i: Znth (i - i) (sublist i n_pre l_rp) 0 = Znth i l_rp 0).
+  assert (Hsub_rp_i: Znth (i - i) (sublist i n l_rp) 0 = Znth i l_rp 0).
   { rewrite Znth_sublist by lia.
     f_equal; lia. }
   assert (Hhpl_upper: hpl <= UINT_MOD - 3).
@@ -575,7 +575,7 @@ Proof.
         lia.
       - lia. }
     assert (Hlpl_ge2: 2 <= lpl) by (unfold UINT_MOD in *; lia).
-    assert (Znth i l_up 0 * vl_pre <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
+    assert (Znth i l_up 0 * vl <= (UINT_MOD - 1) * (UINT_MOD - 1)) by (unfold UINT_MOD in *; nia).
     unfold UINT_MOD in *.
     nia. }
   assert (Hhpl_succ2: unsigned_last_nbits (unsigned_last_nbits (1 + hpl) 32 + 1) 32 = hpl + 2).
@@ -585,57 +585,57 @@ Proof.
     rewrite Z.mod_small; lia. }
   assert (Hreplace_tail:
     replace_Znth (i - i)
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
-      (sublist i n_pre l_rp) =
-    unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-    sublist (i + 1) n_pre l_rp).
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)
+      (sublist i n l_rp) =
+    unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+    sublist (i + 1) n l_rp).
   { replace (i - i) with 0 by lia.
     apply replace_Znth_sublist_head.
     split; [exact H3 | split; [exact H4 | rewrite H12; lia]]. }
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre i (i + 1) n_pre
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-       sublist (i + 1) n_pre l_rp)).
-    dump_pre_spatial; lia.
-    replace (i + 1 - i) with 1 by lia.
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp i (i + 1) n
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+       sublist (i + 1) n l_rp)).
+    + dump_pre_spatial; lia.
+    + replace (i + 1 - i) with 1 by lia.
     assert (Hlen_cons:
-      n_pre - i =
-      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
-               sublist (i + 1) n_pre l_rp)).
+      n - i =
+      Zlength (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 ::
+               sublist (i + 1) n l_rp)).
     { rewrite Zlength_cons. rewrite Zlength_sublist.
       - lia.
       - split; [lia | rewrite H12; lia]. }
     rewrite Hlen_cons.
     rewrite sublist_cons_head.
     rewrite sublist_cons_tail_all.
-    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp_pre 0 i (i + 1) l_done_2
-      (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
-    dump_pre_spatial; lia.
-    cancel.
-    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
+    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp 0 i (i + 1) l_done
+      (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
+    * dump_pre_spatial; lia.
+    * cancel.
+    sep_apply (store_uint_undef_store_uint &("lpl") (unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32)).
     sep_apply (store_uint_undef_store_uint &("hpl") hpl).
     sep_apply (store_uint_undef_store_uint &("ul") (Znth i l_up 0)).
-    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n_pre l_rp) 0)).
+    sep_apply (store_uint_undef_store_uint &("rl") (Znth (i - i) (sublist i n l_rp) 0)).
     cancel.
   - Intros.
     rewrite Hhpl_succ2.
     change UINT_MOD with 4294967296 in *.
     assert (Hdone_len:
-      Zlength (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) = i + 1).
+      Zlength (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) = i + 1).
     { rewrite Zlength_app. rewrite Zlength_cons. rewrite Zlength_nil. rewrite H11. lia. }
     assert (Hdone_bound:
       list_within_bound 4294967296
-        (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
+        (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil)).
     { apply list_within_bound_concat.
       - exact H14.
       - simpl. change (2 ^ 32) with 4294967296 in Hout_range. lia. }
     assert (Heq_main:
       list_to_Z 4294967296
-        (l_done_2 ++ unsigned_last_nbits (Znth (i - i) (sublist i n_pre l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) +
+        (l_done ++ unsigned_last_nbits (Znth (i - i) (sublist i n l_rp) 0 + unsigned_last_nbits (lpl + cl) 32) 32 :: nil) +
       (hpl + 2) * 4294967296 ^ (i + 1) =
       list_to_Z 4294967296 (sublist 0 (i + 1) l_rp) +
-      list_to_Z 4294967296 (sublist 0 (i + 1) l_up) * vl_pre).
+      list_to_Z 4294967296 (sublist 0 (i + 1) l_up) * vl).
     { rewrite Hsub_rp_i in *.
       rewrite (list_to_Z_concat_r 4294967296 ltac:(lia)).
       2: { change (2 ^ 32) with 4294967296 in Hout_range. exact Hout_range. }
@@ -646,12 +646,12 @@ Proof.
       rewrite (list_to_Z_list_append 4294967296 ltac:(lia) l_up i).
       2: { split; [exact H3 | rewrite H13; exact H4]. }
       2: { exact H16. }
-      replace ((list_to_Z 4294967296 (sublist 0 i l_up) + Znth i l_up 0 * 4294967296 ^ i) * vl_pre)
-        with (list_to_Z 4294967296 (sublist 0 i l_up) * vl_pre + (Znth i l_up 0 * vl_pre) * 4294967296 ^ i) by ring.
+      replace ((list_to_Z 4294967296 (sublist 0 i l_up) + Znth i l_up 0 * 4294967296 ^ i) * vl)
+        with (list_to_Z 4294967296 (sublist 0 i l_up) * vl + (Znth i l_up 0 * vl) * 4294967296 ^ i) by ring.
       rewrite <- H18.
       replace (list_to_Z 4294967296 (sublist 0 i l_rp) + Znth i l_rp 0 * 4294967296 ^ i +
-        (list_to_Z 4294967296 (sublist 0 i l_up) * vl_pre + (hpl * 4294967296 + lpl) * 4294967296 ^ i))
-        with ((list_to_Z 4294967296 (sublist 0 i l_rp) + list_to_Z 4294967296 (sublist 0 i l_up) * vl_pre) +
+        (list_to_Z 4294967296 (sublist 0 i l_up) * vl + (hpl * 4294967296 + lpl) * 4294967296 ^ i))
+        with ((list_to_Z 4294967296 (sublist 0 i l_rp) + list_to_Z 4294967296 (sublist 0 i l_up) * vl) +
               (Znth i l_rp 0 + hpl * 4294967296 + lpl) * 4294967296 ^ i) by ring.
       rewrite <- H17.
       assert (H3add:
@@ -690,25 +690,24 @@ Proof.
   rename PreH13 into Hbound_up.
   rename PreH14 into Hinv.
   pose proof Hinv as H12.
-  Exists (list_to_Z UINT_MOD l_done).
-  Exists l_done.
+  Exists l_done (list_to_Z UINT_MOD l_done).
   Intros.
-  assert (Hi: i = n_pre) by lia.
+  assert (Hi: i = n) by lia.
   subst i.
   split_pure_spatial.
   - rewrite Zsublist_nil by lia.
     rewrite Hi.
     sep_apply_l_atomic
-      (UIntArray.seg_merge_to_seg rp_pre 0 n_pre n_pre l_done (@nil Z)).
+      (UIntArray.seg_merge_to_seg rp 0 n n l_done (@nil Z)).
     + dump_pre_spatial; lia.
     + rewrite app_nil_r.
-      sep_apply (UIntArray.seg_to_full rp_pre 0 n_pre l_done).
-      replace (rp_pre + 0 * sizeof(UINT)) with rp_pre by lia.
-      replace (n_pre - 0) with n_pre by lia.
+      sep_apply (UIntArray.seg_to_full rp 0 n l_done).
+      replace (rp + 0 * sizeof(UINT)) with rp by lia.
+      replace (n - 0) with n by lia.
       cancel.
   - Intros.
     rewrite Hi in H12.
-    rewrite (sublist_self l_rp n_pre) in H12 by lia.
-    rewrite (sublist_self l_up n_pre) in H12 by lia.
+    rewrite (sublist_self l_rp n) in H12 by lia.
+    rewrite (sublist_self l_up n) in H12 by lia.
     repeat split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.

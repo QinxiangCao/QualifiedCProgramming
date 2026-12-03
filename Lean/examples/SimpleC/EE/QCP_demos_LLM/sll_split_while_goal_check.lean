@@ -1,0 +1,21 @@
+import SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto
+import SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_manual
+
+namespace SimpleC.EE.QCP_demos_LLM.sll_split_while_goal_check
+
+open SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto
+open SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_manual
+
+def VC_Correctness : SimpleC.EE.QCP_demos_LLM.sll_split_while_goal.VC_Correct where
+  proof_of_split_while_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto.proof_of_split_while_safety_wit_1
+  proof_of_split_while_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto.proof_of_split_while_safety_wit_2
+  proof_of_split_while_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto.proof_of_split_while_entail_wit_1
+  proof_of_split_while_entail_wit_2 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto.proof_of_split_while_entail_wit_2
+  proof_of_split_while_entail_wit_4 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto.proof_of_split_while_entail_wit_4
+  proof_of_split_while_entail_wit_6_1 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_auto.proof_of_split_while_entail_wit_6_1
+  proof_of_split_while_entail_wit_3 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_manual.proof_of_split_while_entail_wit_3
+  proof_of_split_while_entail_wit_5 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_manual.proof_of_split_while_entail_wit_5
+  proof_of_split_while_entail_wit_6_2 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_manual.proof_of_split_while_entail_wit_6_2
+  proof_of_split_while_return_wit_1 := SimpleC.EE.QCP_demos_LLM.sll_split_while_proof_manual.proof_of_split_while_return_wit_1
+
+end SimpleC.EE.QCP_demos_LLM.sll_split_while_goal_check

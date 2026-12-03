@@ -1,0 +1,12 @@
+import SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_proof
+
+namespace SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_goal_check
+
+def swap_simple3_Strategy_Correctness : SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_goal.swap_simple3_Strategy_Correct where
+  swap_simple3_strategy0_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_proof.swap_simple3_strategy0_correctness
+  swap_simple3_strategy1_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_proof.swap_simple3_strategy1_correctness
+  swap_simple3_strategy2_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_proof.swap_simple3_strategy2_correctness
+  swap_simple3_strategy3_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_proof.swap_simple3_strategy3_correctness
+  swap_simple3_strategy4_correctness := SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_proof.swap_simple3_strategy4_correctness
+
+end SimpleC.EE.QCP_demos_tutorial.swap_simple3_strategy_goal_check

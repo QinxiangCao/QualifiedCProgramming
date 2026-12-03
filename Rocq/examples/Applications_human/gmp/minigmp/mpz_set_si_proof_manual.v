@@ -25,16 +25,16 @@ Lemma proof_of_mpz_set_si_entail_wit_1 : mpz_set_si_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  Exists ptr_2 cap_2 size_2.
+  Exists ptr size cap.
   sep_apply
     (mpd_store_Z_compact_undef_tail_to_undef_split
-       ptr_2 (Zabs old) (Zabs size_2) cap_2 cap_2);
+       ptr (Zabs old) (Zabs size) cap cap);
     try lia; try apply Z.abs_nonneg; try exact PreH2.
   rewrite UIntArray.undef_seg_empty.
   split_pure_spatial.
   - LLM_pre_process ltac:(int_auto).
   - LLM_pre_process ltac:(int_auto).
-    prop_apply (store_int_range (&(r_pre # "__mpz_struct" ->ₛ "_mp_alloc")) cap_2).
+    prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) cap).
     Intros_p Hcap_range.
     split_pures; dump_pre_spatial; try assumption; try lia.
     change Int.max_signed with 2147483647 in Hcap_range.
@@ -83,21 +83,21 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   prop_apply
     (store_uint_range
-      (rp_addr_v + 0 * sizeof(UINT)) ((-(x_pre + 1)) + 1)).
+      (rp_p_v + 0 * sizeof(UINT)) ((-(x + 1)) + 1)).
   Intros.
   unfold store_Z, mpd_store_Z_compact, mpd_store_list.
-  Exists rp_addr_v. Exists (-1). Exists cap_new.
-  Exists (((-(x_pre + 1)) + 1) :: nil).
+  Exists rp_p_v. Exists (-1). Exists cap_new.
+  Exists (((-(x + 1)) + 1) :: nil).
   replace (Zabs (-1)) with 1 by lia.
-  replace (Zabs x0) with ((-(x_pre + 1)) + 1) by lia.
+  replace (Zabs x0) with ((-(x + 1)) + 1) by lia.
   sep_apply_l_atomic
-    (UIntArray.seg_single rp_addr_v 0 ((-(x_pre + 1)) + 1)).
+    (UIntArray.seg_single rp_p_v 0 ((-(x + 1)) + 1)).
   rewrite UIntArray.seg_to_full.
   replace (0 + 1 - 0) with 1 by lia.
   replace (0 + 1) with 1 by lia.
   split_pure_spatial.
   - rewrite Zlength_cons, Zlength_nil.
-    replace (rp_addr_v + 0 * sizeof(UINT)) with rp_addr_v by lia.
+    replace (rp_p_v + 0 * sizeof(UINT)) with rp_p_v by lia.
     cancel.
     change (Z.succ 0) with 1.
     cancel.

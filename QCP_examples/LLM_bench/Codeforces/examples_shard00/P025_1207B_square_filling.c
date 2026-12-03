@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B_square_filling_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B_square_filling_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B_square_filling_lib.Spec */
 /* Codeforces 1207/B - Square Filling */
 // #include <stdio.h>
 #include "array2_ext_def.h"

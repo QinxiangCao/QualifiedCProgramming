@@ -1,5 +1,4 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.SL Require Import IntLib.
 From SimpleC.EE.QCP_demos_tutorial Require Import given_mark_goal.
 From SimpleC.EE.QCP_demos_tutorial Require Import given_mark_proof_auto.
 Import naive_C_Rules.
@@ -7,66 +6,44 @@ Local Open Scope sac.
 
 Lemma proof_of_bounded_power_of_two_return_wit_1 : bounded_power_of_two_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   Exists 3.
   split_pure_spatial.
   - cancel.
-  - split_pures; dump_pre_spatial; int_auto.
+  - split_pures; dump_pre_spatial; reflexivity || lia.
 Qed.
 
-Lemma proof_of_given_of_marked_call_entail_wit_2 : given_of_marked_call_entail_wit_2.
+Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_1 : given_from_of_two_marked_calls_safety_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists (t + 2).
-  split_pure_spatial.
-  - cancel.
-  - split_pures; dump_pre_spatial; int_auto.
-Qed.
-
-Lemma proof_of_given_of_marked_call_return_wit_1 : given_of_marked_call_return_wit_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists u_2.
-  split_pure_spatial.
-  - cancel.
-  - split_pures; dump_pre_spatial; int_auto.
-Qed.
-
-Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_1 :
-  given_from_of_two_marked_calls_safety_wit_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  rewrite !Z.shiftl_mul_pow2 by lia.
-  rewrite !Z.mul_1_l.
-  assert (Hfirst_nonneg : 0 <= first_t + 2) by lia.
-  assert (Hsecond_nonneg : 0 <= second_t + 2) by lia.
-  assert (Hfirst_bound : 2 ^ (first_t + 2) <= 2 ^ 11).
-  { apply Z.pow_le_mono_r; lia. }
-  assert (Hsecond_bound : 2 ^ (second_t + 2) <= 2 ^ 11).
-  { apply Z.pow_le_mono_r; lia. }
-  change (2 ^ 11) with 2048 in Hfirst_bound, Hsecond_bound.
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
+  assert (Hshift : forall t : Z, 0 < t -> t < 10 ->
+      8 <= Z.shiftl 1 (t + 2) <= 2048).
+  { intros t Hlo Hhi.
+    assert (Ht : t = 1 \/ t = 2 \/ t = 3 \/ t = 4 \/ t = 5 \/
+                 t = 6 \/ t = 7 \/ t = 8 \/ t = 9) by lia.
+    repeat destruct Ht as [Ht | Ht]; subst t; cbn; lia. }
+  pose proof (Hshift first_t ltac:(lia) ltac:(lia)).
+  pose proof (Hshift second_t ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
-Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_2 :
-  given_from_of_two_marked_calls_safety_wit_1_split_goal_2.
+Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_2 : given_from_of_two_marked_calls_safety_wit_1_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  rewrite !Z.shiftl_mul_pow2 by lia.
-  rewrite !Z.mul_1_l.
-  assert (Hfirst_nonneg : 0 <= first_t + 2) by lia.
-  assert (Hsecond_nonneg : 0 <= second_t + 2) by lia.
-  assert (Hfirst_pos : 0 < 2 ^ (first_t + 2)).
-  { apply Z.pow_pos_nonneg; lia. }
-  assert (Hsecond_pos : 0 < 2 ^ (second_t + 2)).
-  { apply Z.pow_pos_nonneg; lia. }
+  LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
+  assert (Hshift : forall t : Z, 0 < t -> t < 10 ->
+      8 <= Z.shiftl 1 (t + 2) <= 2048).
+  { intros t Hlo Hhi.
+    assert (Ht : t = 1 \/ t = 2 \/ t = 3 \/ t = 4 \/ t = 5 \/
+                 t = 6 \/ t = 7 \/ t = 8 \/ t = 9) by lia.
+    repeat destruct Ht as [Ht | Ht]; subst t; cbn; lia. }
+  pose proof (Hshift first_t ltac:(lia) ltac:(lia)).
+  pose proof (Hshift second_t ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
-Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1 :
-  given_from_of_two_marked_calls_safety_wit_1.
+Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1 : given_from_of_two_marked_calls_safety_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_1.

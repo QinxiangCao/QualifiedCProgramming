@@ -100,3 +100,24 @@ Proof.
     rewrite IHl; auto.
 Qed.
       
+
+
+Lemma unit_bind_factor__inner_steps {A B : Type}
+  (c : program unit A) (f : A -> program unit B) X :
+  safeExec ATrue (bind c f) X ->
+  safeExec ATrue c (fun r _ => safeExec ATrue (f r) X).
+Proof.
+  intros [s [HP HS]]. destruct s.
+  exists tt. split; [exact I | ].
+  unfold safe in *.
+  apply (proj1 (wp_bind c f X tt)) in HS.
+  eapply wp_conseq; [ | exact HS].
+  intros r []; intros H.
+  exists tt; split; [exact I | exact H].
+Qed.
+Lemma unit_return_extract__inner_steps {A : Type} (r : A) (X : A -> unit -> Prop) :
+  safeExec ATrue (return r) X -> X r tt.
+Proof.
+  intros [[] [_ H]].
+  apply (proj1 (wp_ret r X tt)). exact H.
+Qed.

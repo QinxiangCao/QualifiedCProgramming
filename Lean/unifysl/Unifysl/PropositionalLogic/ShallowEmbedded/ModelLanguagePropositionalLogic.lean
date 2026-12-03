@@ -110,6 +110,16 @@ theorem Model2Truep_Normal (M : Model.{u}) :
   intro m
   rfl
 
+instance Model2Falsep (M : Model.{u}) : FalseLanguage (Model_L M) where
+  falsep := fun _ => False
+
+class FalsepDefinition_Model {M : Model.{u}}
+    (falsepL : FalseLanguage (Model_L M)) : Prop where
+  model2falsep : @falsep (Model_L M) falsepL = fun _ => False
+
+theorem Model2Falsep_Normal (M : Model.{u}) :
+    FalsepDefinition_Model (M := M) (Model2Falsep M) := ⟨rfl⟩
+
 theorem Model2ImpAdjoint (M : Model.{u}) :
     @ImpAndAdjointDeduction (Model_L M) (Model2Impp M) (Model2Andp M)
       (Model2Derivable1 M) := by
@@ -150,7 +160,7 @@ theorem Model2AndDeduction (M : Model.{u}) :
     @AndDeduction (Model_L M) (Model2Andp M) (Model2Derivable1 M) := by
   letI : AndLanguage (Model_L M) := Model2Andp M
   exact {
-    derivable1s_truep_intros := by
+    derivable1s_andp_intros := by
       intro x y z hy hz m hx
       exact ⟨hy m hx, hz m hx⟩
     derivable1_andp_elim1 := by
@@ -176,22 +186,23 @@ theorem Model2OrDeduction (M : Model.{u}) :
       exact hxy.elim (fun hx => hxz m hx) (fun hy => hyz m hy)
   }
 
-theorem Model2IffDeduction (M : Model.{u}) :
-    @IffDeduction (Model_L M) (Model2Impp M) (Model2Iffp M)
-      (Model2Derivable1 M) := by
-  letI : MinimumLanguage (Model_L M) := Model2Impp M
-  letI : IffLanguage (Model_L M) := Model2Iffp M
-  exact {
-    derivable1_iffp_intros := by
-      intro x y m hxy hyx
-      exact ⟨hxy, hyx⟩
-    derivable1_iffp_elim1 := by
-      intro x y m hiff hx
-      exact hiff.mp hx
-    derivable1_iffp_elim2 := by
-      intro x y m hiff hy
-      exact hiff.mpr hy
-  }
+theorem Model2IffDeduction (M : Model.{u})
+    [minL : MinimumLanguage (Model_L M)]
+    [Unifysl.MinimumLogic.ShallowEmbedded.ModelLanguageMinimumLogic.ImppDefinition_Model minL]
+    [iffL : IffLanguage (Model_L M)] [IffpDefinition_Model iffL]
+    [GammaD1 : Derivable1 (Model_L M)]
+    [Unifysl.GeneralLogic.ShallowEmbedded.ModelLanguage.Derivable1Definition_Model GammaD1] :
+    IffDeduction (Model_L M) GammaD1 := by
+  constructor <;> intro x y <;>
+    simp only [Unifysl.GeneralLogic.ShallowEmbedded.ModelLanguage.Derivable1Definition_Model.model2deriable1,
+      IffpDefinition_Model.model2iffp,
+      Unifysl.MinimumLogic.ShallowEmbedded.ModelLanguageMinimumLogic.ImppDefinition_Model.model2impp]
+  · intro m hxy hyx
+    exact ⟨hxy, hyx⟩
+  · intro m hiff hx
+    exact hiff.mp hx
+  · intro m hiff hy
+    exact hiff.mpr hy
 
 theorem Model2TrueDeduction (M : Model.{u}) :
     @TrueDeduction (Model_L M) (Model2Truep M) (Model2Derivable1 M) := by

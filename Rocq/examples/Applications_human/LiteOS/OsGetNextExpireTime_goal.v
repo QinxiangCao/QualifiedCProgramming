@@ -13,68 +13,56 @@ From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
 Definition OsGetNextExpireTime_return_wit_1 :=
 (
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (sg: StableGlobVars) (startTime_pre: Z) (tickPrecision_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (retval_2 >= retval)) (PreH2 : (retval = (getFirstNodeExpireTime (l2) (startTime_pre) (tickPrecision_pre)))) (PreH3 : (retval_2 = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval >= retval_2)) (PreH2 : (retval_2 = ((@getFirstNodeExpireTime Z) (l2) (startTime) (tickPrecision)))) (PreH3 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
   (store_swtmr_sorted_dll sg l2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
   **  (store_task_sorted_dll sg l1 )
 |--
-  “ (retval = (getminExpireTime (l1) (l2) (startTime_pre) (tickPrecision_pre))) ”
+  “ (retval_2 = ((@getminExpireTime Z) (l1) (l2) (startTime) (tickPrecision))) ”
   &&  (store_task_sorted_dll sg l1 )
   **  (store_swtmr_sorted_dll sg l2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
 ) \/
 (
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime_pre: Z) (tickPrecision_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (retval_2 >= retval)) (PreH2 : (retval = (getFirstNodeExpireTime (l2) (startTime_pre) (tickPrecision_pre)))) (PreH3 : (retval_2 = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval >= retval_2)) (PreH2 : (retval_2 = ((@getFirstNodeExpireTime Z) (l2) (startTime) (tickPrecision)))) (PreH3 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
   TT && emp 
 |--
-  “ (retval = (getminExpireTime (l1) (l2) (startTime_pre) (tickPrecision_pre))) ”
+  “ (retval_2 = ((@getminExpireTime Z) (l1) (l2) (startTime) (tickPrecision))) ”
   &&  emp
 ).
 
 Definition OsGetNextExpireTime_return_wit_1_split_goal_1 :=
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime_pre: Z) (tickPrecision_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (retval_2 >= retval)) (PreH2 : (retval = (getFirstNodeExpireTime (l2) (startTime_pre) (tickPrecision_pre)))) (PreH3 : (retval_2 = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
-  (retval = (getminExpireTime (l1) (l2) (startTime_pre) (tickPrecision_pre)))
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval >= retval_2)) (PreH2 : (retval_2 = ((@getFirstNodeExpireTime Z) (l2) (startTime) (tickPrecision)))) (PreH3 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
+  (retval_2 = ((@getminExpireTime Z) (l1) (l2) (startTime) (tickPrecision)))
 .
 
 Definition OsGetNextExpireTime_return_wit_2 :=
 (
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (sg: StableGlobVars) (startTime_pre: Z) (tickPrecision_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval < retval_2)) (PreH2 : (retval_2 = (getFirstNodeExpireTime (l2) (startTime_pre) (tickPrecision_pre)))) (PreH3 : (retval = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval < retval_2)) (PreH2 : (retval_2 = ((@getFirstNodeExpireTime Z) (l2) (startTime) (tickPrecision)))) (PreH3 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
   (store_swtmr_sorted_dll sg l2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
   **  (store_task_sorted_dll sg l1 )
 |--
-  “ (retval = (getminExpireTime (l1) (l2) (startTime_pre) (tickPrecision_pre))) ”
+  “ (retval = ((@getminExpireTime Z) (l1) (l2) (startTime) (tickPrecision))) ”
   &&  (store_task_sorted_dll sg l1 )
   **  (store_swtmr_sorted_dll sg l2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
 ) \/
 (
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime_pre: Z) (tickPrecision_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval < retval_2)) (PreH2 : (retval_2 = (getFirstNodeExpireTime (l2) (startTime_pre) (tickPrecision_pre)))) (PreH3 : (retval = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval < retval_2)) (PreH2 : (retval_2 = ((@getFirstNodeExpireTime Z) (l2) (startTime) (tickPrecision)))) (PreH3 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
   TT && emp 
 |--
-  “ (retval = (getminExpireTime (l1) (l2) (startTime_pre) (tickPrecision_pre))) ”
+  “ (retval = ((@getminExpireTime Z) (l1) (l2) (startTime) (tickPrecision))) ”
   &&  emp
 ).
 
 Definition OsGetNextExpireTime_return_wit_2_split_goal_1 :=
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime_pre: Z) (tickPrecision_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval < retval_2)) (PreH2 : (retval_2 = (getFirstNodeExpireTime (l2) (startTime_pre) (tickPrecision_pre)))) (PreH3 : (retval = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
-  (retval = (getminExpireTime (l1) (l2) (startTime_pre) (tickPrecision_pre)))
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval < retval_2)) (PreH2 : (retval_2 = ((@getFirstNodeExpireTime Z) (l2) (startTime) (tickPrecision)))) (PreH3 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
+  (retval = ((@getminExpireTime Z) (l1) (l2) (startTime) (tickPrecision)))
 .
 
-Definition OsGetNextExpireTime_partial_solve_wit_1_pure :=
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (sg: StableGlobVars) (startTime_pre: Z) (tickPrecision_pre: Z),
-  ((( &( "taskExpireTime" ) )) # UInt64  |->_)
-  **  ((( &( "startTime" ) )) # UInt64  |-> startTime_pre)
-  **  ((( &( "tickPrecision" ) )) # UInt64  |-> tickPrecision_pre)
-  **  (store_task_sorted_dll sg l1 )
-  **  (store_swtmr_sorted_dll sg l2 )
-  **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
-|--
-  “ (( &( "g_taskSortLink" ) ) = ( &( "g_taskSortLink" ) )) ”
-.
-
-Definition OsGetNextExpireTime_partial_solve_wit_1_aux :=
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (sg: StableGlobVars),
+Definition OsGetNextExpireTime_partial_solve_wit_1 :=
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) ,
   (store_task_sorted_dll sg l1 )
   **  (store_swtmr_sorted_dll sg l2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
@@ -85,35 +73,18 @@ forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sort
   **  (store_swtmr_sorted_dll sg l2 )
 .
 
-Definition OsGetNextExpireTime_partial_solve_wit_1 := OsGetNextExpireTime_partial_solve_wit_1_pure -> OsGetNextExpireTime_partial_solve_wit_1_aux.
-
-Definition OsGetNextExpireTime_partial_solve_wit_2_pure :=
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (sg: StableGlobVars) (startTime_pre: Z) (tickPrecision_pre: Z) (retval: Z) (PreH1 : (retval = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
-  ((( &( "swtmrExpireTime" ) )) # UInt64  |->_)
-  **  (store_task_sorted_dll sg l1 )
-  **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
-  **  ((( &( "taskExpireTime" ) )) # UInt64  |-> retval)
-  **  ((( &( "startTime" ) )) # UInt64  |-> startTime_pre)
-  **  ((( &( "tickPrecision" ) )) # UInt64  |-> tickPrecision_pre)
-  **  (store_swtmr_sorted_dll sg l2 )
-|--
-  “ (( &( "g_swtmrSortLink" ) ) = ( &( "g_swtmrSortLink" ) )) ”
-.
-
-Definition OsGetNextExpireTime_partial_solve_wit_2_aux :=
-forall (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (sg: StableGlobVars) (startTime_pre: Z) (tickPrecision_pre: Z) (retval: Z) (PreH1 : (retval = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre)))),
+Definition OsGetNextExpireTime_partial_solve_wit_2 :=
+forall (sg: StableGlobVars) (l1: (@list (@DL_Node (@sortedLinkNode Z)))) (l2: (@list (@DL_Node (@sortedLinkNode Z)))) (startTime: Z) (tickPrecision: Z) (retval: Z)  (PreH1 : (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision)))),
   (store_task_sorted_dll sg l1 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
   **  (store_swtmr_sorted_dll sg l2 )
 |--
   “ (( &( "g_swtmrSortLink" ) ) = ( &( "g_swtmrSortLink" ) )) ”
-  &&  “ (retval = (getFirstNodeExpireTime (l1) (startTime_pre) (tickPrecision_pre))) ”
+  &&  “ (retval = ((@getFirstNodeExpireTime Z) (l1) (startTime) (tickPrecision))) ”
   &&  (store_swtmr_sorted_dll sg l2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))
   **  (store_task_sorted_dll sg l1 )
 .
-
-Definition OsGetNextExpireTime_partial_solve_wit_2 := OsGetNextExpireTime_partial_solve_wit_2_pure -> OsGetNextExpireTime_partial_solve_wit_2_aux.
 
 (* Shallow FunAssertion specs for GetSortLinkNextExpireTime. *)
 Definition GetSortLinkNextExpireTime_sig : FuncSig := ([ * struct "SortLinkAttribute"; u64; u64], u64)%ctype.
@@ -123,12 +94,12 @@ Definition GetSortLinkNextExpireTime_swmtrSpec : Spec GetSortLinkNextExpireTime_
 ALL (sg: StableGlobVars),
 ALL (l: (@list (@DL_Node (@sortedLinkNode Z)))),
 HoareFun ([ * struct "SortLinkAttribute"; u64; u64], u64)%ctype
-  (fun '(sortHead_pre, (startTime_pre, tickPrecision_pre)) =>
-  (“ (sortHead_pre = ( &( "g_swtmrSortLink" ) )) ”
+  (fun '(sortHead, (startTime, tickPrecision)) =>
+  (“ (sortHead = ( &( "g_swtmrSortLink" ) )) ”
   &&  (store_swtmr_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
-  (fun '(sortHead_pre, (startTime_pre, tickPrecision_pre)) retval =>
-  (“ (retval = (getFirstNodeExpireTime (l) (startTime_pre) (tickPrecision_pre))) ”
+  (fun '(sortHead, (startTime, tickPrecision)) retval =>
+  (“ (retval = ((@getFirstNodeExpireTime Z) (l) (startTime) (tickPrecision))) ”
   &&  (store_swtmr_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
   F.
@@ -138,12 +109,12 @@ Definition GetSortLinkNextExpireTime_taskSpec : Spec GetSortLinkNextExpireTime_s
 ALL (sg: StableGlobVars),
 ALL (l: (@list (@DL_Node (@sortedLinkNode Z)))),
 HoareFun ([ * struct "SortLinkAttribute"; u64; u64], u64)%ctype
-  (fun '(sortHead_pre, (startTime_pre, tickPrecision_pre)) =>
-  (“ (sortHead_pre = ( &( "g_taskSortLink" ) )) ”
+  (fun '(sortHead, (startTime, tickPrecision)) =>
+  (“ (sortHead = ( &( "g_taskSortLink" ) )) ”
   &&  (store_task_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
-  (fun '(sortHead_pre, (startTime_pre, tickPrecision_pre)) retval =>
-  (“ (retval = (getFirstNodeExpireTime (l) (startTime_pre) (tickPrecision_pre))) ”
+  (fun '(sortHead, (startTime, tickPrecision)) retval =>
+  (“ (retval = ((@getFirstNodeExpireTime Z) (l) (startTime) (tickPrecision))) ”
   &&  (store_task_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
   F.
@@ -154,54 +125,52 @@ ALL A : Type,
 ALL (storeA: (Z -> (A -> Assertion))),
 ALL (l: (@list (@DL_Node (@sortedLinkNode A)))),
 HoareFun ([ * struct "SortLinkAttribute"; u64; u64], u64)%ctype
-  (fun '(sortHead_pre, (startTime_pre, tickPrecision_pre)) =>
-  ((store_sorted_dll storeA &((sortHead_pre)  # "SortLinkAttribute" ->ₛ "sortLink") l )
+  (fun '(sortHead, (startTime, tickPrecision)) =>
+  (((@store_sorted_dll A) storeA &((sortHead)  # "SortLinkAttribute" ->ₛ "sortLink") l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
-  (fun '(sortHead_pre, (startTime_pre, tickPrecision_pre)) retval =>
-  (“ (retval = (getFirstNodeExpireTime (l) (startTime_pre) (tickPrecision_pre))) ”
-  &&  (store_sorted_dll storeA &((sortHead_pre)  # "SortLinkAttribute" ->ₛ "sortLink") l )
+  (fun '(sortHead, (startTime, tickPrecision)) retval =>
+  (“ (retval = ((@getFirstNodeExpireTime A) (l) (startTime) (tickPrecision))) ”
+  &&  ((@store_sorted_dll A) storeA &((sortHead)  # "SortLinkAttribute" ->ₛ "sortLink") l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
   F.
 
 Definition GetSortLinkNextExpireTime_highSpec_entail_swmtrSpec :=
-forall (sortHead_pre: Z) (startTime_pre: Z) (tickPrecision_pre: Z) (sg_swmtrSpec: StableGlobVars) (l_swmtrSpec: (@list (@DL_Node (@sortedLinkNode Z)))),
-  (“ (sortHead_pre = ( &( "g_swtmrSortLink" ) )) ”
-  &&  (store_swtmr_sorted_dll sg_swmtrSpec l_swmtrSpec )
+forall (sg: StableGlobVars) (l: (@list (@DL_Node (@sortedLinkNode Z)))) (sortHead: Z) (startTime: Z) (tickPrecision: Z) ,
+  (“ (sortHead = ( &( "g_swtmrSortLink" ) )) ”
+  &&  (store_swtmr_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 )))
 |--
-EX (A: Type) ,
-EX (storeA_highSpec: (Z -> (A -> Assertion)))(l_highSpec: (@list (@DL_Node (@sortedLinkNode A)))),
-  ((store_sorted_dll storeA_highSpec &((sortHead_pre)  # "SortLinkAttribute" ->ₛ "sortLink") l_highSpec )
+EX (A: Type) (storeA: (Z -> (A -> Assertion))) (l_2: (@list (@DL_Node (@sortedLinkNode A)))) ,
+  (((@store_sorted_dll A) storeA &((sortHead)  # "SortLinkAttribute" ->ₛ "sortLink") l_2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 )))
   **
   (ALL (retval: Z),
-  (“ (retval = (getFirstNodeExpireTime (l_highSpec) (startTime_pre) (tickPrecision_pre))) ”
-  &&  (store_sorted_dll storeA_highSpec &((sortHead_pre)  # "SortLinkAttribute" ->ₛ "sortLink") l_highSpec )
+  (“ (retval = ((@getFirstNodeExpireTime A) (l_2) (startTime) (tickPrecision))) ”
+  &&  ((@store_sorted_dll A) storeA &((sortHead)  # "SortLinkAttribute" ->ₛ "sortLink") l_2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 )))
   -*
-  (“ (retval = (getFirstNodeExpireTime (l_swmtrSpec) (startTime_pre) (tickPrecision_pre))) ”
-  &&  (store_swtmr_sorted_dll sg_swmtrSpec l_swmtrSpec )
+  (“ (retval = ((@getFirstNodeExpireTime Z) (l) (startTime) (tickPrecision))) ”
+  &&  (store_swtmr_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
 .
 
 Definition GetSortLinkNextExpireTime_highSpec_entail_taskSpec :=
-forall (sortHead_pre: Z) (startTime_pre: Z) (tickPrecision_pre: Z) (sg_taskSpec: StableGlobVars) (l_taskSpec: (@list (@DL_Node (@sortedLinkNode Z)))),
-  (“ (sortHead_pre = ( &( "g_taskSortLink" ) )) ”
-  &&  (store_task_sorted_dll sg_taskSpec l_taskSpec )
+forall (sg: StableGlobVars) (l: (@list (@DL_Node (@sortedLinkNode Z)))) (sortHead: Z) (startTime: Z) (tickPrecision: Z) ,
+  (“ (sortHead = ( &( "g_taskSortLink" ) )) ”
+  &&  (store_task_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 )))
 |--
-EX (A: Type) ,
-EX (storeA_highSpec: (Z -> (A -> Assertion)))(l_highSpec: (@list (@DL_Node (@sortedLinkNode A)))),
-  ((store_sorted_dll storeA_highSpec &((sortHead_pre)  # "SortLinkAttribute" ->ₛ "sortLink") l_highSpec )
+EX (A: Type) (storeA: (Z -> (A -> Assertion))) (l_2: (@list (@DL_Node (@sortedLinkNode A)))) ,
+  (((@store_sorted_dll A) storeA &((sortHead)  # "SortLinkAttribute" ->ₛ "sortLink") l_2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 )))
   **
   (ALL (retval: Z),
-  (“ (retval = (getFirstNodeExpireTime (l_highSpec) (startTime_pre) (tickPrecision_pre))) ”
-  &&  (store_sorted_dll storeA_highSpec &((sortHead_pre)  # "SortLinkAttribute" ->ₛ "sortLink") l_highSpec )
+  (“ (retval = ((@getFirstNodeExpireTime A) (l_2) (startTime) (tickPrecision))) ”
+  &&  ((@store_sorted_dll A) storeA &((sortHead)  # "SortLinkAttribute" ->ₛ "sortLink") l_2 )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 )))
   -*
-  (“ (retval = (getFirstNodeExpireTime (l_taskSpec) (startTime_pre) (tickPrecision_pre))) ”
-  &&  (store_task_sorted_dll sg_taskSpec l_taskSpec )
+  (“ (retval = ((@getFirstNodeExpireTime Z) (l) (startTime) (tickPrecision))) ”
+  &&  (store_task_sorted_dll sg l )
   **  ((( &( "OS_SORT_LINK_UINT64_MAX" ) )) # UInt64  |-> ((Z.lxor 2 64) - 1 ))))
 .
 
@@ -211,9 +180,7 @@ Include los_sortlink_Strategy_Correct.
 
 Axiom proof_of_OsGetNextExpireTime_return_wit_1 : OsGetNextExpireTime_return_wit_1.
 Axiom proof_of_OsGetNextExpireTime_return_wit_2 : OsGetNextExpireTime_return_wit_2.
-Axiom proof_of_OsGetNextExpireTime_partial_solve_wit_1_pure : OsGetNextExpireTime_partial_solve_wit_1_pure.
 Axiom proof_of_OsGetNextExpireTime_partial_solve_wit_1 : OsGetNextExpireTime_partial_solve_wit_1.
-Axiom proof_of_OsGetNextExpireTime_partial_solve_wit_2_pure : OsGetNextExpireTime_partial_solve_wit_2_pure.
 Axiom proof_of_OsGetNextExpireTime_partial_solve_wit_2 : OsGetNextExpireTime_partial_solve_wit_2.
 Axiom proof_of_GetSortLinkNextExpireTime_highSpec_entail_swmtrSpec : GetSortLinkNextExpireTime_highSpec_entail_swmtrSpec.
 Axiom proof_of_GetSortLinkNextExpireTime_highSpec_entail_taskSpec : GetSortLinkNextExpireTime_highSpec_entail_taskSpec.

@@ -160,6 +160,15 @@ theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_safety_wit_49 := by
   sorry
 
+theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_entail_wit_2 := by
+  sorry
+
+theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_entail_wit_3 := by
+  sorry
+
+theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_entail_wit_4 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_entail_wit_5_1 := by
   sorry
 
@@ -244,25 +253,13 @@ theorem proof_of_solver_partial_solve_wit_11 : SimpleC.EE.LLM_bench.Codeforces.e
 theorem proof_of_solver_partial_solve_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_12 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_13_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_13_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_13 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_14_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_14_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_14 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_15_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_15_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_15 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_16_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_16_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.solver_partial_solve_wit_16 := by

@@ -26,7 +26,7 @@ Lemma proof_of_mpz_init2_return_wit_1_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hround:
-    signed_last_nbits (1 + ((bits_pre - 1) ÷ 32)) 32 = alloc).
+    signed_last_nbits (1 + ((bits - 1) ÷ 32)) 32 = alloc).
   {
     rewrite PreH3.
     replace (alloc * 32 - 1) with ((alloc - 1) * 32 + 31) by ring.
@@ -46,7 +46,7 @@ Lemma proof_of_mpz_init2_return_wit_1_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hround:
-    signed_last_nbits (1 + ((bits_pre - 1) ÷ 32)) 32 = alloc).
+    signed_last_nbits (1 + ((bits - 1) ÷ 32)) 32 = alloc).
   {
     rewrite PreH3.
     replace (alloc * 32 - 1) with ((alloc - 1) * 32 + 31) by ring.
@@ -72,28 +72,7 @@ Lemma proof_of_mpz_init2_partial_solve_wit_1_pure_split_goal_1 :
 Proof.
   LLM_pre_process ltac:(int_auto).
   assert (Hround:
-    signed_last_nbits (1 + ((bits_pre - 1) ÷ 32)) 32 = alloc).
-  {
-    rewrite PreH8.
-    replace (alloc * 32 - 1) with ((alloc - 1) * 32 + 31) by ring.
-    rewrite Z.quot_div_nonneg by nia.
-    rewrite Z.div_add_l by lia.
-    rewrite Z.div_small by lia.
-    replace (1 + (alloc - 1 + 0)) with alloc by ring.
-    rewrite signed_last_nbits_eq; lia.
-  }
-  rewrite <- PreH8.
-  rewrite Hround.
-  dump_pre_spatial.
-  exact PreH9.
-Qed.
-
-Lemma proof_of_mpz_init2_partial_solve_wit_1_pure_split_goal_2 :
-  mpz_init2_partial_solve_wit_1_pure_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hround:
-    signed_last_nbits (1 + ((bits_pre - 1) ÷ 32)) 32 = alloc).
+    signed_last_nbits (1 + ((bits - 1) ÷ 32)) 32 = alloc).
   {
     rewrite PreH8.
     replace (alloc * 32 - 1) with ((alloc - 1) * 32 + 31) by ring.
@@ -112,6 +91,5 @@ Qed.
 Lemma proof_of_mpz_init2_partial_solve_wit_1_pure : mpz_init2_partial_solve_wit_1_pure.
 Proof.
   aggressive_pre_process.
-  + Goal_apply proof_of_mpz_init2_partial_solve_wit_1_pure_split_goal_1.
-  + Goal_apply proof_of_mpz_init2_partial_solve_wit_1_pure_split_goal_2.
+  Goal_apply proof_of_mpz_init2_partial_solve_wit_1_pure_split_goal_1.
 Qed.

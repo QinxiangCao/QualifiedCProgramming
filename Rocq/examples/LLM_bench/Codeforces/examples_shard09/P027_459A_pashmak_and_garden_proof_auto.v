@@ -76,9 +76,6 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -92,9 +89,6 @@ Lemma proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_6_pure : solver_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6.
@@ -112,13 +106,7 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_11_pure : solver_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_12_pure : solver_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12.

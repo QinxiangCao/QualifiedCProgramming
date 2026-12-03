@@ -256,6 +256,23 @@ Definition uint64_array_strategy13 :=
       ((UInt64Array.full p n l))
       ).
 
+Definition uint64_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((UInt64Array.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((UInt64Array.undef_full p n))
+    ).
+
 Definition uint64_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type uint64_array_Strategy_Correct.
   Axiom uint64_array_strategy9_correctness : uint64_array_strategy9.
   Axiom uint64_array_strategy10_correctness : uint64_array_strategy10.
   Axiom uint64_array_strategy13_correctness : uint64_array_strategy13.
+  Axiom uint64_array_strategy104_correctness : uint64_array_strategy104.
   Axiom uint64_array_strategy2_correctness : uint64_array_strategy2.
   Axiom uint64_array_strategy11_correctness : uint64_array_strategy11.
   Axiom uint64_array_strategy31_correctness : uint64_array_strategy31.

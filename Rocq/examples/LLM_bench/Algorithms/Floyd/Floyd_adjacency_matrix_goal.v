@@ -11,32 +11,32 @@ From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
-From SimpleC.EE.QCP_demos_LLM Require Import int_ptr_array2_strategy_goal.
-From SimpleC.EE.QCP_demos_LLM Require Import int_ptr_array2_strategy_proof.
+From SimpleC.Verification Require Import int_ptr_array2_strategy_goal.
+From SimpleC.Verification Require Import int_ptr_array2_strategy_proof.
 From SimpleC.EE.QCP_demos_LLM Require Import graph_matrix_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import graph_matrix_strategy_proof.
 
 (*----- Function floyd_adjacency_matrix -----*)
 
 Definition floyd_adjacency_matrix_safety_wit_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (dist0_low_level_spec: (@list (@list Z))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (PreH1 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH2 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist0_low_level_spec)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g_low_level_spec) (n_pre)) X_low_level_spec )),
+forall (g: G) (dist0: (@list (@list Z))) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z)  (PreH1 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH2 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist0)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g) (n)) X )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "k" ) )) # Int  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
-  **  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g_low_level_spec)) dist_pre dist0_low_level_spec )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist dist0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition floyd_adjacency_matrix_safety_wit_2 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
-  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_k )
+  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_k )
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "j" ) )) # Int  |->_)
 |--
@@ -45,12 +45,12 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_3 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i __default__List_Z) 0)) /\ ((Znth c (Znth r dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
-  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_i )
+  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_i )
   **  ((( &( "j" ) )) # Int  |->_)
 |--
   “ (0 <= INT_MAX) ”
@@ -58,10 +58,10 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_4 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH2 : (j < n_pre)) (PreH3 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH4 : (0 <= n_pre)) (PreH5 : (n_pre <= 10)) (PreH6 : (0 <= k)) (PreH7 : (k < n_pre)) (PreH8 : (0 <= i)) (PreH9 : (i < n_pre)) (PreH10 : (0 <= j)) (PreH11 : (j <= n_pre)) (PreH12 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH13 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH2 : (j < n)) (PreH3 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH4 : (0 <= n)) (PreH5 : (n <= 10)) (PreH6 : (0 <= k)) (PreH7 : (k < n)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= n)) (PreH12 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH13 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -71,10 +71,10 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_5 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n_pre)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (0 <= j)) (PreH12 : (j <= n_pre)) (PreH13 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH14 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH5 : (0 <= n)) (PreH6 : (n <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= n)) (PreH13 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH14 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -85,109 +85,109 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 
 Definition floyd_adjacency_matrix_safety_wit_6 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ”
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ”
 ).
 
 Definition floyd_adjacency_matrix_safety_wit_6_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) <= INT_MAX) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) <= INT_MAX) ”
 .
 
 Definition floyd_adjacency_matrix_safety_wit_6_split_goal_2 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ ((INT_MIN) <= ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ”
+  “ ((INT_MIN) <= (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ”
 .
 
 Definition floyd_adjacency_matrix_safety_wit_7 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ”
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ”
 ).
 
 Definition floyd_adjacency_matrix_safety_wit_7_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) <= INT_MAX) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) <= INT_MAX) ”
 .
 
 Definition floyd_adjacency_matrix_safety_wit_7_split_goal_2 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
-  “ ((INT_MIN) <= ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ”
+  “ ((INT_MIN) <= (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ”
 .
 
 Definition floyd_adjacency_matrix_safety_wit_8 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 (replace_Znth (i) ((replace_Znth (j) (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) )) ((Znth i dist_j __default__List_Z)))) (dist_j)) )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 ((@replace_Znth (@list Z)) (i) (((@replace_Znth Z) (j) ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ((Znth i dist_j inhabitant)))) (dist_j)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -197,10 +197,10 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_9 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) >= 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) >= 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -210,10 +210,10 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_10 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) >= 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n_pre)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (0 <= j)) (PreH12 : (j <= n_pre)) (PreH13 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH14 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) >= 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH5 : (0 <= n)) (PreH6 : (n <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= n)) (PreH13 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH14 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -223,10 +223,10 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_11 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) >= (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) >= ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -236,25 +236,25 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 .
 
 Definition floyd_adjacency_matrix_safety_wit_12 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (j >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (0 <= j)) (PreH10 : (j <= n_pre)) (PreH11 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH12 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= n)) (PreH11 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH12 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition floyd_adjacency_matrix_safety_wit_13 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i __default__List_Z) 0)) /\ ((Znth c (Znth r dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
-  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist_pre)
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_i )
+  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_i )
   **  ((( &( "j" ) )) # Int  |->_)
 |--
   “ ((k + 1 ) <= INT_MAX) ”
@@ -263,566 +263,566 @@ forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pr
 
 Definition floyd_adjacency_matrix_entail_wit_1 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (dist0_low_level_spec: (@list (@list Z))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) __default__List_Z (PreH1 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH2 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist0_low_level_spec)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g_low_level_spec) (n_pre)) X_low_level_spec )),
-  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g_low_level_spec)) dist_pre dist0_low_level_spec )
+forall (g: G) (dist0: (@list (@list Z))) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z)  `(Inhabited (@list Z)) (PreH1 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH2 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist0)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g) (n)) X )),
+  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist dist0 )
 |--
-  EX (dist_k: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_k: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (0)) X_low_level_spec ) ”
+  &&  “ (0 <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (0)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_k ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_k )
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_k )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (dist0_low_level_spec: (@list (@list Z))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) __default__List_Z (PreH1 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH2 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist0_low_level_spec)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g_low_level_spec) (n_pre)) X_low_level_spec )),
-  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g_low_level_spec)) dist_pre dist0_low_level_spec )
+forall (g: G) (dist0: (@list (@list Z))) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z)  `(Inhabited (@list Z)) (PreH1 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH2 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist0)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g) (n)) X )),
+  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist dist0 )
 |--
-  EX (dist_k: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_k: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (0)) X_low_level_spec ) ”
+  &&  “ (0 <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (0)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_k ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_k )
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_k )
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_2 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_k __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
-  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_k )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_k )
 |--
-  EX (dist_i: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_i: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i __default__List_Z) 0)) /\ ((Znth c (Znth r dist_i __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (0)) X_low_level_spec ) ”
+  &&  “ (0 <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (0)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_i ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_i )
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_i )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_k __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
   TT && emp 
 |--
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (0)) X_low_level_spec ) ”
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (0)) X ) ”
   &&  emp
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_2_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_k __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
-  (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (0)) X_low_level_spec )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+  ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (0)) X )
 .
 
 Definition floyd_adjacency_matrix_entail_wit_3 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_i __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
-  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_i )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_i )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (0)) X_low_level_spec ) ”
+  &&  “ (0 <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (0)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_i __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
   TT && emp 
 |--
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (0)) X_low_level_spec ) ”
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (0)) X ) ”
   &&  emp
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_3_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_i __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
-  (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (0)) X_low_level_spec )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+  ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (0)) X )
 .
 
 Definition floyd_adjacency_matrix_entail_wit_4_1 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j_2 __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 (replace_Znth (i) ((replace_Znth (j) (((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) )) ((Znth i dist_j_2 __default__List_Z)))) (dist_j_2)) )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 ((@replace_Znth (@list Z)) (i) (((@replace_Znth Z) (j) ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ((Znth i dist_j inhabitant)))) (dist_j)) )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j_2 __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 (replace_Znth (i) ((replace_Znth (j) (((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) )) ((Znth i dist_j_2 __default__List_Z)))) (dist_j_2)) )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 ((@replace_Znth (@list Z)) (i) (((@replace_Znth Z) (j) ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) )) ((Znth i dist_j inhabitant)))) (dist_j)) )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_4_2 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) >= 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 dist_j_2 )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) >= 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) >= 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 dist_j_2 )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) >= 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_4_3 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) >= 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH3 : (j < n_pre)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (0 <= j)) (PreH12 : (j <= n_pre)) (PreH13 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH14 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 dist_j_2 )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) >= 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH5 : (0 <= n)) (PreH6 : (n <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= n)) (PreH13 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH14 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) >= 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH3 : (j < n_pre)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (0 <= j)) (PreH12 : (j <= n_pre)) (PreH13 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH14 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 dist_j_2 )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) >= 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH5 : (0 <= n)) (PreH6 : (n <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= n)) (PreH13 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH14 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_4_4 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) ) >= (Znth (j) ((Znth i dist_j_2 __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 dist_j_2 )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) >= ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j_2: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) ) >= (Znth (j) ((Znth i dist_j_2 __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j_2 __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j_2 )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j_2 __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 )),
-  (IntArray2.full dist_pre 10 10 dist_j_2 )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) >= ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  EX (dist_j: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_j_2: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ ((j + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) ((j + 1 ))) X_low_level_spec ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  &&  “ ((j + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j_2 inhabitant) 0)) /\ ((Znth c (Znth r dist_j_2 inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j_2)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) ((j + 1 ))) X ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j_2 ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j_2 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j_2 )
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_5 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (j >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (0 <= j)) (PreH10 : (j <= n_pre)) (PreH11 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_j __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_j __default__List_Z) 0) <= 1000000000)))) (PreH12 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= n)) (PreH11 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH12 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
   ((( &( "j" ) )) # Int  |-> j)
-  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j )
 |--
-  EX (dist_i: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_i: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i __default__List_Z) 0)) /\ ((Znth c (Znth r dist_i __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) ((i + 1 ))) X_low_level_spec ) ”
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) ((i + 1 ))) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_i ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_i )
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_i )
   **  ((( &( "j" ) )) # Int  |->_)
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (j >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (0 <= j)) (PreH10 : (j <= n_pre)) (PreH11 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_j __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_j __default__List_Z) 0) <= 1000000000)))) (PreH12 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= n)) (PreH11 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH12 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
   TT && emp 
 |--
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) ((i + 1 ))) X_low_level_spec ) ”
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) ((i + 1 ))) X ) ”
   &&  emp
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_5_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (j >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (0 <= j)) (PreH10 : (j <= n_pre)) (PreH11 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_j __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_j __default__List_Z) 0) <= 1000000000)))) (PreH12 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) ((i + 1 ))) X_low_level_spec )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= n)) (PreH11 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH12 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) ((i + 1 ))) X )
 .
 
 Definition floyd_adjacency_matrix_entail_wit_6 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_i __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
   ((( &( "i" ) )) # Int  |-> i)
-  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_i )
+  **  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_i )
 |--
-  EX (dist_k: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  EX (dist_k: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= (k + 1 )) ”
-  &&  “ ((k + 1 ) <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) ((k + 1 ))) X_low_level_spec ) ”
+  &&  “ ((k + 1 ) <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) ((k + 1 ))) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_k ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_k )
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_k )
   **  ((( &( "i" ) )) # Int  |->_)
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_i __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
   TT && emp 
 |--
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) ((k + 1 ))) X_low_level_spec ) ”
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) ((k + 1 ))) X ) ”
   &&  emp
 ).
 
 Definition floyd_adjacency_matrix_entail_wit_6_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_i: (@list (@list Z))) (i: Z) (k: Z) __default__List_Z (PreH1 : (i >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : forall (r_2: Z), forall (c_2: Z), (((((0 <= r_2) /\ (r_2 < 10)) /\ (0 <= c_2)) /\ (c_2 < 10)) -> ((0 <= (Znth c_2 (Znth r_2 dist_i __default__List_Z) 0)) /\ ((Znth c_2 (Znth r_2 dist_i __default__List_Z) 0) <= 1000000000)))) (PreH10 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g_low_level_spec) (n_pre) (k) (i)) X_low_level_spec )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
-  (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) ((k + 1 ))) X_low_level_spec )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_i: (@list (@list Z))) (k: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_i inhabitant) 0)) /\ ((Znth c (Znth r dist_i inhabitant) 0) <= 1000000000)))) (PreH10 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_i_k_from (g) (n) (k) (i)) X )) (PreH11 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_i )) (PreH12 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_i )),
+  ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_i)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) ((k + 1 ))) X )
 .
 
 Definition floyd_adjacency_matrix_return_wit_1 :=
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
-  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_k )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_k )
 |--
-  EX (dist1: (@list (@list Z))),
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist1)) (return (tt)) X_low_level_spec ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist1 )
+  EX (dist1: (@list (@list Z))) ,
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist1)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist1 )
 ) \/
 (
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
   TT && emp 
 |--
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (return (tt)) X_low_level_spec ) ”
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
   &&  emp
 ).
 
 Definition floyd_adjacency_matrix_return_wit_1_split_goal_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_k: (@list (@list Z))) (k: Z) __default__List_Z (PreH1 : (k >= n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n_pre)) (PreH7 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k __default__List_Z) 0)) /\ ((Znth c (Znth r dist_k __default__List_Z) 0) <= 1000000000)))) (PreH8 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g_low_level_spec) (n_pre) (k)) X_low_level_spec )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
-  (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (return (tt)) X_low_level_spec )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist_k: (@list (@list Z))) (k: Z)  `(Inhabited (@list Z)) (PreH1 : (k >= n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_k inhabitant) 0)) /\ ((Znth c (Znth r dist_k inhabitant) 0) <= 1000000000)))) (PreH8 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) (FloydAdjacencyMatrix2Darray.floyd_k_from (g) (n) (k)) X )) (PreH9 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_k )) (PreH10 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_k )),
+  ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_k)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_1 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (j < n_pre)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH3 : (0 <= n_pre)) (PreH4 : (n_pre <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n_pre)) (PreH7 : (0 <= i)) (PreH8 : (i < n_pre)) (PreH9 : (0 <= j)) (PreH10 : (j <= n_pre)) (PreH11 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH12 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j < n)) (PreH2 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH3 : (0 <= n)) (PreH4 : (n <= 10)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= n)) (PreH11 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH12 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH13 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH14 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist_j )
 |--
   “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (i * (10 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> (Znth (k) ((Znth i dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (i * (10 * sizeof(INT)))) k 0 10 (Znth i dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre i 0 10 10 dist_j )
+  &&  ((((dist + (i * (10 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> ((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (i * (10 * sizeof(INT)))) k 0 10 (Znth i dist_j inhabitant) )
+  **  (IntArray2.missing_i dist i 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_2 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n_pre)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH5 : (0 <= n_pre)) (PreH6 : (n_pre <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n_pre)) (PreH9 : (0 <= i)) (PreH10 : (i < n_pre)) (PreH11 : (0 <= j)) (PreH12 : (j <= n_pre)) (PreH13 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH14 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH3 : (j < n)) (PreH4 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH5 : (0 <= n)) (PreH6 : (n <= 10)) (PreH7 : (0 <= k)) (PreH8 : (k < n)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= n)) (PreH13 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH14 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH15 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (k * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> (Znth (j) ((Znth k dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (k * (10 * sizeof(INT)))) j 0 10 (Znth k dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre k 0 10 10 dist_j )
+  &&  ((((dist + (k * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (k * (10 * sizeof(INT)))) j 0 10 (Znth k dist_j inhabitant) )
+  **  (IntArray2.missing_i dist k 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_3 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000) ”
-  &&  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000) ”
+  &&  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (i * (10 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> (Znth (k) ((Znth i dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (i * (10 * sizeof(INT)))) k 0 10 (Znth i dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre i 0 10 10 dist_j )
+  &&  ((((dist + (i * (10 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> ((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (i * (10 * sizeof(INT)))) k 0 10 (Znth i dist_j inhabitant) )
+  **  (IntArray2.missing_i dist i 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_4 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000) ”
-  &&  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000) ”
+  &&  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (k * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> (Znth (j) ((Znth k dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (k * (10 * sizeof(INT)))) j 0 10 (Znth k dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre k 0 10 10 dist_j )
+  &&  ((((dist + (k * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (k * (10 * sizeof(INT)))) j 0 10 (Znth k dist_j inhabitant) )
+  **  (IntArray2.missing_i dist k 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_5 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH2 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n_pre)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH6 : (0 <= n_pre)) (PreH7 : (n_pre <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n_pre)) (PreH10 : (0 <= i)) (PreH11 : (i < n_pre)) (PreH12 : (0 <= j)) (PreH13 : (j <= n_pre)) (PreH14 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH15 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH2 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH4 : (j < n)) (PreH5 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH6 : (0 <= n)) (PreH7 : (n <= 10)) (PreH8 : (0 <= k)) (PreH9 : (k < n)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= n)) (PreH14 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH15 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH16 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000) ”
-  &&  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000) ”
+  &&  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (i * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (i * (10 * sizeof(INT)))) j 0 10 (Znth i dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre i 0 10 10 dist_j )
+  &&  ((((dist + (i * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (i * (10 * sizeof(INT)))) j 0 10 (Znth i dist_j inhabitant) )
+  **  (IntArray2.missing_i dist i 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_6 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0))) ”
-  &&  “ ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000) ”
-  &&  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0))) ”
+  &&  “ (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000) ”
+  &&  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (i * (10 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> (Znth (k) ((Znth i dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (i * (10 * sizeof(INT)))) k 0 10 (Znth i dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre i 0 10 10 dist_j )
+  &&  ((((dist + (i * (10 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> ((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (i * (10 * sizeof(INT)))) k 0 10 (Znth i dist_j inhabitant) )
+  **  (IntArray2.missing_i dist i 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_7 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0))) ”
-  &&  “ ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000) ”
-  &&  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0))) ”
+  &&  “ (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000) ”
+  &&  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (k * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> (Znth (j) ((Znth k dist_j __default__List_Z)) (0)))
-  **  (IntArray.missing_i (dist_pre + (k * (10 * sizeof(INT)))) j 0 10 (Znth k dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre k 0 10 10 dist_j )
+  &&  ((((dist + (k * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)))
+  **  (IntArray.missing_i (dist + (k * (10 * sizeof(INT)))) j 0 10 (Znth k dist_j inhabitant) )
+  **  (IntArray2.missing_i dist k 0 10 10 dist_j )
 .
 
 Definition floyd_adjacency_matrix_partial_solve_wit_8 :=
-forall (X_low_level_spec: (unit -> (state -> Prop))) (g_low_level_spec: G) (n_pre: Z) (dist_pre: Z) (dist_j: (@list (@list Z))) (j: Z) (i: Z) (k: Z) __default__List_Z (PreH1 : (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0)))) (PreH2 : ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000)) (PreH3 : ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n_pre)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre )) (PreH7 : (0 <= n_pre)) (PreH8 : (n_pre <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n_pre)) (PreH11 : (0 <= i)) (PreH12 : (i < n_pre)) (PreH13 : (0 <= j)) (PreH14 : (j <= n_pre)) (PreH15 : forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000)))) (PreH16 : (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
-  (IntArray2.full dist_pre 10 10 dist_j )
+forall (g: G) (X: (unit -> (state -> Prop))) (n: Z) (dist: Z) (dist_j: (@list (@list Z))) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000)) (PreH3 : (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000)) (PreH4 : (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j )) (PreH5 : (j < n)) (PreH6 : (FloydAdjacencyMatrix2Darray.graph_has_size g n )) (PreH7 : (0 <= n)) (PreH8 : (n <= 10)) (PreH9 : (0 <= k)) (PreH10 : (k < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= j)) (PreH14 : (j <= n)) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000)))) (PreH16 : ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X )) (PreH17 : (FloydAdjacencyMatrix2Darray.matrix_shape dist_j )) (PreH18 : (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j )),
+  (IntArray2.full dist 10 10 dist_j )
 |--
-  “ (((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) + (Znth (j) ((Znth k dist_j __default__List_Z)) (0)) ) < (Znth (j) ((Znth i dist_j __default__List_Z)) (0))) ”
-  &&  “ ((Znth (j) ((Znth k dist_j __default__List_Z)) (0)) < 1000000000) ”
-  &&  “ ((Znth (k) ((Znth i dist_j __default__List_Z)) (0)) < 1000000000) ”
+  “ ((((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) + ((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) ) < ((@Znth Z) (j) ((Znth i dist_j inhabitant)) (0))) ”
+  &&  “ (((@Znth Z) (j) ((Znth k dist_j inhabitant)) (0)) < 1000000000) ”
+  &&  “ (((@Znth Z) (k) ((Znth i dist_j inhabitant)) (0)) < 1000000000) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_rows_model dist_j ) ”
-  &&  “ (j < n_pre) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (n_pre <= 10) ”
+  &&  “ (j < n) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 10) ”
   &&  “ (0 <= k) ”
-  &&  “ (k < n_pre) ”
+  &&  “ (k < n) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < n_pre) ”
+  &&  “ (i < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j <= n_pre) ”
-  &&  “ forall (r: Z), forall (c: Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j __default__List_Z) 0)) /\ ((Znth c (Znth r dist_j __default__List_Z) 0) <= 1000000000))) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g_low_level_spec) (n_pre) (k) (i) (j)) X_low_level_spec ) ”
+  &&  “ (j <= n) ”
+  &&  “ forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < 10)) /\ (0 <= c)) /\ (c < 10)) -> ((0 <= (Znth c (Znth r dist_j inhabitant) 0)) /\ ((Znth c (Znth r dist_j inhabitant) 0) <= 1000000000))) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist_j)) (FloydAdjacencyMatrix2Darray.floyd_j_i_k_from (g) (n) (k) (i) (j)) X ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_shape dist_j ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.matrix_values_safe dist_j ) ”
-  &&  ((((dist_pre + (i * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i (dist_pre + (i * (10 * sizeof(INT)))) j 0 10 (Znth i dist_j __default__List_Z) )
-  **  (IntArray2.missing_i dist_pre i 0 10 10 dist_j )
+  &&  ((((dist + (i * (10 * sizeof(INT)))) + (j * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i (dist + (i * (10 * sizeof(INT)))) j 0 10 (Znth i dist_j inhabitant) )
+  **  (IntArray2.missing_i dist i 0 10 10 dist_j )
 .
 
 (* Shallow FunAssertion specs for floyd_adjacency_matrix. *)
@@ -834,14 +834,14 @@ ALL (g: G),
 ALL (dist0: (@list (@list Z))),
 ALL (X: (unit -> (state -> Prop))),
 HoareFun ([i32;  * i32.[10]], void)%ctype
-  (fun '(n_pre, dist_pre) =>
-  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g n_pre ) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist0)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g) (n_pre)) X ) ”
-  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist_pre dist0 )))
-  (fun '(n_pre, dist_pre) (_retval : unit) =>
-  (EX (dist1: (@list (@list Z))),
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist1)) (return (tt)) X ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist1 )))
+  (fun '(n, dist) =>
+  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist0)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g) (n)) X ) ”
+  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist dist0 )))
+  (fun '(n, dist) (_ : unit) =>
+  (EX (dist1: (@list (@list Z))) ,
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist1)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist1 )))
   F.
 
 Definition floyd_adjacency_matrix_high_level_spec : Spec floyd_adjacency_matrix_sig :=
@@ -849,34 +849,34 @@ Definition floyd_adjacency_matrix_high_level_spec : Spec floyd_adjacency_matrix_
 ALL (g: G),
 ALL (dist0: (@list (@list Z))),
 HoareFun ([i32;  * i32.[10]], void)%ctype
-  (fun '(n_pre, dist_pre) =>
-  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g n_pre ) ”
+  (fun '(n, dist) =>
+  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
   &&  “ (FloydAdjacencyMatrix2Darray.floyd_init_matrix g dist0 ) ”
-  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist_pre dist0 )))
-  (fun '(n_pre, dist_pre) (_retval : unit) =>
-  (EX (dist1: (@list (@list Z))),
+  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist dist0 )))
+  (fun '(n, dist) (_ : unit) =>
+  (EX (dist1: (@list (@list Z))) ,
   “ (FloydAdjacencyMatrix2Darray.floyd_shortest_matrix g dist1 ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist1 )))
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist1 )))
   F.
 
 Definition floyd_adjacency_matrix_low_level_spec_entail_high_level_spec :=
-forall (n_pre: Z) (dist_pre: Z) (g_high_level_spec: G) (dist0_high_level_spec: (@list (@list Z))),
-  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g_high_level_spec n_pre ) ”
-  &&  “ (FloydAdjacencyMatrix2Darray.floyd_init_matrix g_high_level_spec dist0_high_level_spec ) ”
-  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g_high_level_spec)) dist_pre dist0_high_level_spec ))
+forall (g: G) (dist0: (@list (@list Z))) (n: Z) (dist: Z) ,
+  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g n ) ”
+  &&  “ (FloydAdjacencyMatrix2Darray.floyd_init_matrix g dist0 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g)) dist dist0 ))
 |--
-EX (g_low_level_spec: G)(dist0_low_level_spec: (@list (@list Z)))(X_low_level_spec: (unit -> (state -> Prop))),
-  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g_low_level_spec n_pre ) ”
-  &&  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist0_low_level_spec)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g_low_level_spec) (n_pre)) X_low_level_spec ) ”
-  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g_low_level_spec)) dist_pre dist0_low_level_spec ))
+EX (g_2: G) (dist0_2: (@list (@list Z))) (X: (unit -> (state -> Prop))) ,
+  (“ (FloydAdjacencyMatrix2Darray.graph_has_size g_2 n ) ”
+  &&  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist0_2)) (FloydAdjacencyMatrix2Darray.floyd_indexed_program (g_2) (n)) X ) ”
+  &&  (GraphMatrixFlat.store_graph 10 (FloydAdjacencyMatrix2Darray.graph_matrix_model (g_2)) dist dist0_2 ))
   **
-  (  (EX (dist1_2: (@list (@list Z))),
-  “ (safeExec (FloydAdjacencyMatrix2Darray.state_model (dist1_2)) (return (tt)) X_low_level_spec ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist1_2 ))
+  (  (EX (dist1_2: (@list (@list Z))) ,
+  “ ((@safeExec state unit) (FloydAdjacencyMatrix2Darray.state_model (dist1_2)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist1_2 ))
   -*
-  (EX (dist1: (@list (@list Z))),
-  “ (FloydAdjacencyMatrix2Darray.floyd_shortest_matrix g_high_level_spec dist1 ) ”
-  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist_pre dist1 )))
+  (EX (dist1: (@list (@list Z))) ,
+  “ (FloydAdjacencyMatrix2Darray.floyd_shortest_matrix g dist1 ) ”
+  &&  (GraphMatrixFlat.store_graph 10 FloydAdjacencyMatrix2Darray.matrix_rows_model dist dist1 )))
 .
 
 Module Type VC_Correct.

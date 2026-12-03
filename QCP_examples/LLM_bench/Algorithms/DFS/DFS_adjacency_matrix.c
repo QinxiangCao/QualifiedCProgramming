@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_lib.Spec */
 #include "safeexec_def.h"
 #include "array2_def.h"
 #include "graph_matrix_def.h"

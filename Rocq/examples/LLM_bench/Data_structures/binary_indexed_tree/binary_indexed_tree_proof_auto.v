@@ -13,9 +13,6 @@ Proof. Admitted.
 Lemma proof_of_add_partial_solve_wit_2 : add_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_add_partial_solve_wit_3_pure : add_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_add_partial_solve_wit_3 : add_partial_solve_wit_3.
 Proof. Admitted.
 
@@ -26,9 +23,6 @@ Lemma proof_of_query_safety_wit_2 : query_safety_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_query_partial_solve_wit_1 : query_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_query_partial_solve_wit_2_pure : query_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_query_partial_solve_wit_2 : query_partial_solve_wit_2.

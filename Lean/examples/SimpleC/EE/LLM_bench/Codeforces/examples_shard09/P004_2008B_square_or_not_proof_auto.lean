@@ -136,25 +136,13 @@ theorem proof_of_solver_safety_wit_43 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_44 := by
   sorry
 
+theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_1 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_2 := by
   sorry
 
 theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_5_2 := by
-  sorry
-
-theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_7_1 := by
-  sorry
-
-theorem proof_of_solver_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_7_2 := by
-  sorry
-
-theorem proof_of_solver_entail_wit_7_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_7_3 := by
-  sorry
-
-theorem proof_of_solver_entail_wit_7_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_7_4 := by
-  sorry
-
-theorem proof_of_solver_entail_wit_7_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_7_5 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_partial_solve_wit_1 := by

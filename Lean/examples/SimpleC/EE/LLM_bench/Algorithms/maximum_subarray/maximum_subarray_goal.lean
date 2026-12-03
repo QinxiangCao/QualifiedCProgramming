@@ -1,7 +1,7 @@
 import SimpleC.SL.LeanPrinterPrelude
 
 import SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib
-open SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib
+
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
@@ -10,162 +10,201 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance maximum_subarray_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def max_return_wit_1 : Prop :=
   (
-forall (a_pre : Int) (b_pre : Int) (PreH1 : (a_pre > b_pre)) ,
+forall (a : Int) (b : Int) ,
+forall (PreH1 : (a > b)) ,
   TT && emp 
 |--
-  “ (a_pre = (max_Z (a_pre) (b_pre))) ”
+  “ (a = (max_Z (a) (b))) ”
   &&  emp
-) \/
+) ∨
 (
-forall (a_pre : Int) (b_pre : Int) (PreH1 : (a_pre > b_pre)) ,
+forall (a : Int) (b : Int) ,
+forall (PreH1 : (a > b)) ,
   TT && emp 
 |--
-  “ (a_pre = (max_Z (a_pre) (b_pre))) ”
+  “ (a = (max_Z (a) (b))) ”
   &&  emp
 )
 
 noncomputable def max_return_wit_1_split_goal_1 : Prop :=
-  forall (a_pre : Int) (b_pre : Int) (PreH1 : (a_pre > b_pre)) ,
-  (a_pre = (max_Z (a_pre) (b_pre)))
+  forall (a : Int) (b : Int) ,
+forall (PreH1 : (a > b)) ,
+  (a = (max_Z (a) (b)))
 
 noncomputable def max_return_wit_2 : Prop :=
   (
-forall (a_pre : Int) (b_pre : Int) (PreH1 : (a_pre <= b_pre)) ,
+forall (a : Int) (b : Int) ,
+forall (PreH1 : (a <= b)) ,
   TT && emp 
 |--
-  “ (b_pre = (max_Z (a_pre) (b_pre))) ”
+  “ (b = (max_Z (a) (b))) ”
   &&  emp
-) \/
+) ∨
 (
-forall (a_pre : Int) (b_pre : Int) (PreH1 : (a_pre <= b_pre)) ,
+forall (a : Int) (b : Int) ,
+forall (PreH1 : (a <= b)) ,
   TT && emp 
 |--
-  “ (b_pre = (max_Z (a_pre) (b_pre))) ”
+  “ (b = (max_Z (a) (b))) ”
   &&  emp
 )
 
 noncomputable def max_return_wit_2_split_goal_1 : Prop :=
-  forall (a_pre : Int) (b_pre : Int) (PreH1 : (a_pre <= b_pre)) ,
-  (b_pre = (max_Z (a_pre) (b_pre)))
+  forall (a : Int) (b : Int) ,
+forall (PreH1 : (a <= b)) ,
+  (b = (max_Z (a) (b)))
 
 noncomputable def max_sub_array_safety_wit_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 100000)) (PreH3 : ((Zlength (l)) = n_pre)) (PreH4 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH5 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (l)) = n)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH5 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full arr n l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def max_sub_array_safety_wit_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre = (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full arr n l)
 |--
   “ False ”
 
 noncomputable def max_sub_array_safety_wit_3 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "cur" ) )) # Int |->_)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full arr_pre n_pre l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full arr n l)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def max_sub_array_safety_wit_4 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "res" ) )) # Int |->_)
-  ** (intArray.full arr_pre n_pre l)
+  ** (intArray.full arr n l)
   ** ((( &( "cur" ) )) # Int |-> ((Znth (0 : Int) l (0 : Int))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def max_sub_array_safety_wit_5 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "i" ) )) # Int |->_)
-  ** (intArray.full arr_pre n_pre l)
+  ** (intArray.full arr n l)
   ** ((( &( "res" ) )) # Int |-> ((Znth (0 : Int) l (0 : Int))))
   ** ((( &( "cur" ) )) # Int |-> ((Znth (0 : Int) l (0 : Int))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def max_sub_array_safety_wit_6 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "cur" ) )) # Int |-> (cur))
   ** ((( &( "res" ) )) # Int |-> (res))
 |--
   “ ((cur + (Znth i l (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cur + (Znth i l (0 : Int)))) ”
-) \/
+) ∨
 (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "cur" ) )) # Int |-> (cur))
   ** ((( &( "res" ) )) # Int |-> (res))
@@ -175,10 +214,11 @@ forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i
 )
 
 noncomputable def max_sub_array_safety_wit_6_split_goal_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "cur" ) )) # Int |-> (cur))
   ** ((( &( "res" ) )) # Int |-> (res))
@@ -186,10 +226,11 @@ noncomputable def max_sub_array_safety_wit_6_split_goal_1 : Prop :=
   “ ((cur + (Znth i l (0 : Int))) <= INT_MAX) ”
 
 noncomputable def max_sub_array_safety_wit_6_split_goal_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "cur" ) )) # Int |-> (cur))
   ** ((( &( "res" ) )) # Int |-> (res))
@@ -197,10 +238,11 @@ noncomputable def max_sub_array_safety_wit_6_split_goal_2 : Prop :=
   “ ((INT_MIN) <= (cur + (Znth i l (0 : Int)))) ”
 
 noncomputable def max_sub_array_safety_wit_7 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
-  ** ((( &( "arr" ) )) # Ptr |-> (arr_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "cur" ) )) # Int |-> (retval))
   ** ((( &( "res" ) )) # Int |-> (retval_2))
@@ -210,26 +252,28 @@ noncomputable def max_sub_array_safety_wit_7 : Prop :=
 
 noncomputable def max_sub_array_entail_wit_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
   “ (1 <= 1) ” &&
-  “ (1 <= n_pre) ” &&
+  “ (1 <= n) ” &&
   “ ((-10000) <= (Znth (0 : Int) l (0 : Int))) ” &&
   “ ((Znth (0 : Int) l (0 : Int)) <= 1000000000) ” &&
   “ ((-10000) <= (Znth (0 : Int) l (0 : Int))) ” &&
   “ ((Znth (0 : Int) l (0 : Int)) <= 1000000000) ” &&
   “ (MaxSuffixSumPrefix l 1 (Znth (0 : Int) l (0 : Int))) ” &&
   “ (MaxSubarraySumPrefix l 1 (Znth (0 : Int) l (0 : Int))) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (intArray.full arr_pre n_pre l)
-) \/
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (intArray.full arr n l)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   TT && emp 
 |--
   “ (MaxSubarraySumPrefix l 1 (Znth (0 : Int) l (0 : Int))) ” &&
@@ -242,51 +286,59 @@ forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (
 )
 
 noncomputable def max_sub_array_entail_wit_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (MaxSubarraySumPrefix l 1 (Znth (0 : Int) l (0 : Int)))
 
 noncomputable def max_sub_array_entail_wit_1_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (MaxSuffixSumPrefix l 1 (Znth (0 : Int) l (0 : Int)))
 
 noncomputable def max_sub_array_entail_wit_1_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((Znth (0 : Int) l (0 : Int)) <= 1000000000)
 
 noncomputable def max_sub_array_entail_wit_1_split_goal_4 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((-10000) <= (Znth (0 : Int) l (0 : Int)))
 
 noncomputable def max_sub_array_entail_wit_1_split_goal_5 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((Znth (0 : Int) l (0 : Int)) <= 1000000000)
 
 noncomputable def max_sub_array_entail_wit_1_split_goal_6 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((-10000) <= (Znth (0 : Int) l (0 : Int)))
 
 noncomputable def max_sub_array_entail_wit_2 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
   “ (1 <= (i + 1)) ” &&
-  “ ((i + 1) <= n_pre) ” &&
+  “ ((i + 1) <= n) ” &&
   “ ((-10000) <= retval) ” &&
   “ (retval <= 1000000000) ” &&
   “ ((-10000) <= retval_2) ” &&
   “ (retval_2 <= 1000000000) ” &&
   “ (MaxSuffixSumPrefix l (i + 1) retval) ” &&
   “ (MaxSubarraySumPrefix l (i + 1) retval_2) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (intArray.full arr_pre n_pre l)
-) \/
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (intArray.full arr n l)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   TT && emp 
 |--
   “ (MaxSubarraySumPrefix l (i + 1) retval_2) ” &&
@@ -299,157 +351,172 @@ forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval 
 )
 
 noncomputable def max_sub_array_entail_wit_2_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (MaxSubarraySumPrefix l (i + 1) retval_2)
 
 noncomputable def max_sub_array_entail_wit_2_split_goal_2 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (MaxSuffixSumPrefix l (i + 1) retval)
 
 noncomputable def max_sub_array_entail_wit_2_split_goal_3 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (retval_2 <= 1000000000)
 
 noncomputable def max_sub_array_entail_wit_2_split_goal_4 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((-10000) <= retval_2)
 
 noncomputable def max_sub_array_entail_wit_2_split_goal_5 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (retval <= 1000000000)
 
 noncomputable def max_sub_array_entail_wit_2_split_goal_6 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (retval_2 : Int) (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n_pre)) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 100000)) (PreH6 : ((Zlength (l)) = n_pre)) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((-10000) <= retval)
 
 noncomputable def max_sub_array_return_wit_1 : Prop :=
   (
-forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (MaxSubarraySumPrefix l n_pre res) ”
-  &&  (intArray.full arr_pre n_pre l)
-) \/
+  “ (MaxSubarraySumPrefix l n res) ”
+  &&  (intArray.full arr n l)
+) ∨
 (
-forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
+forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   TT && emp 
 |--
-  “ (MaxSubarraySumPrefix l n_pre res) ”
+  “ (MaxSubarraySumPrefix l n res) ”
   &&  emp
 )
 
 noncomputable def max_sub_array_return_wit_1_split_goal_1 : Prop :=
-  forall (l : (List Int)) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (MaxSubarraySumPrefix l n_pre res)
+  forall (l : (List Int)) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (MaxSubarraySumPrefix l n res)
 
 noncomputable def max_sub_array_partial_solve_wit_1 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (n_pre ≠ (0 : Int)) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (((arr_pre + ((0 : Int) * sizeof(INT)))) # Int |-> ((Znth (0 : Int) l (0 : Int))))
-  ** (intArray.missing_i arr_pre (0 : Int) (0 : Int) n_pre l)
+  “ (n ≠ (0 : Int)) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (((arr + ((0 : Int) * sizeof(INT)))) # Int |-> ((Znth (0 : Int) l (0 : Int))))
+  ** (intArray.missing_i arr (0 : Int) (0 : Int) n l)
 
 noncomputable def max_sub_array_partial_solve_wit_2 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (PreH1 : (n_pre ≠ (0 : Int))) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) ,
+forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (n_pre ≠ (0 : Int)) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (((arr_pre + ((0 : Int) * sizeof(INT)))) # Int |-> ((Znth (0 : Int) l (0 : Int))))
-  ** (intArray.missing_i arr_pre (0 : Int) (0 : Int) n_pre l)
+  “ (n ≠ (0 : Int)) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (((arr + ((0 : Int) * sizeof(INT)))) # Int |-> ((Znth (0 : Int) l (0 : Int))))
+  ** (intArray.missing_i arr (0 : Int) (0 : Int) n l)
 
 noncomputable def max_sub_array_partial_solve_wit_3 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
   “ (1 <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((-10000) <= cur) ” &&
   “ (cur <= 1000000000) ” &&
   “ ((-10000) <= res) ” &&
   “ (res <= 1000000000) ” &&
   “ (MaxSuffixSumPrefix l i cur) ” &&
   “ (MaxSubarraySumPrefix l i res) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (((arr_pre + (i * sizeof(INT)))) # Int |-> ((Znth i l (0 : Int))))
-  ** (intArray.missing_i arr_pre i (0 : Int) n_pre l)
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (((arr + (i * sizeof(INT)))) # Int |-> ((Znth i l (0 : Int))))
+  ** (intArray.missing_i arr i (0 : Int) n l)
 
 noncomputable def max_sub_array_partial_solve_wit_4 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
   “ (1 <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((-10000) <= cur) ” &&
   “ (cur <= 1000000000) ” &&
   “ ((-10000) <= res) ” &&
   “ (res <= 1000000000) ” &&
   “ (MaxSuffixSumPrefix l i cur) ” &&
   “ (MaxSubarraySumPrefix l i res) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (((arr_pre + (i * sizeof(INT)))) # Int |-> ((Znth i l (0 : Int))))
-  ** (intArray.missing_i arr_pre i (0 : Int) n_pre l)
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (((arr + (i * sizeof(INT)))) # Int |-> ((Znth i l (0 : Int))))
+  ** (intArray.missing_i arr i (0 : Int) n l)
 
 noncomputable def max_sub_array_partial_solve_wit_5 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 100000)) (PreH4 : ((Zlength (l)) = n_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= n_pre)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((-10000) <= cur)) (PreH8 : (cur <= 1000000000)) (PreH9 : ((-10000) <= res)) (PreH10 : (res <= 1000000000)) (PreH11 : (MaxSuffixSumPrefix l i cur)) (PreH12 : (MaxSubarraySumPrefix l i res)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
   “ (1 <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((-10000) <= cur) ” &&
   “ (cur <= 1000000000) ” &&
   “ ((-10000) <= res) ” &&
   “ (res <= 1000000000) ” &&
   “ (MaxSuffixSumPrefix l i cur) ” &&
   “ (MaxSubarraySumPrefix l i res) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (intArray.full arr_pre n_pre l)
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (intArray.full arr n l)
 
 noncomputable def max_sub_array_partial_solve_wit_6 : Prop :=
-  forall (l : (List Int)) (arr_pre : Int) (n_pre : Int) (res : Int) (cur : Int) (i : Int) (retval : Int) (PreH1 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH2 : (i < n_pre)) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : ((Zlength (l)) = n_pre)) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : ((-10000) <= cur)) (PreH9 : (cur <= 1000000000)) (PreH10 : ((-10000) <= res)) (PreH11 : (res <= 1000000000)) (PreH12 : (MaxSuffixSumPrefix l i cur)) (PreH13 : (MaxSubarraySumPrefix l i res)) (PreH14 : (Forall ((LE.le (α := Int)) ((-10000))) l)) (PreH15 : (Forall ((GE.ge (α := Int)) (10000)) l)) ,
-  (intArray.full arr_pre n_pre l)
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) ,
+forall (PreH1 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((-10000) <= cur)) (PreH9 : (cur <= 1000000000)) (PreH10 : ((-10000) <= res)) (PreH11 : (res <= 1000000000)) (PreH12 : (MaxSuffixSumPrefix l i cur)) (PreH13 : (MaxSubarraySumPrefix l i res)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
 |--
   “ (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int)))))) ” &&
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= 100000) ” &&
-  “ ((Zlength (l)) = n_pre) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= 100000) ” &&
+  “ (((@Zlength Int) (l)) = n) ” &&
   “ (1 <= i) ” &&
-  “ (i <= n_pre) ” &&
+  “ (i <= n) ” &&
   “ ((-10000) <= cur) ” &&
   “ (cur <= 1000000000) ” &&
   “ ((-10000) <= res) ” &&
   “ (res <= 1000000000) ” &&
   “ (MaxSuffixSumPrefix l i cur) ” &&
   “ (MaxSubarraySumPrefix l i res) ” &&
-  “ (Forall ((LE.le (α := Int)) ((-10000))) l) ” &&
-  “ (Forall ((GE.ge (α := Int)) (10000)) l) ”
-  &&  (intArray.full arr_pre n_pre l)
+  “ ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l) ” &&
+  “ ((@Forall Int) ((GE.ge (α := Int)) (10000)) l) ”
+  &&  (intArray.full arr n l)
 
 
 structure VC_Correct : Type where

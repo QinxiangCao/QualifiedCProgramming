@@ -15,7 +15,7 @@ Definition bounded_power_of_two_return_wit_1 :=
 (
   TT && emp 
 |--
-  EX (t: Z),
+  EX (t: Z) ,
   “ (0 < t) ”
   &&  “ (t < 10) ”
   &&  “ (32 = (Z.shiftl 1 (t + 2 ))) ”
@@ -24,7 +24,7 @@ Definition bounded_power_of_two_return_wit_1 :=
 (
   TT && emp 
 |--
-  EX (t: Z),
+  EX (t: Z) ,
   “ (0 < t) ”
   &&  “ (t < 10) ”
   &&  “ (32 = (Z.shiftl 1 (t + 2 ))) ”
@@ -34,7 +34,7 @@ Definition bounded_power_of_two_return_wit_1 :=
 (*----- Function given_of_marked_call -----*)
 
 Definition given_of_marked_call_entail_wit_1 :=
-forall (retval: Z) (t: Z) (PreH1 : (0 < t)) (PreH2 : (t < 10)) (PreH3 : (retval = (Z.shiftl 1 (t + 2 )))),
+forall (t: Z) (retval: Z)  (PreH1 : (0 < t)) (PreH2 : (t < 10)) (PreH3 : (retval = (Z.shiftl 1 (t + 2 )))),
   ((( &( "x" ) )) # Int  |-> retval)
 |--
   “ ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 (t + 2 ))) ”
@@ -45,47 +45,27 @@ forall (retval: Z) (t: Z) (PreH1 : (0 < t)) (PreH2 : (t < 10)) (PreH3 : (retval 
 .
 
 Definition given_of_marked_call_entail_wit_2 :=
-(
-forall (retval: Z) (t: Z) (PreH1 : ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 (t + 2 )))) (PreH2 : (0 < t)) (PreH3 : (t < 10)) (PreH4 : (retval = (Z.shiftl 1 (t + 2 )))),
-  ((( &( "x" ) )) # Int  |-> (Z.shiftl 1 (t + 2 )))
+forall (t: Z) (retval: Z)  (PreH1 : ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 (t + 2 )))) (PreH2 : (0 < t)) (PreH3 : (t < 10)) (PreH4 : (retval = (Z.shiftl 1 (t + 2 )))),
+  TT && emp 
 |--
-  EX (u: Z),
-  “ ((Z.shiftl 1 u) = (Z.shiftl 1 u)) ”
+  EX (u: Z) ,
+  “ ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 u)) ”
   &&  “ (u >= 2) ”
   &&  “ (0 < t) ”
   &&  “ (t < 10) ”
   &&  “ (retval = (Z.shiftl 1 (t + 2 ))) ”
-  &&  ((( &( "x" ) )) # Int  |-> (Z.shiftl 1 u))
-) \/
-(
-forall (retval: Z) (t: Z) (PreH1 : (0 < t)) (PreH2 : (t < 10)) (PreH3 : (retval = (Z.shiftl 1 (t + 2 )))),
-  TT && emp 
-|--
-  EX (u: Z),
-  “ ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 u)) ”
-  &&  “ (u >= 2) ”
   &&  emp
-).
+.
 
 Definition given_of_marked_call_return_wit_1 :=
-(
-forall (retval: Z) (t: Z) (u_2: Z) (PreH1 : ((Z.shiftl 1 u_2) = (Z.shiftl 1 u_2))) (PreH2 : (u_2 >= 2)) (PreH3 : (0 < t)) (PreH4 : (t < 10)) (PreH5 : (retval = (Z.shiftl 1 (t + 2 )))),
+forall (t: Z) (retval: Z) (u: Z)  (PreH1 : ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 u))) (PreH2 : (u >= 2)) (PreH3 : (0 < t)) (PreH4 : (t < 10)) (PreH5 : (retval = (Z.shiftl 1 (t + 2 )))),
   TT && emp 
 |--
-  EX (u: Z),
-  “ ((Z.shiftl 1 u_2) = (Z.shiftl 1 u)) ”
-  &&  “ (u >= 2) ”
+  EX (u_2: Z) ,
+  “ ((Z.shiftl 1 (t + 2 )) = (Z.shiftl 1 u_2)) ”
+  &&  “ (u_2 >= 2) ”
   &&  emp
-) \/
-(
-forall (retval: Z) (t: Z) (u_2: Z) (PreH1 : (u_2 >= 2)) (PreH2 : (0 < t)) (PreH3 : (t < 10)) (PreH4 : (retval = (Z.shiftl 1 (t + 2 )))),
-  TT && emp 
-|--
-  EX (u: Z),
-  “ ((Z.shiftl 1 u_2) = (Z.shiftl 1 u)) ”
-  &&  “ (u >= 2) ”
-  &&  emp
-).
+.
 
 Definition given_of_marked_call_partial_solve_wit_1 :=
   TT && emp 
@@ -97,7 +77,7 @@ Definition given_of_marked_call_partial_solve_wit_1 :=
 
 Definition given_from_of_two_marked_calls_safety_wit_1 :=
 (
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   ((( &( "second" ) )) # Int  |-> (Z.shiftl 1 (second_t + 2 )))
   **  ((( &( "first" ) )) # Int  |-> (Z.shiftl 1 (first_t + 2 )))
 |--
@@ -105,7 +85,7 @@ forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 
   &&  “ ((INT_MIN) <= ((Z.shiftl 1 (first_t + 2 )) + (Z.shiftl 1 (second_t + 2 )) )) ”
 ) \/
 (
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   ((( &( "second" ) )) # Int  |-> (Z.shiftl 1 (second_t + 2 )))
   **  ((( &( "first" ) )) # Int  |-> (Z.shiftl 1 (first_t + 2 )))
 |--
@@ -114,7 +94,7 @@ forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 
 ).
 
 Definition given_from_of_two_marked_calls_safety_wit_1_split_goal_1 :=
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   ((( &( "second" ) )) # Int  |-> (Z.shiftl 1 (second_t + 2 )))
   **  ((( &( "first" ) )) # Int  |-> (Z.shiftl 1 (first_t + 2 )))
 |--
@@ -122,7 +102,7 @@ forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 
 .
 
 Definition given_from_of_two_marked_calls_safety_wit_1_split_goal_2 :=
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   ((( &( "second" ) )) # Int  |-> (Z.shiftl 1 (second_t + 2 )))
   **  ((( &( "first" ) )) # Int  |-> (Z.shiftl 1 (first_t + 2 )))
 |--
@@ -130,7 +110,7 @@ forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 
 .
 
 Definition given_from_of_two_marked_calls_entail_wit_1 :=
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : (0 < second_t)) (PreH2 : (second_t < 10)) (PreH3 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH4 : (0 < first_t)) (PreH5 : (first_t < 10)) (PreH6 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 < second_t)) (PreH2 : (second_t < 10)) (PreH3 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH4 : (0 < first_t)) (PreH5 : (first_t < 10)) (PreH6 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   ((( &( "first" ) )) # Int  |-> retval)
 |--
   “ ((Z.shiftl 1 (first_t + 2 )) = (Z.shiftl 1 (first_t + 2 ))) ”
@@ -144,7 +124,7 @@ forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : (0 < second
 .
 
 Definition given_from_of_two_marked_calls_entail_wit_2 :=
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 1 (first_t + 2 )) = (Z.shiftl 1 (first_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Z.shiftl 1 (first_t + 2 )) = (Z.shiftl 1 (first_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   ((( &( "second" ) )) # Int  |-> retval_2)
 |--
   “ ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 ))) ”
@@ -158,7 +138,7 @@ forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 
 .
 
 Definition given_from_of_two_marked_calls_return_wit_1 :=
-forall (retval: Z) (first_t: Z) (retval_2: Z) (second_t: Z) (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (second_t: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Z.shiftl 1 (second_t + 2 )) = (Z.shiftl 1 (second_t + 2 )))) (PreH2 : (0 < second_t)) (PreH3 : (second_t < 10)) (PreH4 : (retval_2 = (Z.shiftl 1 (second_t + 2 )))) (PreH5 : (0 < first_t)) (PreH6 : (first_t < 10)) (PreH7 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   TT && emp 
 |--
   TT && emp 
@@ -171,7 +151,7 @@ Definition given_from_of_two_marked_calls_partial_solve_wit_1 :=
 .
 
 Definition given_from_of_two_marked_calls_partial_solve_wit_2 :=
-forall (retval: Z) (first_t: Z) (PreH1 : (0 < first_t)) (PreH2 : (first_t < 10)) (PreH3 : (retval = (Z.shiftl 1 (first_t + 2 )))),
+forall (first_t: Z) (retval: Z)  (PreH1 : (0 < first_t)) (PreH2 : (first_t < 10)) (PreH3 : (retval = (Z.shiftl 1 (first_t + 2 )))),
   TT && emp 
 |--
   “ (0 < first_t) ”

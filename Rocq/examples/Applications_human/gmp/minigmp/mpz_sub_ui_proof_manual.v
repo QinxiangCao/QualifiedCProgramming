@@ -25,8 +25,8 @@ Lemma proof_of_mpz_sub_ui_return_wit_1 : mpz_sub_ui_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   intros.
-  replace (-(b0_r_eq_a - za_r_eq_a)) with
-    (za_r_eq_a - b0_r_eq_a) by lia.
+  replace (-(b0 - za)) with
+    (za - b0) by lia.
   rewrite PreH2.
   cancel.
 Qed.

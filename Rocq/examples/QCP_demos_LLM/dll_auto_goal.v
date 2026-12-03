@@ -8,244 +8,207 @@ From SimpleC.EE.QCP_demos_LLM Require Import dll_shape_strategy_proof.
 (*----- Function dll_copy -----*)
 
 Definition dll_copy_safety_wit_1 :=
-forall (x_pre: Z),
+forall (x: Z) ,
   ((( &( "t" ) )) # Ptr  |->_)
   **  ((( &( "p" ) )) # Ptr  |->_)
   **  ((( &( "y" ) )) # Ptr  |->_)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  (dlistrep_shape x_pre 0 )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (dlistrep_shape x 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition dll_copy_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre = 0)),
+forall (x: Z)  (PreH1 : (x = 0)),
   ((( &( "t" ) )) # Ptr  |->_)
   **  ((( &( "p" ) )) # Ptr  |->_)
   **  ((( &( "y" ) )) # Ptr  |->_)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  (dlistrep_shape x_pre 0 )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (dlistrep_shape x 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition dll_copy_entail_wit_1 :=
-forall (x_pre: Z) (x: Z) (y: Z) (retval_prev: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_prev = 0)) (PreH4 : (x_pre <> 0)),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
+forall (x: Z) (x_2: Z) (y: Z) (retval: Z) (retval_next: Z) (retval_prev: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_prev = 0)) (PreH4 : (x <> 0)),
+  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> retval_prev)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
 |--
-  EX (t_prev: Z) (p_prev: Z) (v: Z) (t_next: Z),
+  EX (p_prev: Z)  (v: Z)  (t_next: Z)  (t_prev: Z) ,
   “ (retval <> 0) ”
   &&  “ (t_next = 0) ”
   &&  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev y )
+  **  (dllseg_shape x 0 p_prev y )
   **  (dlistrep_shape y p_prev )
   **  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
   **  (dllseg_shape retval 0 t_prev retval )
 .
 
 Definition dll_copy_entail_wit_2 :=
-forall (x_pre: Z) (y: Z) (t_prev_2: Z) (p_prev_2: Z) (p: Z) (v_2: Z) (t_next_2: Z) (t: Z) (x: Z) (y_2: Z) (retval_prev: Z) (retval_next: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_prev = 0)) (PreH4 : (t <> 0)) (PreH5 : (t_next_2 = 0)) (PreH6 : (p <> 0)),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
+forall (x: Z) (p_prev: Z) (v: Z) (t: Z) (t_next: Z) (p: Z) (t_prev: Z) (y: Z) (x_2: Z) (y_2: Z) (retval: Z) (retval_next: Z) (retval_prev: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (retval_prev = 0)) (PreH4 : (t <> 0)) (PreH5 : (t_next = 0)) (PreH6 : (p <> 0)),
+  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
   **  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  (dlistrep_shape y_2 p )
-  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev_2)
+  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> retval)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  (dllseg_shape x_pre 0 p_prev_2 p )
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
-  **  (dllseg_shape y 0 t_prev_2 t )
+  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  (dllseg_shape x 0 p_prev p )
+  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape y 0 t_prev t )
 |--
-  EX (t_prev: Z) (p_prev: Z) (v: Z) (t_next: Z),
+  EX (p_prev_2: Z)  (v_2: Z)  (t_next_2: Z)  (t_prev_2: Z) ,
   “ (retval <> 0) ”
-  &&  “ (t_next = 0) ”
-  &&  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev y_2 )
-  **  (dlistrep_shape y_2 p_prev )
-  **  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape y 0 t_prev retval )
+  &&  “ (t_next_2 = 0) ”
+  &&  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  (dllseg_shape x 0 p_prev_2 y_2 )
+  **  (dlistrep_shape y_2 p_prev_2 )
+  **  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
+  **  (dllseg_shape y 0 t_prev_2 retval )
 .
 
 Definition dll_copy_return_wit_1 :=
-forall (x_pre: Z) (y: Z) (t_prev: Z) (p_prev: Z) (p: Z) (v: Z) (t_next: Z) (t: Z) (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p = 0)),
+forall (x: Z) (p_prev: Z) (v: Z) (t: Z) (t_next: Z) (p: Z) (t_prev: Z) (y: Z)  (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p = 0)),
   ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev p )
+  **  (dllseg_shape x 0 p_prev p )
   **  (dlistrep_shape p p_prev )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
   **  (dllseg_shape y 0 t_prev t )
 |--
   (dlistrep_shape y 0 )
-  **  (dlistrep_shape x_pre 0 )
+  **  (dlistrep_shape x 0 )
 .
 
 Definition dll_copy_return_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre = 0)),
-  (dlistrep_shape x_pre 0 )
+forall (x: Z)  (PreH1 : (x = 0)),
+  (dlistrep_shape x 0 )
 |--
   (dlistrep_shape 0 0 )
-  **  (dlistrep_shape x_pre 0 )
+  **  (dlistrep_shape x 0 )
 .
 
 Definition dll_copy_partial_solve_wit_1 :=
-forall (x_pre: Z) (PreH1 : (x_pre <> 0)),
-  (dlistrep_shape x_pre 0 )
+forall (x: Z)  (PreH1 : (x <> 0)),
+  (dlistrep_shape x 0 )
 |--
-  EX (x: Z) (y: Z),
-  “ (x_pre <> 0) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  EX (x_2: Z)  (y: Z) ,
+  “ (x <> 0) ”
+  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
 .
 
-Definition dll_copy_partial_solve_wit_2_pure :=
-forall (x_pre: Z) (x: Z) (y: Z) (PreH1 : (x_pre <> 0)),
-  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((( &( "t" ) )) # Ptr  |->_)
-  **  ((( &( "p" ) )) # Ptr  |->_)
-  **  ((( &( "y" ) )) # Ptr  |->_)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+Definition dll_copy_partial_solve_wit_2 :=
+forall (x: Z) (x_2: Z) (y: Z)  (PreH1 : (x <> 0)),
+  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
 |--
-  “ (x = x) ”
+  “ (x_2 = x_2) ”
+  &&  “ (x <> 0) ”
+  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
 .
-
-Definition dll_copy_partial_solve_wit_2_aux :=
-forall (x_pre: Z) (x: Z) (y: Z) (PreH1 : (x_pre <> 0)),
-  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-|--
-  “ (x = x) ”
-  &&  “ (x_pre <> 0) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-.
-
-Definition dll_copy_partial_solve_wit_2 := dll_copy_partial_solve_wit_2_pure -> dll_copy_partial_solve_wit_2_aux.
 
 Definition dll_copy_partial_solve_wit_3 :=
-forall (x_pre: Z) (y: Z) (t_prev: Z) (p_prev: Z) (p: Z) (v: Z) (t_next: Z) (t: Z) (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p <> 0)),
+forall (x: Z) (p_prev: Z) (v: Z) (t: Z) (t_next: Z) (p: Z) (t_prev: Z) (y: Z)  (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p <> 0)),
   ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev p )
+  **  (dllseg_shape x 0 p_prev p )
   **  (dlistrep_shape p p_prev )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
   **  (dllseg_shape y 0 t_prev t )
 |--
-  EX (x: Z) (y_2: Z),
+  EX (x_2: Z)  (y_2: Z) ,
   “ (t <> 0) ”
   &&  “ (t_next = 0) ”
   &&  “ (p <> 0) ”
-  &&  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+  &&  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  (dlistrep_shape y_2 p )
   **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev p )
+  **  (dllseg_shape x 0 p_prev p )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
   **  (dllseg_shape y 0 t_prev t )
 .
 
-Definition dll_copy_partial_solve_wit_4_pure :=
-forall (x_pre: Z) (y: Z) (t_prev: Z) (p_prev: Z) (p: Z) (v: Z) (t_next: Z) (t: Z) (x: Z) (y_2: Z) (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p <> 0)),
-  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y_2 p )
-  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
-  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "t" ) )) # Ptr  |-> t)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (dllseg_shape x_pre 0 p_prev p )
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  ((( &( "y" ) )) # Ptr  |-> y)
-  **  (dllseg_shape y 0 t_prev t )
-|--
-  “ (x = x) ”
-.
-
-Definition dll_copy_partial_solve_wit_4_aux :=
-forall (x_pre: Z) (y: Z) (t_prev: Z) (p_prev: Z) (p: Z) (v: Z) (t_next: Z) (t: Z) (x: Z) (y_2: Z) (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p <> 0)),
-  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+Definition dll_copy_partial_solve_wit_4 :=
+forall (x: Z) (p_prev: Z) (v: Z) (t: Z) (t_next: Z) (p: Z) (t_prev: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (t <> 0)) (PreH2 : (t_next = 0)) (PreH3 : (p <> 0)),
+  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  (dlistrep_shape y_2 p )
   **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev p )
+  **  (dllseg_shape x 0 p_prev p )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
   **  (dllseg_shape y 0 t_prev t )
 |--
-  “ (x = x) ”
+  “ (x_2 = x_2) ”
   &&  “ (t <> 0) ”
   &&  “ (t_next = 0) ”
   &&  “ (p <> 0) ”
-  &&  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+  &&  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  (dlistrep_shape y_2 p )
   **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  (dllseg_shape x_pre 0 p_prev p )
+  **  (dllseg_shape x 0 p_prev p )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
   **  (dllseg_shape y 0 t_prev t )
 .
-
-Definition dll_copy_partial_solve_wit_4 := dll_copy_partial_solve_wit_4_pure -> dll_copy_partial_solve_wit_4_aux.
 
 (*----- Function dll_free -----*)
 
 Definition dll_free_entail_wit_1 :=
-forall (x_pre: Z),
-  (dlistrep_shape x_pre 0 )
+forall (x: Z) ,
+  (dlistrep_shape x 0 )
 |--
-  EX (prev: Z),
-  (dlistrep_shape x_pre prev )
+  EX (prev: Z) ,
+  (dlistrep_shape x prev )
 .
 
 Definition dll_free_entail_wit_2 :=
-forall (x: Z) (y: Z) (PreH1 : (x <> 0)),
+forall (x: Z) (y: Z)  (PreH1 : (x <> 0)),
   (dlistrep_shape y x )
   **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
-  EX (prev: Z),
+  EX (prev: Z) ,
   ((( &( "y" ) )) # Ptr  |->_)
   **  (dlistrep_shape y prev )
 .
 
 Definition dll_free_return_wit_1 :=
-forall (x: Z) (prev: Z) (PreH1 : (x = 0)),
+forall (prev: Z) (x: Z)  (PreH1 : (x = 0)),
   (dlistrep_shape x prev )
 |--
   TT && emp 
 .
 
 Definition dll_free_partial_solve_wit_1 :=
-forall (x: Z) (prev: Z) (PreH1 : (x <> 0)),
+forall (prev: Z) (x: Z)  (PreH1 : (x <> 0)),
   (dlistrep_shape x prev )
 |--
-  EX (x_2: Z) (y: Z),
+  EX (x_2: Z)  (y: Z) ,
   “ (x <> 0) ”
   &&  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape y x )
@@ -254,7 +217,7 @@ forall (x: Z) (prev: Z) (PreH1 : (x <> 0)),
 .
 
 Definition dll_free_partial_solve_wit_2 :=
-forall (x: Z) (prev: Z) (x_2: Z) (y: Z) (PreH1 : (x <> 0)),
+forall (prev: Z) (x: Z) (x_2: Z) (y: Z)  (PreH1 : (x <> 0)),
   ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape y x )
   **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> prev)
@@ -270,29 +233,29 @@ forall (x: Z) (prev: Z) (x_2: Z) (y: Z) (PreH1 : (x <> 0)),
 (*----- Function reverse -----*)
 
 Definition reverse_safety_wit_1 :=
-forall (p_pre: Z),
+forall (p: Z) ,
   ((( &( "v" ) )) # Ptr  |->_)
   **  ((( &( "t" ) )) # Ptr  |->_)
   **  ((( &( "w" ) )) # Ptr  |->_)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  (dlistrep_shape p_pre 0 )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (dlistrep_shape p 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition reverse_entail_wit_1 :=
-forall (p_pre: Z),
-  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  (dlistrep_shape p_pre 0 )
+forall (p: Z) ,
+  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (dlistrep_shape p 0 )
 |--
   ((( &( "p" ) )) # Ptr  |->_)
-  **  (dlistrep_shape 0 p_pre )
-  **  (dlistrep_shape p_pre 0 )
+  **  (dlistrep_shape 0 p )
+  **  (dlistrep_shape p 0 )
 .
 
 Definition reverse_entail_wit_2 :=
-forall (w: Z) (v: Z) (x: Z) (y: Z) (PreH1 : (v <> 0)),
+forall (v: Z) (w: Z) (x: Z) (y: Z)  (PreH1 : (v <> 0)),
   ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> w)
   **  (dlistrep_shape y v )
   **  ((&((v)  # "list" ->ₛ "prev")) # Ptr  |-> y)
@@ -306,7 +269,7 @@ forall (w: Z) (v: Z) (x: Z) (y: Z) (PreH1 : (v <> 0)),
 .
 
 Definition reverse_return_wit_1 :=
-forall (w: Z) (v: Z) (PreH1 : (v = 0)),
+forall (v: Z) (w: Z)  (PreH1 : (v = 0)),
   (dlistrep_shape w v )
   **  (dlistrep_shape v w )
 |--
@@ -314,11 +277,11 @@ forall (w: Z) (v: Z) (PreH1 : (v = 0)),
 .
 
 Definition reverse_partial_solve_wit_1 :=
-forall (w: Z) (v: Z) (PreH1 : (v <> 0)),
+forall (v: Z) (w: Z)  (PreH1 : (v <> 0)),
   (dlistrep_shape w v )
   **  (dlistrep_shape v w )
 |--
-  EX (x: Z) (y: Z),
+  EX (x: Z)  (y: Z) ,
   “ (v <> 0) ”
   &&  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape y v )
@@ -330,252 +293,252 @@ forall (w: Z) (v: Z) (PreH1 : (v <> 0)),
 (*----- Function append -----*)
 
 Definition append_safety_wit_1 :=
-forall (x_pre: Z) (y_pre: Z),
+forall (x: Z) (y: Z) ,
   ((( &( "u" ) )) # Ptr  |->_)
   **  ((( &( "t" ) )) # Ptr  |->_)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
-  **  (dlistrep_shape x_pre 0 )
-  **  (dlistrep_shape y_pre 0 )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition append_entail_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (x: Z) (y: Z) (PreH1 : (x_pre <> 0)),
-  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y_pre 0 )
+forall (x: Z) (y: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x <> 0)),
+  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  (dlistrep_shape y_2 x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y 0 )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y = t_next) ”
-  &&  “ (x_pre <> 0) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev x_pre )
+  EX (v: Z)  (t_next: Z)  (t_prev: Z) ,
+  “ (y_2 = t_next) ”
+  &&  “ (x <> 0) ”
+  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape y_2 x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev x )
 .
 
 Definition append_entail_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (t_prev_2: Z) (t_next_2: Z) (u: Z) (v_2: Z) (t: Z) (x: Z) (y: Z) (PreH1 : (u = t_next_2)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)),
-  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (dlistrep_shape y u )
+forall (x: Z) (y: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z) (x_2: Z) (y_2: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)),
+  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  (dlistrep_shape y_2 u )
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
-  **  (dlistrep_shape y_pre 0 )
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
-  **  (dllseg_shape x_pre 0 t_prev_2 t )
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  (dlistrep_shape y 0 )
+  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y = t_next) ”
+  EX (v_2: Z)  (t_next_2: Z)  (t_prev_2: Z) ,
+  “ (y_2 = t_next_2) ”
   &&  “ (u <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape y u )
-  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev u )
+  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape y_2 u )
+  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
+  **  (dllseg_shape x 0 t_prev_2 u )
 .
 
 Definition append_return_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (v: Z) (t: Z) (x: Z) (y: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (y_pre <> 0)),
-  ((&((y_pre)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  (dlistrep_shape y y_pre )
-  **  ((&((y_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((y_pre)  # "list" ->ₛ "data")) # Int  |-> x)
+forall (x: Z) (y: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z) (x_2: Z) (y_2: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (y <> 0)),
+  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
+  **  (dlistrep_shape y_2 y )
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_pre)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition append_return_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (v: Z) (t: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (y_pre = 0)),
+forall (x: Z) (y: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (y = 0)),
   ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_pre)
-  **  (dlistrep_shape y_pre 0 )
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  (dlistrep_shape y 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition append_return_wit_3 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre = 0)),
-  (dlistrep_shape x_pre 0 )
-  **  (dlistrep_shape y_pre 0 )
+forall (x: Z) (y: Z)  (PreH1 : (x = 0)),
+  (dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
 |--
-  (dlistrep_shape y_pre 0 )
+  (dlistrep_shape y 0 )
 .
 
 Definition append_partial_solve_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (PreH1 : (x_pre <> 0)),
-  (dlistrep_shape x_pre 0 )
-  **  (dlistrep_shape y_pre 0 )
+forall (x: Z) (y: Z)  (PreH1 : (x <> 0)),
+  (dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
 |--
-  EX (x: Z) (y: Z),
-  “ (x_pre <> 0) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y_pre 0 )
+  EX (x_2: Z)  (y_2: Z) ,
+  “ (x <> 0) ”
+  &&  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  (dlistrep_shape y_2 x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y 0 )
 .
 
 Definition append_partial_solve_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (v: Z) (t: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)),
+forall (x: Z) (y: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)),
   ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y_pre 0 )
+  **  (dlistrep_shape y 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x: Z) (y: Z),
+  EX (x_2: Z)  (y_2: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (dlistrep_shape y u )
+  &&  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  (dlistrep_shape y_2 u )
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y_pre 0 )
+  **  (dlistrep_shape y 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition append_partial_solve_wit_3 :=
-forall (x_pre: Z) (y_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (v: Z) (t: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (y_pre <> 0)),
+forall (x: Z) (y: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (y <> 0)),
   ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_pre)
-  **  (dlistrep_shape y_pre 0 )
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  (dlistrep_shape y 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x: Z) (y: Z),
+  EX (x_2: Z)  (y_2: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u = 0) ”
-  &&  “ (y_pre <> 0) ”
-  &&  ((&((y_pre)  # "list" ->ₛ "prev")) # Ptr  |->_)
-  **  (dlistrep_shape y y_pre )
-  **  ((&((y_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((y_pre)  # "list" ->ₛ "data")) # Int  |-> x)
+  &&  “ (y <> 0) ”
+  &&  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |->_)
+  **  (dlistrep_shape y_2 y )
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_pre)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 (*----- Function iter -----*)
 
 Definition iter_entail_wit_1 :=
-forall (l_pre: Z),
-  (dlistrep_shape l_pre 0 )
+forall (l: Z) ,
+  (dlistrep_shape l 0 )
 |--
-  EX (p_prev: Z),
-  (dllseg_shape l_pre 0 p_prev l_pre )
-  **  (dlistrep_shape l_pre p_prev )
+  EX (p_prev: Z) ,
+  (dllseg_shape l 0 p_prev l )
+  **  (dlistrep_shape l p_prev )
 .
 
 Definition iter_entail_wit_2 :=
-forall (l_pre: Z) (p_prev_2: Z) (p: Z) (x: Z) (y: Z) (PreH1 : (p <> 0)),
+forall (l: Z) (p_prev: Z) (p: Z) (x: Z) (y: Z)  (PreH1 : (p <> 0)),
   ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape y p )
-  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev_2)
+  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dllseg_shape l_pre 0 p_prev_2 p )
+  **  (dllseg_shape l 0 p_prev p )
 |--
-  EX (p_prev: Z),
-  (dllseg_shape l_pre 0 p_prev y )
-  **  (dlistrep_shape y p_prev )
+  EX (p_prev_2: Z) ,
+  (dllseg_shape l 0 p_prev_2 y )
+  **  (dlistrep_shape y p_prev_2 )
 .
 
 Definition iter_return_wit_1 :=
-forall (l_pre: Z) (p_prev: Z) (p: Z) (PreH1 : (p = 0)),
-  (dllseg_shape l_pre 0 p_prev p )
+forall (l: Z) (p_prev: Z) (p: Z)  (PreH1 : (p = 0)),
+  (dllseg_shape l 0 p_prev p )
   **  (dlistrep_shape p p_prev )
 |--
-  (dlistrep_shape l_pre 0 )
+  (dlistrep_shape l 0 )
 .
 
 Definition iter_partial_solve_wit_1 :=
-forall (l_pre: Z) (p_prev: Z) (p: Z) (PreH1 : (p <> 0)),
-  (dllseg_shape l_pre 0 p_prev p )
+forall (l: Z) (p_prev: Z) (p: Z)  (PreH1 : (p <> 0)),
+  (dllseg_shape l 0 p_prev p )
   **  (dlistrep_shape p p_prev )
 |--
-  EX (x: Z) (y: Z),
+  EX (x: Z)  (y: Z) ,
   “ (p <> 0) ”
   &&  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape y p )
   **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dllseg_shape l_pre 0 p_prev p )
+  **  (dllseg_shape l 0 p_prev p )
 .
 
 (*----- Function iter_back -----*)
 
 Definition iter_back_safety_wit_1 :=
-forall (l_prev: Z) (l_pre: Z) (head_pre: Z) (PreH1 : (head_pre <> 0)),
+forall (l_prev: Z) (l: Z) (head: Z)  (PreH1 : (head <> 0)),
   ((( &( "p" ) )) # Ptr  |->_)
-  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
-  **  ((( &( "head" ) )) # Ptr  |-> head_pre)
-  **  (dllseg_shape head_pre 0 l_prev l_pre )
-  **  (dlistrep_shape l_pre l_prev )
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "head" ) )) # Ptr  |-> head)
+  **  (dllseg_shape head 0 l_prev l )
+  **  (dlistrep_shape l l_prev )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition iter_back_entail_wit_1 :=
-forall (l_prev: Z) (l_pre: Z) (head_pre: Z) (PreH1 : (l_pre <> 0)) (PreH2 : (head_pre <> 0)),
-  (dllseg_shape head_pre 0 l_prev l_pre )
-  **  (dlistrep_shape l_pre l_prev )
+forall (l_prev: Z) (l: Z) (head: Z)  (PreH1 : (l <> 0)) (PreH2 : (head <> 0)),
+  (dllseg_shape head 0 l_prev l )
+  **  (dlistrep_shape l l_prev )
 |--
-  EX (p_next: Z) (p_prev: Z) (v: Z),
-  “ (l_pre <> 0) ”
-  &&  ((&((l_pre)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((l_pre)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
-  **  (dllseg_shape head_pre 0 p_prev l_pre )
-  **  ((&((l_pre)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
-  **  (dlistrep_shape p_next l_pre )
+  EX (v: Z)  (p_prev: Z)  (p_next: Z) ,
+  “ (l <> 0) ”
+  &&  ((&((l)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((l)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
+  **  (dllseg_shape head 0 p_prev l )
+  **  ((&((l)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  (dlistrep_shape p_next l )
 .
 
 Definition iter_back_entail_wit_2 :=
-forall (head_pre: Z) (p_next_2: Z) (p_prev_2: Z) (v_2: Z) (p: Z) (PreH1 : (p <> head_pre)) (PreH2 : (p <> 0)),
-  ((&((p)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev_2)
-  **  (dllseg_shape head_pre 0 p_prev_2 p )
-  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next_2)
-  **  (dlistrep_shape p_next_2 p )
+forall (head: Z) (v: Z) (p: Z) (p_prev: Z) (p_next: Z)  (PreH1 : (p <> head)) (PreH2 : (p <> 0)),
+  ((&((p)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
+  **  (dllseg_shape head 0 p_prev p )
+  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  (dlistrep_shape p_next p )
 |--
-  EX (p_next: Z) (p_prev: Z) (v: Z),
-  “ (p_prev_2 <> 0) ”
-  &&  ((&((p_prev_2)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((p_prev_2)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
-  **  (dllseg_shape head_pre 0 p_prev p_prev_2 )
-  **  ((&((p_prev_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
-  **  (dlistrep_shape p_next p_prev_2 )
+  EX (v_2: Z)  (p_prev_2: Z)  (p_next_2: Z) ,
+  “ (p_prev <> 0) ”
+  &&  ((&((p_prev)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((p_prev)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev_2)
+  **  (dllseg_shape head 0 p_prev_2 p_prev )
+  **  ((&((p_prev)  # "list" ->ₛ "next")) # Ptr  |-> p_next_2)
+  **  (dlistrep_shape p_next_2 p_prev )
 .
 
 Definition iter_back_return_wit_1 :=
-forall (head_pre: Z) (p_next: Z) (p_prev: Z) (v: Z) (p: Z) (PreH1 : (p = head_pre)) (PreH2 : (p <> 0)),
+forall (head: Z) (v: Z) (p: Z) (p_prev: Z) (p_next: Z)  (PreH1 : (p = head)) (PreH2 : (p <> 0)),
   ((&((p)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
-  **  (dllseg_shape head_pre 0 p_prev p )
+  **  (dllseg_shape head 0 p_prev p )
   **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
   **  (dlistrep_shape p_next p )
 |--
@@ -583,26 +546,26 @@ forall (head_pre: Z) (p_next: Z) (p_prev: Z) (v: Z) (p: Z) (PreH1 : (p = head_pr
 .
 
 Definition iter_back_return_wit_2 :=
-forall (l_prev: Z) (l_pre: Z) (head_pre: Z) (PreH1 : (l_pre = 0)) (PreH2 : (head_pre <> 0)),
-  (dllseg_shape head_pre 0 l_prev l_pre )
-  **  (dlistrep_shape l_pre l_prev )
+forall (l_prev: Z) (l: Z) (head: Z)  (PreH1 : (l = 0)) (PreH2 : (head <> 0)),
+  (dllseg_shape head 0 l_prev l )
+  **  (dlistrep_shape l l_prev )
 |--
-  (dlistrep_shape head_pre 0 )
+  (dlistrep_shape head 0 )
 .
 
 (*----- Function iter_back_2 -----*)
 
 Definition iter_back_2_entail_wit_1 :=
-forall (tail_prev: Z) (tail_node: Z) (head_node: Z) (head_pre: Z) (tail_pre: Z) (PreH1 : (head_node <> tail_node)) (PreH2 : (head_node <> 0)) (PreH3 : (tail_node <> 0)),
-  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
+forall (head_node: Z) (tail_node: Z) (tail_prev: Z) (head: Z) (tail: Z)  (PreH1 : (head_node <> tail_node)) (PreH2 : (head_node <> 0)) (PreH3 : (tail_node <> 0)),
+  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
   **  (dllseg_shape head_node 0 tail_prev tail_node )
   **  (dlistrep_shape tail_node tail_prev )
 |--
-  EX (p_next: Z) (p_prev: Z) (v: Z),
+  EX (v: Z)  (p_prev: Z)  (p_next: Z) ,
   “ (tail_node <> 0) ”
-  &&  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
+  &&  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
   **  ((&((tail_node)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((tail_node)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  (dllseg_shape head_node 0 p_prev tail_node )
@@ -611,81 +574,81 @@ forall (tail_prev: Z) (tail_node: Z) (head_node: Z) (head_pre: Z) (tail_pre: Z) 
 .
 
 Definition iter_back_2_entail_wit_2 :=
-forall (tail_node: Z) (head_node: Z) (head_pre: Z) (tail_pre: Z) (p_next_2: Z) (p_prev_2: Z) (v_2: Z) (p: Z) (PreH1 : (p <> head_node)) (PreH2 : (p <> 0)),
-  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
-  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev_2)
-  **  (dllseg_shape head_node 0 p_prev_2 p )
-  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next_2)
-  **  (dlistrep_shape p_next_2 p )
-|--
-  EX (p_next: Z) (p_prev: Z) (v: Z),
-  “ (p_prev_2 <> 0) ”
-  &&  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
-  **  ((&((p_prev_2)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((p_prev_2)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
-  **  (dllseg_shape head_node 0 p_prev p_prev_2 )
-  **  ((&((p_prev_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
-  **  (dlistrep_shape p_next p_prev_2 )
-.
-
-Definition iter_back_2_return_wit_1 :=
-forall (tail_node: Z) (head_node: Z) (head_pre: Z) (tail_pre: Z) (p_next: Z) (p_prev: Z) (v: Z) (p: Z) (PreH1 : (p = head_node)) (PreH2 : (p <> 0)),
-  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
+forall (head_node: Z) (tail_node: Z) (head: Z) (tail: Z) (v: Z) (p: Z) (p_prev: Z) (p_next: Z)  (PreH1 : (p <> head_node)) (PreH2 : (p <> 0)),
+  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
   **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
   **  (dllseg_shape head_node 0 p_prev p )
   **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
   **  (dlistrep_shape p_next p )
 |--
-  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
+  EX (v_2: Z)  (p_prev_2: Z)  (p_next_2: Z) ,
+  “ (p_prev <> 0) ”
+  &&  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
+  **  ((&((p_prev)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((p_prev)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev_2)
+  **  (dllseg_shape head_node 0 p_prev_2 p_prev )
+  **  ((&((p_prev)  # "list" ->ₛ "next")) # Ptr  |-> p_next_2)
+  **  (dlistrep_shape p_next_2 p_prev )
+.
+
+Definition iter_back_2_return_wit_1 :=
+forall (head_node: Z) (tail_node: Z) (head: Z) (tail: Z) (v: Z) (p: Z) (p_prev: Z) (p_next: Z)  (PreH1 : (p = head_node)) (PreH2 : (p <> 0)),
+  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
+  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((p)  # "list" ->ₛ "prev")) # Ptr  |-> p_prev)
+  **  (dllseg_shape head_node 0 p_prev p )
+  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  (dlistrep_shape p_next p )
+|--
+  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
   **  (dlistrep_shape p 0 )
 .
 
 Definition iter_back_2_return_wit_2 :=
-forall (tail_prev: Z) (tail_node: Z) (head_node: Z) (head_pre: Z) (tail_pre: Z) (PreH1 : (head_node = tail_node)) (PreH2 : (head_node <> 0)) (PreH3 : (tail_node <> 0)),
-  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
+forall (head_node: Z) (tail_node: Z) (tail_prev: Z) (head: Z) (tail: Z)  (PreH1 : (head_node = tail_node)) (PreH2 : (head_node <> 0)) (PreH3 : (tail_node <> 0)),
+  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
   **  (dllseg_shape head_node 0 tail_prev tail_node )
   **  (dlistrep_shape tail_node tail_prev )
 |--
-  ((head_pre) # Ptr  |-> head_node)
-  **  ((tail_pre) # Ptr  |-> tail_node)
+  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
   **  (dlistrep_shape tail_node 0 )
 .
 
 (*----- Function multi_merge -----*)
 
 Definition multi_merge_safety_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (z_pre: Z),
+forall (x: Z) (y: Z) (z: Z) ,
   ((( &( "u" ) )) # Ptr  |->_)
   **  ((( &( "t" ) )) # Ptr  |->_)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
-  **  ((( &( "y" ) )) # Ptr  |-> y_pre)
-  **  ((( &( "z" ) )) # Ptr  |-> z_pre)
-  **  (dlistrep_shape x_pre 0 )
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  ((( &( "z" ) )) # Ptr  |-> z)
+  **  (dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition multi_merge_safety_wit_2 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)),
   ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "t" ) )) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((( &( "u" ) )) # Ptr  |-> u)
@@ -694,30 +657,30 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   **  ((( &( "z" ) )) # Ptr  |-> z)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition multi_merge_safety_wit_3 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (x_3: Z) (y_4: Z) (x_4: Z) (y_5: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_5 <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z) (x_5: Z) (y_5: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_5 <> 0)),
   ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_5 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_5)
   **  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "t" ) )) # Ptr  |-> z)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((( &( "u" ) )) # Ptr  |-> u)
@@ -725,26 +688,26 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   **  ((( &( "y" ) )) # Ptr  |-> y_2)
   **  ((( &( "z" ) )) # Ptr  |-> y_5)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition multi_merge_safety_wit_4 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (x_3: Z) (y_4: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_4 <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_4 <> 0)),
   ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_4 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "t" ) )) # Ptr  |-> z)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((( &( "u" ) )) # Ptr  |-> u)
@@ -752,276 +715,276 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   **  ((( &( "y" ) )) # Ptr  |-> y_2)
   **  ((( &( "z" ) )) # Ptr  |-> y_4)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition multi_merge_entail_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (z_pre: Z) (x: Z) (y: Z) (PreH1 : (x_pre <> 0)),
-  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
+forall (x: Z) (y: Z) (z: Z) (x_2: Z) (y_2: Z)  (PreH1 : (x <> 0)),
+  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  (dlistrep_shape y_2 x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y = t_next) ”
-  &&  “ (x_pre <> 0) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev x_pre )
+  EX (v: Z)  (t_next: Z)  (t_prev: Z) ,
+  “ (y_2 = t_next) ”
+  &&  “ (x <> 0) ”
+  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
+  **  (dlistrep_shape y_2 x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev x )
 .
 
 Definition multi_merge_entail_wit_2_1 :=
-forall (x_pre: Z) (t_prev_2: Z) (z: Z) (y_4: Z) (t_next_2: Z) (u: Z) (t: Z) (v_2: Z) (x: Z) (y: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_5: Z) (x_4: Z) (y_3: Z) (x_5: Z) (y_6: Z) (PreH1 : (u = t_next_2)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y_4 <> 0)) (PreH5 : (y <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_3 <> 0)),
-  ((&((y_3)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  (dlistrep_shape y_6 y_3 )
-  **  ((&((y_3)  # "list" ->ₛ "next")) # Ptr  |-> y_6)
-  **  ((&((y_3)  # "list" ->ₛ "data")) # Int  |-> x_5)
-  **  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y_4)
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z) (x_5: Z) (y_5: Z) (x_6: Z) (y_6: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_5 <> 0)),
+  ((&((y_5)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  (dlistrep_shape y_6 y_5 )
+  **  ((&((y_5)  # "list" ->ₛ "next")) # Ptr  |-> y_6)
+  **  ((&((y_5)  # "list" ->ₛ "data")) # Int  |-> x_6)
+  **  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
-  **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  (dlistrep_shape y_5 y )
-  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_5)
+  **  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  (dlistrep_shape y_4 y_2 )
+  **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
-  **  ((&((y_4)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((y_4)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
-  **  (dllseg_shape x_pre 0 t_prev_2 t )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y_2 = t_next) ”
+  EX (v_2: Z)  (t_next_2: Z)  (t_prev_2: Z) ,
+  “ (y_3 = t_next_2) ”
   &&  “ (u <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y 0 )
-  **  (dlistrep_shape y_3 0 )
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev u )
+  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  **  (dlistrep_shape y_2 0 )
+  **  (dlistrep_shape y_5 0 )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
+  **  (dllseg_shape x 0 t_prev_2 u )
 .
 
 Definition multi_merge_entail_wit_2_2 :=
-forall (x_pre: Z) (t_prev_2: Z) (z: Z) (y_4: Z) (t_next_2: Z) (u: Z) (t: Z) (v_2: Z) (x: Z) (y: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_5: Z) (PreH1 : (u = t_next_2)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y_4 <> 0)) (PreH5 : (y = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_3 <> 0)),
-  ((&((y_3)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  (dlistrep_shape y_5 y_3 )
-  **  ((&((y_3)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((y_3)  # "list" ->ₛ "data")) # Int  |-> x_4)
-  **  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y_4)
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z) (x_5: Z) (y_5: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_4 <> 0)),
+  ((&((y_4)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  (dlistrep_shape y_5 y_4 )
+  **  ((&((y_4)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
+  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x_5)
+  **  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
-  **  ((&((y_4)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((y_4)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
-  **  (dllseg_shape x_pre 0 t_prev_2 t )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y_2 = t_next) ”
+  EX (v_2: Z)  (t_next_2: Z)  (t_prev_2: Z) ,
+  “ (y_3 = t_next_2) ”
   &&  “ (u <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y 0 )
-  **  (dlistrep_shape y_3 0 )
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev u )
+  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  **  (dlistrep_shape y_2 0 )
+  **  (dlistrep_shape y_4 0 )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
+  **  (dllseg_shape x 0 t_prev_2 u )
 .
 
 Definition multi_merge_entail_wit_2_3 :=
-forall (x_pre: Z) (t_prev_2: Z) (z: Z) (y_4: Z) (t_next_2: Z) (u: Z) (t: Z) (v_2: Z) (x: Z) (y: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_5: Z) (x_4: Z) (y_3: Z) (PreH1 : (u = t_next_2)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y_4 <> 0)) (PreH5 : (y <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_3 = 0)),
-  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y_4)
-  **  (dlistrep_shape y_3 z )
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z) (x_5: Z) (y_5: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_5 = 0)),
+  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
+  **  (dlistrep_shape y_5 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
-  **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  (dlistrep_shape y_5 y )
-  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_5)
+  **  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  (dlistrep_shape y_4 y_2 )
+  **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
-  **  ((&((y_4)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((y_4)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
-  **  (dllseg_shape x_pre 0 t_prev_2 t )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y_2 = t_next) ”
+  EX (v_2: Z)  (t_next_2: Z)  (t_prev_2: Z) ,
+  “ (y_3 = t_next_2) ”
   &&  “ (u <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y 0 )
-  **  (dlistrep_shape y_3 0 )
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev u )
+  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  **  (dlistrep_shape y_2 0 )
+  **  (dlistrep_shape y_5 0 )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
+  **  (dllseg_shape x 0 t_prev_2 u )
 .
 
 Definition multi_merge_entail_wit_2_4 :=
-forall (x_pre: Z) (t_prev_2: Z) (z: Z) (y_4: Z) (t_next_2: Z) (u: Z) (t: Z) (v_2: Z) (x: Z) (y: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (PreH1 : (u = t_next_2)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y_4 <> 0)) (PreH5 : (y = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_3 = 0)),
-  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y_4)
-  **  (dlistrep_shape y_3 z )
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_4 = 0)),
+  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
+  **  (dlistrep_shape y_4 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
-  **  ((&((y_4)  # "list" ->ₛ "prev")) # Ptr  |-> t)
-  **  ((&((y_4)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
-  **  (dllseg_shape x_pre 0 t_prev_2 t )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
+  **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (t_prev: Z) (t_next: Z) (v: Z),
-  “ (y_2 = t_next) ”
+  EX (v_2: Z)  (t_next_2: Z)  (t_prev_2: Z) ,
+  “ (y_3 = t_next_2) ”
   &&  “ (u <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
-  **  (dlistrep_shape y 0 )
-  **  (dlistrep_shape y_3 0 )
-  **  (dlistrep_shape y_2 u )
-  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev u )
+  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> v_2)
+  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  **  (dlistrep_shape y_2 0 )
+  **  (dlistrep_shape y_4 0 )
+  **  (dlistrep_shape y_3 u )
+  **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev_2)
+  **  (dllseg_shape x 0 t_prev_2 u )
 .
 
 Definition multi_merge_return_wit_1 :=
-forall (x_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (retval: Z) (x: Z) (y: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (retval <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z) (retval: Z) (x_2: Z) (y: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (retval <> 0)),
   ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y retval )
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition multi_merge_return_wit_2 :=
-forall (x_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (retval: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (retval = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z) (retval: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (retval = 0)),
   (dlistrep_shape retval 0 )
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition multi_merge_return_wit_3 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (retval: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (retval: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z = 0)),
   (dlistrep_shape retval y )
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> retval)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition multi_merge_return_wit_4 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (retval: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (retval: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z = 0)),
   (dlistrep_shape retval y )
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> retval)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition multi_merge_return_wit_5 :=
-forall (x_pre: Z) (t_prev: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (retval: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (t_prev: Z) (retval: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y = 0)),
   (dlistrep_shape retval t )
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  (dlistrep_shape x_pre 0 )
+  (dlistrep_shape x 0 )
 .
 
 Definition multi_merge_return_wit_6 :=
-forall (x_pre: Z) (retval: Z) (PreH1 : (x_pre = 0)),
+forall (x: Z) (retval: Z)  (PreH1 : (x = 0)),
   (dlistrep_shape retval 0 )
 |--
   (dlistrep_shape retval 0 )
 .
 
 Definition multi_merge_partial_solve_wit_1 :=
-forall (x_pre: Z) (y_pre: Z) (z_pre: Z) (PreH1 : (x_pre = 0)),
-  (dlistrep_shape x_pre 0 )
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
+forall (x: Z) (y: Z) (z: Z)  (PreH1 : (x = 0)),
+  (dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
 |--
-  “ (x_pre = 0) ”
-  &&  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
+  “ (x = 0) ”
+  &&  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
 .
 
 Definition multi_merge_partial_solve_wit_2 :=
-forall (x_pre: Z) (y_pre: Z) (z_pre: Z) (PreH1 : (x_pre <> 0)),
-  (dlistrep_shape x_pre 0 )
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
+forall (x: Z) (y: Z) (z: Z)  (PreH1 : (x <> 0)),
+  (dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
 |--
-  EX (x: Z) (y: Z),
-  “ (x_pre <> 0) ”
-  &&  ((&((x_pre)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  (dlistrep_shape y x_pre )
-  **  ((&((x_pre)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
-  **  ((&((x_pre)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  (dlistrep_shape y_pre 0 )
-  **  (dlistrep_shape z_pre 0 )
+  EX (x_2: Z)  (y_2: Z) ,
+  “ (x <> 0) ”
+  &&  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
+  **  (dlistrep_shape y_2 x )
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
+  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )
 .
 
 Definition multi_merge_partial_solve_wit_3 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)),
   ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape y 0 )
   **  (dlistrep_shape z 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x: Z) (y_2: Z),
+  EX (x_2: Z)  (y_2: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1029,29 +992,29 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (Pr
   &&  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_4 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)),
   ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x_2: Z) (y_3: Z),
+  EX (x_3: Z)  (y_3: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1059,35 +1022,35 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   &&  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_5 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)),
   ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x_3: Z) (y_4: Z),
+  EX (x_4: Z)  (y_4: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1096,30 +1059,30 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   &&  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_6 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y = 0)),
   ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  (dlistrep_shape y 0 )
   **  (dlistrep_shape z 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
@@ -1130,29 +1093,29 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (Pr
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_7 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (x_3: Z) (y_4: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)),
   ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x_4: Z) (y_5: Z),
+  EX (x_5: Z)  (y_5: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1162,41 +1125,41 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   &&  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_5 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_5)
   **  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_8 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)),
   ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x_3: Z) (y_4: Z),
+  EX (x_4: Z)  (y_4: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1206,43 +1169,43 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   &&  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_4 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_9 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (x_3: Z) (y_4: Z) (x_4: Z) (y_5: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_5 <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z) (x_5: Z) (y_5: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z <> 0)) (PreH7 : (y_5 <> 0)),
   ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_5 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_5)
   **  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x_5: Z) (y_6: Z),
+  EX (x_6: Z)  (y_6: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1253,46 +1216,46 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   &&  ((&((y_5)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_6 y_5 )
   **  ((&((y_5)  # "list" ->ₛ "next")) # Ptr  |-> y_6)
-  **  ((&((y_5)  # "list" ->ₛ "data")) # Int  |-> x_5)
+  **  ((&((y_5)  # "list" ->ₛ "data")) # Int  |-> x_6)
   **  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_5)
   **  ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_10 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (x_3: Z) (y_4: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_4 <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z <> 0)) (PreH7 : (y_4 <> 0)),
   ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_4 z )
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x_4: Z) (y_5: Z),
+  EX (x_5: Z)  (y_5: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u <> 0) ”
@@ -1303,41 +1266,41 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   &&  ((&((y_4)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y_5 y_4 )
   **  ((&((y_4)  # "list" ->ₛ "next")) # Ptr  |-> y_5)
-  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x_4)
+  **  ((&((y_4)  # "list" ->ₛ "data")) # Int  |-> x_5)
   **  ((&((z)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  ((&((z)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((z)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> z)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> z)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_11 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (x_3: Z) (y_4: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z) (x_4: Z) (y_4: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 <> 0)) (PreH6 : (z = 0)),
   ((&((y_2)  # "list" ->ₛ "prev")) # Ptr  |-> 0)
   **  (dlistrep_shape y_4 y_2 )
   **  ((&((y_2)  # "list" ->ₛ "next")) # Ptr  |-> y_4)
-  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_3)
+  **  ((&((y_2)  # "list" ->ₛ "data")) # Int  |-> x_4)
   **  ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
@@ -1349,28 +1312,28 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   **  (dlistrep_shape y_2 0 )
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_12 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x: Z) (y_2: Z) (x_2: Z) (y_3: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z) (x_2: Z) (y_2: Z) (x_3: Z) (y_3: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u <> 0)) (PreH4 : (y <> 0)) (PreH5 : (y_2 = 0)) (PreH6 : (z = 0)),
   ((&((u)  # "list" ->ₛ "prev")) # Ptr  |-> y)
   **  (dlistrep_shape y_3 u )
   **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> y_3)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
+  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_3)
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  (dlistrep_shape z 0 )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
@@ -1382,22 +1345,22 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (x:
   **  (dlistrep_shape y_2 0 )
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> t)
   **  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
-  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((y)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_13 :=
-forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (y: Z) (z: Z) (t_prev: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)),
   ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  (dlistrep_shape y 0 )
   **  (dlistrep_shape z 0 )
   **  (dlistrep_shape u t )
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
@@ -1407,18 +1370,18 @@ forall (x_pre: Z) (t_prev: Z) (z: Z) (y: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (Pr
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 Definition multi_merge_partial_solve_wit_14 :=
-forall (x_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (retval: Z) (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (retval <> 0)),
+forall (x: Z) (v: Z) (t: Z) (u: Z) (t_next: Z) (t_prev: Z) (retval: Z)  (PreH1 : (u = t_next)) (PreH2 : (t <> 0)) (PreH3 : (u = 0)) (PreH4 : (retval <> 0)),
   (dlistrep_shape retval 0 )
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 |--
-  EX (x: Z) (y: Z),
+  EX (x_2: Z)  (y: Z) ,
   “ (u = t_next) ”
   &&  “ (t <> 0) ”
   &&  “ (u = 0) ”
@@ -1426,52 +1389,52 @@ forall (x_pre: Z) (t_prev: Z) (t_next: Z) (u: Z) (t: Z) (v: Z) (retval: Z) (PreH
   &&  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |->_)
   **  (dlistrep_shape y retval )
   **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> x_2)
   **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> v)
   **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> retval)
   **  ((&((t)  # "list" ->ₛ "prev")) # Ptr  |-> t_prev)
-  **  (dllseg_shape x_pre 0 t_prev t )
+  **  (dllseg_shape x 0 t_prev t )
 .
 
 (*----- Function multi_rev -----*)
 
 Definition multi_rev_safety_wit_1 :=
-forall (p_pre: Z) (q_pre: Z),
+forall (p: Z) (q: Z) ,
   ((( &( "y" ) )) # Ptr  |->_)
   **  ((( &( "x" ) )) # Ptr  |->_)
   **  ((( &( "v" ) )) # Ptr  |->_)
   **  ((( &( "t" ) )) # Ptr  |->_)
   **  ((( &( "w" ) )) # Ptr  |->_)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  (dlistrep_shape p_pre 0 )
-  **  (dlistrep_shape q_pre 0 )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  (dlistrep_shape p 0 )
+  **  (dlistrep_shape q 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition multi_rev_safety_wit_2 :=
-forall (p_pre: Z) (q_pre: Z),
+forall (p: Z) (q: Z) ,
   ((( &( "y" ) )) # Ptr  |->_)
   **  ((( &( "x" ) )) # Ptr  |->_)
   **  ((( &( "v" ) )) # Ptr  |->_)
   **  ((( &( "t" ) )) # Ptr  |->_)
   **  ((( &( "w" ) )) # Ptr  |-> 0)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  (dlistrep_shape p_pre 0 )
-  **  (dlistrep_shape q_pre 0 )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  (dlistrep_shape p 0 )
+  **  (dlistrep_shape q 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition multi_rev_safety_wit_3 :=
-forall (p_pre: Z) (q_pre: Z) (x: Z) (y: Z) (w: Z) (v: Z),
+forall (p: Z) (q: Z) (v: Z) (w: Z) (y: Z) (x: Z) ,
   ((( &( "t" ) )) # Ptr  |->_)
-  **  ((( &( "p" ) )) # Ptr  |-> p_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "w" ) )) # Ptr  |-> w)
   **  (dlistrep_shape w v )
@@ -1486,18 +1449,18 @@ forall (p_pre: Z) (q_pre: Z) (x: Z) (y: Z) (w: Z) (v: Z),
 .
 
 Definition multi_rev_entail_wit_1 :=
-forall (p_pre: Z) (q_pre: Z),
-  (dlistrep_shape p_pre 0 )
-  **  (dlistrep_shape q_pre 0 )
+forall (p: Z) (q: Z) ,
+  (dlistrep_shape p 0 )
+  **  (dlistrep_shape q 0 )
 |--
-  (dlistrep_shape 0 p_pre )
-  **  (dlistrep_shape p_pre 0 )
-  **  (dlistrep_shape 0 q_pre )
-  **  (dlistrep_shape q_pre 0 )
+  (dlistrep_shape 0 p )
+  **  (dlistrep_shape p 0 )
+  **  (dlistrep_shape 0 q )
+  **  (dlistrep_shape q 0 )
 .
 
 Definition multi_rev_entail_wit_2_1 :=
-forall (x: Z) (y: Z) (w: Z) (v: Z) (x_2: Z) (y_2: Z) (PreH1 : (v <> 0)),
+forall (v: Z) (w: Z) (y: Z) (x: Z) (x_2: Z) (y_2: Z)  (PreH1 : (v <> 0)),
   ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> w)
   **  (dlistrep_shape y_2 v )
   **  ((&((v)  # "list" ->ₛ "prev")) # Ptr  |-> y_2)
@@ -1515,7 +1478,7 @@ forall (x: Z) (y: Z) (w: Z) (v: Z) (x_2: Z) (y_2: Z) (PreH1 : (v <> 0)),
 .
 
 Definition multi_rev_entail_wit_2_2 :=
-forall (x: Z) (y: Z) (w: Z) (v: Z) (x_2: Z) (y_2: Z) (PreH1 : (v = 0)) (PreH2 : (y <> 0)),
+forall (v: Z) (w: Z) (y: Z) (x: Z) (x_2: Z) (y_2: Z)  (PreH1 : (v = 0)) (PreH2 : (y <> 0)),
   ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> x)
   **  (dlistrep_shape y_2 y )
   **  ((&((y)  # "list" ->ₛ "prev")) # Ptr  |-> y_2)
@@ -1532,20 +1495,20 @@ forall (x: Z) (y: Z) (w: Z) (v: Z) (x_2: Z) (y_2: Z) (PreH1 : (v = 0)) (PreH2 : 
 .
 
 Definition multi_rev_return_wit_1 :=
-forall (y: Z) (v: Z) (retval: Z) (PreH1 : (v = 0)) (PreH2 : (y = 0)),
+forall (v: Z) (y: Z) (retval: Z)  (PreH1 : (v = 0)) (PreH2 : (y = 0)),
   (dlistrep_shape retval 0 )
 |--
   (dlistrep_shape retval 0 )
 .
 
 Definition multi_rev_partial_solve_wit_1 :=
-forall (x: Z) (y: Z) (w: Z) (v: Z) (PreH1 : (v <> 0)),
+forall (v: Z) (w: Z) (y: Z) (x: Z)  (PreH1 : (v <> 0)),
   (dlistrep_shape w v )
   **  (dlistrep_shape v w )
   **  (dlistrep_shape x y )
   **  (dlistrep_shape y x )
 |--
-  EX (x_2: Z) (y_2: Z),
+  EX (x_2: Z)  (y_2: Z) ,
   “ (v <> 0) ”
   &&  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
   **  (dlistrep_shape y_2 v )
@@ -1557,13 +1520,13 @@ forall (x: Z) (y: Z) (w: Z) (v: Z) (PreH1 : (v <> 0)),
 .
 
 Definition multi_rev_partial_solve_wit_2 :=
-forall (x: Z) (y: Z) (w: Z) (v: Z) (PreH1 : (v = 0)) (PreH2 : (y <> 0)),
+forall (v: Z) (w: Z) (y: Z) (x: Z)  (PreH1 : (v = 0)) (PreH2 : (y <> 0)),
   (dlistrep_shape w v )
   **  (dlistrep_shape v w )
   **  (dlistrep_shape x y )
   **  (dlistrep_shape y x )
 |--
-  EX (x_2: Z) (y_2: Z),
+  EX (x_2: Z)  (y_2: Z) ,
   “ (v = 0) ”
   &&  “ (y <> 0) ”
   &&  ((&((y)  # "list" ->ₛ "next")) # Ptr  |-> y_2)
@@ -1575,7 +1538,7 @@ forall (x: Z) (y: Z) (w: Z) (v: Z) (PreH1 : (v = 0)) (PreH2 : (y <> 0)),
 .
 
 Definition multi_rev_partial_solve_wit_3 :=
-forall (x: Z) (y: Z) (w: Z) (v: Z) (PreH1 : (v = 0)) (PreH2 : (y = 0)),
+forall (v: Z) (w: Z) (y: Z) (x: Z)  (PreH1 : (v = 0)) (PreH2 : (y = 0)),
   (dlistrep_shape w v )
   **  (dlistrep_shape v w )
   **  (dlistrep_shape x y )
@@ -1598,10 +1561,8 @@ Axiom proof_of_dll_copy_entail_wit_2 : dll_copy_entail_wit_2.
 Axiom proof_of_dll_copy_return_wit_1 : dll_copy_return_wit_1.
 Axiom proof_of_dll_copy_return_wit_2 : dll_copy_return_wit_2.
 Axiom proof_of_dll_copy_partial_solve_wit_1 : dll_copy_partial_solve_wit_1.
-Axiom proof_of_dll_copy_partial_solve_wit_2_pure : dll_copy_partial_solve_wit_2_pure.
 Axiom proof_of_dll_copy_partial_solve_wit_2 : dll_copy_partial_solve_wit_2.
 Axiom proof_of_dll_copy_partial_solve_wit_3 : dll_copy_partial_solve_wit_3.
-Axiom proof_of_dll_copy_partial_solve_wit_4_pure : dll_copy_partial_solve_wit_4_pure.
 Axiom proof_of_dll_copy_partial_solve_wit_4 : dll_copy_partial_solve_wit_4.
 Axiom proof_of_dll_free_entail_wit_1 : dll_free_entail_wit_1.
 Axiom proof_of_dll_free_entail_wit_2 : dll_free_entail_wit_2.

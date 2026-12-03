@@ -6,48 +6,48 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  ((( &( "n" ) )) # Int64  |-> n)
 |--
-  “ (((n_pre * (n_pre + 1 ) ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
+  “ (((n * (n + 1 ) ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  ((( &( "n" ) )) # Int64  |-> n)
 |--
-  “ ((n_pre * (n_pre + 1 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (n_pre * (n_pre + 1 ) )) ”
+  “ ((n * (n + 1 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (n * (n + 1 ) )) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  ((( &( "n" ) )) # Int64  |-> n)
 |--
-  “ ((n_pre + 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (n_pre + 1 )) ”
+  “ ((n + 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (n + 1 )) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  ((( &( "n" ) )) # Int64  |-> n)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  ((( &( "n" ) )) # Int64  |-> n)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  ((( &( "n" ) )) # Int64  |-> n_pre)
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  ((( &( "n" ) )) # Int64  |-> n)
 |--
   “ (1 <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= 1) ”
@@ -55,23 +55,23 @@ forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
 
 Definition solver_return_wit_1 :=
 (
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
   TT && emp 
 |--
-  “ (Spec n_pre (Z.land ((n_pre * (n_pre + 1 ) ) ÷ 2 ) 1) ) ”
+  “ (Spec n (Z.land ((n * (n + 1 ) ) ÷ 2 ) 1) ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
   TT && emp 
 |--
-  “ (Spec n_pre (Z.land ((n_pre * (n_pre + 1 ) ) ÷ 2 ) 1) ) ”
+  “ (Spec n (Z.land ((n * (n + 1 ) ) ÷ 2 ) 1) ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 2000000000)),
-  (Spec n_pre (Z.land ((n_pre * (n_pre + 1 ) ) ÷ 2 ) 1) )
+forall (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 2000000000)),
+  (Spec n (Z.land ((n * (n + 1 ) ) ÷ 2 ) 1) )
 .
 
 Module Type VC_Correct.

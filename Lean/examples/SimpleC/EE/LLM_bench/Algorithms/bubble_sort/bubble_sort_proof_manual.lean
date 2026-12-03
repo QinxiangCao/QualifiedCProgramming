@@ -35,12 +35,12 @@ theorem proof_of_sortArray_entail_wit_1 : sortArray_entail_wit_1 := by
 theorem proof_of_sortArray_entail_wit_2 : sortArray_entail_wit_2 := by
   unfold sortArray_entail_wit_2
   right
-  intro l numsSize_pre i l1_2 l2_2 l3_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro l numsSize_pre l1_2 l2_2 l3_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   have hlen : Zlength l = Zlength l3_2 := congrArg (fun n : Nat => (n : Int)) PreH10.length_eq
   cases l1_2 with
   | nil => simp [Zlength] at PreH9
   | cons z tail =>
-    Exists ([] : List Int) z tail l2_2
+    Exists ([] : List Int) tail z
     have hn : prefix_suffix_sorted [] [z] := by intro x hx; contradiction
     split_pure_spatial
     · cancel
@@ -55,7 +55,7 @@ theorem proof_of_sortArray_entail_wit_2 : sortArray_entail_wit_2 := by
 theorem proof_of_sortArray_entail_wit_3_1 : sortArray_entail_wit_3_1 := by
   unfold sortArray_entail_wit_3_1
   right
-  intro l numsSize_pre j i l1_2 key_2 l2_2 l4_2 l3_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro l numsSize_pre l1_2 l2_2 l3_2 l4_2 key_2 i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   cases l2_2 with
   | nil => simp [Zlength, Int.ofNat_eq_coe] at PreH14 PreH11; omega
   | cons z tail =>
@@ -74,7 +74,7 @@ theorem proof_of_sortArray_entail_wit_3_1 : sortArray_entail_wit_3_1 := by
       exact PreH15.trans (by simpa only [List.append_assoc, List.cons_append, List.nil_append, List.singleton_append] using
         perm_swap_with_prefix l1_2 [] (tail++l4_2) key_2 z)
     have hswap := Sorting.swap_boundary l1_2 (tail++l4_2) key_2 z
-    Exists (l1_2 ++ [z]) key_2 tail l4_2
+    Exists (l1_2 ++ [z]) tail key_2
     split_pure_spatial
     · cancel
     · split_pures
@@ -88,8 +88,9 @@ theorem proof_of_sortArray_entail_wit_3_1 : sortArray_entail_wit_3_1 := by
 
 theorem proof_of_sortArray_entail_wit_3_2 : sortArray_entail_wit_3_2 := by
   unfold sortArray_entail_wit_3_2
-  right
-  intro l numsSize_pre j i l1_2 key_2 l2_2 l4_2 l3_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  left
+  intro l nums numsSize_pre returnSize l1_2 l2_2 l3_2 l4_2 key_2 i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  pre_process
   cases l2_2 with
   | nil => simp [Zlength, Int.ofNat_eq_coe] at PreH14 PreH11; omega
   | cons z tail =>
@@ -102,7 +103,7 @@ theorem proof_of_sortArray_entail_wit_3_2 : sortArray_entail_wit_3_2 := by
     have hz : key_2 ≤ z := by rw [hj, hj1] at PreH1; exact PreH1
     have hsingle := prefix_suffix_sorted_snoc_singleton_local l1_2 key_2 z
       (prefix_suffix_sorted_singleton_le_local l1_2 key_2 z PreH18 hz) hz
-    Exists (l1_2 ++ [key_2]) z tail l4_2
+    Exists (l1_2 ++ [key_2]) tail l3_2 l4_2 z
     split_pure_spatial
     · cancel
     · split_pures
@@ -115,8 +116,9 @@ theorem proof_of_sortArray_entail_wit_3_2 : sortArray_entail_wit_3_2 := by
 
 theorem proof_of_sortArray_entail_wit_4 : sortArray_entail_wit_4 := by
   unfold sortArray_entail_wit_4
-  right
-  intro l numsSize_pre j i l1_2 key l2_2 l4 l3_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  left
+  intro l nums numsSize_pre returnSize l1_2 l2_2 l3_2 l4 key i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  pre_process
   have hnil : l2_2 = [] := by
     have := Zlength_nonneg l2_2
     have hn : Zlength l2_2 = 0 := by
@@ -128,7 +130,7 @@ theorem proof_of_sortArray_entail_wit_4 : sortArray_entail_wit_4 := by
   have hinc := increasing_cons_local key l4 hbound PreH15
   have hps := prefix_suffix_sorted_extend_suffix_local l1_2 key l4 PreH17
     (fun x hx => PreH16 x (List.mem_append_left _ hx))
-  Exists l1_2 (key::l4)
+  Exists l1_2 (key::l4) l3_2
   split_pure_spatial
   · cancel
   · split_pures
@@ -142,7 +144,7 @@ theorem proof_of_sortArray_entail_wit_4 : sortArray_entail_wit_4 := by
 theorem proof_of_sortArray_return_wit_1 : sortArray_return_wit_1 := by
   unfold sortArray_return_wit_1
   right
-  intro l numsSize_pre i l1_2 l2 l3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro l numsSize_pre l1_2 l2 l3 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   have hlen := congrArg (fun n : Nat => (n : Int)) PreH10.length_eq
   have hlen1 : Zlength l1_2 = 1 := by
     rw [PreH4] at hlen

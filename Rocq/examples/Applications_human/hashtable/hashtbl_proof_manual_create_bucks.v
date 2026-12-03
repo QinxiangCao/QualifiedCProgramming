@@ -22,17 +22,17 @@ Proof. Abort.
 Lemma proof_of_create_bucks_entail_wit_2 : create_bucks_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (PtrArray.full_Zlength bucks_base_2 211
-    (replace_Znth i 0 content_2)).
+  prop_apply (PtrArray.full_Zlength bucks_base 211
+    (replace_Znth i 0 content)).
   Intros_p Hlen.
-  Exists (replace_Znth i 0 content_2) bucks_base_2.
+  Exists (replace_Znth i 0 content) bucks_base.
   split_pure_spatial.
-  - cancel (PtrArray.full bucks_base_2 211
-      (replace_Znth i 0 content_2)).
+  - cancel (PtrArray.full bucks_base 211
+      (replace_Znth i 0 content)).
     cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption.
     apply sublist_replace_Znth_zero_succ__create_bucks.
-    + assert (Hcontent_len : Zlength content_2 = 211).
+    + assert (Hcontent_len : Zlength content = 211).
       { rewrite <- Hlen.
         symmetry.
         apply Zlength_replace_Znth. }
@@ -48,16 +48,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hi : i = 211) by lia.
   subst i.
-  prop_apply (PtrArray.full_Zlength bucks_base_2 211 content).
+  prop_apply (PtrArray.full_Zlength bucks_base 211 content).
   Intros_p Hlen.
   assert (Hcontent : content = zeros 211).
   { apply (sublist_full_zeros_eq__create_bucks content 211).
     - exact Hlen.
     - exact PreH5. }
   rewrite Hcontent.
-  Exists bucks_base_2.
+  Exists bucks_base.
   split_pure_spatial.
-  - cancel (PtrArray.full bucks_base_2 211 (zeros 211)).
+  - cancel (PtrArray.full bucks_base 211 (zeros 211)).
     cancel.
   - dump_pre_spatial.
     exact PreH4.

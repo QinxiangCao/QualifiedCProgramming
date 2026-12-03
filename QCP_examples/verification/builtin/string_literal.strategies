@@ -21,7 +21,8 @@ action : left_erase(1);
 id : 3
 priority : core(1)
 left : GlobalStrings_missing(?LitMap, ?l) at 0
-right : store_stringLit(?addr, ?s) at 1
+       StringNotIn(?s, l) at 2
+right : store_stringLit(?addr, s) at 1
 check : infer(addr == LitMap(s));
 action : right_erase(1);
          left_erase(0);
@@ -41,8 +42,9 @@ left : store_stringLit(?addr, ?s) at 0
 right : data_at(pointer_offset(addr, ?i, I8), I8, ?v) at 1
 check : infer(0 <= i);
         infer(i < StringLength(s) + 1);
-action : right_erase(1);
-         right_add(v == (StringToList(s, i + 1))[i]);
+action : left_erase(0);
+         left_add(valid_stringLit(s));
+         left_add(CharArray::full(addr, StringLength(s) + 1, StringToList(s, StringLength(s) + 1)));
 
 id : 6
 priority : core(1)
@@ -66,5 +68,70 @@ left : store_string(?addr, ?zs) at 0
 right : data_at(pointer_offset(addr, ?i, I8), I8, ?v) at 1
 check : infer(0 <= i);
         infer(i < string_length(zs) + 1);
+action : left_erase(0);
+         left_add(valid_string(zs));
+         left_add(CharArray::full(addr, string_length(zs) + 1, c_string(zs)));
+
+id : 9
+priority : core(1)
+right : StringNotIn(?s, nil{<String>}) at 0
+action : right_erase(0);
+
+id : 10
+priority : core(1)
+right : StringNotIn(?s, cons{<String>}(?head, ?tail)) at 0
+action : right_erase(0);
+         right_add(s != head);
+         right_add(StringNotIn(s, tail));
+
+id : 11
+priority : core(3)
+left : GlobalStrings_missing(?map, ?xs) at 0
+right : store_stringLit(?addr, ?s) at 1
+check : absense(StringLookup(s, xs));
+        absense(StringNotIn(s, xs));
+action : left_add(StringLookup(s, xs));
+
+id : 12
+priority : core(2)
+left : StringLookup(?s, nil{<String>}) at 0
+action : left_erase(0);
+         left_add(StringNotIn(s, nil{<String>}));
+
+id : 13
+priority : core(2)
+left : StringLookup(?s, cons{<String>}(?head, ?tail)) at 0
+check : infer(s != head);
+        absense(StringLookup(s, tail));
+        absense(StringNotIn(s, tail));
+action : left_add(StringLookup(s, tail));
+
+id : 14
+priority : core(2)
+left : StringLookup(?s, cons{<String>}(?head, ?tail)) at 0
+       StringNotIn(s, tail) at 1
+check : infer(s != head);
+action : left_erase(0);
+         left_add(StringNotIn(s, cons{<String>}(head, tail)));
+
+id : 15
+priority : core(4)
+right : store_stringLit(?addr, ?s) at 0
+action : right_erase(0);
+         right_add(valid_stringLit(s));
+         right_add(CharArray::full(addr, StringLength(s) + 1, StringToList(s, StringLength(s) + 1)));
+
+id : 16
+priority : core(4)
+right : store_string(?addr, ?zs) at 0
+action : right_erase(0);
+         right_add(valid_string(zs));
+         right_add(CharArray::full(addr, string_length(zs) + 1, c_string(zs)));
+
+id : 17
+priority : core(1)
+left : store_string(?addr, ?zs1) at 0
+right : store_string(addr, ?zs2) at 1
 action : right_erase(1);
-         right_add(v == (c_string(zs))[i]);
+         left_erase(0);
+         right_add(zs1 == zs2);

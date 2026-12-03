@@ -11,7 +11,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open bucket_sort_goal bucket_sort_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 
 private theorem nth_property (P : Int → Prop) (l : List Int) (i : Int)
@@ -55,7 +56,7 @@ theorem proof_of_sort_safety_wit_17 : sort_safety_wit_17 := by
 
 theorem proof_of_sort_safety_wit_21 : sort_safety_wit_21 := by
   left
-  intro input a_pre n_pre totals current digit exponent max_value histogram PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro input a_pre n_pre current histogram totals max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   prop_apply (intArray.full_Zlength (&("count")) 10 totals)
   Intros_p hlen
   have hlow0 := nth_property _ totals digit PreH16 (by omega)
@@ -78,39 +79,39 @@ theorem proof_of_sort_entail_wit_1 : sort_entail_wit_1 := by
     have he : k=0 := by omega
     subst k; omega
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_2_1 : sort_entail_wit_2_1 := by
   left
-  intro input a_pre n_pre max_value i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro input a_pre n_pre i max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   prop_apply (intArray.full_Zlength a_pre n_pre input)
   Intros_p hlen
   have hlo := nth_property _ input i PreH9 (by omega)
   have hhi := nth_property _ input i PreH10 (by omega)
   have hp := prefix_maximum_extend_greater__maximum_pass_entry input i max_value (by omega) PreH11 PreH1
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_2_2 : sort_entail_wit_2_2 := by
   left
-  intro input a_pre n_pre max_value i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro input a_pre n_pre i max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   prop_apply (intArray.full_Zlength a_pre n_pre input)
   Intros_p hlen
   have hlo := nth_property _ input i PreH9 (by omega)
   have hhi := nth_property _ input i PreH10 (by omega)
   have hp := prefix_maximum_extend_bounded__maximum_pass_entry input i max_value PreH11 PreH1
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_3 : sort_entail_wit_3 := by
   left
-  intro input a_pre n_pre max_value i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro input a_pre n_pre i max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have he : i = n_pre := by omega
   subst i
   have hd : DecimalExponent 1 := ⟨0,by decide,rfl⟩
@@ -121,23 +122,23 @@ theorem proof_of_sort_entail_wit_3 : sort_entail_wit_3 := by
     omega
   Exists input
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_4 : sort_entail_wit_4 := by
   right
-  intro input n_pre current_2 exponent max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro input n_pre current_2 max_value exponent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   have hb : exponent ≤ 100000000 := by
     apply decimal_exponent_active_bound__maximum_pass_entry exponent max_value <;> assumption
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | exact Forall.nil
 
 theorem proof_of_sort_entail_wit_5 : sort_entail_wit_5 := by
   right
-  intro input n_pre zero_prefix_2 current_2 digit exponent max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro input n_pre current_2 zero_prefix_2 max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hz : Forall (Eq (0 : Int)) (zero_prefix_2 ++ [0]) := by
     apply Forall.iff_forall_mem.mpr
     intro x hx
@@ -146,12 +147,12 @@ theorem proof_of_sort_entail_wit_5 : sort_entail_wit_5 := by
     · have he : x = 0 := by simpa using h
       exact he.symm
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial <;> assumption
 
 theorem proof_of_sort_entail_wit_6 : sort_entail_wit_6 := by
   left
-  intro input a_pre n_pre zero_prefix current_2 digit exponent max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro input a_pre n_pre current_2 zero_prefix max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hz : digit = 10 := by omega
   subst digit
   have hlo : Forall (fun x : Int => 0 ≤ x) zero_prefix := by
@@ -164,27 +165,27 @@ theorem proof_of_sort_entail_wit_6 : sort_entail_wit_6 := by
   Intros_p hlen
   have hh := digit_histogram_prefix_zero__count_zero_init current_2 exponent zero_prefix (by
     intro d hd; have := nth_property _ zero_prefix d PreH13 (by omega); omega)
-  Exists zero_prefix current_2
+  Exists current_2 zero_prefix
   split_pure_spatial
   · sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (intArray.undef_seg_empty (&("count")) 10)).1)
     sep_apply (intArray.seg_to_full (&("count")) 0 10 zero_prefix)
     simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
-    cancel
+    cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_7 : sort_entail_wit_7 := by
   left
-  intro input a_pre n_pre counts_2 current i exponent max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro input a_pre n_pre current counts_2 max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   prop_apply (intArray.full_Zlength a_pre n_pre current)
   Intros_p hlen
   have hv := nth_property _ current i PreH11 (by omega)
   have hd := c_radix_digit_range__stable_placement _ exponent hv (by omega)
-  Exists counts_2 current
+  Exists current counts_2
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
   left
@@ -203,29 +204,29 @@ theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
   have hhigh := nth_property _ counts_2 digit PreH13 (by omega)
   have hlo := forall_replace (fun x : Int => 0 ≤ x) counts_2 digit (Znth digit counts_2 0+1) (by omega) PreH12 (by omega)
   have hhi := forall_replace (fun x : Int => x ≤ i+1) counts_2 digit (Znth digit counts_2 0+1) (by omega) (forall_weaken _ i (i+1) (by omega) PreH13) (by omega)
-  Exists (replace_Znth digit (Znth digit counts_2 0+1) counts_2) current_2
+  Exists current_2 (replace_Znth digit (Znth digit counts_2 0+1) counts_2)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_9 : sort_entail_wit_9 := by
   left
-  intro input a_pre n_pre counts current_2 i exponent max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro input a_pre n_pre current_2 counts max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   prop_apply (intArray.full_Zlength (&("count")) 10 counts)
   Intros_p hc
   have he : i = n_pre := by omega
   subst i
   have hp := digit_prefix_totals_init__prefix_totals counts hc
-  Exists counts current_2 counts
+  Exists current_2 counts counts
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_10 : sort_entail_wit_10 := by
   left
-  intro input a_pre n_pre totals_2 current_2 digit exponent max_value histogram_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro input a_pre n_pre current_2 histogram_2 totals_2 max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 (replace_Znth digit (Znth digit totals_2 0+Znth (digit-1) totals_2 0) totals_2))
@@ -239,15 +240,15 @@ theorem proof_of_sort_entail_wit_10 : sort_entail_wit_10 := by
     omega
   have hlo := forall_replace (fun x : Int => 0 ≤ x) totals_2 digit _ (by omega) PreH16 hv.1
   have hhi := forall_replace (fun x : Int => x ≤ n_pre) totals_2 digit _ (by omega) PreH17 hv.2
-  Exists (replace_Znth digit (Znth digit totals_2 0+Znth (digit-1) totals_2 0) totals_2) current_2 histogram_2
+  Exists current_2 histogram_2 (replace_Znth digit (Znth digit totals_2 0+Znth (digit-1) totals_2 0) totals_2)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
   left
-  intro input a_pre n_pre totals current_2 digit exponent max_value histogram_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro input a_pre n_pre current_2 histogram_2 totals max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 totals)
@@ -257,11 +258,11 @@ theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
   have hhist : DigitHistogramPrefix current_2 exponent (Zlength current_2) histogram_2 := by simpa only [hlen] using PreH21
   have hp := bucket_placement_initial__stable_placement current_2 exponent histogram_2 totals PreH4 ht hhist PreH22
   have hp' : BucketPlacementProgress current_2 exponent (n_pre-1+1) histogram_2 totals (List.replicate 1000 none) := by simpa only [hlen,Int.sub_add_cancel] using hp
-  Exists (List.replicate 1000 (none : Option Int)) totals current_2 histogram_2
+  Exists current_2 histogram_2 totals (List.replicate 1000 (none : Option Int))
   split_pure_spatial
   · refine naive_C_Rules.toContext.derivable1_trans _
       ((intArray.full a_pre n_pre current_2 ** intArray.full (&("count")) 10 totals) ** intArray.undef_full (&("output")) 1000) _ ?_ ?_
-    · cancel
+    · cancel <;> try exact fun _ h => h
     · exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
         (naive_C_Rules.toContext.derivable1_refl _)
         (intArray.undef_full_to_mixed_full (&("output")) 1000)
@@ -270,7 +271,7 @@ theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
 
 theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
   left
-  intro input a_pre n_pre mixed_output_2 counters_2 current i exponent max_value histogram_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro input a_pre n_pre current histogram_2 counters_2 mixed_output_2 max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   prop_apply (intArray.full_Zlength a_pre n_pre current)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 counters_2)
@@ -285,11 +286,11 @@ theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
   sep_apply (intArray.full_split_to_missing_i (&("count")) (Z.rem (Z.quot (Znth i current 0) exponent) 10) 10 counters_2 0 (by omega))
   asrt_simpl
   Intros
-  Exists mixed_output_2 counters_2 current histogram_2
+  Exists current histogram_2 counters_2 mixed_output_2
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl | trivial
+    all_goals first | assumption | omega | rfl | trivial | trivial
 
 theorem proof_of_sort_entail_wit_13 : sort_entail_wit_13 := by
   left
@@ -310,15 +311,15 @@ theorem proof_of_sort_entail_wit_13 : sort_entail_wit_13 := by
   have hnext' : BucketPlacementProgress current_2 exponent (i-1+1) histogram_2 (replace_Znth digit (Znth digit counters_2 0-1) counters_2) (replace_Znth (Znth digit counters_2 0-1) (some (Znth i current_2 0)) mixed_output_2) := by simpa only [Int.sub_add_cancel] using hnext
   have hlo := forall_replace (fun x : Int => 0 ≤ x) counters_2 digit (Znth digit counters_2 0-1) (by omega) PreH15 (by omega)
   have hhi := forall_replace (fun x : Int => x ≤ n_pre) counters_2 digit (Znth digit counters_2 0-1) (by omega) PreH16 (by omega)
-  Exists (replace_Znth (Znth digit counters_2 0-1) (some (Znth i current_2 0)) mixed_output_2) (replace_Znth digit (Znth digit counters_2 0-1) counters_2) current_2 histogram_2
+  Exists current_2 histogram_2 (replace_Znth digit (Znth digit counters_2 0-1) counters_2) (replace_Znth (Znth digit counters_2 0-1) (some (Znth i current_2 0)) mixed_output_2)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_sort_entail_wit_14 : sort_entail_wit_14 := by
   left
-  intro input a_pre n_pre mixed_output counters current_2 i exponent max_value histogram PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  intro input a_pre n_pre current_2 histogram counters mixed_output max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   have he : i = -1 := by omega
@@ -335,34 +336,34 @@ theorem proof_of_sort_entail_wit_14 : sort_entail_wit_14 := by
   have hhi := PreH13.perm hperm
   have hpass : StableDigitPass current_2 (RadixStableOutput current_2 exponent) exponent := rfl
   have hcopy := radix_copy_prefix_zero__copy_back current_2 (RadixStableOutput current_2 exponent)
-  Exists counters current_2 (RadixStableOutput current_2 exponent) current_2
+  Exists current_2 counters (RadixStableOutput current_2 exponent) current_2
   split_pure_spatial
   · sep_apply (intArray.mixed_full_split_to_mixed_seg (&("output")) n_pre 1000 mixed_output (by omega))
     have hp : sublist 0 n_pre mixed_output = List.map some (RadixStableOutput current_2 exponent) := by simpa only [hlen] using hcomplete.2
     rw [hp]
     sep_apply (intArray.mixed_seg_to_seg (&("output")) 0 n_pre (RadixStableOutput current_2 exponent))
     sep_apply (intArray.mixed_seg_to_undef_seg (&("output")) n_pre 1000 (sublist n_pre 1000 mixed_output))
-    cancel
+    cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
 theorem proof_of_sort_entail_wit_15 : sort_entail_wit_15 := by
   left
-  intro input a_pre n_pre bucket_starts_2 working_2 pass_output_2 i exponent max_value current_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro input a_pre n_pre current_2 bucket_starts_2 pass_output_2 working_2 max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   simp only [Int.sub_zero]
   prop_apply (intArray.full_Zlength a_pre n_pre (replace_Znth i (Znth i pass_output_2 0) working_2))
   Intros_p hlen
   simp only [Zlength_replace_Znth] at hlen
   have hp := radix_copy_prefix_step__copy_back current_2 pass_output_2 working_2 i (by omega) (by omega) PreH17
-  Exists bucket_starts_2 (replace_Znth i (Znth i pass_output_2 0) working_2) pass_output_2 current_2
+  Exists current_2 bucket_starts_2 pass_output_2 (replace_Znth i (Znth i pass_output_2 0) working_2)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | rfl
+    all_goals first | assumption | omega | rfl | trivial
 
 theorem proof_of_sort_entail_wit_16 : sort_entail_wit_16 := by
   left
-  intro input a_pre n_pre bucket_starts working pass_output i exponent max_value current_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro input a_pre n_pre current_2 bucket_starts pass_output working max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   prop_apply (intArray.full_Zlength a_pre n_pre working)
   Intros_p hw
   prop_apply (intArray.seg_Zlength (&("output")) 0 n_pre pass_output)
@@ -388,7 +389,7 @@ theorem proof_of_sort_entail_wit_16 : sort_entail_wit_16 := by
   split_pure_spatial
   · sep_apply hout
     sep_apply (intArray.full_to_undef_full (&("count")) 10 bucket_starts)
-    cancel
+    cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
 
@@ -400,13 +401,13 @@ theorem proof_of_sort_return_wit_1 : sort_return_wit_1 := by
   have hs := increasing_short_list__final_result input (by omega)
   Exists input
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | exact List.Perm.refl _
 
 theorem proof_of_sort_return_wit_2 : sort_return_wit_2 := by
   left
-  intro input a_pre n_pre current exponent max_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro input a_pre n_pre current max_value exponent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   prop_apply (intArray.full_Zlength a_pre n_pre current)
   Intros_p hlen
   have hi : Zlength input = n_pre := by
@@ -417,7 +418,7 @@ theorem proof_of_sort_return_wit_2 : sort_return_wit_2 := by
   have hp := PreH12.1
   Exists current
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial <;> assumption
 
 end SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_proof_manual

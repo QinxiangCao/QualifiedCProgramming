@@ -12,17 +12,12 @@ Proof.
   repeat split; try lia.
 Qed.
 
-Lemma proof_of_feasible_entail_wit_1_split_goal_2 : feasible_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8; assumption.
-Qed.
+
 
 Lemma proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_feasible_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_2_1_split_goal_1 : feasible_entail_wit_2_1_split_goal_1.
@@ -111,8 +106,8 @@ Proof.
   unfold GreedyPrefixState in Hstate.
   destruct Hstate as (_ & Hlastbound & _).
   rewrite Z.rem_mod_nonneg in PreH1 by lia.
-  assert (Hobserved : (Znth i values 0 + x_pre) mod mv =
-      Znth i values 0 + x_pre - mv).
+  assert (Hobserved : (Znth i values 0 + x) mod mv =
+      Znth i values 0 + x - mv).
   { apply mod_once__feasible_prefix; lia. }
   eapply greedy_prefix_extend__feasible_prefix
     with (inc := mv - Znth i values 0 + last); try eassumption; try lia.
@@ -157,7 +152,7 @@ Proof.
     pose proof (PreH13 i ltac:(lia)) as [Hcurrent_nonneg _].
     exfalso.
     apply (greedy_prefix_failure_infeasible__feasible_results
-      mv values x_pre i last); auto; lia.
+      mv values x i last); auto; lia.
 Qed.
 
 Lemma proof_of_feasible_return_wit_2 : feasible_return_wit_2.
@@ -223,7 +218,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   assert (Hfeasible : Feasible modulus values (modulus - 1)).
   {
     apply feasible_at_modulus_minus_one__solver_boundary.
@@ -249,24 +244,18 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  exact H.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   eapply search_state_feasible_mid_step__solver_transitions.
   - exact PreH19.
   - apply (proj1 PreH3); exact PreH20.
@@ -275,7 +264,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_1_split_goal_2 : solver_entail_wit_2_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   pose proof (midpoint_bounds__solver_transitions lo hi PreH11 PreH4).
   lia.
 Qed.
@@ -297,7 +286,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_1_split_goal_5 : solver_entail_wit_2_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   pose proof (midpoint_bounds__solver_transitions lo hi PreH11 PreH4).
   lia.
 Qed.
@@ -323,7 +312,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_2_split_goal_1 : solver_entail_wit_2_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   eapply search_state_infeasible_mid_step__solver_transitions.
   - exact PreH19.
   - intro Hmid_feasible.
@@ -341,7 +330,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2_2_split_goal_3 : solver_entail_wit_2_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   pose proof (midpoint_bounds__solver_transitions lo hi PreH11 PreH4).
   lia.
 Qed.
@@ -365,7 +354,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst mm_pre.
+  subst mm.
   apply (search_state_closed_interval__solver_boundary
     modulus values lo hi ans PreH1 PreH16).
 Qed.

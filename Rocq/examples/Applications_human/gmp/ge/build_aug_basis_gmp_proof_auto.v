@@ -131,25 +131,13 @@ Proof. Admitted.
 Lemma proof_of_build_aug_basis_gmp_safety_wit_42 : build_aug_basis_gmp_safety_wit_42.
 Proof. Admitted.
 
-Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_1_pure : build_aug_basis_gmp_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_1 : build_aug_basis_gmp_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_2_pure : build_aug_basis_gmp_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_2 : build_aug_basis_gmp_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_3_pure : build_aug_basis_gmp_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_3 : build_aug_basis_gmp_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_4_pure : build_aug_basis_gmp_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_build_aug_basis_gmp_partial_solve_wit_4 : build_aug_basis_gmp_partial_solve_wit_4.

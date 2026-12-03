@@ -15,13 +15,13 @@ Proof.
     lia.
   - Intros row_ptr.
     Exists row_ptr.
-    rewrite (Znth_indep rows i nil __default_app1_Z) by lia.
+    rewrite (Znth_indep rows i nil inhabitant) by lia.
     unfold StorePtrAsElement.storeA.
     change (CharPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows
-__default_app1_Z)) (Znth i rows __default_app1_Z)) with (CharArray.full row_ptr (Zlength (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)).
+inhabitant)) (Znth i rows inhabitant)) with (CharArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)).
     normalize.
     cancel (CharPtrArray2.missing_i p n i row_ptr rows).
-    cancel (CharArray.full row_ptr (Zlength (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)).
+    cancel (CharArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)).
     Intros_r v.
     apply_sepcon_adjoint.
     Intros.
@@ -47,12 +47,12 @@ Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
   pose proof (CharPtrArray2.missing_i_merge_to_full
-        p i n row_ptr rows (Znth i rows __default_app1_Z)).
-  unfold StorePtrAsElement.storeA in H1.
+        p i n row_ptr rows (Znth i rows inhabitant)) as Hmerge.
+  unfold StorePtrAsElement.storeA in Hmerge.
   change (CharPtrArray2.ElemArray.full row_ptr
-(Zlength (Znth i rows __default_app1_Z))
-(Znth i rows __default_app1_Z)) with (CharArray.full row_ptr (Zlength (Znth i rows __default_app1_Z)) (Znth i rows __default_app1_Z)) in H1.
-  sep_apply H1 ; try lia.
+(Zlength (Znth i rows inhabitant))
+(Znth i rows inhabitant)) with (CharArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)) in Hmerge.
+  sep_apply Hmerge ; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.

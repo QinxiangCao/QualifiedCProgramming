@@ -1,32 +1,27 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_merge_rel_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_merge_rel_proof_auto.
 Import naive_C_Rules.
-From SimpleC.EE.QCP_demos_LLM Require Import sll_lib.
-From SimpleC.EE.QCP_demos_LLM Require Import sll_merge_rel_lib.
-Local Open Scope monad.
+Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
+From SimpleC.Verification Require Import SafeExecPrelude.
+Require Import SimpleC.EE.QCP_demos_LLM.sll_merge_rel_lib.
 Local Open Scope sac.
+
+Lemma proof_of_merge_entail_wit_1_split_goal_1 : merge_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_merge_entail_wit_1 : merge_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists s1. Exists s2. Exists (@nil Z).
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll x_pre s1).
-    cancel (sll y_pre s2).
-    cancel (((&( "ret" ))) # Ptr |->_).
-    simpl.
-    split_pure_spatial.
-    - cancel.
-    - dump_pre_spatial. reflexivity.
-  + dump_pre_spatial.
-    unfold merge_rel, merge_from_mid_rel.
-    exact PreH1.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_entail_wit_1_split_goal_1.
 Qed.
 
 Lemma proof_of_merge_entail_wit_3_1 : merge_entail_wit_3_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists l1_new. Exists (ydata :: l2_new). Exists (l3_2 ++ (xdata :: nil))%list.
+  Exists l1_new. Exists (ydata :: l2_new). Exists (l3 ++ (xdata :: nil))%list.
   simpl sll. Exists ynext.
   repeat (split_pure_spatial || split_pures).
   + cancel (&((y) # "list" ->ₛ"data") # Int |-> ydata).
@@ -37,8 +32,8 @@ Proof.
     * dump_pre_spatial. exact PreH3.
     * sep_apply_l_atomic (store_ptr_undef_store_ptr (&((x) # "list" ->ₛ"next")) xnext).
       cancel (&((x) # "list" ->ₛ"next") # Ptr |->_).
-      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((x) # "list" ->ₛ"next")) l3_2 (xdata :: nil)).
-      cancel (sllbseg (&( "ret")) (&((x) # "list" ->ₛ"next")) (l3_2 ++ (xdata :: nil))%list).
+      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((x) # "list" ->ₛ"next")) l3 (xdata :: nil)).
+      cancel (sllbseg (&( "ret")) (&((x) # "list" ->ₛ"next")) (l3 ++ (xdata :: nil))%list).
   + dump_pre_spatial.
     rewrite PreH5 in PreH2.
     rewrite PreH6 in PreH2.
@@ -56,7 +51,7 @@ Qed.
 Lemma proof_of_merge_entail_wit_3_2 : merge_entail_wit_3_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Exists (xdata :: l1_new). Exists l2_new. Exists (l3_2 ++ (ydata :: nil))%list.
+  Exists (xdata :: l1_new). Exists l2_new. Exists (l3 ++ (ydata :: nil))%list.
   simpl sll. Exists xnext.
   repeat (split_pure_spatial || split_pures).
   + cancel (&((x) # "list" ->ₛ"data") # Int |-> xdata).
@@ -67,8 +62,8 @@ Proof.
     * dump_pre_spatial. exact PreH4.
     * sep_apply_l_atomic (store_ptr_undef_store_ptr (&((y) # "list" ->ₛ"next")) ynext).
       cancel (&((y) # "list" ->ₛ"next") # Ptr |->_).
-      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((y) # "list" ->ₛ"next")) l3_2 (ydata :: nil)).
-      cancel (sllbseg (&( "ret")) (&((y) # "list" ->ₛ"next")) (l3_2 ++ (ydata :: nil))%list).
+      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((y) # "list" ->ₛ"next")) l3 (ydata :: nil)).
+      cancel (sllbseg (&( "ret")) (&((y) # "list" ->ₛ"next")) (l3 ++ (ydata :: nil))%list).
   + dump_pre_spatial.
     rewrite PreH5 in PreH2.
     rewrite PreH6 in PreH2.
@@ -85,531 +80,435 @@ Qed.
 
 Lemma proof_of_merge_entail_wit_4_1 : merge_entail_wit_4_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst x.
-  sep_apply_l_atomic (sll_zero 0 l1).
-  * dump_pre_spatial. reflexivity.
-  * Intros_p Hl1nil.
-    subst l1.
-    sep_apply_l_atomic (sllbseg_2_sllseg (&( "ret")) t y l3).
-    Intros ret.
-    Exists ret. Exists (l3 ++ l2).
-    repeat (split_pure_spatial || split_pures).
-    + cancel (&( "ret") # Ptr |-> ret).
-      sep_apply_l_atomic (sllseg_sll ret y l3 l2).
-      cancel (sll ret (l3 ++ l2)).
-    + dump_pre_spatial.
-      unfold merge_from_mid_rel in PreH2 at 1.
-      prog_nf in PreH2.
-      unfold_loop in PreH2.
-      prog_nf in PreH2.
-      unfold merge_body in PreH2 at 1.
-      prog_nf in PreH2.
-      exact PreH2.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (sll_zero x l1 ltac:(assumption)).
+  Intros_p Hnil. subst l1.
+  sep_apply (sllbseg_2_sllseg (&("ret")) t y l3).
+  Intros r.
+  Exists (l3 ++ l2) r.
+  split_pure_spatial.
+  - sep_apply (sllseg_sll r y l3 l2). cancel.
+  - dump_pre_spatial.
+    unfold merge_from_mid_rel in PreH2 at 1.
+    prog_nf in PreH2.
+    unfold_loop in PreH2.
+    prog_nf in PreH2.
+    unfold merge_body in PreH2 at 1.
+    prog_nf in PreH2.
+    exact PreH2.
 Qed.
 
 Lemma proof_of_merge_entail_wit_4_2 : merge_entail_wit_4_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst y.
-  sep_apply_l_atomic (sll_zero 0 l2).
-  * dump_pre_spatial. reflexivity.
-  * Intros_p Hl2nil.
-    subst l2.
-    sep_apply_l_atomic (sllbseg_2_sllseg (&( "ret")) t x l3).
-    Intros ret.
-    Exists ret. Exists (l3 ++ l1).
-    repeat (split_pure_spatial || split_pures).
-    + cancel (&( "ret") # Ptr |-> ret).
-      sep_apply_l_atomic (sllseg_sll ret x l3 l1).
-      cancel (sll ret (l3 ++ l1)).
-    + dump_pre_spatial.
-      unfold merge_from_mid_rel in PreH3 at 1.
-      prog_nf in PreH3.
-      unfold_loop in PreH3.
-      prog_nf in PreH3.
-      unfold merge_body in PreH3 at 1.
-      destruct l1 as [|h tl]; prog_nf in PreH3; exact PreH3.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (sll_zero y l2 ltac:(assumption)).
+  Intros_p Hnil. subst l2.
+  sep_apply (sllbseg_2_sllseg (&("ret")) t x l3).
+  Intros r.
+  Exists (l3 ++ l1) r.
+  split_pure_spatial.
+  - sep_apply (sllseg_sll r x l3 l1). cancel.
+  - dump_pre_spatial.
+    unfold merge_from_mid_rel in PreH3 at 1.
+    prog_nf in PreH3.
+    unfold_loop in PreH3.
+    prog_nf in PreH3.
+    destruct l1; unfold merge_body in PreH3 at 1; prog_nf in PreH3; exact PreH3.
 Qed.
 
-Lemma proof_of_merge_return_wit_1_manual : merge_return_wit_1.
+Lemma proof_of_split_rec_entail_wit_2_split_goal_1 : split_rec_entail_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists s3_2.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll ret s3_2).
-  + dump_pre_spatial. exact PreH1.
-Qed.
-
-Lemma proof_of_split_rec_return_wit_2 : split_rec_return_wit_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists pv'_2. Exists qv'_2. Exists s2_2. Exists s1_2.
-  repeat (split_pure_spatial || split_pures).
-  + cancel ((q_pre) # Ptr |-> pv'_2).
-    cancel (sll pv'_2 s1_2).
-    cancel ((p_pre) # Ptr |-> qv'_2).
-    cancel (sll qv'_2 s2_2).
-  + dump_pre_spatial.
-    unfold reversepair, applyf.
-    exact PreH1.
-Qed.
-
-Lemma proof_of_split_rec_return_wit_1 : split_rec_return_wit_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst x_pre.
-  sep_apply_l_atomic (sll_zero 0 l_low_level_spec).
-  * dump_pre_spatial. reflexivity.
-  * Intros_p Hlnil.
-    subst l_low_level_spec.
-    Exists qv_low_level_spec. Exists pv_low_level_spec. Exists l1_low_level_spec. Exists l2_low_level_spec.
-    repeat (split_pure_spatial || split_pures).
-    + cancel ((p_pre) # Ptr |-> pv_low_level_spec).
-      cancel (sll pv_low_level_spec l1_low_level_spec).
-      cancel ((q_pre) # Ptr |-> qv_low_level_spec).
-      cancel (sll qv_low_level_spec l2_low_level_spec).
-    + dump_pre_spatial.
-      unfold split_rec_rel in PreH2.
-      rewrite (split_rec_rel_unfold (nil, l1_low_level_spec, l2_low_level_spec)) in PreH2.
-      simpl in PreH2.
-      exact PreH2.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst l.
+  apply split_rel_eval_xnotnil.
+  exact PreH2.
 Qed.
 
 Lemma proof_of_split_rec_entail_wit_2 : split_rec_entail_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists l_new_2. Exists x_data_2.
-  repeat (split_pure_spatial || split_pures).
-  + cancel ((q_pre) # Ptr |-> qv_low_level_spec).
-    cancel (sll qv_low_level_spec l2_low_level_spec).
-    cancel (sll x_next l_new_2).
-    simpl sll.
-    Exists pv_low_level_spec.
-    split_pure_spatial.
-    - cancel (&((x_pre) # "list" ->ₛ"data") # Int |-> x_data_2).
-      cancel (&((x_pre) # "list" ->ₛ"next") # Ptr |-> pv_low_level_spec).
-      cancel (sll pv_low_level_spec l1_low_level_spec).
-      cancel.
-    - dump_pre_spatial. exact PreH1.
-  + dump_pre_spatial. exact PreH1.
-  + dump_pre_spatial.
-    rewrite PreH3 in PreH2.
-    unfold split_rec_rel in PreH2.
-    rewrite (split_rec_rel_unfold (x_data_2 :: l_new_2, l1_low_level_spec, l2_low_level_spec)) in PreH2.
-    simpl in PreH2.
-    exact PreH2.
-  + dump_pre_spatial. exact PreH3.
+  aggressive_pre_process.
+  Goal_apply proof_of_split_rec_entail_wit_2_split_goal_1.
 Qed.
 
-Lemma proof_of_split_rec_partial_solve_wit_1_pure_manual : split_rec_partial_solve_wit_1_pure.
+Lemma proof_of_split_rec_return_wit_1_split_goal_1 : split_rec_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (sll_zero x l PreH1).
+  Intros_p Hnil.
+  subst l.
+  dump_pre_spatial.
+  unfold split_rec_rel in PreH2.
+  prog_nf in PreH2.
+  erewrite (program_para_equiv split_rec_rel_unfold) in PreH2.
+  unfold split_rec_rel_f in PreH2.
+  prog_nf in PreH2.
+  exact PreH2.
 Qed.
 
-Lemma proof_of_merge_sort_partial_solve_wit_1_pure : merge_sort_partial_solve_wit_1_pure.
+Lemma proof_of_split_rec_return_wit_1_split_goal_spatial : split_rec_return_wit_1_split_goal_spatial.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (sll_zero x l PreH1).
+  Intros_p Hnil.
+  cancel.
+Qed.
+
+Lemma proof_of_split_rec_return_wit_1 : split_rec_return_wit_1.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_split_rec_return_wit_1_split_goal_spatial.
+  - Goal_apply proof_of_split_rec_return_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_split_rec_return_wit_2_split_goal_1 : split_rec_return_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_split_rec_return_wit_2 : split_rec_return_wit_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_split_rec_return_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort_entail_wit_3_split_goal_1 : merge_sort_entail_wit_3_split_goal_1.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+rewrite (mergesortrec_unfold l) in PreH5.
+exact PreH5.
 Qed.
 
 Lemma proof_of_merge_sort_entail_wit_3 : merge_sort_entail_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst p. subst q.
-  simpl sll.
-  repeat (split_pure_spatial || split_pures).
-  + Intros_p Hp0. Intros_p Hq0. cancel.
-  + dump_pre_spatial. reflexivity.
-  + dump_pre_spatial. reflexivity.
-  + dump_pre_spatial.
-    unfold mergesortrec in PreH3 at 1.
-    erewrite (program_para_equiv (mergesortrec_unfold)) in PreH3.
-    unfold mergesortrec_f, mergesortrec_loc0 in PreH3.
-    exact PreH3.
-  + dump_pre_spatial. reflexivity.
-  + dump_pre_spatial. reflexivity.
+aggressive_pre_process.
+Goal_apply proof_of_merge_sort_entail_wit_3_split_goal_1.
 Qed.
+
+Lemma proof_of_merge_sort_entail_wit_4_split_goal_1 : merge_sort_entail_wit_4_split_goal_1.
+Proof. Abort.
 
 Lemma proof_of_merge_sort_entail_wit_4 : merge_sort_entail_wit_4.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  sep_apply_l_atomic (sll_not_zero qv' s2).
-  - dump_pre_spatial. exact PreH1.
-  - Intros q_next. Intros h. Intros t.
-    Exists s1. Exists (h :: t).
-    repeat (split_pure_spatial || split_pures).
-    + cancel (sll pv' s1).
-      simpl.
-      Exists q_next.
-      repeat (split_pure_spatial || split_pures).
-      * cancel (&(qv' # "list" ->ₛ"data") # Int |-> h).
-        cancel (&(qv' # "list" ->ₛ"next") # Ptr |-> q_next).
-        cancel (sll q_next t).
-      * dump_pre_spatial. exact PreH1.
-    + dump_pre_spatial. exact PreH1.
-    + dump_pre_spatial.
-      unfold applyf, maketuple, mergesortrec_loc0 in PreH2.
-      rewrite H in PreH2.
-      simpl in PreH2. exact PreH2.
+LLM_pre_process ltac:(lia || int_auto).
+prop_apply_p (sll_not_zero' qv' s2 PreH1).
+Intros_p Hnonempty.
+Exists s1 s2.
+split_pure_spatial.
+- cancel.
+- split_pures; dump_pre_spatial.
+  + exact PreH1.
+  + unfold applyf, maketuple, mergesortrec_loc0 in PreH2.
+    prog_nf in PreH2.
+    destruct s2; [contradiction | exact PreH2].
+Qed.
+
+Lemma proof_of_merge_sort_entail_wit_5_split_goal_1 : merge_sort_entail_wit_5_split_goal_1.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+
 Qed.
 
 Lemma proof_of_merge_sort_entail_wit_5 : merge_sort_entail_wit_5.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists l2_2. Exists l0.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll retval l0).
-    cancel (sll q l2_2).
-  + dump_pre_spatial. exact PreH2.
-  + dump_pre_spatial.
-    unfold applyf, mergesortrec_loc1 in PreH1.
-    unfold mergesortrec_loc2.
-    exact PreH1.
+aggressive_pre_process.
+Goal_apply proof_of_merge_sort_entail_wit_5_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort_entail_wit_6_split_goal_1 : merge_sort_entail_wit_6_split_goal_1.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+
 Qed.
 
 Lemma proof_of_merge_sort_entail_wit_6 : merge_sort_entail_wit_6.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists l1_2. Exists l0.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll retval l0).
-    cancel (sll p l1_2).
-  + dump_pre_spatial.
-    unfold applyf in PreH1 at 1.
-    unfold mergesortrec_loc2 in PreH1 at 1.
-    prog_nf in PreH1.
-    exact PreH1.
+aggressive_pre_process.
+Goal_apply proof_of_merge_sort_entail_wit_6_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort_return_wit_2_split_goal_1 : merge_sort_return_wit_2_split_goal_1.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+sep_apply_l_atomic (sll_zero qv' s2 PreH1).
+Intros_p Hnil.
+subst s2.
+dump_pre_spatial.
+unfold applyf, maketuple, mergesortrec_loc0 in PreH2.
+prog_nf in PreH2.
+exact PreH2.
+Qed.
+
+Lemma proof_of_merge_sort_return_wit_2_split_goal_spatial : merge_sort_return_wit_2_split_goal_spatial.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+sep_apply_l_atomic (sll_zero qv' s2 PreH1).
+Intros_p Hnil.
+cancel.
 Qed.
 
 Lemma proof_of_merge_sort_return_wit_2 : merge_sort_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  sep_apply_l_atomic (sll_zero qv' s2).
-  * dump_pre_spatial. rewrite PreH1. reflexivity.
-  * Intros_p Hs2nil.
-    subst s2.
-    Exists s1.
-    repeat (split_pure_spatial || split_pures).
-    + cancel (sll pv' s1).
-    + dump_pre_spatial.
-      unfold applyf, maketuple, mergesortrec_loc0.
-      simpl.
-      exact PreH2.
+aggressive_pre_process.
+- Goal_apply proof_of_merge_sort_return_wit_2_split_goal_spatial.
+- Goal_apply proof_of_merge_sort_return_wit_2_split_goal_1.
 Qed.
 
-Lemma proof_of_merge_sort_partial_solve_wit_3_pure_manual : merge_sort_partial_solve_wit_3_pure.
+Lemma proof_of_merge_sort_partial_solve_wit_1_pure_split_goal_1 : merge_sort_partial_solve_wit_1_pure_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+LLM_pre_process ltac:(lia || int_auto).
+
+Qed.
+
+Lemma proof_of_merge_sort_partial_solve_wit_1_pure : merge_sort_partial_solve_wit_1_pure.
+Proof.
+aggressive_pre_process.
+Goal_apply proof_of_merge_sort_partial_solve_wit_1_pure_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort3_entail_wit_3_split_goal_1 : merge_sort3_entail_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (gmergesortrec_unfold l) in PreH7.
+  unfold gmergesortrec_f in PreH7.
+  prog_nf in PreH7.
+  safe_choice_r PreH7.
+  - change (safeExec ATrue (bind (ext_split l) gmergesortrec_loc0) X) in PreH7.
+    setoid_rewrite <- (split_rel_refine_ext_split l) in PreH7.
+    exact PreH7.
+  - lia.
 Qed.
 
 Lemma proof_of_merge_sort3_entail_wit_3 : merge_sort3_entail_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst p. subst q.
-  simpl sll.
-  repeat (split_pure_spatial || split_pures).
-  + Intros_p Hp0. Intros_p Hq0. cancel.
-  + dump_pre_spatial. reflexivity.
-  + dump_pre_spatial. reflexivity.
-  + dump_pre_spatial. exact PreH3.
-  + dump_pre_spatial. exact PreH4.
-  + dump_pre_spatial.
-    rewrite (gmergesortrec_unfold l_low_level_spec) in PreH5.
-    unfold gmergesortrec_f in PreH5.
-    apply safeExec_choice_r in PreH5.
-    apply safeExec_test_bind in PreH5; [|lia].
-    refine (safeExec_prorefine
-        (x <- ext_split l_low_level_spec ;; gmergesortrec_loc0 x)
-        (x <- split_rel l_low_level_spec ;; gmergesortrec_loc0 x)
-        ATrue X_low_level_spec _ PreH5).
-    apply programbind_included_Proper.
-    - apply split_rel_refine_ext_split.
-    - reflexivity.
-  + dump_pre_spatial. reflexivity.
-  + dump_pre_spatial. reflexivity.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_sort3_entail_wit_3_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort3_entail_wit_4_split_goal_1 : merge_sort3_entail_wit_4_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_merge_sort3_entail_wit_4 : merge_sort3_entail_wit_4.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists s1. Exists s2.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll pv' s1).
-    cancel (sll qv' s2).
-  + dump_pre_spatial.
-    unfold applyf in PreH1 at 1.
-    unfold maketuple in PreH1 at 1.
-    unfold gmergesortrec_loc0 in PreH1 at 1.
-    prog_nf in PreH1.
-    exact PreH1.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_sort3_entail_wit_4_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort3_entail_wit_5_split_goal_1 : merge_sort3_entail_wit_5_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_merge_sort3_entail_wit_5 : merge_sort3_entail_wit_5.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists l2_2. Exists l0.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll retval l0).
-    cancel (sll q l2_2).
-  + dump_pre_spatial.
-    unfold applyf, gmergesortrec_loc1.
-    exact PreH1.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_sort3_entail_wit_5_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort3_entail_wit_6_split_goal_1 : merge_sort3_entail_wit_6_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_merge_sort3_entail_wit_6 : merge_sort3_entail_wit_6.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists l1_2. Exists l0.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll retval l0).
-    cancel (sll p l1_2).
-  + dump_pre_spatial.
-    unfold applyf, mergesortrec_loc2.
-    exact PreH1.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_sort3_entail_wit_6_split_goal_1.
 Qed.
 
-Lemma proof_of_merge_sort3_partial_solve_wit_3_pure : merge_sort3_partial_solve_wit_3_pure.
+Lemma proof_of_merge_sort3_return_wit_2_split_goal_1 : merge_sort3_return_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (gmergesortrec_unfold l) in PreH6.
+  unfold gmergesortrec_f in PreH6.
+  prog_nf in PreH6.
+  safe_choice_l PreH6.
+  eapply (safeExec_prorefine (ext_sort l) (return l0)).
+  - unfold StateRelMonad.ret, ext_sort.
+    sets_unfold.
+    intros s a s' [Ha Hs].
+    subst.
+    split; assumption.
+  - exact PreH6.
 Qed.
 
 Lemma proof_of_merge_sort3_return_wit_2 : merge_sort3_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists l0_2.
-  repeat (split_pure_spatial || split_pures).
-  + cancel (sll retval l0_2).
-  + dump_pre_spatial.
-    rewrite (gmergesortrec_unfold l_low_level_spec) in PreH6.
-    unfold gmergesortrec_f in PreH6.
-    apply safeExec_choice_l in PreH6.
-    eapply (safeExec_prorefine (ext_sort l_low_level_spec) (return l0_2)).
-    - unfold StateRelMonad.ret, ext_sort.
-      sets_unfold.
-      intros s a s' [Ha Hs].
-      subst.
-      split; assumption.
-    - exact PreH6.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_sort3_return_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_merge_sort3_partial_solve_wit_3_pure_split_goal_1 : merge_sort3_partial_solve_wit_3_pure_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_merge_sort3_partial_solve_wit_3_pure : merge_sort3_partial_solve_wit_3_pure.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_merge_sort3_partial_solve_wit_3_pure_split_goal_1.
 Qed.
 
 Lemma proof_of_merge_sort3_low_level_spec_entail_low_level_spec_aux : merge_sort3_low_level_spec_entail_low_level_spec_aux.
 Proof.
-  unfold merge_sort3_low_level_spec_entail_low_level_spec_aux.
-  intros B x_pre l_low_level_spec_aux c_low_level_spec_aux X_low_level_spec_aux.
-  LLM_pre_process ltac:(int_auto).
-  apply safeExec_bind in H0 as (X_low_level_spec & Hsafe_first & Hsafe_cont).
-  Exists l_low_level_spec_aux.
-  Exists X_low_level_spec.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : safeExec _ (bind _ _) _ |- _ =>
+    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
+  end.
+  Exists l Xcallee.
   split_pure_spatial.
-  + cancel (sll x_pre l_low_level_spec_aux).
+  - cancel (sll x l).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros l0_2. Intros.
-    Exists l0_2. 
-    repeat (split_pure_spatial || split_pures).
-    - cancel (sll retval l0_2).
-    - dump_pre_spatial.
-      apply (Hsafe_cont ATrue l0_2).
-      exact H0.
-  + repeat (split_pure_spatial || split_pures).
-    - dump_pre_spatial. exact H.
-    - dump_pre_spatial. exact Hsafe_first.
+    Intros lout. match goal with H : safeExec _ (ret _) _ |- _ => rename H into Hret end.
+    Exists lout.
+    split_pure_spatial.
+    + cancel (sll retval lout).
+    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue lout Hret).
+  - repeat split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma proof_of_merge_sort3_low_level_spec_entail_high_level_spec : merge_sort3_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold merge_sort3_low_level_spec_entail_high_level_spec.
-  intros x_pre l_high_level_spec.
-  LLM_pre_process ltac:(int_auto).
-  Exists l_high_level_spec.
-  Exists (fun l0 _ => Permutation l_high_level_spec l0 /\ incr l0).
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists l (fun r (_ : unit) => Permutation l r /\ incr r).
   split_pure_spatial.
-  + cancel (sll x_pre l_high_level_spec).
+  - cancel (sll x l).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros l0_2. Intros.
-    Exists l0_2. 
-    repeat (split_pure_spatial || split_pures).
-    - cancel (sll retval l0_2).
-    - dump_pre_spatial.
-      apply safeExec_ret in H0 as (? & _ & Hret).
-      sets_unfold in Hret.
-      exact (proj1 Hret).
-    - dump_pre_spatial.
-      apply safeExec_ret in H0 as (? & _ & Hret).
-      sets_unfold in Hret.
-      exact (proj2 Hret).
-  + repeat (split_pure_spatial || split_pures).
-    - dump_pre_spatial. exact H.
-    - dump_pre_spatial.
-      eapply safeExec_X_subset.
-      * apply Hoare_result_state.
-        apply functional_correctness_gmergesort.
-      * apply safeExec_result_state.
-        exists tt. exact I.
+    Intros l0_2.
+    match goal with Hret : safeExec _ (ret _) _ |- _ =>
+      apply safeExec_ret in Hret as (s & _ & Hresult)
+    end.
+    sets_unfold in Hresult.
+    Exists l0_2.
+    split_pure_spatial.
+    + cancel (sll retval l0_2).
+    + split_pures; dump_pre_spatial; tauto.
+  - split_pures; dump_pre_spatial; try assumption.
+    exists tt. split; [exact I |].
+    intros r st Hr.
+    exact (functional_correctness_gmergesort l tt r st I Hr).
 Qed.
 
 Lemma proof_of_merge_sort2_low_level_spec_entail_low_level_spec_aux : merge_sort2_low_level_spec_entail_low_level_spec_aux.
 Proof.
-  unfold merge_sort2_low_level_spec_entail_low_level_spec_aux.
-  intros B x_pre l_low_level_spec_aux c_low_level_spec_aux X_low_level_spec_aux.
-  LLM_pre_process ltac:(int_auto).
-  apply safeExec_bind in H as (X_low_level_spec & Hsafe_first & Hsafe_cont).
-  Exists l_low_level_spec_aux.
-  Exists X_low_level_spec.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : safeExec _ (bind _ _) _ |- _ =>
+    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
+  end.
+  Exists l Xcallee.
   split_pure_spatial.
-  + cancel (sll x_pre l_low_level_spec_aux).
+  - cancel (sll x l).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros l0_2. Intros.
-    Exists l0_2. 
-    repeat (split_pure_spatial || split_pures).
-    - cancel (sll retval l0_2).
-    - dump_pre_spatial.
-      apply (Hsafe_cont ATrue l0_2).
-      exact H.
-  + dump_pre_spatial. exact Hsafe_first.
+    Intros lout. match goal with H : safeExec _ (ret _) _ |- _ => rename H into Hret end.
+    Exists lout.
+    split_pure_spatial.
+    + cancel (sll retval lout).
+    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue lout Hret).
+  - repeat split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma proof_of_merge_sort2_low_level_spec_entail_high_level_spec : merge_sort2_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold merge_sort2_low_level_spec_entail_high_level_spec.
-  intros x_pre l_high_level_spec.
-  LLM_pre_process ltac:(int_auto).
-  Exists l_high_level_spec.
-  Exists (fun l0 _ => Permutation l_high_level_spec l0 /\ incr l0).
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists l (fun r (_ : unit) => Permutation l r /\ incr r).
   split_pure_spatial.
-  + cancel (sll x_pre l_high_level_spec).
+  - cancel (sll x l).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros l0_2. Intros.
-    Exists l0_2. 
-    repeat (split_pure_spatial || split_pures).
-    - cancel (sll retval l0_2).
-    - dump_pre_spatial.
-      apply safeExec_ret in H as (? & _ & Hret).
-      sets_unfold in Hret.
-      exact (proj1 Hret).
-    - dump_pre_spatial.
-      apply safeExec_ret in H as (? & _ & Hret).
-      sets_unfold in Hret.
-      exact (proj2 Hret).
-  + dump_pre_spatial.
-    eapply safeExec_X_subset.
-    - apply Hoare_result_state.
-      apply functional_correctness_gmergesort.
-    - apply safeExec_result_state.
-      exists tt. exact I.
+    Intros l0_2.
+    match goal with Hret : safeExec _ (ret _) _ |- _ =>
+      apply safeExec_ret in Hret as (s & _ & Hresult)
+    end.
+    sets_unfold in Hresult.
+    Exists l0_2.
+    split_pure_spatial.
+    + cancel (sll retval l0_2).
+    + split_pures; dump_pre_spatial; tauto.
+  - split_pures; dump_pre_spatial; try assumption.
+    exists tt. split; [exact I |].
+    intros r st Hr.
+    exact (functional_correctness_gmergesort l tt r st I Hr).
 Qed.
 
 Lemma proof_of_merge_sort_low_level_spec_entail_low_level_spec_aux : merge_sort_low_level_spec_entail_low_level_spec_aux.
 Proof.
-  unfold merge_sort_low_level_spec_entail_low_level_spec_aux.
-  intros B x_pre l_low_level_spec_aux c_low_level_spec_aux X_low_level_spec_aux.
-  LLM_pre_process ltac:(int_auto).
-  apply safeExec_bind in H as (X_low_level_spec & Hsafe_first & Hsafe_cont).
-  Exists l_low_level_spec_aux.
-  Exists X_low_level_spec.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : safeExec _ (bind _ _) _ |- _ =>
+    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
+  end.
+  Exists l Xcallee.
   split_pure_spatial.
-  + cancel (sll x_pre l_low_level_spec_aux).
+  - cancel (sll x l).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros l0_2. Intros.
-    Exists l0_2. 
-    repeat (split_pure_spatial || split_pures).
-    - cancel (sll retval l0_2).
-    - dump_pre_spatial.
-      apply (Hsafe_cont ATrue l0_2).
-      exact H.
-  + dump_pre_spatial. exact Hsafe_first.
+    Intros lout. match goal with H : safeExec _ (ret _) _ |- _ => rename H into Hret end.
+    Exists lout.
+    split_pure_spatial.
+    + cancel (sll retval lout).
+    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue lout Hret).
+  - repeat split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma proof_of_merge_sort_low_level_spec_entail_high_level_spec : merge_sort_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold merge_sort_low_level_spec_entail_high_level_spec.
-  intros x_pre l_high_level_spec.
-  LLM_pre_process ltac:(int_auto).
-  Exists l_high_level_spec.
-  Exists (fun l0 _ => Permutation l_high_level_spec l0 /\ incr l0).
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists l (fun r (_ : unit) => Permutation l r /\ incr r).
   split_pure_spatial.
-  + cancel (sll x_pre l_high_level_spec).
+  - cancel (sll x l).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
-    Intros l0_2. Intros.
-    Exists l0_2. 
-    repeat (split_pure_spatial || split_pures).
-    - cancel (sll retval l0_2).
-    - dump_pre_spatial.
-      apply safeExec_ret in H as (? & _ & Hret).
-      sets_unfold in Hret.
-      exact (proj1 Hret).
-    - dump_pre_spatial.
-      apply safeExec_ret in H as (? & _ & Hret).
-      sets_unfold in Hret.
-      exact (proj2 Hret).
-  + dump_pre_spatial.
-    eapply safeExec_X_subset.
-    - apply Hoare_result_state.
-      apply functional_correctness_mergesort.
-    - apply safeExec_result_state.
-      exists tt. exact I.
+    Intros l0_2.
+    match goal with Hret : safeExec _ (ret _) _ |- _ =>
+      apply safeExec_ret in Hret as (s & _ & Hresult)
+    end.
+    sets_unfold in Hresult.
+    Exists l0_2.
+    split_pure_spatial.
+    + cancel (sll retval l0_2).
+    + split_pures; dump_pre_spatial; tauto.
+  - split_pures; dump_pre_spatial; try assumption.
+    exists tt. split; [exact I |].
+    intros r st Hr.
+    exact (functional_correctness_mergesort l tt r st I Hr).
 Qed.
 
 Lemma proof_of_split_rec_low_level_spec_entail_low_level_spec_aux : split_rec_low_level_spec_entail_low_level_spec_aux.
 Proof.
-  unfold split_rec_low_level_spec_entail_low_level_spec_aux.
-  intros B x_pre p_pre q_pre l_low_level_spec_aux l1_low_level_spec_aux l2_low_level_spec_aux c_low_level_spec_aux X_low_level_spec_aux pv_low_level_spec_aux qv_low_level_spec_aux.
-  LLM_pre_process ltac:(int_auto).
-  apply safeExec_bind in H as (X_low_level_spec & Hsafe_first & Hsafe_cont).
-  Exists l_low_level_spec_aux. Exists l1_low_level_spec_aux. Exists l2_low_level_spec_aux.
-  Exists X_low_level_spec.
-  Exists pv_low_level_spec_aux. Exists qv_low_level_spec_aux.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : safeExec _ (bind _ _) _ |- _ =>
+    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
+  end.
+  Exists l l1 l2 Xcallee pv qv.
   split_pure_spatial.
-  + cancel (sll x_pre l_low_level_spec_aux).
-    cancel ((p_pre) # Ptr |-> pv_low_level_spec_aux).
-    cancel (sll pv_low_level_spec_aux l1_low_level_spec_aux).
-    cancel ((q_pre) # Ptr |-> qv_low_level_spec_aux).
-    cancel (sll qv_low_level_spec_aux l2_low_level_spec_aux).
+  - cancel (sll x l).
+    cancel (p # Ptr |-> pv).
+    cancel (q # Ptr |-> qv).
+    cancel (sll pv l1).
+    cancel (sll qv l2).
     apply derivable1_wand_sepcon_adjoint.
-    Intros qv'_2. Intros pv'_2. Intros s1_2. Intros s2_2.
-    Exists qv'_2. Exists pv'_2. Exists s1_2. Exists s2_2.
-    repeat (split_pure_spatial || split_pures).
-    - cancel ((p_pre) # Ptr |-> pv'_2).
-      cancel (sll pv'_2 s1_2).
-      cancel ((q_pre) # Ptr |-> qv'_2).
-      cancel (sll qv'_2 s2_2).
-    - dump_pre_spatial.
-      unfold applyf, maketuple.
-      apply (Hsafe_cont ATrue (s1_2, s2_2)).
-      exact H.
-  + dump_pre_spatial. exact Hsafe_first.
+    Intros s1out s2out pvout qvout. match goal with H : safeExec _ (ret _) _ |- _ => rename H into Hret end.
+    Exists s1out s2out pvout qvout.
+    split_pure_spatial.
+    + cancel (p # Ptr |-> pvout).
+      cancel (q # Ptr |-> qvout).
+      cancel (sll pvout s1out).
+      cancel (sll qvout s2out).
+    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue (maketuple s1out s2out) Hret).
+  - dump_pre_spatial. exact Hfirst.
 Qed.
 
 Lemma proof_of_split_rec_low_level_spec_entail_high_level_spec : split_rec_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold split_rec_low_level_spec_entail_high_level_spec.
-  intros x_pre p_pre q_pre l_high_level_spec X_high_level_spec pv_high_level_spec qv_high_level_spec.
-  LLM_pre_process ltac:(int_auto).
-  Exists l_high_level_spec. Exists (@nil Z). Exists (@nil Z).
-  Exists X_high_level_spec.
-  Exists pv_high_level_spec. Exists qv_high_level_spec.
-  split_pure_spatial.
-  + cancel (sll x_pre l_high_level_spec).
-    cancel ((p_pre) # Ptr |-> pv_high_level_spec).
-    cancel (sll pv_high_level_spec (@nil Z)).
-    cancel ((q_pre) # Ptr |-> qv_high_level_spec).
-    cancel (sll qv_high_level_spec (@nil Z)).
-    apply derivable1_wand_sepcon_adjoint.
-    Intros qv'_2. Intros pv'_2. Intros s1_2. Intros s2_2.
-    Exists qv'_2. Exists pv'_2. Exists s1_2. Exists s2_2.
-    repeat (split_pure_spatial || split_pures).
-    - cancel ((p_pre) # Ptr |-> pv'_2).
-      cancel (sll pv'_2 s1_2).
-      cancel ((q_pre) # Ptr |-> qv'_2).
-      cancel (sll qv'_2 s2_2).
-    - dump_pre_spatial. exact H0.
-  + dump_pre_spatial.
-    unfold split_rel in H.
-    unfold split_rec_rel.
-    exact H.
-Qed. 
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists l (@nil Z) (@nil Z) X pv qv.
+  apply derivable1s_emp_sepcon_unfold.
+  - split_pure_spatial.
+    + sepcon_assoc_change. cancel.
+    + dump_pre_spatial. exact H.
+  - apply wand_identity__split_rec.
+Qed.
+

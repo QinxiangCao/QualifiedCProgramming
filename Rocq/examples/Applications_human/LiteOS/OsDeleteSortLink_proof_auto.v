@@ -29,13 +29,7 @@ Proof. Admitted.
 Lemma proof_of_OsDeleteSortLink_partial_solve_wit_3 : OsDeleteSortLink_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_OsDeleteSortLink_partial_solve_wit_4_pure : OsDeleteSortLink_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_OsDeleteSortLink_partial_solve_wit_4 : OsDeleteSortLink_partial_solve_wit_4.
-Proof. Admitted.
-
-Lemma proof_of_OsDeleteSortLink_partial_solve_wit_5_pure : OsDeleteSortLink_partial_solve_wit_5_pure.
 Proof. Admitted.
 
 Lemma proof_of_OsDeleteSortLink_partial_solve_wit_5 : OsDeleteSortLink_partial_solve_wit_5.

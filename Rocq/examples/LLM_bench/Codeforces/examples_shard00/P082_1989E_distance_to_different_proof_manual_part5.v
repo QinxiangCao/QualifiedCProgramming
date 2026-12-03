@@ -18,10 +18,10 @@ Proof.
   destruct Hbase as [Hlen_dp [Hlen_pref [Hrange _]]].
   assert (Hidx1 : 0 <= (i - 1) * W + (j - 1) < Zlength dl) by nia.
   assert (Hidx2 : 0 <= (i - 2) * W + (j - 1) < Zlength dl) by nia.
-  assert (Hidx3 : 0 <= (i - 1) * W + k_pre < Zlength dl) by nia.
+  assert (Hidx3 : 0 <= (i - 1) * W + k < Zlength dl) by nia.
   pose proof (Hrange ((i - 1) * W + (j - 1)) Hidx1) as Hr1.
   pose proof (Hrange ((i - 2) * W + (j - 1)) Hidx2) as Hr2.
-  pose proof (Hrange ((i - 1) * W + k_pre) Hidx3) as Hr3.
+  pose proof (Hrange ((i - 1) * W + k) Hidx3) as Hr3.
   destruct Hr1 as [_ Hp1].
   destruct Hr2 as [Hd2 _].
   destruct Hr3 as [_ Hp3].

@@ -1,6 +1,8 @@
 #include "glibc_slist_clean_data.h"
 
 /*@ Import Coq Require Import glibc_slist_rev_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_rel_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_rel_lib */
 /*@ Extern Coq 
                (glibc_slist_clean_rev_M: list Z -> program unit (list Z))
                (glibc_slist_clean_rev_M_loop: list Z -> list Z -> program unit (list Z))

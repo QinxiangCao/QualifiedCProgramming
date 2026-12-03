@@ -11,6 +11,9 @@
       (Z::abs : Z -> Z)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P002_1747A_two_groups_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P002_1747A_two_groups_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P002_1747A_two_groups_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P002_1747A_two_groups_lib.Spec */
 /* QCP_INSERT_END:P002_1747A_two_groups.support */
 
 static long long llabs(long long x)

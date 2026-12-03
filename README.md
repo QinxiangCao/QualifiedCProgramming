@@ -4,6 +4,31 @@ QCP verifies annotated C programs by symbolic execution and emits proof
 obligations for a proof backend. QCP supports both Rocq/Coq and Lean as formal
 proof backends.
 
+This checkout contains **QCP 2.2.0**. See the
+[2.2.0 proof porting guide](Version_Log/V2-2-0.md) for changes from
+earlier versions.
+
+## Download QCP Binaries
+
+Starting with **2.2.0**, QCP binaries are distributed through **qua.codes**;
+the GitHub repository and GitHub Releases no longer include QCP binaries.
+Download the archive for your platform, verify it against
+[SHA256SUMS.txt](https://www.qua.codes/downloads/binaries/qcp-v2-2-0/SHA256SUMS.txt),
+then extract its `bin/` directory into the repository root.
+
+| Platform | QCP 2.2.0 archive | Installed directory |
+| --- | --- | --- |
+| Windows | [ZIP](https://www.qua.codes/downloads/binaries/qcp-v2-2-0/qcp-v2-2-0-win-binary.zip) | `bin/windows/` |
+| Linux | [tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-0/qcp-v2-2-0-linux-binary.tar.gz) | `bin/linux/` |
+| macOS Apple Silicon | [tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-0/qcp-v2-2-0-mac-arm64-binary.tar.gz) | `bin/macos-arm64/` |
+| macOS Intel | [tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-0/qcp-v2-2-0-mac-x86-64-binary.tar.gz) | `bin/macos-x86_64/` |
+
+Each archive provides `symexec`, `StrategyCheck`, `lsp`, `mcp`, and
+`spec-check` (with `.exe` on Windows). Use the 2.2.0 tools with the 2.2.0
+Rocq/Lean files. Follow the [download and checksum instructions](docs/binaries.md)
+before generating verification files or configuring QIDE/MCP. Binary licensing
+terms are in [LICENSE](LICENSE).
+
 ## Getting Started
 
 Choose one proof backend. If unsure, start with Rocq/Coq, which currently has
@@ -49,8 +74,8 @@ for beginners. WSL complicates Windows/Linux paths and editor tooling.
   holds C standard-library specifications.
 - `Rocq/`: Rocq/Coq libraries and generated verification artifacts.
 - `Lean/`: Lean 4 migration and supporting Lake packages.
-- `bin/`: prebuilt `symexec`, `StrategyCheck`, `lsp`, `mcp`, and `spec-check`
-  executables for Windows, Linux, and macOS (arm64 and x86_64).
+- `bin/`: local installation directory for the separately downloaded QCP
+  executables; its contents are not tracked by Git.
 - `scripts/`: setup and build helpers.
 - `tutorial/`: step-by-step QCP usage notes.
 - `mcp/`: QCP and Rocq MCP integrations.

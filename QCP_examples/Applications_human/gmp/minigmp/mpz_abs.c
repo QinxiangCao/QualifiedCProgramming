@@ -36,41 +36,41 @@ void mpz_abs(mpz_ptr rop, mpz_srcptr op)
 /*@ eq */
 /*@ neq */
 {
-  mpz_set(rop, op) /*@ where (eq) z = z_eq $ eq
-                        where (neq) old = old_neq, z = z_neq $ neq */;
+  mpz_set(rop, op) /*@ where (eq) z = z $ (eq) eq
+                        where (neq) old = old, z = z $ (neq) neq */;
   /*@ Assert
       exists ptr size cap,
         rop == op &&
         rop == rop@pre &&
         op == op@pre &&
-        same_sign(z_eq, size) &&
+        same_sign(z, size) &&
         Zabs(size) <= cap &&
         store(&(rop->_mp_d), ptr) *
         store(&(rop->_mp_size), size) *
         store(&(rop->_mp_alloc), cap) *
-        mpd_store_Z_compact(UINT_MOD, ptr, Zabs(z_eq), Zabs(size)) *
+        mpd_store_Z_compact(UINT_MOD, ptr, Zabs(z), Zabs(size)) *
         UIntArray::undef_seg(ptr, Zabs(size), cap)
-      $ eq
+      $ (eq) eq
   */
   /*@ Assert
       exists rptr rsize rcap optr osize ocap,
         rop == rop@pre &&
         op == op@pre &&
-        same_sign(z_neq, rsize) &&
+        same_sign(z, rsize) &&
         Zabs(rsize) <= rcap &&
-        same_sign(z_neq, osize) &&
+        same_sign(z, osize) &&
         Zabs(osize) <= ocap &&
         store(&(rop->_mp_d), rptr) *
         store(&(rop->_mp_size), rsize) *
         store(&(rop->_mp_alloc), rcap) *
-        mpd_store_Z_compact(UINT_MOD, rptr, Zabs(z_neq), Zabs(rsize)) *
+        mpd_store_Z_compact(UINT_MOD, rptr, Zabs(z), Zabs(rsize)) *
         UIntArray::undef_seg(rptr, Zabs(rsize), rcap) *
         store(&(op->_mp_d), optr) *
         store(&(op->_mp_size), osize) *
         store(&(op->_mp_alloc), ocap) *
-        mpd_store_Z_compact(UINT_MOD, optr, Zabs(z_neq), Zabs(osize)) *
+        mpd_store_Z_compact(UINT_MOD, optr, Zabs(z), Zabs(osize)) *
         UIntArray::undef_seg(optr, Zabs(osize), ocap)
-      $ neq
+      $ (neq) neq
   */
   rop->_mp_size = gmp_abs(rop->_mp_size);
 }

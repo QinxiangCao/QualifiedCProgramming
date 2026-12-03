@@ -6,39 +6,39 @@ Local Open Scope sac.
 (*----- Function is_power_of_two -----*)
 
 Definition is_power_of_two_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (1 <= x_pre)) (PreH2 : (x_pre <= 20)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (1 <= x)) (PreH2 : (x <= 20)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition is_power_of_two_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (x_pre <= 0)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 20)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x <= 0)) (PreH2 : (1 <= x)) (PreH3 : (x <= 20)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ False ”
 .
 
 Definition is_power_of_two_safety_wit_3 :=
-forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 20)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x > 0)) (PreH2 : (1 <= x)) (PreH3 : (x <= 20)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
-  “ ((x_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x_pre - 1 )) ”
+  “ ((x - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x - 1 )) ”
 .
 
 Definition is_power_of_two_safety_wit_4 :=
-forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 20)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x > 0)) (PreH2 : (1 <= x)) (PreH3 : (x <= 20)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition is_power_of_two_safety_wit_5 :=
-forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <= 20)),
-  ((( &( "x" ) )) # Int  |-> x_pre)
+forall (x: Z)  (PreH1 : (x > 0)) (PreH2 : (1 <= x)) (PreH3 : (x <= 20)),
+  ((( &( "x" ) )) # Int  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -46,150 +46,150 @@ forall (x_pre: Z) (PreH1 : (x_pre > 0)) (PreH2 : (1 <= x_pre)) (PreH3 : (x_pre <
 
 Definition is_power_of_two_return_wit_1 :=
 (
-forall (x_pre: Z) (PreH1 : ((Z.land x_pre (x_pre - 1 )) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 20)),
+forall (x: Z)  (PreH1 : ((Z.land x (x - 1 )) <> 0)) (PreH2 : (x > 0)) (PreH3 : (1 <= x)) (PreH4 : (x <= 20)),
   TT && emp 
 |--
   “ (0 = 0) ”
-  &&  “ (NonPowerOfTwo x_pre ) ”
+  &&  “ (NonPowerOfTwo x ) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : ((Z.land x_pre (x_pre - 1 )) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 20)),
+forall (x: Z)  (PreH1 : ((Z.land x (x - 1 )) <> 0)) (PreH2 : (x > 0)) (PreH3 : (1 <= x)) (PreH4 : (x <= 20)),
   TT && emp 
 |--
-  “ (NonPowerOfTwo x_pre ) ”
+  “ (NonPowerOfTwo x ) ”
   &&  emp
 ).
 
 Definition is_power_of_two_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : ((Z.land x_pre (x_pre - 1 )) <> 0)) (PreH2 : (x_pre > 0)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 20)),
-  (NonPowerOfTwo x_pre )
+forall (x: Z)  (PreH1 : ((Z.land x (x - 1 )) <> 0)) (PreH2 : (x > 0)) (PreH3 : (1 <= x)) (PreH4 : (x <= 20)),
+  (NonPowerOfTwo x )
 .
 
 Definition is_power_of_two_return_wit_2 :=
 (
-forall (x_pre: Z) (PreH1 : ((Z.land x_pre (x_pre - 1 )) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 20)),
+forall (x: Z)  (PreH1 : ((Z.land x (x - 1 )) = 0)) (PreH2 : (x > 0)) (PreH3 : (1 <= x)) (PreH4 : (x <= 20)),
   TT && emp 
 |--
   “ (1 = 1) ”
-  &&  “ (PowerOfTwoPrefix x_pre x_pre ) ”
+  &&  “ (PowerOfTwoPrefix x x ) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : ((Z.land x_pre (x_pre - 1 )) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 20)),
+forall (x: Z)  (PreH1 : ((Z.land x (x - 1 )) = 0)) (PreH2 : (x > 0)) (PreH3 : (1 <= x)) (PreH4 : (x <= 20)),
   TT && emp 
 |--
-  “ (PowerOfTwoPrefix x_pre x_pre ) ”
+  “ (PowerOfTwoPrefix x x ) ”
   &&  emp
 ).
 
 Definition is_power_of_two_return_wit_2_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : ((Z.land x_pre (x_pre - 1 )) = 0)) (PreH2 : (x_pre > 0)) (PreH3 : (1 <= x_pre)) (PreH4 : (x_pre <= 20)),
-  (PowerOfTwoPrefix x_pre x_pre )
+forall (x: Z)  (PreH1 : ((Z.land x (x - 1 )) = 0)) (PreH2 : (x > 0)) (PreH3 : (1 <= x)) (PreH4 : (x <= 20)),
+  (PowerOfTwoPrefix x x )
 .
 
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 20)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 20)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ False ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ False ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_7 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 20)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 20)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -197,57 +197,57 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (ret
 
 Definition solver_entail_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 20)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 20)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 20) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 20) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= n_pre) ”
+  &&  “ (1 <= n) ”
   &&  “ (SortingWithTwosPrefix input 1 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 20)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 20)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
   TT && emp 
 |--
   “ (SortingWithTwosPrefix input 1 ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 20)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 20)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
   (SortingWithTwosPrefix input 1 )
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 20)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
-  forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))
+forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 20)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000)))),
+  forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 20)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 20)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 20) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 20) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (SortingWithTwosPrefix input (i + 1 ) ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 20)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z)  (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 20)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (SortingWithTwosPrefix input i )),
   TT && emp 
 |--
   “ (SortingWithTwosPrefix input (i + 1 ) ) ”
@@ -255,28 +255,28 @@ forall (input: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) <=
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 20)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z)  (PreH1 : ((Znth (i - 1 ) input 0) <= (Znth i input 0))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 20)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (SortingWithTwosPrefix input i )),
   (SortingWithTwosPrefix input (i + 1 ) )
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 20) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 20) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (SortingWithTwosPrefix input (i + 1 ) ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
   TT && emp 
 |--
   “ (SortingWithTwosPrefix input (i + 1 ) ) ”
@@ -284,22 +284,22 @@ forall (input: (@list Z)) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) 
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
   (SortingWithTwosPrefix input (i + 1 ) )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (Spec input 1 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
   TT && emp 
 |--
   “ (Spec input 1 ) ”
@@ -307,22 +307,22 @@ forall (input: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_p
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
   (Spec input 1 )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (Spec input 0 ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
   TT && emp 
 |--
   “ (Spec input 0 ) ”
@@ -330,79 +330,65 @@ forall (input: (@list Z)) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n_pre)) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= n_pre)) (PreH8 : (n_pre <= 20)) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (SortingWithTwosPrefix input i )),
+forall (input: (@list Z)) (n: Z) (i: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (NonPowerOfTwo i )) (PreH4 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i )),
   (Spec input 0 )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
-  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 20) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 20) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (SortingWithTwosPrefix input i ) ”
-  &&  (((a_pre + ((i - 1 ) * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) input 0))
-  **  (IntArray.missing_i a_pre (i - 1 ) 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (((a + ((i - 1 ) * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) input 0))
+  **  (IntArray.missing_i a (i - 1 ) 0 n input )
+  **  (IntArray.undef_seg a n 20 )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 20)) (PreH5 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n_pre)) (PreH8 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 20)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
-  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 20) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 20) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (SortingWithTwosPrefix input i ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i input 0))
+  **  (IntArray.missing_i a i 0 n input )
+  **  (IntArray.undef_seg a n 20 )
 .
 
-Definition solver_partial_solve_wit_3_pure :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 20)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg a_pre n_pre 20 )
-|--
-  “ (1 <= i) ”
-  &&  “ (i <= 20) ”
-.
-
-Definition solver_partial_solve_wit_3_aux :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (i: Z) (PreH1 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 20)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n_pre)) (PreH9 : (SortingWithTwosPrefix input i )),
-  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+Definition solver_partial_solve_wit_3 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : ((Znth (i - 1 ) input 0) > (Znth i input 0))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 20)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (SortingWithTwosPrefix input i )),
+  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 |--
   “ (1 <= i) ”
   &&  “ (i <= 20) ”
   &&  “ ((Znth (i - 1 ) input 0) > (Znth i input 0)) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 20) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
+  &&  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 20) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) <= 1000))) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (SortingWithTwosPrefix input i ) ”
-  &&  (IntArray.full a_pre n_pre input )
-  **  (IntArray.undef_seg a_pre n_pre 20 )
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 20 )
 .
-
-Definition solver_partial_solve_wit_3 := solver_partial_solve_wit_3_pure -> solver_partial_solve_wit_3_aux.
 
 Module Type VC_Correct.
 
@@ -430,7 +416,6 @@ Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
 Axiom proof_of_solver_return_wit_2 : solver_return_wit_2.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
-Axiom proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
 Axiom proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
 
 End VC_Correct.

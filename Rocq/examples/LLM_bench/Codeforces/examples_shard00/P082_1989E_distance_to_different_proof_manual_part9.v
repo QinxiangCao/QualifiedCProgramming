@@ -16,9 +16,9 @@ Proof.
   assert (Hidx_dp_left :
     0 <= (i - 2) * W + (j - 1) < Zlength dl) by (rewrite Hdl; lia).
   assert (Hidx_pref_right :
-    0 <= (i - 1) * W + k_pre < Zlength dl) by (rewrite Hdl; lia).
+    0 <= (i - 1) * W + k < Zlength dl) by (rewrite Hdl; lia).
   assert (Hidx_dp_right :
-    0 <= (i - 2) * W + k_pre < Zlength dl) by (rewrite Hdl; lia).
+    0 <= (i - 2) * W + k < Zlength dl) by (rewrite Hdl; lia).
   pose proof (Hrange _ Hidx_pref_left) as [_ Hpref_left].
   pose proof (Hrange _ Hidx_dp_left) as [Hdp_left _].
   pose proof (Hrange _ Hidx_pref_right) as [_ Hpref_right].

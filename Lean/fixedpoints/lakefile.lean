@@ -16,3 +16,11 @@ lean_lib AUXLibRelations where
 @[default_target]
 lean_lib FPTests where
   roots := #[`FPTests]
+
+@[default_target]
+lean_lib AUXLibSets where
+  roots := #[`AUXLib.ListSets, `AUXLib.SetsFastTac]
+
+@[default_target]
+lean_lib AUXLibSetsTests where
+  roots := #[`AUXLib.SetsFastTacBench, `AUXLibSetsTests]

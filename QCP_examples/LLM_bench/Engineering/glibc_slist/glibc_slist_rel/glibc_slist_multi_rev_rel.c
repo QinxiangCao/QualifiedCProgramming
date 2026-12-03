@@ -1,6 +1,8 @@
 #include "glibc_slist_clean_data.h"
 
 /*@ Import Coq Require Import glibc_slist_multi_rev_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_lib */
 /*@ Extern Coq (MretTy :: *) */
 /*@ Extern Coq 
                (rev_append_local_M: list Z -> list Z -> program unit (list Z))

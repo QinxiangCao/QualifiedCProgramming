@@ -11,11 +11,11 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P053_1393C_pinkie_pie_eats_patty_cakes_goal P053_1393C_pinkie_pie_eats_patty_cakes_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 theorem proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1 := by
   unfold solver_safety_wit_13_split_goal_1
-  intro values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   dump_pre_spatial
   have ht := terminal_frequency_bounds__terminal_result values counts n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hnum : 0≤n_pre-c := by omega
@@ -29,7 +29,7 @@ theorem proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_
 
 theorem proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2 := by
   unfold solver_safety_wit_13_split_goal_2
-  intro values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   dump_pre_spatial
   have ht := terminal_frequency_bounds__terminal_result values counts n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hnum : 0≤n_pre-c := by omega
@@ -44,14 +44,14 @@ theorem proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_
 theorem proof_of_solver_safety_wit_13 : solver_safety_wit_13 := by
   unfold solver_safety_wit_13
   right
-  intro values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pures
-  · exact proof_of_solver_safety_wit_13_split_goal_1 values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-  · exact proof_of_solver_safety_wit_13_split_goal_2 values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  · exact proof_of_solver_safety_wit_13_split_goal_1 values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  · exact proof_of_solver_safety_wit_13_split_goal_2 values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
 
 theorem proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1 := by
   unfold solver_safety_wit_14_split_goal_1
-  intro values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   dump_pre_spatial
   have ht := terminal_frequency_bounds__terminal_result values counts n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   right
@@ -59,7 +59,7 @@ theorem proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_
 
 theorem proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2 := by
   unfold solver_safety_wit_14_split_goal_2
-  intro values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   dump_pre_spatial
   have ht := terminal_frequency_bounds__terminal_result values counts n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   omega
@@ -67,10 +67,10 @@ theorem proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_
 theorem proof_of_solver_safety_wit_14 : solver_safety_wit_14 := by
   unfold solver_safety_wit_14
   right
-  intro values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pures
-  · exact proof_of_solver_safety_wit_14_split_goal_1 values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-  · exact proof_of_solver_safety_wit_14_split_goal_2 values a_pre n_pre counts c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  · exact proof_of_solver_safety_wit_14_split_goal_1 values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  · exact proof_of_solver_safety_wit_14_split_goal_2 values a_pre n_pre counts cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   unfold solver_entail_wit_1_split_goal_1
@@ -92,112 +92,115 @@ theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_go
     rw [Znth_repeat,Zsublist_nil _ 0 0 (le_refl _)]
     rfl
 
-theorem proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3 := by
-  unfold solver_entail_wit_1_split_goal_3
-  intro values n_pre retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-  exact PreH4
-
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
   right
   intro values n_pre retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
       | exact proof_of_solver_entail_wit_1_split_goal_1 values n_pre retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
       | exact proof_of_solver_entail_wit_1_split_goal_2 values n_pre retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-      | exact proof_of_solver_entail_wit_1_split_goal_3 values n_pre retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+
 
 theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1 := by
-  unfold solver_entail_wit_2_split_goal_1
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro k hk
+  have hv := PreH8 i (by omega)
+  have hl := PreH12.1
+  have hb := PreH13 k hk
+  by_cases he : Znth i values 0 = k
+  · rw [he, Znth_replace_Znth_Same 0 counts_2 k _ (by omega)]
+    omega
+  · rw [Znth_replace_Znth_Diff 0 counts_2 (Znth i values 0) k _ (by omega) (by omega) he]
+    omega
+
+theorem proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2 := by
+  unfold solver_entail_wit_2_split_goal_2
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have hv := PreH8 i (by omega)
   exact count_prefix_step__counting_invariant values counts_2 i (by omega) (by omega) PreH12
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   unfold solver_entail_wit_2
   right
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_2_split_goal_1 values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_2_split_goal_1 values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_2_split_goal_2 values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
 
 theorem proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1 := by
   unfold solver_entail_wit_3_split_goal_1
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   intro k hk
   have h := PreH13 k hk
   omega
 
 theorem proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2 := by
   unfold solver_entail_wit_3_split_goal_2
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have hl := PreH12.1
   exact maximum_frequency_prefix_zero__counting_invariant counts_2 (by omega)
 
 theorem proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3 := by
   unfold solver_entail_wit_3_split_goal_3
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have he : n_pre=i := by omega
   rw [he]
   exact PreH12
 
-theorem proof_of_solver_entail_wit_3_split_goal_4 : solver_entail_wit_3_split_goal_4 := by
-  unfold solver_entail_wit_3_split_goal_4
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  exact PreH8
-
 theorem proof_of_solver_entail_wit_3 : solver_entail_wit_3 := by
   unfold solver_entail_wit_3
   right
-  intro values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_3_split_goal_1 values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-      | exact proof_of_solver_entail_wit_3_split_goal_2 values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-      | exact proof_of_solver_entail_wit_3_split_goal_3 values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-      | exact proof_of_solver_entail_wit_3_split_goal_4 values n_pre counts_2 i c mx cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_3_split_goal_1 values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_3_split_goal_2 values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+      | exact proof_of_solver_entail_wit_3_split_goal_3 values n_pre counts_2 cnt mx c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1 := by
   unfold solver_entail_wit_4_1_split_goal_1
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   have hl := PreH15.1
   exact maximum_frequency_prefix_raise__frequency_transitions counts_2 i mx c PreH9 (by omega) PreH16 PreH1
 
 theorem proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1 := by
   unfold solver_entail_wit_4_1
   right
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_4_1_split_goal_1 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+      | exact proof_of_solver_entail_wit_4_1_split_goal_1 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
 
 theorem proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1 := by
   unfold solver_entail_wit_4_2_split_goal_1
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   have hl := PreH16.1
   exact maximum_frequency_prefix_tie__frequency_transitions counts_2 i mx c PreH10 (by omega) PreH17 PreH1
 
 theorem proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2 := by
   unfold solver_entail_wit_4_2
   right
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_4_2_split_goal_1 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+      | exact proof_of_solver_entail_wit_4_2_split_goal_1 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
 
 theorem proof_of_solver_entail_wit_4_3_split_goal_1 : solver_entail_wit_4_3_split_goal_1 := by
   unfold solver_entail_wit_4_3_split_goal_1
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   have hl := PreH16.1
   have hv := PreH18 i (by omega)
   exact maximum_frequency_prefix_below__frequency_transitions counts_2 i mx c PreH10 (by omega) PreH17 hv.1 PreH2 PreH1
@@ -205,16 +208,16 @@ theorem proof_of_solver_entail_wit_4_3_split_goal_1 : solver_entail_wit_4_3_spli
 theorem proof_of_solver_entail_wit_4_3 : solver_entail_wit_4_3 := by
   unfold solver_entail_wit_4_3
   right
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_4_3_split_goal_1 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+      | exact proof_of_solver_entail_wit_4_3_split_goal_1 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
 
 theorem proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1 := by
   unfold solver_entail_wit_5_split_goal_1
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have ht := terminal_frequency_bounds__terminal_result values counts_2 n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hd : Z.quot (n_pre-c) (mx-1)=Z.div (n_pre-c) (mx-1) := (Int.fdiv_eq_tdiv_of_nonneg (by omega) (by omega)).symm
   rw [hd,PreH3]
@@ -224,40 +227,35 @@ theorem proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_go
 
 theorem proof_of_solver_entail_wit_5_split_goal_2 : solver_entail_wit_5_split_goal_2 := by
   unfold solver_entail_wit_5_split_goal_2
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have he:i=n_pre+1 := by omega
   rw [←he]
   exact PreH15
 
 theorem proof_of_solver_entail_wit_5_split_goal_3 : solver_entail_wit_5_split_goal_3 := by
   unfold solver_entail_wit_5_split_goal_3
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have ht := terminal_frequency_bounds__terminal_result values counts_2 n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   exact ht.2.2.1
 
 theorem proof_of_solver_entail_wit_5_split_goal_4 : solver_entail_wit_5_split_goal_4 := by
   unfold solver_entail_wit_5_split_goal_4
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have ht := terminal_frequency_bounds__terminal_result values counts_2 n_pre i mx c PreH3 PreH7 PreH8 PreH9 PreH1 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   exact ht.2.1.1
-
-theorem proof_of_solver_entail_wit_5_split_goal_5 : solver_entail_wit_5_split_goal_5 := by
-  unfold solver_entail_wit_5_split_goal_5
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-  exact PreH6
 
 theorem proof_of_solver_entail_wit_5 : solver_entail_wit_5 := by
   unfold solver_entail_wit_5
   right
-  intro values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_solver_entail_wit_5_split_goal_1 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-      | exact proof_of_solver_entail_wit_5_split_goal_2 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-      | exact proof_of_solver_entail_wit_5_split_goal_3 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-      | exact proof_of_solver_entail_wit_5_split_goal_4 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-      | exact proof_of_solver_entail_wit_5_split_goal_5 values n_pre counts_2 c mx i cnt PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+      | exact proof_of_solver_entail_wit_5_split_goal_1 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+      | exact proof_of_solver_entail_wit_5_split_goal_2 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+      | exact proof_of_solver_entail_wit_5_split_goal_3 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+      | exact proof_of_solver_entail_wit_5_split_goal_4 values n_pre counts_2 cnt i mx c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P053_1393C_pinkie_pie_eats_patty_cakes_proof_manual

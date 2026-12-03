@@ -10,16 +10,12 @@ Proof.
   LLM_pre_process ltac:(intros; lia).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(intros; apply PreH3; assumption).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_1_split_goal_1 : solver_entail_wit_3_1_split_goal_1.
@@ -81,7 +77,7 @@ Proof.
   }
   Exists 0.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre piles).
+  - cancel (IntArray.full a n piles).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hbridge.
@@ -112,7 +108,7 @@ Proof.
   }
   Exists 1.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre piles).
+  - cancel (IntArray.full a n piles).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hbridge.
@@ -121,7 +117,7 @@ Qed.
 Lemma proof_of_solver_return_wit_3 : solver_return_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Heven : Z.even n_pre = true).
+  assert (Heven : Z.even n = true).
   {
     apply even_of_nonnegative_rem_not_one__return_semantics; [lia | exact PreH1].
   }
@@ -151,7 +147,7 @@ Proof.
   }
   Exists 0.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre piles).
+  - cancel (IntArray.full a n piles).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hbridge.
@@ -160,7 +156,7 @@ Qed.
 Lemma proof_of_solver_return_wit_4 : solver_return_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hodd : Z.even n_pre = false).
+  assert (Hodd : Z.even n = false).
   {
     apply odd_of_nonnegative_rem_nonzero__return_semantics; [lia | lia].
   }
@@ -184,8 +180,19 @@ Proof.
   }
   Exists 1.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre piles).
+  - cancel (IntArray.full a n piles).
   - split_pures.
     + dump_pre_spatial. exact Hspec.
     + dump_pre_spatial. exact Hbridge.
+Qed.
+
+Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  intros k Hk.
+    destruct (Z.eq_dec k c) as [Heq | Hneq].
+  - subst k.
+      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
+      tauto.
+  - match goal with H : forall k : Z, 0 <= k < c -> _ |- _ => apply H; lia end.
 Qed.

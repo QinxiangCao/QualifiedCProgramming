@@ -52,9 +52,6 @@ Proof. Admitted.
 Lemma proof_of_Delete_partial_solve_wit_3 : Delete_partial_solve_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_Delete_partial_solve_wit_4_pure : Delete_partial_solve_wit_4_pure.
-Proof. Admitted.
-
 Lemma proof_of_Delete_partial_solve_wit_4 : Delete_partial_solve_wit_4.
 Proof. Admitted.
 

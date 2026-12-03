@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib.Spec */
 /*
  * Codeforces 985/A - Chess Placing  (rating 1100, IMPLEMENTATION)
  *
@@ -11,6 +14,8 @@
 
 /* QCP_INSERT_BEGIN:shard09-P023-solver-support */
 /*@ Import Coq Require Import AUXLib.MonotonicList */
+/*@ Import Lean import AUXLib.MonotonicList */
+/*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib */
 /*@ Extern Coq
       (Permutation : list Z -> list Z -> Prop)

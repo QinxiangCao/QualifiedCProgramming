@@ -79,14 +79,13 @@ Lemma proof_of_sort_entail_wit_1 : sort_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  Exists (repeat (@None Z) (Z.to_nat 100))
-         (repeat (@None Z) (Z.to_nat 100)).
+  Exists (repeat (@None Z) (Z.to_nat 100)) (repeat (@None Z) (Z.to_nat 100)).
   split_pure_spatial.
   - sep_apply_l_atomic
       (IntArray.undef_full_to_mixed_full ( &( "output" ) ) 100).
     sep_apply_l_atomic
       (IntArray.undef_full_to_mixed_full ( &( "count" ) ) 100).
-    cancel (IntArray.full a_pre n_pre input).
+    cancel (IntArray.full a n input).
     cancel (IntArray.mixed_full ( &( "output" ) ) 100
       (repeat (@None Z) (Z.to_nat 100))).
     cancel (IntArray.mixed_full ( &( "count" ) ) 100
@@ -139,10 +138,10 @@ Proof.
       lia.
   }
   subst count_mixed.
-  Exists (repeat 0 (Z.to_nat 100)) output_mixed_2.
+  Exists output_mixed (repeat 0 (Z.to_nat 100)).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre input).
-    cancel (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed_2).
+  - cancel (IntArray.full a n input).
+    cancel (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed).
     sep_apply_l_atomic
       (IntArray.mixed_full_to_full ( &( "count" ) ) 100
         (repeat 0 (Z.to_nat 100))).
@@ -243,13 +242,13 @@ Lemma proof_of_sort_entail_wit_6_split_goal_1 : sort_entail_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   unfold CountingCumulativeState.
   intros bucket Hbucket.
   unfold CountingHistogramPrefix in PreH14.
   pose proof (PreH14 bucket Hbucket) as Hhistogram.
-  rewrite (sublist_self input n_pre) in Hhistogram by lia.
+  rewrite (sublist_self input n) in Hhistogram by lia.
   rewrite Hhistogram.
   destruct (Z.ltb bucket 1) eqn:Hlt.
   - apply Z.ltb_lt in Hlt.
@@ -264,13 +263,13 @@ Qed.
 Lemma proof_of_sort_entail_wit_6_split_goal_2 : sort_entail_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   unfold CountingHistogramPrefix in PreH14.
   pose proof (PreH14 0 ltac:(lia)) as Hzero.
   pose proof (PreH14 1 ltac:(lia)) as Hone.
-  rewrite (sublist_self input n_pre) in Hzero by lia.
-  rewrite (sublist_self input n_pre) in Hone by lia.
+  rewrite (sublist_self input n) in Hzero by lia.
+  rewrite (sublist_self input n) in Hone by lia.
   replace (1 - 1) with 0 by lia.
   rewrite Hone, Hzero.
   pose proof (counting_frequency_range_sum_bound__histogram_cumulative
@@ -401,8 +400,8 @@ Qed.
 Lemma proof_of_sort_entail_wit_8 : sort_entail_wit_8.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (OldPreH12 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < 100)) -> ((Znth k_5 output_mixed_2 None) = None))) by counting_bounds.
-  assert (OldPreH9 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n_pre)) -> ((0 <= (Znth k_4 input 0)) /\ ((Znth k_4 input 0) < 100)))) by counting_bounds.
+  assert (OldPreH12 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < 100)) -> ((Znth k_5 output_mixed None) = None))) by counting_bounds.
+  assert (OldPreH9 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((0 <= (Znth k_4 input 0)) /\ ((Znth k_4 input 0) < 100)))) by counting_bounds.
 
   assert (Hvalue100 : value = 100) by lia.
   subst value.
@@ -421,7 +420,7 @@ Proof.
   assert
     (Hplacement :
       CountingPlacementProgress
-        input positions_2 positions_2 output_mixed_2 sorted
+        input positions positions output_mixed sorted
         (Zlength input - 1)).
   { apply counting_placement_initial__placement_boundaries;
       assumption. }
@@ -429,7 +428,7 @@ Proof.
     (Hpositive :
       Zlength input - 1 >= 0 ->
       1 <=
-        Znth (Znth (Zlength input - 1) input 0) positions_2 0).
+        Znth (Znth (Zlength input - 1) input 0) positions 0).
   { intros Hnonempty.
     assert
       (Hindex :
@@ -465,7 +464,7 @@ Proof.
     rewrite Hposition.
     apply counting_cumulative_positive_at_In__placement_boundaries;
       [lia | exact Helement_in]. }
-  Exists output_mixed_2 positions_2 positions_2 sorted.
+  Exists positions positions output_mixed sorted.
   split_pure_spatial.
   - repeat cancel.
   - split_pures.
@@ -483,8 +482,8 @@ Qed.
 Lemma proof_of_sort_entail_wit_9_split_goal_1 : sort_entail_wit_9_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (OldPreH19 : forall (bucket: Z) , (((0 <= bucket) /\ (bucket < 100)) -> ((0 <= (Znth bucket positions 0)) /\ ((Znth bucket positions 0) <= n_pre)))) by counting_bounds.
-  assert (OldPreH17 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
+  assert (OldPreH19 : forall (bucket: Z) , (((0 <= bucket) /\ (bucket < 100)) -> ((0 <= (Znth bucket positions 0)) /\ ((Znth bucket positions 0) <= n)))) by counting_bounds.
+  assert (OldPreH17 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
 
   specialize (OldPreH17 i ltac:(lia)).
   specialize (OldPreH19 (Znth i input 0) ltac:(lia)).
@@ -494,7 +493,7 @@ Qed.
 Lemma proof_of_sort_entail_wit_9_split_goal_2 : sort_entail_wit_9_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (OldPreH17 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
+  assert (OldPreH17 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
 
   specialize (OldPreH17 i ltac:(lia)).
   lia.
@@ -503,7 +502,7 @@ Qed.
 Lemma proof_of_sort_entail_wit_9_split_goal_3 : sort_entail_wit_9_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (OldPreH17 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
+  assert (OldPreH17 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
 
   specialize (OldPreH17 i ltac:(lia)).
   lia.
@@ -543,34 +542,34 @@ Qed.
 Lemma proof_of_sort_entail_wit_11 : sort_entail_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (OldPreH23 : forall (bucket: Z) , (((0 <= bucket) /\ (bucket < 100)) -> ((0 <= (Znth bucket positions_2 0)) /\ ((Znth bucket positions_2 0) <= n_pre)))) by counting_bounds.
-  assert (OldPreH25 : forall (k_3: Z) , (((n_pre <= k_3) /\ (k_3 < 100)) -> ((Znth k_3 output_mixed_2 None) = None))) by counting_bounds.
-  assert (OldPreH22 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n_pre)) -> ((0 <= (Znth k_2 sorted_2 0)) /\ ((Znth k_2 sorted_2 0) < 100)))) by counting_bounds.
-  assert (OldPreH21 : forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
+  assert (OldPreH23 : forall (bucket: Z) , (((0 <= bucket) /\ (bucket < 100)) -> ((0 <= (Znth bucket positions 0)) /\ ((Znth bucket positions 0) <= n)))) by counting_bounds.
+  assert (OldPreH25 : forall (k_3: Z) , (((n <= k_3) /\ (k_3 < 100)) -> ((Znth k_3 output_mixed None) = None))) by counting_bounds.
+  assert (OldPreH22 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((0 <= (Znth k_2 sorted 0)) /\ ((Znth k_2 sorted 0) < 100)))) by counting_bounds.
+  assert (OldPreH21 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 100)))) by counting_bounds.
 
   set (new_positions :=
     replace_Znth (Znth i input 0)
-      (Znth (Znth i input 0) positions_2 0 - 1) positions_2).
+      (Znth (Znth i input 0) positions 0 - 1) positions).
   set (new_write_index := Znth (Znth i input 0) new_positions 0).
   set (new_output :=
-    replace_Znth new_write_index (Some (Znth i input 0)) output_mixed_2).
+    replace_Znth new_write_index (Some (Znth i input 0)) output_mixed).
   pose proof
     (counting_placement_step__placement_transition
-      n_pre input i output_mixed_2 bucket_ends_2 sorted_2 positions_2
+      n input i output_mixed bucket_ends sorted positions
       None ltac:(lia) PreH14 PreH15 PreH16 PreH18
       ltac:(lia) OldPreH21 OldPreH22 OldPreH23 OldPreH25 PreH7 PreH29) as Hstep.
   cbn zeta in Hstep.
   change
     ((forall bucket,
       0 <= bucket < 100 ->
-      0 <= Znth bucket new_positions 0 <= n_pre) /\
+      0 <= Znth bucket new_positions 0 <= n) /\
     (i - 1 >= 0 ->
       1 <= Znth (Znth (i - 1) input 0) new_positions 0) /\
     (forall index,
-      n_pre <= index < 100 ->
+      n <= index < 100 ->
       Znth index new_output None = None) /\
-    CountingPlacementProgress input new_positions bucket_ends_2 new_output
-      sorted_2 (i - 1)) in Hstep.
+    CountingPlacementProgress input new_positions bucket_ends new_output
+      sorted (i - 1)) in Hstep.
   destruct Hstep as
     [Hnew_positions_bounds
       [Hnext_positive [Hnew_output_suffix Hnew_progress]]].
@@ -578,19 +577,19 @@ Proof.
   { unfold new_positions. rewrite Zlength_replace_Znth. exact PreH16. }
   assert (Hnew_output_length : Zlength new_output = 100).
   { unfold new_output. rewrite Zlength_replace_Znth. exact PreH18. }
-  Exists new_output bucket_ends_2 new_positions sorted_2.
+  Exists new_positions bucket_ends new_output sorted.
   split_pure_spatial.
   - unfold new_output, new_write_index, new_positions.
-    cancel (IntArray.full a_pre n_pre input).
+    cancel (IntArray.full a n input).
     cancel (IntArray.mixed_full &( "output" ) 100
       (replace_Znth
         (Znth (Znth i input 0)
           (replace_Znth (Znth i input 0)
-            (Znth (Znth i input 0) positions_2 0 - 1) positions_2) 0)
-        (Some (Znth i input 0)) output_mixed_2)).
+            (Znth (Znth i input 0) positions 0 - 1) positions) 0)
+        (Some (Znth i input 0)) output_mixed)).
     cancel (IntArray.full &( "count" ) 100
       (replace_Znth (Znth i input 0)
-        (Znth (Znth i input 0) positions_2 0 - 1) positions_2)).
+        (Znth (Znth i input 0) positions 0 - 1) positions)).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -604,7 +603,7 @@ Qed.
 Lemma proof_of_sort_entail_wit_12 : sort_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (OldPreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n_pre)) -> ((0 <= (Znth k_2 input 0)) /\ ((Znth k_2 input 0) < 100)))) by counting_bounds.
+  assert (OldPreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((0 <= (Znth k_2 input 0)) /\ ((Znth k_2 input 0) < 100)))) by counting_bounds.
 
   assert (Hi : i = -1) by lia.
   subst i.
@@ -617,19 +616,19 @@ Proof.
     rewrite PreH4 in Hindex.
     exact Hindex. }
   pose proof PreH19 as Hprogress.
-  assert (Hsorted : CountingSorted input sorted_2).
+  assert (Hsorted : CountingSorted input sorted).
   { apply CountingPlacementProgress_indexed in Hprogress.
     exact (proj1 Hprogress). }
   assert
     (Hcomplete :
       forall index,
         0 <= index < Zlength input ->
-        Znth index output_mixed None = Some (Znth index sorted_2 0)).
+        Znth index output_mixed None = Some (Znth index sorted 0)).
   { eapply counting_placement_complete__placement_boundaries;
       eassumption. }
   assert
     (Houtput_prefix :
-      sublist 0 n_pre output_mixed = map (@Some Z) sorted_2).
+      sublist 0 n output_mixed = map (@Some Z) sorted).
   { apply counting_output_prefix__placement_boundaries.
     - rewrite PreH8.
       lia.
@@ -637,24 +636,24 @@ Proof.
     - intros index Hindex.
       apply Hcomplete.
       lia. }
-  Exists positions input sorted_2.
+  Exists sorted input positions.
   split_pure_spatial.
   - sep_apply_l_atomic
       (IntArray.mixed_full_split_to_mixed_seg
-        ( &( "output" ) ) n_pre 100 output_mixed).
+        ( &( "output" ) ) n 100 output_mixed).
     + dump_pre_spatial. lia.
     + rewrite Houtput_prefix.
       sep_apply_l_atomic
         (IntArray.mixed_seg_to_seg
-          ( &( "output" ) ) 0 n_pre sorted_2).
+          ( &( "output" ) ) 0 n sorted).
       sep_apply_l_atomic
         (IntArray.mixed_seg_to_undef_seg
-          ( &( "output" ) ) n_pre 100
-          (sublist n_pre 100 output_mixed)).
-      cancel (IntArray.full a_pre n_pre input).
+          ( &( "output" ) ) n 100
+          (sublist n 100 output_mixed)).
+      cancel (IntArray.full a n input).
       cancel (IntArray.full ( &( "count" ) ) 100 positions).
-      cancel (IntArray.seg ( &( "output" ) ) 0 n_pre sorted_2).
-      cancel (IntArray.undef_seg ( &( "output" ) ) n_pre 100).
+      cancel (IntArray.seg ( &( "output" ) ) 0 n sorted).
+      cancel (IntArray.undef_seg ( &( "output" ) ) n 100).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -692,9 +691,9 @@ Lemma proof_of_sort_entail_wit_14_split_goal_1 : sort_entail_wit_14_split_goal_1
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
-  assert (Hlive : live = sorted_2).
+  assert (Hlive : live = sorted).
   {
     eapply counting_copy_complete__copyback.
     - rewrite PreH5, PreH4. reflexivity.
@@ -710,14 +709,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 
   sep_apply_l_atomic
-    (IntArray.seg_to_undef_seg (&( "output" )) 0 n_pre sorted_2).
+    (IntArray.seg_to_undef_seg (&( "output" )) 0 n sorted).
   sep_apply_l_atomic
     (IntArray.undef_seg_merge_to_undef_full
-       (&( "output" )) 0 n_pre 100 ltac:(lia)).
-  sep_apply_l_atomic
-    (IntArray.full_to_undef_full (&( "count" )) 100 bucket_starts).
+       (&( "output" )) 0 n 100 ltac:(lia)).
   simpl.
-  cancel (IntArray.undef_full (&( "count" )) 100).
   replace ((&( "output" )) + 0) with (&( "output" )) by lia.
   cancel (IntArray.undef_full (&( "output" )) 100).
 Qed.

@@ -386,3 +386,18 @@ example : Z.quot (0 + 5 * (-3)) (-3) = Z.quot 0 (-3) + 5 :=
 #print axioms Z.rem_bound_neg_neg
 #print axioms Int64.signed_repr
 #print axioms CompCert.Int64.mul_signed
+
+namespace CompCertInt32Contracts
+
+open CompCert.Int
+
+example (x : _root_.Int) (h : -1 < x ∧ x < modulus) :
+    intval (mkint x h) = x := rfl
+
+example (x : int) : -1 < intval x ∧ intval x < modulus := intrange x
+
+example (x : int) : _root_.Int :=
+  match x with
+  | mkint v _ => v
+
+end CompCertInt32Contracts

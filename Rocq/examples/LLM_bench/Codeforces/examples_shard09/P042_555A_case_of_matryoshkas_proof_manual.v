@@ -13,43 +13,39 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH5.
-  assumption.
+  subst p.
+  pose proof (usable_prefix_bounds__matryoshka_minimum
+    n chains PreH1 PreH6).
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst p_pre.
+  subst p.
   pose proof (usable_prefix_bounds__matryoshka_minimum
-    n_pre chains PreH1 PreH6).
+    n chains PreH1 PreH6).
   lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst p_pre.
-  pose proof (usable_prefix_bounds__matryoshka_minimum
-    n_pre chains PreH1 PreH6).
-  lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_1_split_goal_5 : solver_entail_wit_1_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  subst k_pre.
+  subst k.
   pose proof (chain_collection_bounds__loop_invariant
-    n_pre chains PreH1 PreH6).
+    n chains PreH1 PreH6).
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_6 : solver_entail_wit_1_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH7.
-  assumption.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -58,8 +54,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -68,7 +62,7 @@ Proof.
   subst ops.
   symmetry.
   rewrite prefix_extraction_cost_step__loop_invariant by
-    (subst k_pre; lia).
+    (subst k; lia).
   lia.
 Qed.
 
@@ -77,9 +71,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite PreH17.
   pose proof (prefix_extraction_cost_step__loop_invariant
-    chains i ltac:(subst k_pre; lia)).
+    chains i ltac:(subst k; lia)).
   pose proof (prefix_extraction_cost_bound__loop_invariant
-    n_pre chains (i + 1) PreH2 PreH4 ltac:(subst k_pre; lia)).
+    n chains (i + 1) PreH2 PreH4 ltac:(subst k; lia)).
   lia.
 Qed.
 
@@ -93,13 +87,13 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = k_pre) by lia.
+  assert (i = k) by lia.
   subst i.
   subst ops.
-  subst p_pre.
-  subst k_pre.
+  subst p.
+  subst k.
   rewrite prefix_extraction_cost_full__matryoshka_minimum.
-  rewrite (pre_total_length__matryoshka_minimum n_pre chains) by assumption.
+  rewrite (pre_total_length__matryoshka_minimum n chains) by assumption.
   apply matryoshka_solver_result__global_schedule; assumption.
 Qed.
 

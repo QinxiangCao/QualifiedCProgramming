@@ -1,3 +1,6 @@
+/*@ Printing Lean Name tt := Unit.unit */
+/*@ Printing Lean Name safeExec := MonadLib.StateRelMonad.safeExec */
+/*@ Printing Lean Name ATrue := MonadLib.StateRelMonad.ATrue */
 /*@ Import Lean import MonadLib.StateRelMonad.safeexec_lib */
 /*@ Import Lean open MonadLib MonadLib.StateRelMonad */
 /*@ Printing Lean Name program := MonadLib.StateRelMonad.M */

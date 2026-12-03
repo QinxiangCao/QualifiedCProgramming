@@ -25,16 +25,10 @@ Proof. Admitted.
 Lemma proof_of_sll_copy_partial_solve_wit_1 : sll_copy_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_sll_copy_partial_solve_wit_2_pure : sll_copy_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_sll_copy_partial_solve_wit_2 : sll_copy_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_sll_copy_partial_solve_wit_3 : sll_copy_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_sll_copy_partial_solve_wit_4_pure : sll_copy_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_sll_copy_partial_solve_wit_4 : sll_copy_partial_solve_wit_4.

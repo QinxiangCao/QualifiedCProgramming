@@ -35,9 +35,9 @@ Lemma proof_of_alpha_equiv_return_wit_13 : alpha_equiv_return_wit_13.
 Proof.
   LLM_pre_process ltac:(int_auto).
   split_pure_spatial.
-  - pose proof (store_term_fold_out t2_pre term2 PreH3) as Hfold2.
+  - pose proof (store_term_fold_out t2 term2 PreH3) as Hfold2.
     sep_apply Hfold2.
-    pose proof (store_term_fold_out t1_pre term1 PreH2) as Hfold1.
+    pose proof (store_term_fold_out t1 term1 PreH2) as Hfold1.
     sep_apply Hfold1.
     cancel.
   - split_pures; dump_pre_spatial.
@@ -55,12 +55,12 @@ Proof.
   rewrite PreH5, PreH6.
   Exists y z.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> z).
+  - cancel (&( t2 # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> z).
     cancel (store_string z str2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y).
     cancel (store_string y str1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str2)).
+    cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str1)).
+    cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str2)).
   - split_pures; dump_pre_spatial; auto.
     rewrite Heq.
     reflexivity.
@@ -75,12 +75,12 @@ Proof.
   rewrite PreH5, PreH6.
   Exists y z.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> z).
+  - cancel (&( t2 # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> z).
     cancel (store_string z str2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y).
     cancel (store_string y str1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str2)).
+    cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str1)).
+    cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID (TermVar str2)).
   - split_pures; dump_pre_spatial; auto.
     rewrite Heq.
     reflexivity.
@@ -92,12 +92,12 @@ Proof.
   unfold store_term, term_alpha_eqn, term_alpha_eq.
   rewrite PreH4, PreH5.
   split_pure_spatial.
-  - cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
+  - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
+    cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
   - split_pures; dump_pre_spatial; auto.
     destruct (ctID typ1 =? ctID typ2)%Z eqn:E.
     + apply Z.eqb_eq in E.
@@ -111,12 +111,12 @@ Proof.
   unfold store_term.
   rewrite PreH6, PreH7.
   split_pure_spatial.
-  - cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
+  - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
+    cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn, term_alpha_eq.
     rewrite PreH3 at 1.
@@ -133,12 +133,12 @@ Proof.
   unfold store_term.
   rewrite PreH6, PreH7.
   split_pure_spatial.
-  - cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
+  - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
+    cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn, term_alpha_eq.
     rewrite PreH3 at 1.
@@ -156,12 +156,12 @@ Proof.
   unfold store_term.
   rewrite PreH5, PreH6.
   split_pure_spatial.
-  - cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
+  - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ1 con1)).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ1).
+    cancel (&( t1 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con1).
+    cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID (TermConst typ2 con2)).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID typ2).
+    cancel (&( t2 # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> con2).
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn, term_alpha_eq.
     rewrite PreH2 at 1.
@@ -186,20 +186,10 @@ Proof.
   fold store_term.
   Exists y1 z1 y2 z2.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z2).
-    cancel (store_term y2 lt2).
-    cancel (store_term z2 rt2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z1).
-    cancel (store_term y1 lt1).
-    cancel (store_term z1 rt1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermApply lt1 rt1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermApply lt2 rt2)).
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn in *.
-    unfold term_alpha_eq.
-    fold term_alpha_eq.
+    unfold term_alpha_eq; fold term_alpha_eq.
     destruct (term_alpha_eq lt1 lt2) eqn:Eql; [ | reflexivity].
     destruct (term_alpha_eq rt1 rt2) eqn:Eqr; [ | reflexivity].
     lia.
@@ -213,20 +203,10 @@ Proof.
   fold store_term.
   Exists y1 z1 y2 z2.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z2).
-    cancel (store_term y2 lt2).
-    cancel (store_term z2 rt2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z1).
-    cancel (store_term y1 lt1).
-    cancel (store_term z1 rt1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermApply lt1 rt1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermApply lt2 rt2)).
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn in *.
-    unfold term_alpha_eq.
-    fold term_alpha_eq.
+    unfold term_alpha_eq; fold term_alpha_eq.
     destruct (term_alpha_eq rt1 rt2) eqn:Eqr; [ | contradiction].
     destruct (term_alpha_eq lt1 lt2) eqn:Eql; [ | contradiction].
     reflexivity.
@@ -240,21 +220,12 @@ Proof.
   fold store_term.
   Exists y1 z1 y2 z2.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z2).
-    cancel (store_term y2 lt2).
-    cancel (store_term z2 rt2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z1).
-    cancel (store_term y1 lt1).
-    cancel (store_term z1 rt1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermApply lt1 rt1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermApply lt2 rt2)).
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn in *.
-    unfold term_alpha_eq.
-    fold term_alpha_eq.
-    destruct (term_alpha_eq lt1 lt2) eqn:Eql; [ simpl in PreH2; lia | reflexivity].
+    unfold term_alpha_eq; fold term_alpha_eq.
+    destruct (term_alpha_eq lt1 lt2) eqn:Eql;
+      [simpl in PreH2; lia | reflexivity].
 Qed.
 
 Lemma proof_of_alpha_equiv_return_wit_3 : alpha_equiv_return_wit_3.
@@ -265,25 +236,12 @@ Proof.
   fold store_term.
   Exists y1 z1 y2 z2.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z2).
-    cancel (store_string y2 qv2).
-    cancel (store_term z2 qterm2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z1).
-    cancel (store_string y1 qv1).
-    cancel (store_term z1 qterm1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt1 qv1 qterm1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt2 qv2 qterm2)).
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn in *.
-    unfold term_alpha_eq.
-    fold term_alpha_eq.
-    destruct (qtID qt1 =? qtID qt2)%Z eqn:Eq; [ | reflexivity].
-    apply Z.eqb_eq in Eq.
-    congruence.
+    unfold term_alpha_eq; fold term_alpha_eq.
+    destruct (qtID qt1 =? qtID qt2)%Z eqn:Eq;
+      [apply Z.eqb_eq in Eq; congruence | reflexivity].
 Qed.
 
 Lemma proof_of_alpha_equiv_return_wit_2 : alpha_equiv_return_wit_2.
@@ -294,65 +252,35 @@ Proof.
   fold store_term.
   Exists y1 z1 y2 z2.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z2).
-    cancel (store_string y2 qv2).
-    cancel (store_term z2 qterm2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z1).
-    cancel (store_string y1 qv1).
-    cancel (store_term z1 qterm1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt1 qv1 qterm1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt2 qv2 qterm2)).
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn in *.
-    unfold term_alpha_eq.
-    fold term_alpha_eq.
-    rewrite PreH2 in PreH3. 
+    unfold term_alpha_eq; fold term_alpha_eq.
+    rewrite PreH2 in PreH3.
     unfold list_Z_cmp in PreH3.
     destruct (qtID qt1 =? qtID qt2)%Z eqn:Eq.
     + destruct (list_Z_eqb qv1 qv2) eqn:vEq; [ | congruence].
       pose proof list_Z_eqb2eq qv1 qv2 vEq as vvEq.
       pose proof (term_subst_v_same_name qv1 qv2 qterm2 vvEq) as qtEq.
-      rewrite qtEq.
-      tauto.
-    + destruct (list_Z_eqb qv1 qv2) eqn:vEq; [ | congruence].
-      rewrite Z.eqb_neq in Eq.
-      congruence.
+      rewrite qtEq; tauto.
+    + apply Z.eqb_neq in Eq; congruence.
 Qed.
 
 Lemma proof_of_alpha_equiv_return_wit_1 : alpha_equiv_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold store_term.
-  rewrite PreH11, PreH12.
+  rewrite PreH10, PreH11.
   fold store_term.
   Exists y1 z1 y2 z2.
   split_pure_spatial.
-  - cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y2).
-    cancel (&( t2_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z2).
-    cancel (store_string y2 qv2).
-    cancel (store_term z2 qterm2).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y1).
-    cancel (&( t1_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z1).
-    cancel (store_string y1 qv1).
-    cancel (store_term z1 qterm1).
-    cancel (&( t1_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt1 qv1 qterm1)).
-    cancel (&( t2_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt2 qv2 qterm2)).
+  - repeat cancel.
   - split_pures; dump_pre_spatial; auto.
     unfold term_alpha_eqn in *.
-    unfold term_alpha_eq.
-    fold term_alpha_eq.
-    destruct (qtID qt1 =? qtID qt2)%Z eqn:Eq.
-    + auto.
-    + rewrite Z.eqb_neq in Eq.
-      congruence.
+    unfold term_alpha_eq; fold term_alpha_eq.
+    destruct (qtID qt1 =? qtID qt2)%Z eqn:Eq;
+      [auto | apply Z.eqb_neq in Eq; congruence].
 Qed.
-
 
 Lemma proof_of_alpha_equiv_which_implies_wit_1_split_goal_1 : alpha_equiv_which_implies_wit_1_split_goal_1.
 Proof.
@@ -391,19 +319,19 @@ Qed.
 Lemma proof_of_alpha_equiv_which_implies_wit_1 : alpha_equiv_which_implies_wit_1.
 Proof.
   aggressive_pre_process.
-  - sep_apply (proof_of_alpha_equiv_which_implies_wit_1_split_goal_spatial term2 term1 t1 t2).
-    cancel.
-  - exact (proof_of_alpha_equiv_which_implies_wit_1_split_goal_1 term2 term1 t1 t2).
-  - exact (proof_of_alpha_equiv_which_implies_wit_1_split_goal_2 term2 term1 t1 t2).
+  - Goal_apply proof_of_alpha_equiv_which_implies_wit_1_split_goal_spatial.
+  - Goal_apply proof_of_alpha_equiv_which_implies_wit_1_split_goal_1.
+  - Goal_apply proof_of_alpha_equiv_which_implies_wit_1_split_goal_2.
 Qed.
-   Lemma proof_of_alpha_equiv_which_implies_wit_2 : alpha_equiv_which_implies_wit_2.
+
+Lemma proof_of_alpha_equiv_which_implies_wit_2 : alpha_equiv_which_implies_wit_2.
 Proof. 
   LLM_pre_process ltac:(int_auto).
   sep_apply store_term'_Var; [ | tauto | unfold NULL in *; lia]; unfold NULL.
   Intros v1 y1.
   sep_apply store_term'_Var; [ | tauto | unfold NULL in *; lia]; unfold NULL.
   Intros v2 y2.
-  Exists y2 y1 v2 v1.
+  Exists y1 y2 v1 v2.
   split_pure_spatial.
   - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID term1).
     cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID term2).
@@ -421,7 +349,7 @@ Proof.
   Intros ty1 c1.
   sep_apply store_term'_Const; [ | tauto | unfold NULL in *; lia]; unfold NULL.
   Intros ty2 c2.
-  Exists ty2 c2 ty1 c1.
+  Exists c1 ty1 c2 ty2.
   split_pure_spatial.
   - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID term1).
     cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID term2).
@@ -440,8 +368,7 @@ Proof.
   Intros ltt1 rtt1 yy1 zz1.
   sep_apply store_term'_Apply; [ | tauto | unfold NULL in *; lia]; unfold NULL.
   Intros ltt2 rtt2 yy2 zz2.
-  Exists zz2 zz1 yy2 yy1.
-  Exists ltt2 rtt2 ltt1 rtt1.
+  Exists yy1 zz1 ltt1 rtt1 yy2 zz2 ltt2 rtt2.
   split_pure_spatial.
   - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID term1).
     cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID term2).
@@ -464,9 +391,7 @@ Proof.
   Intros qtt1 qvv1 bb1 yy1 zz1.
   sep_apply store_term'_Quant; [ | tauto | unfold NULL in *; lia]; unfold NULL.
   Intros qtt2 qvv2 bb2 yy2 zz2.
-  Exists zz2 zz1 yy2 yy1.
-  Exists qtt2 qvv2 bb2.
-  Exists qtt1 qvv1 bb1.
+  Exists yy1 zz1 qtt1 qvv1 bb1 yy2 zz2 qtt2 qvv2 bb2.
   split_pure_spatial.
   - cancel (&( t1 # "term" ->ₛ "type") # Int |-> termtypeID term1).
     cancel (&( t2 # "term" ->ₛ "type") # Int |-> termtypeID term2).

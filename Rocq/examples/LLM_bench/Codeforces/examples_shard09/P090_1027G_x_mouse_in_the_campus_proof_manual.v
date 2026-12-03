@@ -27,7 +27,7 @@ Qed.
 Lemma proof_of_mulmod_entail_wit_1_split_goal_3 : mulmod_entail_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos b_pre modulus_pre ltac:(lia) ltac:(lia)) as Hbrem.
+  pose proof (Z.rem_bound_pos b modulus ltac:(lia) ltac:(lia)) as Hbrem.
   subst.
   lia.
 Qed.
@@ -35,7 +35,7 @@ Qed.
 Lemma proof_of_mulmod_entail_wit_1_split_goal_4 : mulmod_entail_wit_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos a_pre modulus_pre ltac:(lia) ltac:(lia)) as Harem.
+  pose proof (Z.rem_bound_pos a modulus ltac:(lia) ltac:(lia)) as Harem.
   subst.
   lia.
 Qed.
@@ -43,7 +43,7 @@ Qed.
 Lemma proof_of_mulmod_entail_wit_1_split_goal_5 : mulmod_entail_wit_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_bound_pos a_pre modulus_pre ltac:(lia) ltac:(lia)) as Harem.
+  pose proof (Z.rem_bound_pos a modulus ltac:(lia) ltac:(lia)) as Harem.
   subst.
   lia.
 Qed.
@@ -71,11 +71,11 @@ Proof.
   replace 1 with (Z.ones 1) in PreH18 by reflexivity.
   rewrite Z.land_ones in PreH18 by lia.
   cbn [Z.ones Z.pow] in PreH18.
-  pose proof (Z.mod_pos_bound b 2 ltac:(lia)) as Hbmod.
-  pose proof (Z.div_mod b 2 ltac:(lia)) as Hbdiv.
+  pose proof (Z.mod_pos_bound b_2 2 ltac:(lia)) as Hbmod.
+  pose proof (Z.div_mod b_2 2 ltac:(lia)) as Hbdiv.
   replace (Z.pow_pos 2 1) with 2 in * by reflexivity.
-  replace (r + a - modulus_pre + (a * 2 - modulus_pre) * (b / 2))
-    with ((r + a * b) - modulus_pre * (1 + b / 2)) by nia.
+  replace (r + a_2 - modulus + (a_2 * 2 - modulus) * (b_2 / 2))
+    with ((r + a_2 * b_2) - modulus * (1 + b_2 / 2)) by nia.
   rewrite Zminus_mod.
   rewrite Zmult_mod.
   rewrite Z.mod_same by lia.
@@ -133,11 +133,11 @@ Proof.
   replace 1 with (Z.ones 1) in PreH18 by reflexivity.
   rewrite Z.land_ones in PreH18 by lia.
   cbn [Z.ones Z.pow] in PreH18.
-  pose proof (Z.mod_pos_bound b 2 ltac:(lia)) as Hbmod.
-  pose proof (Z.div_mod b 2 ltac:(lia)) as Hbdiv.
+  pose proof (Z.mod_pos_bound b_2 2 ltac:(lia)) as Hbmod.
+  pose proof (Z.div_mod b_2 2 ltac:(lia)) as Hbdiv.
   replace (Z.pow_pos 2 1) with 2 in * by reflexivity.
-  replace (r + a + (a * 2 - modulus_pre) * (b / 2))
-    with ((r + a * b) - modulus_pre * (b / 2)) by nia.
+  replace (r + a_2 + (a_2 * 2 - modulus) * (b_2 / 2))
+    with ((r + a_2 * b_2) - modulus * (b_2 / 2)) by nia.
   rewrite Zminus_mod.
   rewrite Zmult_mod.
   rewrite Z.mod_same by lia.
@@ -195,11 +195,11 @@ Proof.
   replace 1 with (Z.ones 1) in PreH17 by reflexivity.
   rewrite Z.land_ones in PreH17 by lia.
   cbn [Z.ones Z.pow] in PreH17.
-  pose proof (Z.mod_pos_bound b 2 ltac:(lia)) as Hbmod.
-  pose proof (Z.div_mod b 2 ltac:(lia)) as Hbdiv.
+  pose proof (Z.mod_pos_bound b_2 2 ltac:(lia)) as Hbmod.
+  pose proof (Z.div_mod b_2 2 ltac:(lia)) as Hbdiv.
   replace (Z.pow_pos 2 1) with 2 in * by reflexivity.
-  replace (r + (a * 2 - modulus_pre) * (b / 2))
-    with ((r + a * b) - modulus_pre * (b / 2)) by nia.
+  replace (r + (a_2 * 2 - modulus) * (b_2 / 2))
+    with ((r + a_2 * b_2) - modulus * (b_2 / 2)) by nia.
   rewrite Zminus_mod.
   rewrite Zmult_mod.
   rewrite Z.mod_same by lia.
@@ -255,19 +255,19 @@ Proof.
   rewrite Z.shiftr_div_pow2 by lia.
   simpl Z.pow.
   change (Z.pow_pos 2 1) with 2 in *.
-  assert (Hbit : Z.land b 1 = b mod 2).
+  assert (Hbit : Z.land b_2 1 = b_2 mod 2).
   {
-    change (Z.land b (Z.ones 1) = b mod 2).
+    change (Z.land b_2 (Z.ones 1) = b_2 mod 2).
     rewrite Z.land_ones by lia.
     reflexivity.
   }
-  assert (Hmod : b mod 2 = 1).
-  { pose proof (Z.mod_pos_bound b 2 ltac:(lia)). lia. }
-  pose proof (Z.div_mod b 2 ltac:(lia)) as Hdecomp.
-  replace ((r + a - modulus_pre + (a * 2) * (b / 2)) mod modulus_pre)
-    with ((r + a * b - modulus_pre) mod modulus_pre) by (f_equal; nia).
-  change ((r + a * b - modulus_pre) mod modulus_pre =
-          (a_pre * b_pre) mod modulus_pre).
+  assert (Hmod : b_2 mod 2 = 1).
+  { pose proof (Z.mod_pos_bound b_2 2 ltac:(lia)). lia. }
+  pose proof (Z.div_mod b_2 2 ltac:(lia)) as Hdecomp.
+  replace ((r + a_2 - modulus + (a_2 * 2) * (b_2 / 2)) mod modulus)
+    with ((r + a_2 * b_2 - modulus) mod modulus) by (f_equal; nia).
+  change ((r + a_2 * b_2 - modulus) mod modulus =
+          (a * b) mod modulus).
   rewrite <- Zminus_mod_idemp_r.
   rewrite Z_mod_same_full.
   rewrite Z.sub_0_r.
@@ -293,7 +293,7 @@ Qed.
 Lemma proof_of_mulmod_entail_wit_2_4_split_goal_4 : mulmod_entail_wit_2_4_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (unsigned_Lastnbits_range (Z.shiftl a 1) 64 ltac:(lia)).
+  pose proof (unsigned_Lastnbits_range (Z.shiftl a_2 1) 64 ltac:(lia)).
   lia.
 Qed.
 
@@ -317,17 +317,17 @@ Proof.
   rewrite Z.shiftr_div_pow2 by lia.
   simpl Z.pow.
   change (Z.pow_pos 2 1) with 2 in *.
-  assert (Hbit : Z.land b 1 = b mod 2).
+  assert (Hbit : Z.land b_2 1 = b_2 mod 2).
   {
-    change (Z.land b (Z.ones 1) = b mod 2).
+    change (Z.land b_2 (Z.ones 1) = b_2 mod 2).
     rewrite Z.land_ones by lia.
     reflexivity.
   }
-  assert (Hmod : b mod 2 = 1).
-  { pose proof (Z.mod_pos_bound b 2 ltac:(lia)). lia. }
-  pose proof (Z.div_mod b 2 ltac:(lia)) as Hdecomp.
-  replace ((r + a + (a * 2) * (b / 2)) mod modulus_pre)
-    with ((r + a * b) mod modulus_pre) by (f_equal; nia).
+  assert (Hmod : b_2 mod 2 = 1).
+  { pose proof (Z.mod_pos_bound b_2 2 ltac:(lia)). lia. }
+  pose proof (Z.div_mod b_2 2 ltac:(lia)) as Hdecomp.
+  replace ((r + a_2 + (a_2 * 2) * (b_2 / 2)) mod modulus)
+    with ((r + a_2 * b_2) mod modulus) by (f_equal; nia).
   exact PreH16.
 Qed.
 
@@ -350,7 +350,7 @@ Qed.
 Lemma proof_of_mulmod_entail_wit_2_5_split_goal_4 : mulmod_entail_wit_2_5_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (unsigned_Lastnbits_range (Z.shiftl a 1) 64 ltac:(lia)).
+  pose proof (unsigned_Lastnbits_range (Z.shiftl a_2 1) 64 ltac:(lia)).
   lia.
 Qed.
 
@@ -374,17 +374,17 @@ Proof.
   rewrite Z.shiftr_div_pow2 by lia.
   simpl Z.pow.
   change (Z.pow_pos 2 1) with 2 in *.
-  assert (Hbit : Z.land b 1 = b mod 2).
+  assert (Hbit : Z.land b_2 1 = b_2 mod 2).
   {
-    change (Z.land b (Z.ones 1) = b mod 2).
+    change (Z.land b_2 (Z.ones 1) = b_2 mod 2).
     rewrite Z.land_ones by lia.
     reflexivity.
   }
-  assert (Hmod : b mod 2 = 0).
+  assert (Hmod : b_2 mod 2 = 0).
   { lia. }
-  pose proof (Z.div_mod b 2 ltac:(lia)) as Hdecomp.
-  replace ((r + (a * 2) * (b / 2)) mod modulus_pre)
-    with ((r + a * b) mod modulus_pre) by (f_equal; nia).
+  pose proof (Z.div_mod b_2 2 ltac:(lia)) as Hdecomp.
+  replace ((r + (a_2 * 2) * (b_2 / 2)) mod modulus)
+    with ((r + a_2 * b_2) mod modulus) by (f_equal; nia).
   exact PreH15.
 Qed.
 
@@ -407,7 +407,7 @@ Qed.
 Lemma proof_of_mulmod_entail_wit_2_6_split_goal_4 : mulmod_entail_wit_2_6_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (unsigned_Lastnbits_range (Z.shiftl a 1) 64 ltac:(lia)).
+  pose proof (unsigned_Lastnbits_range (Z.shiftl a_2 1) 64 ltac:(lia)).
   lia.
 Qed.
 
@@ -425,7 +425,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst modulus0 a0 b0.
   unfold MulLoopState in PreH14.
-  subst b.
+  subst b_2.
   rewrite Z.mul_0_r, Z.add_0_r in PreH14.
   rewrite Z.mod_small in PreH14 by lia.
   rewrite Z.rem_mod_nonneg by nia.
@@ -444,10 +444,10 @@ Proof.
   subst modulus0.
   unfold PowLoopState.
   rewrite !Z.rem_mod_nonneg by lia.
-  destruct (Z.eq_dec modulus_pre 1) as [Heq | Hneq].
-  - subst modulus_pre.
+  destruct (Z.eq_dec modulus 1) as [Heq | Hneq].
+  - subst modulus.
     rewrite !Z.mod_1_r. reflexivity.
-  - assert (Hone : 1 mod modulus_pre = 1).
+  - assert (Hone : 1 mod modulus = 1).
     { apply Z.mod_small. lia. }
     rewrite Hone, Z.mul_1_l.
     apply pow_mod_base__powmod_loop; lia.
@@ -458,7 +458,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst modulus0.
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound 1 modulus_pre ltac:(lia)).
+  pose proof (Z.mod_pos_bound 1 modulus ltac:(lia)).
   lia.
 Qed.
 
@@ -467,7 +467,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst modulus0.
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound 1 modulus_pre ltac:(lia)).
+  pose proof (Z.mod_pos_bound 1 modulus ltac:(lia)).
   lia.
 Qed.
 
@@ -476,7 +476,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst modulus0 base.
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound b_pre modulus_pre ltac:(lia)).
+  pose proof (Z.mod_pos_bound b modulus ltac:(lia)).
   lia.
 Qed.
 
@@ -485,7 +485,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst modulus0 base.
   rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound b_pre modulus_pre ltac:(lia)).
+  pose proof (Z.mod_pos_bound b modulus ltac:(lia)).
   lia.
 Qed.
 
@@ -513,7 +513,7 @@ Proof.
   rewrite Z.shiftr_div_pow2 by lia.
   change (2 ^ 1) with 2.
   pose proof
-    (Z.div_le_upper_bound e 2 e ltac:(lia) ltac:(nia)) as Hhalf_le.
+    (Z.div_le_upper_bound e_2 2 e_2 ltac:(lia) ltac:(nia)) as Hhalf_le.
   lia.
 Qed.
 
@@ -547,7 +547,7 @@ Proof.
   rewrite Z.shiftr_div_pow2 by lia.
   change (2 ^ 1) with 2.
   pose proof
-    (Z.div_le_upper_bound e 2 e ltac:(lia) ltac:(nia)) as Hhalf_le.
+    (Z.div_le_upper_bound e_2 2 e_2 ltac:(lia) ltac:(nia)) as Hhalf_le.
   lia.
 Qed.
 
@@ -571,7 +571,7 @@ Lemma proof_of_powmod_return_wit_1_split_goal_1 : powmod_return_wit_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold PowLoopState in PreH13.
-  subst base. subst exponent. subst modulus0. subst e.
+  subst base. subst exponent. subst modulus0. subst e_2.
   rewrite Z.pow_0_r, Z.mul_1_r in PreH13.
   rewrite Z.mod_small in PreH13 by lia.
   rewrite Z.rem_mod_nonneg by lia.
@@ -602,7 +602,7 @@ Proof.
   unfold GcdLoopState in *.
   etransitivity.
   - apply Z.gcd_comm.
-  - rewrite (Z.gcd_rem a b PreH10).
+  - rewrite (Z.gcd_rem a_2 b_2 PreH10).
     rewrite <- PreH9.
     apply Z.gcd_comm.
 Qed.
@@ -610,8 +610,8 @@ Qed.
 Lemma proof_of_gcd__entail_wit_2_split_goal_2 : gcd__entail_wit_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_nonneg a b PreH10 PreH5) as Hrem_nonneg.
-  pose proof (Z.rem_bound_abs a b PreH10) as Hrem_bound.
+  pose proof (Z.rem_nonneg a_2 b_2 PreH10 PreH5) as Hrem_nonneg.
+  pose proof (Z.rem_bound_abs a_2 b_2 PreH10) as Hrem_bound.
   rewrite !Z.abs_eq in Hrem_bound by lia.
   lia.
 Qed.
@@ -619,7 +619,7 @@ Qed.
 Lemma proof_of_gcd__entail_wit_2_split_goal_3 : gcd__entail_wit_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (Z.rem_nonneg a b PreH10 PreH5) as Hrem_nonneg.
+  pose proof (Z.rem_nonneg a_2 b_2 PreH10 PreH5) as Hrem_nonneg.
   lia.
 Qed.
 
@@ -635,7 +635,7 @@ Lemma proof_of_gcd__return_wit_1_split_goal_1 : gcd__return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdLoopState in *.
-  subst b.
+  subst b_2.
   rewrite Z.gcd_0_r in PreH9.
   rewrite Z.abs_eq in PreH9 by lia.
   assert (Hdiv : (Z.gcd a0 b0 | a0 + b0)).
@@ -663,7 +663,7 @@ Lemma proof_of_gcd__return_wit_1_split_goal_2 : gcd__return_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold GcdLoopState in *.
-  subst b.
+  subst b_2.
   rewrite Z.gcd_0_r in PreH9.
   rewrite Z.abs_eq in PreH9 by lia.
   exact PreH9.
@@ -766,7 +766,7 @@ Proof.
     rewrite !Z.abs_eq in PreH1 by lia.
     rewrite Z.mul_1_l in PreH1.
     exact PreH1. }
-  pose proof (order_factor_step_div_ex x_pre modulus_pre phi_pre q t ord
+  pose proof (order_factor_step_div_ex x modulus phi q t ord
                 PreH13 Hmod) as Hstate.
   unfold OrderFactorStateEx in Hstate.
   rewrite PreH4.
@@ -783,7 +783,7 @@ Proof.
     rewrite !Z.abs_eq in PreH1 by lia.
     rewrite Z.mul_1_l in PreH1.
     exact PreH1. }
-  pose proof (order_factor_step_div_ex x_pre modulus_pre phi_pre q t ord
+  pose proof (order_factor_step_div_ex x modulus phi q t ord
                 PreH13 Hmod) as Hstate.
   unfold OrderFactorStateEx in Hstate.
   tauto.
@@ -843,9 +843,9 @@ Proof.
   rewrite Z.sgn_pos in PreH5 by lia.
   rewrite !Z.abs_eq in PreH5 by lia.
   rewrite Z.mul_1_l in PreH5.
-  assert (Hpow : Z.pow x_pre (ord / q) mod modulus_pre = 1).
+  assert (Hpow : Z.pow x (ord / q) mod modulus = 1).
   { apply rem_one_implies_mod_one__order_entry_and_factorization; [lia | congruence]. }
-  pose proof (order_strip_step_div_ex x_pre modulus_pre phi_pre q t ord
+  pose proof (order_strip_step_div_ex x modulus phi q t ord
                 PreH17 PreH5 Hpow) as Hstate.
   unfold OrderStripStateEx, OrderFactorStateEx in Hstate.
   destruct Hstate as [(_ & _ & _ & _ & _ & _ & [excess [Hcore _]]) _].
@@ -863,9 +863,9 @@ Proof.
   rewrite Z.sgn_pos in PreH5 by lia.
   rewrite !Z.abs_eq in PreH5 by lia.
   rewrite Z.mul_1_l in PreH5.
-  assert (Hpow : Z.pow x_pre (ord / q) mod modulus_pre = 1).
+  assert (Hpow : Z.pow x (ord / q) mod modulus = 1).
   { apply rem_one_implies_mod_one__order_entry_and_factorization; [lia | congruence]. }
-  pose proof (order_strip_step_div_ex x_pre modulus_pre phi_pre q t ord
+  pose proof (order_strip_step_div_ex x modulus phi q t ord
                 PreH17 PreH5 Hpow) as Hstate.
   unfold OrderStripStateEx, OrderFactorStateEx in Hstate.
   destruct Hstate as [(_ & _ & _ & _ & _ & _ & [excess [Hcore _]]) _].
@@ -903,14 +903,14 @@ Lemma proof_of_order_entail_wit_6_2_split_goal_1 : order_entail_wit_6_2_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst x0; subst modulus0; subst phi0.
-  eapply (order_strip_exit_power_ex x_pre modulus_pre phi_pre q t ord retval).
+  eapply (order_strip_exit_power_ex x modulus phi q t ord retval).
   - exact PreH17.
   - rewrite <- Z.rem_mod_nonneg by lia.
     exact PreH5.
   - assert (Hquot : ord ÷ q = ord / q) by (apply Z.quot_div_nonneg; lia).
     assert (Hremmod :
-      Z.rem (Z.pow x_pre (ord ÷ q)) modulus_pre =
-      Z.pow x_pre (ord ÷ q) mod modulus_pre).
+      Z.rem (Z.pow x (ord ÷ q)) modulus =
+      Z.pow x (ord ÷ q) mod modulus).
     { apply rem_eq_mod_of_nonnegative_remainder__order_strip_and_exits.
       - lia.
       - rewrite <- PreH2; exact PreH3. }
@@ -976,14 +976,14 @@ Proof.
   { rewrite <- Z.rem_mod_nonneg by lia; exact PreH5. }
   assert (Hquot : ord ÷ t = ord / t) by (apply Z.quot_div_nonneg; lia).
   assert (Hremmod :
-    Z.rem (Z.pow x_pre (ord ÷ t)) modulus_pre =
-    Z.pow x_pre (ord ÷ t) mod modulus_pre).
+    Z.rem (Z.pow x (ord ÷ t)) modulus =
+    Z.pow x (ord ÷ t) mod modulus).
   { apply rem_eq_mod_of_nonnegative_remainder__order_strip_and_exits.
     - lia.
     - rewrite <- PreH2, PreH1; lia. }
-  assert (Hpow : Z.pow x_pre (ord / t) mod modulus_pre = 1).
+  assert (Hpow : Z.pow x (ord / t) mod modulus = 1).
   { rewrite <- Hquot, <- Hremmod, <- PreH2, PreH1; reflexivity. }
-  pose proof (order_final_step_div_ex x_pre modulus_pre phi_pre t ord
+  pose proof (order_final_step_div_ex x modulus phi t ord
                 PreH15 Hmod Hpow) as Hstate.
   rewrite Hquot.
   exact Hstate.
@@ -997,14 +997,14 @@ Proof.
   { rewrite <- Z.rem_mod_nonneg by lia; exact PreH5. }
   assert (Hquot : ord ÷ t = ord / t) by (apply Z.quot_div_nonneg; lia).
   assert (Hremmod :
-    Z.rem (Z.pow x_pre (ord ÷ t)) modulus_pre =
-    Z.pow x_pre (ord ÷ t) mod modulus_pre).
+    Z.rem (Z.pow x (ord ÷ t)) modulus =
+    Z.pow x (ord ÷ t) mod modulus).
   { apply rem_eq_mod_of_nonnegative_remainder__order_strip_and_exits.
     - lia.
     - rewrite <- PreH2, PreH1; lia. }
-  assert (Hpow : Z.pow x_pre (ord / t) mod modulus_pre = 1).
+  assert (Hpow : Z.pow x (ord / t) mod modulus = 1).
   { rewrite <- Hquot, <- Hremmod, <- PreH2, PreH1; reflexivity. }
-  pose proof (order_final_step_div_ex x_pre modulus_pre phi_pre t ord
+  pose proof (order_final_step_div_ex x modulus phi t ord
                 PreH15 Hmod Hpow) as Hstate.
   rewrite Hquot.
   unfold OrderFinalStateEx, OrderCore in Hstate.
@@ -1020,14 +1020,14 @@ Proof.
   { rewrite <- Z.rem_mod_nonneg by lia; exact PreH5. }
   assert (Hquot : ord ÷ t = ord / t) by (apply Z.quot_div_nonneg; lia).
   assert (Hremmod :
-    Z.rem (Z.pow x_pre (ord ÷ t)) modulus_pre =
-    Z.pow x_pre (ord ÷ t) mod modulus_pre).
+    Z.rem (Z.pow x (ord ÷ t)) modulus =
+    Z.pow x (ord ÷ t) mod modulus).
   { apply rem_eq_mod_of_nonnegative_remainder__order_strip_and_exits.
     - lia.
     - rewrite <- PreH2, PreH1; lia. }
-  assert (Hpow : Z.pow x_pre (ord / t) mod modulus_pre = 1).
+  assert (Hpow : Z.pow x (ord / t) mod modulus = 1).
   { rewrite <- Hquot, <- Hremmod, <- PreH2, PreH1; reflexivity. }
-  pose proof (order_final_step_div_ex x_pre modulus_pre phi_pre t ord
+  pose proof (order_final_step_div_ex x modulus phi t ord
                 PreH15 Hmod Hpow) as Hstate.
   rewrite Hquot.
   unfold OrderFinalStateEx, OrderCore in Hstate.
@@ -1069,19 +1069,19 @@ Proof.
   - assert (Hquot : ord ÷ t = ord / t).
     { apply Z.quot_div_nonneg; lia. }
     rewrite <- Hquot.
-    set (a := x_pre ^ (ord ÷ t)) in *.
-    assert (Hremmod : Z.rem a modulus_pre = a mod modulus_pre).
+    set (a := x ^ (ord ÷ t)) in *.
+    assert (Hremmod : Z.rem a modulus = a mod modulus).
     { destruct (Z_le_gt_dec 0 a) as [Ha | Ha].
       - apply Z.rem_mod_nonneg; lia.
-      - assert (Hremnonpos : Z.rem a modulus_pre <= 0).
+      - assert (Hremnonpos : Z.rem a modulus <= 0).
         { apply Z.rem_nonpos; lia. }
-        assert (Hremzero : Z.rem a modulus_pre = 0) by lia.
-        assert (Hdiv : (modulus_pre | a)).
-        { apply (proj1 (Z.rem_divide a modulus_pre ltac:(lia))).
+        assert (Hremzero : Z.rem a modulus = 0) by lia.
+        assert (Hdiv : (modulus | a)).
+        { apply (proj1 (Z.rem_divide a modulus ltac:(lia))).
           exact Hremzero. }
         rewrite Hremzero.
         symmetry.
-        apply (proj2 (Z.mod_divide a modulus_pre ltac:(lia))).
+        apply (proj2 (Z.mod_divide a modulus ltac:(lia))).
         exact Hdiv. }
     rewrite <- Hremmod.
     exact PreH1.
@@ -1225,10 +1225,10 @@ Qed.
 Lemma proof_of_walk_entail_wit_3_split_goal_1 : walk_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i_pre - 0) with i_pre by lia.
+  replace (i - 0) with i by lia.
   apply
     (walk_exponent_init_from_table
-       m (Znth i_pre pr_values 0) pr_values pe_values i_pre).
+       m (Znth i pr_values 0) pr_values pe_values i).
   - unfold WalkGlobalBounds in PreH5.
     lia.
   - exact PreH8.
@@ -1248,7 +1248,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (valid_table_exponent_positive
-       m pr_values pe_values i_pre PreH8 ltac:(lia)) as Hpositive.
+       m pr_values pe_values i PreH8 ltac:(lia)) as Hpositive.
   lia.
 Qed.
 
@@ -1264,9 +1264,9 @@ Lemma proof_of_walk_entail_wit_4_1_split_goal_1 : walk_entail_wit_4_1_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst e.
-  replace (i_pre - 0) with i_pre in PreH2 by lia.
+  replace (i - 0) with i in PreH2 by lia.
   pose proof (walk_exponent_step_first_from_table
-    m p (Znth i_pre pe_values 0) pk ph pr_values pe_values i_pre
+    m p (Znth i pe_values 0) pk ph pr_values pe_values i
     ltac:(unfold WalkGlobalBounds in PreH11; lia)
     PreH14 ltac:(lia) PreH9 eq_refl PreH10) as Hstep.
   destruct Hstep as [Hstate [Hpk [Hph [Hpk_bounds Hph_bounds]]]].
@@ -1278,8 +1278,8 @@ Proof.
     (unfold WalkGlobalBounds in PreH11; lia).
   pose proof (prefix_choice_selected _ _ _ _ _ _ _ PreH15) as Hselected.
   exact (prime_power_consumer_order_input
-    m x_value p 1 (pk * p) (p - 1) d_pre
-    pr_values pe_values i_pre PreH14 Hselected ltac:(lia)
+    m x_value p 1 (pk * p) (p - 1) d
+    pr_values pe_values i PreH14 Hselected ltac:(lia)
     PreH9 ltac:(lia) PreH11 Hpk Hph).
 Qed.
 
@@ -1288,7 +1288,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst e.
   pose proof (walk_exponent_step_first_from_table
-    m p (Znth i_pre pe_values 0) pk ph pr_values pe_values i_pre
+    m p (Znth i pe_values 0) pk ph pr_values pe_values i
     ltac:(unfold WalkGlobalBounds in PreH11; lia)
     PreH14 ltac:(lia) PreH9 eq_refl PreH10) as Hstep.
   destruct Hstep as [Hstate [Hpk [Hph [Hpk_bounds Hph_bounds]]]].
@@ -1313,9 +1313,9 @@ Qed.
 Lemma proof_of_walk_entail_wit_4_2_split_goal_1 : walk_entail_wit_4_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i_pre - 0) with i_pre in PreH2 by lia.
+  replace (i - 0) with i in PreH2 by lia.
   pose proof (walk_exponent_step_later_from_table
-    m p e (Znth i_pre pe_values 0) pk ph pr_values pe_values i_pre
+    m p e (Znth i pe_values 0) pk ph pr_values pe_values i
     ltac:(unfold WalkGlobalBounds in PreH11; lia)
     PreH14 ltac:(lia) PreH9 eq_refl ltac:(lia) ltac:(lia) PreH10) as Hstep.
   destruct Hstep as [Hstate [Hpk [Hph [Hpk_bounds Hph_bounds]]]].
@@ -1327,17 +1327,17 @@ Proof.
     (unfold WalkGlobalBounds in PreH11; lia).
   pose proof (prefix_choice_selected _ _ _ _ _ _ _ PreH15) as Hselected.
   exact (prime_power_consumer_order_input
-    m x_value p e (pk * p) (ph * p) d_pre
-    pr_values pe_values i_pre PreH14 Hselected ltac:(lia)
+    m x_value p e (pk * p) (ph * p) d
+    pr_values pe_values i PreH14 Hselected ltac:(lia)
     PreH9 ltac:(lia) PreH11 Hpk Hph).
 Qed.
 
 Lemma proof_of_walk_entail_wit_4_2_split_goal_2 : walk_entail_wit_4_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i_pre - 0) with i_pre in PreH2 by lia.
+  replace (i - 0) with i in PreH2 by lia.
   pose proof (walk_exponent_step_later_from_table
-    m p e (Znth i_pre pe_values 0) pk ph pr_values pe_values i_pre
+    m p e (Znth i pe_values 0) pk ph pr_values pe_values i
     ltac:(unfold WalkGlobalBounds in PreH11; lia)
     PreH14 ltac:(lia) PreH9 eq_refl ltac:(lia) ltac:(lia) PreH10) as Hstep.
   destruct Hstep as [Hstate [Hpk [Hph [Hpk_bounds Hph_bounds]]]].
@@ -1348,7 +1348,7 @@ Qed.
 Lemma proof_of_walk_entail_wit_4_2_split_goal_3 : walk_entail_wit_4_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i_pre - 0) with i_pre in PreH2 by lia.
+  replace (i - 0) with i in PreH2 by lia.
   exact PreH2.
 Qed.
 
@@ -1364,11 +1364,11 @@ Lemma proof_of_walk_entail_wit_5_split_goal_1 : walk_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (walk_exponent_ready_for_transition
-    m p e (Znth i_pre pe_values 0) pk ph ltac:(lia) PreH12)
+    m p e (Znth i pe_values 0) pk ph ltac:(lia) PreH12)
     as [Hpk [Hph _]].
   rewrite Hpk, PreH11.
   exact (walk_pending_recursive_call_budget
-    pr_values pe_values m x_value i_pre d_pre before current_2 e
+    pr_values pe_values m x_value i d before current e
     ltac:(lia) PreH19).
 Qed.
 
@@ -1379,17 +1379,17 @@ Proof.
   rewrite Z.rem_mod_nonneg in Ho by
     (unfold OrderInput in PreH13; unfold WalkGlobalBounds in PreH14; lia).
   pose proof (walk_exponent_state_consumer_transition
-    m x_value p e pk ph retval retval_2 d_pre phi_pre ord_pre
-    pr_values pe_values i_pre PreH17 PreH18 ltac:(lia) PreH11
+    m x_value p e pk ph retval retval_2 d phi ord
+    pr_values pe_values i PreH17 PreH18 ltac:(lia) PreH11
     ltac:(lia) PreH14 PreH12 Ho PreH1) as Htransition.
   destruct Htransition as [Hinput [Hprime [Hprefix Hbounds]]].
   assert (Hretval2 : 0 < retval_2).
   { rewrite PreH1.
-    pose proof (Z.gcd_nonneg ord_pre retval).
-    assert (Z.gcd ord_pre retval <> 0).
+    pose proof (Z.gcd_nonneg ord retval).
+    assert (Z.gcd ord retval <> 0).
     { intro Hz. apply Z.gcd_eq_0 in Hz. lia. }
     lia. }
-  assert (Hquot : ord_pre ÷ retval_2 = ord_pre / retval_2).
+  assert (Hquot : ord ÷ retval_2 = ord / retval_2).
   { apply Z.quot_div_nonneg; lia. }
   rewrite Hquot.
   exact Hprefix.
@@ -1402,17 +1402,17 @@ Proof.
   rewrite Z.rem_mod_nonneg in Ho by
     (unfold OrderInput in PreH13; unfold WalkGlobalBounds in PreH14; lia).
   pose proof (walk_exponent_state_consumer_transition
-    m x_value p e pk ph retval retval_2 d_pre phi_pre ord_pre
-    pr_values pe_values i_pre PreH17 PreH18 ltac:(lia) PreH11
+    m x_value p e pk ph retval retval_2 d phi ord
+    pr_values pe_values i PreH17 PreH18 ltac:(lia) PreH11
     ltac:(lia) PreH14 PreH12 Ho PreH1) as Htransition.
   destruct Htransition as [Hinput [Hprime [Hprefix Hbounds]]].
   assert (Hretval2 : 0 < retval_2).
   { rewrite PreH1.
-    pose proof (Z.gcd_nonneg ord_pre retval).
-    assert (Z.gcd ord_pre retval <> 0).
+    pose proof (Z.gcd_nonneg ord retval).
+    assert (Z.gcd ord retval <> 0).
     { intro Hz. apply Z.gcd_eq_0 in Hz. lia. }
     lia. }
-  assert (Hquot : ord_pre ÷ retval_2 = ord_pre / retval_2).
+  assert (Hquot : ord ÷ retval_2 = ord / retval_2).
   { apply Z.quot_div_nonneg; lia. }
   rewrite Hquot.
   exact Hprime.
@@ -1425,17 +1425,17 @@ Proof.
   rewrite Z.rem_mod_nonneg in Ho by
     (unfold OrderInput in PreH13; unfold WalkGlobalBounds in PreH14; lia).
   pose proof (walk_exponent_state_consumer_transition
-    m x_value p e pk ph retval retval_2 d_pre phi_pre ord_pre
-    pr_values pe_values i_pre PreH17 PreH18 ltac:(lia) PreH11
+    m x_value p e pk ph retval retval_2 d phi ord
+    pr_values pe_values i PreH17 PreH18 ltac:(lia) PreH11
     ltac:(lia) PreH14 PreH12 Ho PreH1) as Htransition.
   destruct Htransition as [Hinput [Hprime [Hprefix Hbounds]]].
   assert (Hretval2 : 0 < retval_2).
   { rewrite PreH1.
-    pose proof (Z.gcd_nonneg ord_pre retval).
-    assert (Z.gcd ord_pre retval <> 0).
+    pose proof (Z.gcd_nonneg ord retval).
+    assert (Z.gcd ord retval <> 0).
     { intro Hz. apply Z.gcd_eq_0 in Hz. lia. }
     lia. }
-  assert (Hquot : ord_pre ÷ retval_2 = ord_pre / retval_2).
+  assert (Hquot : ord ÷ retval_2 = ord / retval_2).
   { apply Z.quot_div_nonneg; lia. }
   rewrite Hquot.
   exact Hbounds.
@@ -1446,8 +1446,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct PreH4 as [_ [Hretval _]].
   rewrite PreH1.
-  pose proof (Z.gcd_nonneg ord_pre retval).
-  assert (Z.gcd ord_pre retval <> 0).
+  pose proof (Z.gcd_nonneg ord retval).
+  assert (Z.gcd ord retval <> 0).
   { intro Hz. apply Z.gcd_eq_0 in Hz. lia. }
   lia.
 Qed.
@@ -1473,7 +1473,7 @@ Proof.
     [Hp_bounds [He_bounds [Hpk_bounds [Hph_bounds [Hpk Hph]]]]].
   replace (e + 1 - 1) with e in Hpk by lia.
   pose proof (Z.pow_gt_lin_r p e ltac:(lia) ltac:(lia)) as He_power.
-  assert (Hdwrap : unsigned_last_nbits (d_pre * pk) 64 = d_pre * pk).
+  assert (Hdwrap : unsigned_last_nbits (d * pk) 64 = d * pk).
   { apply unsigned_last_nbits_eq; lia. }
   assert (Hewrap : unsigned_last_nbits (e + 1) 64 = e + 1).
   { apply unsigned_last_nbits_eq.
@@ -1536,12 +1536,12 @@ Qed.
 Lemma proof_of_walk_return_wit_1_split_goal_1 : walk_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst i_pre.
+  subst i.
   rewrite (prefix_choice_terminal_walk_value
-             pr_values pe_values x_value factor_count d_pre phi_pre ord_pre
+             pr_values pe_values x_value factor_count d phi ord
              PreH11) by lia.
   rewrite (prefix_choice_terminal_walk_value
-             pr_values pe_values x_value factor_count d_pre phi_pre ord_pre
+             pr_values pe_values x_value factor_count d phi ord
              PreH11) in PreH12 by lia.
   unfold WalkBudget in PreH12.
   unfold WalkGlobalBounds in PreH7.
@@ -1550,7 +1550,7 @@ Proof.
   destruct PreH7 as ((Hmlo & Hmhi) & Hx & Hgcdx).
   rewrite Z.quot_div_nonneg by lia.
   assert (Hrange :
-      0 <= before + phi_pre / ord_pre < 18446744073709551616) by lia.
+      0 <= before + phi / ord < 18446744073709551616) by lia.
   rewrite unsigned_last_nbits_eq by
       (change (2 ^ 64) with 18446744073709551616; exact Hrange).
   reflexivity.
@@ -1565,14 +1565,14 @@ Qed.
 Lemma proof_of_walk_return_wit_2_split_goal_1 : walk_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst i_pre.
+  subst i.
   pose proof (prefix_choice_positive
-                pr_values pe_values x_value factor_count d_pre phi_pre ord_pre
+                pr_values pe_values x_value factor_count d phi ord
                 PreH11) as (Hd & _).
-  assert (d_pre = 1) as Hd1 by lia.
-  rewrite (walk_suffix_at_terminal pr_values pe_values x_value factor_count d_pre)
+  assert (d = 1) as Hd1 by lia.
+  rewrite (walk_suffix_at_terminal pr_values pe_values x_value factor_count d)
     by lia.
-  subst d_pre.
+  subst d.
   unfold CycleTerm.
   simpl.
   lia.
@@ -1588,8 +1588,8 @@ Lemma proof_of_walk_return_wit_3_split_goal_1 : walk_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply (walk_pending_terminal
-           pr_values pe_values m x_value i_pre d_pre before current e PreH15).
-  replace (i_pre - 0) with i_pre in PreH1 by lia.
+           pr_values pe_values m x_value i d before current e PreH15).
+  replace (i - 0) with i in PreH1 by lia.
   lia.
 Qed.
 
@@ -1748,56 +1748,56 @@ Proof.
   { rewrite <- Z.rem_mod_nonneg by lia; exact PreH1. }
   pose proof
     (factor_machine_enter_prime
-      m_pre p remainder pr_values_2 pe_values_2 PreH16 PreH2 Hdiv)
+      m p remainder pr_values pe_values PreH16 PreH2 Hdiv)
     as Hfactor_start.
   pose proof Hfactor_start as Hfactor_bounds.
   unfold FactorMachineAtPrime, FactorCandidateGuardLimit in Hfactor_bounds.
   destruct Hfactor_bounds as (_ & _ & Hpbound).
-  Exists remainder 0 pe_values_2 pr_values_2 factor_count_2.
+  Exists factor_count remainder 0 pr_values pe_values.
   sep_apply_l_atomic
-    (UInt64Array.seg_split_to_seg (&("pe")) 0 factor_count_2
-      (factor_count_2 + 1) (pe_values_2 ++ (cons 0 (@nil Z)))).
+    (UInt64Array.seg_split_to_seg (&("pe")) 0 factor_count
+      (factor_count + 1) (pe_values ++ (cons 0 (@nil Z)))).
   - dump_pre_spatial; lia.
   - sep_apply_l_atomic
-      (UInt64Array.seg_split_to_seg (&("pr")) 0 factor_count_2
-        (factor_count_2 + 1) (pr_values_2 ++ (cons p (@nil Z)))).
+      (UInt64Array.seg_split_to_seg (&("pr")) 0 factor_count
+        (factor_count + 1) (pr_values ++ (cons p (@nil Z)))).
     + dump_pre_spatial; lia.
-    + replace (factor_count_2 - 0) with factor_count_2 by lia.
-      replace (factor_count_2 + 1 - 0) with (factor_count_2 + 1) by lia.
-      replace (sublist 0 factor_count_2
-        (pe_values_2 ++ (cons 0 (@nil Z))))
-        with pe_values_2.
+    + replace (factor_count - 0) with factor_count by lia.
+      replace (factor_count + 1 - 0) with (factor_count + 1) by lia.
+      replace (sublist 0 factor_count
+        (pe_values ++ (cons 0 (@nil Z))))
+        with pe_values.
       2: { symmetry; rewrite <- PreH13; apply sublist_app_exact1. }
       replace
-        (sublist factor_count_2 (factor_count_2 + 1)
-          (pe_values_2 ++ (cons 0 (@nil Z))))
+        (sublist factor_count (factor_count + 1)
+          (pe_values ++ (cons 0 (@nil Z))))
         with (cons 0 (@nil Z)).
       2: {
         symmetry.
-        rewrite (sublist_split_app_r factor_count_2
-          (factor_count_2 + 1) factor_count_2 pe_values_2
+        rewrite (sublist_split_app_r factor_count
+          (factor_count + 1) factor_count pe_values
           (cons 0 (@nil Z)));
           try lia.
-        replace (factor_count_2 - factor_count_2) with 0 by lia.
-        replace (factor_count_2 + 1 - factor_count_2) with 1 by lia.
+        replace (factor_count - factor_count) with 0 by lia.
+        replace (factor_count + 1 - factor_count) with 1 by lia.
         reflexivity.
       }
-      replace (sublist 0 factor_count_2
-        (pr_values_2 ++ (cons p (@nil Z))))
-        with pr_values_2.
+      replace (sublist 0 factor_count
+        (pr_values ++ (cons p (@nil Z))))
+        with pr_values.
       2: { symmetry; rewrite <- PreH12; apply sublist_app_exact1. }
       replace
-        (sublist factor_count_2 (factor_count_2 + 1)
-          (pr_values_2 ++ (cons p (@nil Z))))
+        (sublist factor_count (factor_count + 1)
+          (pr_values ++ (cons p (@nil Z))))
         with (cons p (@nil Z)).
       2: {
         symmetry.
-        rewrite (sublist_split_app_r factor_count_2
-          (factor_count_2 + 1) factor_count_2 pr_values_2
+        rewrite (sublist_split_app_r factor_count
+          (factor_count + 1) factor_count pr_values
           (cons p (@nil Z)));
           try lia.
-        replace (factor_count_2 - factor_count_2) with 0 by lia.
-        replace (factor_count_2 + 1 - factor_count_2) with 1 by lia.
+        replace (factor_count - factor_count) with 0 by lia.
+        replace (factor_count + 1 - factor_count) with 1 by lia.
         reflexivity.
       }
       split_pure_spatial.
@@ -1822,25 +1822,24 @@ Proof.
   }
   pose proof
     (factor_machine_divide_step
-      m_pre p original_remainder_2 remainder (remainder / p)
-      exponent_2 pr_values_2 pe_values_2 PreH15 Hdivision)
+      m p original_remainder remainder (remainder / p)
+      exponent pr_values pe_values PreH15 Hdivision)
     as Hfactor_next.
   pose proof
     (factor_machine_active_exponent_bounds
-      m_pre p original_remainder_2 (remainder / p) (exponent_2 + 1)
-      pr_values_2 pe_values_2 Hfactor_next)
+      m p original_remainder (remainder / p) (exponent + 1)
+      pr_values pe_values Hfactor_next)
     as Hexponent_next.
   rewrite Z.quot_div_nonneg by lia.
-  Exists original_remainder_2 (exponent_2 + 1)
-    pe_values_2 pr_values_2 factor_count_2.
-  replace (factor_count_2 - factor_count_2) with 0 by lia.
-  replace (Znth 0 (cons exponent_2 (@nil Z)) 0) with exponent_2
+  Exists factor_count original_remainder (exponent + 1) pr_values pe_values.
+  replace (factor_count - factor_count) with 0 by lia.
+  replace (Znth 0 (cons exponent (@nil Z)) 0) with exponent
     by reflexivity.
   rewrite unsigned_last_nbits_eq by
-    (split; [lia | change (exponent_2 + 1 < 18446744073709551616); lia]).
+    (split; [lia | change (exponent + 1 < 18446744073709551616); lia]).
   replace
-    (replace_Znth 0 (exponent_2 + 1) (cons exponent_2 (@nil Z)))
-    with (cons (exponent_2 + 1) (@nil Z)).
+    (replace_Znth 0 (exponent + 1) (cons exponent (@nil Z)))
+    with (cons (exponent + 1) (@nil Z)).
   2: {
     unfold replace_Znth.
     reflexivity.
@@ -1901,7 +1900,7 @@ Proof.
   destruct Hfactor as (Hstrict & _).
   pose proof
     (strict_factor_prefix_length_lt_47
-      m_pre p original_remainder pr_values_2 pe_values_2 Hstrict PreH3)
+      m p original_remainder pr_values pe_values Hstrict PreH3)
     as Hlength.
   lia.
 Qed.
@@ -1936,7 +1935,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct PreH16 as [Htrial Hmachine].
   destruct (strict_trial_finalize_after_square_exit
-    m_pre p remainder pr_values_2 pe_values_2
+    m p remainder pr_values pe_values
     Htrial PreH4 PreH2)
     as [final_pr [final_pe [Hvalid Hcases]]].
   destruct Hcases as [[Hone [Hpr Hpe]] | [Hgt [Hpr Hpe]]].
@@ -1971,7 +1970,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct PreH16 as [Htrial Hmachine].
   destruct (strict_trial_finalize_after_square_exit
-    m_pre p remainder pr_values_2 pe_values_2
+    m p remainder pr_values pe_values
     Htrial PreH4 PreH2)
     as [final_pr [final_pe [Hvalid Hcases]]].
   destruct Hcases as [[Hone [Hpr Hpe]] | [Hgt [Hpr Hpe]]].
@@ -1989,7 +1988,7 @@ Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (valid_factor_table_initial_walk_budget
-    m_pre x_pre pr_values_2 pe_values_2 PreH10) as Hbudget.
+    m x pr_values pe_values PreH10) as Hbudget.
   unfold WalkBudget in Hbudget.
   lia.
 Qed.
@@ -2003,7 +2002,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_6_split_goal_3 : solver_entail_wit_6_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply valid_table_initial_prefix_choice with (m := m_pre).
+  apply valid_table_initial_prefix_choice with (m := m).
   exact PreH10.
 Qed.
 
@@ -2068,9 +2067,9 @@ Lemma proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply_l_atomic
-    (UInt64Array.seg_to_seg_shape (&( "pr" )) 0 factor_count_2 pr_values).
+    (UInt64Array.seg_to_seg_shape (&( "pr" )) 0 factor_count pr_values).
   sep_apply_l_atomic
-    (UInt64Array.seg_to_seg_shape (&( "pe" )) 0 factor_count_2 pe_values).
+    (UInt64Array.seg_to_seg_shape (&( "pe" )) 0 factor_count pe_values).
   cancel.
 Qed.
 

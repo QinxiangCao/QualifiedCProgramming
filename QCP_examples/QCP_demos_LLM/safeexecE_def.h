@@ -1,3 +1,6 @@
+/*@ Printing Lean Name tt := Unit.unit */
+/*@ Printing Lean Name safeExec := MonadLib.safeExec */
+/*@ Printing Lean Name ATrue := MonadLib.ATrue */
 /*@ Import Lean import MonadLib.MonadErr.monadesafe_lib */
 /*@ Import Lean open MonadLib */
 /*@ Printing Lean Name program := MonadLib.MonadErr.M */

@@ -365,7 +365,7 @@ theorem derivable1s_coq_prop_andp_r :
       @Derivable1.derivable1 L GammaD1 R Q ->
         P -> @Derivable1.derivable1 L GammaD1 R ((!! P) && Q) := by
   intro P Q R hRQ hP
-  exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) R (!! P) Q
+  exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) R (!! P) Q
     (CoqPropDeduction.coq_prop_right (GammaD1 := GammaD1) P R hP)
     hRQ
 
@@ -402,7 +402,7 @@ theorem logic_equiv_coq_prop_andp1 :
         @LogicEquiv.logic_equiv L GammaE P (((!! Q) && P)) := by
   intro P Q hPQ
   exact (__logic_equiv_derivable1 P (((!! Q) && P))).mpr
-    ⟨AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1) P (!! Q) P
+    ⟨AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1) P (!! Q) P
         hPQ (derivable1_refl P),
       AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (!! Q) P⟩
 
@@ -412,7 +412,7 @@ theorem logic_equiv_coq_prop_andp2 :
   intro P Q hP
   exact (__logic_equiv_derivable1 (((!! P) && Q)) Q).mpr
     ⟨AndDeduction.derivable1_andp_elim2 (GammaD1 := GammaD1) (!! P) Q,
-      AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+      AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
         Q (!! P) Q
         (CoqPropDeduction.coq_prop_right (GammaD1 := GammaD1) P Q hP)
         (derivable1_refl Q)⟩
@@ -423,7 +423,7 @@ theorem logic_equiv_andp_coq_prop :
   intro P Q hP
   exact (__logic_equiv_derivable1 (Q && (!! P)) Q).mpr
     ⟨AndDeduction.derivable1_andp_elim1 (GammaD1 := GammaD1) Q (!! P),
-      AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+      AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
         Q Q (!! P)
         (derivable1_refl Q)
         (CoqPropDeduction.coq_prop_right (GammaD1 := GammaD1) P Q hP)⟩
@@ -434,7 +434,7 @@ theorem logic_equiv_coq_prop_and :
   intro P Q
   refine (__logic_equiv_derivable1 (!! (P ∧ Q)) (((!! P) && (!! Q)))).mpr ?_
   constructor
-  · exact AndDeduction.derivable1s_truep_intros (GammaD1 := GammaD1)
+  · exact AndDeduction.derivable1s_andp_intros (GammaD1 := GammaD1)
       (!! (P ∧ Q)) (!! P) (!! Q)
       (CoqPropDeduction.coq_prop_left (GammaD1 := GammaD1) (P ∧ Q) (!! P)
         (fun hPQ =>

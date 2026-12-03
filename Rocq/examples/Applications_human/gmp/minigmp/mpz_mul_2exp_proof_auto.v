@@ -34,13 +34,7 @@ Proof. Admitted.
 Lemma proof_of_mpn_copyd_partial_solve_wit_1 : mpn_copyd_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_mpn_copyd_partial_solve_wit_2_off_zero_pure : mpn_copyd_partial_solve_wit_2_off_zero_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_copyd_partial_solve_wit_2_off_zero : mpn_copyd_partial_solve_wit_2_off_zero.
-Proof. Admitted.
-
-Lemma proof_of_mpn_copyd_partial_solve_wit_3_off_pos_pure : mpn_copyd_partial_solve_wit_3_off_pos_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_copyd_partial_solve_wit_3_off_pos : mpn_copyd_partial_solve_wit_3_off_pos.
@@ -71,9 +65,6 @@ Lemma proof_of_mpn_zero_safety_wit_4 : mpn_zero_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_mpn_zero_partial_solve_wit_1 : mpn_zero_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_mpn_zero_partial_solve_wit_2_pure : mpn_zero_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpn_zero_partial_solve_wit_2 : mpn_zero_partial_solve_wit_2.
@@ -166,34 +157,19 @@ Proof. Admitted.
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_4 : mpz_mul_2exp_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_2exp_partial_solve_wit_5_pure : mpz_mul_2exp_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_5 : mpz_mul_2exp_partial_solve_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_6 : mpz_mul_2exp_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_2exp_partial_solve_wit_7_pure : mpz_mul_2exp_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_7 : mpz_mul_2exp_partial_solve_wit_7.
-Proof. Admitted.
-
-Lemma proof_of_mpz_mul_2exp_partial_solve_wit_8_pure : mpz_mul_2exp_partial_solve_wit_8_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_8 : mpz_mul_2exp_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_mpz_mul_2exp_partial_solve_wit_9_pure : mpz_mul_2exp_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_9 : mpz_mul_2exp_partial_solve_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_mpz_mul_2exp_partial_solve_wit_10_pure : mpz_mul_2exp_partial_solve_wit_10_pure.
 Proof. Admitted.
 
 Lemma proof_of_mpz_mul_2exp_partial_solve_wit_10 : mpz_mul_2exp_partial_solve_wit_10.

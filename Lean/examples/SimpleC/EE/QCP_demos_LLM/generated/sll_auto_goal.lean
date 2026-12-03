@@ -9,236 +9,239 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance sll_auto_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def sll_copy_safety_wit_1 : Prop :=
-  forall (x_pre : Int) ,
+  forall (x : Int) ,
   ((( &( "t" ) )) # Ptr |->_)
   ** ((( &( "p" ) )) # Ptr |->_)
   ** ((( &( "y" ) )) # Ptr |->_)
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** (listrep x_pre)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** (listrep x)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def sll_copy_safety_wit_2 : Prop :=
-  forall (x_pre : Int) (PreH1 : (x_pre = (0 : Int))) ,
+  forall (x : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
   ((( &( "t" ) )) # Ptr |->_)
   ** ((( &( "p" ) )) # Ptr |->_)
   ** ((( &( "y" ) )) # Ptr |->_)
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** (listrep x_pre)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** (listrep x)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def sll_copy_entail_wit_1 : Prop :=
-  forall (x_pre : Int) (x : Int) (y : Int) (retval_next : Int) (retval : Int) (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval_next = (0 : Int))) (PreH3 : (x_pre ≠ (0 : Int))) ,
-  ((&((retval # "list")  ->ₛ "data")) # Int |-> (x))
+  forall (x : Int) (x_2 : Int) (y : Int) (retval : Int) (retval_next : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval_next = (0 : Int))) (PreH3 : (x ≠ (0 : Int))) ,
+  ((&((retval # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** ((&((retval # "list")  ->ₛ "next")) # Ptr |-> (retval_next))
-  ** ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
+  ** ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
 |--
   EX v : Int, EX t_next : Int,
   “ (retval ≠ (0 : Int)) ” &&
   “ (t_next = (0 : Int)) ”
   &&  ((&((retval # "list")  ->ₛ "next")) # Ptr |-> (t_next))
   ** ((&((retval # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre y)
+  ** (lseg x y)
   ** (listrep y)
   ** (lseg retval retval)
 
 noncomputable def sll_copy_entail_wit_2 : Prop :=
-  forall (x_pre : Int) (y : Int) (p : Int) (v_2 : Int) (t_next_2 : Int) (t : Int) (x : Int) (y_2 : Int) (retval_next : Int) (retval : Int) (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval_next = (0 : Int))) (PreH3 : (t ≠ (0 : Int))) (PreH4 : (t_next_2 = (0 : Int))) (PreH5 : (p ≠ (0 : Int))) ,
-  ((&((retval # "list")  ->ₛ "data")) # Int |-> (x))
+  forall (x : Int) (v : Int) (t : Int) (t_next : Int) (p : Int) (y : Int) (x_2 : Int) (y_2 : Int) (retval : Int) (retval_next : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval_next = (0 : Int))) (PreH3 : (t ≠ (0 : Int))) (PreH4 : (t_next = (0 : Int))) (PreH5 : (p ≠ (0 : Int))) ,
+  ((&((retval # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** ((&((retval # "list")  ->ₛ "next")) # Ptr |-> (retval_next))
-  ** ((&((p # "list")  ->ₛ "data")) # Int |-> (x))
+  ** ((&((p # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y_2)
   ** ((&((p # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (retval))
-  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v_2))
-  ** (lseg x_pre p)
+  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
+  ** (lseg x p)
   ** (lseg y t)
 |--
-  EX v : Int, EX t_next : Int,
+  EX v_2 : Int, EX t_next_2 : Int,
   “ (retval ≠ (0 : Int)) ” &&
-  “ (t_next = (0 : Int)) ”
-  &&  ((&((retval # "list")  ->ₛ "next")) # Ptr |-> (t_next))
-  ** ((&((retval # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre y_2)
+  “ (t_next_2 = (0 : Int)) ”
+  &&  ((&((retval # "list")  ->ₛ "next")) # Ptr |-> (t_next_2))
+  ** ((&((retval # "list")  ->ₛ "data")) # Int |-> (v_2))
+  ** (lseg x y_2)
   ** (listrep y_2)
   ** (lseg y retval)
 
 noncomputable def sll_copy_return_wit_1 : Prop :=
-  forall (x_pre : Int) (y : Int) (p : Int) (v : Int) (t_next : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p = (0 : Int))) ,
+  forall (x : Int) (v : Int) (t : Int) (t_next : Int) (p : Int) (y : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p = (0 : Int))) ,
   ((&((t # "list")  ->ₛ "next")) # Ptr |-> (t_next))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre p)
+  ** (lseg x p)
   ** (listrep p)
   ** (lseg y t)
 |--
   (listrep y)
-  ** (listrep x_pre)
+  ** (listrep x)
 
 noncomputable def sll_copy_return_wit_2 : Prop :=
-  forall (x_pre : Int) (PreH1 : (x_pre = (0 : Int))) ,
-  (listrep x_pre)
+  forall (x : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
+  (listrep x)
 |--
   (listrep (0 : Int))
-  ** (listrep x_pre)
+  ** (listrep x)
 
 noncomputable def sll_copy_partial_solve_wit_1 : Prop :=
-  forall (x_pre : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  (listrep x_pre)
+  forall (x : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  (listrep x)
 |--
-  EX x : Int, EX y : Int,
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
+  EX x_2 : Int, EX y : Int,
+  “ (x ≠ (0 : Int)) ”
+  &&  ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
+  ** ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
 
-noncomputable def sll_copy_partial_solve_wit_2_pure : Prop :=
-  forall (x_pre : Int) (x : Int) (y : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
+noncomputable def sll_copy_partial_solve_wit_2 : Prop :=
+  forall (x : Int) (x_2 : Int) (y : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
-  ** ((( &( "t" ) )) # Ptr |->_)
-  ** ((( &( "p" ) )) # Ptr |->_)
-  ** ((( &( "y" ) )) # Ptr |->_)
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
+  ** ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
 |--
-  “ (x = x) ”
-
-noncomputable def sll_copy_partial_solve_wit_2_aux : Prop :=
-  forall (x_pre : Int) (x : Int) (y : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
+  “ (x_2 = x_2) ” &&
+  “ (x ≠ (0 : Int)) ”
+  &&  ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
-|--
-  “ (x = x) ” &&
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
-  ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
-
-noncomputable def sll_copy_partial_solve_wit_2 : Prop := sll_copy_partial_solve_wit_2_pure -> sll_copy_partial_solve_wit_2_aux
+  ** ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
 
 noncomputable def sll_copy_partial_solve_wit_3 : Prop :=
-  forall (x_pre : Int) (y : Int) (p : Int) (v : Int) (t_next : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p ≠ (0 : Int))) ,
+  forall (x : Int) (v : Int) (t : Int) (t_next : Int) (p : Int) (y : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p ≠ (0 : Int))) ,
   ((&((t # "list")  ->ₛ "next")) # Ptr |-> (t_next))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre p)
+  ** (lseg x p)
   ** (listrep p)
   ** (lseg y t)
 |--
-  EX x : Int, EX y_2 : Int,
+  EX x_2 : Int, EX y_2 : Int,
   “ (t ≠ (0 : Int)) ” &&
   “ (t_next = (0 : Int)) ” &&
   “ (p ≠ (0 : Int)) ”
-  &&  ((&((p # "list")  ->ₛ "data")) # Int |-> (x))
+  &&  ((&((p # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y_2)
   ** ((&((p # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (t_next))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre p)
+  ** (lseg x p)
   ** (lseg y t)
 
-noncomputable def sll_copy_partial_solve_wit_4_pure : Prop :=
-  forall (x_pre : Int) (y : Int) (p : Int) (v : Int) (t_next : Int) (t : Int) (x : Int) (y_2 : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p ≠ (0 : Int))) ,
-  ((&((p # "list")  ->ₛ "data")) # Int |-> (x))
-  ** (listrep y_2)
-  ** ((&((p # "list")  ->ₛ "next")) # Ptr |-> (y_2))
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((( &( "t" ) )) # Ptr |-> (t))
-  ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (t_next))
-  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** (lseg x_pre p)
-  ** ((( &( "y" ) )) # Ptr |-> (y))
-  ** (lseg y t)
-|--
-  “ (x = x) ”
-
-noncomputable def sll_copy_partial_solve_wit_4_aux : Prop :=
-  forall (x_pre : Int) (y : Int) (p : Int) (v : Int) (t_next : Int) (t : Int) (x : Int) (y_2 : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p ≠ (0 : Int))) ,
-  ((&((p # "list")  ->ₛ "data")) # Int |-> (x))
+noncomputable def sll_copy_partial_solve_wit_4 : Prop :=
+  forall (x : Int) (v : Int) (t : Int) (t_next : Int) (p : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (t_next = (0 : Int))) (PreH3 : (p ≠ (0 : Int))) ,
+  ((&((p # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y_2)
   ** ((&((p # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (t_next))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre p)
+  ** (lseg x p)
   ** (lseg y t)
 |--
-  “ (x = x) ” &&
+  “ (x_2 = x_2) ” &&
   “ (t ≠ (0 : Int)) ” &&
   “ (t_next = (0 : Int)) ” &&
   “ (p ≠ (0 : Int)) ”
-  &&  ((&((p # "list")  ->ₛ "data")) # Int |-> (x))
+  &&  ((&((p # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y_2)
   ** ((&((p # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (t_next))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
-  ** (lseg x_pre p)
+  ** (lseg x p)
   ** (lseg y t)
-
-noncomputable def sll_copy_partial_solve_wit_4 : Prop := sll_copy_partial_solve_wit_4_pure -> sll_copy_partial_solve_wit_4_aux
 
 noncomputable def sll_free_entail_wit_1 : Prop :=
-  forall (x_pre : Int) ,
-  (listrep x_pre)
+  forall (x : Int) ,
+  (listrep x)
 |--
-  (listrep x_pre)
+  (listrep x)
 
 noncomputable def sll_free_entail_wit_2 : Prop :=
-  forall (x : Int) (y : Int) (PreH1 : (x ≠ (0 : Int))) ,
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
   (listrep y)
   ** ((( &( "y" ) )) # Ptr |-> (y))
 |--
@@ -246,13 +249,15 @@ noncomputable def sll_free_entail_wit_2 : Prop :=
   ** (listrep y)
 
 noncomputable def sll_free_return_wit_1 : Prop :=
-  forall (x : Int) (PreH1 : (x = (0 : Int))) ,
+  forall (x : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
   (listrep x)
 |--
   TT && emp 
 
 noncomputable def sll_free_partial_solve_wit_1 : Prop :=
-  forall (x : Int) (PreH1 : (x ≠ (0 : Int))) ,
+  forall (x : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
   (listrep x)
 |--
   EX x_2 : Int, EX y : Int,
@@ -262,7 +267,8 @@ noncomputable def sll_free_partial_solve_wit_1 : Prop :=
   ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
 
 noncomputable def sll_free_partial_solve_wit_2 : Prop :=
-  forall (x : Int) (x_2 : Int) (y : Int) (PreH1 : (x ≠ (0 : Int))) ,
+  forall (x : Int) (x_2 : Int) (y : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
   ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
   ** (listrep y)
   ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
@@ -273,25 +279,26 @@ noncomputable def sll_free_partial_solve_wit_2 : Prop :=
   ** (listrep y)
 
 noncomputable def reverse_safety_wit_1 : Prop :=
-  forall (p_pre : Int) ,
+  forall (p : Int) ,
   ((( &( "w" ) )) # Ptr |->_)
-  ** ((( &( "p" ) )) # Ptr |-> (p_pre))
-  ** (listrep p_pre)
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** (listrep p)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def reverse_entail_wit_1 : Prop :=
-  forall (p_pre : Int) ,
-  ((( &( "p" ) )) # Ptr |-> (p_pre))
-  ** (listrep p_pre)
+  forall (p : Int) ,
+  ((( &( "p" ) )) # Ptr |-> (p))
+  ** (listrep p)
 |--
   ((( &( "p" ) )) # Ptr |->_)
   ** (listrep (0 : Int))
-  ** (listrep p_pre)
+  ** (listrep p)
 
 noncomputable def reverse_entail_wit_2 : Prop :=
-  forall (v : Int) (w : Int) (x : Int) (y : Int) (PreH1 : (v ≠ (0 : Int))) ,
+  forall (w : Int) (v : Int) (x : Int) (y : Int) ,
+forall (PreH1 : (v ≠ (0 : Int))) ,
   ((&((v # "list")  ->ₛ "next")) # Ptr |-> (w))
   ** (listrep y)
   ** ((&((v # "list")  ->ₛ "data")) # Int |-> (x))
@@ -301,14 +308,16 @@ noncomputable def reverse_entail_wit_2 : Prop :=
   ** (listrep y)
 
 noncomputable def reverse_return_wit_1 : Prop :=
-  forall (v : Int) (w : Int) (PreH1 : (v = (0 : Int))) ,
+  forall (w : Int) (v : Int) ,
+forall (PreH1 : (v = (0 : Int))) ,
   (listrep w)
   ** (listrep v)
 |--
   (listrep w)
 
 noncomputable def reverse_partial_solve_wit_1 : Prop :=
-  forall (v : Int) (w : Int) (PreH1 : (v ≠ (0 : Int))) ,
+  forall (w : Int) (v : Int) ,
+forall (PreH1 : (v ≠ (0 : Int))) ,
   (listrep w)
   ** (listrep v)
 |--
@@ -320,52 +329,55 @@ noncomputable def reverse_partial_solve_wit_1 : Prop :=
   ** (listrep w)
 
 noncomputable def append_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) ,
+  forall (x : Int) (y : Int) ,
   ((( &( "u" ) )) # Ptr |->_)
   ** ((( &( "t" ) )) # Ptr |->_)
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((( &( "y" ) )) # Ptr |-> (y_pre))
-  ** (listrep x_pre)
-  ** (listrep y_pre)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** (listrep x)
+  ** (listrep y)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def append_entail_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (x : Int) (y : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_2))
+  ** (listrep y_2)
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
-  ** (listrep y_pre)
 |--
   EX w : Int,
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
-  ** ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (w))
-  ** (listrep y_pre)
+  “ (x ≠ (0 : Int)) ”
+  &&  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_2))
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (w))
   ** (listrep y)
-  ** (lseg x_pre x_pre)
+  ** (listrep y_2)
+  ** (lseg x x)
 
 noncomputable def append_entail_wit_2 : Prop :=
-  forall (x : Int) (y : Int) (w_2 : Int) (u : Int) (t : Int) (x_2 : Int) (y_2 : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) ,
+  forall (w : Int) (t : Int) (u : Int) (y : Int) (x : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) ,
   ((&((u # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** (listrep y_2)
   ** ((&((u # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (u))
-  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (w_2))
+  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (w))
   ** (listrep y)
   ** (lseg x t)
 |--
-  EX w : Int,
+  EX w_2 : Int,
   “ (u ≠ (0 : Int)) ”
   &&  ((&((u # "list")  ->ₛ "next")) # Ptr |-> (y_2))
-  ** ((&((u # "list")  ->ₛ "data")) # Int |-> (w))
+  ** ((&((u # "list")  ->ₛ "data")) # Int |-> (w_2))
   ** (listrep y)
   ** (listrep y_2)
   ** (lseg x u)
 
 noncomputable def append_return_wit_1 : Prop :=
-  forall (x : Int) (y : Int) (w : Int) (u : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u = (0 : Int))) ,
+  forall (w : Int) (t : Int) (u : Int) (y : Int) (x : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u = (0 : Int))) ,
   ((&((t # "list")  ->ₛ "next")) # Ptr |-> (y))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (w))
   ** (listrep y)
@@ -375,26 +387,29 @@ noncomputable def append_return_wit_1 : Prop :=
   (listrep x)
 
 noncomputable def append_return_wit_2 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : (x_pre = (0 : Int))) ,
-  (listrep x_pre)
-  ** (listrep y_pre)
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
+  (listrep x)
+  ** (listrep y)
 |--
-  (listrep y_pre)
+  (listrep y)
 
 noncomputable def append_partial_solve_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  (listrep x_pre)
-  ** (listrep y_pre)
-|--
-  EX x : Int, EX y : Int,
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  (listrep x)
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
-  ** (listrep y_pre)
+|--
+  EX x_2 : Int, EX y_2 : Int,
+  “ (x ≠ (0 : Int)) ”
+  &&  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_2))
+  ** (listrep y_2)
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
+  ** (listrep y)
 
 noncomputable def append_partial_solve_wit_2 : Prop :=
-  forall (x : Int) (y : Int) (w : Int) (u : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) ,
+  forall (w : Int) (t : Int) (u : Int) (y : Int) (x : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) ,
   ((&((t # "list")  ->ₛ "next")) # Ptr |-> (u))
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (w))
   ** (listrep y)
@@ -413,19 +428,20 @@ noncomputable def append_partial_solve_wit_2 : Prop :=
   ** (lseg x t)
 
 noncomputable def merge_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) ,
+  forall (x : Int) (y : Int) ,
   ((( &( "t" ) )) # Ptr |->_)
   ** ((( &( "z" ) )) # Ptr |->_)
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((( &( "y" ) )) # Ptr |-> (y_pre))
-  ** (listrep x_pre)
-  ** (listrep y_pre)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** (listrep x)
+  ** (listrep y)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def merge_safety_wit_2 : Prop :=
-  forall (z : Int) (x : Int) (t : Int) (y : Int) (x_2 : Int) (y_2 : Int) (x_3 : Int) (y_3 : Int) (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
+  forall (y : Int) (t : Int) (x : Int) (z : Int) (x_2 : Int) (y_2 : Int) (x_3 : Int) (y_3 : Int) ,
+forall (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
   ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
   ** (listrep y_3)
   ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_3))
@@ -442,34 +458,37 @@ noncomputable def merge_safety_wit_2 : Prop :=
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def merge_entail_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  (listrep x_pre)
-  ** (listrep y_pre)
-|--
-  “ (y_pre = y_pre) ” &&
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  (lseg x_pre x_pre)
-  ** (listrep x_pre)
-  ** (listrep y_pre)
-
-noncomputable def merge_entail_wit_2 : Prop :=
-  forall (z : Int) (x : Int) (t : Int) (y_3 : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) (PreH1 : (y_2 ≠ (0 : Int))) (PreH2 : (y_3 = t)) (PreH3 : (x ≠ (0 : Int))) (PreH4 : (y_3 ≠ (0 : Int))) ,
-  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_3))
-  ** (listrep y_2)
-  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_3))
-  ** ((&((y_3 # "list")  ->ₛ "next")) # Ptr |-> (y_2))
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  (listrep x)
   ** (listrep y)
-  ** ((&((y_3 # "list")  ->ₛ "data")) # Int |-> (x_2))
-  ** (lseg z x)
 |--
   “ (y = y) ” &&
-  “ (y_2 ≠ (0 : Int)) ”
-  &&  (lseg z y_2)
-  ** (listrep y_2)
+  “ (x ≠ (0 : Int)) ”
+  &&  (lseg x x)
+  ** (listrep x)
   ** (listrep y)
 
+noncomputable def merge_entail_wit_2 : Prop :=
+  forall (y : Int) (t : Int) (x : Int) (z : Int) (x_2 : Int) (y_2 : Int) (x_3 : Int) (y_3 : Int) ,
+forall (PreH1 : (y_3 ≠ (0 : Int))) (PreH2 : (y = t)) (PreH3 : (x ≠ (0 : Int))) (PreH4 : (y ≠ (0 : Int))) ,
+  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
+  ** (listrep y_3)
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_3))
+  ** ((&((y # "list")  ->ₛ "next")) # Ptr |-> (y_3))
+  ** (listrep y_2)
+  ** ((&((y # "list")  ->ₛ "data")) # Int |-> (x_2))
+  ** (lseg z x)
+|--
+  “ (y_2 = y_2) ” &&
+  “ (y_3 ≠ (0 : Int)) ”
+  &&  (lseg z y_3)
+  ** (listrep y_3)
+  ** (listrep y_2)
+
 noncomputable def merge_return_wit_1 : Prop :=
-  forall (z : Int) (x : Int) (t : Int) (y : Int) (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y = (0 : Int))) ,
+  forall (y : Int) (t : Int) (x : Int) (z : Int) ,
+forall (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y = (0 : Int))) ,
   (lseg z x)
   ** (listrep x)
   ** (listrep y)
@@ -477,7 +496,8 @@ noncomputable def merge_return_wit_1 : Prop :=
   (listrep z)
 
 noncomputable def merge_return_wit_2 : Prop :=
-  forall (z : Int) (x : Int) (t : Int) (y : Int) (x_2 : Int) (y_2 : Int) (x_3 : Int) (y_3 : Int) (PreH1 : (y_3 = (0 : Int))) (PreH2 : (y = t)) (PreH3 : (x ≠ (0 : Int))) (PreH4 : (y ≠ (0 : Int))) ,
+  forall (y : Int) (t : Int) (x : Int) (z : Int) (x_2 : Int) (y_2 : Int) (x_3 : Int) (y_3 : Int) ,
+forall (PreH1 : (y_3 = (0 : Int))) (PreH2 : (y = t)) (PreH3 : (x ≠ (0 : Int))) (PreH4 : (y ≠ (0 : Int))) ,
   ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y))
   ** (listrep y_3)
   ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_3))
@@ -489,14 +509,16 @@ noncomputable def merge_return_wit_2 : Prop :=
   (listrep z)
 
 noncomputable def merge_return_wit_3 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : (x_pre = (0 : Int))) ,
-  (listrep x_pre)
-  ** (listrep y_pre)
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
+  (listrep x)
+  ** (listrep y)
 |--
-  (listrep y_pre)
+  (listrep y)
 
 noncomputable def merge_partial_solve_wit_1 : Prop :=
-  forall (z : Int) (x : Int) (t : Int) (y : Int) (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
+  forall (y : Int) (t : Int) (x : Int) (z : Int) ,
+forall (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
   (lseg z x)
   ** (listrep x)
   ** (listrep y)
@@ -512,7 +534,8 @@ noncomputable def merge_partial_solve_wit_1 : Prop :=
   ** (listrep x)
 
 noncomputable def merge_partial_solve_wit_2 : Prop :=
-  forall (z : Int) (x : Int) (t : Int) (y : Int) (x_2 : Int) (y_2 : Int) (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
+  forall (y : Int) (t : Int) (x : Int) (z : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (y = t)) (PreH2 : (x ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
   ((&((y # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** (listrep y_2)
   ** ((&((y # "list")  ->ₛ "data")) # Int |-> (x_2))
@@ -532,60 +555,63 @@ noncomputable def merge_partial_solve_wit_2 : Prop :=
   ** (lseg z x)
 
 noncomputable def multi_append_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (z_pre : Int) ,
+  forall (x : Int) (y : Int) (z : Int) ,
   ((( &( "u" ) )) # Ptr |->_)
   ** ((( &( "t" ) )) # Ptr |->_)
-  ** ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((( &( "y" ) )) # Ptr |-> (y_pre))
-  ** ((( &( "z" ) )) # Ptr |-> (z_pre))
-  ** (listrep x_pre)
-  ** (listrep y_pre)
-  ** (listrep z_pre)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "z" ) )) # Ptr |-> (z))
+  ** (listrep x)
+  ** (listrep y)
+  ** (listrep z)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def multi_append_entail_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (z_pre : Int) (x : Int) (y : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
+  forall (x : Int) (y : Int) (z : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_2))
+  ** (listrep y_2)
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
-  ** (listrep y_pre)
-  ** (listrep z_pre)
+  ** (listrep z)
 |--
   EX v : Int,
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (v))
-  ** ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
-  ** (listrep y_pre)
-  ** (listrep z_pre)
+  “ (x ≠ (0 : Int)) ”
+  &&  ((&((x # "list")  ->ₛ "data")) # Int |-> (v))
+  ** ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_2))
   ** (listrep y)
-  ** (lseg x_pre x_pre)
+  ** (listrep z)
+  ** (listrep y_2)
+  ** (lseg x x)
 
 noncomputable def multi_append_entail_wit_2 : Prop :=
-  forall (x : Int) (z : Int) (y_3 : Int) (u : Int) (v_2 : Int) (t : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y_3 ≠ (0 : Int))) ,
-  ((&((u # "list")  ->ₛ "next")) # Ptr |-> (y_2))
-  ** (listrep y_2)
+  forall (v : Int) (t : Int) (u : Int) (y : Int) (z : Int) (x : Int) (x_2 : Int) (y_2 : Int) (x_3 : Int) (y_3 : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
+  ((&((u # "list")  ->ₛ "next")) # Ptr |-> (y_3))
+  ** (listrep y_3)
   ** ((&((u # "list")  ->ₛ "data")) # Int |-> (x_3))
-  ** ((&((y_3 # "list")  ->ₛ "next")) # Ptr |-> (u))
-  ** (listrep y)
-  ** ((&((y_3 # "list")  ->ₛ "data")) # Int |-> (x_2))
-  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v_2))
-  ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (y_3))
+  ** ((&((y # "list")  ->ₛ "next")) # Ptr |-> (u))
+  ** (listrep y_2)
+  ** ((&((y # "list")  ->ₛ "data")) # Int |-> (x_2))
+  ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
+  ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (y))
   ** (listrep z)
   ** (lseg x t)
 |--
-  EX v : Int,
+  EX v_2 : Int,
   “ (u ≠ (0 : Int)) ”
-  &&  ((&((u # "list")  ->ₛ "data")) # Int |-> (v))
-  ** ((&((u # "list")  ->ₛ "next")) # Ptr |-> (y_2))
-  ** (listrep y)
-  ** (listrep z)
+  &&  ((&((u # "list")  ->ₛ "data")) # Int |-> (v_2))
+  ** ((&((u # "list")  ->ₛ "next")) # Ptr |-> (y_3))
   ** (listrep y_2)
+  ** (listrep z)
+  ** (listrep y_3)
   ** (lseg x u)
 
 noncomputable def multi_append_return_wit_1 : Prop :=
-  forall (x : Int) (u : Int) (v : Int) (t : Int) (retval : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u = (0 : Int))) ,
+  forall (v : Int) (t : Int) (u : Int) (x : Int) (retval : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u = (0 : Int))) ,
   (listrep retval)
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (retval))
@@ -594,7 +620,8 @@ noncomputable def multi_append_return_wit_1 : Prop :=
   (listrep x)
 
 noncomputable def multi_append_return_wit_2 : Prop :=
-  forall (x : Int) (y : Int) (u : Int) (v : Int) (t : Int) (retval : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y = (0 : Int))) ,
+  forall (v : Int) (t : Int) (u : Int) (y : Int) (x : Int) (retval : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y = (0 : Int))) ,
   (listrep retval)
   ** ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (retval))
@@ -603,37 +630,41 @@ noncomputable def multi_append_return_wit_2 : Prop :=
   (listrep x)
 
 noncomputable def multi_append_return_wit_3 : Prop :=
-  forall (x_pre : Int) (retval : Int) (PreH1 : (x_pre = (0 : Int))) ,
+  forall (x : Int) (retval : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
   (listrep retval)
 |--
   (listrep retval)
 
 noncomputable def multi_append_partial_solve_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (z_pre : Int) (PreH1 : (x_pre = (0 : Int))) ,
-  (listrep x_pre)
-  ** (listrep y_pre)
-  ** (listrep z_pre)
+  forall (x : Int) (y : Int) (z : Int) ,
+forall (PreH1 : (x = (0 : Int))) ,
+  (listrep x)
+  ** (listrep y)
+  ** (listrep z)
 |--
-  “ (x_pre = (0 : Int)) ”
-  &&  (listrep y_pre)
-  ** (listrep z_pre)
+  “ (x = (0 : Int)) ”
+  &&  (listrep y)
+  ** (listrep z)
 
 noncomputable def multi_append_partial_solve_wit_2 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (z_pre : Int) (PreH1 : (x_pre ≠ (0 : Int))) ,
-  (listrep x_pre)
-  ** (listrep y_pre)
-  ** (listrep z_pre)
-|--
-  EX x : Int, EX y : Int,
-  “ (x_pre ≠ (0 : Int)) ”
-  &&  ((&((x_pre # "list")  ->ₛ "next")) # Ptr |-> (y))
+  forall (x : Int) (y : Int) (z : Int) ,
+forall (PreH1 : (x ≠ (0 : Int))) ,
+  (listrep x)
   ** (listrep y)
-  ** ((&((x_pre # "list")  ->ₛ "data")) # Int |-> (x))
-  ** (listrep y_pre)
-  ** (listrep z_pre)
+  ** (listrep z)
+|--
+  EX x_2 : Int, EX y_2 : Int,
+  “ (x ≠ (0 : Int)) ”
+  &&  ((&((x # "list")  ->ₛ "next")) # Ptr |-> (y_2))
+  ** (listrep y_2)
+  ** ((&((x # "list")  ->ₛ "data")) # Int |-> (x_2))
+  ** (listrep y)
+  ** (listrep z)
 
 noncomputable def multi_append_partial_solve_wit_3 : Prop :=
-  forall (x : Int) (z : Int) (y : Int) (u : Int) (v : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
+  forall (v : Int) (t : Int) (u : Int) (y : Int) (z : Int) (x : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
   ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (y))
   ** (listrep y)
@@ -655,7 +686,8 @@ noncomputable def multi_append_partial_solve_wit_3 : Prop :=
   ** (lseg x t)
 
 noncomputable def multi_append_partial_solve_wit_4 : Prop :=
-  forall (x : Int) (z : Int) (y : Int) (u : Int) (v : Int) (t : Int) (x_2 : Int) (y_2 : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
+  forall (v : Int) (t : Int) (u : Int) (y : Int) (z : Int) (x : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y ≠ (0 : Int))) ,
   ((&((y # "list")  ->ₛ "next")) # Ptr |-> (u))
   ** (listrep y_2)
   ** ((&((y # "list")  ->ₛ "data")) # Int |-> (x_2))
@@ -681,7 +713,8 @@ noncomputable def multi_append_partial_solve_wit_4 : Prop :=
   ** (lseg x t)
 
 noncomputable def multi_append_partial_solve_wit_5 : Prop :=
-  forall (x : Int) (z : Int) (y : Int) (u : Int) (v : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y = (0 : Int))) ,
+  forall (v : Int) (t : Int) (u : Int) (y : Int) (z : Int) (x : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u ≠ (0 : Int))) (PreH3 : (y = (0 : Int))) ,
   ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (u))
   ** (listrep y)
@@ -699,7 +732,8 @@ noncomputable def multi_append_partial_solve_wit_5 : Prop :=
   ** (lseg x t)
 
 noncomputable def multi_append_partial_solve_wit_6 : Prop :=
-  forall (x : Int) (z : Int) (y : Int) (u : Int) (v : Int) (t : Int) (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u = (0 : Int))) ,
+  forall (v : Int) (t : Int) (u : Int) (y : Int) (z : Int) (x : Int) ,
+forall (PreH1 : (t ≠ (0 : Int))) (PreH2 : (u = (0 : Int))) ,
   ((&((t # "list")  ->ₛ "data")) # Int |-> (v))
   ** ((&((t # "list")  ->ₛ "next")) # Ptr |-> (u))
   ** (listrep y)
@@ -724,10 +758,8 @@ structure VC_Correct : Type where
   proof_of_sll_copy_return_wit_1 : sll_copy_return_wit_1
   proof_of_sll_copy_return_wit_2 : sll_copy_return_wit_2
   proof_of_sll_copy_partial_solve_wit_1 : sll_copy_partial_solve_wit_1
-  proof_of_sll_copy_partial_solve_wit_2_pure : sll_copy_partial_solve_wit_2_pure
   proof_of_sll_copy_partial_solve_wit_2 : sll_copy_partial_solve_wit_2
   proof_of_sll_copy_partial_solve_wit_3 : sll_copy_partial_solve_wit_3
-  proof_of_sll_copy_partial_solve_wit_4_pure : sll_copy_partial_solve_wit_4_pure
   proof_of_sll_copy_partial_solve_wit_4 : sll_copy_partial_solve_wit_4
   proof_of_sll_free_entail_wit_1 : sll_free_entail_wit_1
   proof_of_sll_free_entail_wit_2 : sll_free_entail_wit_2

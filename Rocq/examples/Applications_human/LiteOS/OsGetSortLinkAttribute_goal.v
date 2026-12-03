@@ -12,57 +12,57 @@ From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 (*----- Function OsGetSortLinkAttribute -----*)
 
 Definition OsGetSortLinkAttribute_safety_wit_1 :=
-forall (u: Z) (type_pre: Z) (PreH1 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH2 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH3 : (type_pre = u)),
-  ((( &( "type" ) )) # Int  |-> type_pre)
+forall (u: Z) (type: Z)  (PreH1 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH2 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH3 : (type = u)),
+  ((( &( "type" ) )) # Int  |-> type)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition OsGetSortLinkAttribute_safety_wit_2 :=
-forall (u: Z) (type_pre: Z) (PreH1 : (type_pre <> 1)) (PreH2 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH3 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH4 : (type_pre = u)),
-  ((( &( "type" ) )) # Int  |-> type_pre)
+forall (u: Z) (type: Z)  (PreH1 : (type <> 1)) (PreH2 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH3 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH4 : (type = u)),
+  ((( &( "type" ) )) # Int  |-> type)
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition OsGetSortLinkAttribute_safety_wit_3 :=
-forall (u: Z) (type_pre: Z) (PreH1 : (type_pre <> 2)) (PreH2 : (type_pre <> 1)) (PreH3 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH4 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH5 : (type_pre = u)),
-  ((( &( "type" ) )) # Int  |-> type_pre)
+forall (u: Z) (type: Z)  (PreH1 : (type <> 2)) (PreH2 : (type <> 1)) (PreH3 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH4 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH5 : (type = u)),
+  ((( &( "type" ) )) # Int  |-> type)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition OsGetSortLinkAttribute_return_wit_1 :=
-forall (u: Z) (type_pre: Z) (PreH1 : (type_pre <> 2)) (PreH2 : (type_pre <> 1)) (PreH3 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH4 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH5 : (type_pre = u)),
+forall (u: Z) (type: Z)  (PreH1 : (type <> 2)) (PreH2 : (type <> 1)) (PreH3 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH4 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH5 : (type = u)),
   TT && emp 
 |--
   “ (u <> 1) ”
   &&  “ (u <> 2) ”
   &&  “ (0 = 0) ”
-  &&  “ (type_pre = u) ”
+  &&  “ (type = u) ”
   &&  emp
 .
 
 Definition OsGetSortLinkAttribute_return_wit_2 :=
-forall (u: Z) (type_pre: Z) (PreH1 : (type_pre = 2)) (PreH2 : (type_pre <> 1)) (PreH3 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH4 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH5 : (type_pre = u)),
+forall (u: Z) (type: Z)  (PreH1 : (type = 2)) (PreH2 : (type <> 1)) (PreH3 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH4 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH5 : (type = u)),
   TT && emp 
 |--
   “ (u = 2) ”
   &&  “ (( &( "g_swtmrSortLink" ) ) = ( &( "g_swtmrSortLink" ) )) ”
-  &&  “ (type_pre = u) ”
+  &&  “ (type = u) ”
   &&  emp
 .
 
 Definition OsGetSortLinkAttribute_return_wit_3 :=
-forall (u: Z) (type_pre: Z) (PreH1 : (type_pre = 1)) (PreH2 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH3 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH4 : (type_pre = u)),
+forall (u: Z) (type: Z)  (PreH1 : (type = 1)) (PreH2 : (( &( "g_taskSortLink" ) ) <> 0)) (PreH3 : (( &( "g_swtmrSortLink" ) ) <> 0)) (PreH4 : (type = u)),
   TT && emp 
 |--
   “ (u = 1) ”
   &&  “ (( &( "g_taskSortLink" ) ) = ( &( "g_taskSortLink" ) )) ”
-  &&  “ (type_pre = u) ”
+  &&  “ (type = u) ”
   &&  emp
 .
 

@@ -61,21 +61,21 @@ Ltac sieve_finish :=
 Lemma proof_of_get_prime_entail_wit_1 : get_prime_entail_wit_1.
 Proof.
   unfold get_prime_entail_wit_1. right. intros.
-  sep_apply (IntArray.undef_full_split_to_undef_seg (&("flag")) (n_pre + 1) 46341); try lia.
-  sep_apply (IntArray.undef_seg_split_to_undef_seg (&("flag")) 0 2 (n_pre + 1)); try lia.
-  entailer!.
+  sep_apply (IntArray.undef_full_split_to_undef_seg (&("flag")) (n + 1) 46341); try lia.
+  sep_apply (IntArray.undef_seg_split_to_undef_seg (&("flag")) 0 2 (n + 1)); try lia.
+  (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]).
 Qed.
 
 Lemma proof_of_get_prime_entail_wit_2 : get_prime_entail_wit_2.
 Proof.
   unfold get_prime_entail_wit_2. right. intros.
-  rewrite Zlength_app_cons. entailer!.
+  rewrite Zlength_app_cons. (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]).
 Qed. 
 
 Lemma proof_of_get_prime_entail_wit_3 : get_prime_entail_wit_3.
 Proof.
   unfold get_prime_entail_wit_3. right. intros.
-  assert (z = n_pre + 1) by lia. subst z.
+  assert (z = n + 1) by lia. subst z.
   Exists flag_init.
   split_pure_spatial.
   - cancel.
@@ -92,7 +92,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_4_split_goal_2 : get_prime_entail_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH7 : (Legacy.EulerInitPrefix n_pre i flag_l_2 )) by sieve_restore.
+  assert (ReusePreH7 : (Legacy.EulerInitPrefix n i flag_l )) by sieve_restore.
   sieve_weaken.
   eapply Legacy.EulerInitPrefix_step__core_invariants; eauto; lia.
 
@@ -109,7 +109,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_5_split_goal_1 : get_prime_entail_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hinit : Legacy.EulerInitPrefix n_pre i flag_l_2) by sieve_restore.
+  assert (Hinit : Legacy.EulerInitPrefix n i flag_l) by sieve_restore.
   sieve_weaken.
   eapply Legacy.EulerInitPrefix_finish_outer__core_invariants; eauto; lia.
 Qed.
@@ -129,10 +129,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_1_split_goal_2 : get_prime_entail_wit_6_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   pose proof
     (Legacy.EulerOuterState_self_first_prime_facts__core_invariants
-       n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 ReusePreH9)
+       n i tot flag_l prime_l PreH1 PreH2 PreH5 ReusePreH9)
     as [_ Hfirst_upper].
   exact Hfirst_upper.
 
@@ -142,10 +142,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_1_split_goal_3 : get_prime_entail_wit_6_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   pose proof
     (Legacy.EulerOuterState_self_first_prime_facts__core_invariants
-       n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 ReusePreH9)
+       n i tot flag_l prime_l PreH1 PreH2 PreH5 ReusePreH9)
     as [Hfirst_lower _].
   exact Hfirst_lower.
 
@@ -155,7 +155,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_1_split_goal_4 : get_prime_entail_wit_6_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   sieve_weaken.
   eapply Legacy.EulerOuterState_self_inner_start__core_invariants; eauto; lia.
 
@@ -174,10 +174,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_2_split_goal_1 : get_prime_entail_wit_6_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   pose proof
     (Legacy.EulerOuterState_nonself_first_prime_facts__core_invariants
-       n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 ReusePreH9)
+       n i tot flag_l prime_l PreH1 PreH2 PreH5 ReusePreH9)
     as [_ [_ Hfirst_upper]].
   exact Hfirst_upper.
 
@@ -187,10 +187,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_2_split_goal_2 : get_prime_entail_wit_6_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   pose proof
     (Legacy.EulerOuterState_nonself_first_prime_facts__core_invariants
-       n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 ReusePreH9)
+       n i tot flag_l prime_l PreH1 PreH2 PreH5 ReusePreH9)
     as [_ [Hfirst_lower _]].
   exact Hfirst_lower.
 
@@ -200,7 +200,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_2_split_goal_3 : get_prime_entail_wit_6_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   sieve_weaken.
   eapply Legacy.EulerOuterState_nonself_inner_start__core_invariants; eauto; lia.
 
@@ -210,10 +210,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_6_2_split_goal_4 : get_prime_entail_wit_6_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerOuterState n_pre i tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerOuterState n i tot flag_l prime_l )) by sieve_restore.
   pose proof
     (Legacy.EulerOuterState_nonself_first_prime_facts__core_invariants
-       n_pre i tot flag_l_2 prime_l_2 PreH1 PreH2 PreH5 ReusePreH9)
+       n i tot flag_l prime_l PreH1 PreH2 PreH5 ReusePreH9)
     as [Htot_pos _].
   exact Htot_pos.
 
@@ -238,11 +238,11 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_7_split_goal_1 : get_prime_entail_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
-  assert (OldPost : (Legacy.EulerInnerMarkedState n_pre i j tot (replace_Znth (((i * (Znth (j - 1 ) prime_l_2 0) ) - 2 )) ((Znth (j - 1 ) prime_l_2 0)) (flag_l_2)) prime_l_2 )).
+  assert (ReusePreH11 : (Legacy.EulerInnerState n i j tot flag_l prime_l )) by sieve_restore.
+  assert (OldPost : (Legacy.EulerInnerMarkedState n i j tot (replace_Znth (((i * (Znth (j - 1 ) prime_l 0) ) - 2 )) ((Znth (j - 1 ) prime_l 0)) (flag_l)) prime_l )).
   {
   eapply (Legacy.EulerInnerState_mark_product__core_invariants
-            n_pre i j tot flag_l_2 prime_l_2);
+            n i j tot flag_l prime_l);
     eauto; unfold Legacy.ProductIndex; eauto; lia.
   }
   sieve_finish.
@@ -259,10 +259,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_7_split_goal_3 : get_prime_entail_wit_7_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH11 : (Legacy.EulerInnerState n i j tot flag_l prime_l )) by sieve_restore.
   sieve_weaken.
   eapply (Legacy.EulerInnerState_mark_product__core_invariants
-            n_pre i j tot flag_l_2 prime_l_2);
+            n i j tot flag_l prime_l);
     eauto; unfold Legacy.ProductIndex; eauto; lia.
 
   all: try sieve_finish.
@@ -279,7 +279,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_8_split_goal_1 : get_prime_entail_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n i j tot flag_l prime_l )) by sieve_restore.
   sieve_weaken.
   unfold Legacy.EulerInnerMarkedState in ReusePreH11.
   destruct ReusePreH11 as [_ [_ [_ [_ [_ [Hdivide_exit _]]]]]].
@@ -299,8 +299,8 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_9_split_goal_1 : get_prime_entail_wit_9_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
-  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l_2 0) i).
+  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n i j tot flag_l prime_l )) by sieve_restore.
+  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l 0) i).
   {
     intros Hdivide.
     apply PreH1.
@@ -323,8 +323,8 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_9_split_goal_2 : get_prime_entail_wit_9_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
-  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l_2 0) i).
+  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n i j tot flag_l prime_l )) by sieve_restore.
+  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l 0) i).
   {
     intros Hdivide.
     apply PreH1.
@@ -347,9 +347,9 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_9_split_goal_3 : get_prime_entail_wit_9_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n i j tot flag_l prime_l )) by sieve_restore.
   sieve_weaken.
-  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l_2 0) i).
+  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l 0) i).
   {
     intros Hdivide.
     apply PreH1.
@@ -367,8 +367,8 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_9_split_goal_4 : get_prime_entail_wit_9_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
-  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l_2 0) i).
+  assert (ReusePreH11 : (Legacy.EulerInnerMarkedState n i j tot flag_l prime_l )) by sieve_restore.
+  assert (Hnondivide : ~ Z.divide (Znth (j - 1) prime_l 0) i).
   {
     intros Hdivide.
     apply PreH1.
@@ -397,7 +397,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_10_split_goal_1 : get_prime_entail_wit_10_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerInnerState n_pre i (j + 1 ) tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerInnerState n i (j + 1 ) tot flag_l prime_l )) by sieve_restore.
   replace (j + 1 - 1) with j by lia.
   exact PreH11.
 
@@ -407,7 +407,7 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_10_split_goal_2 : get_prime_entail_wit_10_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH9 : (Legacy.EulerInnerState n_pre i (j + 1 ) tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH9 : (Legacy.EulerInnerState n i (j + 1 ) tot flag_l prime_l )) by sieve_restore.
   replace (j + 1 - 1) with j by lia.
   exact PreH10.
 
@@ -424,15 +424,15 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_11_1_split_goal_1 : get_prime_entail_wit_11_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (ReusePreH10 : (Legacy.EulerInnerState n_pre i j tot flag_l_2 prime_l_2 )) by sieve_restore.
+  assert (ReusePreH10 : (Legacy.EulerInnerState n i j tot flag_l prime_l )) by sieve_restore.
   sieve_weaken.
   unfold Legacy.EulerInnerState in ReusePreH10.
   repeat match goal with
   | H : _ /\ _ |- _ => destruct H
   end.
   match goal with
-  | H : Legacy.ProductIndex i j prime_l_2 > n_pre ->
-        Legacy.EulerOuterState n_pre (i + 1) tot flag_l_2 prime_l_2 |- _ =>
+  | H : Legacy.ProductIndex i j prime_l > n ->
+        Legacy.EulerOuterState n (i + 1) tot flag_l prime_l |- _ =>
       unfold Legacy.ProductIndex in H; exact (H PreH1)
   end.
 
@@ -448,10 +448,10 @@ Qed.
 Lemma proof_of_get_prime_entail_wit_12 : get_prime_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  replace i with (n_pre + 1) in * by lia.
-  assert (Hres : EulerSieveResult n_pre tot flag_l prime_l).
+  replace i with (n + 1) in * by lia.
+  assert (Hres : EulerSieveResult n tot flag_l prime_l).
   {
-    assert (Houter : Legacy.EulerOuterState n_pre (n_pre + 1) tot flag_l prime_l) by sieve_restore.
+    assert (Houter : Legacy.EulerOuterState n (n + 1) tot flag_l prime_l) by sieve_restore.
     sieve_weaken.
     unfold Legacy.EulerOuterState in Houter.
     destruct Houter as [Hflag Hrest].
@@ -475,13 +475,13 @@ Proof.
       unfold Legacy.FlagValue.
       destruct (Hflag_entries k Hk) as [Hknown _].
       apply Hknown; lia.
-    - replace (n_pre + 1 - 1) with n_pre in Hprime_prefix by lia.
+    - replace (n + 1 - 1) with n in Hprime_prefix by lia.
       exact Hprime_prefix.
   }
   Exists flag_l.
-  sep_apply (IntArray.seg_to_undef_seg (&("flag")) 2 (n_pre + 1) flag_l).
-  sep_apply (IntArray.undef_seg_merge_to_undef_seg (&("flag")) 0 2 (n_pre + 1)); try lia.
-  sep_apply (IntArray.undef_seg_merge_to_undef_full (&("flag")) 0 (n_pre + 1) 46341); try lia.
+  sep_apply (IntArray.seg_to_undef_seg (&("flag")) 2 (n + 1) flag_l).
+  sep_apply (IntArray.undef_seg_merge_to_undef_seg (&("flag")) 0 2 (n + 1)); try lia.
+  sep_apply (IntArray.undef_seg_merge_to_undef_full (&("flag")) 0 (n + 1) 46341); try lia.
   repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r. repeat rewrite Z.sub_0_r.
   Exists prime_l.
   split_pure_spatial.
@@ -492,5 +492,5 @@ Qed.
 Lemma proof_of_get_prime_return_wit_1 : get_prime_return_wit_1.
 Proof.
   unfold get_prime_return_wit_1. right. intros. Exists tot.
-  pose proof (proj2 PreH3) as Hprime. entailer!.
+  pose proof (proj2 PreH3) as Hprime. (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]).
 Qed. 

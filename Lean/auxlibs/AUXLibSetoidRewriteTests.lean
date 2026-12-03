@@ -1,3 +1,4 @@
+import AUXLib.Feq
 import AUXLib.SetoidRewrite
 
 open AUXLib
@@ -222,3 +223,30 @@ example (P Q : Prop) (_h : P <-> Q) : True := by
   trivial
 
 end AUXLibSetoidRewriteTests
+
+section FunctionUpdate
+open AUXLib
+universe u v w z
+example {A : Type u} {B : A → Type v} (x : A) :
+    Proper (@f_eq_dep A B ==> Eq) (fun f => f x) := inferInstance
+example {A : Type u} {B : Type v} (f g : A → B) (h : f_eq f g) (x : A) :
+    f x = g x := by rel_rw [h]; rfl
+example {A : Type u} {B : A → Type v} (f g : (x : A) → B x)
+    (h : f_eq_dep f g) (x : A) : f x = g x := by rel_rw [h]; rfl
+example {A : Type u} {B : Type v} {C : Type w} {D : Type z} :
+    AUXLib.Equivalence (@f_eq3 A B C D) := inferInstance
+example {A : Type u} {B : Type v} (f g : A → B) (h : f_eq f g) (x : A) :
+    g x = f x := by rel_rw [← h]; rfl
+example {A : Type u} {B : A → Type v} (f g : (x : A) → B x)
+    (h : f_eq_dep f g) (x : A) (y : B x) (hx : f x = y) : g x = y := by
+  rel_rw [h] at hx
+  exact hx
+-- No evaluation transport may be invented for an arbitrary function relation.
+example {A : Type u} {B : Type v} (R : (A → B) → (A → B) → Prop)
+    (f g : A → B) (_h : R f g) (x : A) : f x = f x := by
+  fail_if_success rel_rw [_h]
+  rfl
+#print axioms AUXLib.f_eq_dep_app_proper
+#print axioms AUXLib.feq_app_proper
+#print axioms AUXLib.f_eq3_equiv
+end FunctionUpdate

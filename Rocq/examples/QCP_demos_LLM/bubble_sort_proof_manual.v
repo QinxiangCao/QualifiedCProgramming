@@ -5,69 +5,77 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.bubble_sort_lib.
 Local Open Scope sac.
 
-(*----- Function bubble_sort -----*)
-
 Lemma proof_of_bubble_sort_entail_wit_1 : bubble_sort_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  destruct (Z.eq_dec n_pre 0) as [Hz | Hz].
-  - subst. Left.
-    repeat (split_pure_spatial || split_pures).
-    + cancel.
-    + dump_pre_spatial; lia.
-    + dump_pre_spatial; reflexivity.
-    + dump_pre_spatial; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec n 0) as [Hz | Hnz].
+  - Left.
+    split_pure_spatial.
+    + cancel (IntArray.full arr n l).
+    + split_pures; dump_pre_spatial; lia.
   - Right. Exists l.
-    repeat (split_pure_spatial || split_pures).
-    + cancel.
-    + dump_pre_spatial; lia.
-    + dump_pre_spatial; exact PreH3.
-    + dump_pre_spatial; lia.
-    + dump_pre_spatial; lia.
-    + dump_pre_spatial; apply Permutation_refl.
-    + dump_pre_spatial.
-      replace (n_pre - 0) with n_pre by lia.
-      apply increasing_sublist_same.
-    + dump_pre_spatial.
-      intros p q [[Hp Hq] Hq']; lia.
+    split_pure_spatial.
+    + cancel (IntArray.full arr n l).
+    + split_pures; dump_pre_spatial.
+      all: try lia.
+      all: try apply Permutation_refl.
+      all: try (rewrite Z.sub_0_r; apply increasing_sublist_same).
+      all: intros; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_2_split_goal_1 : bubble_sort_entail_wit_2_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_bubble_sort_entail_wit_2_split_goal_2 : bubble_sort_entail_wit_2_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: intros; lia.
+Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_2 : bubble_sort_entail_wit_2.
 Proof.
   aggressive_pre_process.
   Goal_apply proof_of_bubble_sort_entail_wit_2_split_goal_1.
-  Goal_apply proof_of_bubble_sort_entail_wit_2_split_goal_2.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_3_1_split_goal_1 : bubble_sort_entail_wit_3_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  change (increasing (sublist (n_pre - i) n_pre (adjacent_swap a_2 j))).
-  rewrite sublist_after_adjacent_swap by lia.
-  exact PreH9.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a j).
+  rewrite !Znth_adjacent_swap by lia.
+  repeat match goal with
+  | |- context [Z.eq_dec ?x ?y] => destruct (Z.eq_dec x y); subst; try lia
+  end.
+  apply PreH11; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_3_1_split_goal_2 : bubble_sort_entail_wit_3_1_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  change (Permutation l (adjacent_swap a_2 j)).
-  eapply Permutation_trans.
-  - exact PreH8.
-  - unfold adjacent_swap.
-    apply permutation_swap_Znth; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a j).
+  rewrite !Znth_adjacent_swap by lia.
+  repeat match goal with
+  | |- context [Z.eq_dec ?x ?y] => destruct (Z.eq_dec x y); subst; try lia
+  end; apply PreH10; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_3_1_split_goal_3 : bubble_sort_entail_wit_3_1_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  repeat rewrite Zlength_replace_Znth.
-  auto.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a j).
+  rewrite sublist_after_adjacent_swap by lia.
+  exact PreH9.
+Qed.
+
+Lemma proof_of_bubble_sort_entail_wit_3_1_split_goal_4 : bubble_sort_entail_wit_3_1_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  eapply Permutation_trans; [exact PreH8 |].
+  apply permutation_swap_Znth; lia.
+Qed.
+
+Lemma proof_of_bubble_sort_entail_wit_3_1_split_goal_5 : bubble_sort_entail_wit_3_1_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite !Zlength_replace_Znth.
+  exact PreH3.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_3_1 : bubble_sort_entail_wit_3_1.
@@ -76,32 +84,42 @@ Proof.
   - Goal_apply proof_of_bubble_sort_entail_wit_3_1_split_goal_1.
   - Goal_apply proof_of_bubble_sort_entail_wit_3_1_split_goal_2.
   - Goal_apply proof_of_bubble_sort_entail_wit_3_1_split_goal_3.
+  - Goal_apply proof_of_bubble_sort_entail_wit_3_1_split_goal_4.
+  - Goal_apply proof_of_bubble_sort_entail_wit_3_1_split_goal_5.
+Qed.
+
+Lemma proof_of_bubble_sort_entail_wit_3_2_split_goal_1 : bubble_sort_entail_wit_3_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec p j) as [Heq | Hneq].
+  - subst p. exact PreH1.
+  - assert (Hp : 0 <= p /\ p < j) by lia.
+    specialize (PreH11 p Hp). lia.
+Qed.
+
+Lemma proof_of_bubble_sort_entail_wit_3_2 : bubble_sort_entail_wit_3_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_bubble_sort_entail_wit_3_2_split_goal_1.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_4_split_goal_1 : bubble_sort_entail_wit_4_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hj : j = (n_pre - 1) - i) by lia.
-  destruct H as [[[Hp0 Hplt] Hqlo] Hqhi].
-  destruct (Z.eq_dec q (n_pre - (i + 1))) as [Hqeq | Hqneq].
-  - subst q.
-    replace (n_pre - (i + 1)) with j by lia.
-    apply PreH10; lia.
-  - apply PreH9; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec q j) as [Heq | Hneq].
+  - subst q. apply PreH10. lia.
+  - apply PreH9. lia.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_4_split_goal_2 : bubble_sort_entail_wit_4_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hj : j = (n_pre - 1) - i) by lia.
-  replace (n_pre - (i + 1)) with (j) by lia.
+  LLM_pre_process ltac:(lia || int_auto).
   apply increasing_sublist_extend_left.
   - lia.
   - lia.
-  - replace (j + 1) with (n_pre - i) by lia.
+  - replace (n - (i + 1) + 1) with (n - i) by lia.
     exact PreH8.
-  - intros q Hq.
-    apply PreH9; lia.
+  - intros q Hq. apply PreH9. lia.
 Qed.
 
 Lemma proof_of_bubble_sort_entail_wit_4 : bubble_sort_entail_wit_4.
@@ -113,12 +131,14 @@ Qed.
 
 Lemma proof_of_bubble_sort_return_wit_1_split_goal_1 : bubble_sort_return_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   apply increasing_length_le_1; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_return_wit_1_split_goal_2 : bubble_sort_return_wit_1_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto || apply Permutation_refl).
+Qed.
 
 Lemma proof_of_bubble_sort_return_wit_1 : bubble_sort_return_wit_1.
 Proof.
@@ -129,20 +149,20 @@ Qed.
 
 Lemma proof_of_bubble_sort_return_wit_2_split_goal_1 : bubble_sort_return_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hi : i = n_pre - 1) by lia.
-  destruct (Z.eq_dec n_pre 1) as [Hn1 | Hn1].
-  - subst n_pre.
-    apply increasing_length_le_1; lia.
-  - replace a with (sublist 0 n_pre a).
-    2:{ rewrite sublist_self; auto. }
-    apply increasing_sublist_extend_left.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply (proj1 (MonotonicList.mono_nondec_iff_increasing _)).
+  unfold MonotonicList.mono_nondec.
+  intros p q Hp Hpq Hq.
+  destruct (Z.eq_dec p 0) as [Hp0 | Hp0].
+  - subst p.
+    destruct (Z.eq_dec q 0) as [Hq0 | Hq0].
+    + subst q; lia.
+    + apply PreH8; lia.
+  - eapply increasing_sublist_elim with (lo := n - i) (hi := n).
     + lia.
     + lia.
-    + replace (0 + 1) with (n_pre - i) by lia.
-      exact PreH7.
-    + intros q Hq.
-      apply PreH8; lia.
+    + exact PreH7.
+    + lia.
 Qed.
 
 Lemma proof_of_bubble_sort_return_wit_2 : bubble_sort_return_wit_2.
@@ -151,20 +171,23 @@ Proof.
   Goal_apply proof_of_bubble_sort_return_wit_2_split_goal_1.
 Qed.
 
-(*----- Function bubble_sort_alter -----*)
-
 Lemma proof_of_bubble_sort_alter_entail_wit_2_normal_split_goal_1 : bubble_sort_alter_entail_wit_2_normal_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: intros; lia.
+Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_2_normal_split_goal_2 : bubble_sort_alter_entail_wit_2_normal_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  replace (n_pre - 0) with n_pre by lia.
-  apply increasing_sublist_same.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: rewrite Z.sub_0_r; apply increasing_sublist_same.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_2_normal_split_goal_3 : bubble_sort_alter_entail_wit_2_normal_split_goal_3.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: apply Permutation_refl.
+Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_2_normal : bubble_sort_alter_entail_wit_2_normal.
 Proof.
@@ -175,41 +198,58 @@ Proof.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_3_normal_split_goal_1 : bubble_sort_alter_entail_wit_3_normal_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_bubble_sort_alter_entail_wit_3_normal_split_goal_2 : bubble_sort_alter_entail_wit_3_normal_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: intros; lia.
+Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_3_normal : bubble_sort_alter_entail_wit_3_normal.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_bubble_sort_alter_entail_wit_3_normal_split_goal_1.
-  - Goal_apply proof_of_bubble_sort_alter_entail_wit_3_normal_split_goal_2.
+  Goal_apply proof_of_bubble_sort_alter_entail_wit_3_normal_split_goal_1.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_1 : bubble_sort_alter_entail_wit_4_1_normal_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  change (increasing (sublist (n_pre - i_2) n_pre (adjacent_swap a_3 j))).
-  rewrite sublist_after_adjacent_swap by lia.
-  exact PreH9.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a_2 j).
+  rewrite !Znth_adjacent_swap by lia.
+  repeat match goal with
+  | |- context [Z.eq_dec ?x ?y] => destruct (Z.eq_dec x y); subst; try lia
+  end.
+  apply PreH11; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_2 : bubble_sort_alter_entail_wit_4_1_normal_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  change (Permutation l (adjacent_swap a_3 j)).
-  eapply Permutation_trans.
-  - exact PreH8.
-  - unfold adjacent_swap.
-    apply permutation_swap_Znth; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a_2 j).
+  rewrite !Znth_adjacent_swap by lia.
+  repeat match goal with
+  | |- context [Z.eq_dec ?x ?y] => destruct (Z.eq_dec x y); subst; try lia
+  end; apply PreH10; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_3 : bubble_sort_alter_entail_wit_4_1_normal_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  repeat rewrite Zlength_replace_Znth.
-  auto.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a_2 j).
+  rewrite sublist_after_adjacent_swap by lia.
+  exact PreH9.
+Qed.
+
+Lemma proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_4 : bubble_sort_alter_entail_wit_4_1_normal_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  eapply Permutation_trans; [exact PreH8 |].
+  apply permutation_swap_Znth; lia.
+Qed.
+
+Lemma proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_5 : bubble_sort_alter_entail_wit_4_1_normal_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite !Zlength_replace_Znth.
+  exact PreH3.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_4_1_normal : bubble_sort_alter_entail_wit_4_1_normal.
@@ -218,36 +258,61 @@ Proof.
   - Goal_apply proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_1.
   - Goal_apply proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_2.
   - Goal_apply proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_3.
+  - Goal_apply proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_4.
+  - Goal_apply proof_of_bubble_sort_alter_entail_wit_4_1_normal_split_goal_5.
+Qed.
+
+Lemma proof_of_bubble_sort_alter_entail_wit_4_2_normal_split_goal_1 : bubble_sort_alter_entail_wit_4_2_normal_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec p j) as [Heq | Hneq].
+  - subst p. exact PreH1.
+  - assert (Hp : 0 <= p /\ p < j) by lia.
+    specialize (PreH11 p Hp). lia.
+Qed.
+
+Lemma proof_of_bubble_sort_alter_entail_wit_4_2_normal : bubble_sort_alter_entail_wit_4_2_normal.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_bubble_sort_alter_entail_wit_4_2_normal_split_goal_1.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_5_normal_split_goal_1 : bubble_sort_alter_entail_wit_5_normal_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hj : j = (n_pre - 1) - i) by lia.
-  replace (n_pre - (i + 1)) with j by lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec q j) as [Heq | Hneq].
+  - subst q. apply PreH10. lia.
+  - apply PreH9. lia.
+Qed.
+
+Lemma proof_of_bubble_sort_alter_entail_wit_5_normal_split_goal_2 : bubble_sort_alter_entail_wit_5_normal_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
   apply increasing_sublist_extend_left.
   - lia.
   - lia.
-  - replace (j + 1) with (n_pre - i) by lia.
+  - replace (n - (i_2 + 1) + 1) with (n - i_2) by lia.
     exact PreH8.
-  - intros q Hq.
-    apply PreH9; lia.
+  - intros q Hq. apply PreH9. lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_5_normal : bubble_sort_alter_entail_wit_5_normal.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_bubble_sort_alter_entail_wit_5_normal_split_goal_1.
+  - Goal_apply proof_of_bubble_sort_alter_entail_wit_5_normal_split_goal_1.
+  - Goal_apply proof_of_bubble_sort_alter_entail_wit_5_normal_split_goal_2.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_return_wit_1_zero_split_goal_1 : bubble_sort_alter_return_wit_1_zero_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   apply increasing_length_le_1; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_return_wit_1_zero_split_goal_2 : bubble_sort_alter_return_wit_1_zero_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto || apply Permutation_refl).
+Qed.
 
 Lemma proof_of_bubble_sort_alter_return_wit_1_zero : bubble_sort_alter_return_wit_1_zero.
 Proof.
@@ -258,20 +323,20 @@ Qed.
 
 Lemma proof_of_bubble_sort_alter_return_wit_2_normal_split_goal_1 : bubble_sort_alter_return_wit_2_normal_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hi : i = n_pre - 1) by lia.
-  destruct (Z.eq_dec n_pre 1) as [Hn1 | Hn1].
-  - subst n_pre.
-    apply increasing_length_le_1; lia.
-  - replace a with (sublist 0 n_pre a).
-    2:{ rewrite sublist_self; auto. }
-    apply increasing_sublist_extend_left.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply (proj1 (MonotonicList.mono_nondec_iff_increasing _)).
+  unfold MonotonicList.mono_nondec.
+  intros p q Hp Hpq Hq.
+  destruct (Z.eq_dec p 0) as [Hp0 | Hp0].
+  - subst p.
+    destruct (Z.eq_dec q 0) as [Hq0 | Hq0].
+    + subst q; lia.
+    + apply PreH8; lia.
+  - eapply increasing_sublist_elim with (lo := n - i) (hi := n).
     + lia.
     + lia.
-    + replace (0 + 1) with (n_pre - i) by lia.
-      exact PreH7.
-    + intros q Hq.
-      apply PreH8; lia.
+    + exact PreH7.
+    + lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter_return_wit_2_normal : bubble_sort_alter_return_wit_2_normal.
@@ -281,17 +346,22 @@ Proof.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_2_normal_split_goal_1 : bubble_sort_alter1_entail_wit_2_normal_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: intros; lia.
+Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_2_normal_split_goal_2 : bubble_sort_alter1_entail_wit_2_normal_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  replace (n_pre - 0) with n_pre by lia.
-  apply increasing_sublist_same.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: rewrite Z.sub_0_r; apply increasing_sublist_same.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_2_normal_split_goal_3 : bubble_sort_alter1_entail_wit_2_normal_split_goal_3.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: apply Permutation_refl.
+Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_2_normal : bubble_sort_alter1_entail_wit_2_normal.
 Proof.
@@ -302,41 +372,58 @@ Proof.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_3_normal_split_goal_1 : bubble_sort_alter1_entail_wit_3_normal_split_goal_1.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
-
-Lemma proof_of_bubble_sort_alter1_entail_wit_3_normal_split_goal_2 : bubble_sort_alter1_entail_wit_3_normal_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: intros; lia.
+Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_3_normal : bubble_sort_alter1_entail_wit_3_normal.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_bubble_sort_alter1_entail_wit_3_normal_split_goal_1.
-  - Goal_apply proof_of_bubble_sort_alter1_entail_wit_3_normal_split_goal_2.
+  Goal_apply proof_of_bubble_sort_alter1_entail_wit_3_normal_split_goal_1.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_1 : bubble_sort_alter1_entail_wit_4_1_normal_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  change (increasing (sublist (n_pre - i_2) n_pre (adjacent_swap a_3 j))).
-  rewrite sublist_after_adjacent_swap by lia.
-  exact PreH9.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a_2 j).
+  rewrite !Znth_adjacent_swap by lia.
+  repeat match goal with
+  | |- context [Z.eq_dec ?x ?y] => destruct (Z.eq_dec x y); subst; try lia
+  end.
+  apply PreH11; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_2 : bubble_sort_alter1_entail_wit_4_1_normal_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  change (Permutation l (adjacent_swap a_3 j)).
-  eapply Permutation_trans.
-  - exact PreH8.
-  - unfold adjacent_swap.
-    apply permutation_swap_Znth; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a_2 j).
+  rewrite !Znth_adjacent_swap by lia.
+  repeat match goal with
+  | |- context [Z.eq_dec ?x ?y] => destruct (Z.eq_dec x y); subst; try lia
+  end; apply PreH10; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_3 : bubble_sort_alter1_entail_wit_4_1_normal_split_goal_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  repeat rewrite Zlength_replace_Znth.
-  auto.
+  LLM_pre_process ltac:(lia || int_auto).
+  fold (adjacent_swap a_2 j).
+  rewrite sublist_after_adjacent_swap by lia.
+  exact PreH9.
+Qed.
+
+Lemma proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_4 : bubble_sort_alter1_entail_wit_4_1_normal_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  eapply Permutation_trans; [exact PreH8 |].
+  apply permutation_swap_Znth; lia.
+Qed.
+
+Lemma proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_5 : bubble_sort_alter1_entail_wit_4_1_normal_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite !Zlength_replace_Znth.
+  exact PreH3.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_4_1_normal : bubble_sort_alter1_entail_wit_4_1_normal.
@@ -345,36 +432,61 @@ Proof.
   - Goal_apply proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_1.
   - Goal_apply proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_2.
   - Goal_apply proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_3.
+  - Goal_apply proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_4.
+  - Goal_apply proof_of_bubble_sort_alter1_entail_wit_4_1_normal_split_goal_5.
+Qed.
+
+Lemma proof_of_bubble_sort_alter1_entail_wit_4_2_normal_split_goal_1 : bubble_sort_alter1_entail_wit_4_2_normal_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec p j) as [Heq | Hneq].
+  - subst p. exact PreH1.
+  - assert (Hp : 0 <= p /\ p < j) by lia.
+    specialize (PreH11 p Hp). lia.
+Qed.
+
+Lemma proof_of_bubble_sort_alter1_entail_wit_4_2_normal : bubble_sort_alter1_entail_wit_4_2_normal.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_bubble_sort_alter1_entail_wit_4_2_normal_split_goal_1.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_5_normal_split_goal_1 : bubble_sort_alter1_entail_wit_5_normal_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hj : j = (n_pre - 1) - i) by lia.
-  replace (n_pre - (i + 1)) with j by lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec q j) as [Heq | Hneq].
+  - subst q. apply PreH10. lia.
+  - apply PreH9. lia.
+Qed.
+
+Lemma proof_of_bubble_sort_alter1_entail_wit_5_normal_split_goal_2 : bubble_sort_alter1_entail_wit_5_normal_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
   apply increasing_sublist_extend_left.
   - lia.
   - lia.
-  - replace (j + 1) with (n_pre - i) by lia.
+  - replace (n - (i_2 + 1) + 1) with (n - i_2) by lia.
     exact PreH8.
-  - intros q Hq.
-    apply PreH9; lia.
+  - intros q Hq. apply PreH9. lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_5_normal : bubble_sort_alter1_entail_wit_5_normal.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_bubble_sort_alter1_entail_wit_5_normal_split_goal_1.
+  - Goal_apply proof_of_bubble_sort_alter1_entail_wit_5_normal_split_goal_1.
+  - Goal_apply proof_of_bubble_sort_alter1_entail_wit_5_normal_split_goal_2.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_return_wit_1_zero_split_goal_1 : bubble_sort_alter1_return_wit_1_zero_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   apply increasing_length_le_1; lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_return_wit_1_zero_split_goal_2 : bubble_sort_alter1_return_wit_1_zero_split_goal_2.
-Proof. LLM_pre_process ltac:(int_auto). Qed.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto || apply Permutation_refl).
+Qed.
 
 Lemma proof_of_bubble_sort_alter1_return_wit_1_zero : bubble_sort_alter1_return_wit_1_zero.
 Proof.
@@ -385,20 +497,20 @@ Qed.
 
 Lemma proof_of_bubble_sort_alter1_return_wit_2_normal_split_goal_1 : bubble_sort_alter1_return_wit_2_normal_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hi : i = n_pre - 1) by lia.
-  destruct (Z.eq_dec n_pre 1) as [Hn1 | Hn1].
-  - subst n_pre.
-    apply increasing_length_le_1; lia.
-  - replace a with (sublist 0 n_pre a).
-    2:{ rewrite sublist_self; auto. }
-    apply increasing_sublist_extend_left.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply (proj1 (MonotonicList.mono_nondec_iff_increasing _)).
+  unfold MonotonicList.mono_nondec.
+  intros p q Hp Hpq Hq.
+  destruct (Z.eq_dec p 0) as [Hp0 | Hp0].
+  - subst p.
+    destruct (Z.eq_dec q 0) as [Hq0 | Hq0].
+    + subst q; lia.
+    + apply PreH8; lia.
+  - eapply increasing_sublist_elim with (lo := n - i) (hi := n).
     + lia.
     + lia.
-    + replace (0 + 1) with (n_pre - i) by lia.
-      exact PreH7.
-    + intros q Hq.
-      apply PreH8; lia.
+    + exact PreH7.
+    + lia.
 Qed.
 
 Lemma proof_of_bubble_sort_alter1_return_wit_2_normal : bubble_sort_alter1_return_wit_2_normal.
@@ -406,3 +518,4 @@ Proof.
   aggressive_pre_process.
   Goal_apply proof_of_bubble_sort_alter1_return_wit_2_normal_split_goal_1.
 Qed.
+

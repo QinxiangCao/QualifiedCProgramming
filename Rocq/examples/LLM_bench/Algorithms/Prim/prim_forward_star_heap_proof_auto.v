@@ -304,37 +304,19 @@ Proof. Admitted.
 Lemma proof_of_prim_forward_star_heap_safety_wit_99 : prim_forward_star_heap_safety_wit_99.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_1_pure : prim_forward_star_heap_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_1 : prim_forward_star_heap_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_2_pure : prim_forward_star_heap_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_2 : prim_forward_star_heap_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_3_pure : prim_forward_star_heap_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_3 : prim_forward_star_heap_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_4_pure : prim_forward_star_heap_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_4 : prim_forward_star_heap_partial_solve_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_5_pure : prim_forward_star_heap_partial_solve_wit_5_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_5 : prim_forward_star_heap_partial_solve_wit_5.
-Proof. Admitted.
-
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_6_pure : prim_forward_star_heap_partial_solve_wit_6_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_6 : prim_forward_star_heap_partial_solve_wit_6.
@@ -376,13 +358,7 @@ Proof. Admitted.
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_18 : prim_forward_star_heap_partial_solve_wit_18.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_19_pure : prim_forward_star_heap_partial_solve_wit_19_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_19 : prim_forward_star_heap_partial_solve_wit_19.
-Proof. Admitted.
-
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_20_pure : prim_forward_star_heap_partial_solve_wit_20_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_20 : prim_forward_star_heap_partial_solve_wit_20.
@@ -406,19 +382,10 @@ Proof. Admitted.
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_26 : prim_forward_star_heap_partial_solve_wit_26.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_27_pure : prim_forward_star_heap_partial_solve_wit_27_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_27 : prim_forward_star_heap_partial_solve_wit_27.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_28_pure : prim_forward_star_heap_partial_solve_wit_28_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_28 : prim_forward_star_heap_partial_solve_wit_28.
-Proof. Admitted.
-
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_29_pure : prim_forward_star_heap_partial_solve_wit_29_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_29 : prim_forward_star_heap_partial_solve_wit_29.
@@ -433,19 +400,10 @@ Proof. Admitted.
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_32 : prim_forward_star_heap_partial_solve_wit_32.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_33_pure : prim_forward_star_heap_partial_solve_wit_33_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_33 : prim_forward_star_heap_partial_solve_wit_33.
 Proof. Admitted.
 
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_34_pure : prim_forward_star_heap_partial_solve_wit_34_pure.
-Proof. Admitted.
-
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_34 : prim_forward_star_heap_partial_solve_wit_34.
-Proof. Admitted.
-
-Lemma proof_of_prim_forward_star_heap_partial_solve_wit_35_pure : prim_forward_star_heap_partial_solve_wit_35_pure.
 Proof. Admitted.
 
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_35 : prim_forward_star_heap_partial_solve_wit_35.

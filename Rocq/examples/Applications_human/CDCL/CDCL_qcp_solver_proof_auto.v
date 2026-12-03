@@ -85,13 +85,7 @@ Proof. Admitted.
 Lemma proof_of_clause_resolution_safety_wit_24 : clause_resolution_safety_wit_24.
 Proof. Admitted.
 
-Lemma proof_of_clause_resolution_partial_solve_wit_1_pure : clause_resolution_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_resolution_partial_solve_wit_1 : clause_resolution_partial_solve_wit_1.
-Proof. Admitted.
-
-Lemma proof_of_clause_resolution_partial_solve_wit_2_pure : clause_resolution_partial_solve_wit_2_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_resolution_partial_solve_wit_2 : clause_resolution_partial_solve_wit_2.
@@ -214,13 +208,7 @@ Proof. Admitted.
 Lemma proof_of_clause_learning_partial_solve_wit_1 : clause_learning_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_clause_learning_partial_solve_wit_2_pure : clause_learning_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_clause_learning_partial_solve_wit_2 : clause_learning_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_clause_learning_partial_solve_wit_3_pure : clause_learning_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_learning_partial_solve_wit_3 : clause_learning_partial_solve_wit_3.
@@ -254,9 +242,6 @@ Lemma proof_of_clause_learning_partial_solve_wit_12 : clause_learning_partial_so
 Proof. Admitted.
 
 Lemma proof_of_clause_learning_partial_solve_wit_13 : clause_learning_partial_solve_wit_13.
-Proof. Admitted.
-
-Lemma proof_of_clause_learning_partial_solve_wit_14_pure : clause_learning_partial_solve_wit_14_pure.
 Proof. Admitted.
 
 Lemma proof_of_clause_learning_partial_solve_wit_14 : clause_learning_partial_solve_wit_14.
@@ -445,9 +430,6 @@ Proof. Admitted.
 Lemma proof_of_decide_safety_wit_41 : decide_safety_wit_41.
 Proof. Admitted.
 
-Lemma proof_of_decide_entail_wit_5 : decide_entail_wit_5.
-Proof. Admitted.
-
 Lemma proof_of_decide_partial_solve_wit_1 : decide_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -628,9 +610,6 @@ Proof. Admitted.
 Lemma proof_of_cdcl_solver_partial_solve_wit_1 : cdcl_solver_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_cdcl_solver_partial_solve_wit_2_pure : cdcl_solver_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_cdcl_solver_partial_solve_wit_2 : cdcl_solver_partial_solve_wit_2.
 Proof. Admitted.
 
@@ -655,19 +634,10 @@ Proof. Admitted.
 Lemma proof_of_cdcl_solver_partial_solve_wit_9 : cdcl_solver_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_cdcl_solver_partial_solve_wit_10_pure : cdcl_solver_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_cdcl_solver_partial_solve_wit_10 : cdcl_solver_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_cdcl_solver_partial_solve_wit_11_pure : cdcl_solver_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_cdcl_solver_partial_solve_wit_11 : cdcl_solver_partial_solve_wit_11.
-Proof. Admitted.
-
-Lemma proof_of_cdcl_solver_partial_solve_wit_12_pure : cdcl_solver_partial_solve_wit_12_pure.
 Proof. Admitted.
 
 Lemma proof_of_cdcl_solver_partial_solve_wit_12 : cdcl_solver_partial_solve_wit_12.

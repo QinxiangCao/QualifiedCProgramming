@@ -87,6 +87,18 @@ elab_rules : command
   (fun (R : AggregateRules) => R.sizeof_front_end_type),
   (fun (R : AggregateRules) => R.sizeof_int),
   (fun (R : AggregateRules) => R.sizeof_char),
+  (fun (R : AggregateRules) => R.sizeof_bool),
+  (fun (R : AggregateRules) => R.store_bool),
+  (fun (R : AggregateRules) => R.undef_store_bool),
+  (fun (R : AggregateRules) => R.store_bool_undef_store_bool),
+  (fun (R : AggregateRules) => R.valid_store_bool),
+  (fun (R : AggregateRules) => R.store_bool_align),
+  (fun (R : AggregateRules) => R.undef_store_bool_align),
+  (fun (R : AggregateRules) => R.StoreBoolAsElement),
+  (fun (R : AggregateRules) => R.BoolArray),
+  (fun (R : AggregateRules) => R.BoolArray2),
+  (fun (R : AggregateRules) => R.BoolArray3),
+  (fun (R : AggregateRules) => R.BoolPtrArray2),
   (fun (R : AggregateRules) => R.sizeof_int64),
   (fun (R : AggregateRules) => R.sizeof_short),
   (fun (R : AggregateRules) => R.sizeof_uint),
@@ -118,13 +130,13 @@ elab_rules : command
   (fun (R : AggregateRules) => R.vec2),
   (fun (R : AggregateRules) => R.vec4),
   (fun (R : AggregateRules) => R.vec8),
-  (fun (R : AggregateRules) => R.ptr_size_32_or_64),
+  (fun (R : AggregateRules) => R.ptr_align_power_two),
   (fun (R : AggregateRules) => R.ptr_size_pos),
   (fun (R : AggregateRules) => R.ptr_align_pos),
-  (fun (R : AggregateRules) => R.ptr_aligned_aligned_4),
-  (fun (R : AggregateRules) => R.addr_max_unsigned_ge_7),
-  (fun (R : AggregateRules) => R.ptr_size_fits_addr),
-  (fun (R : AggregateRules) => R.int_max_fits_addr),
+  (fun (R : AggregateRules) => R.aligned_weaken),
+  (fun (R : AggregateRules) => R.addr_max_unsigned_nonneg),
+  (fun (R : AggregateRules) => R.addr_max_unsigned_fits_ptr),
+  (fun (R : AggregateRules) => R.valid_ptr_value_range),
   (fun (R : AggregateRules) => R.merge_n_bytes_self),
   (fun (R : AggregateRules) => R.merge_byte_equiv_merge_n_bytes),
   (fun (R : AggregateRules) => R.merge_short_eqm),
@@ -580,7 +592,7 @@ elab_rules : command
   (fun (R : AggregateRules) => R.vector_tail),
   (fun (R : AggregateRules) => R.vector_tail_cons),
   (fun (R : AggregateRules) => R.wand_equiv)
-] => 6698976345251300960
+] => 14711078779729368059
 
 #check CRules32
 #check CRules64
@@ -676,8 +688,86 @@ example : CRules32.Endian = BigEndian := rfl
 example : CRules64.Endian = BigEndian := rfl
 example : naive_C_Rules32.Endian = BigEndian := rfl
 example : naive_C_Rules64.Endian = BigEndian := rfl
-example : Snaive_C_Rules32.Endian = LittleEndian := rfl
-example : Snaive_C_Rules64.Endian = LittleEndian := rfl
+#check naive_C_Rules.store_bytes_Z
+#check naive_C_Rules.undef_store_byte
+#check naive_C_Rules.undef_store_bytes
+#check naive_C_Rules.valid_signed_value
+#check naive_C_Rules.valid_unsigned_value
+#check naiver_C_Rules32.Resource.at_states
+#check naiver_C_Rules32.Resource.has_tokens
+#check naiver_C_Rules64.Resource.at_states
+#check naiver_C_Rules64.Resource.has_tokens
+#check naive_C_Rules.store_integer
+#check naive_C_Rules.store_uinteger
+#check naive_C_Rules.undef_store_integer
+#check naive_C_Rules.store_bytes_eqm
+#check naive_C_Rules.store_bytes_append
+#check naive_C_Rules.store_bytes_Z_split
+#check naive_C_Rules.byte_vector_ex
+#check naive_C_Rules.byte_vector_ex_equiv
+#check naive_C_Rules.store_bytes_Z_curried
+#check naive_C_Rules.store_byte_undef_store_byte
+#check naive_C_Rules.store_bytes_undef_store_bytes
+#check naive_C_Rules.store_bytes_Z_undef_store_bytes
+#check naive_C_Rules.store_byte_equiv_store_bytes_Z
+#check naive_C_Rules.store_int_expand
+#check naive_C_Rules.store_uint_expand
+#check naive_C_Rules.undef_store_int_expand
+#check naive_C_Rules.store_bytes_Z_2_unfold
+#check naive_C_Rules.store_bytes_Z_4_unfold
+#check naive_C_Rules.store_bytes_Z_8_unfold
+#check naive_C_Rules.store_bytes_Z_value_eqm
+#check naive_C_Rules.store_number_change
+#check naive_C_Rules.store_number_valid_object
+#check naive_C_Rules.store_number_value_range
+#check naive_C_Rules.store_number_forget
+#check naive_C_Rules.store_int_to_uint
+#check naive_C_Rules.store_uint_to_int
+#check naive_C_Rules.store_int_valid_object
+#check naive_C_Rules.store_uint_valid_object
+#check naive_C_Rules.undef_store_int_valid_object
+#check naive_C_Rules.store_int_value_range
+#check naive_C_Rules.store_uint_value_range
+#check naive_C_Rules.store_int_forget
+#check naive_C_Rules.store_uint_forget
+#check naive_C_Rules.store_bytes_as
+#check naive_C_Rules.valid_object_byte_parts
+#check naive_C_Rules.store_bytes_as_forward
+#check naive_C_Rules.store_bytes_as_backward
+#check naive_C_Rules.bytes_eqm_map
+#check naive_C_Rules.store_bytes_as_bounds
+#check naive_C_Rules.store_number_as_bytes
+#check naive_C_Rules.signed_byte_store_equiv
+#check naive_C_Rules.unsigned_byte_store_equiv
+#check naive_C_Rules.signed_byte_normalize
+#check naive_C_Rules.unsigned_byte_normalize
+#check naive_C_Rules.store_number_as_poly_bytes
+#check naive_C_Rules.store_number_as_char_bytes
+#check naive_C_Rules.store_number_as_uchar_bytes
+#check naive_C_Rules.merge_bytes_split
+#check naive_C_Rules.signed_value_of_bytes
+#check naive_C_Rules.unsigned_value_of_bytes
+#check naive_C_Rules.merge_signed_value_of_bytes
+#check naive_C_Rules.merge_unsigned_value_of_bytes
+#check naive_C_Rules.signed_value_of_bytes_range
+#check naive_C_Rules.unsigned_value_of_bytes_range
+#check naive_C_Rules.signed_value_of_bytes_spec
+#check naive_C_Rules.unsigned_value_of_bytes_spec
+#check naive_C_Rules.store_number_split
+#check naive_C_Rules.valid_object_8_split_4
+#check naive_C_Rules.signed64_object_facts
+#check naive_C_Rules.unsigned64_object_facts
+#check naive_C_Rules.dup_undef_store_byte
+#check naive_C_Rules.dup_undef_store_bytes
+#check naive_C_Rules.undef_store_int_exclusive
+#check naive_C_Rules.undef_store_bytes_align
+#check naive_C_Rules.undef_store_int_footprint
+#check naive_C_Rules.store_int_footprint
+#check naive_C_Rules.store_uint_footprint
+#check naive_C_Rules.store_align_n_range
+
+example : Snaive_C_Rules32.Endian = BigEndian := rfl
+example : Snaive_C_Rules64.Endian = BigEndian := rfl
 
 example : CRules = CRules32 := rfl
 example : naive_C_Rules = naive_C_Rules32 := rfl
@@ -691,10 +781,10 @@ example (p v : Int) :
       DerivedPredSig.store_ptr Arch64 BigEndian CRules64 p v := rfl
 example (p v : Int) :
     Snaive_C_Rules32.store_int p v =
-      DerivedPredSig.store_int Arch32 LittleEndian Snaive_C_Rules32 p v := rfl
+      DerivedPredSig.store_int Arch32 BigEndian Snaive_C_Rules32 p v := rfl
 example (p v : Int) :
     Snaive_C_Rules64.store_int64 p v =
-      DerivedPredSig.store_int64 Arch64 LittleEndian Snaive_C_Rules64 p v := rfl
+      DerivedPredSig.store_int64 Arch64 BigEndian Snaive_C_Rules64 p v := rfl
 
 example : CRules64.PtrArray.elementStore.sizeA = 8 := rfl
 example : Snaive_C_Rules32.PtrArray.elementStore.sizeA = 4 := rfl
@@ -702,7 +792,7 @@ example : Snaive_C_Rules64.PtrArray3.elementStore.sizeA = 8 := rfl
 
 example (p : Int) (s : List Int) :
     Snaive_C_Rules64.store_string p s =
-      StringLib.StringLibSig.store_string Arch64 LittleEndian
+      StringLib.StringLibSig.store_string Arch64 BigEndian
         Snaive_C_Rules64 Snaive_C_Rules64.derivedPredSig
         Snaive_C_Rules64.storeLibSig p s := rfl
 
@@ -716,7 +806,7 @@ example : Snaive_C_Rules32.stringLibSig.GlobalStrings_missing =
 example :
     CRules64.Z_to_n_bytes 0x01020304 4 = #v[1, 2, 3, 4] := by decide
 example :
-    Snaive_C_Rules64.Z_to_n_bytes 0x01020304 4 = #v[4, 3, 2, 1] := by decide
+    Snaive_C_Rules64.Z_to_n_bytes 0x01020304 4 = #v[1, 2, 3, 4] := by decide
 
 #audit_p0_8_string_axioms CRules32 [
   CRules32.GlobalStrings, CRules32.GlobalStrings_missing,

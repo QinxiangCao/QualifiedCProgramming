@@ -88,13 +88,7 @@ Proof. Admitted.
 Lemma proof_of_partition_xy_points_partial_solve_wit_5 : partition_xy_points_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_partition_xy_points_partial_solve_wit_6_pure : partition_xy_points_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_xy_points_partial_solve_wit_6 : partition_xy_points_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_partition_xy_points_partial_solve_wit_7_pure : partition_xy_points_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_xy_points_partial_solve_wit_7 : partition_xy_points_partial_solve_wit_7.

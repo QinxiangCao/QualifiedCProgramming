@@ -28,7 +28,7 @@ Proof. Abort.
 Lemma proof_of_hashtbl_free_blist_return_wit_2 : hashtbl_free_blist_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst bl_pre.
+  subst bl.
   destruct l as [|x l1].
   - simpl sll.
     Intros_p Hnull.
@@ -57,7 +57,11 @@ Proof.
       contradiction.
     + simpl key_list_for_addrs in PreH1.
       destruct PreH1 as [Hmap Hkeys].
-      sep_apply_l_atomic (store_map_split store_name k1 bl m1 Hmap).
+      pose proof (store_map_split store_name k1 bl m1 Hmap) as Hmap_normalized.
+      cbv delta [addr] in Hmap_normalized.
+      cbv delta [addr].
+      sep_apply_l_atomic Hmap_normalized.
+      clear Hmap_normalized.
       assert (Houtside : forall key, key <> k1 ->
                 m1 key = KP.remove_map m1 k1 key).
       { intros key Hkey.
@@ -69,15 +73,18 @@ Proof.
           store_name m1 (KP.remove_map m1 k1) k1 Houtside)
         as [Hto_removed _].
       sep_apply_l_atomic Hto_removed.
-      sep_apply_l_atomic
-        (store_map_missing_equiv_store_map
+      pose proof (store_map_missing_equiv_store_map
           store_name (KP.remove_map m1 k1) k1
-          (KP.remove_map_same m1 k1)).
+          (KP.remove_map_same m1 k1)) as Hmap_normalized.
+      cbv delta [addr] in Hmap_normalized.
+      cbv delta [addr].
+      sep_apply_l_atomic Hmap_normalized.
+      clear Hmap_normalized.
       unfold store_name.
       Intros bl_key.
-      Exists bl_key bl_next k1 ks1 l1.
+      Exists l1 k1 ks1 bl_key bl_next.
       split_pure_spatial.
-      * normalize; repeat cancel.
+      * normalize; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
       * split_pures.
         all: dump_pre_spatial.
         all: first [reflexivity | assumption].

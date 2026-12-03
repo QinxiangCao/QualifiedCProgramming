@@ -31,9 +31,6 @@ Proof. Admitted.
 Lemma proof_of_lcm_cap_safety_wit_8 : lcm_cap_safety_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_lcm_cap_partial_solve_wit_1_pure : lcm_cap_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_lcm_cap_partial_solve_wit_1 : lcm_cap_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -157,13 +154,13 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Proof. Admitted.
 
+Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
+Proof. Admitted.
+
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
@@ -193,9 +190,6 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_10_pure : solver_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10.
 Proof. Admitted.
 
@@ -212,9 +206,6 @@ Lemma proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_16_pure : solver_partial_solve_wit_16_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16.

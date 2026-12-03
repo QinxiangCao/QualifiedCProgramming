@@ -6,16 +6,6 @@ Require Import SimpleC.StdLib.string_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P002_1382A_common_subsequence_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -24,12 +14,14 @@ Proof.
   cancel (CharArray.undef_full &( "seen") 1001).
 Qed.
 
+
+
+
+
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_spatial.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
@@ -40,8 +32,8 @@ Proof.
   rewrite Z.add_0_r.
   split_pure_spatial.
   - cancel (CharArray.full &( "seen") 1001 (repeat_Z 0 1001)).
-    cancel (IntArray.full a_pre n_pre left).
-    cancel (IntArray.full b_pre m_pre right).
+    cancel (IntArray.full a n left).
+    cancel (IntArray.full b m right).
   - split_pures.
     all: dump_pre_spatial.
     all: try firstorder; try lia.
@@ -54,6 +46,39 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH8 i ltac:(lia)) as Hi.
+  destruct H as [Hv Hseen].
+  destruct (Z.eq_dec v (Znth i left 0)) as [Heq|Hneq].
+  - exists i. split; [lia|symmetry; exact Heq].
+  - rewrite Znth_replace_Znth_Diff in Hseen by lia.
+    destruct (PreH15 v (conj Hv Hseen)) as [k [Hk Heq]].
+    exists k. split; [lia|exact Heq].
+Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH8 i ltac:(lia)) as Hi.
+  pose proof (PreH8 k ltac:(lia)) as Hk.
+  destruct (Z.eq_dec (Znth k left 0) (Znth i left 0)) as [Heq|Hneq].
+  - rewrite Heq, Znth_replace_Znth_Same by lia. reflexivity.
+  - rewrite Znth_replace_Znth_Diff by lia.
+    apply PreH14. split; [lia|].
+    assert (k <> i) by (intro Heq; subst k; contradiction). lia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH8 i ltac:(lia)) as Hi.
+  destruct (Z.eq_dec v (Znth i left 0)) as [Heq|Hneq].
+  - subst v. rewrite Znth_replace_Znth_Same by lia. right; reflexivity.
+  - rewrite Znth_replace_Znth_Diff by lia. apply PreH13; lia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_3_split_goal_4 : solver_entail_wit_3_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_replace_Znth.
   exact PreH12.
 Qed.
@@ -62,6 +87,9 @@ Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_1.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
+  - Goal_apply proof_of_solver_entail_wit_3_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
@@ -81,24 +109,15 @@ Proof.
   firstorder lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_4 : solver_entail_wit_4_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_5 : solver_entail_wit_4_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH9.
-  assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_4_split_goal_6 : solver_entail_wit_4_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH8.
-  assumption.
-Qed.
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
@@ -106,9 +125,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_4_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
@@ -119,7 +135,7 @@ Proof.
       exists k, 0 <= k < Zlength l /\ Znth k l 0 = x).
   {
     intros x xs l. revert x xs.
-    induction l as [| a l IH]; intros x xs Hsub.
+    induction l as [| head_value l IH]; intros x xs Hsub.
     - simpl in Hsub. contradiction.
     - simpl in Hsub. destruct Hsub as [Htail | [Hx Htail]].
       + specialize (IH x xs Htail) as [k [[Hk0 Hklen] Hval]].
@@ -158,7 +174,7 @@ Proof.
       0 <= k < Zlength l -> Znth k l 0 = x ->
       ListLib.General.IndexedElements.is_subsequence (x :: nil) l).
   {
-    intros x l. induction l as [| a l IH]; intros k Hrange Hval.
+    intros x l. induction l as [| head_value l IH]; intros k Hrange Hval.
     - rewrite Zlength_nil in Hrange. lia.
     - simpl. destruct (Z.eq_dec k 0) as [-> | Hk].
       + right. split.
@@ -191,4 +207,18 @@ Proof.
         rewrite !Zlength_cons, Zlength_nil.
         pose proof (Zlength_nonneg ys). lia.
     + dump_pre_spatial. reflexivity.
+Qed.
+
+Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec k j) as [Heq|Hneq].
+  - subst k. exact PreH17.
+  - apply PreH16; lia.
+Qed.
+
+Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
 Qed.

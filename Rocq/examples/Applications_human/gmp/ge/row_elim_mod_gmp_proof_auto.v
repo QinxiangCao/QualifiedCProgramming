@@ -59,9 +59,6 @@ Proof. Admitted.
 Lemma proof_of_row_elim_mod_gmp_partial_solve_wit_6 : row_elim_mod_gmp_partial_solve_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_row_elim_mod_gmp_partial_solve_wit_7_pure : row_elim_mod_gmp_partial_solve_wit_7_pure.
-Proof. Admitted.
-
 Lemma proof_of_row_elim_mod_gmp_partial_solve_wit_7 : row_elim_mod_gmp_partial_solve_wit_7.
 Proof. Admitted.
 

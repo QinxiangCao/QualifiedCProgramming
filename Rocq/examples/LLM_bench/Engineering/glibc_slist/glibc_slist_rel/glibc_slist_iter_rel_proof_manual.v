@@ -41,7 +41,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
   Exists nil.
-  Exists l1_low_level_spec.
+  Exists l1.
   split_pure_spatial.
   - simpl.
     cancel.
@@ -62,12 +62,12 @@ Lemma proof_of_glibc_slist_clean_iter_entail_wit_2 : glibc_slist_clean_iter_enta
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists (l1_2 ++ x :: nil).
+  Exists (l1_2 ++ x_3 :: nil).
   Exists l0.
   split_pure_spatial.
-  - sep_apply_right (sllseg_sllseg x_pre x_2 y l1_2 (x :: nil)).
+  - sep_apply_right (sllseg_sllseg x x_2 y l1_2 (x_3 :: nil)).
     cancel.
-    sep_apply_right (sllseg_len1 x_2 x y PreH2).
+    sep_apply_right (sllseg_len1 x_2 x_3 y PreH2).
     cancel.
   - split_pure_and_solve.
     unfold glibc_slist_clean_iter_M_loop in PreH3 at 1.
@@ -97,15 +97,15 @@ Lemma proof_of_glibc_slist_clean_iter_return_wit_1 : glibc_slist_clean_iter_retu
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists (l1 ++ l2_2).
+  Exists (l1_2 ++ l2).
   Exists s.
   split_pure_spatial.
-  - sep_apply_right (sllseg_sll x_pre 0 l1 l2_2).
+  - sep_apply_right (sllseg_sll x 0 l1_2 l2).
     cancel.
   - split_pure_and_solve.
-    sep_apply_left (sll_zero 0 l2_2 eq_refl).
+    sep_apply_left (sll_zero 0 l2 eq_refl).
     Intros.
-    subst l2_2.
+    subst l2.
     unfold glibc_slist_clean_iter_M_loop in PreH2 at 1.
     unfold glibc_slist_clean_iter_M_loop_end in PreH2 at 1.
     prog_nf in PreH2.
@@ -130,15 +130,15 @@ Lemma proof_of_glibc_slist_clean_iter_low_level_spec_entail_high_level_spec : gl
 Proof.
   LLM_pre_process ltac:(int_auto).
   Exists (MonadErr.nrm
-    (glibc_slist_clean_iter_M l1_high_level_spec) tt).
-  Exists l1_high_level_spec.
+    (glibc_slist_clean_iter_M l1) tt).
+  Exists l1.
   apply sepcon_cancel_end.
   - repeat (split_pure_spatial || split_pures).
     + cancel.
     + dump_pre_spatial. exact H.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
-      destruct (glibc_slist_clean_iter_M_Hoare l1_high_level_spec) as [_ Herr].
+      destruct (glibc_slist_clean_iter_M_Hoare l1) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact H | exact Herr0].
   - Intros_r retval.
@@ -148,10 +148,10 @@ Proof.
     Intros r.
     Intros.
     destruct (@Hoare_safeexec_compose unit (list Z * Z)
-                (fun _ : unit => range l1_high_level_spec)
-                (glibc_slist_clean_iter_M l1_high_level_spec)
-                (fun r _ => r = (l1_high_level_spec, list_sum l1_high_level_spec))
-                (glibc_slist_clean_iter_M_Hoare l1_high_level_spec)
+                (fun _ : unit => range l1)
+                (glibc_slist_clean_iter_M l1)
+                (fun r _ => r = (l1, list_sum l1))
+                (glibc_slist_clean_iter_M_Hoare l1)
                 ATrue (maketuple l2 r) tt H0 H) as [sigma' [Hret _]].
     unfold maketuple in Hret.
     inversion Hret; subst.

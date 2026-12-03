@@ -6,13 +6,9 @@ This is a positive annotation example. For “binary search on an answer + a che
 
 ## Example files
 
-Relevant files in this directory:
+See the [partition case notes](split-array-largest-sum.md) and [current C contract](../../../../../QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c). The adjacent teaching snapshot uses legacy predicates.
 
-- `binary-search-annotation.md`: explains the positive pattern and how to design `CanX`, `CannotX`, and `OptimalX`.
-- `split_array_largest_sum/binary-search-annotation.md`: a complete tutorial showing how the minimum-largest-segment-sum problem decomposes its specification, check function, and binary-search invariant.
-- `split_array_largest_sum/split_array_largest_sum.c`: companion C annotations showing the organization of `Require`, `Ensure`, and `Inv Assert`.
-
-Reuse only specification decomposition, existing predicates, array-predicate choices, and loop-invariant shapes. Do not mechanically copy proof scripts, generated artifacts, or another case's formal files.
+The linked C contract currently uses shared resources and two implications. The example below shows the recommended return-value branches; the source's branch expression is recorded for review.
 
 ## Applicable pattern
 
@@ -29,11 +25,11 @@ The annotation must not restate the binary-search loop. It separates three kinds
 
 ## Recommended specification shape
 
-Extrema must reuse `min_value_of_subset` / `max_value_of_subset` from `MaxMinLib`. `CanSplit`, `CannotSplit`, and `MinimizedMaxSegmentSum` respectively name the decision, negative decision, and final optimum required by the problem and helper. Do not add synonymous wrappers around them:
+Extrema must reuse `min_value_of_subset` / `max_value_of_subset` from `MaxMinLib`. `SplitFeasible`, `SplitInfeasible`, and `MinimizedMaxSegmentSum` respectively name the decision, negative decision, and final optimum required by the problem and helper. Do not add synonymous wrappers around them:
 
 ```coq
-Definition CanSplit (l : list Z) (m cap : Z) : Prop := ...
-Definition CannotSplit (l : list Z) (m cap : Z) : Prop := ...
+Definition SplitFeasible (l : list Z) (m cap : Z) : Prop := ...
+Definition SplitInfeasible (l : list Z) (m cap : Z) : Prop := ...
 Definition MinimizedMaxSegmentSum (l : list Z) (m ans : Z) : Prop := ...
 ```
 
@@ -41,8 +37,8 @@ To express “the least possible maximum among all legal solutions,” make `Min
 
 ```c
 /*@ Extern Coq
-      (CanSplit : list Z -> Z -> Z -> Prop)
-      (CannotSplit : list Z -> Z -> Z -> Prop)
+      (SplitFeasible : list Z -> Z -> Z -> Prop)
+      (SplitInfeasible : list Z -> Z -> Z -> Prop)
       (MinimizedMaxSegmentSum : list Z -> Z -> Z -> Prop)
  */
 ```
@@ -53,9 +49,10 @@ The `Ensure` of `check` exposes only the decision property:
 
 ```c
 Ensure
-  (__return == 1 => CanSplit(l, m, cap)) &&
-  (__return == 0 => CannotSplit(l, m, cap)) &&
-  IntArray::full(arr, n, l)
+  (__return == 1 && SplitFeasible(l, m, cap) &&
+   IntArray::full(arr, n, l)) ||
+  (__return == 0 && SplitInfeasible(l, m, cap) &&
+   IntArray::full(arr, n, l))
 ```
 
 Its loop uses a prefix-state predicate to connect local variables to mathematical meaning:
@@ -66,11 +63,11 @@ Inv Assert
   0 <= i && i <= n &&
   1 <= cnt && cnt <= i + 1 &&
   0 <= cur && cur <= cap &&
-  PrefixSplitState(l, cap, i, cnt, cur) &&
+  SplitProgress(sublist(0, i, l), cap, cnt, cur) &&
   IntArray::full(arr, n, l)
 ```
 
-`PrefixSplitState` says that the segments formed while scanning prefix `i` satisfy the `cap` bound; it is not a Rocq version of the `check` program.
+Among partitions of the prefix respecting the cap, `SplitProgress` minimizes the segment count and then the last segment sum.
 
 ## Main loop
 
@@ -88,8 +85,8 @@ Inv Assert
 
 Here `ans` is a mathematical answer, not a program variable. Loop preservation needs only these implications:
 
-- `CanSplit(l, m, mid)` implies `ans <= mid`, permitting `right = mid`.
-- `CannotSplit(l, m, mid)` implies `mid < ans`, permitting `left = mid + 1`.
+- `SplitFeasible(l, m, mid)` implies `ans <= mid`, permitting `right = mid`.
+- `SplitInfeasible(l, m, mid)` implies `mid < ans`, permitting `left = mid + 1`.
 
 Prove these connections as proof-side helper lemmas. The annotation retains only the premises required to apply them.
 
@@ -106,8 +103,8 @@ Prove these connections as proof-side helper lemmas. The annotation retains only
 For binary search on an answer, feasibility decisions, minimax/maximin optimization, or a `check` helper:
 
 1. Read this file and decide whether the current case has the same algorithmic shape.
-2. Read `split_array_largest_sum/binary-search-annotation.md` to learn how to separate `check`'s prefix state, candidate feasibility, and true-answer bounds.
-3. Inspect the C annotations in `split_array_largest_sum/split_array_largest_sum.c`, focusing on function specifications, the main-loop invariant, the `check` invariant, and pure facts retained at calls.
+2. Read `split-array-largest-sum.md` to learn how to separate `check`'s prefix state, candidate feasibility, and true-answer bounds.
+3. Inspect the C annotations in [split_array_largest_sum.c](../../../../../QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c), focusing on function specifications, the main-loop invariant, the `check` invariant, and pure facts retained at calls.
 
 The essential criteria are:
 

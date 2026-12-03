@@ -11,7 +11,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem shape_rec (storeA : Int → Int → Int → SacContext.rules.expr)
     (k : Nat) (x lo hi : Int) :
@@ -43,7 +43,7 @@ private theorem shape_full (x n : Int) :
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
   right
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre head_pre nxt_pre to_pre wt_pre color_pre stack__pre __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   sep_apply (shape_full head_pre (n_pre+1))
   Intros hs
   prop_apply (intArray.full_Zlength head_pre (n_pre+1) hs)
@@ -69,7 +69,7 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   prop_apply (intArray.full_Zlength stack__pre (n_pre+1) ks)
   Intros_p hlen_ks
   have hm := Zlength_nonneg comments
-  Exists ks cs ws ts ns hs
+  Exists hs ns ts ws cs ks
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -80,7 +80,7 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
     exact ⟨⟨⟨hb,hm.1.1⟩,hm.1.2⟩,hm.2⟩
 
 theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   intro i hi
   by_cases he : v = i
   · subst i
@@ -89,21 +89,21 @@ theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_go
     exact PreH19 i ⟨by omega,by omega⟩
 
 theorem proof_of_solver_entail_wit_2_split_goal_2 : solver_entail_wit_2_split_goal_2 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   simpa only [Zlength_replace_Znth] using PreH13
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   unfold solver_entail_wit_2
   right
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_2_split_goal_1 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-    | exact proof_of_solver_entail_wit_2_split_goal_2 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+    | exact proof_of_solver_entail_wit_2_split_goal_1 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+    | exact proof_of_solver_entail_wit_2_split_goal_2 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
 
 theorem proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_goal_1 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   constructor
   · intro u hu
     rw [PreH19 u ⟨by omega,by omega⟩]
@@ -112,7 +112,7 @@ theorem proof_of_solver_entail_wit_3_split_goal_1 : solver_entail_wit_3_split_go
     omega
 
 theorem proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_goal_2 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   refine ⟨PreH13,PreH14,PreH15,PreH16,⟨by omega,by omega⟩,by omega,?_,?_⟩
   · intro e he
     omega
@@ -129,7 +129,7 @@ theorem proof_of_solver_entail_wit_3_split_goal_2 : solver_entail_wit_3_split_go
         omega
 
 theorem proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_goal_3 := by
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   intro q hq
   have hm := PreH10 q hq
   obtain ⟨⟨⟨hb,hs⟩,ht⟩,hk⟩ := hm
@@ -139,12 +139,12 @@ theorem proof_of_solver_entail_wit_3_split_goal_3 : solver_entail_wit_3_split_go
 theorem proof_of_solver_entail_wit_3 : solver_entail_wit_3 := by
   unfold solver_entail_wit_3
   right
-  intro comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_3_split_goal_1 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-    | exact proof_of_solver_entail_wit_3_split_goal_2 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-    | exact proof_of_solver_entail_wit_3_split_goal_3 comment_kinds comment_targets comment_sources comments n_pre m_pre ks_2 cs_2 ws_2 ts_2 ns_2 hs_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+    | exact proof_of_solver_entail_wit_3_split_goal_1 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+    | exact proof_of_solver_entail_wit_3_split_goal_2 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+    | exact proof_of_solver_entail_wit_3_split_goal_3 comments comment_sources comment_targets comment_kinds n_pre m_pre hs_2 ns_2 ts_2 ws_2 cs_2 ks_2 v __default__Prod__Prod_Z_Z_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_proof_manual

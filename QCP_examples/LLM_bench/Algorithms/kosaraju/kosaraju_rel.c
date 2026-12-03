@@ -3,6 +3,9 @@
 #include "dfs2.h"
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.kosaraju.transpose_model */
+/*@ Import Lean open Kosaraju */
+/*@ Import Lean open SumLib */
 
 /*@ Extern Coq (KSt :: *) (AdjGraph :: *) (unit :: *) */
 /*@ Extern Coq
@@ -39,7 +42,7 @@
                (dfs_scc_from: AdjGraph -> list Z -> list Z -> Z -> Z -> Z -> program KSt unit)
                (dfs_finish_fromK: AdjGraph -> list Z -> list Z -> Z -> Z -> unit -> program KSt unit)
                (dfs_scc_fromK: AdjGraph -> list Z -> list Z -> Z -> Z -> Z -> unit -> program KSt unit)
-               (result_state: {A} -> (KSt -> Prop) -> program KSt A -> A -> KSt -> Prop)
+               (result_state: {S A} -> (S -> Prop) -> program S A -> A -> S -> Prop)
                (pre_dfs1_sequence: AdjGraph -> list Z -> list Z -> list Z -> list Z -> Z -> KSt -> Prop)
                (pre_dfs1_sequence_initial: AdjGraph -> list Z -> list Z -> list Z -> list Z -> Z -> KSt -> Prop)
                (dfs1_sequence_state_ready: AdjGraph -> list Z -> list Z -> list Z -> list Z -> Z -> Prop)

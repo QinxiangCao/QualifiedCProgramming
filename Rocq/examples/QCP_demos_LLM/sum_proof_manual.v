@@ -1,716 +1,657 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_LLM Require Import sum_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import sum_proof_auto.
 Import naive_C_Rules.
-
 Local Open Scope sac.
 
-Lemma proof_of_arr_sum_entail_wit_1 : arr_sum_entail_wit_1.
+Lemma proof_of_arr_sum_safety_wit_3_split_goal_1 : arr_sum_safety_wit_3_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
 Qed.
 
-Lemma proof_of_arr_sum_entail_wit_2 : arr_sum_entail_wit_2.
+Lemma proof_of_arr_sum_safety_wit_3_split_goal_2 : arr_sum_safety_wit_3_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
-  split_pures.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial.
-      rewrite PreH7.
-      rewrite (sublist_split 0 (i_2 + 1) i_2 l) by lia.
-      rewrite sum_app.
-      rewrite (sublist_single 0 i_2 l) by lia.
-      simpl.
-      assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-      destruct (Z.eq_dec i_2 0) as [Hi0 | Hi0].
-      * subst i_2. simpl in *. subst ret.
-        assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-        replace (Znth 0 l 0 + 0) with (Znth 0 l 0) by lia.
-        reflexivity.
-      * assert (Hsublen : i_2 = Z.of_nat (length (sublist 0 i_2 l))) by (rewrite sublist_length; lia).
-        assert (Hret_bound : 0 <= sum (sublist 0 i_2 l) < i_2 * 100).
-        {
-          replace (i_2 * 100) with (Z.of_nat (length (sublist 0 i_2 l)) * 100).
-          2: { rewrite <- Hsublen. reflexivity. }
-          apply sum_bound_lt.
-          - intro Hnil. rewrite Hnil in Hsublen. simpl in Hsublen. lia.
-          - intros idx Hidx.
-            rewrite <- Hsublen in Hidx.
-            rewrite Znth_sublist_lt by lia.
-            apply Hrange.
-            lia.
-        }
-        assert (Hcur : 0 <= Znth i_2 l 0 < 100) by (apply Hrange; lia).
-        rewrite Z.add_0_r.
-        reflexivity.
-Qed.
-
-Lemma proof_of_arr_sum_return_wit_1 : arr_sum_return_wit_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - dump_pre_spatial.
-    rewrite PreH7.
-    assert (Hi : i_2 = n_pre) by lia.
-    subst i_2.
-    rewrite <- Hlen.
-    unfold sublist.
-    simpl.
-    rewrite firstn_all2 by lia.
-    reflexivity.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
 Qed.
 
 Lemma proof_of_arr_sum_safety_wit_3 : arr_sum_safety_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
-  assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-  destruct (Z.eq_dec i 0) as [Hi0 | Hi0].
-  - subst i. simpl in *. subst ret.
-    assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-  - assert (0 <= ret < i * 100).
-    {
-      subst ret.
-      assert (Hsublen0 : length (sublist 0 i l) = Z.to_nat (i - 0))
-        by (apply sublist_length; lia).
-      assert (Hsublen : i = Z.of_nat (length (sublist 0 i l))).
-      { rewrite Hsublen0. lia. }
-      rewrite Hsublen at 3.
-      apply sum_bound_lt.
-      - intro Hnil. rewrite Hnil in Hsublen. simpl in *; lia.
-      - intros idx Hidx.
-        rewrite <- Hsublen in Hidx.
-        rewrite Znth_sublist_lt by lia.
-        apply Hrange. lia.
-    }
-    assert (Hcur : 0 <= Znth i l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_safety_wit_3_split_goal_1.
+  - Goal_apply proof_of_arr_sum_safety_wit_3_split_goal_2.
 Qed.
 
-Lemma proof_of_arr_sum_do_while_entail_wit_2 : arr_sum_do_while_entail_wit_2.
+Lemma proof_of_arr_sum_entail_wit_1_split_goal_1 : arr_sum_entail_wit_1_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_arr_sum_entail_wit_1 : arr_sum_entail_wit_1.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_entail_wit_2_split_goal_1 : arr_sum_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst ret.
+  assert (Hprefix : forall (xs : list Z) (k : nat),
+    sum (firstn k xs) + nth k xs 0 = sum (firstn (S k) xs)).
+  {
+    intro xs. induction xs as [|x xs IH]; intros [|k];
+      cbn [firstn nth sum fold_right]; try lia.
+    change (x + sum (firstn k xs) + nth k xs 0 = x + sum (firstn (S k) xs)).
+    rewrite <- (IH k). lia.
+  }
+  unfold sublist, Znth.
+  cbn [Z.to_nat skipn].
+  replace (Z.to_nat (i + 1)) with (S (Z.to_nat i)) by lia.
+  apply Hprefix.
+Qed.
+
+Lemma proof_of_arr_sum_entail_wit_2 : arr_sum_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_entail_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_return_wit_1_split_goal_1 : arr_sum_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_return_wit_1 : arr_sum_return_wit_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH1.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial.
-      rewrite (sublist_single 0 0 l) by (rewrite HlenZ; lia).
-      unfold sum.
-      simpl.
-      lia.
+  - cancel (IntArray.full a n l).
+  - dump_pre_spatial.
+    rewrite sublist_self in PreH7 by lia.
+    exact PreH7.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_safety_wit_6_split_goal_1 : arr_sum_do_while_safety_wit_6_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_safety_wit_6_split_goal_2 : arr_sum_do_while_safety_wit_6_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_safety_wit_6 : arr_sum_do_while_safety_wit_6.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_do_while_safety_wit_6_split_goal_1.
+  - Goal_apply proof_of_arr_sum_do_while_safety_wit_6_split_goal_2.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_entail_wit_1_split_goal_1 : arr_sum_do_while_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst ret.
+  assert (Hprefix : forall (xs : list Z) (k : nat),
+    sum (firstn k xs) + nth k xs 0 = sum (firstn (S k) xs)).
+  {
+    intro xs. induction xs as [|x xs IH]; intros [|k];
+      cbn [firstn nth sum fold_right]; try lia.
+    change (x + sum (firstn k xs) + nth k xs 0 = x + sum (firstn (S k) xs)).
+    rewrite <- (IH k). lia.
+  }
+  unfold sublist, Znth.
+  cbn [Z.to_nat skipn].
+  replace (Z.to_nat (i + 1)) with (S (Z.to_nat i)) by lia.
+  apply Hprefix.
 Qed.
 
 Lemma proof_of_arr_sum_do_while_entail_wit_1 : arr_sum_do_while_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
-  Intros_p Hlen.
-  assert (Hlt : i_2 < n_pre) by lia.
-  split_pures.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial.
-      rewrite PreH7.
-      rewrite (sublist_split 0 (i_2 + 1) i_2 l) by lia.
-      rewrite sum_app.
-      rewrite (sublist_single 0 i_2 l) by lia.
-      simpl.
-      assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-      destruct (Z.eq_dec i_2 0) as [Hi0 | Hi0].
-      * subst i_2. simpl in *. subst ret.
-        assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-        replace (Znth 0 l 0 + 0) with (Znth 0 l 0) by lia.
-        reflexivity.
-      * assert (Hsublen : i_2 = Z.of_nat (length (sublist 0 i_2 l))) by (rewrite sublist_length; lia).
-        assert (Hret_bound : 0 <= sum (sublist 0 i_2 l) < i_2 * 100).
-        {
-          replace (i_2 * 100) with (Z.of_nat (length (sublist 0 i_2 l)) * 100).
-          2: { rewrite <- Hsublen. reflexivity. }
-          apply sum_bound_lt.
-          - intro Hnil. rewrite Hnil in Hsublen. simpl in Hsublen. lia.
-          - intros idx Hidx.
-            rewrite <- Hsublen in Hidx.
-            rewrite Znth_sublist_lt by lia.
-            apply Hrange.
-            lia.
-        }
-        assert (Hcur : 0 <= Znth i_2 l 0 < 100) by (apply Hrange; lia).
-        rewrite Z.add_0_r.
-        reflexivity.
-Qed. 
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_do_while_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_entail_wit_2_split_goal_1 : arr_sum_do_while_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct l as [| x xs].
+  - reflexivity.
+  - change (x = x + 0). lia.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_entail_wit_2 : arr_sum_do_while_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_do_while_entail_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_do_while_return_wit_1_split_goal_1 : arr_sum_do_while_return_wit_1_split_goal_1.
+Proof. Abort.
 
 Lemma proof_of_arr_sum_do_while_return_wit_1 : arr_sum_do_while_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
+  - cancel (IntArray.full a n l).
   - dump_pre_spatial.
-    rewrite PreH7.
-    assert (Hi : i_2 = n_pre) by lia.
-    subst i_2.
-    rewrite <- Hlen.
-    unfold sublist.
-    simpl.
-    rewrite firstn_all2 by lia.
-    reflexivity.
-Qed. 
-
-Lemma proof_of_arr_sum_do_while_safety_wit_6 : arr_sum_do_while_safety_wit_6.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
-  assert (Hlt : i < n_pre) by lia.
-  assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-  destruct (Z.eq_dec i 0) as [Hi0 | Hi0].
-  - subst i. simpl in *. subst ret.
-    assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-  - assert (0 <= ret < i * 100).
-    {
-      subst ret.
-      assert (Hsublen0 : length (sublist 0 i l) = Z.to_nat (i - 0))
-        by (apply sublist_length; lia).
-      assert (Hsublen : i = Z.of_nat (length (sublist 0 i l))).
-      { rewrite Hsublen0. lia. }
-      rewrite Hsublen at 3.
-      apply sum_bound_lt.
-      - intro Hnil. rewrite Hnil in Hsublen. simpl in *; lia.
-      - intros idx Hidx.
-        rewrite <- Hsublen in Hidx.
-        rewrite Znth_sublist_lt by lia.
-        apply Hrange. lia.
-    }
-    assert (Hcur : 0 <= Znth i l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
+    rewrite sublist_self in PreH7 by lia.
+    exact PreH7.
 Qed.
 
-Lemma proof_of_arr_sum_for_entail_wit_1 : arr_sum_for_entail_wit_1.
+Lemma proof_of_arr_sum_for_safety_wit_3_split_goal_1 : arr_sum_for_safety_wit_3_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
 Qed.
 
-Lemma proof_of_arr_sum_for_entail_wit_2 : arr_sum_for_entail_wit_2.
+Lemma proof_of_arr_sum_for_safety_wit_3_split_goal_2 : arr_sum_for_safety_wit_3_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
-  split_pures.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial.
-      rewrite PreH7.
-      rewrite (sublist_split 0 (i_2 + 1) i_2 l) by lia.
-      rewrite sum_app.
-      rewrite (sublist_single 0 i_2 l) by lia.
-      simpl.
-      assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-      destruct (Z.eq_dec i_2 0) as [Hi0 | Hi0].
-      * subst i_2. simpl in *. subst ret.
-        assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-        replace (Znth 0 l 0 + 0) with (Znth 0 l 0) by lia.
-        reflexivity.
-      * assert (Hsublen : i_2 = Z.of_nat (length (sublist 0 i_2 l))) by (rewrite sublist_length; lia).
-        assert (Hret_bound : 0 <= sum (sublist 0 i_2 l) < i_2 * 100).
-        {
-          replace (i_2 * 100) with (Z.of_nat (length (sublist 0 i_2 l)) * 100).
-          2: { rewrite <- Hsublen. reflexivity. }
-          apply sum_bound_lt.
-          - intro Hnil. rewrite Hnil in Hsublen. simpl in Hsublen. lia.
-          - intros idx Hidx.
-            rewrite <- Hsublen in Hidx.
-            rewrite Znth_sublist_lt by lia.
-            apply Hrange.
-            lia.
-        }
-        assert (Hcur : 0 <= Znth i_2 l 0 < 100) by (apply Hrange; lia).
-        rewrite Z.add_0_r.
-        reflexivity.
-Qed. 
-
-Lemma proof_of_arr_sum_for_return_wit_1 : arr_sum_for_return_wit_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - dump_pre_spatial.
-    rewrite PreH7.
-    assert (Hi : i_2 = n_pre) by lia.
-    subst i_2.
-    rewrite <- Hlen.
-    unfold sublist.
-    simpl.
-    rewrite firstn_all2 by lia.
-    reflexivity.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
 Qed.
 
 Lemma proof_of_arr_sum_for_safety_wit_3 : arr_sum_for_safety_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_for_safety_wit_3_split_goal_1.
+  - Goal_apply proof_of_arr_sum_for_safety_wit_3_split_goal_2.
+Qed.
+
+Lemma proof_of_arr_sum_for_entail_wit_1_split_goal_1 : arr_sum_for_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_arr_sum_for_entail_wit_1 : arr_sum_for_entail_wit_1.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_for_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_for_entail_wit_2_split_goal_1 : arr_sum_for_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst ret.
+  assert (Hprefix : forall (xs : list Z) (k : nat),
+    sum (firstn k xs) + nth k xs 0 = sum (firstn (S k) xs)).
+  {
+    intro xs. induction xs as [|x xs IH]; intros [|k];
+      cbn [firstn nth sum fold_right]; try lia.
+    change (x + sum (firstn k xs) + nth k xs 0 = x + sum (firstn (S k) xs)).
+    rewrite <- (IH k). lia.
+  }
+  unfold sublist, Znth.
+  cbn [Z.to_nat skipn].
+  replace (Z.to_nat (i + 1)) with (S (Z.to_nat i)) by lia.
+  apply Hprefix.
+Qed.
+
+Lemma proof_of_arr_sum_for_entail_wit_2 : arr_sum_for_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_for_entail_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_for_return_wit_1_split_goal_1 : arr_sum_for_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_for_return_wit_1 : arr_sum_for_return_wit_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
-  assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-  destruct (Z.eq_dec i 0) as [Hi0 | Hi0].
-  - subst i. simpl in *. subst ret.
-    assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-  - assert (0 <= ret < i * 100).
-    {
-      subst ret.
-      assert (Hsublen0 : length (sublist 0 i l) = Z.to_nat (i - 0))
-        by (apply sublist_length; lia).
-      assert (Hsublen : i = Z.of_nat (length (sublist 0 i l))).
-      { rewrite Hsublen0. lia. }
-      rewrite Hsublen at 3.
-      apply sum_bound_lt.
-      - intro Hnil. rewrite Hnil in Hsublen. simpl in *; lia.
-      - intros idx Hidx.
-        rewrite <- Hsublen in Hidx.
-        rewrite Znth_sublist_lt by lia.
-        apply Hrange. lia.
-    }
-    assert (Hcur : 0 <= Znth i l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
+  split_pure_spatial.
+  - cancel (IntArray.full a n l).
+  - dump_pre_spatial.
+    rewrite sublist_self in PreH7 by lia.
+    exact PreH7.
+Qed.
+
+Lemma proof_of_arr_sum_which_implies_safety_wit_3_split_goal_1 : arr_sum_which_implies_safety_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
+
+Lemma proof_of_arr_sum_which_implies_safety_wit_3_split_goal_2 : arr_sum_which_implies_safety_wit_3_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
+
+Lemma proof_of_arr_sum_which_implies_safety_wit_3 : arr_sum_which_implies_safety_wit_3.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_which_implies_safety_wit_3_split_goal_1.
+  - Goal_apply proof_of_arr_sum_which_implies_safety_wit_3_split_goal_2.
+Qed.
+
+Lemma proof_of_arr_sum_which_implies_entail_wit_1_split_goal_1 : arr_sum_which_implies_entail_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_arr_sum_which_implies_entail_wit_1 : arr_sum_which_implies_entail_wit_1.
-Proof. 
-  LLM_pre_process ltac:(int_auto).
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_which_implies_entail_wit_1_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_which_implies_entail_wit_2_split_goal_1 : arr_sum_which_implies_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst ret.
+  assert (Hprefix : forall (xs : list Z) (k : nat),
+    sum (firstn k xs) + nth k xs 0 = sum (firstn (S k) xs)).
+  {
+    intro xs. induction xs as [|x xs IH]; intros [|k];
+      cbn [firstn nth sum fold_right]; try lia.
+    change (x + sum (firstn k xs) + nth k xs 0 = x + sum (firstn (S k) xs)).
+    rewrite <- (IH k). lia.
+  }
+  unfold sublist, Znth.
+  cbn [Z.to_nat skipn].
+  replace (Z.to_nat (i + 1)) with (S (Z.to_nat i)) by lia.
+  apply Hprefix.
 Qed.
 
 Lemma proof_of_arr_sum_which_implies_entail_wit_2 : arr_sum_which_implies_entail_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
-  Intros_p Hlen.
-  split_pures.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial.
-      rewrite PreH7.
-      rewrite (sublist_split 0 (i_2 + 1) i_2 l) by lia.
-      rewrite sum_app.
-      rewrite (sublist_single 0 i_2 l) by lia.
-      simpl.
-      assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-      destruct (Z.eq_dec i_2 0) as [Hi0 | Hi0].
-      * subst i_2. simpl in *. subst ret.
-        assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-        replace (Znth 0 l 0 + 0) with (Znth 0 l 0) by lia.
-        reflexivity.
-      * assert (Hsublen : i_2 = Z.of_nat (length (sublist 0 i_2 l))) by (rewrite sublist_length; lia).
-        assert (Hret_bound : 0 <= sum (sublist 0 i_2 l) < i_2 * 100).
-        {
-          replace (i_2 * 100) with (Z.of_nat (length (sublist 0 i_2 l)) * 100).
-          2: { rewrite <- Hsublen. reflexivity. }
-          apply sum_bound_lt.
-          - intro Hnil. rewrite Hnil in Hsublen. simpl in Hsublen. lia.
-          - intros idx Hidx.
-            rewrite <- Hsublen in Hidx.
-            rewrite Znth_sublist_lt by lia.
-            apply Hrange.
-            lia.
-        }
-        assert (Hcur : 0 <= Znth i_2 l 0 < 100) by (apply Hrange; lia).
-        rewrite Z.add_0_r.
-        reflexivity.
-Qed. 
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_which_implies_entail_wit_2_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_which_implies_return_wit_1_split_goal_1 : arr_sum_which_implies_return_wit_1_split_goal_1.
+Proof. Abort.
 
 Lemma proof_of_arr_sum_which_implies_return_wit_1 : arr_sum_which_implies_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
+  - cancel (IntArray.full a n l).
   - dump_pre_spatial.
-    rewrite PreH7.
-    assert (Hi : i_2 = n_pre) by lia.
-    subst i_2.
-    rewrite <- Hlen.
-    unfold sublist.
-    simpl.
-    rewrite firstn_all2 by lia.
-    reflexivity.
-Qed. 
-
-Lemma proof_of_arr_sum_which_implies_safety_wit_3 : arr_sum_which_implies_safety_wit_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
-  assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-  destruct (Z.eq_dec i 0) as [Hi0 | Hi0].
-  - subst i. simpl in *. subst ret.
-    assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-  - assert (0 <= ret < i * 100).
-    {
-      subst ret.
-      assert (Hsublen0 : length (sublist 0 i l) = Z.to_nat (i - 0))
-        by (apply sublist_length; lia).
-      assert (Hsublen : i = Z.of_nat (length (sublist 0 i l))).
-      { rewrite Hsublen0. lia. }
-      rewrite Hsublen at 3.
-      apply sum_bound_lt.
-      - intro Hnil. rewrite Hnil in Hsublen. simpl in *; lia.
-      - intros idx Hidx.
-        rewrite <- Hsublen in Hidx.
-        rewrite Znth_sublist_lt by lia.
-        apply Hrange. lia.
-    }
-    assert (Hcur : 0 <= Znth i l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-Qed. 
-
-Lemma proof_of_arr_sum_update_entail_wit_1 : arr_sum_update_entail_wit_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
-  Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by exact Hlen.
-  Exists l.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH1.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact (eq_sym HlenZ).
-    + dump_pre_spatial. exact (eq_sym HlenZ).
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. intros; lia.
-    + dump_pre_spatial. intros; reflexivity.
-    + dump_pre_spatial. rewrite Zsublist_nil by lia. reflexivity.
+    rewrite sublist_self in PreH7 by lia.
+    exact PreH7.
 Qed.
 
-Lemma proof_of_arr_sum_update_entail_wit_2 : arr_sum_update_entail_wit_2.
+Lemma proof_of_arr_sum_update_safety_wit_3_split_goal_1 : arr_sum_update_safety_wit_3_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  Exists (replace_Znth i_2 0 l1_2).
-  split_pures.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre (replace_Znth i_2 0 l1_2)).
-  - split_pures.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial. rewrite Zlength_replace_Znth. exact PreH7.
-    + dump_pre_spatial. exact PreH8.
-    + dump_pre_spatial.
-      intros k Hk.
-      destruct (Z.eq_dec k i_2) as [Heq | Hneq].
-      * subst k. rewrite Znth_replace_Znth_Same by lia. reflexivity.
-      * rewrite Znth_replace_Znth_Diff by lia.
-        apply PreH9. lia.
-    + dump_pre_spatial.
-      intros k Hk.
-      rewrite Znth_replace_Znth_Diff by lia.
-      apply PreH10. lia.
-    + dump_pre_spatial.
-      assert (Hzi :
-        Znth i_2 l1_2 0 = Znth i_2 l 0) by (apply PreH10; lia).
-      rewrite Hzi.
-      rewrite PreH11.
-      rewrite (sublist_split 0 (i_2 + 1) i_2 l) by lia.
-      rewrite sum_app.
-      rewrite (sublist_single 0 i_2 l) by lia.
-      simpl.
-      assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH8.
-      destruct (Z.eq_dec i_2 0) as [Hi0 | Hi0].
-      * subst i_2. simpl in *. subst ret.
-        assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-        replace (Znth 0 l 0 + 0) with (Znth 0 l 0) by lia.
-        reflexivity.
-      * assert (Hsublen : i_2 = Z.of_nat (length (sublist 0 i_2 l))) by (rewrite sublist_length; lia).
-        assert (Hret_bound : 0 <= sum (sublist 0 i_2 l) < i_2 * 100).
-        {
-          replace (i_2 * 100) with (Z.of_nat (length (sublist 0 i_2 l)) * 100).
-          2: { rewrite <- Hsublen. reflexivity. }
-          apply sum_bound_lt.
-          - intro Hnil. rewrite Hnil in Hsublen. simpl in Hsublen. lia.
-          - intros idx Hidx.
-            rewrite <- Hsublen in Hidx.
-            rewrite Znth_sublist_lt by lia.
-            apply Hrange. lia.
-        }
-        assert (Hcur : 0 <= Znth i_2 l 0 < 100) by (apply Hrange; lia).
-        rewrite Z.add_0_r.
-        reflexivity.
-Qed. 
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite (PreH10 i ltac:(lia)).
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; pose proof (PreH8 k Hk); lia. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
 
-Lemma proof_of_arr_sum_update_return_wit_1 : arr_sum_update_return_wit_1.
+Lemma proof_of_arr_sum_update_safety_wit_3_split_goal_2 : arr_sum_update_safety_wit_3_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hi : i_3 = n_pre) by lia.
-  subst i_3.
-  Exists l1_2.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l1_2).
-  - split_pures.
-    + dump_pre_spatial.
-      rewrite <- (sublist_self l n_pre) by exact PreH6.
-      exact PreH11.
-    + dump_pre_spatial. exact PreH7.
-    + dump_pre_spatial. intros i Hi. apply PreH9. lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite (PreH10 i ltac:(lia)).
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; pose proof (PreH8 k Hk); lia. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
 Qed.
 
 Lemma proof_of_arr_sum_update_safety_wit_3 : arr_sum_update_safety_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hzi :
-    Znth i l1 0 = Znth i l 0) by (apply PreH10; lia).
-  assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH8.
-  destruct (Z.eq_dec i 0) as [Hi0 | Hi0].
-  - subst i. simpl in *. subst ret.
-    assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. rewrite Hzi. lia.
-    + dump_pre_spatial. rewrite Hzi. lia.
-  - assert (0 <= ret < i * 100).
-    {
-      subst ret.
-      assert (Hsublen0 : length (sublist 0 i l) = Z.to_nat (i - 0))
-        by (apply sublist_length; lia).
-      assert (Hsublen : i = Z.of_nat (length (sublist 0 i l))).
-      { rewrite Hsublen0. lia. }
-      rewrite Hsublen at 3.
-      apply sum_bound_lt.
-      - intro Hnil. rewrite Hnil in Hsublen. simpl in *; lia.
-      - intros idx Hidx.
-        rewrite <- Hsublen in Hidx.
-        rewrite Znth_sublist_lt by lia.
-        apply Hrange. lia.
-    }
-    assert (Hcur : 0 <= Znth i l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. rewrite Hzi. lia.
-    + dump_pre_spatial. rewrite Hzi. lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_update_safety_wit_3_split_goal_1.
+  - Goal_apply proof_of_arr_sum_update_safety_wit_3_split_goal_2.
 Qed.
 
-Lemma proof_of_arr_sum_pointer_entail_wit_1: arr_sum_pointer_entail_wit_1.
+Lemma proof_of_arr_sum_update_entail_wit_1_split_goal_1 : arr_sum_update_entail_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_update_entail_wit_1_split_goal_2 : arr_sum_update_entail_wit_1_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_update_entail_wit_1_split_goal_3 : arr_sum_update_entail_wit_1_split_goal_3.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_update_entail_wit_1_split_goal_4 : arr_sum_update_entail_wit_1_split_goal_4.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_update_entail_wit_1_split_goal_5 : arr_sum_update_entail_wit_1_split_goal_5.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_update_entail_wit_1 : arr_sum_update_entail_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  Exists l.
+  change (sublist 0 0 l) with (@nil Z).
+  split_pure_spatial.
+  - cancel (IntArray.full a n l).
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; intros; lia.
+Qed.
+
+Lemma proof_of_arr_sum_update_entail_wit_2_split_goal_1 : arr_sum_update_entail_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (PreH10 i ltac:(lia)), PreH11.
+  rewrite (sublist_split 0 (i + 1) i l) by lia.
+  rewrite (sublist_single 0 i l) by lia.
+  rewrite sum_app. simpl. lia.
+Qed.
+
+Lemma proof_of_arr_sum_update_entail_wit_2_split_goal_2 : arr_sum_update_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite Znth_replace_Znth_Diff by lia.
+  apply PreH10. lia.
+Qed.
+
+Lemma proof_of_arr_sum_update_entail_wit_2_split_goal_3 : arr_sum_update_entail_wit_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec k i) as [Heq | Hneq].
+  - subst k. apply Znth_replace_Znth_Same. lia.
+  - rewrite Znth_replace_Znth_Diff by lia.
+    apply PreH9. lia.
+Qed.
+
+Lemma proof_of_arr_sum_update_entail_wit_2_split_goal_4 : arr_sum_update_entail_wit_2_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite Zlength_replace_Znth. exact PreH7.
+Qed.
+
+Lemma proof_of_arr_sum_update_entail_wit_2 : arr_sum_update_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_update_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_arr_sum_update_entail_wit_2_split_goal_2.
+  - Goal_apply proof_of_arr_sum_update_entail_wit_2_split_goal_3.
+  - Goal_apply proof_of_arr_sum_update_entail_wit_2_split_goal_4.
+Qed.
+
+Lemma proof_of_arr_sum_update_return_wit_1_split_goal_1 : arr_sum_update_return_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  apply PreH9. lia.
+Qed.
+
+Lemma proof_of_arr_sum_update_return_wit_1_split_goal_2 : arr_sum_update_return_wit_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite sublist_self in PreH11 by lia.
+  exact PreH11.
+Qed.
+
+Lemma proof_of_arr_sum_update_return_wit_1 : arr_sum_update_return_wit_1.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_update_return_wit_1_split_goal_1.
+  - Goal_apply proof_of_arr_sum_update_return_wit_1_split_goal_2.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_safety_wit_4_split_goal_1 : arr_sum_pointer_safety_wit_4_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_safety_wit_4_split_goal_2 : arr_sum_pointer_safety_wit_4_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
+  Intros_p Hlen.
+  dump_pre_spatial.
+  assert (Helt: forall k, 0 <= k < n -> 0 <= Znth k l 0 <= 99).
+  { intros k Hk; match goal with H: forall j:Z, _ |- _ => specialize (H k Hk); lia end. }
+  assert (Hsum: 0 <= sum (sublist 0 i l) <= i * 99).
+  { pose proof (sum_bound 99 (sublist 0 i l)) as Hbound.
+    rewrite <- Zlength_correct in Hbound.
+    rewrite Zlength_sublist0 in Hbound by lia.
+    apply Hbound. intros k Hk.
+    destruct (Z_lt_ge_dec k i).
+    - rewrite Znth_sublist0 by lia. apply Helt. lia.
+    - rewrite Znth_sublist_ge by lia. lia. }
+  pose proof (Helt i ltac:(lia)).
+  int_auto.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_safety_wit_4 : arr_sum_pointer_safety_wit_4.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_pointer_safety_wit_4_split_goal_1.
+  - Goal_apply proof_of_arr_sum_pointer_safety_wit_4_split_goal_2.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_1_split_goal_1 : arr_sum_pointer_entail_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_1_split_goal_2 : arr_sum_pointer_entail_wit_1_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_1 : arr_sum_pointer_entail_wit_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (IntArray.full_Zlength a n l).
   Intros_p Hlen.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH1.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. exact (eq_sym Hlen).
-    + dump_pre_spatial. reflexivity.
-    + dump_pre_spatial. reflexivity.
-Qed.
-
-Lemma proof_of_arr_sum_pointer_entail_wit_2: arr_sum_pointer_entail_wit_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-    + dump_pre_spatial. exact PreH4.
-    + dump_pre_spatial.
-      destruct (Z.eq_dec i n_pre) as [Hi | Hi].
-      * exfalso.
-        subst i.
-        apply PreH1.
-        rewrite PreH8.
-        replace (a_pre + n_pre * sizeof ( INT ) -
-          (a_pre + n_pre * sizeof ( INT ))) with 0 by lia.
-        rewrite Z.quot_0_l.
-        { reflexivity. }
-        { rewrite sizeof_int; lia. }
-      * lia.
-    + dump_pre_spatial.
-      intro Heq.
-      apply PreH1.
-      rewrite Heq.
-      replace (a_pre + i * sizeof ( INT ) - (a_pre + i * sizeof ( INT ))) with 0 by lia.
-      rewrite Z.quot_0_l.
-      { reflexivity. }
-      { rewrite sizeof_int; lia. }
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial. exact PreH7.
-    + dump_pre_spatial. exact PreH8.
-    + dump_pre_spatial. exact PreH9.
-Qed.
-
-Lemma proof_of_arr_sum_pointer_entail_wit_3: arr_sum_pointer_entail_wit_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_Zlength.
-  Intros_p Hlen.
-  split_pures.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - split_pures.
-    + dump_pre_spatial. exact PreH1.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. exact PreH6.
-    + dump_pre_spatial. exact PreH7.
-    + dump_pre_spatial. exact PreH8.
-    + dump_pre_spatial.
-      rewrite PreH9.
-      rewrite (sublist_split 0 (i_2 + 1) i_2 l) by lia.
-      rewrite sum_app.
-      rewrite (sublist_single 0 i_2 l) by lia.
-      simpl.
-      assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-      destruct (Z.eq_dec i_2 0) as [Hi0 | Hi0].
-      * subst i_2. simpl in *. subst ret.
-        assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-        replace (Znth 0 l 0 + 0) with (Znth 0 l 0) by lia.
-        reflexivity.
-      * assert (Hsublen : i_2 = Z.of_nat (length (sublist 0 i_2 l))) by (rewrite sublist_length; lia).
-        assert (Hret_bound : 0 <= sum (sublist 0 i_2 l) < i_2 * 100).
-        {
-          replace (i_2 * 100) with (Z.of_nat (length (sublist 0 i_2 l)) * 100).
-          2: { rewrite <- Hsublen. reflexivity. }
-          apply sum_bound_lt.
-          - intro Hnil. rewrite Hnil in Hsublen. simpl in Hsublen. lia.
-          - intros idx Hidx.
-            rewrite <- Hsublen in Hidx.
-            rewrite Znth_sublist_lt by lia.
-            apply Hrange.
-            lia.
-        }
-        assert (Hcur : 0 <= Znth i_2 l 0 < 100) by (apply Hrange; lia).
-        rewrite Z.add_0_r.
-        reflexivity.
-Qed.
-
-Lemma proof_of_arr_sum_pointer_return_wit_1: arr_sum_pointer_return_wit_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre l).
-  - dump_pre_spatial.
-    assert (Hi : i_2 = n_pre).
-    {
-      destruct (Z.eq_dec i_2 n_pre) as [Heq | Hneq].
-      - exact Heq.
-      - assert (i_2 < n_pre) by lia.
-        exfalso.
-        rewrite PreH8 in PreH1.
-        rewrite sizeof_int in PreH1.
-        replace (a_pre + n_pre * 4 - (a_pre + i_2 * 4)) with ((n_pre - i_2) * 4) in PreH1 by lia.
-        rewrite Z.quot_mul in PreH1 by lia.
-        lia.
-    }
-    subst i_2 ret.
-    unfold sublist.
-    simpl.
-    rewrite firstn_all2 by lia.
+  - cancel (IntArray.full a n l).
+  - split_pures; dump_pre_spatial; try assumption; try lia.
     reflexivity.
 Qed.
 
-Lemma proof_of_arr_sum_pointer_safety_wit_4: arr_sum_pointer_safety_wit_4.
+Lemma proof_of_arr_sum_pointer_entail_wit_2_split_goal_1 : arr_sum_pointer_entail_wit_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  prop_apply IntArray.full_length.
-  Intros_p Hlen.
-  assert (HlenZ : Zlength l = n_pre) by (rewrite Zlength_correct; exact Hlen).
-  assert (Hrange : forall j : Z, 0 <= j < n_pre -> 0 <= Znth j l 0 < 100) by exact PreH6.
-  destruct (Z.eq_dec i 0) as [Hi0 | Hi0].
-  - subst i. simpl in *. subst ret.
-    assert (Hcur : 0 <= Znth 0 l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
-  - assert (0 <= ret < i * 100).
-    {
-      subst ret.
-      assert (Hsublen0 : length (sublist 0 i l) = Z.to_nat (i - 0))
-        by (apply sublist_length; lia).
-      assert (Hsublen : i = Z.of_nat (length (sublist 0 i l))).
-      { rewrite Hsublen0. lia. }
-      rewrite Hsublen at 3.
-      apply sum_bound_lt.
-      - intro Hnil. rewrite Hnil in Hsublen. simpl in *; lia.
-      - intros idx Hidx.
-        rewrite <- Hsublen in Hidx.
-        rewrite Znth_sublist_lt by lia.
-        apply Hrange. lia.
-    }
-    assert (Hcur : 0 <= Znth i l 0 < 100) by (apply Hrange; lia).
-    split_pures.
-    + dump_pre_spatial. lia.
-    + dump_pre_spatial. lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  intro Heq. rewrite Heq, Z.sub_diag in PreH1.
+  vm_compute in PreH1. contradiction.
 Qed.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_2_split_goal_2 : arr_sum_pointer_entail_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (i <> n).
+  { intro Heq. subst i. rewrite PreH8, Z.sub_diag in PreH1.
+    vm_compute in PreH1. contradiction. }
+  lia.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_2 : arr_sum_pointer_entail_wit_2.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_arr_sum_pointer_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_arr_sum_pointer_entail_wit_2_split_goal_2.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_3_split_goal_1 : arr_sum_pointer_entail_wit_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst ret.
+  assert (Hprefix : forall (xs : list Z) (k : nat),
+    sum (firstn k xs) + nth k xs 0 = sum (firstn (S k) xs)).
+  {
+    intro xs. induction xs as [|x xs IH]; intros [|k];
+      cbn [firstn nth sum fold_right]; try lia.
+    change (x + sum (firstn k xs) + nth k xs 0 = x + sum (firstn (S k) xs)).
+    rewrite <- (IH k). lia.
+  }
+  unfold sublist, Znth.
+  cbn [Z.to_nat skipn].
+  replace (Z.to_nat (i + 1)) with (S (Z.to_nat i)) by lia.
+  apply Hprefix.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_entail_wit_3 : arr_sum_pointer_entail_wit_3.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_pointer_entail_wit_3_split_goal_1.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_return_wit_1_split_goal_1 : arr_sum_pointer_return_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite PreH8 in PreH1.
+  change ((a + n * 4 - (a + i * 4)) ÷ 4 = 0) in PreH1.
+  replace (a + n * 4 - (a + i * 4)) with ((n-i)*4) in PreH1 by ring.
+  rewrite Z.quot_mul in PreH1 by lia.
+  rewrite sublist_self in PreH9 by lia.
+  exact PreH9.
+Qed.
+
+Lemma proof_of_arr_sum_pointer_return_wit_1 : arr_sum_pointer_return_wit_1.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_arr_sum_pointer_return_wit_1_split_goal_1.
+Qed.
+

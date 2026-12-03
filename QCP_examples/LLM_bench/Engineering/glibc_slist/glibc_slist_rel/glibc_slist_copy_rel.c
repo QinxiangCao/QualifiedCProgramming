@@ -1,6 +1,9 @@
 #include "glibc_slist_clean_data.h"
 
 /*@ Import Coq Require Import glibc_slist_copy_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_copy_rel_lib */
+/*@ Printing Lean Name list_append_raw_M := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_lib.list_append_raw_M */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_copy_rel_lib */
 /*@ Extern Coq (early_result :: * => * => *) */
 /*@ Extern Coq (glibc_slist_clean_copy_result: list Z -> list Z -> Prop) */
 /*@ Extern Coq 

@@ -3,6 +3,10 @@
 MCP setup is optional. Configure it only if you want an MCP-capable editor or
 agent to call QCP or Rocq tools.
 
+For `qcp-mcp`, first [download and install the QCP 2.2.0 binaries](binaries.md).
+Starting with 2.2.0, GitHub does not include the `mcp` executable; it is in
+the platform archive from qua.codes. The Rocq-only integration does not need it.
+
 This repository has two MCP integrations:
 
 - `qcp-mcp`: wraps the repository's QCP binary for annotated C and symbolic
@@ -44,15 +48,15 @@ cd ../..
 Set `mcp/qcp-mcp/CONFIGURE` to the QCP `mcp` binary for your platform:
 
 ```ini
-QCP_MCP_BIN=/absolute/path/to/qcp-binary-democases/bin/linux/mcp
+QCP_MCP_BIN=/absolute/path/to/QualifiedCProgramming/bin/linux/mcp
 ```
 
 ```ini
-QCP_MCP_BIN=/absolute/path/to/qcp-binary-democases/bin/macos-arm64/mcp
+QCP_MCP_BIN=/absolute/path/to/QualifiedCProgramming/bin/macos-arm64/mcp
 ```
 
 ```ini
-QCP_MCP_BIN=/absolute/path/to/qcp-binary-democases/bin/macos-x86_64/mcp
+QCP_MCP_BIN=/absolute/path/to/QualifiedCProgramming/bin/macos-x86_64/mcp
 ```
 
 Windows PowerShell:
@@ -110,14 +114,14 @@ Linux:
   "servers": {
     "qcp": {
       "type": "stdio",
-      "command": "/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/.venv/bin/python",
+      "command": "/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/.venv/bin/python",
       "args": [
         "-m",
         "qcp_mcp.server"
       ],
       "env": {
-        "PYTHONPATH": "/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/src",
-        "QCP_MCP_CONFIG": "/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/CONFIGURE"
+        "PYTHONPATH": "/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/src",
+        "QCP_MCP_CONFIG": "/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/CONFIGURE"
       }
     },
     "rocq-mcp": {
@@ -141,11 +145,11 @@ Windows:
   "servers": {
     "qcp": {
       "type": "stdio",
-      "command": "D:/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/.venv-win/Scripts/python.exe",
+      "command": "D:/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/.venv-win/Scripts/python.exe",
       "args": ["-m", "qcp_mcp.server"],
       "env": {
-        "PYTHONPATH": "D:/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/src",
-        "QCP_MCP_BIN": "D:/absolute/path/to/qcp-binary-democases/bin/windows/mcp.exe"
+        "PYTHONPATH": "D:/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/src",
+        "QCP_MCP_BIN": "D:/absolute/path/to/QualifiedCProgramming/bin/windows/mcp.exe"
       }
     }
   }
@@ -157,7 +161,7 @@ Windows:
 Linux:
 
 ```bash
-claude mcp add -s project qcp --env QCP_MCP_CONFIG=/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/CONFIGURE -- /absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/.venv/bin/python -m qcp_mcp.server
+claude mcp add -s project qcp --env QCP_MCP_CONFIG=/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/CONFIGURE -- /absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/.venv/bin/python -m qcp_mcp.server
 claude mcp add -s project rocq-mcp -- rocq-mcp
 ```
 
@@ -178,7 +182,7 @@ Linux config directory:
 Linux:
 
 ```bash
-codex mcp add qcp --env PYTHONPATH=/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/src --env QCP_MCP_CONFIG=/absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/CONFIGURE -- /absolute/path/to/qcp-binary-democases/mcp/qcp-mcp/.venv/bin/python -m qcp_mcp.server
+codex mcp add qcp --env PYTHONPATH=/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/src --env QCP_MCP_CONFIG=/absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/CONFIGURE -- /absolute/path/to/QualifiedCProgramming/mcp/qcp-mcp/.venv/bin/python -m qcp_mcp.server
 codex mcp add rocq-mcp -- rocq-mcp
 ```
 

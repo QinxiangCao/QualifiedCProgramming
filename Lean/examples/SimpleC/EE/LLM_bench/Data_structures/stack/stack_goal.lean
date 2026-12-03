@@ -9,374 +9,412 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Data_structures.stack.stack_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance stack_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def push_return_wit_1 : Prop :=
   (
-forall (before : sll) (stack_pre : Int) (n_pre : Int) (x_pre : Int) (PreH1 : ((0 : Int) <= n_pre)) (PreH2 : (n_pre < stack_capacity)) ,
-  (((stack_pre + (n_pre * sizeof(INT)))) # Int |-> (x_pre))
-  ** (store_stack stack_pre before n_pre)
+forall (before : sll) (stack : Int) (n : Int) (x : Int) ,
+forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < stack_capacity)) ,
+  (((stack + (n * sizeof(INT)))) # Int |-> (x))
+  ** (store_stack stack before n)
 |--
-  (store_stack stack_pre (sll_cons (x_pre) (before)) (n_pre + 1))
-) \/
+  (store_stack stack (sll_cons (x) (before)) (n + 1))
+) ∨
 (
-forall (before : sll) (stack_pre : Int) (n_pre : Int) (x_pre : Int) (PreH1 : (x_pre <= INT_MAX)) (PreH2 : (x_pre >= INT_MIN)) (PreH3 : ((0 : Int) <= n_pre)) (PreH4 : (n_pre < stack_capacity)) ,
-  (((stack_pre + (n_pre * sizeof(INT)))) # Int |-> (x_pre))
-  ** (store_stack stack_pre before n_pre)
+forall (before : sll) (stack : Int) (n : Int) (x : Int) ,
+forall (PreH1 : (x <= INT_MAX)) (PreH2 : (x >= INT_MIN)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n < stack_capacity)) ,
+  (((stack + (n * sizeof(INT)))) # Int |-> (x))
+  ** (store_stack stack before n)
 |--
-  (store_stack stack_pre (sll_cons (x_pre) (before)) (n_pre + 1))
+  (store_stack stack (sll_cons (x) (before)) (n + 1))
 )
 
 noncomputable def push_return_wit_1_split_goal_spatial : Prop :=
-  forall (before : sll) (stack_pre : Int) (n_pre : Int) (x_pre : Int) (PreH1 : (x_pre <= INT_MAX)) (PreH2 : (x_pre >= INT_MIN)) (PreH3 : ((0 : Int) <= n_pre)) (PreH4 : (n_pre < stack_capacity)) ,
-  (((stack_pre + (n_pre * sizeof(INT)))) # Int |-> (x_pre))
-  ** (store_stack stack_pre before n_pre)
+  forall (before : sll) (stack : Int) (n : Int) (x : Int) ,
+forall (PreH1 : (x <= INT_MAX)) (PreH2 : (x >= INT_MIN)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n < stack_capacity)) ,
+  (((stack + (n * sizeof(INT)))) # Int |-> (x))
+  ** (store_stack stack before n)
 |--
-  (store_stack stack_pre (sll_cons (x_pre) (before)) (n_pre + 1))
+  (store_stack stack (sll_cons (x) (before)) (n + 1))
 
 noncomputable def push_partial_solve_wit_1 : Prop :=
-  forall (before : sll) (stack_pre : Int) (n_pre : Int) (PreH1 : ((0 : Int) <= n_pre)) (PreH2 : (n_pre < stack_capacity)) ,
-  (store_stack stack_pre before n_pre)
-  ** (intArray.undef_seg stack_pre n_pre (n_pre + 1))
+  forall (before : sll) (stack : Int) (n : Int) ,
+forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < stack_capacity)) ,
+  (store_stack stack before n)
+  ** (intArray.undef_seg stack n (n + 1))
 |--
-  “ ((0 : Int) <= n_pre) ” &&
-  “ (n_pre < stack_capacity) ”
-  &&  (((stack_pre + (n_pre * sizeof(INT)))) # Int |->_)
-  ** (store_stack stack_pre before n_pre)
+  “ ((0 : Int) <= n) ” &&
+  “ (n < stack_capacity) ”
+  &&  (((stack + (n * sizeof(INT)))) # Int |->_)
+  ** (store_stack stack before n)
 
 noncomputable def pop_safety_wit_1 : Prop :=
-  forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
+  forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
   ((( &( "ret" ) )) # Int |->_)
-  ** ((( &( "stack" ) )) # Ptr |-> (stack_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full stack_pre n_pre concrete)
+  ** ((( &( "stack" ) )) # Ptr |-> (stack))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full stack n concrete)
 |--
-  “ ((n_pre - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (n_pre - 1)) ”
+  “ ((n - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (n - 1)) ”
 
 noncomputable def pop_safety_wit_2 : Prop :=
-  forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
+  forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
   ((( &( "ret" ) )) # Int |->_)
-  ** ((( &( "stack" ) )) # Ptr |-> (stack_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full stack_pre n_pre concrete)
+  ** ((( &( "stack" ) )) # Ptr |-> (stack))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full stack n concrete)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def pop_entail_wit_1 : Prop :=
   (
-forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) ,
-  (store_stack stack_pre (sll_cons (top) (rest)) n_pre)
+forall (top : Int) (rest : sll) (stack : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) ,
+  (store_stack stack (sll_cons (top) (rest)) n)
 |--
   EX concrete : (List Int),
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
-  “ (stack_representation (sll_cons (top) (rest)) concrete n_pre) ”
-  &&  (intArray.full stack_pre n_pre concrete)
-) \/
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
+  “ (stack_representation (sll_cons (top) (rest)) concrete n) ”
+  &&  (intArray.full stack n concrete)
+) ∨
 (
-forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) ,
-  (store_stack stack_pre (sll_cons (top) (rest)) n_pre)
+forall (top : Int) (rest : sll) (stack : Int) (n : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) ,
+  (store_stack stack (sll_cons (top) (rest)) n)
 |--
   EX concrete : (List Int),
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
-  “ (stack_representation (sll_cons (top) (rest)) concrete n_pre) ”
-  &&  (intArray.full stack_pre n_pre concrete)
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
+  “ (stack_representation (sll_cons (top) (rest)) concrete n) ”
+  &&  (intArray.full stack n concrete)
 )
 
 noncomputable def pop_return_wit_1 : Prop :=
   (
-forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
-  (intArray.full stack_pre n_pre concrete)
+forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
+  (intArray.full stack n concrete)
 |--
-  “ ((Znth (n_pre - 1) concrete (0 : Int)) = top) ”
-  &&  (store_stack stack_pre rest (n_pre - 1))
-  ** (intArray.undef_seg stack_pre (n_pre - 1) n_pre)
-) \/
+  “ ((Znth (n - 1) concrete (0 : Int)) = top) ”
+  &&  (store_stack stack rest (n - 1))
+  ** (intArray.undef_seg stack (n - 1) n)
+) ∨
 (
-forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
-  (intArray.full stack_pre n_pre concrete)
+forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
+  (intArray.full stack n concrete)
 |--
-  “ ((Znth (n_pre - 1) concrete (0 : Int)) = top) ”
-  &&  (store_stack stack_pre rest (n_pre - 1))
-  ** (intArray.undef_seg stack_pre (n_pre - 1) n_pre)
+  “ ((Znth (n - 1) concrete (0 : Int)) = top) ”
+  &&  (store_stack stack rest (n - 1))
+  ** (intArray.undef_seg stack (n - 1) n)
 )
 
 noncomputable def pop_return_wit_1_split_goal_1 : Prop :=
-  forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
-  (intArray.full stack_pre n_pre concrete)
+  forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
+  (intArray.full stack n concrete)
 |--
-  “ ((Znth (n_pre - 1) concrete (0 : Int)) = top) ”
+  “ ((Znth (n - 1) concrete (0 : Int)) = top) ”
 
 noncomputable def pop_return_wit_1_split_goal_spatial : Prop :=
-  forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
-  (intArray.full stack_pre n_pre concrete)
+  forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
+  (intArray.full stack n concrete)
 |--
-  (store_stack stack_pre rest (n_pre - 1))
-  ** (intArray.undef_seg stack_pre (n_pre - 1) n_pre)
+  (store_stack stack rest (n - 1))
+  ** (intArray.undef_seg stack (n - 1) n)
 
 noncomputable def pop_partial_solve_wit_1 : Prop :=
-  forall (rest : sll) (top : Int) (stack_pre : Int) (n_pre : Int) (concrete : (List Int)) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n_pre)) ,
-  (intArray.full stack_pre n_pre concrete)
+  forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
+  (intArray.full stack n concrete)
 |--
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
-  “ (stack_representation (sll_cons (top) (rest)) concrete n_pre) ”
-  &&  (((stack_pre + ((n_pre - 1) * sizeof(INT)))) # Int |-> ((Znth (n_pre - 1) concrete (0 : Int))))
-  ** (intArray.missing_i stack_pre (n_pre - 1) (0 : Int) n_pre concrete)
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
+  “ (stack_representation (sll_cons (top) (rest)) concrete n) ”
+  &&  (((stack + ((n - 1) * sizeof(INT)))) # Int |-> ((Znth (n - 1) concrete (0 : Int))))
+  ** (intArray.missing_i stack (n - 1) (0 : Int) n concrete)
 
 noncomputable def build_safety_wit_1 : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (PreH1 : ((0 : Int) <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) ,
+  forall (input : (List Int)) (stack : Int) (n : Int) ,
+forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= stack_capacity)) ,
   ((( &( "i" ) )) # Int |->_)
-  ** ((( &( "stack" ) )) # Ptr |-> (stack_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** (intArray.full stack_pre n_pre input)
+  ** ((( &( "stack" ) )) # Ptr |-> (stack))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full stack n input)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def build_safety_wit_2 : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (0 : Int))) (PreH3 : (i = 1)) ,
-  ((( &( "stack" ) )) # Ptr |-> (stack_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (input : (List Int)) (stack : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (n = (0 : Int))) (PreH3 : (i = 1)) ,
+  ((( &( "stack" ) )) # Ptr |-> (stack))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full stack_pre n_pre input)
+  ** (intArray.full stack n input)
 |--
   “ False ”
 
 noncomputable def build_safety_wit_3 : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (x : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  (store_stack stack_pre (sll_cons (x) («prefix»)) (i + 1))
-  ** ((( &( "stack" ) )) # Ptr |-> (stack_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
+  forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) (x : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack (sll_cons (x) («prefix»)) (i + 1))
+  ** ((( &( "stack" ) )) # Ptr |-> (stack))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def build_entail_wit_1 : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (PreH1 : ((0 : Int) <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) ,
-  (intArray.full stack_pre n_pre input)
+  forall (input : (List Int)) (stack : Int) (n : Int) ,
+forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= stack_capacity)) ,
+  (intArray.full stack n input)
 |--
-  (“ (n_pre = (0 : Int)) ” &&
+  (“ (n = (0 : Int)) ” &&
   “ (1 = 1) ”
-  &&  (intArray.full stack_pre n_pre input))
+  &&  (intArray.full stack n input))
   ||
   (EX «prefix» : sll,
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
   “ (1 <= 1) ” &&
-  “ (1 <= n_pre) ” &&
-  “ ((Zlength (input)) = n_pre) ” &&
+  “ (1 <= n) ” &&
+  “ (((@Zlength Int) (input)) = n) ” &&
   “ (BuildStackPrefix «prefix» input 1) ”
-  &&  (store_stack stack_pre «prefix» 1)
-  ** (intArray.seg stack_pre 1 n_pre (sublist (1) (n_pre) (input))))
+  &&  (store_stack stack «prefix» 1)
+  ** (intArray.seg stack 1 n ((@sublist Int) (1) (n) (input))))
 
 noncomputable def build_entail_wit_2 : Prop :=
   (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (prefix_2 : sll) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i)) ,
-  (intArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)))
-  ** (store_stack stack_pre prefix_2 i)
+forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (intArray.seg stack i n ((@sublist Int) (i) (n) (input)))
+  ** (store_stack stack «prefix» i)
 |--
-  EX «prefix» : sll,
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
+  EX prefix_2 : sll,
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
   “ (1 <= i) ” &&
-  “ (i < n_pre) ” &&
-  “ ((Znth (i - i) (sublist (i) (n_pre) (input)) (0 : Int)) = (Znth i input (0 : Int))) ” &&
-  “ ((Zlength (input)) = n_pre) ” &&
-  “ (BuildStackPrefix «prefix» input i) ”
-  &&  (store_stack stack_pre «prefix» i)
-  ** (intArray.undef_seg stack_pre i (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
-) \/
+  “ (i < n) ” &&
+  “ ((Znth (i - i) ((@sublist Int) (i) (n) (input)) (0 : Int)) = (Znth i input (0 : Int))) ” &&
+  “ (((@Zlength Int) (input)) = n) ” &&
+  “ (BuildStackPrefix prefix_2 input i) ”
+  &&  (store_stack stack prefix_2 i)
+  ** (intArray.undef_seg stack i (i + 1))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
+) ∨
 (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (prefix_2 : sll) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i)) ,
-  (intArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)))
-  ** (store_stack stack_pre prefix_2 i)
+forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (intArray.seg stack i n ((@sublist Int) (i) (n) (input)))
+  ** (store_stack stack «prefix» i)
 |--
-  EX «prefix» : sll,
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
+  EX prefix_2 : sll,
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
   “ (1 <= i) ” &&
-  “ (i < n_pre) ” &&
-  “ ((Znth (i - i) (sublist (i) (n_pre) (input)) (0 : Int)) = (Znth i input (0 : Int))) ” &&
-  “ ((Zlength (input)) = n_pre) ” &&
-  “ (BuildStackPrefix «prefix» input i) ”
-  &&  (store_stack stack_pre «prefix» i)
-  ** (intArray.undef_seg stack_pre i (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
+  “ (i < n) ” &&
+  “ ((Znth (i - i) ((@sublist Int) (i) (n) (input)) (0 : Int)) = (Znth i input (0 : Int))) ” &&
+  “ (((@Zlength Int) (input)) = n) ” &&
+  “ (BuildStackPrefix prefix_2 input i) ”
+  &&  (store_stack stack prefix_2 i)
+  ** (intArray.undef_seg stack i (i + 1))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
 )
 
 noncomputable def build_entail_wit_3 : Prop :=
   (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (prefix_2 : sll) (i : Int) (x : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i)) ,
-  (store_stack stack_pre (sll_cons (x) (prefix_2)) (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
+forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) (x : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack (sll_cons (x) («prefix»)) (i + 1))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
 |--
-  EX «prefix» : sll,
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
+  EX prefix_2 : sll,
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
   “ (1 <= (i + 1)) ” &&
-  “ ((i + 1) <= n_pre) ” &&
-  “ ((Zlength (input)) = n_pre) ” &&
-  “ (BuildStackPrefix «prefix» input (i + 1)) ”
-  &&  (store_stack stack_pre «prefix» (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
-) \/
+  “ ((i + 1) <= n) ” &&
+  “ (((@Zlength Int) (input)) = n) ” &&
+  “ (BuildStackPrefix prefix_2 input (i + 1)) ”
+  &&  (store_stack stack prefix_2 (i + 1))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
+) ∨
 (
-forall (input : (List Int)) (n_pre : Int) (prefix_2 : sll) (i : Int) (x : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i)) ,
+forall (input : (List Int)) (n : Int) («prefix» : sll) (i : Int) (x : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
   TT && emp 
 |--
-  “ (BuildStackPrefix (sll_cons (x) (prefix_2)) input (i + 1)) ”
+  EX prefix_2 : sll,
+  “ (1 <= (i + 1)) ” &&
+  “ ((i + 1) <= ((@Zlength Int) (input))) ” &&
+  “ (BuildStackPrefix (sll_cons ((Znth i input (0 : Int))) («prefix»)) input (i + 1)) ”
   &&  emp
 )
 
-noncomputable def build_entail_wit_3_split_goal_1 : Prop :=
-  forall (input : (List Int)) (n_pre : Int) (prefix_2 : sll) (i : Int) (x : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix prefix_2 input i)) ,
-  (BuildStackPrefix (sll_cons (x) (prefix_2)) input (i + 1))
-
 noncomputable def build_return_wit_1 : Prop :=
   (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (0 : Int))) (PreH3 : (i = 1)) ,
-  (intArray.full stack_pre n_pre input)
+forall (input : (List Int)) (stack : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (n = (0 : Int))) (PreH3 : (i = 1)) ,
+  (intArray.full stack n input)
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre)
-) \/
+  (store_stack stack (sll_from_array (input)) n)
+) ∨
 (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (0 : Int))) (PreH3 : (i = 1)) ,
-  (intArray.full stack_pre n_pre input)
+forall (input : (List Int)) (stack : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (n = (0 : Int))) (PreH3 : (i = 1)) ,
+  (intArray.full stack n input)
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre)
+  (store_stack stack (sll_from_array (input)) n)
 )
 
 noncomputable def build_return_wit_1_split_goal_spatial : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (0 : Int))) (PreH3 : (i = 1)) ,
-  (intArray.full stack_pre n_pre input)
+  forall (input : (List Int)) (stack : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (n = (0 : Int))) (PreH3 : (i = 1)) ,
+  (intArray.full stack n input)
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre)
+  (store_stack stack (sll_from_array (input)) n)
 
 noncomputable def build_return_wit_2 : Prop :=
   (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  (store_stack stack_pre «prefix» i)
-  ** (intArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)))
+forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack «prefix» i)
+  ** (intArray.seg stack i n ((@sublist Int) (i) (n) (input)))
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre)
-) \/
+  (store_stack stack (sll_from_array (input)) n)
+) ∨
 (
-forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  (store_stack stack_pre «prefix» i)
-  ** (intArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)))
+forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack «prefix» i)
+  ** (intArray.seg stack i n ((@sublist Int) (i) (n) (input)))
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre)
+  (store_stack stack (sll_from_array (input)) n)
 )
 
 noncomputable def build_return_wit_2_split_goal_spatial : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  (store_stack stack_pre «prefix» i)
-  ** (intArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)))
+  forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
+forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack «prefix» i)
+  ** (intArray.seg stack i n ((@sublist Int) (i) (n) (input)))
 |--
-  (store_stack stack_pre (sll_from_array (input)) n_pre)
+  (store_stack stack (sll_from_array (input)) n)
 
 noncomputable def build_partial_solve_wit_1 : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n_pre)) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  (store_stack stack_pre «prefix» i)
-  ** (intArray.seg stack_pre i n_pre (sublist (i) (n_pre) (input)))
+  forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack «prefix» i)
+  ** (intArray.seg stack i n ((@sublist Int) (i) (n) (input)))
 |--
-  “ (i < n_pre) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
+  “ (i < n) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
   “ (1 <= i) ” &&
-  “ (i <= n_pre) ” &&
-  “ ((Zlength (input)) = n_pre) ” &&
+  “ (i <= n) ” &&
+  “ (((@Zlength Int) (input)) = n) ” &&
   “ (BuildStackPrefix «prefix» input i) ”
-  &&  (((stack_pre + (i * sizeof(INT)))) # Int |-> ((Znth (i - i) (sublist (i) (n_pre) (input)) (0 : Int))))
-  ** (intArray.missing_i stack_pre i i n_pre (sublist (i) (n_pre) (input)))
-  ** (store_stack stack_pre «prefix» i)
+  &&  (((stack + (i * sizeof(INT)))) # Int |-> ((Znth (i - i) ((@sublist Int) (i) (n) (input)) (0 : Int))))
+  ** (intArray.missing_i stack i i n ((@sublist Int) (i) (n) (input)))
+  ** (store_stack stack «prefix» i)
 
-noncomputable def build_partial_solve_wit_2_pure : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (x : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  ((( &( "stack" ) )) # Ptr |-> (stack_pre))
-  ** ((( &( "n" ) )) # Int |-> (n_pre))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (store_stack stack_pre «prefix» i)
-  ** (intArray.undef_seg stack_pre i (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
-|--
-  “ ((0 : Int) <= i) ” &&
-  “ (i < stack_capacity) ”
-
-noncomputable def build_partial_solve_wit_2_aux : Prop :=
-  forall (input : (List Int)) (stack_pre : Int) (n_pre : Int) («prefix» : sll) (i : Int) (x : Int) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n_pre)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : ((Zlength (input)) = n_pre)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
-  (store_stack stack_pre «prefix» i)
-  ** (intArray.undef_seg stack_pre i (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
+noncomputable def build_partial_solve_wit_2 : Prop :=
+  forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) (x : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack «prefix» i)
+  ** (intArray.undef_seg stack i (i + 1))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
 |--
   “ ((0 : Int) <= i) ” &&
   “ (i < stack_capacity) ” &&
-  “ (1 <= n_pre) ” &&
-  “ (n_pre <= stack_capacity) ” &&
+  “ (1 <= n) ” &&
+  “ (n <= stack_capacity) ” &&
   “ (1 <= i) ” &&
-  “ (i < n_pre) ” &&
+  “ (i < n) ” &&
   “ (x = (Znth i input (0 : Int))) ” &&
-  “ ((Zlength (input)) = n_pre) ” &&
+  “ (((@Zlength Int) (input)) = n) ” &&
   “ (BuildStackPrefix «prefix» input i) ”
-  &&  (store_stack stack_pre «prefix» i)
-  ** (intArray.undef_seg stack_pre i (i + 1))
-  ** (intArray.seg stack_pre (i + 1) n_pre (sublist ((i + 1)) (n_pre) (input)))
-
-noncomputable def build_partial_solve_wit_2 : Prop := build_partial_solve_wit_2_pure -> build_partial_solve_wit_2_aux
+  &&  (store_stack stack «prefix» i)
+  ** (intArray.undef_seg stack i (i + 1))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
 
 
 structure VC_Correct : Type where
@@ -388,7 +426,6 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_2 : build_safety_wit_2
   proof_of_build_safety_wit_3 : build_safety_wit_3
   proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
-  proof_of_build_partial_solve_wit_2_pure : build_partial_solve_wit_2_pure
   proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2
   proof_of_push_return_wit_1 : push_return_wit_1
   proof_of_pop_entail_wit_1 : pop_entail_wit_1

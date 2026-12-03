@@ -28,9 +28,6 @@ Proof. Admitted.
 Lemma proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_build_partial_solve_wit_2_pure : build_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2.
 Proof. Admitted.
 

@@ -6,236 +6,236 @@ Local Open Scope sac.
 (*----- Function sortArray -----*)
 
 Definition sortArray_safety_wit_1 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (PreH1 : ((Zlength (l)) = numsSize_pre)) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z)  (PreH1 : (((@Zlength Z) (l)) = numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
+  **  (IntArray.full nums numsSize l )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_safety_wit_2 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (PreH1 : (numsSize_pre > 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z)  (PreH1 : (numsSize > 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
+  **  (IntArray.full nums numsSize l )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition sortArray_safety_wit_3 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (i: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (1 <= numsSize_pre)) (PreH2 : (numsSize_pre <= 50000)) (PreH3 : (l3 = (app (l1) (l2)))) (PreH4 : (numsSize_pre = (Zlength (l)))) (PreH5 : (i = (Zlength (l2)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize_pre)) (PreH8 : (1 <= (Zlength (l1)))) (PreH9 : (Permutation l l3 )) (PreH10 : (increasing l2 )) (PreH11 : (prefix_suffix_sorted l1 l2 )),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 50000)) (PreH3 : (l3 = ((@app Z) (l1) (l2)))) (PreH4 : (numsSize = ((@Zlength Z) (l)))) (PreH5 : (i = ((@Zlength Z) (l2)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (1 <= ((@Zlength Z) (l1)))) (PreH9 : (Permutation l l3 )) (PreH10 : (increasing l2 )) (PreH11 : (prefix_suffix_sorted l1 l2 )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
-  “ ((numsSize_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (numsSize_pre - 1 )) ”
+  “ ((numsSize - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (numsSize - 1 )) ”
 .
 
 Definition sortArray_safety_wit_4 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (i: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (1 <= numsSize_pre)) (PreH2 : (numsSize_pre <= 50000)) (PreH3 : (l3 = (app (l1) (l2)))) (PreH4 : (numsSize_pre = (Zlength (l)))) (PreH5 : (i = (Zlength (l2)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize_pre)) (PreH8 : (1 <= (Zlength (l1)))) (PreH9 : (Permutation l l3 )) (PreH10 : (increasing l2 )) (PreH11 : (prefix_suffix_sorted l1 l2 )),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 50000)) (PreH3 : (l3 = ((@app Z) (l1) (l2)))) (PreH4 : (numsSize = ((@Zlength Z) (l)))) (PreH5 : (i = ((@Zlength Z) (l2)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (1 <= ((@Zlength Z) (l1)))) (PreH9 : (Permutation l l3 )) (PreH10 : (increasing l2 )) (PreH11 : (prefix_suffix_sorted l1 l2 )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_safety_wit_5 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (i: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (i < (numsSize_pre - 1 ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app (l1) (l2)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (1 <= (Zlength (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (i < (numsSize - 1 ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (l1) (l2)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (1 <= ((@Zlength Z) (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
   ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition sortArray_safety_wit_6 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : (1 <= numsSize_pre)) (PreH2 : (numsSize_pre <= 50000)) (PreH3 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH4 : (numsSize_pre = (Zlength (l)))) (PreH5 : (i = (Zlength (l4)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize_pre)) (PreH8 : (i < (numsSize_pre - 1 ))) (PreH9 : (j = (Zlength (l1)))) (PreH10 : (0 <= j)) (PreH11 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH12 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH13 : (Permutation l l3 )) (PreH14 : (increasing l4 )) (PreH15 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH16 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 50000)) (PreH3 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH4 : (numsSize = ((@Zlength Z) (l)))) (PreH5 : (i = ((@Zlength Z) (l4)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (i < (numsSize - 1 ))) (PreH9 : (j = ((@Zlength Z) (l1)))) (PreH10 : (0 <= j)) (PreH11 : ((j + 1 ) <= (numsSize - i ))) (PreH12 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH13 : (Permutation l l3 )) (PreH14 : (increasing l4 )) (PreH15 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH16 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
-  “ ((numsSize_pre - i ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (numsSize_pre - i )) ”
+  “ ((numsSize - i ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (numsSize - i )) ”
 .
 
 Definition sortArray_safety_wit_7 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : (1 <= numsSize_pre)) (PreH2 : (numsSize_pre <= 50000)) (PreH3 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH4 : (numsSize_pre = (Zlength (l)))) (PreH5 : (i = (Zlength (l4)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize_pre)) (PreH8 : (i < (numsSize_pre - 1 ))) (PreH9 : (j = (Zlength (l1)))) (PreH10 : (0 <= j)) (PreH11 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH12 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH13 : (Permutation l l3 )) (PreH14 : (increasing l4 )) (PreH15 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH16 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 50000)) (PreH3 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH4 : (numsSize = ((@Zlength Z) (l)))) (PreH5 : (i = ((@Zlength Z) (l4)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (i < (numsSize - 1 ))) (PreH9 : (j = ((@Zlength Z) (l1)))) (PreH10 : (0 <= j)) (PreH11 : ((j + 1 ) <= (numsSize - i ))) (PreH12 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH13 : (Permutation l l3 )) (PreH14 : (increasing l4 )) (PreH15 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH16 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition sortArray_safety_wit_8 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : (1 <= numsSize_pre)) (PreH2 : (numsSize_pre <= 50000)) (PreH3 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH4 : (numsSize_pre = (Zlength (l)))) (PreH5 : (i = (Zlength (l4)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize_pre)) (PreH8 : (i < (numsSize_pre - 1 ))) (PreH9 : (j = (Zlength (l1)))) (PreH10 : (0 <= j)) (PreH11 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH12 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH13 : (Permutation l l3 )) (PreH14 : (increasing l4 )) (PreH15 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH16 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 50000)) (PreH3 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH4 : (numsSize = ((@Zlength Z) (l)))) (PreH5 : (i = ((@Zlength Z) (l4)))) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (i < (numsSize - 1 ))) (PreH9 : (j = ((@Zlength Z) (l1)))) (PreH10 : (0 <= j)) (PreH11 : ((j + 1 ) <= (numsSize - i ))) (PreH12 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH13 : (Permutation l l3 )) (PreH14 : (increasing l4 )) (PreH15 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH16 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_safety_wit_9 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((j + 1 ) < (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) < (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition sortArray_safety_wit_10 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((j + 1 ) < (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) < (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_safety_wit_11 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
   **  ((( &( "tmp" ) )) # Int  |-> (Znth j l3 0))
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition sortArray_safety_wit_12 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
   **  ((( &( "tmp" ) )) # Int  |-> (Znth j l3 0))
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_safety_wit_13 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre (replace_Znth (j) ((Znth (j + 1 ) l3 0)) (l3)) )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize ((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)) )
   **  ((( &( "tmp" ) )) # Int  |-> (Znth j l3 0))
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition sortArray_safety_wit_14 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre (replace_Znth (j) ((Znth (j + 1 ) l3 0)) (l3)) )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize ((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)) )
   **  ((( &( "tmp" ) )) # Int  |-> (Znth j l3 0))
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_safety_wit_15 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre (replace_Znth ((j + 1 )) ((Znth j l3 0)) ((replace_Znth (j) ((Znth (j + 1 ) l3 0)) (l3)))) )
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize ((@replace_Znth Z) ((j + 1 )) ((Znth j l3 0)) (((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)))) )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition sortArray_safety_wit_16 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition sortArray_safety_wit_17 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((j + 1 ) >= (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "numsSize" ) )) # Int  |-> numsSize_pre)
-  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -243,37 +243,37 @@ forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z)
 
 Definition sortArray_entail_wit_1 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (PreH1 : (numsSize_pre > 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
-  (IntArray.full nums_pre numsSize_pre l )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z)  (PreH1 : (numsSize > 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
+  (IntArray.full nums numsSize l )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
-  EX (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)),
-  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app (l1) (l2))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (0 = (Zlength (l2))) ”
+  EX (l1: (@list Z))  (l2: (@list Z))  (l3: (@list Z)) ,
+  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (l1) (l2))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (0 = ((@Zlength Z) (l2))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 < numsSize_pre) ”
-  &&  “ (1 <= (Zlength (l1))) ”
+  &&  “ (0 < numsSize) ”
+  &&  “ (1 <= ((@Zlength Z) (l1))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l2 ) ”
   &&  “ (prefix_suffix_sorted l1 l2 ) ”
-  &&  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  &&  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (PreH1 : (numsSize_pre > 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
+forall (l: (@list Z)) (numsSize: Z)  (PreH1 : (numsSize > 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
   TT && emp 
 |--
-  EX (l1: (@list Z)) (l2: (@list Z)),
-  “ (l = (app (l1) (l2))) ”
-  &&  “ ((Zlength (l)) = (Zlength (l))) ”
-  &&  “ (0 = (Zlength (l2))) ”
+  EX (l1: (@list Z))  (l2: (@list Z)) ,
+  “ (l = ((@app Z) (l1) (l2))) ”
+  &&  “ (((@Zlength Z) (l)) = ((@Zlength Z) (l))) ”
+  &&  “ (0 = ((@Zlength Z) (l2))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 < (Zlength (l))) ”
-  &&  “ (1 <= (Zlength (l1))) ”
-  &&  “ (Permutation l (app (l1) (l2)) ) ”
+  &&  “ (0 < ((@Zlength Z) (l))) ”
+  &&  “ (1 <= ((@Zlength Z) (l1))) ”
+  &&  “ (Permutation l ((@app Z) (l1) (l2)) ) ”
   &&  “ (increasing l2 ) ”
   &&  “ (prefix_suffix_sorted l1 l2 ) ”
   &&  emp
@@ -281,187 +281,229 @@ forall (l: (@list Z)) (numsSize_pre: Z) (PreH1 : (numsSize_pre > 1)) (PreH2 : ((
 
 Definition sortArray_entail_wit_2 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (i: Z) (l1_2: (@list Z)) (l2_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : (i < (numsSize_pre - 1 ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3_2 = (app (l1_2) (l2_2)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l2_2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (1 <= (Zlength (l1_2)))) (PreH10 : (Permutation l l3_2 )) (PreH11 : (increasing l2_2 )) (PreH12 : (prefix_suffix_sorted l1_2 l2_2 )),
-  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3_2 )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (i < (numsSize - 1 ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (l1) (l2)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (1 <= ((@Zlength Z) (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
+  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
-  EX (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)),
-  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  EX (l1_2: (@list Z))  (l2_2: (@list Z))  (l3_2: (@list Z))  (l4: (@list Z))  (key: Z) ,
+  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3_2 = ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key) (l2_2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (0 = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (0 = ((@Zlength Z) (l1_2))) ”
   &&  “ (0 <= 0) ”
-  &&  “ ((0 + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
-  &&  “ (Permutation l l3 ) ”
+  &&  “ ((0 + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1_2) (((@cons Z) (key) (l2_2))))))) ”
+  &&  “ (Permutation l l3_2 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1_2) (((@cons Z) (key) (l2_2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1_2 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3_2 )
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (i: Z) (l1_2: (@list Z)) (l2_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : (i < (numsSize_pre - 1 ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3_2 = (app (l1_2) (l2_2)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l2_2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (1 <= (Zlength (l1_2)))) (PreH10 : (Permutation l l3_2 )) (PreH11 : (increasing l2_2 )) (PreH12 : (prefix_suffix_sorted l1_2 l2_2 )),
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (i < (numsSize - 1 ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (l1) (l2)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (1 <= ((@Zlength Z) (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
   TT && emp 
 |--
-  EX (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)),
-  “ ((app (l1_2) (l2_2)) = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ ((Zlength (l2_2)) = (Zlength (l4))) ”
-  &&  “ (0 = (Zlength (l1))) ”
+  EX (l1_2: (@list Z))  (l2_2: (@list Z))  (key: Z) ,
+  “ (((@app Z) (l1) (l2)) = ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key) (l2_2))))) (l2))) ”
+  &&  “ (0 = ((@Zlength Z) (l1_2))) ”
   &&  “ (0 <= 0) ”
-  &&  “ ((0 + 1 ) <= ((Zlength (l)) - (Zlength (l2_2)) )) ”
-  &&  “ (((Zlength (l)) - (Zlength (l2_2)) ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
-  &&  “ (Permutation l (app ((app (l1) ((cons (key) (l2))))) (l4)) ) ”
-  &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
+  &&  “ ((0 + 1 ) <= (((@Zlength Z) (l)) - ((@Zlength Z) (l2)) )) ”
+  &&  “ ((((@Zlength Z) (l)) - ((@Zlength Z) (l2)) ) = ((@Zlength Z) (((@app Z) (l1_2) (((@cons Z) (key) (l2_2))))))) ”
+  &&  “ (Permutation l ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key) (l2_2))))) (l2)) ) ”
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1_2) (((@cons Z) (key) (l2_2)))) l2 ) ”
+  &&  “ (prefix_suffix_sorted l1_2 ((@cons Z) (key) ((@nil Z))) ) ”
   &&  emp
 ).
 
 Definition sortArray_entail_wit_3_1 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1_2: (@list Z)) (key_2: Z) (l2_2: (@list Z)) (l4_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : ((Znth j l3_2 0) > (Znth (j + 1 ) l3_2 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3_2 = (app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4_2)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1_2)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1_2) ((cons (key_2) (l2_2)))))))) (PreH15 : (Permutation l l3_2 )) (PreH16 : (increasing l4_2 )) (PreH17 : (prefix_suffix_sorted (app (l1_2) ((cons (key_2) (l2_2)))) l4_2 )) (PreH18 : (prefix_suffix_sorted l1_2 (cons (key_2) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre (replace_Znth ((j + 1 )) ((Znth j l3_2 0)) ((replace_Znth (j) ((Znth (j + 1 ) l3_2 0)) (l3_2)))) )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize ((@replace_Znth Z) ((j + 1 )) ((Znth j l3 0)) (((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)))) )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
-  EX (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)),
-  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  EX (l1_2: (@list Z))  (l2_2: (@list Z))  (l3_2: (@list Z))  (l4_2: (@list Z))  (key_2: Z) ,
+  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3_2 = ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))) (l4_2))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4_2))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ ((j + 1 ) = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ ((j + 1 ) = ((@Zlength Z) (l1_2))) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ (((j + 1 ) + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
-  &&  “ (Permutation l l3 ) ”
-  &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  &&  “ (((j + 1 ) + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))))) ”
+  &&  “ (Permutation l l3_2 ) ”
+  &&  “ (increasing l4_2 ) ”
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2)))) l4_2 ) ”
+  &&  “ (prefix_suffix_sorted l1_2 ((@cons Z) (key_2) ((@nil Z))) ) ”
+  &&  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3_2 )
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (j: Z) (i: Z) (l1_2: (@list Z)) (key_2: Z) (l2_2: (@list Z)) (l4_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : ((Znth j l3_2 0) > (Znth (j + 1 ) l3_2 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3_2 = (app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4_2)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1_2)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1_2) ((cons (key_2) (l2_2)))))))) (PreH15 : (Permutation l l3_2 )) (PreH16 : (increasing l4_2 )) (PreH17 : (prefix_suffix_sorted (app (l1_2) ((cons (key_2) (l2_2)))) l4_2 )) (PreH18 : (prefix_suffix_sorted l1_2 (cons (key_2) ((@nil Z))) )),
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
   TT && emp 
 |--
-  EX (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)),
-  “ ((replace_Znth (((Zlength (l1_2)) + 1 )) ((Znth (Zlength (l1_2)) (app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)) 0)) ((replace_Znth ((Zlength (l1_2))) ((Znth ((Zlength (l1_2)) + 1 ) (app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)) 0)) ((app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)))))) = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ ((Zlength (l4_2)) = (Zlength (l4))) ”
-  &&  “ (((Zlength (l1_2)) + 1 ) = (Zlength (l1))) ”
-  &&  “ (0 <= ((Zlength (l1_2)) + 1 )) ”
-  &&  “ ((((Zlength (l1_2)) + 1 ) + 1 ) <= ((Zlength (l)) - (Zlength (l4_2)) )) ”
-  &&  “ (((Zlength (l)) - (Zlength (l4_2)) ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
-  &&  “ (Permutation l (app ((app (l1) ((cons (key) (l2))))) (l4)) ) ”
-  &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
+  EX (l1_2: (@list Z))  (l2_2: (@list Z))  (key_2: Z) ,
+  “ (((@replace_Znth Z) ((((@Zlength Z) (l1)) + 1 )) ((Znth ((@Zlength Z) (l1)) ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)) 0)) (((@replace_Znth Z) (((@Zlength Z) (l1))) ((Znth (((@Zlength Z) (l1)) + 1 ) ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)) 0)) (((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))))) = ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))) (l4))) ”
+  &&  “ ((((@Zlength Z) (l1)) + 1 ) = ((@Zlength Z) (l1_2))) ”
+  &&  “ (0 <= (((@Zlength Z) (l1)) + 1 )) ”
+  &&  “ (((((@Zlength Z) (l1)) + 1 ) + 1 ) <= (((@Zlength Z) (l)) - ((@Zlength Z) (l4)) )) ”
+  &&  “ ((((@Zlength Z) (l)) - ((@Zlength Z) (l4)) ) = ((@Zlength Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))))) ”
+  &&  “ (Permutation l ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))) (l4)) ) ”
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1_2 ((@cons Z) (key_2) ((@nil Z))) ) ”
   &&  emp
 ).
 
 Definition sortArray_entail_wit_3_2 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1_2: (@list Z)) (key_2: Z) (l2_2: (@list Z)) (l4_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : ((Znth j l3_2 0) <= (Znth (j + 1 ) l3_2 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3_2 = (app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4_2)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1_2)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1_2) ((cons (key_2) (l2_2)))))))) (PreH15 : (Permutation l l3_2 )) (PreH16 : (increasing l4_2 )) (PreH17 : (prefix_suffix_sorted (app (l1_2) ((cons (key_2) (l2_2)))) l4_2 )) (PreH18 : (prefix_suffix_sorted l1_2 (cons (key_2) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3_2 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
-  EX (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)),
-  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  EX (l1_2: (@list Z))  (l2_2: (@list Z))  (l3_2: (@list Z))  (l4_2: (@list Z))  (key_2: Z) ,
+  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3_2 = ((@app Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))) (l4_2))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4_2))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ ((j + 1 ) = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ ((j + 1 ) = ((@Zlength Z) (l1_2))) ”
   &&  “ (0 <= (j + 1 )) ”
-  &&  “ (((j + 1 ) + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
-  &&  “ (Permutation l l3 ) ”
-  &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  &&  “ (((j + 1 ) + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2))))))) ”
+  &&  “ (Permutation l l3_2 ) ”
+  &&  “ (increasing l4_2 ) ”
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1_2) (((@cons Z) (key_2) (l2_2)))) l4_2 ) ”
+  &&  “ (prefix_suffix_sorted l1_2 ((@cons Z) (key_2) ((@nil Z))) ) ”
+  &&  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3_2 )
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (j: Z) (i: Z) (l1_2: (@list Z)) (key_2: Z) (l2_2: (@list Z)) (l4_2: (@list Z)) (l3_2: (@list Z)) (PreH1 : ((Znth j l3_2 0) <= (Znth (j + 1 ) l3_2 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3_2 = (app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4_2)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1_2)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1_2) ((cons (key_2) (l2_2)))))))) (PreH15 : (Permutation l l3_2 )) (PreH16 : (increasing l4_2 )) (PreH17 : (prefix_suffix_sorted (app (l1_2) ((cons (key_2) (l2_2)))) l4_2 )) (PreH18 : (prefix_suffix_sorted l1_2 (cons (key_2) ((@nil Z))) )),
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
   TT && emp 
 |--
-  EX (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)),
-  “ ((app ((app (l1_2) ((cons (key_2) (l2_2))))) (l4_2)) = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ ((Zlength (l4_2)) = (Zlength (l4))) ”
-  &&  “ (((Zlength (l1_2)) + 1 ) = (Zlength (l1))) ”
-  &&  “ (0 <= ((Zlength (l1_2)) + 1 )) ”
-  &&  “ ((((Zlength (l1_2)) + 1 ) + 1 ) <= ((Zlength (l)) - (Zlength (l4_2)) )) ”
-  &&  “ (((Zlength (l)) - (Zlength (l4_2)) ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
-  &&  “ (Permutation l (app ((app (l1) ((cons (key) (l2))))) (l4)) ) ”
-  &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
+  “ (((@Zlength Z) (l4)) = ((@Zlength Z) (l4))) ”
+  &&  “ ((((@Zlength Z) (l1)) + 1 ) = ((@Zlength Z) (l1))) ”
+  &&  “ (0 <= (((@Zlength Z) (l1)) + 1 )) ”
+  &&  “ (((((@Zlength Z) (l1)) + 1 ) + 1 ) <= (((@Zlength Z) (l)) - ((@Zlength Z) (l4)) )) ”
+  &&  “ ((((@Zlength Z) (l)) - ((@Zlength Z) (l4)) ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
+  &&  “ (Permutation l ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)) ) ”
   &&  emp
 ).
+
+Definition sortArray_entail_wit_3_2_split_goal_1 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (((@Zlength Z) (l4)) = ((@Zlength Z) (l4)))
+.
+
+Definition sortArray_entail_wit_3_2_split_goal_2 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((((@Zlength Z) (l1)) + 1 ) = ((@Zlength Z) (l1)))
+.
+
+Definition sortArray_entail_wit_3_2_split_goal_3 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (0 <= (((@Zlength Z) (l1)) + 1 ))
+.
+
+Definition sortArray_entail_wit_3_2_split_goal_4 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (((((@Zlength Z) (l1)) + 1 ) + 1 ) <= (((@Zlength Z) (l)) - ((@Zlength Z) (l4)) ))
+.
+
+Definition sortArray_entail_wit_3_2_split_goal_5 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((((@Zlength Z) (l)) - ((@Zlength Z) (l4)) ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))
+.
+
+Definition sortArray_entail_wit_3_2_split_goal_6 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (Permutation l ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)) )
+.
 
 Definition sortArray_entail_wit_4 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1_2: (@list Z)) (key: Z) (l2_2: (@list Z)) (l4: (@list Z)) (l3_2: (@list Z)) (PreH1 : ((j + 1 ) >= (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3_2 = (app ((app (l1_2) ((cons (key) (l2_2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1_2)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1_2) ((cons (key) (l2_2)))))))) (PreH14 : (Permutation l l3_2 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1_2) ((cons (key) (l2_2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1_2 (cons (key) ((@nil Z))) )),
-  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3_2 )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
-  EX (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)),
-  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app (l1) (l2))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ ((i + 1 ) = (Zlength (l2))) ”
+  EX (l1_2: (@list Z))  (l2_2: (@list Z))  (l3_2: (@list Z)) ,
+  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3_2 = ((@app Z) (l1_2) (l2_2))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ ((i + 1 ) = ((@Zlength Z) (l2_2))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < numsSize_pre) ”
-  &&  “ (1 <= (Zlength (l1))) ”
-  &&  “ (Permutation l l3 ) ”
-  &&  “ (increasing l2 ) ”
-  &&  “ (prefix_suffix_sorted l1 l2 ) ”
-  &&  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+  &&  “ ((i + 1 ) < numsSize) ”
+  &&  “ (1 <= ((@Zlength Z) (l1_2))) ”
+  &&  “ (Permutation l l3_2 ) ”
+  &&  “ (increasing l2_2 ) ”
+  &&  “ (prefix_suffix_sorted l1_2 l2_2 ) ”
+  &&  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3_2 )
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (j: Z) (i: Z) (l1_2: (@list Z)) (key: Z) (l2_2: (@list Z)) (l4: (@list Z)) (l3_2: (@list Z)) (PreH1 : ((j + 1 ) >= (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3_2 = (app ((app (l1_2) ((cons (key) (l2_2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1_2)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1_2) ((cons (key) (l2_2)))))))) (PreH14 : (Permutation l l3_2 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1_2) ((cons (key) (l2_2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1_2 (cons (key) ((@nil Z))) )),
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
   TT && emp 
 |--
-  EX (l1: (@list Z)) (l2: (@list Z)),
-  “ ((app ((app (l1_2) ((cons (key) (l2_2))))) (l4)) = (app (l1) (l2))) ”
-  &&  “ (((Zlength (l4)) + 1 ) = (Zlength (l2))) ”
-  &&  “ (0 <= ((Zlength (l4)) + 1 )) ”
-  &&  “ (((Zlength (l4)) + 1 ) < (Zlength (l))) ”
-  &&  “ (1 <= (Zlength (l1))) ”
-  &&  “ (Permutation l (app (l1) (l2)) ) ”
-  &&  “ (increasing l2 ) ”
-  &&  “ (prefix_suffix_sorted l1 l2 ) ”
+  “ ((((@Zlength Z) (l4)) + 1 ) = ((@Zlength Z) (l4))) ”
+  &&  “ (0 <= (((@Zlength Z) (l4)) + 1 )) ”
+  &&  “ ((((@Zlength Z) (l4)) + 1 ) < ((@Zlength Z) (l))) ”
+  &&  “ (1 <= ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
+  &&  “ (Permutation l ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)) ) ”
   &&  emp
 ).
 
+Definition sortArray_entail_wit_4_split_goal_1 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((((@Zlength Z) (l4)) + 1 ) = ((@Zlength Z) (l4)))
+.
+
+Definition sortArray_entail_wit_4_split_goal_2 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (0 <= (((@Zlength Z) (l4)) + 1 ))
+.
+
+Definition sortArray_entail_wit_4_split_goal_3 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((((@Zlength Z) (l4)) + 1 ) < ((@Zlength Z) (l)))
+.
+
+Definition sortArray_entail_wit_4_split_goal_4 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (1 <= ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))
+.
+
+Definition sortArray_entail_wit_4_split_goal_5 :=
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (Permutation l ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)) )
+.
+
 Definition sortArray_return_wit_1 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (i: Z) (l1_2: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (i >= (numsSize_pre - 1 ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app (l1_2) (l2)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (1 <= (Zlength (l1_2)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1_2 l2 )),
-  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (i >= (numsSize - 1 ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (l1) (l2)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (1 <= ((@Zlength Z) (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
+  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
-  EX (l1: (@list Z)),
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  (IntArray.full nums_pre numsSize_pre l1 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  EX (l1_2: (@list Z)) ,
+  “ (Permutation l l1_2 ) ”
+  &&  “ (increasing l1_2 ) ”
+  &&  (IntArray.full nums numsSize l1_2 )
+  **  ((returnSize) # Int  |-> numsSize)
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (i: Z) (l1_2: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (i >= (numsSize_pre - 1 ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app (l1_2) (l2)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (1 <= (Zlength (l1_2)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1_2 l2 )),
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (i >= (numsSize - 1 ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (l1) (l2)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (1 <= ((@Zlength Z) (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
   TT && emp 
 |--
   “ (increasing l3 ) ”
@@ -469,24 +511,24 @@ forall (l: (@list Z)) (numsSize_pre: Z) (i: Z) (l1_2: (@list Z)) (l2: (@list Z))
 ).
 
 Definition sortArray_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (numsSize_pre: Z) (i: Z) (l1_2: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (PreH1 : (i >= (numsSize_pre - 1 ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app (l1_2) (l2)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (1 <= (Zlength (l1_2)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1_2 l2 )),
+forall (l: (@list Z)) (numsSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (i: Z)  (PreH1 : (i >= (numsSize - 1 ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (l1) (l2)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l2)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (1 <= ((@Zlength Z) (l1)))) (PreH10 : (Permutation l l3 )) (PreH11 : (increasing l2 )) (PreH12 : (prefix_suffix_sorted l1 l2 )),
   (increasing l3 )
 .
 
 Definition sortArray_return_wit_2 :=
 (
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (PreH1 : (numsSize_pre <= 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
-  (IntArray.full nums_pre numsSize_pre l )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z)  (PreH1 : (numsSize <= 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
+  (IntArray.full nums numsSize l )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
-  EX (l1: (@list Z)),
+  EX (l1: (@list Z)) ,
   “ (Permutation l l1 ) ”
   &&  “ (increasing l1 ) ”
-  &&  (IntArray.full nums_pre numsSize_pre l1 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  (IntArray.full nums numsSize l1 )
+  **  ((returnSize) # Int  |-> numsSize)
 ) \/
 (
-forall (l: (@list Z)) (numsSize_pre: Z) (PreH1 : (numsSize_pre <= 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
+forall (l: (@list Z)) (numsSize: Z)  (PreH1 : (numsSize <= 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
   TT && emp 
 |--
   “ (increasing l ) ”
@@ -495,179 +537,179 @@ forall (l: (@list Z)) (numsSize_pre: Z) (PreH1 : (numsSize_pre <= 1)) (PreH2 : (
 ).
 
 Definition sortArray_return_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (numsSize_pre: Z) (PreH1 : (numsSize_pre <= 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
+forall (l: (@list Z)) (numsSize: Z)  (PreH1 : (numsSize <= 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
   (increasing l )
 .
 
 Definition sortArray_return_wit_2_split_goal_2 :=
-forall (l: (@list Z)) (numsSize_pre: Z) (PreH1 : (numsSize_pre <= 1)) (PreH2 : ((Zlength (l)) = numsSize_pre)) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)),
+forall (l: (@list Z)) (numsSize: Z)  (PreH1 : (numsSize <= 1)) (PreH2 : (((@Zlength Z) (l)) = numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)),
   (Permutation l l )
 .
 
 Definition sortArray_partial_solve_wit_1 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((j + 1 ) < (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  ((returnSize_pre) # Int  |-> numsSize_pre)
-  **  (IntArray.full nums_pre numsSize_pre l3 )
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) < (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
 |--
-  “ ((j + 1 ) < (numsSize_pre - i )) ”
-  &&  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  “ ((j + 1 ) < (numsSize - i )) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (j = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (j = ((@Zlength Z) (l1))) ”
   &&  “ (0 <= j) ”
-  &&  “ ((j + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
+  &&  “ ((j + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  (((nums_pre + (j * sizeof(INT)))) # Int  |-> (Znth j l3 0))
-  **  (IntArray.missing_i nums_pre j 0 numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  (((nums + (j * sizeof(INT)))) # Int  |-> (Znth j l3 0))
+  **  (IntArray.missing_i nums j 0 numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 .
 
 Definition sortArray_partial_solve_wit_2 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((j + 1 ) < (numsSize_pre - i ))) (PreH2 : (1 <= numsSize_pre)) (PreH3 : (numsSize_pre <= 50000)) (PreH4 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH5 : (numsSize_pre = (Zlength (l)))) (PreH6 : (i = (Zlength (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize_pre)) (PreH9 : (i < (numsSize_pre - 1 ))) (PreH10 : (j = (Zlength (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH13 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) < (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
-  “ ((j + 1 ) < (numsSize_pre - i )) ”
-  &&  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  “ ((j + 1 ) < (numsSize - i )) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (j = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (j = ((@Zlength Z) (l1))) ”
   &&  “ (0 <= j) ”
-  &&  “ ((j + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
+  &&  “ ((j + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  (((nums_pre + ((j + 1 ) * sizeof(INT)))) # Int  |-> (Znth (j + 1 ) l3 0))
-  **  (IntArray.missing_i nums_pre (j + 1 ) 0 numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  (((nums + ((j + 1 ) * sizeof(INT)))) # Int  |-> (Znth (j + 1 ) l3 0))
+  **  (IntArray.missing_i nums (j + 1 ) 0 numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 .
 
 Definition sortArray_partial_solve_wit_3 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((Znth j l3 0) > (Znth (j + 1 ) l3 0)) ”
-  &&  “ ((j + 1 ) < (numsSize_pre - i )) ”
-  &&  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  &&  “ ((j + 1 ) < (numsSize - i )) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (j = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (j = ((@Zlength Z) (l1))) ”
   &&  “ (0 <= j) ”
-  &&  “ ((j + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
+  &&  “ ((j + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  (((nums_pre + (j * sizeof(INT)))) # Int  |-> (Znth j l3 0))
-  **  (IntArray.missing_i nums_pre j 0 numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  (((nums + (j * sizeof(INT)))) # Int  |-> (Znth j l3 0))
+  **  (IntArray.missing_i nums j 0 numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 .
 
 Definition sortArray_partial_solve_wit_4 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((Znth j l3 0) > (Znth (j + 1 ) l3 0)) ”
-  &&  “ ((j + 1 ) < (numsSize_pre - i )) ”
-  &&  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  &&  “ ((j + 1 ) < (numsSize - i )) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (j = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (j = ((@Zlength Z) (l1))) ”
   &&  “ (0 <= j) ”
-  &&  “ ((j + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
+  &&  “ ((j + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  (((nums_pre + ((j + 1 ) * sizeof(INT)))) # Int  |-> (Znth (j + 1 ) l3 0))
-  **  (IntArray.missing_i nums_pre (j + 1 ) 0 numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  (((nums + ((j + 1 ) * sizeof(INT)))) # Int  |-> (Znth (j + 1 ) l3 0))
+  **  (IntArray.missing_i nums (j + 1 ) 0 numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 .
 
 Definition sortArray_partial_solve_wit_5 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((Znth j l3 0) > (Znth (j + 1 ) l3 0)) ”
-  &&  “ ((j + 1 ) < (numsSize_pre - i )) ”
-  &&  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  &&  “ ((j + 1 ) < (numsSize - i )) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (j = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (j = ((@Zlength Z) (l1))) ”
   &&  “ (0 <= j) ”
-  &&  “ ((j + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
+  &&  “ ((j + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  (((nums_pre + (j * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i nums_pre j 0 numsSize_pre l3 )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  (((nums + (j * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i nums j 0 numsSize l3 )
+  **  ((returnSize) # Int  |-> numsSize)
 .
 
 Definition sortArray_partial_solve_wit_6 :=
-forall (l: (@list Z)) (nums_pre: Z) (numsSize_pre: Z) (returnSize_pre: Z) (j: Z) (i: Z) (l1: (@list Z)) (key: Z) (l2: (@list Z)) (l4: (@list Z)) (l3: (@list Z)) (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize_pre - i ))) (PreH3 : (1 <= numsSize_pre)) (PreH4 : (numsSize_pre <= 50000)) (PreH5 : (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4)))) (PreH6 : (numsSize_pre = (Zlength (l)))) (PreH7 : (i = (Zlength (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize_pre)) (PreH10 : (i < (numsSize_pre - 1 ))) (PreH11 : (j = (Zlength (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize_pre - i ))) (PreH14 : ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) )),
-  (IntArray.full nums_pre numsSize_pre (replace_Znth (j) ((Znth (j + 1 ) l3 0)) (l3)) )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize ((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)) )
+  **  ((returnSize) # Int  |-> numsSize)
 |--
   “ ((Znth j l3 0) > (Znth (j + 1 ) l3 0)) ”
-  &&  “ ((j + 1 ) < (numsSize_pre - i )) ”
-  &&  “ (1 <= numsSize_pre) ”
-  &&  “ (numsSize_pre <= 50000) ”
-  &&  “ (l3 = (app ((app (l1) ((cons (key) (l2))))) (l4))) ”
-  &&  “ (numsSize_pre = (Zlength (l))) ”
-  &&  “ (i = (Zlength (l4))) ”
+  &&  “ ((j + 1 ) < (numsSize - i )) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4))) ”
+  &&  “ (numsSize = ((@Zlength Z) (l))) ”
+  &&  “ (i = ((@Zlength Z) (l4))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i < numsSize_pre) ”
-  &&  “ (i < (numsSize_pre - 1 )) ”
-  &&  “ (j = (Zlength (l1))) ”
+  &&  “ (i < numsSize) ”
+  &&  “ (i < (numsSize - 1 )) ”
+  &&  “ (j = ((@Zlength Z) (l1))) ”
   &&  “ (0 <= j) ”
-  &&  “ ((j + 1 ) <= (numsSize_pre - i )) ”
-  &&  “ ((numsSize_pre - i ) = (Zlength ((app (l1) ((cons (key) (l2))))))) ”
+  &&  “ ((j + 1 ) <= (numsSize - i )) ”
+  &&  “ ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))))) ”
   &&  “ (Permutation l l3 ) ”
   &&  “ (increasing l4 ) ”
-  &&  “ (prefix_suffix_sorted (app (l1) ((cons (key) (l2)))) l4 ) ”
-  &&  “ (prefix_suffix_sorted l1 (cons (key) ((@nil Z))) ) ”
-  &&  (((nums_pre + ((j + 1 ) * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i nums_pre (j + 1 ) 0 numsSize_pre (replace_Znth (j) ((Znth (j + 1 ) l3 0)) (l3)) )
-  **  ((returnSize_pre) # Int  |-> numsSize_pre)
+  &&  “ (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 ) ”
+  &&  “ (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) ) ”
+  &&  (((nums + ((j + 1 ) * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i nums (j + 1 ) 0 numsSize ((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)) )
+  **  ((returnSize) # Int  |-> numsSize)
 .
 
 Module Type VC_Correct.

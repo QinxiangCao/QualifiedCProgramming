@@ -4,6 +4,10 @@
 #include "verification_list.h"
 #include "int_array_def.h"
 
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib */
+/*@ Import Lean open KruskalUnionFind */
+/*@ Import Lean open SumLib */
+
 /*@ Extern Coq (G :: *) */
 /*@ Extern Coq (KruskalEnv : G -> Prop) */
 /*@ Extern Coq (Zrange : Z -> Z -> list Z) */

@@ -26,21 +26,21 @@ Lemma proof_of_enqueue_partial_solve_wit_2_pure : enqueue_partial_solve_wit_2_pu
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold enqueue_input, lit_wf_c in PreH11.
-  subst l_pre; entailer!; lia.
+  subst l; LLM_pre_process ltac:(lia || int_auto); lia.
 Qed.
 
 
 Lemma proof_of_solver_addclause_entail_wit_7_4 : solver_addclause_entail_wit_7_4.
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); ac_shape; ac_sign; ac_spatial.
-  msat_addclause_dedup_skip sortedf ac_input_addclause_spec tail_2 kept_2 q_2 k_2 endvar_pre.
+  msat_addclause_dedup_skip_current sortedf ac_input tail kept q k endvar.
 Qed.
 
 
 Lemma proof_of_solver_addclause_entail_wit_7_5 : solver_addclause_entail_wit_7_5.
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); ac_shape; ac_sign; ac_spatial.
-  msat_addclause_dedup_skip sortedf ac_input_addclause_spec tail_2 kept_2 q_2 k_2 endvar_pre.
+  msat_addclause_dedup_skip_current sortedf ac_input tail kept q k endvar.
 Qed.
 
 
@@ -55,10 +55,10 @@ Lemma proof_of_solver_addclause_return_wit_4_split_goal_spatial : solver_addclau
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); ac_shape; ac_sign; ac_spatial.
   rewrite ?Z.sub_0_r in *.
-  assert (Hin : In (Znth k (kept ++ tail) 0) ac_input_addclause_spec)
+  assert (Hin : In (Znth k (kept ++ tail) 0) ac_input)
     by (eapply all_from_Znth; ac_prem).
-  assert (Hent : entails_clause ac_F_addclause_spec
-      (lits_denote ac_input_addclause_spec)).
+  assert (Hent : entails_clause ac_F
+      (lits_denote ac_input)).
   { intros rho HF.
     eapply addclause_dedup_complement;
       [eassumption | exact Hin | ac_arith | rewrite ?Z.sub_0_r in *; congruence]. }
@@ -71,7 +71,14 @@ Qed.
 Lemma proof_of_solver_addclause_return_wit_4 : solver_addclause_return_wit_4.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_addclause_return_wit_4_split_goal_spatial.
+  Goal_apply (proof_of_solver_addclause_return_wit_4_split_goal_spatial
+    ac_F ac_A_arr ac_A_inst ac_M ac_n ac_input s begin endvar Mnew sortedf
+    asg lvlp wlg kept tail k q last i j retval retval_2
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+    PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49).
 Qed.
 
 
@@ -79,10 +86,10 @@ Lemma proof_of_solver_addclause_return_wit_5_split_goal_spatial : solver_addclau
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); ac_shape; ac_sign; ac_spatial.
   rewrite ?Z.sub_0_r in *.
-  assert (Hin : In (Znth k (kept ++ tail) 0) ac_input_addclause_spec)
+  assert (Hin : In (Znth k (kept ++ tail) 0) ac_input)
     by (eapply all_from_Znth; ac_prem).
-  assert (Hent : entails_clause ac_F_addclause_spec
-      (lits_denote ac_input_addclause_spec)).
+  assert (Hent : entails_clause ac_F
+      (lits_denote ac_input)).
   { intros rho HF.
     eapply addclause_dedup_complement;
       [eassumption | exact Hin | ac_arith | rewrite ?Z.sub_0_r in *; congruence]. }
@@ -95,7 +102,14 @@ Qed.
 Lemma proof_of_solver_addclause_return_wit_5 : solver_addclause_return_wit_5.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_addclause_return_wit_5_split_goal_spatial.
+  Goal_apply (proof_of_solver_addclause_return_wit_5_split_goal_spatial
+    ac_F ac_A_arr ac_A_inst ac_M ac_n ac_input s begin endvar Mnew sortedf
+    asg lvlp wlg kept tail k q last i j retval retval_2
+    PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+    PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49).
 Qed.
 
 
@@ -170,13 +184,28 @@ Qed.
 
 Lemma proof_of_solver_search_partial_solve_wit_50_pure : solver_search_partial_solve_wit_50_pure.
 Proof.
-  msat_search_cla_inc_nonneg H_msolver_inv n F A_arr A_inst Mrecord.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  exact (@msi_cla_inc_nonnegative n F A_arr A_inst Mrecord PreH3).
 Qed.
 
 
 Lemma proof_of_solver_search_partial_solve_wit_103_pure : solver_search_partial_solve_wit_103_pure.
 Proof.
-msat_search_decision_lit_var_entail.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof PreH5 as Hsel.
+  unfold solver_search_selection_state in Hsel.
+  destruct Hsel as
+      [_ [_ [_ [_ [_ [_ [_ [_ [_ [_ [[Hret Hretlt] [Hnth Hheap]]]]]]]]]]]].
+  replace (lit_var_c (lit_neg_c (retval + retval))) with retval.
+  - exact Hnth.
+  - rewrite lit_var_c_neg.
+    unfold lit_var_c.
+    replace (retval + retval) with (retval * 2) by lia.
+    symmetry.
+    apply Z_div_mult_full.
+    lia.
 Qed.
 
 
@@ -289,7 +318,7 @@ Qed.
 Lemma proof_of_solver_setnvars_which_implies_wit_6 : solver_setnvars_which_implies_wit_6.
 Proof.
 aggressive_pre_process.
-Goal_apply (proof_of_solver_setnvars_which_implies_wit_6_split_goal_spatial Mcur actc var PreH1 PreH2).
+pose proof (@proof_of_solver_setnvars_which_implies_wit_6_split_goal_spatial sn_F sn_M Mcur actc var PreH1 PreH2) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 
@@ -300,19 +329,21 @@ Abort.
 Lemma proof_of_solver_simplify_entail_wit_2_2 : solver_simplify_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  entailer!; rewrite PreH12; rewrite sel_vec_prob; cancel.
+  subst type. rewrite sel_vec_prob.
+  split_pure_spatial; [cancel|].
+  split_pures; dump_pre_spatial; first [assumption | reflexivity | lia].
 Qed.
 
 
 Lemma proof_of_solver_simplify_return_wit_1_split_goal_spatial : solver_simplify_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( solver_simplify_finish_transition smp_n_solver_simplify_spec smp_F_solver_simplify_spec
-      smp_A_arr_solver_simplify_spec Mdone
+  bind_fact ( solver_simplify_finish_transition smp_n smp_F
+      smp_A_arr Mdone
       (MiniSatTarget.uint64_sum_to_int (stats_clauses_literals (ms_stats Mdone))
         (stats_learnts_literals (ms_stats Mdone))) Mfinish ) as H_solver_simplify_finish_transition.
-  bind_fact ( ms_model M_solver_simplify_spec = nil -> ms_model Mdone = nil ) as H_model_empty.
-  bind_fact ( msat_fp32_positive_finite (ms_cla_decay M_solver_simplify_spec) ->
+  bind_fact ( ms_model M0 = nil -> ms_model Mdone = nil ) as H_model_empty.
+  bind_fact ( msat_fp32_positive_finite (ms_cla_decay M0) ->
     msat_fp32_positive_finite (ms_cla_decay Mdone) ) as H_decay_positive.
   unfold solver_simplify_post_at, solver_simplify_post_sat_at,
     solver_simplify_post_unsat_at.
@@ -322,8 +353,8 @@ Proof.
   Exists Mfinish.
   unfold solver_simplify_finish_transition in H_solver_simplify_finish_transition.
   destruct H_solver_simplify_finish_transition as [Hfinish [Hinv [Hlim [Hqhead [Hpending [Hseed [Hmodel Hdecay]]]]]]].
-  bind_fact (solver_simplify_reuse M_solver_simplify_spec Mdone) as Hreuse.
-  assert (Hreuse_finish : solver_simplify_reuse M_solver_simplify_spec Mfinish).
+  bind_fact (solver_simplify_reuse M0 Mdone) as Hreuse.
+  assert (Hreuse_finish : solver_simplify_reuse M0 Mfinish).
   { rewrite Hfinish. exact Hreuse. }
   assert (Hcap_finish : ms_cap Mfinish = ms_cap Mdone).
   { rewrite Hfinish. reflexivity. }
@@ -350,7 +381,10 @@ Qed.
 Lemma proof_of_solver_simplify_return_wit_1 : solver_simplify_return_wit_1.
 Proof.
   aggressive_pre_process.
-  Goal_apply proof_of_solver_simplify_return_wit_1_split_goal_spatial.
+  Goal_apply (proof_of_solver_simplify_return_wit_1_split_goal_spatial
+    smp_n smp_F smp_A_arr M0 levels_ptr smp_wl s propagation_result Mprop
+    Mdone Mfinish type PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+    PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16).
 Qed.
 
 
@@ -403,7 +437,7 @@ Lemma proof_of_solver_solve_entail_wit_4_3 : solver_solve_entail_wit_4_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Right.
-  msat_solve_lbool_cell_arm Mcur retval_5.
+  msat_solve_lbool_cell_arm Mcur retval_2.
 Qed.
 
 
@@ -417,19 +451,19 @@ Lemma proof_of_solver_solve_return_wit_1 : solver_solve_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold solver_sat_arm_at. Intros.
-  assert (Hsaved : ms_size Msat_2 = n_solver_solve_spec /\
-    model_saved n_solver_solve_spec F_solver_solve_spec A_arr_solver_solve_spec Msat_2)
+  assert (Hsaved : ms_size Msat = n /\
+    model_saved n F A_arr Msat)
     by tauto.
-  apply (proj1 (sat_arm_unfolded_iff n_solver_solve_spec F_solver_solve_spec
-    A_arr_solver_solve_spec Msat_2)) in Hsaved.
-  Exists Msat_2. msat_manual_entailer_with ltac:(tauto).
+  apply (proj1 (sat_arm_unfolded_iff n F
+    A_arr Msat)) in Hsaved.
+  Exists Msat. msat_manual_entailer_with ltac:(tauto).
 Qed.
 
 
 Lemma proof_of_solver_solve_safety_wit_4 : solver_solve_safety_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  msat_solve_close_assign_cell_not_int_min PreH27 raw k Mcur retval.
+  msat_solve_close_assign_cell_not_int_min PreH27 raw k Mcur retval_2.
 Qed.
 
 

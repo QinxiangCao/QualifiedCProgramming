@@ -249,3 +249,88 @@ Proof.
   revert l.
   induction m; intros l; destruct l; simpl; auto.
 Qed.
+
+
+Lemma uf_hoare_safe__abstract_specs :
+  forall (A : Type) (P : uf_state -> Prop) (c : program uf_state A)
+    (Q : A -> uf_state -> Prop) s,
+    Hoare P c Q -> P s -> safeExec (equiv s) c Q.
+Proof.
+  intros A P c Q s Hhoare HP.
+  exists s. split; [reflexivity |].
+  apply (proj2 (wp_Hoare_iff P Q c) Hhoare s HP).
+Qed.
+Lemma uf_return_post__abstract_specs :
+  forall (A : Type) (a : A) s (Q : A -> uf_state -> Prop),
+    safeExec (equiv s) (return a) Q -> Q a s.
+Proof.
+  intros A a s Q [s1 [Heq Hsafe]].
+  change (s = s1) in Heq. subst s1.
+  apply (proj1 (wp_ret a Q s)). exact Hsafe.
+Qed.
+Lemma bump_rank_bound__union_updates :
+  forall n ps rs x X,
+    0 <= x < n ->
+    safeExec (equiv (uf_state_of n ps rs)) (bump_rank x) X ->
+    Znth x rs 0 + 1 <= n.
+Proof.
+  intros n ps rs x X Hx H.
+  unfold bump_rank in H at 1; prog_nf in H.
+  apply safeExec_assertS_seq in H.
+  destruct H as [s [[Hsafe Heq] Hrest]].
+  cbv [equiv uf_state_equiv] in Heq.
+  subst s.
+  unfold rank_bump_safe in Hsafe.
+  rewrite uf_state_of_rank_read in Hsafe by exact Hx.
+  simpl in Hsafe. tauto.
+Qed.
+Lemma find_read_safe__find_steps : forall s x X, safeExec (eq s) (uf_find x) X -> safeExec (eq s) (uf_find_after_read x (uf_parent s x)) X.
+Proof.
+intros s x X H.
+apply (safeExec_proequiv _ _ _ _ (uf_find_unfold x)) in H.
+unfold uf_find_f, read_parent in H.
+prog_nf in H.
+unfold safeExec, safe in H.
+destruct H as [s0 [Heq H]]. subst s0.
+rewrite wp_bind, wp_assertS in H.
+cbn beta in H.
+destruct H as [Hv H].
+apply (proj1 (wp_bind _ _ _ s)) in H.
+pose proof (proj1 (wp_get' _ _ s) H (uf_parent s x) eq_refl) as Hget.
+clear H. rename Hget into H.
+apply (proj1 (wp_bind _ _ _ s)) in H.
+apply (proj1 (wp_bind _ _ _ s)) in H.
+apply (proj1 (wp_assertS _ _ s)) in H.
+destruct H as [Hp H].
+apply (proj1 (wp_ret _ _ s)) in H.
+exists s. split; [reflexivity|exact H].
+Qed.
+Lemma find_bind_valid__find_steps : forall (A:Type) s p (k:elem -> program uf_state A) X,
+ safeExec (eq s) (bind (uf_find p) k) X -> valid s p.
+Proof.
+intros A s p k X [s0 [Heq H]]. subst s0.
+unfold safe in H.
+apply (proj1 (wp_bind _ _ _ s)) in H.
+pose proof (proj2 (wp_progequiv _ _ _ (uf_find_unfold p) s) H) as Hbody.
+unfold uf_find_f, read_parent in Hbody.
+apply (proj1 (wp_bind _ _ _ s)) in Hbody.
+apply (proj1 (wp_bind _ _ _ s)) in Hbody.
+apply (proj1 (wp_bind _ _ _ s)) in Hbody.
+apply (proj1 (wp_assertS _ _ s)) in Hbody.
+exact (proj1 Hbody).
+Qed.
+Lemma find_write_safe__find_steps : forall s x r X, safeExec (eq s) (uf_find_after_rec x r) X ->
+ safeExec (eq (set_parent_state x r s)) (ret r) X.
+Proof.
+intros s x r X H.
+unfold uf_find_after_rec, write_parent in H.
+prog_nf in H.
+destruct H as [s0 [Heq H]]. subst s0.
+unfold safe in H.
+apply (proj1 (wp_bind _ _ _ s)) in H.
+apply (proj1 (wp_assertS _ _ s)) in H.
+destruct H as [Hv H].
+apply (proj1 (wp_bind _ _ _ s)) in H.
+pose proof (proj1 (wp_update' _ _ s) H _ eq_refl) as Hu.
+exists (set_parent_state x r s). split; [reflexivity|exact Hu].
+Qed.

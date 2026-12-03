@@ -8,213 +8,256 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.QCP_demos_LLM.generated.add_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
+open SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC CoqZ
+open scoped SimpleC SimpleC.SL.SAC CoqZ
 
-local instance add_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev charArray := naive_C_Rules.CharArray
-private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
-private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
-private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
-private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
-private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
-private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
-private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
-private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
-private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
-private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
-private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
-private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
-private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
-private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
-private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
-private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
-private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
-private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
-private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
-private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
-private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
-private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
-private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
-private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
-private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
-private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
-private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
-private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
-private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
-private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
-private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
-private noncomputable abbrev store_string := naive_C_Rules.store_string
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
+private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
+private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
+private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
+private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
+private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
+private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
+private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
+private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
+private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
+private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
+private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
+private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
+private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
+private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
+private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
+private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
+private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
+private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
+private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
+private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
+private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
+private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
+private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
+private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
+private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
+private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
+private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
+private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
+private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
+private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
+private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
+private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
+private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
+private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
+private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
+private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
+private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
+private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
+private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
+private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
+private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
+private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+
+private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
 
 noncomputable def add_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : ((0 : Int) <= x_pre)) (PreH2 : (x_pre <= 100)) (PreH3 : ((0 : Int) <= y_pre)) (PreH4 : (y_pre <= 100)) ,
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 100)) (PreH3 : ((0 : Int) <= y)) (PreH4 : (y <= 100)) ,
   ((( &( "z" ) )) # Int |->_)
-  ** ((( &( "x" ) )) # Int |-> (x_pre))
-  ** ((( &( "y" ) )) # Int |-> (y_pre))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "y" ) )) # Int |-> (y))
 |--
-  “ ((x_pre + y_pre) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (x_pre + y_pre)) ”
+  “ ((x + y) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (x + y)) ”
 
 noncomputable def add_return_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : ((0 : Int) <= x_pre)) (PreH2 : (x_pre <= 100)) (PreH3 : ((0 : Int) <= y_pre)) (PreH4 : (y_pre <= 100)) ,
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 100)) (PreH3 : ((0 : Int) <= y)) (PreH4 : (y <= 100)) ,
   TT && emp 
 |--
-  “ ((x_pre + y_pre) = (x_pre + y_pre)) ”
+  “ ((x + y) = (x + y)) ”
   &&  emp
 
 noncomputable def slow_add_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 100)) (PreH3 : ((0 : Int) <= y)) (PreH4 : (y <= 200)) (PreH5 : ((0 : Int) <= x_pre)) (PreH6 : (x_pre <= 100)) (PreH7 : ((0 : Int) <= y_pre)) (PreH8 : (y_pre <= 100)) (PreH9 : ((x + y) = (x_pre + y_pre))) ,
-  ((( &( "x" ) )) # Int |-> (x))
-  ** ((( &( "y" ) )) # Int |-> (y))
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : ((0 : Int) <= x_2)) (PreH2 : (x_2 <= 100)) (PreH3 : ((0 : Int) <= y_2)) (PreH4 : (y_2 <= 200)) (PreH5 : ((0 : Int) <= x)) (PreH6 : (x <= 100)) (PreH7 : ((0 : Int) <= y)) (PreH8 : (y <= 100)) (PreH9 : ((x_2 + y_2) = (x + y))) ,
+  ((( &( "x" ) )) # Int |-> (x_2))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def slow_add_safety_wit_2 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : (x > (0 : Int))) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100)) (PreH4 : ((0 : Int) <= y)) (PreH5 : (y <= 200)) (PreH6 : ((0 : Int) <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : ((0 : Int) <= y_pre)) (PreH9 : (y_pre <= 100)) (PreH10 : ((x + y) = (x_pre + y_pre))) ,
-  ((( &( "x" ) )) # Int |-> (x))
-  ** ((( &( "y" ) )) # Int |-> (y))
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_2 > (0 : Int))) (PreH2 : ((0 : Int) <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : ((0 : Int) <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 100)) (PreH8 : ((0 : Int) <= y)) (PreH9 : (y <= 100)) (PreH10 : ((x_2 + y_2) = (x + y))) ,
+  ((( &( "x" ) )) # Int |-> (x_2))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
 |--
-  “ ((x - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (x - 1)) ”
+  “ ((x_2 - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (x_2 - 1)) ”
 
 noncomputable def slow_add_safety_wit_3 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : (x > (0 : Int))) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100)) (PreH4 : ((0 : Int) <= y)) (PreH5 : (y <= 200)) (PreH6 : ((0 : Int) <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : ((0 : Int) <= y_pre)) (PreH9 : (y_pre <= 100)) (PreH10 : ((x + y) = (x_pre + y_pre))) ,
-  ((( &( "x" ) )) # Int |-> (x))
-  ** ((( &( "y" ) )) # Int |-> (y))
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_2 > (0 : Int))) (PreH2 : ((0 : Int) <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : ((0 : Int) <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 100)) (PreH8 : ((0 : Int) <= y)) (PreH9 : (y <= 100)) (PreH10 : ((x_2 + y_2) = (x + y))) ,
+  ((( &( "x" ) )) # Int |-> (x_2))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def slow_add_safety_wit_4 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : (x > (0 : Int))) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100)) (PreH4 : ((0 : Int) <= y)) (PreH5 : (y <= 200)) (PreH6 : ((0 : Int) <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : ((0 : Int) <= y_pre)) (PreH9 : (y_pre <= 100)) (PreH10 : ((x + y) = (x_pre + y_pre))) ,
-  ((( &( "x" ) )) # Int |-> ((x - 1)))
-  ** ((( &( "y" ) )) # Int |-> (y))
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_2 > (0 : Int))) (PreH2 : ((0 : Int) <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : ((0 : Int) <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 100)) (PreH8 : ((0 : Int) <= y)) (PreH9 : (y <= 100)) (PreH10 : ((x_2 + y_2) = (x + y))) ,
+  ((( &( "x" ) )) # Int |-> ((x_2 - 1)))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
 |--
-  “ ((y + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (y + 1)) ”
+  “ ((y_2 + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (y_2 + 1)) ”
 
 noncomputable def slow_add_safety_wit_5 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : (x > (0 : Int))) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100)) (PreH4 : ((0 : Int) <= y)) (PreH5 : (y <= 200)) (PreH6 : ((0 : Int) <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : ((0 : Int) <= y_pre)) (PreH9 : (y_pre <= 100)) (PreH10 : ((x + y) = (x_pre + y_pre))) ,
-  ((( &( "x" ) )) # Int |-> ((x - 1)))
-  ** ((( &( "y" ) )) # Int |-> (y))
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_2 > (0 : Int))) (PreH2 : ((0 : Int) <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : ((0 : Int) <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 100)) (PreH8 : ((0 : Int) <= y)) (PreH9 : (y <= 100)) (PreH10 : ((x_2 + y_2) = (x + y))) ,
+  ((( &( "x" ) )) # Int |-> ((x_2 - 1)))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def slow_add_entail_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (PreH1 : ((0 : Int) <= x_pre)) (PreH2 : (x_pre <= 100)) (PreH3 : ((0 : Int) <= y_pre)) (PreH4 : (y_pre <= 100)) ,
+  forall (x : Int) (y : Int) ,
+forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 100)) (PreH3 : ((0 : Int) <= y)) (PreH4 : (y <= 100)) ,
   TT && emp 
 |--
-  “ ((0 : Int) <= x_pre) ” &&
-  “ (x_pre <= 100) ” &&
-  “ ((0 : Int) <= y_pre) ” &&
-  “ (y_pre <= 200) ” &&
-  “ ((0 : Int) <= x_pre) ” &&
-  “ (x_pre <= 100) ” &&
-  “ ((0 : Int) <= y_pre) ” &&
-  “ (y_pre <= 100) ” &&
-  “ ((x_pre + y_pre) = (x_pre + y_pre)) ”
+  “ ((0 : Int) <= x) ” &&
+  “ (x <= 100) ” &&
+  “ ((0 : Int) <= y) ” &&
+  “ (y <= 200) ” &&
+  “ ((0 : Int) <= x) ” &&
+  “ (x <= 100) ” &&
+  “ ((0 : Int) <= y) ” &&
+  “ (y <= 100) ” &&
+  “ ((x + y) = (x + y)) ”
   &&  emp
 
 noncomputable def slow_add_entail_wit_2 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : (x > (0 : Int))) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100)) (PreH4 : ((0 : Int) <= y)) (PreH5 : (y <= 200)) (PreH6 : ((0 : Int) <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : ((0 : Int) <= y_pre)) (PreH9 : (y_pre <= 100)) (PreH10 : ((x + y) = (x_pre + y_pre))) ,
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_2 > (0 : Int))) (PreH2 : ((0 : Int) <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : ((0 : Int) <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 100)) (PreH8 : ((0 : Int) <= y)) (PreH9 : (y <= 100)) (PreH10 : ((x_2 + y_2) = (x + y))) ,
   TT && emp 
 |--
-  “ ((0 : Int) <= (x - 1)) ” &&
-  “ ((x - 1) <= 100) ” &&
-  “ ((0 : Int) <= (y + 1)) ” &&
-  “ ((y + 1) <= 200) ” &&
-  “ ((0 : Int) <= x_pre) ” &&
-  “ (x_pre <= 100) ” &&
-  “ ((0 : Int) <= y_pre) ” &&
-  “ (y_pre <= 100) ” &&
-  “ (((x - 1) + (y + 1)) = (x_pre + y_pre)) ”
+  “ ((0 : Int) <= (x_2 - 1)) ” &&
+  “ ((x_2 - 1) <= 100) ” &&
+  “ ((0 : Int) <= (y_2 + 1)) ” &&
+  “ ((y_2 + 1) <= 200) ” &&
+  “ ((0 : Int) <= x) ” &&
+  “ (x <= 100) ” &&
+  “ ((0 : Int) <= y) ” &&
+  “ (y <= 100) ” &&
+  “ (((x_2 - 1) + (y_2 + 1)) = (x + y)) ”
   &&  emp
 
 noncomputable def slow_add_return_wit_1 : Prop :=
-  forall (x_pre : Int) (y_pre : Int) (y : Int) (x : Int) (PreH1 : (x <= (0 : Int))) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100)) (PreH4 : ((0 : Int) <= y)) (PreH5 : (y <= 200)) (PreH6 : ((0 : Int) <= x_pre)) (PreH7 : (x_pre <= 100)) (PreH8 : ((0 : Int) <= y_pre)) (PreH9 : (y_pre <= 100)) (PreH10 : ((x + y) = (x_pre + y_pre))) ,
+  forall (x : Int) (y : Int) (x_2 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_2 <= (0 : Int))) (PreH2 : ((0 : Int) <= x_2)) (PreH3 : (x_2 <= 100)) (PreH4 : ((0 : Int) <= y_2)) (PreH5 : (y_2 <= 200)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 100)) (PreH8 : ((0 : Int) <= y)) (PreH9 : (y <= 100)) (PreH10 : ((x_2 + y_2) = (x + y))) ,
   TT && emp 
 |--
-  “ (y = (x_pre + y_pre)) ”
+  “ (y_2 = (x + y)) ”
   &&  emp
 
 noncomputable def add1_1_safety_wit_1 : Prop :=
-  forall (x_pre : Int) (PreH1 : (INT_MIN <= x_pre)) (PreH2 : (x_pre < INT_MAX)) ,
+  forall (x : Int) ,
+forall (PreH1 : (INT_MIN <= x)) (PreH2 : (x < INT_MAX)) ,
   ((( &( "y" ) )) # Int |->_)
-  ** ((( &( "x" ) )) # Int |-> (x_pre))
+  ** ((( &( "x" ) )) # Int |-> (x))
 |--
-  “ ((x_pre + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (x_pre + 1)) ”
+  “ ((x + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (x + 1)) ”
 
 noncomputable def add1_1_safety_wit_2 : Prop :=
-  forall (x_pre : Int) (PreH1 : (INT_MIN <= x_pre)) (PreH2 : (x_pre < INT_MAX)) ,
+  forall (x : Int) ,
+forall (PreH1 : (INT_MIN <= x)) (PreH2 : (x < INT_MAX)) ,
   ((( &( "y" ) )) # Int |->_)
-  ** ((( &( "x" ) )) # Int |-> (x_pre))
+  ** ((( &( "x" ) )) # Int |-> (x))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def add1_1_return_wit_1 : Prop :=
-  forall (x_pre : Int) (PreH1 : (INT_MIN <= x_pre)) (PreH2 : (x_pre < INT_MAX)) ,
+  forall (x : Int) ,
+forall (PreH1 : (INT_MIN <= x)) (PreH2 : (x < INT_MAX)) ,
   TT && emp 
 |--
-  “ ((x_pre + 1) = (x_pre + 1)) ”
+  “ ((x + 1) = (x + 1)) ”
   &&  emp
 
 noncomputable def add1_2_safety_wit_1 : Prop :=
-  forall (v : Int) (x_pre : Int) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
-  ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((x_pre) # Int |-> (v))
+  forall (v : Int) (x : Int) ,
+forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((x) # Int |-> (v))
 |--
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
 noncomputable def add1_2_return_wit_1 : Prop :=
-  forall (v : Int) (x_pre : Int) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
-  ((x_pre) # Int |-> ((v + 1)))
+  forall (v : Int) (x : Int) ,
+forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
+  ((x) # Int |-> ((v + 1)))
 |--
   EX x_v : Int,
   “ (x_v = (v + 1)) ”
-  &&  ((x_pre) # Int |-> (x_v))
+  &&  ((x) # Int |-> (x_v))
 
 noncomputable def add1_3_safety_wit_1 : Prop :=
-  forall (v : Int) (x_pre : Int) (x_v : Int) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
-  ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((x_pre) # Ptr |-> (x_v))
+  forall (v : Int) (x : Int) (x_v : Int) ,
+forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((x) # Ptr |-> (x_v))
   ** ((x_v) # Int |-> (v))
 |--
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
 noncomputable def add1_3_safety_wit_2 : Prop :=
-  forall (v : Int) (x_pre : Int) (x_v : Int) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
-  ((( &( "x" ) )) # Ptr |-> (x_pre))
-  ** ((x_pre) # Ptr |-> (x_v))
+  forall (v : Int) (x : Int) (x_v : Int) ,
+forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((x) # Ptr |-> (x_v))
   ** ((x_v) # Int |-> (v))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def add1_3_return_wit_1 : Prop :=
-  forall (v : Int) (x_pre : Int) (x_v_2 : Int) (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
-  ((x_pre) # Ptr |-> (x_v_2))
-  ** ((x_v_2) # Int |-> ((v + 1)))
+  forall (v : Int) (x : Int) (x_v : Int) ,
+forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
+  ((x) # Ptr |-> (x_v))
+  ** ((x_v) # Int |-> ((v + 1)))
 |--
-  EX x_v_v : Int, EX x_v : Int,
+  EX x_v_2 : Int, EX x_v_v : Int,
   “ (x_v_v = (v + 1)) ”
-  &&  ((x_pre) # Ptr |-> (x_v))
-  ** ((x_v) # Int |-> (x_v_v))
+  &&  ((x) # Ptr |-> (x_v_2))
+  ** ((x_v_2) # Int |-> (x_v_v))
 
 
 structure VC_Correct : Type where

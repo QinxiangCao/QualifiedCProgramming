@@ -570,9 +570,9 @@ Proof.
       rewrite H3 at 1.
       rewrite Zdiv_Zdiv ; try lia.
       replace (Base * Base ^ (i - 1)) with (Base ^ i).
-      lia.
-      replace i with (i - 1 + 1) at 1 by lia.
-      rewrite Z.pow_add_r ; try lia.
+      * lia.
+      * replace i with (i - 1 + 1) at 1 by lia.
+        rewrite Z.pow_add_r ; try lia.
 Qed.
 
 Lemma list_to_Z_cmp_same_length: forall l1 l2 i,
@@ -990,9 +990,9 @@ Proof.
   }
   assert (ret_val >=0).
   {
-      destruct (Z_lt_le_dec ret_val 0) as [Hneg | ?]; auto.
-      exfalso.
-      - assert (ret_val * UINT_MOD ^ an <= -1 * UINT_MOD ^ an).
+    destruct (Z_lt_le_dec ret_val 0) as [Hneg | Hnonneg].
+    - exfalso.
+      assert (ret_val * UINT_MOD ^ an <= -1 * UINT_MOD ^ an).
       {
           pose proof Z.mul_le_mono_nonneg_r ret_val (-1) (UINT_MOD ^ an).
           unfold UINT_MOD in H4 at 1.
@@ -1001,7 +1001,7 @@ Proof.
       }
       assert (val_r + ret_val * UINT_MOD ^ an < 0) by lia.
       lia.
-      -lia.
+    - lia.
   }
   lia.
 Qed.
@@ -1051,9 +1051,9 @@ Proof.
   }
   assert (ret_val >= 0).
   {
-      destruct (Z_lt_le_dec ret_val 0) as [Hneg | ?]; auto.
-      exfalso.
-      - assert (-ret_val * UINT_MOD ^ an >=   UINT_MOD ^ an).
+    destruct (Z_lt_le_dec ret_val 0) as [Hneg | Hnonneg].
+    - exfalso.
+      assert (-ret_val * UINT_MOD ^ an >= UINT_MOD ^ an).
       {
           pose proof Z.mul_le_mono_nonneg_r 1 (-ret_val) (UINT_MOD ^ an).
           unfold UINT_MOD in H6 at 1.
@@ -1064,7 +1064,7 @@ Proof.
       }
       assert (val_r - ret_val * UINT_MOD ^ an > UINT_MOD ^ an) by lia.
       lia.
-      -lia.
+    - lia.
   }
   lia.
 Qed.
@@ -1330,12 +1330,13 @@ Proof.
   sep_apply mpd_store_Z_to_undef_full.
   sep_apply UIntArray.undef_full_to_undef_seg.
   sep_apply (UIntArray.undef_seg_merge_to_undef_seg ptr 0 used high).
-  sep_apply (UIntArray.undef_seg_split_to_undef_seg ptr 0 split high).
-  sep_apply (UIntArray.undef_seg_to_undef_full ptr 0 split).
-  replace (ptr + 0 * sizeof(UINT)) with ptr by lia.
-  replace (split - 0) with split by lia.
-  entailer!.
-  all: lia.
+  - sep_apply (UIntArray.undef_seg_split_to_undef_seg ptr 0 split high).
+    + sep_apply (UIntArray.undef_seg_to_undef_full ptr 0 split).
+      replace (ptr + 0 * sizeof(UINT)) with ptr by lia.
+      replace (split - 0) with split by lia.
+      entailer!.
+    + lia.
+  - lia.
 Qed.
 
 Lemma is_compact_Z_positive_size : forall n size,
@@ -1380,15 +1381,19 @@ Proof.
   Intros ptr size cap.
   Exists ptr; Exists size; Exists cap.
   sep_apply (mpd_store_Z_compact_undef_tail_to_undef_split ptr (Zabs n) (Zabs size) 0 cap).
-  unfold mpd_store_Z_compact.
-  Exists (@nil Z).
-  unfold mpd_store_list.
-  rewrite UIntArray.undef_full_empty.
-  rewrite UIntArray.full_empty.
-  replace (Zabs 0) with 0 by lia.
-  entailer!.
-  all: try (simpl; lia).
-  all: try apply same_sign_refl.
+  - unfold mpd_store_Z_compact.
+    Exists (@nil Z).
+    unfold mpd_store_list.
+    rewrite UIntArray.undef_full_empty.
+    rewrite UIntArray.full_empty.
+    replace (Zabs 0) with 0 by lia.
+    entailer!.
+    + simpl; lia.
+    + apply same_sign_refl.
+  - lia.
+  - lia.
+  - lia.
+  - lia.
 Qed.
 
 Lemma mpd_store_Z_append_one_compact : forall ptr val size,
@@ -1404,17 +1409,17 @@ Proof.
   sep_apply (UIntArray.seg_single ptr (Zlength data) 1).
   sep_apply (UIntArray.seg_to_full ptr (Zlength data) (Zlength data + 1) (1 :: nil)).
   sep_apply (UIntArray.full_merge_to_full ptr (Zlength data) (Zlength data + 1) data (1 :: nil)).
-  rewrite Zlength_app.
-  simpl.
-  entailer!.
-  - rewrite list_to_Z_app.
-    + simpl; unfold UINT_MOD in *.
-      destruct (4294967296 ^ Zlength data); lia.
-    + unfold UINT_MOD; lia.
-  - rewrite last_last; lia.
-  - apply list_within_bound_concat.
-    + tauto.
-    + simpl; unfold UINT_MOD; lia.
+  - rewrite Zlength_app.
+    simpl.
+    entailer!.
+    + rewrite list_to_Z_app.
+      * simpl; unfold UINT_MOD in *.
+        destruct (4294967296 ^ Zlength data); lia.
+      * unfold UINT_MOD; lia.
+    + rewrite last_last; lia.
+    + apply list_within_bound_concat.
+      * tauto.
+      * simpl; unfold UINT_MOD; lia.
   - pose proof (Zlength_nonneg data); lia.
 Qed.
 

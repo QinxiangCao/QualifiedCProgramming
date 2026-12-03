@@ -48,6 +48,7 @@ Module naiver_C_Rules32 <: ConAssertion.CSL ConAssertion.STS_naive <: Separation
   Include MapLibSig Arch32 BigEndian.
   Include StringLibSig Arch32 BigEndian.
 
+  Export SimpleCtypeNotations.
 End naiver_C_Rules32.
 
 Module naiver_C_Rules64 <: ConAssertion.CSL ConAssertion.STS_naive <: SeparationLogicSig.
@@ -62,6 +63,7 @@ Module naiver_C_Rules64 <: ConAssertion.CSL ConAssertion.STS_naive <: Separation
   Include MapLibSig Arch64 BigEndian.
   Include StringLibSig Arch64 BigEndian.
 
+  Export SimpleCtypeNotations.
 End naiver_C_Rules64.
 
 Module naive_C_Rules32 <: SeparationLogicSig.

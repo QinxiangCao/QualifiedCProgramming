@@ -39,12 +39,12 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   unfold solver_entail_wit_2
   right
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hdiv : remainder mod p = 0 := (p090_rem_mod remainder p (by omega) (by omega)).symm.trans PreH1
   have hs := factor_machine_enter_prime m_pre p remainder pr_values_2 pe_values_2 PreH16 PreH2 hdiv
   have hp := hs.2.2
   change p ≤ 10000000 at hp
-  Exists remainder (0 : Int) pe_values_2 pr_values_2
+  Exists remainder
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first | exact hs | rfl | omega | simp only [sub_zero]
@@ -52,7 +52,7 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
 theorem proof_of_solver_entail_wit_3 : solver_entail_wit_3 := by
   unfold solver_entail_wit_3
   right
-  intro m_pre x_pre original_remainder_2 remainder exponent_2 pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder_2 remainder exponent_2 pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hrem := PreH15.1.2.2.2.2.2
   have hdiv : remainder mod p = 0 := (p090_rem_mod remainder p (by omega) (by omega)).symm.trans PreH1
   have hd := coq_div_factor remainder p hdiv
@@ -68,7 +68,7 @@ theorem proof_of_solver_entail_wit_3 : solver_entail_wit_3 := by
   · split_pures <;> dump_pre_spatial <;> first | exact hs | rfl | omega
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1 := by
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hb := PreH15.1.2.2.2.2.2
   apply factor_machine_finish_prime m_pre p original_remainder remainder exponent pr_values_2 pe_values_2 PreH15
   · rw [← p090_rem_mod remainder p (by omega) (by omega)]
@@ -76,45 +76,45 @@ theorem proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_spli
   · omega
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_2 : solver_entail_wit_4_1_split_goal_2 := by
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hrem := PreH15.1.2.2.2.2.2
   have horig := PreH15.1.1.1.2.2.2.1
   omega
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_3 : solver_entail_wit_4_1_split_goal_3 := by
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   exact PreH15.1.2.2.2.2.2.1
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_4 : solver_entail_wit_4_1_split_goal_4 := by
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   simpa only [Zlength_app,Zlength_cons,Zlength_nil,zero_add] using congrArg (fun z : Int => z+1) PreH12
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_5 : solver_entail_wit_4_1_split_goal_5 := by
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   simpa only [Zlength_app,Zlength_cons,Zlength_nil,zero_add] using congrArg (fun z : Int => z+1) PreH11
 
 theorem proof_of_solver_entail_wit_4_1_split_goal_6 : solver_entail_wit_4_1_split_goal_6 := by
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hl := strict_factor_prefix_length_lt_47 m_pre p original_remainder pr_values_2 pe_values_2 PreH15.1.1 PreH3
   omega
 
 theorem proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1 := by
   unfold solver_entail_wit_4_1
   right
-  intro m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_4_1_split_goal_1 m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-    | exact proof_of_solver_entail_wit_4_1_split_goal_2 m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-    | exact proof_of_solver_entail_wit_4_1_split_goal_3 m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-    | exact proof_of_solver_entail_wit_4_1_split_goal_4 m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-    | exact proof_of_solver_entail_wit_4_1_split_goal_5 m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-    | exact proof_of_solver_entail_wit_4_1_split_goal_6 m_pre x_pre original_remainder remainder exponent pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+    | exact proof_of_solver_entail_wit_4_1_split_goal_1 m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+    | exact proof_of_solver_entail_wit_4_1_split_goal_2 m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+    | exact proof_of_solver_entail_wit_4_1_split_goal_3 m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+    | exact proof_of_solver_entail_wit_4_1_split_goal_4 m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+    | exact proof_of_solver_entail_wit_4_1_split_goal_5 m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+    | exact proof_of_solver_entail_wit_4_1_split_goal_6 m_pre x_pre factor_count_2 original_remainder remainder exponent pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
 
 
 theorem proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1 := by
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   apply factor_machine_trial_skip m_pre p remainder pr_values_2 pe_values_2 PreH16 PreH2
   rw [← p090_rem_mod remainder p (by omega) (by omega)]
   exact PreH1
@@ -122,42 +122,42 @@ theorem proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_spli
 theorem proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2 := by
   unfold solver_entail_wit_4_2
   right
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_4_2_split_goal_1 m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+    | exact proof_of_solver_entail_wit_4_2_split_goal_1 m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
 
 
 theorem proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_goal_1 := by
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   obtain ⟨final_pr,final_pe,Hvalid,Hcases⟩ := strict_trial_finalize_after_square_exit m_pre p remainder pr_values_2 pe_values_2 PreH16.1 PreH4 PreH2
   rcases Hcases with ⟨hone,hpr,hpe⟩ | ⟨hgt,rfl,rfl⟩
   · omega
   · exact Hvalid
 
 theorem proof_of_solver_entail_wit_5_1_split_goal_2 : solver_entail_wit_5_1_split_goal_2 := by
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   simpa only [Zlength_app,Zlength_cons,Zlength_nil,zero_add] using congrArg (fun z : Int => z+1) PreH13
 
 theorem proof_of_solver_entail_wit_5_1_split_goal_3 : solver_entail_wit_5_1_split_goal_3 := by
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   simpa only [Zlength_app,Zlength_cons,Zlength_nil,zero_add] using congrArg (fun z : Int => z+1) PreH12
 
 theorem proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 := by
   unfold solver_entail_wit_5_1
   right
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_5_1_split_goal_1 m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-    | exact proof_of_solver_entail_wit_5_1_split_goal_2 m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
-    | exact proof_of_solver_entail_wit_5_1_split_goal_3 m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+    | exact proof_of_solver_entail_wit_5_1_split_goal_1 m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+    | exact proof_of_solver_entail_wit_5_1_split_goal_2 m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+    | exact proof_of_solver_entail_wit_5_1_split_goal_3 m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
 
 
 theorem proof_of_solver_entail_wit_5_2_split_goal_1 : solver_entail_wit_5_2_split_goal_1 := by
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   obtain ⟨final_pr,final_pe,Hvalid,Hcases⟩ := strict_trial_finalize_after_square_exit m_pre p remainder pr_values_2 pe_values_2 PreH16.1 PreH4 PreH2
   rcases Hcases with ⟨hone,rfl,rfl⟩ | ⟨hgt,hpr,hpe⟩
   · exact Hvalid
@@ -166,11 +166,11 @@ theorem proof_of_solver_entail_wit_5_2_split_goal_1 : solver_entail_wit_5_2_spli
 theorem proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 := by
   unfold solver_entail_wit_5_2
   right
-  intro m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  intro m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_solver_entail_wit_5_2_split_goal_1 m_pre x_pre remainder pe_values_2 pr_values_2 factor_count_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+    | exact proof_of_solver_entail_wit_5_2_split_goal_1 m_pre x_pre factor_count_2 remainder pr_values_2 pe_values_2 p PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
 
 
 theorem proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1 := by
@@ -243,8 +243,8 @@ theorem proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_go
 
 theorem proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial := by
   intro m_pre x_pre factor_count_2 accumulator_2 pr_values pe_values PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  sep_apply (naive_C_Rules.UInt64Array.seg_to_seg_shape (&("pr")) 0 factor_count_2 pr_values)
-  sep_apply (naive_C_Rules.UInt64Array.seg_to_seg_shape (&("pe")) 0 factor_count_2 pe_values)
+  sep_apply (({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array.seg_to_seg_shape (&("pr")) 0 factor_count_2 pr_values)
+  sep_apply (({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array.seg_to_seg_shape (&("pe")) 0 factor_count_2 pe_values)
   cancel
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by

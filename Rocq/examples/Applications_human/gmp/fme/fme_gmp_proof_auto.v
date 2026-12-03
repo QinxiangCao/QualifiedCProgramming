@@ -216,9 +216,6 @@ Proof. Admitted.
 Lemma proof_of_generate_new_constraint_list_partial_solve_wit_1 : generate_new_constraint_list_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_generate_new_constraint_list_partial_solve_wit_2_pure : generate_new_constraint_list_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_generate_new_constraint_list_partial_solve_wit_2 : generate_new_constraint_list_partial_solve_wit_2.
 Proof. Admitted.
 

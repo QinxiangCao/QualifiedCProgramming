@@ -1,5 +1,10 @@
 # Rocq 库
 
+本目录已同步到 QCP **2.2.0 正式版**。迁移说明见
+[V2.2.0 Proof Porting Guide](../Version_Log/V2-2-0.md)。从 2.2.0 开始，
+GitHub 不再提供 QCP binary；生成 VC 前请按[下载与校验说明](../docs/binaries.md)
+安装对应版本。编译已提交的 `.v` 文件仍使用下述 Coq/Dune 环境。
+
 使用 VS Code 时，请打开仓库根目录，以使用根目录的 `_CoqProject` 配置；不要单独打开 `Rocq/`。
 
 ## 一、支持的 Coq 版本
@@ -9,7 +14,7 @@
 的版本。
 
 在仓库层面，Rocq/Coq 与 Lean 是两个可选证明后端。安装两者前先阅读
-[`../README.md`](../README.md#proof-backend)。
+[`../README.md`](../README.md#getting-started)。
 
 ## 二、环境准备
 
@@ -23,7 +28,7 @@
 目前推荐使用 **dune** 构建，在仓库根目录运行：
 
 ```bash
-dune build -j4
+dune build -j4 Rocq/
 ```
 
 以下内容仅介绍保留的 **legacy Make** 用法。Make 命令也从仓库根目录执行，使用 `-C Rocq`

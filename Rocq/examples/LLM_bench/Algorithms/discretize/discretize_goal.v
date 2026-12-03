@@ -6,97 +6,97 @@ Local Open Scope sac.
 (*----- Function swap -----*)
 
 Definition swap_return_wit_1 :=
-forall (l: (@list Z)) (n: Z) (arr_pre: Z) (i_pre: Z) (j_pre: Z) (PreH1 : (0 <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : (0 <= j_pre)) (PreH4 : (j_pre < n)),
-  (IntArray.full arr_pre n (replace_Znth (j_pre) ((Znth i_pre l 0)) ((replace_Znth (i_pre) ((Znth j_pre l 0)) (l)))) )
+forall (n: Z) (l: (@list Z)) (arr: Z) (i: Z) (j: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (0 <= j)) (PreH4 : (j < n)),
+  (IntArray.full arr n ((@replace_Znth Z) (j) ((Znth i l 0)) (((@replace_Znth Z) (i) ((Znth j l 0)) (l)))) )
 |--
-  (IntArray.full arr_pre n (replace_Znth (j_pre) ((Znth (i_pre) (l) (0))) ((replace_Znth (i_pre) ((Znth (j_pre) (l) (0))) (l)))) )
+  (IntArray.full arr n ((@replace_Znth Z) (j) (((@Znth Z) (i) (l) (0))) (((@replace_Znth Z) (i) (((@Znth Z) (j) (l) (0))) (l)))) )
 .
 
 Definition swap_partial_solve_wit_1 :=
-forall (l: (@list Z)) (n: Z) (arr_pre: Z) (i_pre: Z) (j_pre: Z) (PreH1 : (0 <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : (0 <= j_pre)) (PreH4 : (j_pre < n)),
-  (IntArray.full arr_pre n l )
+forall (n: Z) (l: (@list Z)) (arr: Z) (i: Z) (j: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (0 <= j)) (PreH4 : (j < n)),
+  (IntArray.full arr n l )
 |--
-  “ (0 <= i_pre) ”
-  &&  “ (i_pre < n) ”
-  &&  “ (0 <= j_pre) ”
-  &&  “ (j_pre < n) ”
-  &&  (((arr_pre + (i_pre * sizeof(INT)))) # Int  |-> (Znth i_pre l 0))
-  **  (IntArray.missing_i arr_pre i_pre 0 n l )
+  “ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  (((arr + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
+  **  (IntArray.missing_i arr i 0 n l )
 .
 
 Definition swap_partial_solve_wit_2 :=
-forall (l: (@list Z)) (n: Z) (arr_pre: Z) (i_pre: Z) (j_pre: Z) (PreH1 : (0 <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : (0 <= j_pre)) (PreH4 : (j_pre < n)),
-  (IntArray.full arr_pre n l )
+forall (n: Z) (l: (@list Z)) (arr: Z) (i: Z) (j: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (0 <= j)) (PreH4 : (j < n)),
+  (IntArray.full arr n l )
 |--
-  “ (0 <= i_pre) ”
-  &&  “ (i_pre < n) ”
-  &&  “ (0 <= j_pre) ”
-  &&  “ (j_pre < n) ”
-  &&  (((arr_pre + (j_pre * sizeof(INT)))) # Int  |-> (Znth j_pre l 0))
-  **  (IntArray.missing_i arr_pre j_pre 0 n l )
+  “ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  (((arr + (j * sizeof(INT)))) # Int  |-> (Znth j l 0))
+  **  (IntArray.missing_i arr j 0 n l )
 .
 
 Definition swap_partial_solve_wit_3 :=
-forall (l: (@list Z)) (n: Z) (arr_pre: Z) (i_pre: Z) (j_pre: Z) (PreH1 : (0 <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : (0 <= j_pre)) (PreH4 : (j_pre < n)),
-  (IntArray.full arr_pre n l )
+forall (n: Z) (l: (@list Z)) (arr: Z) (i: Z) (j: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (0 <= j)) (PreH4 : (j < n)),
+  (IntArray.full arr n l )
 |--
-  “ (0 <= i_pre) ”
-  &&  “ (i_pre < n) ”
-  &&  “ (0 <= j_pre) ”
-  &&  “ (j_pre < n) ”
-  &&  (((arr_pre + (i_pre * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i arr_pre i_pre 0 n l )
+  “ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  (((arr + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i arr i 0 n l )
 .
 
 Definition swap_partial_solve_wit_4 :=
-forall (l: (@list Z)) (n: Z) (arr_pre: Z) (i_pre: Z) (j_pre: Z) (PreH1 : (0 <= i_pre)) (PreH2 : (i_pre < n)) (PreH3 : (0 <= j_pre)) (PreH4 : (j_pre < n)),
-  (IntArray.full arr_pre n (replace_Znth (i_pre) ((Znth j_pre l 0)) (l)) )
+forall (n: Z) (l: (@list Z)) (arr: Z) (i: Z) (j: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (0 <= j)) (PreH4 : (j < n)),
+  (IntArray.full arr n ((@replace_Znth Z) (i) ((Znth j l 0)) (l)) )
 |--
-  “ (0 <= i_pre) ”
-  &&  “ (i_pre < n) ”
-  &&  “ (0 <= j_pre) ”
-  &&  “ (j_pre < n) ”
-  &&  (((arr_pre + (j_pre * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i arr_pre j_pre 0 n (replace_Znth (i_pre) ((Znth j_pre l 0)) (l)) )
+  “ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  (((arr + (j * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i arr j 0 n ((@replace_Znth Z) (i) ((Znth j l 0)) (l)) )
 .
 
 (*----- Function partition -----*)
 
 Definition partition_safety_wit_1 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (PreH1 : (0 <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)),
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z)  (PreH1 : (0 <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)),
   ((( &( "i" ) )) # Int  |->_)
-  **  (IntArray.full arr_pre n_pre l )
-  **  ((( &( "pivot" ) )) # Int  |-> (Znth high_pre l 0))
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+  **  (IntArray.full arr n l )
+  **  ((( &( "pivot" ) )) # Int  |-> (Znth high l 0))
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
 |--
-  “ ((low_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (low_pre - 1 )) ”
+  “ ((low - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (low - 1 )) ”
 .
 
 Definition partition_safety_wit_2 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (PreH1 : (0 <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)),
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z)  (PreH1 : (0 <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)),
   ((( &( "i" ) )) # Int  |->_)
-  **  (IntArray.full arr_pre n_pre l )
-  **  ((( &( "pivot" ) )) # Int  |-> (Znth high_pre l 0))
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+  **  (IntArray.full arr n l )
+  **  ((( &( "pivot" ) )) # Int  |-> (Znth high l 0))
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition partition_safety_wit_3 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1 )
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -106,12 +106,12 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@
 .
 
 Definition partition_safety_wit_4 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre (replace_Znth (j) ((Znth ((i + 1 )) (l1) (0))) ((replace_Znth ((i + 1 )) ((Znth (j) (l1) (0))) (l1)))) )
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n ((@replace_Znth Z) (j) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (j) (l1) (0))) (l1)))) )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -121,12 +121,12 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@
 .
 
 Definition partition_safety_wit_5 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1 )
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -136,40 +136,40 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@
 .
 
 Definition partition_safety_wit_6 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full arr_pre n_pre l1 )
+  **  (IntArray.full arr n l1 )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition partition_safety_wit_7 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full arr_pre n_pre l1 )
+  **  (IntArray.full arr n l1 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition partition_safety_wit_8 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1) (0))) (l1)))) )
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
@@ -178,12 +178,12 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@
 .
 
 Definition partition_safety_wit_9 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1) (0))) (l1)))) )
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
 |--
@@ -193,322 +193,285 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@
 
 Definition partition_entail_wit_1 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (PreH1 : (0 <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l )
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z)  (PreH1 : (0 <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)),
+  (IntArray.full arr n l )
 |--
-  EX (l1: (@list Z)),
-  “ ((Znth high_pre l 0) = (Znth (high_pre) (l) (0))) ”
-  &&  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ ((low_pre - 1 ) <= (low_pre - 1 )) ”
-  &&  “ ((low_pre - 1 ) < low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (partition_scan_inv l l1 low_pre high_pre (Znth high_pre l 0) (low_pre - 1 ) low_pre ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  EX (l1: (@list Z)) ,
+  “ ((Znth high l 0) = ((@Znth Z) (high) (l) (0))) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ ((low - 1 ) <= (low - 1 )) ”
+  &&  “ ((low - 1 ) < low) ”
+  &&  “ (low <= high) ”
+  &&  “ (partition_scan_inv l l1 low high (Znth high l 0) (low - 1 ) low ) ”
+  &&  (IntArray.full arr n l1 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (PreH1 : (0 <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)),
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z)  (PreH1 : (0 <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)),
   TT && emp 
 |--
-  “ (partition_scan_inv l l low_pre high_pre (Znth high_pre l 0) (low_pre - 1 ) low_pre ) ”
+  “ (partition_scan_inv l l low high (Znth high l 0) (low - 1 ) low ) ”
   &&  emp
 ).
 
 Definition partition_entail_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (PreH1 : (0 <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)),
-  (partition_scan_inv l l low_pre high_pre (Znth high_pre l 0) (low_pre - 1 ) low_pre )
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z)  (PreH1 : (0 <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)),
+  (partition_scan_inv l l low high (Znth high l 0) (low - 1 ) low )
 .
 
 Definition partition_entail_wit_2_1 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1_2 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre (replace_Znth (j) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (j) (l1_2) (0))) (l1_2)))) )
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n ((@replace_Znth Z) (j) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (j) (l1) (0))) (l1)))) )
 |--
-  EX (l1: (@list Z)),
-  “ (pivot = (Znth (high_pre) (l) (0))) ”
-  &&  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ ((low_pre - 1 ) <= (i + 1 )) ”
+  EX (l1_2: (@list Z)) ,
+  “ (pivot = ((@Znth Z) (high) (l) (0))) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ ((low - 1 ) <= (i + 1 )) ”
   &&  “ ((i + 1 ) < (j + 1 )) ”
-  &&  “ ((j + 1 ) <= high_pre) ”
-  &&  “ (partition_scan_inv l l1 low_pre high_pre pivot (i + 1 ) (j + 1 ) ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ ((j + 1 ) <= high) ”
+  &&  “ (partition_scan_inv l l1_2 low high pivot (i + 1 ) (j + 1 ) ) ”
+  &&  (IntArray.full arr n l1_2 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1_2 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
   TT && emp 
 |--
-  “ (partition_scan_inv l (replace_Znth (j) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (j) (l1_2) (0))) (l1_2)))) low_pre high_pre pivot (i + 1 ) (j + 1 ) ) ”
+  “ (partition_scan_inv l ((@replace_Znth Z) (j) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (j) (l1) (0))) (l1)))) low high pivot (i + 1 ) (j + 1 ) ) ”
   &&  emp
 ).
 
 Definition partition_entail_wit_2_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1_2 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (partition_scan_inv l (replace_Znth (j) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (j) (l1_2) (0))) (l1_2)))) low_pre high_pre pivot (i + 1 ) (j + 1 ) )
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (partition_scan_inv l ((@replace_Znth Z) (j) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (j) (l1) (0))) (l1)))) low high pivot (i + 1 ) (j + 1 ) )
 .
 
 Definition partition_entail_wit_2_2 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1_2 0) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1_2 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
 |--
-  EX (l1: (@list Z)),
-  “ (pivot = (Znth (high_pre) (l) (0))) ”
-  &&  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ ((low_pre - 1 ) <= i) ”
+  EX (l1_2: (@list Z)) ,
+  “ (pivot = ((@Znth Z) (high) (l) (0))) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ ((low - 1 ) <= i) ”
   &&  “ (i < (j + 1 )) ”
-  &&  “ ((j + 1 ) <= high_pre) ”
-  &&  “ (partition_scan_inv l l1 low_pre high_pre pivot i (j + 1 ) ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ ((j + 1 ) <= high) ”
+  &&  “ (partition_scan_inv l l1_2 low high pivot i (j + 1 ) ) ”
+  &&  (IntArray.full arr n l1_2 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1_2 0) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
   TT && emp 
 |--
-  “ (partition_scan_inv l l1_2 low_pre high_pre pivot i (j + 1 ) ) ”
+  “ (partition_scan_inv l l1 low high pivot i (j + 1 ) ) ”
   &&  emp
 ).
 
 Definition partition_entail_wit_2_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1_2 0) > pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (partition_scan_inv l l1_2 low_pre high_pre pivot i (j + 1 ) )
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (partition_scan_inv l l1 low high pivot i (j + 1 ) )
 .
 
 Definition partition_return_wit_1 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) )
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) )
 |--
-  EX (l1: (@list Z)),
-  “ (low_pre <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= high_pre) ”
-  &&  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 low_pre high_pre ) ”
-  &&  “ (partitioned_at l1 low_pre high_pre (i + 1 ) ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  EX (l1_2: (@list Z)) ,
+  “ (low <= (i + 1 )) ”
+  &&  “ ((i + 1 ) <= high) ”
+  &&  “ (permutation l l1_2 ) ”
+  &&  “ (same_outside_range l l1_2 low high ) ”
+  &&  “ (partitioned_at l1_2 low high (i + 1 ) ) ”
+  &&  (IntArray.full arr n l1_2 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
   TT && emp 
 |--
-  “ (partitioned_at (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) low_pre high_pre (i + 1 ) ) ”
-  &&  “ (same_outside_range l (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) low_pre high_pre ) ”
-  &&  “ (permutation l (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) ) ”
+  “ (partitioned_at ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) low high (i + 1 ) ) ”
+  &&  “ (same_outside_range l ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) low high ) ”
+  &&  “ (permutation l ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) ) ”
   &&  emp
 ).
 
 Definition partition_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (partitioned_at (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) low_pre high_pre (i + 1 ) )
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (partitioned_at ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) low high (i + 1 ) )
 .
 
 Definition partition_return_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (same_outside_range l (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) low_pre high_pre )
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (same_outside_range l ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) low high )
 .
 
 Definition partition_return_wit_1_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1_2: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1_2 low_pre high_pre pivot i j )),
-  (permutation l (replace_Znth (high_pre) ((Znth ((i + 1 )) (l1_2) (0))) ((replace_Znth ((i + 1 )) ((Znth (high_pre) (l1_2) (0))) (l1_2)))) )
+forall (l: (@list Z)) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (permutation l ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) )
 .
 
 Definition partition_partial_solve_wit_1 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (PreH1 : (0 <= low_pre)) (PreH2 : (low_pre <= high_pre)) (PreH3 : (high_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l )
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z)  (PreH1 : (0 <= low)) (PreH2 : (low <= high)) (PreH3 : (high < n)),
+  (IntArray.full arr n l )
 |--
-  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  (((arr_pre + (high_pre * sizeof(INT)))) # Int  |-> (Znth high_pre l 0))
-  **  (IntArray.missing_i arr_pre high_pre 0 n_pre l )
+  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  (((arr + (high * sizeof(INT)))) # Int  |-> (Znth high l 0))
+  **  (IntArray.missing_i arr high 0 n l )
 .
 
 Definition partition_partial_solve_wit_2 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j < high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j < high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
 |--
-  “ (j < high_pre) ”
-  &&  “ (pivot = (Znth (high_pre) (l) (0))) ”
-  &&  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ ((low_pre - 1 ) <= i) ”
+  “ (j < high) ”
+  &&  “ (pivot = ((@Znth Z) (high) (l) (0))) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ ((low - 1 ) <= i) ”
   &&  “ (i < j) ”
-  &&  “ (j <= high_pre) ”
-  &&  “ (partition_scan_inv l l1 low_pre high_pre pivot i j ) ”
-  &&  (((arr_pre + (j * sizeof(INT)))) # Int  |-> (Znth j l1 0))
-  **  (IntArray.missing_i arr_pre j 0 n_pre l1 )
+  &&  “ (j <= high) ”
+  &&  “ (partition_scan_inv l l1 low high pivot i j ) ”
+  &&  (((arr + (j * sizeof(INT)))) # Int  |-> (Znth j l1 0))
+  **  (IntArray.missing_i arr j 0 n l1 )
 .
 
-Definition partition_partial_solve_wit_3_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1 )
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
-  **  ((( &( "j" ) )) # Int  |-> j)
+Definition partition_partial_solve_wit_3 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < n_pre) ”
+  &&  “ ((i + 1 ) < n) ”
   &&  “ (0 <= j) ”
-  &&  “ (j < n_pre) ”
-.
-
-Definition partition_partial_solve_wit_3_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high_pre)) (PreH3 : (pivot = (Znth (high_pre) (l) (0)))) (PreH4 : (0 <= low_pre)) (PreH5 : (low_pre <= high_pre)) (PreH6 : (high_pre < n_pre)) (PreH7 : ((low_pre - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high_pre)) (PreH10 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1 )
-|--
-  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (0 <= j) ”
-  &&  “ (j < n_pre) ”
+  &&  “ (j < n) ”
   &&  “ ((Znth j l1 0) <= pivot) ”
-  &&  “ (j < high_pre) ”
-  &&  “ (pivot = (Znth (high_pre) (l) (0))) ”
-  &&  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ ((low_pre - 1 ) <= i) ”
+  &&  “ (j < high) ”
+  &&  “ (pivot = ((@Znth Z) (high) (l) (0))) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ ((low - 1 ) <= i) ”
   &&  “ (i < j) ”
-  &&  “ (j <= high_pre) ”
-  &&  “ (partition_scan_inv l l1 low_pre high_pre pivot i j ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ (j <= high) ”
+  &&  “ (partition_scan_inv l l1 low high pivot i j ) ”
+  &&  (IntArray.full arr n l1 )
 .
 
-Definition partition_partial_solve_wit_3 := partition_partial_solve_wit_3_pure -> partition_partial_solve_wit_3_aux.
-
-Definition partition_partial_solve_wit_4_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "low" ) )) # Int  |-> low_pre)
-  **  ((( &( "high" ) )) # Int  |-> high_pre)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full arr_pre n_pre l1 )
+Definition partition_partial_solve_wit_4 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
 |--
   “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (0 <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-.
-
-Definition partition_partial_solve_wit_4_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (low_pre: Z) (high_pre: Z) (l1: (@list Z)) (j: Z) (i: Z) (pivot: Z) (PreH1 : (j >= high_pre)) (PreH2 : (pivot = (Znth (high_pre) (l) (0)))) (PreH3 : (0 <= low_pre)) (PreH4 : (low_pre <= high_pre)) (PreH5 : (high_pre < n_pre)) (PreH6 : ((low_pre - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high_pre)) (PreH9 : (partition_scan_inv l l1 low_pre high_pre pivot i j )),
-  (IntArray.full arr_pre n_pre l1 )
-|--
-  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) < n_pre) ”
-  &&  “ (0 <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ (j >= high_pre) ”
-  &&  “ (pivot = (Znth (high_pre) (l) (0))) ”
-  &&  “ (0 <= low_pre) ”
-  &&  “ (low_pre <= high_pre) ”
-  &&  “ (high_pre < n_pre) ”
-  &&  “ ((low_pre - 1 ) <= i) ”
+  &&  “ ((i + 1 ) < n) ”
+  &&  “ (0 <= high) ”
+  &&  “ (high < n) ”
+  &&  “ (j >= high) ”
+  &&  “ (pivot = ((@Znth Z) (high) (l) (0))) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ ((low - 1 ) <= i) ”
   &&  “ (i < j) ”
-  &&  “ (j <= high_pre) ”
-  &&  “ (partition_scan_inv l l1 low_pre high_pre pivot i j ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ (j <= high) ”
+  &&  “ (partition_scan_inv l l1 low high pivot i j ) ”
+  &&  (IntArray.full arr n l1 )
 .
-
-Definition partition_partial_solve_wit_4 := partition_partial_solve_wit_4_pure -> partition_partial_solve_wit_4_aux.
 
 (*----- Function quicksort_range -----*)
 
 Definition quicksort_range_safety_wit_1 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left_pre right_pre )) (PreH6 : (partitioned_at l1 left_pre right_pre retval )) (PreH7 : (left_pre < right_pre)) (PreH8 : (0 <= n_pre)) (PreH9 : (0 <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left right )) (PreH6 : (partitioned_at l1 left right retval )) (PreH7 : (left < right)) (PreH8 : (0 <= n)) (PreH9 : (0 <= left)) (PreH10 : ((-1) <= right)) (PreH11 : (right < n)),
+  (IntArray.full arr n l1 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ ((retval - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (retval - 1 )) ”
 .
 
 Definition quicksort_range_safety_wit_2 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left_pre right_pre )) (PreH6 : (partitioned_at l1 left_pre right_pre retval )) (PreH7 : (left_pre < right_pre)) (PreH8 : (0 <= n_pre)) (PreH9 : (0 <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left right )) (PreH6 : (partitioned_at l1 left right retval )) (PreH7 : (left < right)) (PreH8 : (0 <= n)) (PreH9 : (0 <= left)) (PreH10 : ((-1) <= right)) (PreH11 : (right < n)),
+  (IntArray.full arr n l1 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition quicksort_range_safety_wit_3 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval >= right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left_pre right_pre )) (PreH7 : (partitioned_at l1 left_pre right_pre retval )) (PreH8 : (left_pre < right_pre)) (PreH9 : (0 <= n_pre)) (PreH10 : (0 <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval >= right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left right )) (PreH7 : (partitioned_at l1 left right retval )) (PreH8 : (left < right)) (PreH9 : (0 <= n)) (PreH10 : (0 <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)),
+  (IntArray.full arr n l1 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ False ”
 .
 
 Definition quicksort_range_safety_wit_4 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (l1_2: (@list Z)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left_pre right_pre )) (PreH10 : (partitioned_at l1 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_2 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval < right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (IntArray.full arr n l1_2 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ ((retval + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (retval + 1 )) ”
 .
 
 Definition quicksort_range_safety_wit_5 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (l1_2: (@list Z)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left_pre right_pre )) (PreH10 : (partitioned_at l1 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_2 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval < right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (IntArray.full arr n l1_2 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition quicksort_range_safety_wit_6 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left_pre right_pre )) (PreH7 : (partitioned_at l1 left_pre right_pre retval )) (PreH8 : (left_pre < right_pre)) (PreH9 : (0 <= n_pre)) (PreH10 : (0 <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left right )) (PreH7 : (partitioned_at l1 left right retval )) (PreH8 : (left < right)) (PreH9 : (0 <= n)) (PreH10 : (0 <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)),
+  (IntArray.full arr n l1 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ ((retval + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (retval + 1 )) ”
 .
 
 Definition quicksort_range_safety_wit_7 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left_pre right_pre )) (PreH7 : (partitioned_at l1 left_pre right_pre retval )) (PreH8 : (left_pre < right_pre)) (PreH9 : (0 <= n_pre)) (PreH10 : (0 <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left right )) (PreH7 : (partitioned_at l1 left right retval )) (PreH8 : (left < right)) (PreH9 : (0 <= n)) (PreH10 : (0 <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)),
+  (IntArray.full arr n l1 )
   **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -516,328 +479,261 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: 
 
 Definition quicksort_range_return_wit_1 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (l1_4: (@list Z)) (PreH1 : (permutation l1_3 l1_4 )) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_4 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3 )) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH7 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2 )) (PreH12 : (same_outside_range l l1_2 left_pre right_pre )) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH14 : (left_pre < right_pre)) (PreH15 : (0 <= n_pre)) (PreH16 : (0 <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_4 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z)) (l1_3: (@list Z))  (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2 )) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH7 : (sorted_range l1_2 left (retval - 1 ) )) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1 )) (PreH12 : (same_outside_range l l1 left right )) (PreH13 : (partitioned_at l1 left right retval )) (PreH14 : (left < right)) (PreH15 : (0 <= n)) (PreH16 : (0 <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)),
+  (IntArray.full arr n l1_3 )
 |--
-  EX (l1: (@list Z)),
-  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (sorted_range l1 left_pre right_pre ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  EX (l1_4: (@list Z)) ,
+  “ (permutation l l1_4 ) ”
+  &&  “ (same_outside_range l l1_4 left right ) ”
+  &&  “ (sorted_range l1_4 left right ) ”
+  &&  (IntArray.full arr n l1_4 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (l1_4: (@list Z)) (PreH1 : (permutation l1_3 l1_4 )) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_4 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3 )) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH7 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2 )) (PreH12 : (same_outside_range l l1_2 left_pre right_pre )) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH14 : (left_pre < right_pre)) (PreH15 : (0 <= n_pre)) (PreH16 : (0 <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)),
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z)) (l1_3: (@list Z))  (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2 )) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH7 : (sorted_range l1_2 left (retval - 1 ) )) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1 )) (PreH12 : (same_outside_range l l1 left right )) (PreH13 : (partitioned_at l1 left right retval )) (PreH14 : (left < right)) (PreH15 : (0 <= n)) (PreH16 : (0 <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)),
   TT && emp 
 |--
-  “ (sorted_range l1_4 left_pre right_pre ) ”
-  &&  “ (same_outside_range l l1_4 left_pre right_pre ) ”
-  &&  “ (permutation l l1_4 ) ”
+  “ (sorted_range l1_3 left right ) ”
+  &&  “ (same_outside_range l l1_3 left right ) ”
+  &&  “ (permutation l l1_3 ) ”
   &&  emp
 ).
 
 Definition quicksort_range_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (l1_4: (@list Z)) (PreH1 : (permutation l1_3 l1_4 )) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_4 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3 )) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH7 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2 )) (PreH12 : (same_outside_range l l1_2 left_pre right_pre )) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH14 : (left_pre < right_pre)) (PreH15 : (0 <= n_pre)) (PreH16 : (0 <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)),
-  (sorted_range l1_4 left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z)) (l1_3: (@list Z))  (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2 )) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH7 : (sorted_range l1_2 left (retval - 1 ) )) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1 )) (PreH12 : (same_outside_range l l1 left right )) (PreH13 : (partitioned_at l1 left right retval )) (PreH14 : (left < right)) (PreH15 : (0 <= n)) (PreH16 : (0 <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)),
+  (sorted_range l1_3 left right )
 .
 
 Definition quicksort_range_return_wit_1_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (l1_4: (@list Z)) (PreH1 : (permutation l1_3 l1_4 )) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_4 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3 )) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH7 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2 )) (PreH12 : (same_outside_range l l1_2 left_pre right_pre )) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH14 : (left_pre < right_pre)) (PreH15 : (0 <= n_pre)) (PreH16 : (0 <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)),
-  (same_outside_range l l1_4 left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z)) (l1_3: (@list Z))  (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2 )) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH7 : (sorted_range l1_2 left (retval - 1 ) )) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1 )) (PreH12 : (same_outside_range l l1 left right )) (PreH13 : (partitioned_at l1 left right retval )) (PreH14 : (left < right)) (PreH15 : (0 <= n)) (PreH16 : (0 <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)),
+  (same_outside_range l l1_3 left right )
 .
 
 Definition quicksort_range_return_wit_1_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (l1_4: (@list Z)) (PreH1 : (permutation l1_3 l1_4 )) (PreH2 : (same_outside_range l1_3 l1_4 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_4 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (permutation l1_2 l1_3 )) (PreH6 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH7 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH8 : (retval > left_pre)) (PreH9 : (left_pre <= retval)) (PreH10 : (retval <= right_pre)) (PreH11 : (permutation l l1_2 )) (PreH12 : (same_outside_range l l1_2 left_pre right_pre )) (PreH13 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH14 : (left_pre < right_pre)) (PreH15 : (0 <= n_pre)) (PreH16 : (0 <= left_pre)) (PreH17 : ((-1) <= right_pre)) (PreH18 : (right_pre < n_pre)),
-  (permutation l l1_4 )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z)) (l1_3: (@list Z))  (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (permutation l1 l1_2 )) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH7 : (sorted_range l1_2 left (retval - 1 ) )) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (permutation l l1 )) (PreH12 : (same_outside_range l l1 left right )) (PreH13 : (partitioned_at l1 left right retval )) (PreH14 : (left < right)) (PreH15 : (0 <= n)) (PreH16 : (0 <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < n)),
+  (permutation l l1_3 )
 .
 
 Definition quicksort_range_return_wit_2 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_3 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (permutation l1 l1_2 )) (PreH2 : (same_outside_range l1 l1_2 (retval + 1 ) right )) (PreH3 : (sorted_range l1_2 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (IntArray.full arr n l1_2 )
 |--
-  EX (l1: (@list Z)),
-  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (sorted_range l1 left_pre right_pre ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  EX (l1_3: (@list Z)) ,
+  “ (permutation l l1_3 ) ”
+  &&  “ (same_outside_range l l1_3 left right ) ”
+  &&  “ (sorted_range l1_3 left right ) ”
+  &&  (IntArray.full arr n l1_3 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (permutation l1 l1_2 )) (PreH2 : (same_outside_range l1 l1_2 (retval + 1 ) right )) (PreH3 : (sorted_range l1_2 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
   TT && emp 
 |--
-  “ (sorted_range l1_3 left_pre right_pre ) ”
-  &&  “ (same_outside_range l l1_3 left_pre right_pre ) ”
-  &&  “ (permutation l l1_3 ) ”
+  “ (sorted_range l1_2 left right ) ”
+  &&  “ (same_outside_range l l1_2 left right ) ”
+  &&  “ (permutation l l1_2 ) ”
   &&  emp
 ).
 
 Definition quicksort_range_return_wit_2_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (sorted_range l1_3 left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (permutation l1 l1_2 )) (PreH2 : (same_outside_range l1 l1_2 (retval + 1 ) right )) (PreH3 : (sorted_range l1_2 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (sorted_range l1_2 left right )
 .
 
 Definition quicksort_range_return_wit_2_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (same_outside_range l l1_3 left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (permutation l1 l1_2 )) (PreH2 : (same_outside_range l1 l1_2 (retval + 1 ) right )) (PreH3 : (sorted_range l1_2 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (same_outside_range l l1_2 left right )
 .
 
 Definition quicksort_range_return_wit_2_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (permutation l1_2 l1_3 )) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1 ) right_pre )) (PreH3 : (sorted_range l1_3 (retval + 1 ) right_pre )) (PreH4 : (retval < right_pre)) (PreH5 : (retval <= left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (permutation l l1_3 )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (permutation l1 l1_2 )) (PreH2 : (same_outside_range l1 l1_2 (retval + 1 ) right )) (PreH3 : (sorted_range l1_2 (retval + 1 ) right )) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (permutation l l1_2 )
 .
 
 Definition quicksort_range_return_wit_3 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3 )) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_3 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (IntArray.full arr n l1_2 )
 |--
-  EX (l1: (@list Z)),
-  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (sorted_range l1 left_pre right_pre ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  EX (l1_3: (@list Z)) ,
+  “ (permutation l l1_3 ) ”
+  &&  “ (same_outside_range l l1_3 left right ) ”
+  &&  “ (sorted_range l1_3 left right ) ”
+  &&  (IntArray.full arr n l1_3 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3 )) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
   TT && emp 
 |--
-  “ (sorted_range l1_3 left_pre right_pre ) ”
-  &&  “ (same_outside_range l l1_3 left_pre right_pre ) ”
-  &&  “ (permutation l l1_3 ) ”
+  “ (sorted_range l1_2 left right ) ”
+  &&  “ (same_outside_range l l1_2 left right ) ”
+  &&  “ (permutation l l1_2 ) ”
   &&  emp
 ).
 
 Definition quicksort_range_return_wit_3_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3 )) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (sorted_range l1_3 left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (sorted_range l1_2 left right )
 .
 
 Definition quicksort_range_return_wit_3_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3 )) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (same_outside_range l l1_3 left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (same_outside_range l l1_2 left right )
 .
 
 Definition quicksort_range_return_wit_3_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1_2: (@list Z)) (retval: Z) (l1_3: (@list Z)) (PreH1 : (retval >= right_pre)) (PreH2 : (permutation l1_2 l1_3 )) (PreH3 : (same_outside_range l1_2 l1_3 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_3 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1_2 )) (PreH9 : (same_outside_range l l1_2 left_pre right_pre )) (PreH10 : (partitioned_at l1_2 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (permutation l l1_3 )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval >= right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (permutation l l1_2 )
 .
 
 Definition quicksort_range_return_wit_4 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre >= right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l )
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z)  (PreH1 : (left >= right)) (PreH2 : (0 <= n)) (PreH3 : (0 <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)),
+  (IntArray.full arr n l )
 |--
-  EX (l1: (@list Z)),
+  EX (l1: (@list Z)) ,
   “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (sorted_range l1 left_pre right_pre ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ (same_outside_range l l1 left right ) ”
+  &&  “ (sorted_range l1 left right ) ”
+  &&  (IntArray.full arr n l1 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre >= right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z)  (PreH1 : (left >= right)) (PreH2 : (0 <= n)) (PreH3 : (0 <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)),
   TT && emp 
 |--
-  “ (sorted_range l left_pre right_pre ) ”
-  &&  “ (same_outside_range l l left_pre right_pre ) ”
+  “ (sorted_range l left right ) ”
+  &&  “ (same_outside_range l l left right ) ”
   &&  “ (permutation l l ) ”
   &&  emp
 ).
 
 Definition quicksort_range_return_wit_4_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre >= right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
-  (sorted_range l left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z)  (PreH1 : (left >= right)) (PreH2 : (0 <= n)) (PreH3 : (0 <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)),
+  (sorted_range l left right )
 .
 
 Definition quicksort_range_return_wit_4_split_goal_2 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre >= right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
-  (same_outside_range l l left_pre right_pre )
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z)  (PreH1 : (left >= right)) (PreH2 : (0 <= n)) (PreH3 : (0 <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)),
+  (same_outside_range l l left right )
 .
 
 Definition quicksort_range_return_wit_4_split_goal_3 :=
-forall (l: (@list Z)) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre >= right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
+forall (l: (@list Z)) (n: Z) (left: Z) (right: Z)  (PreH1 : (left >= right)) (PreH2 : (0 <= n)) (PreH3 : (0 <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)),
   (permutation l l )
 .
 
-Definition quicksort_range_partial_solve_wit_1_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre < right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
-  ((( &( "p" ) )) # Int  |->_)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
-  **  (IntArray.full arr_pre n_pre l )
+Definition quicksort_range_partial_solve_wit_1 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= n)) (PreH3 : (0 <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < n)),
+  (IntArray.full arr n l )
 |--
-  “ (0 <= left_pre) ”
-  &&  “ (left_pre <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
+  “ (0 <= left) ”
+  &&  “ (left <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (left < right) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  (IntArray.full arr n l )
 .
 
-Definition quicksort_range_partial_solve_wit_1_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (PreH1 : (left_pre < right_pre)) (PreH2 : (0 <= n_pre)) (PreH3 : (0 <= left_pre)) (PreH4 : ((-1) <= right_pre)) (PreH5 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l )
+Definition quicksort_range_partial_solve_wit_2 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left right )) (PreH6 : (partitioned_at l1 left right retval )) (PreH7 : (left < right)) (PreH8 : (0 <= n)) (PreH9 : (0 <= left)) (PreH10 : ((-1) <= right)) (PreH11 : (right < n)),
+  (IntArray.full arr n l1 )
 |--
-  “ (0 <= left_pre) ”
-  &&  “ (left_pre <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  “ (left_pre < right_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= left_pre) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  (IntArray.full arr_pre n_pre l )
-.
-
-Definition quicksort_range_partial_solve_wit_1 := quicksort_range_partial_solve_wit_1_pure -> quicksort_range_partial_solve_wit_1_aux.
-
-Definition quicksort_range_partial_solve_wit_2_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left_pre right_pre )) (PreH6 : (partitioned_at l1 left_pre right_pre retval )) (PreH7 : (left_pre < right_pre)) (PreH8 : (0 <= n_pre)) (PreH9 : (0 <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
-  **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
-|--
-  “ (0 <= n_pre) ”
-  &&  “ (0 <= left_pre) ”
+  “ (0 <= n) ”
+  &&  “ (0 <= left) ”
   &&  “ ((-1) <= (retval - 1 )) ”
-  &&  “ ((retval - 1 ) < n_pre) ”
-.
-
-Definition quicksort_range_partial_solve_wit_2_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval > left_pre)) (PreH2 : (left_pre <= retval)) (PreH3 : (retval <= right_pre)) (PreH4 : (permutation l l1 )) (PreH5 : (same_outside_range l l1 left_pre right_pre )) (PreH6 : (partitioned_at l1 left_pre right_pre retval )) (PreH7 : (left_pre < right_pre)) (PreH8 : (0 <= n_pre)) (PreH9 : (0 <= left_pre)) (PreH10 : ((-1) <= right_pre)) (PreH11 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
-|--
-  “ (0 <= n_pre) ”
-  &&  “ (0 <= left_pre) ”
-  &&  “ ((-1) <= (retval - 1 )) ”
-  &&  “ ((retval - 1 ) < n_pre) ”
-  &&  “ (retval > left_pre) ”
-  &&  “ (left_pre <= retval) ”
-  &&  “ (retval <= right_pre) ”
+  &&  “ ((retval - 1 ) < n) ”
+  &&  “ (retval > left) ”
+  &&  “ (left <= retval) ”
+  &&  “ (retval <= right) ”
   &&  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (partitioned_at l1 left_pre right_pre retval ) ”
-  &&  “ (left_pre < right_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= left_pre) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ (same_outside_range l l1 left right ) ”
+  &&  “ (partitioned_at l1 left right retval ) ”
+  &&  “ (left < right) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  (IntArray.full arr n l1 )
 .
 
-Definition quicksort_range_partial_solve_wit_2 := quicksort_range_partial_solve_wit_2_pure -> quicksort_range_partial_solve_wit_2_aux.
-
-Definition quicksort_range_partial_solve_wit_3_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (l1_2: (@list Z)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left_pre right_pre )) (PreH10 : (partitioned_at l1 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_2 )
-  **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+Definition quicksort_range_partial_solve_wit_3 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z)) (l1_2: (@list Z))  (PreH1 : (retval < right)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left (retval - 1 ) )) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left right )) (PreH10 : (partitioned_at l1 left right retval )) (PreH11 : (left < right)) (PreH12 : (0 <= n)) (PreH13 : (0 <= left)) (PreH14 : ((-1) <= right)) (PreH15 : (right < n)),
+  (IntArray.full arr n l1_2 )
 |--
-  “ (0 <= n_pre) ”
+  “ (0 <= n) ”
   &&  “ (0 <= (retval + 1 )) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-.
-
-Definition quicksort_range_partial_solve_wit_3_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (l1_2: (@list Z)) (PreH1 : (retval < right_pre)) (PreH2 : (permutation l1 l1_2 )) (PreH3 : (same_outside_range l1 l1_2 left_pre (retval - 1 ) )) (PreH4 : (sorted_range l1_2 left_pre (retval - 1 ) )) (PreH5 : (retval > left_pre)) (PreH6 : (left_pre <= retval)) (PreH7 : (retval <= right_pre)) (PreH8 : (permutation l l1 )) (PreH9 : (same_outside_range l l1 left_pre right_pre )) (PreH10 : (partitioned_at l1 left_pre right_pre retval )) (PreH11 : (left_pre < right_pre)) (PreH12 : (0 <= n_pre)) (PreH13 : (0 <= left_pre)) (PreH14 : ((-1) <= right_pre)) (PreH15 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1_2 )
-|--
-  “ (0 <= n_pre) ”
-  &&  “ (0 <= (retval + 1 )) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  “ (retval < right_pre) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (retval < right) ”
   &&  “ (permutation l1 l1_2 ) ”
-  &&  “ (same_outside_range l1 l1_2 left_pre (retval - 1 ) ) ”
-  &&  “ (sorted_range l1_2 left_pre (retval - 1 ) ) ”
-  &&  “ (retval > left_pre) ”
-  &&  “ (left_pre <= retval) ”
-  &&  “ (retval <= right_pre) ”
+  &&  “ (same_outside_range l1 l1_2 left (retval - 1 ) ) ”
+  &&  “ (sorted_range l1_2 left (retval - 1 ) ) ”
+  &&  “ (retval > left) ”
+  &&  “ (left <= retval) ”
+  &&  “ (retval <= right) ”
   &&  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (partitioned_at l1 left_pre right_pre retval ) ”
-  &&  “ (left_pre < right_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= left_pre) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  (IntArray.full arr_pre n_pre l1_2 )
+  &&  “ (same_outside_range l l1 left right ) ”
+  &&  “ (partitioned_at l1 left right retval ) ”
+  &&  “ (left < right) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  (IntArray.full arr n l1_2 )
 .
 
-Definition quicksort_range_partial_solve_wit_3 := quicksort_range_partial_solve_wit_3_pure -> quicksort_range_partial_solve_wit_3_aux.
-
-Definition quicksort_range_partial_solve_wit_4_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left_pre right_pre )) (PreH7 : (partitioned_at l1 left_pre right_pre retval )) (PreH8 : (left_pre < right_pre)) (PreH9 : (0 <= n_pre)) (PreH10 : (0 <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
-  **  ((( &( "p" ) )) # Int  |-> retval)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "left" ) )) # Int  |-> left_pre)
-  **  ((( &( "right" ) )) # Int  |-> right_pre)
+Definition quicksort_range_partial_solve_wit_4 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (left: Z) (right: Z) (retval: Z) (l1: (@list Z))  (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left right )) (PreH7 : (partitioned_at l1 left right retval )) (PreH8 : (left < right)) (PreH9 : (0 <= n)) (PreH10 : (0 <= left)) (PreH11 : ((-1) <= right)) (PreH12 : (right < n)),
+  (IntArray.full arr n l1 )
 |--
-  “ (0 <= n_pre) ”
+  “ (0 <= n) ”
   &&  “ (0 <= (retval + 1 )) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-.
-
-Definition quicksort_range_partial_solve_wit_4_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (left_pre: Z) (right_pre: Z) (l1: (@list Z)) (retval: Z) (PreH1 : (retval < right_pre)) (PreH2 : (retval <= left_pre)) (PreH3 : (left_pre <= retval)) (PreH4 : (retval <= right_pre)) (PreH5 : (permutation l l1 )) (PreH6 : (same_outside_range l l1 left_pre right_pre )) (PreH7 : (partitioned_at l1 left_pre right_pre retval )) (PreH8 : (left_pre < right_pre)) (PreH9 : (0 <= n_pre)) (PreH10 : (0 <= left_pre)) (PreH11 : ((-1) <= right_pre)) (PreH12 : (right_pre < n_pre)),
-  (IntArray.full arr_pre n_pre l1 )
-|--
-  “ (0 <= n_pre) ”
-  &&  “ (0 <= (retval + 1 )) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  “ (retval < right_pre) ”
-  &&  “ (retval <= left_pre) ”
-  &&  “ (left_pre <= retval) ”
-  &&  “ (retval <= right_pre) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (retval < right) ”
+  &&  “ (retval <= left) ”
+  &&  “ (left <= retval) ”
+  &&  “ (retval <= right) ”
   &&  “ (permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left_pre right_pre ) ”
-  &&  “ (partitioned_at l1 left_pre right_pre retval ) ”
-  &&  “ (left_pre < right_pre) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (0 <= left_pre) ”
-  &&  “ ((-1) <= right_pre) ”
-  &&  “ (right_pre < n_pre) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  &&  “ (same_outside_range l l1 left right ) ”
+  &&  “ (partitioned_at l1 left right retval ) ”
+  &&  “ (left < right) ”
+  &&  “ (0 <= n) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  (IntArray.full arr n l1 )
 .
-
-Definition quicksort_range_partial_solve_wit_4 := quicksort_range_partial_solve_wit_4_pure -> quicksort_range_partial_solve_wit_4_aux.
 
 (*----- Function int_array_quicksort -----*)
 
 Definition int_array_quicksort_safety_wit_1 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full arr_pre n_pre l )
+forall (l: (@list Z)) (arr: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full arr n l )
 |--
-  “ ((n_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 1 )) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition int_array_quicksort_safety_wit_2 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full arr_pre n_pre l )
+forall (l: (@list Z)) (arr: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full arr n l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition int_array_quicksort_safety_wit_3 :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full arr_pre n_pre l )
+forall (l: (@list Z)) (arr: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full arr n l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -845,173 +741,159 @@ forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n
 
 Definition int_array_quicksort_return_wit_1 :=
 (
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (l1_2: (@list Z)) (PreH1 : (permutation l l1_2 )) (PreH2 : (same_outside_range l l1_2 0 (n_pre - 1 ) )) (PreH3 : (sorted_range l1_2 0 (n_pre - 1 ) )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 50000)),
-  (IntArray.full arr_pre n_pre l1_2 )
+forall (l: (@list Z)) (arr: Z) (n: Z) (l1: (@list Z))  (PreH1 : (permutation l l1 )) (PreH2 : (same_outside_range l l1 0 (n - 1 ) )) (PreH3 : (sorted_range l1 0 (n - 1 ) )) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)),
+  (IntArray.full arr n l1 )
 |--
-  EX (l1: (@list Z)),
-  “ (permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  (IntArray.full arr_pre n_pre l1 )
+  EX (l1_2: (@list Z)) ,
+  “ (permutation l l1_2 ) ”
+  &&  “ (increasing l1_2 ) ”
+  &&  (IntArray.full arr n l1_2 )
 ) \/
 (
-forall (l: (@list Z)) (n_pre: Z) (l1_2: (@list Z)) (PreH1 : (permutation l l1_2 )) (PreH2 : (same_outside_range l l1_2 0 (n_pre - 1 ) )) (PreH3 : (sorted_range l1_2 0 (n_pre - 1 ) )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 50000)),
+forall (l: (@list Z)) (n: Z) (l1: (@list Z))  (PreH1 : (permutation l l1 )) (PreH2 : (same_outside_range l l1 0 (n - 1 ) )) (PreH3 : (sorted_range l1 0 (n - 1 ) )) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)),
   TT && emp 
 |--
-  “ (increasing l1_2 ) ”
+  “ (increasing l1 ) ”
   &&  emp
 ).
 
 Definition int_array_quicksort_return_wit_1_split_goal_1 :=
-forall (l: (@list Z)) (n_pre: Z) (l1_2: (@list Z)) (PreH1 : (permutation l l1_2 )) (PreH2 : (same_outside_range l l1_2 0 (n_pre - 1 ) )) (PreH3 : (sorted_range l1_2 0 (n_pre - 1 ) )) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 50000)),
-  (increasing l1_2 )
+forall (l: (@list Z)) (n: Z) (l1: (@list Z))  (PreH1 : (permutation l l1 )) (PreH2 : (same_outside_range l l1 0 (n - 1 ) )) (PreH3 : (sorted_range l1 0 (n - 1 ) )) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)),
+  (increasing l1 )
 .
 
-Definition int_array_quicksort_partial_solve_wit_1_pure :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  ((( &( "arr" ) )) # Ptr  |-> arr_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full arr_pre n_pre l )
+Definition int_array_quicksort_partial_solve_wit_1 :=
+forall (l: (@list Z)) (arr: Z) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  (IntArray.full arr n l )
 |--
-  “ (0 <= n_pre) ”
+  “ (0 <= n) ”
   &&  “ (0 <= 0) ”
-  &&  “ ((-1) <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
+  &&  “ ((-1) <= (n - 1 )) ”
+  &&  “ ((n - 1 ) < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full arr n l )
 .
-
-Definition int_array_quicksort_partial_solve_wit_1_aux :=
-forall (l: (@list Z)) (arr_pre: Z) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  (IntArray.full arr_pre n_pre l )
-|--
-  “ (0 <= n_pre) ”
-  &&  “ (0 <= 0) ”
-  &&  “ ((-1) <= (n_pre - 1 )) ”
-  &&  “ ((n_pre - 1 ) < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
-  &&  (IntArray.full arr_pre n_pre l )
-.
-
-Definition int_array_quicksort_partial_solve_wit_1 := int_array_quicksort_partial_solve_wit_1_pure -> int_array_quicksort_partial_solve_wit_1_aux.
 
 (*----- Function discretize -----*)
 
 Definition discretize_safety_wit_1 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
   ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.undef_full dest_map_pre n_pre )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  (IntArray.full src n src_l )
+  **  (IntArray.undef_full dest_map n )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition discretize_safety_wit_2 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full dest_map_pre (i + 1 ) (app ((sublist (0) (i) (src_l))) ((cons ((Znth i src_l 0)) ((@nil Z))))) )
-  **  (IntArray.undef_seg dest_map_pre (i + 1 ) n_pre )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full dest_map (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (src_l))) (((@cons Z) ((Znth i src_l 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg dest_map (i + 1 ) n )
+  **  (IntArray.full src n src_l )
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition discretize_safety_wit_3 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (l1: (@list Z)) (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)),
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)),
   ((( &( "slow" ) )) # Int  |->_)
-  **  (IntArray.full dest_map_pre n_pre l1 )
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full src_pre n_pre src_l )
+  **  (IntArray.full dest_map n l1 )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full src n src_l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition discretize_safety_wit_4 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (l1: (@list Z)) (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)),
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)),
   ((( &( "fast" ) )) # Int  |->_)
   **  ((( &( "slow" ) )) # Int  |-> 0)
-  **  (IntArray.full dest_map_pre n_pre l1 )
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full src_pre n_pre src_l )
+  **  (IntArray.full dest_map n l1 )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full src n src_l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition discretize_safety_wit_5 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full dest_map_pre n_pre cur_l )
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "slow" ) )) # Int  |-> slow)
   **  ((( &( "fast" ) )) # Int  |-> fast)
-  **  (IntArray.full src_pre n_pre src_l )
+  **  (IntArray.full src n src_l )
 |--
   “ ((slow + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (slow + 1 )) ”
 .
 
 Definition discretize_safety_wit_6 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full dest_map_pre n_pre (replace_Znth ((slow + 1 )) ((Znth fast cur_l 0)) (cur_l)) )
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n ((@replace_Znth Z) ((slow + 1 )) ((Znth fast cur_l 0)) (cur_l)) )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "slow" ) )) # Int  |-> (slow + 1 ))
   **  ((( &( "fast" ) )) # Int  |-> fast)
-  **  (IntArray.full src_pre n_pre src_l )
+  **  (IntArray.full src n src_l )
 |--
   “ ((fast + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (fast + 1 )) ”
 .
 
 Definition discretize_safety_wit_7 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l 0) = (Znth slow cur_l 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full dest_map_pre n_pre cur_l )
-  **  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) = (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "slow" ) )) # Int  |-> slow)
   **  ((( &( "fast" ) )) # Int  |-> fast)
-  **  (IntArray.full src_pre n_pre src_l )
+  **  (IntArray.full src n src_l )
 |--
   “ ((fast + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (fast + 1 )) ”
 .
 
 Definition discretize_safety_wit_8 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "slow" ) )) # Int  |-> slow)
-  **  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+  **  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l )
 |--
   “ ((slow + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (slow + 1 )) ”
 .
 
 Definition discretize_safety_wit_9 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "slow" ) )) # Int  |-> slow)
-  **  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+  **  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1019,106 +901,106 @@ forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (
 
 Definition discretize_entail_wit_1 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.undef_full dest_map_pre n_pre )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  (IntArray.full src n src_l )
+  **  (IntArray.undef_full dest_map n )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre 0 (sublist (0) (0) (src_l)) )
-  **  (IntArray.undef_seg dest_map_pre 0 n_pre )
+  &&  “ (0 <= n) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map 0 ((@sublist Z) (0) (0) (src_l)) )
+  **  (IntArray.undef_seg dest_map 0 n )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
+forall (src_l: (@list Z)) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
   TT && emp 
 |--
-  “ ((sublist (0) (0) (src_l)) = (@nil Z)) ”
+  “ (((@sublist Z) (0) (0) (src_l)) = (@nil Z)) ”
   &&  emp
 ).
 
 Definition discretize_entail_wit_1_split_goal_1 :=
-forall (src_l: (@list Z)) (n_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  ((sublist (0) (0) (src_l)) = (@nil Z))
+forall (src_l: (@list Z)) (n: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  (((@sublist Z) (0) (0) (src_l)) = (@nil Z))
 .
 
 Definition discretize_entail_wit_2 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full dest_map_pre (i + 1 ) (app ((sublist (0) (i) (src_l))) ((cons ((Znth i src_l 0)) ((@nil Z))))) )
-  **  (IntArray.undef_seg dest_map_pre (i + 1 ) n_pre )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full dest_map (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (src_l))) (((@cons Z) ((Znth i src_l 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg dest_map (i + 1 ) n )
+  **  (IntArray.full src n src_l )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre (i + 1 ) (sublist (0) ((i + 1 )) (src_l)) )
-  **  (IntArray.undef_seg dest_map_pre (i + 1 ) n_pre )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map (i + 1 ) ((@sublist Z) (0) ((i + 1 )) (src_l)) )
+  **  (IntArray.undef_seg dest_map (i + 1 ) n )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
+forall (src_l: (@list Z)) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
   TT && emp 
 |--
-  “ ((app ((sublist (0) (i) (src_l))) ((cons ((Znth i src_l 0)) ((@nil Z))))) = (sublist (0) ((i + 1 )) (src_l))) ”
+  “ (((@app Z) (((@sublist Z) (0) (i) (src_l))) (((@cons Z) ((Znth i src_l 0)) ((@nil Z))))) = ((@sublist Z) (0) ((i + 1 )) (src_l))) ”
   &&  emp
 ).
 
 Definition discretize_entail_wit_2_split_goal_1 :=
-forall (src_l: (@list Z)) (n_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  ((app ((sublist (0) (i) (src_l))) ((cons ((Znth i src_l 0)) ((@nil Z))))) = (sublist (0) ((i + 1 )) (src_l)))
+forall (src_l: (@list Z)) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (((@app Z) (((@sublist Z) (0) (i) (src_l))) (((@cons Z) ((Znth i src_l 0)) ((@nil Z))))) = ((@sublist Z) (0) ((i + 1 )) (src_l)))
 .
 
 Definition discretize_entail_wit_3 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
-  **  (IntArray.undef_seg dest_map_pre i n_pre )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
+  **  (IntArray.undef_seg dest_map i n )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre src_l )
+  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n src_l )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
+forall (src_l: (@list Z)) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
 |--
-  (IntArray.full dest_map_pre n_pre src_l )
+  (IntArray.full dest_map n src_l )
 ).
 
 Definition discretize_entail_wit_3_split_goal_spatial :=
-forall (src_l: (@list Z)) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
+forall (src_l: (@list Z)) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
 |--
-  (IntArray.full dest_map_pre n_pre src_l )
+  (IntArray.full dest_map n src_l )
 .
 
 Definition discretize_entail_wit_4 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (l1: (@list Z)) (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)),
-  (IntArray.full dest_map_pre n_pre l1 )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)),
+  (IntArray.full dest_map n l1 )
+  **  (IntArray.full src n src_l )
 |--
-  EX (sorted_l: (@list Z)) (cur_l: (@list Z)),
-  “ (n_pre <= 50000) ”
+  EX (sorted_l: (@list Z))  (cur_l: (@list Z)) ,
+  “ (n <= 50000) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 < 1) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= n_pre) ”
+  &&  “ (1 <= n) ”
   &&  “ (dedup_scan_inv src_l sorted_l cur_l 0 1 ) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (l1: (@list Z)) (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 50000)),
+forall (src_l: (@list Z)) (n: Z) (l1: (@list Z))  (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)),
   TT && emp 
 |--
-  EX (sorted_l: (@list Z)),
+  EX (sorted_l: (@list Z)) ,
   “ (0 <= 0) ”
   &&  “ (0 < 1) ”
   &&  “ (1 <= 1) ”
@@ -1128,74 +1010,74 @@ forall (src_l: (@list Z)) (n_pre: Z) (l1: (@list Z)) (PreH1 : (permutation src_l
 
 Definition discretize_entail_wit_5_1 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l_2: (@list Z)) (cur_l_2: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l_2 0) <> (Znth slow cur_l_2 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast )),
-  (IntArray.full dest_map_pre n_pre (replace_Znth ((slow + 1 )) ((Znth fast cur_l_2 0)) (cur_l_2)) )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n ((@replace_Znth Z) ((slow + 1 )) ((Znth fast cur_l 0)) (cur_l)) )
+  **  (IntArray.full src n src_l )
 |--
-  EX (sorted_l: (@list Z)) (cur_l: (@list Z)),
-  “ (n_pre <= 50000) ”
+  EX (sorted_l_2: (@list Z))  (cur_l_2: (@list Z)) ,
+  “ (n <= 50000) ”
   &&  “ (0 <= (slow + 1 )) ”
   &&  “ ((slow + 1 ) < (fast + 1 )) ”
   &&  “ (1 <= (fast + 1 )) ”
-  &&  “ ((fast + 1 ) <= n_pre) ”
-  &&  “ (dedup_scan_inv src_l sorted_l cur_l (slow + 1 ) (fast + 1 ) ) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+  &&  “ ((fast + 1 ) <= n) ”
+  &&  “ (dedup_scan_inv src_l sorted_l_2 cur_l_2 (slow + 1 ) (fast + 1 ) ) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l_2 )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (sorted_l_2: (@list Z)) (cur_l_2: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l_2 0) <> (Znth slow cur_l_2 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast )),
+forall (src_l: (@list Z)) (n: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   TT && emp 
 |--
-  EX (sorted_l: (@list Z)),
+  EX (sorted_l_2: (@list Z)) ,
   “ (0 <= (slow + 1 )) ”
   &&  “ ((slow + 1 ) < (fast + 1 )) ”
   &&  “ (1 <= (fast + 1 )) ”
-  &&  “ ((fast + 1 ) <= n_pre) ”
-  &&  “ (dedup_scan_inv src_l sorted_l (replace_Znth ((slow + 1 )) ((Znth fast cur_l_2 0)) (cur_l_2)) (slow + 1 ) (fast + 1 ) ) ”
+  &&  “ ((fast + 1 ) <= n) ”
+  &&  “ (dedup_scan_inv src_l sorted_l_2 ((@replace_Znth Z) ((slow + 1 )) ((Znth fast cur_l 0)) (cur_l)) (slow + 1 ) (fast + 1 ) ) ”
   &&  emp
 ).
 
 Definition discretize_entail_wit_5_2 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l_2: (@list Z)) (cur_l_2: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l_2 0) = (Znth slow cur_l_2 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast )),
-  (IntArray.full dest_map_pre n_pre cur_l_2 )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) = (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  (IntArray.full src n src_l )
 |--
-  EX (sorted_l: (@list Z)) (cur_l: (@list Z)),
-  “ (n_pre <= 50000) ”
+  EX (sorted_l_2: (@list Z))  (cur_l_2: (@list Z)) ,
+  “ (n <= 50000) ”
   &&  “ (0 <= slow) ”
   &&  “ (slow < (fast + 1 )) ”
   &&  “ (1 <= (fast + 1 )) ”
-  &&  “ ((fast + 1 ) <= n_pre) ”
-  &&  “ (dedup_scan_inv src_l sorted_l cur_l slow (fast + 1 ) ) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+  &&  “ ((fast + 1 ) <= n) ”
+  &&  “ (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow (fast + 1 ) ) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l_2 )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (sorted_l_2: (@list Z)) (cur_l_2: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l_2 0) = (Znth slow cur_l_2 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l_2 cur_l_2 slow fast )),
+forall (src_l: (@list Z)) (n: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) = (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   TT && emp 
 |--
-  EX (sorted_l: (@list Z)),
+  EX (sorted_l_2: (@list Z)) ,
   “ (slow < (fast + 1 )) ”
   &&  “ (1 <= (fast + 1 )) ”
-  &&  “ ((fast + 1 ) <= n_pre) ”
-  &&  “ (dedup_scan_inv src_l sorted_l cur_l_2 slow (fast + 1 ) ) ”
+  &&  “ ((fast + 1 ) <= n) ”
+  &&  “ (dedup_scan_inv src_l sorted_l_2 cur_l slow (fast + 1 ) ) ”
   &&  emp
 ).
 
 Definition discretize_return_wit_1 :=
 (
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l )
 |--
-  EX (out_l: (@list Z)),
+  EX (out_l: (@list Z)) ,
   “ (discretize_result src_l out_l (slow + 1 ) ) ”
-  &&  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre out_l )
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n out_l )
 ) \/
 (
-forall (src_l: (@list Z)) (n_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+forall (src_l: (@list Z)) (n: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   TT && emp 
 |--
   “ (discretize_result src_l cur_l (slow + 1 ) ) ”
@@ -1203,150 +1085,136 @@ forall (src_l: (@list Z)) (n_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (f
 ).
 
 Definition discretize_return_wit_1_split_goal_1 :=
-forall (src_l: (@list Z)) (n_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast >= n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+forall (src_l: (@list Z)) (n: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   (discretize_result src_l cur_l (slow + 1 ) )
 .
 
 Definition discretize_partial_solve_wit_1 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
-  **  (IntArray.undef_seg dest_map_pre i n_pre )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
+  **  (IntArray.undef_seg dest_map i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  (((src_pre + (i * sizeof(INT)))) # Int  |-> (Znth i src_l 0))
-  **  (IntArray.missing_i src_pre i 0 n_pre src_l )
-  **  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
-  **  (IntArray.undef_seg dest_map_pre i n_pre )
+  &&  “ (i <= n) ”
+  &&  (((src + (i * sizeof(INT)))) # Int  |-> (Znth i src_l 0))
+  **  (IntArray.missing_i src i 0 n src_l )
+  **  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
+  **  (IntArray.undef_seg dest_map i n )
 .
 
 Definition discretize_partial_solve_wit_2 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n_pre)),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
-  **  (IntArray.undef_seg dest_map_pre i n_pre )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
+  **  (IntArray.undef_seg dest_map i n )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (i < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
-  &&  (((dest_map_pre + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg dest_map_pre (i + 1 ) n_pre )
-  **  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre i (sublist (0) (i) (src_l)) )
+  &&  “ (i <= n) ”
+  &&  (((dest_map + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_seg dest_map (i + 1 ) n )
+  **  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map i ((@sublist Z) (0) (i) (src_l)) )
 .
 
-Definition discretize_partial_solve_wit_3_pure :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  ((( &( "src" ) )) # Ptr  |-> src_pre)
-  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre src_l )
+Definition discretize_partial_solve_wit_3 :=
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)),
+  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n src_l )
 |--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full dest_map n src_l )
+  **  (IntArray.full src n src_l )
 .
-
-Definition discretize_partial_solve_wit_3_aux :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (PreH1 : (1 <= n_pre)) (PreH2 : (n_pre <= 50000)),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre src_l )
-|--
-  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 50000) ”
-  &&  (IntArray.full dest_map_pre n_pre src_l )
-  **  (IntArray.full src_pre n_pre src_l )
-.
-
-Definition discretize_partial_solve_wit_3 := discretize_partial_solve_wit_3_pure -> discretize_partial_solve_wit_3_aux.
 
 Definition discretize_partial_solve_wit_4 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast < n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full src_pre n_pre src_l )
-  **  (IntArray.full dest_map_pre n_pre cur_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast < n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n cur_l )
 |--
-  “ (fast < n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (fast < n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= slow) ”
   &&  “ (slow < fast) ”
   &&  “ (1 <= fast) ”
-  &&  “ (fast <= n_pre) ”
+  &&  “ (fast <= n) ”
   &&  “ (dedup_scan_inv src_l sorted_l cur_l slow fast ) ”
-  &&  (((dest_map_pre + (fast * sizeof(INT)))) # Int  |-> (Znth fast cur_l 0))
-  **  (IntArray.missing_i dest_map_pre fast 0 n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+  &&  (((dest_map + (fast * sizeof(INT)))) # Int  |-> (Znth fast cur_l 0))
+  **  (IntArray.missing_i dest_map fast 0 n cur_l )
+  **  (IntArray.full src n src_l )
 .
 
 Definition discretize_partial_solve_wit_5 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : (fast < n_pre)) (PreH2 : (n_pre <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n_pre)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full dest_map_pre n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast < n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  (IntArray.full src n src_l )
 |--
-  “ (fast < n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  “ (fast < n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= slow) ”
   &&  “ (slow < fast) ”
   &&  “ (1 <= fast) ”
-  &&  “ (fast <= n_pre) ”
+  &&  “ (fast <= n) ”
   &&  “ (dedup_scan_inv src_l sorted_l cur_l slow fast ) ”
-  &&  (((dest_map_pre + (slow * sizeof(INT)))) # Int  |-> (Znth slow cur_l 0))
-  **  (IntArray.missing_i dest_map_pre slow 0 n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+  &&  (((dest_map + (slow * sizeof(INT)))) # Int  |-> (Znth slow cur_l 0))
+  **  (IntArray.missing_i dest_map slow 0 n cur_l )
+  **  (IntArray.full src n src_l )
 .
 
 Definition discretize_partial_solve_wit_6 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full dest_map_pre n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  (IntArray.full src n src_l )
 |--
   “ ((Znth fast cur_l 0) <> (Znth slow cur_l 0)) ”
-  &&  “ (fast < n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  &&  “ (fast < n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= slow) ”
   &&  “ (slow < fast) ”
   &&  “ (1 <= fast) ”
-  &&  “ (fast <= n_pre) ”
+  &&  “ (fast <= n) ”
   &&  “ (dedup_scan_inv src_l sorted_l cur_l slow fast ) ”
-  &&  (((dest_map_pre + (fast * sizeof(INT)))) # Int  |-> (Znth fast cur_l 0))
-  **  (IntArray.missing_i dest_map_pre fast 0 n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+  &&  (((dest_map + (fast * sizeof(INT)))) # Int  |-> (Znth fast cur_l 0))
+  **  (IntArray.missing_i dest_map fast 0 n cur_l )
+  **  (IntArray.full src n src_l )
 .
 
 Definition discretize_partial_solve_wit_7 :=
-forall (src_l: (@list Z)) (src_pre: Z) (n_pre: Z) (dest_map_pre: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (fast: Z) (slow: Z) (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n_pre)) (PreH3 : (n_pre <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n_pre)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
-  (IntArray.full dest_map_pre n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  (IntArray.full src n src_l )
 |--
   “ ((Znth fast cur_l 0) <> (Znth slow cur_l 0)) ”
-  &&  “ (fast < n_pre) ”
-  &&  “ (n_pre <= 50000) ”
+  &&  “ (fast < n) ”
+  &&  “ (n <= 50000) ”
   &&  “ (0 <= slow) ”
   &&  “ (slow < fast) ”
   &&  “ (1 <= fast) ”
-  &&  “ (fast <= n_pre) ”
+  &&  “ (fast <= n) ”
   &&  “ (dedup_scan_inv src_l sorted_l cur_l slow fast ) ”
-  &&  (((dest_map_pre + ((slow + 1 ) * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.missing_i dest_map_pre (slow + 1 ) 0 n_pre cur_l )
-  **  (IntArray.full src_pre n_pre src_l )
+  &&  (((dest_map + ((slow + 1 ) * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.missing_i dest_map (slow + 1 ) 0 n cur_l )
+  **  (IntArray.full src n src_l )
 .
 
 (*----- Function query_forward -----*)
 
 Definition query_forward_safety_wit_1 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   ((( &( "low" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  (IntArray.full map map_size map_l )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1354,62 +1222,62 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 
 
 Definition query_forward_safety_wit_2 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   ((( &( "high" ) )) # Int  |->_)
   **  ((( &( "low" ) )) # Int  |-> 0)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  (IntArray.full map map_size map_l )
 |--
-  “ ((map_size_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (map_size_pre - 1 )) ”
+  “ ((map_size - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (map_size - 1 )) ”
 ) \/
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   ((( &( "high" ) )) # Int  |->_)
   **  ((( &( "low" ) )) # Int  |-> 0)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  (IntArray.full map map_size map_l )
 |--
-  “ ((map_size_pre - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (map_size_pre - 1 )) ”
+  “ ((map_size - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (map_size - 1 )) ”
 ).
 
 Definition query_forward_safety_wit_2_split_goal_1 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   ((( &( "high" ) )) # Int  |->_)
   **  ((( &( "low" ) )) # Int  |-> 0)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  (IntArray.full map map_size map_l )
 |--
-  “ ((map_size_pre - 1 ) <= INT_MAX) ”
+  “ ((map_size - 1 ) <= INT_MAX) ”
 .
 
 Definition query_forward_safety_wit_2_split_goal_2 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   ((( &( "high" ) )) # Int  |->_)
   **  ((( &( "low" ) )) # Int  |-> 0)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  (IntArray.full map map_size map_l )
 |--
-  “ ((INT_MIN) <= (map_size_pre - 1 )) ”
+  “ ((INT_MIN) <= (map_size - 1 )) ”
 .
 
 Definition query_forward_safety_wit_3 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   ((( &( "high" ) )) # Int  |->_)
   **  ((( &( "low" ) )) # Int  |-> 0)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
+  **  (IntArray.full map map_size map_l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1417,106 +1285,106 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 
 
 Definition query_forward_safety_wit_4 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ ((low + ((high - low ) ÷ 2 ) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (low + ((high - low ) ÷ 2 ) )) ”
 ) \/
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ ((low + ((high - low ) ÷ 2 ) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (low + ((high - low ) ÷ 2 ) )) ”
 ).
 
 Definition query_forward_safety_wit_4_split_goal_1 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ ((low + ((high - low ) ÷ 2 ) ) <= INT_MAX) ”
 .
 
 Definition query_forward_safety_wit_4_split_goal_2 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ ((INT_MIN) <= (low + ((high - low ) ÷ 2 ) )) ”
 .
 
 Definition query_forward_safety_wit_5 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ (((high - low ) <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition query_forward_safety_wit_6 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ ((high - low ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (high - low )) ”
 .
 
 Definition query_forward_safety_wit_7 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((( &( "mid" ) )) # Int  |->_)
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition query_forward_safety_wit_8 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) < target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) < target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "mid" ) )) # Int  |-> mid)
   **  ((( &( "high" ) )) # Int  |-> high)
@@ -1526,11 +1394,11 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z
 .
 
 Definition query_forward_safety_wit_9 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) < target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) < target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "mid" ) )) # Int  |-> mid)
   **  ((( &( "high" ) )) # Int  |-> high)
@@ -1540,11 +1408,11 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z
 .
 
 Definition query_forward_safety_wit_10 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) >= target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) >= target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "mid" ) )) # Int  |-> mid)
   **  ((( &( "high" ) )) # Int  |-> high)
@@ -1554,11 +1422,11 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z
 .
 
 Definition query_forward_safety_wit_11 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) >= target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
-  **  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) >= target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
+  **  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "mid" ) )) # Int  |-> mid)
   **  ((( &( "high" ) )) # Int  |-> high)
@@ -1568,25 +1436,25 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z
 .
 
 Definition query_forward_safety_wit_12 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
+  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition query_forward_safety_wit_13 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  ((( &( "map" ) )) # Ptr  |-> map_pre)
-  **  ((( &( "map_size" ) )) # Int  |-> map_size_pre)
-  **  ((( &( "target" ) )) # Int  |-> target_pre)
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
+  ((( &( "map" ) )) # Ptr  |-> map)
+  **  ((( &( "map_size" ) )) # Int  |-> map_size)
+  **  ((( &( "target" ) )) # Int  |-> target)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
-  **  (IntArray.full map_pre map_size_pre map_l )
+  **  (IntArray.full map map_size map_l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1594,52 +1462,52 @@ forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: 
 
 Definition query_forward_entail_wit_1 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (map_size_pre <= 50000) ”
+  “ (map_size <= 50000) ”
   &&  “ (strict_increasing map_l ) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= ((map_size_pre - 1 ) + 1 )) ”
-  &&  “ ((map_size_pre - 1 ) < map_size_pre) ”
-  &&  “ (query_forward_search_inv map_l map_size_pre target_pre 0 (map_size_pre - 1 ) ) ”
-  &&  (IntArray.full map_pre map_size_pre map_l )
+  &&  “ (0 <= ((map_size - 1 ) + 1 )) ”
+  &&  “ ((map_size - 1 ) < map_size) ”
+  &&  “ (query_forward_search_inv map_l map_size target 0 (map_size - 1 ) ) ”
+  &&  (IntArray.full map map_size map_l )
 ) \/
 (
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
   TT && emp 
 |--
-  “ (query_forward_search_inv map_l map_size_pre target_pre 0 (map_size_pre - 1 ) ) ”
-  &&  “ (0 <= ((map_size_pre - 1 ) + 1 )) ”
+  “ (query_forward_search_inv map_l map_size target 0 (map_size - 1 ) ) ”
+  &&  “ (0 <= ((map_size - 1 ) + 1 )) ”
   &&  emp
 ).
 
 Definition query_forward_entail_wit_1_split_goal_1 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
-  (query_forward_search_inv map_l map_size_pre target_pre 0 (map_size_pre - 1 ) )
+forall (map_l: (@list Z)) (map_size: Z) (target: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
+  (query_forward_search_inv map_l map_size target 0 (map_size - 1 ) )
 .
 
 Definition query_forward_entail_wit_1_split_goal_2 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )),
-  (0 <= ((map_size_pre - 1 ) + 1 ))
+forall (map_l: (@list Z)) (map_size: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )),
+  (0 <= ((map_size - 1 ) + 1 ))
 .
 
 Definition query_forward_entail_wit_2 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (map_size_pre <= 50000) ”
+  “ (map_size <= 50000) ”
   &&  “ (strict_increasing map_l ) ”
   &&  “ (0 <= low) ”
   &&  “ (low <= (low + ((high - low ) ÷ 2 ) )) ”
   &&  “ ((low + ((high - low ) ÷ 2 ) ) <= high) ”
-  &&  “ (high < map_size_pre) ”
-  &&  “ (query_forward_search_inv map_l map_size_pre target_pre low high ) ”
-  &&  (IntArray.full map_pre map_size_pre map_l )
+  &&  “ (high < map_size) ”
+  &&  “ (query_forward_search_inv map_l map_size target low high ) ”
+  &&  (IntArray.full map map_size map_l )
 ) \/
 (
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   TT && emp 
 |--
   “ ((low + ((high - low ) ÷ 2 ) ) <= high) ”
@@ -1648,138 +1516,138 @@ forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (
 ).
 
 Definition query_forward_entail_wit_2_split_goal_1 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   ((low + ((high - low ) ÷ 2 ) ) <= high)
 .
 
 Definition query_forward_entail_wit_2_split_goal_2 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low <= high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low <= high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   (low <= (low + ((high - low ) ÷ 2 ) ))
 .
 
 Definition query_forward_entail_wit_3_1 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) < target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) < target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (map_size_pre <= 50000) ”
+  “ (map_size <= 50000) ”
   &&  “ (strict_increasing map_l ) ”
   &&  “ (0 <= (mid + 1 )) ”
   &&  “ ((mid + 1 ) <= (high + 1 )) ”
-  &&  “ (high < map_size_pre) ”
-  &&  “ (query_forward_search_inv map_l map_size_pre target_pre (mid + 1 ) high ) ”
-  &&  (IntArray.full map_pre map_size_pre map_l )
+  &&  “ (high < map_size) ”
+  &&  “ (query_forward_search_inv map_l map_size target (mid + 1 ) high ) ”
+  &&  (IntArray.full map map_size map_l )
 ) \/
 (
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) < target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) < target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
   TT && emp 
 |--
-  “ (query_forward_search_inv map_l map_size_pre target_pre (mid + 1 ) high ) ”
+  “ (query_forward_search_inv map_l map_size target (mid + 1 ) high ) ”
   &&  emp
 ).
 
 Definition query_forward_entail_wit_3_1_split_goal_1 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) < target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (query_forward_search_inv map_l map_size_pre target_pre (mid + 1 ) high )
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) < target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (query_forward_search_inv map_l map_size target (mid + 1 ) high )
 .
 
 Definition query_forward_entail_wit_3_2 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) >= target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) >= target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (map_size_pre <= 50000) ”
+  “ (map_size <= 50000) ”
   &&  “ (strict_increasing map_l ) ”
   &&  “ (0 <= low) ”
   &&  “ (low <= ((mid - 1 ) + 1 )) ”
-  &&  “ ((mid - 1 ) < map_size_pre) ”
-  &&  “ (query_forward_search_inv map_l map_size_pre target_pre low (mid - 1 ) ) ”
-  &&  (IntArray.full map_pre map_size_pre map_l )
+  &&  “ ((mid - 1 ) < map_size) ”
+  &&  “ (query_forward_search_inv map_l map_size target low (mid - 1 ) ) ”
+  &&  (IntArray.full map map_size map_l )
 ) \/
 (
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) >= target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) >= target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
   TT && emp 
 |--
-  “ (query_forward_search_inv map_l map_size_pre target_pre low (mid - 1 ) ) ”
+  “ (query_forward_search_inv map_l map_size target low (mid - 1 ) ) ”
   &&  emp
 ).
 
 Definition query_forward_entail_wit_3_2_split_goal_1 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) >= target_pre)) (PreH2 : ((Znth mid map_l 0) <> target_pre)) (PreH3 : (map_size_pre <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size_pre)) (PreH9 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (query_forward_search_inv map_l map_size_pre target_pre low (mid - 1 ) )
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) >= target)) (PreH2 : ((Znth mid map_l 0) <> target)) (PreH3 : (map_size <= 50000)) (PreH4 : (strict_increasing map_l )) (PreH5 : (0 <= low)) (PreH6 : (low <= mid)) (PreH7 : (mid <= high)) (PreH8 : (high < map_size)) (PreH9 : (query_forward_search_inv map_l map_size target low high )),
+  (query_forward_search_inv map_l map_size target low (mid - 1 ) )
 .
 
 Definition query_forward_return_wit_1 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (query_forward_result map_l target_pre (-1) ) ”
-  &&  (IntArray.full map_pre map_size_pre map_l )
+  “ (query_forward_result map_l target (-1) ) ”
+  &&  (IntArray.full map map_size map_l )
 ) \/
 (
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
   TT && emp 
 |--
-  “ (query_forward_result map_l target_pre (-1) ) ”
+  “ (query_forward_result map_l target (-1) ) ”
   &&  emp
 ).
 
 Definition query_forward_return_wit_1_split_goal_1 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (high: Z) (low: Z) (PreH1 : (low > high)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (query_forward_result map_l target_pre (-1) )
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (high: Z)  (PreH1 : (low > high)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= (high + 1 ))) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
+  (query_forward_result map_l target (-1) )
 .
 
 Definition query_forward_return_wit_2 :=
 (
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) = target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) = target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (query_forward_result map_l target_pre mid ) ”
-  &&  (IntArray.full map_pre map_size_pre map_l )
+  “ (query_forward_result map_l target mid ) ”
+  &&  (IntArray.full map map_size map_l )
 ) \/
 (
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) = target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) = target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high )),
   TT && emp 
 |--
-  “ (query_forward_result map_l target_pre mid ) ”
+  “ (query_forward_result map_l target mid ) ”
   &&  emp
 ).
 
 Definition query_forward_return_wit_2_split_goal_1 :=
-forall (map_l: (@list Z)) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) = target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (query_forward_result map_l target_pre mid )
+forall (map_l: (@list Z)) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) = target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high )),
+  (query_forward_result map_l target mid )
 .
 
 Definition query_forward_partial_solve_wit_1 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : (map_size_pre <= 50000)) (PreH2 : (strict_increasing map_l )) (PreH3 : (0 <= low)) (PreH4 : (low <= mid)) (PreH5 : (mid <= high)) (PreH6 : (high < map_size_pre)) (PreH7 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : (map_size <= 50000)) (PreH2 : (strict_increasing map_l )) (PreH3 : (0 <= low)) (PreH4 : (low <= mid)) (PreH5 : (mid <= high)) (PreH6 : (high < map_size)) (PreH7 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ (map_size_pre <= 50000) ”
+  “ (map_size <= 50000) ”
   &&  “ (strict_increasing map_l ) ”
   &&  “ (0 <= low) ”
   &&  “ (low <= mid) ”
   &&  “ (mid <= high) ”
-  &&  “ (high < map_size_pre) ”
-  &&  “ (query_forward_search_inv map_l map_size_pre target_pre low high ) ”
-  &&  (((map_pre + (mid * sizeof(INT)))) # Int  |-> (Znth mid map_l 0))
-  **  (IntArray.missing_i map_pre mid 0 map_size_pre map_l )
+  &&  “ (high < map_size) ”
+  &&  “ (query_forward_search_inv map_l map_size target low high ) ”
+  &&  (((map + (mid * sizeof(INT)))) # Int  |-> (Znth mid map_l 0))
+  **  (IntArray.missing_i map mid 0 map_size map_l )
 .
 
 Definition query_forward_partial_solve_wit_2 :=
-forall (map_l: (@list Z)) (map_pre: Z) (map_size_pre: Z) (target_pre: Z) (low: Z) (mid: Z) (high: Z) (PreH1 : ((Znth mid map_l 0) <> target_pre)) (PreH2 : (map_size_pre <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size_pre)) (PreH8 : (query_forward_search_inv map_l map_size_pre target_pre low high )),
-  (IntArray.full map_pre map_size_pre map_l )
+forall (map_l: (@list Z)) (map: Z) (map_size: Z) (target: Z) (low: Z) (mid: Z) (high: Z)  (PreH1 : ((Znth mid map_l 0) <> target)) (PreH2 : (map_size <= 50000)) (PreH3 : (strict_increasing map_l )) (PreH4 : (0 <= low)) (PreH5 : (low <= mid)) (PreH6 : (mid <= high)) (PreH7 : (high < map_size)) (PreH8 : (query_forward_search_inv map_l map_size target low high )),
+  (IntArray.full map map_size map_l )
 |--
-  “ ((Znth mid map_l 0) <> target_pre) ”
-  &&  “ (map_size_pre <= 50000) ”
+  “ ((Znth mid map_l 0) <> target) ”
+  &&  “ (map_size <= 50000) ”
   &&  “ (strict_increasing map_l ) ”
   &&  “ (0 <= low) ”
   &&  “ (low <= mid) ”
   &&  “ (mid <= high) ”
-  &&  “ (high < map_size_pre) ”
-  &&  “ (query_forward_search_inv map_l map_size_pre target_pre low high ) ”
-  &&  (((map_pre + (mid * sizeof(INT)))) # Int  |-> (Znth mid map_l 0))
-  **  (IntArray.missing_i map_pre mid 0 map_size_pre map_l )
+  &&  “ (high < map_size) ”
+  &&  “ (query_forward_search_inv map_l map_size target low high ) ”
+  &&  (((map + (mid * sizeof(INT)))) # Int  |-> (Znth mid map_l 0))
+  **  (IntArray.missing_i map mid 0 map_size map_l )
 .
 
 Module Type VC_Correct.
@@ -1805,9 +1673,7 @@ Axiom proof_of_partition_entail_wit_2_2 : partition_entail_wit_2_2.
 Axiom proof_of_partition_return_wit_1 : partition_return_wit_1.
 Axiom proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1.
 Axiom proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2.
-Axiom proof_of_partition_partial_solve_wit_3_pure : partition_partial_solve_wit_3_pure.
 Axiom proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3.
-Axiom proof_of_partition_partial_solve_wit_4_pure : partition_partial_solve_wit_4_pure.
 Axiom proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4.
 Axiom proof_of_quicksort_range_safety_wit_1 : quicksort_range_safety_wit_1.
 Axiom proof_of_quicksort_range_safety_wit_2 : quicksort_range_safety_wit_2.
@@ -1820,19 +1686,14 @@ Axiom proof_of_quicksort_range_return_wit_1 : quicksort_range_return_wit_1.
 Axiom proof_of_quicksort_range_return_wit_2 : quicksort_range_return_wit_2.
 Axiom proof_of_quicksort_range_return_wit_3 : quicksort_range_return_wit_3.
 Axiom proof_of_quicksort_range_return_wit_4 : quicksort_range_return_wit_4.
-Axiom proof_of_quicksort_range_partial_solve_wit_1_pure : quicksort_range_partial_solve_wit_1_pure.
 Axiom proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1.
-Axiom proof_of_quicksort_range_partial_solve_wit_2_pure : quicksort_range_partial_solve_wit_2_pure.
 Axiom proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2.
-Axiom proof_of_quicksort_range_partial_solve_wit_3_pure : quicksort_range_partial_solve_wit_3_pure.
 Axiom proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3.
-Axiom proof_of_quicksort_range_partial_solve_wit_4_pure : quicksort_range_partial_solve_wit_4_pure.
 Axiom proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4.
 Axiom proof_of_int_array_quicksort_safety_wit_1 : int_array_quicksort_safety_wit_1.
 Axiom proof_of_int_array_quicksort_safety_wit_2 : int_array_quicksort_safety_wit_2.
 Axiom proof_of_int_array_quicksort_safety_wit_3 : int_array_quicksort_safety_wit_3.
 Axiom proof_of_int_array_quicksort_return_wit_1 : int_array_quicksort_return_wit_1.
-Axiom proof_of_int_array_quicksort_partial_solve_wit_1_pure : int_array_quicksort_partial_solve_wit_1_pure.
 Axiom proof_of_int_array_quicksort_partial_solve_wit_1 : int_array_quicksort_partial_solve_wit_1.
 Axiom proof_of_discretize_safety_wit_1 : discretize_safety_wit_1.
 Axiom proof_of_discretize_safety_wit_2 : discretize_safety_wit_2.
@@ -1852,7 +1713,6 @@ Axiom proof_of_discretize_entail_wit_5_2 : discretize_entail_wit_5_2.
 Axiom proof_of_discretize_return_wit_1 : discretize_return_wit_1.
 Axiom proof_of_discretize_partial_solve_wit_1 : discretize_partial_solve_wit_1.
 Axiom proof_of_discretize_partial_solve_wit_2 : discretize_partial_solve_wit_2.
-Axiom proof_of_discretize_partial_solve_wit_3_pure : discretize_partial_solve_wit_3_pure.
 Axiom proof_of_discretize_partial_solve_wit_3 : discretize_partial_solve_wit_3.
 Axiom proof_of_discretize_partial_solve_wit_4 : discretize_partial_solve_wit_4.
 Axiom proof_of_discretize_partial_solve_wit_5 : discretize_partial_solve_wit_5.

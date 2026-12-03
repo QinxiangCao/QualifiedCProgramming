@@ -108,21 +108,21 @@ theorem proof_of_can_place_entail_wit_2 : can_place_entail_wit_2 := by
     | exact proof_of_can_place_entail_wit_2_split_goal_2 flat n_pre m_pre i_pre j_pre s_pre c_pre r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
 
 theorem proof_of_can_place_entail_wit_3_split_goal_1 : can_place_entail_wit_3_split_goal_1 := by
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   intro off hoff
   exact PreH23 off (by constructor <;> nlinarith)
 
 theorem proof_of_can_place_entail_wit_3 : can_place_entail_wit_3 := by
   unfold can_place_entail_wit_3
   right
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_can_place_entail_wit_3_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+    | exact proof_of_can_place_entail_wit_3_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
 theorem proof_of_can_place_entail_wit_4_split_goal_1 : can_place_entail_wit_4_split_goal_1 := by
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   intro off hoff
   by_cases hlt : off<(r-i_pre)*s_pre+(q-j_pre)
   · exact PreH23 off (by omega)
@@ -133,19 +133,19 @@ theorem proof_of_can_place_entail_wit_4_split_goal_1 : can_place_entail_wit_4_sp
     convert PreH24 using 1 <;> congr 1 <;> ring
 
 theorem proof_of_can_place_entail_wit_4_split_goal_2 : can_place_entail_wit_4_split_goal_2 := by
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   intro h
   constructor <;> nlinarith
 
 theorem proof_of_can_place_entail_wit_4 : can_place_entail_wit_4 := by
   unfold can_place_entail_wit_4
   right
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_can_place_entail_wit_4_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-    | exact proof_of_can_place_entail_wit_4_split_goal_2 flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_can_place_entail_wit_4_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_can_place_entail_wit_4_split_goal_2 flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
 
 theorem proof_of_can_place_entail_wit_5_split_goal_1 : can_place_entail_wit_5_split_goal_1 := by
   intro flat n_pre m_pre i_pre j_pre s_pre c_pre r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
@@ -530,18 +530,18 @@ theorem proof_of_can_place_return_wit_7 : can_place_return_wit_7 := by
     | exact proof_of_can_place_return_wit_7_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
 
 theorem proof_of_can_place_return_wit_8_split_goal_1 : can_place_return_wit_8_split_goal_1 := by
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   intro h
   exact PreH24 (h.2.2.2.1 r q (by omega) (by omega))
 
 theorem proof_of_can_place_return_wit_8 : can_place_return_wit_8 := by
   unfold can_place_return_wit_8
   right
-  intro flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  intro flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial <;> first
-    | exact proof_of_can_place_return_wit_8_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre q r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_can_place_return_wit_8_split_goal_1 flat n_pre m_pre i_pre j_pre s_pre c_pre r q PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
 
 theorem proof_of_can_place_return_wit_9_split_goal_1 : can_place_return_wit_9_split_goal_1 := by
   intro flat n_pre m_pre i_pre j_pre s_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15

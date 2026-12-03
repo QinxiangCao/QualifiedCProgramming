@@ -6,80 +6,80 @@ Local Open Scope sac.
 (*----- Function modular_mul -----*)
 
 Definition modular_mul_safety_wit_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : ((0 - modulus_pre ) < a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (INT_MIN < b_pre)) (PreH4 : (b_pre <= INT_MAX)) (PreH5 : (0 < modulus_pre)) (PreH6 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : ((0 - modulus ) < a)) (PreH2 : (a < modulus)) (PreH3 : (INT_MIN < b)) (PreH4 : (b <= INT_MAX)) (PreH5 : (0 < modulus)) (PreH6 : ((modulus * 2 ) <= INT_MAX)),
   ((( &( "res" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition modular_mul_safety_wit_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : ((0 - modulus_pre ) < a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (INT_MIN < b_pre)) (PreH4 : (b_pre <= INT_MAX)) (PreH5 : (0 < modulus_pre)) (PreH6 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : ((0 - modulus ) < a)) (PreH2 : (a < modulus)) (PreH3 : (INT_MIN < b)) (PreH4 : (b <= INT_MAX)) (PreH5 : (0 < modulus)) (PreH6 : ((modulus * 2 ) <= INT_MAX)),
   ((( &( "flag" ) )) # Int  |->_)
   **  ((( &( "res" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition modular_mul_safety_wit_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : ((0 - modulus_pre ) < a_pre)) (PreH2 : (a_pre < modulus_pre)) (PreH3 : (INT_MIN < b_pre)) (PreH4 : (b_pre <= INT_MAX)) (PreH5 : (0 < modulus_pre)) (PreH6 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : ((0 - modulus ) < a)) (PreH2 : (a < modulus)) (PreH3 : (INT_MIN < b)) (PreH4 : (b <= INT_MAX)) (PreH5 : (0 < modulus)) (PreH6 : ((modulus * 2 ) <= INT_MAX)),
   ((( &( "flag" ) )) # Int  |-> 1)
   **  ((( &( "res" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition modular_mul_safety_wit_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre < 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b < 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   ((( &( "flag" ) )) # Int  |-> 1)
   **  ((( &( "res" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> b_pre)
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
-  “ (b_pre <> (INT_MIN)) ”
+  “ (b <> (INT_MIN)) ”
 .
 
 Definition modular_mul_safety_wit_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre < 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b < 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   ((( &( "flag" ) )) # Int  |-> 1)
   **  ((( &( "res" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> (-b_pre))
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> (-b))
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (1 <> (INT_MIN)) ”
 .
 
 Definition modular_mul_safety_wit_6 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre < 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b < 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   ((( &( "flag" ) )) # Int  |-> 1)
   **  ((( &( "res" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Int  |-> a_pre)
-  **  ((( &( "b" ) )) # Int  |-> (-b_pre))
-  **  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> (-b))
+  **  ((( &( "modulus" ) )) # Int  |-> modulus)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition modular_mul_safety_wit_7 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (0 < modulus_pre)) (PreH2 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH3 : (0 <= b)) (PreH4 : (b <= INT_MAX)) (PreH5 : (flag = (0 - 1 ))) (PreH6 : ((0 - modulus_pre ) < a)) (PreH7 : (a < modulus_pre)) (PreH8 : ((0 - modulus_pre ) < res)) (PreH9 : (res < modulus_pre)) (PreH10 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (0 < modulus)) (PreH2 : ((modulus * 2 ) <= INT_MAX)) (PreH3 : (0 <= b_2)) (PreH4 : (b_2 <= INT_MAX)) (PreH5 : (flag = (0 - 1 ))) (PreH6 : ((0 - modulus ) < a_2)) (PreH7 : (a_2 < modulus)) (PreH8 : ((0 - modulus ) < res)) (PreH9 : (res < modulus)) (PreH10 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (0 <= INT_MAX) ”
@@ -87,11 +87,11 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_8 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (0 < modulus_pre)) (PreH2 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH3 : (0 <= b)) (PreH4 : (b <= INT_MAX)) (PreH5 : (flag = 1)) (PreH6 : ((0 - modulus_pre ) < a)) (PreH7 : (a < modulus_pre)) (PreH8 : ((0 - modulus_pre ) < res)) (PreH9 : (res < modulus_pre)) (PreH10 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (0 < modulus)) (PreH2 : ((modulus * 2 ) <= INT_MAX)) (PreH3 : (0 <= b_2)) (PreH4 : (b_2 <= INT_MAX)) (PreH5 : (flag = 1)) (PreH6 : ((0 - modulus ) < a_2)) (PreH7 : (a_2 < modulus)) (PreH8 : ((0 - modulus ) < res)) (PreH9 : (res < modulus)) (PreH10 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (0 <= INT_MAX) ”
@@ -99,35 +99,35 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_9 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b > 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_mul_safety_wit_10 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b > 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_mul_safety_wit_11 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b > 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (2 <= INT_MAX) ”
@@ -135,11 +135,11 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_12 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b > 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (2 <= INT_MAX) ”
@@ -147,11 +147,11 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_13 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b > 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (1 <= INT_MAX) ”
@@ -159,11 +159,11 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_14 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b > 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 > 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (1 <= INT_MAX) ”
@@ -171,119 +171,119 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_15 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ (((res + a ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((res + a_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_mul_safety_wit_16 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((res + a ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (res + a )) ”
+  “ ((res + a_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (res + a_2 )) ”
 .
 
 Definition modular_mul_safety_wit_17 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ (((res + a ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((res + a_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_mul_safety_wit_18 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((res + a ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (res + a )) ”
+  “ ((res + a_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (res + a_2 )) ”
 .
 
 Definition modular_mul_safety_wit_19 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_mul_safety_wit_20 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition modular_mul_safety_wit_21 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_mul_safety_wit_22 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition modular_mul_safety_wit_23 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_mul_safety_wit_24 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (2 <= INT_MAX) ”
@@ -291,23 +291,23 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_25 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((b <> (INT_MIN)) \/ (2 <> (-1))) ”
+  “ ((b_2 <> (INT_MIN)) \/ (2 <> (-1))) ”
   &&  “ (2 <> 0) ”
 .
 
 Definition modular_mul_safety_wit_26 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ (2 <= INT_MAX) ”
@@ -315,107 +315,107 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_27 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
-  “ (((a + a ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((a_2 + a_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_mul_safety_wit_28 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
-  “ ((a + a ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (a + a )) ”
+  “ ((a_2 + a_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (a_2 + a_2 )) ”
 .
 
 Definition modular_mul_safety_wit_29 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
-  “ (((a + a ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((a_2 + a_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_mul_safety_wit_30 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "res" ) )) # Int  |-> ((res + a ) % ( modulus_pre ) ))
+  **  ((( &( "a" ) )) # Int  |-> a_2)
+  **  ((( &( "res" ) )) # Int  |-> ((res + a_2 ) % ( modulus ) ))
 |--
-  “ ((a + a ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (a + a )) ”
+  “ ((a_2 + a_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (a_2 + a_2 )) ”
 .
 
 Definition modular_mul_safety_wit_31 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ (((a + a ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((a_2 + a_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_mul_safety_wit_32 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((a + a ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (a + a )) ”
+  “ ((a_2 + a_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (a_2 + a_2 )) ”
 .
 
 Definition modular_mul_safety_wit_33 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ (((a + a ) <> (INT_MIN)) \/ (modulus_pre <> (-1))) ”
-  &&  “ (modulus_pre <> 0) ”
+  “ (((a_2 + a_2 ) <> (INT_MIN)) \/ (modulus <> (-1))) ”
+  &&  “ (modulus <> 0) ”
 .
 
 Definition modular_mul_safety_wit_34 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> (b_2 ÷ 2 ))
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
-  “ ((a + a ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (a + a )) ”
+  “ ((a_2 + a_2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (a_2 + a_2 )) ”
 .
 
 Definition modular_mul_safety_wit_35 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ ((res * flag ) <= INT_MAX) ”
@@ -423,11 +423,11 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 .
 
 Definition modular_mul_safety_wit_36 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((( &( "modulus" ) )) # Int  |-> modulus_pre)
-  **  ((( &( "b" ) )) # Int  |-> b)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((( &( "modulus" ) )) # Int  |-> modulus)
+  **  ((( &( "b" ) )) # Int  |-> b_2)
   **  ((( &( "flag" ) )) # Int  |-> flag)
-  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "a" ) )) # Int  |-> a_2)
   **  ((( &( "res" ) )) # Int  |-> res)
 |--
   “ ((res * flag ) <= INT_MAX) ”
@@ -436,344 +436,344 @@ forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (
 
 Definition modular_mul_entail_wit_1_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre < 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b < 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   TT && emp 
 |--
-  “ (0 < modulus_pre) ”
-  &&  “ ((modulus_pre * 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (-b_pre)) ”
-  &&  “ ((-b_pre) <= INT_MAX) ”
+  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (-b)) ”
+  &&  “ ((-b) <= INT_MAX) ”
   &&  “ ((-1) = (0 - 1 )) ”
-  &&  “ ((0 - modulus_pre ) < a_pre) ”
-  &&  “ (a_pre < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < 0) ”
-  &&  “ (0 < modulus_pre) ”
-  &&  “ (ModularMulProgress a_pre b_pre modulus_pre a_pre (-b_pre) 0 (-1) ) ”
+  &&  “ ((0 - modulus ) < a) ”
+  &&  “ (a < modulus) ”
+  &&  “ ((0 - modulus ) < 0) ”
+  &&  “ (0 < modulus) ”
+  &&  “ (ModularMulProgress a b modulus a (-b) 0 (-1) ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre < 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b < 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   TT && emp 
 |--
-  “ (ModularMulProgress a_pre b_pre modulus_pre a_pre (-b_pre) 0 (-1) ) ”
+  “ (ModularMulProgress a b modulus a (-b) 0 (-1) ) ”
   &&  emp
 ).
 
 Definition modular_mul_entail_wit_1_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre < 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
-  (ModularMulProgress a_pre b_pre modulus_pre a_pre (-b_pre) 0 (-1) )
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b < 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
+  (ModularMulProgress a b modulus a (-b) 0 (-1) )
 .
 
 Definition modular_mul_entail_wit_1_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre >= 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b >= 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   TT && emp 
 |--
-  “ (0 < modulus_pre) ”
-  &&  “ ((modulus_pre * 2 ) <= INT_MAX) ”
-  &&  “ (0 <= b_pre) ”
-  &&  “ (b_pre <= INT_MAX) ”
+  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= INT_MAX) ”
   &&  “ (1 = 1) ”
-  &&  “ ((0 - modulus_pre ) < a_pre) ”
-  &&  “ (a_pre < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < 0) ”
-  &&  “ (0 < modulus_pre) ”
-  &&  “ (ModularMulProgress a_pre b_pre modulus_pre a_pre b_pre 0 1 ) ”
+  &&  “ ((0 - modulus ) < a) ”
+  &&  “ (a < modulus) ”
+  &&  “ ((0 - modulus ) < 0) ”
+  &&  “ (0 < modulus) ”
+  &&  “ (ModularMulProgress a b modulus a b 0 1 ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre >= 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b >= 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
   TT && emp 
 |--
-  “ (ModularMulProgress a_pre b_pre modulus_pre a_pre b_pre 0 1 ) ”
+  “ (ModularMulProgress a b modulus a b 0 1 ) ”
   &&  emp
 ).
 
 Definition modular_mul_entail_wit_1_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (PreH1 : (b_pre >= 0)) (PreH2 : ((0 - modulus_pre ) < a_pre)) (PreH3 : (a_pre < modulus_pre)) (PreH4 : (INT_MIN < b_pre)) (PreH5 : (b_pre <= INT_MAX)) (PreH6 : (0 < modulus_pre)) (PreH7 : ((modulus_pre * 2 ) <= INT_MAX)),
-  (ModularMulProgress a_pre b_pre modulus_pre a_pre b_pre 0 1 )
+forall (a: Z) (b: Z) (modulus: Z)  (PreH1 : (b >= 0)) (PreH2 : ((0 - modulus ) < a)) (PreH3 : (a < modulus)) (PreH4 : (INT_MIN < b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (0 < modulus)) (PreH7 : ((modulus * 2 ) <= INT_MAX)),
+  (ModularMulProgress a b modulus a b 0 1 )
 .
 
 Definition modular_mul_entail_wit_2_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (0 < modulus_pre) ”
-  &&  “ ((modulus_pre * 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
+  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
   &&  “ (flag = (0 - 1 )) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((res + a ) % ( modulus_pre ) )) ”
-  &&  “ (((res + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) ((res + a ) % ( modulus_pre ) ) flag ) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((res + a_2 ) % ( modulus ) )) ”
+  &&  “ (((res + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) ((res + a_2 ) % ( modulus ) ) flag ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) ((res + a ) % ( modulus_pre ) ) (0 - 1 ) ) ”
-  &&  “ (((res + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((res + a ) % ( modulus_pre ) )) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
+  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) ((res + a_2 ) % ( modulus ) ) (0 - 1 ) ) ”
+  &&  “ (((res + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((res + a_2 ) % ( modulus ) )) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
   &&  emp
 ).
 
 Definition modular_mul_entail_wit_2_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) ((res + a ) % ( modulus_pre ) ) (0 - 1 ) )
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) ((res + a_2 ) % ( modulus ) ) (0 - 1 ) )
 .
 
 Definition modular_mul_entail_wit_2_1_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (((res + a ) % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (((res + a_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_mul_entail_wit_2_1_split_goal_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((0 - modulus_pre ) < ((res + a ) % ( modulus_pre ) ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((0 - modulus ) < ((res + a_2 ) % ( modulus ) ))
 .
 
 Definition modular_mul_entail_wit_2_1_split_goal_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (((a + a ) % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (((a_2 + a_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_mul_entail_wit_2_1_split_goal_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) ))
 .
 
 Definition modular_mul_entail_wit_2_1_split_goal_6 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((b ÷ 2 ) <= INT_MAX)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((b_2 ÷ 2 ) <= INT_MAX)
 .
 
 Definition modular_mul_entail_wit_2_1_split_goal_7 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (0 <= (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (0 <= (b_2 ÷ 2 ))
 .
 
 Definition modular_mul_entail_wit_2_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (0 < modulus_pre) ”
-  &&  “ ((modulus_pre * 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
+  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
   &&  “ (flag = 1) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((res + a ) % ( modulus_pre ) )) ”
-  &&  “ (((res + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) ((res + a ) % ( modulus_pre ) ) flag ) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((res + a_2 ) % ( modulus ) )) ”
+  &&  “ (((res + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) ((res + a_2 ) % ( modulus ) ) flag ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) ((res + a ) % ( modulus_pre ) ) 1 ) ”
-  &&  “ (((res + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((res + a ) % ( modulus_pre ) )) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
+  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) ((res + a_2 ) % ( modulus ) ) 1 ) ”
+  &&  “ (((res + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((res + a_2 ) % ( modulus ) )) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
   &&  emp
 ).
 
 Definition modular_mul_entail_wit_2_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) ((res + a ) % ( modulus_pre ) ) 1 )
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) ((res + a_2 ) % ( modulus ) ) 1 )
 .
 
 Definition modular_mul_entail_wit_2_2_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (((res + a ) % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (((res + a_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_mul_entail_wit_2_2_split_goal_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((0 - modulus_pre ) < ((res + a ) % ( modulus_pre ) ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((0 - modulus ) < ((res + a_2 ) % ( modulus ) ))
 .
 
 Definition modular_mul_entail_wit_2_2_split_goal_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (((a + a ) % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (((a_2 + a_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_mul_entail_wit_2_2_split_goal_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) ))
 .
 
 Definition modular_mul_entail_wit_2_2_split_goal_6 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((b ÷ 2 ) <= INT_MAX)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((b_2 ÷ 2 ) <= INT_MAX)
 .
 
 Definition modular_mul_entail_wit_2_2_split_goal_7 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) = 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (0 <= (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) = 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (0 <= (b_2 ÷ 2 ))
 .
 
 Definition modular_mul_entail_wit_2_3 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (0 < modulus_pre) ”
-  &&  “ ((modulus_pre * 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
+  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
   &&  “ (flag = (0 - 1 )) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < res) ”
-  &&  “ (res < modulus_pre) ”
-  &&  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) res flag ) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < res) ”
+  &&  “ (res < modulus) ”
+  &&  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) res flag ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) res (0 - 1 ) ) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
+  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) res (0 - 1 ) ) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
   &&  emp
 ).
 
 Definition modular_mul_entail_wit_2_3_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) res (0 - 1 ) )
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) res (0 - 1 ) )
 .
 
 Definition modular_mul_entail_wit_2_3_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (((a + a ) % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (((a_2 + a_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_mul_entail_wit_2_3_split_goal_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) ))
 .
 
 Definition modular_mul_entail_wit_2_3_split_goal_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((b ÷ 2 ) <= INT_MAX)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((b_2 ÷ 2 ) <= INT_MAX)
 .
 
 Definition modular_mul_entail_wit_2_3_split_goal_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (0 <= (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = (0 - 1 ))) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (0 <= (b_2 ÷ 2 ))
 .
 
 Definition modular_mul_entail_wit_2_4 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (0 < modulus_pre) ”
-  &&  “ ((modulus_pre * 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
+  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
   &&  “ (flag = 1) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < res) ”
-  &&  “ (res < modulus_pre) ”
-  &&  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) res flag ) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < res) ”
+  &&  “ (res < modulus) ”
+  &&  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) res flag ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) res 1 ) ”
-  &&  “ (((a + a ) % ( modulus_pre ) ) < modulus_pre) ”
-  &&  “ ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) )) ”
-  &&  “ ((b ÷ 2 ) <= INT_MAX) ”
-  &&  “ (0 <= (b ÷ 2 )) ”
+  “ (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) res 1 ) ”
+  &&  “ (((a_2 + a_2 ) % ( modulus ) ) < modulus) ”
+  &&  “ ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) )) ”
+  &&  “ ((b_2 ÷ 2 ) <= INT_MAX) ”
+  &&  “ (0 <= (b_2 ÷ 2 )) ”
   &&  emp
 ).
 
 Definition modular_mul_entail_wit_2_4_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (ModularMulProgress a_pre b_pre modulus_pre ((a + a ) % ( modulus_pre ) ) (b ÷ 2 ) res 1 )
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (ModularMulProgress a b modulus ((a_2 + a_2 ) % ( modulus ) ) (b_2 ÷ 2 ) res 1 )
 .
 
 Definition modular_mul_entail_wit_2_4_split_goal_2 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (((a + a ) % ( modulus_pre ) ) < modulus_pre)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (((a_2 + a_2 ) % ( modulus ) ) < modulus)
 .
 
 Definition modular_mul_entail_wit_2_4_split_goal_3 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((0 - modulus_pre ) < ((a + a ) % ( modulus_pre ) ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((0 - modulus ) < ((a_2 + a_2 ) % ( modulus ) ))
 .
 
 Definition modular_mul_entail_wit_2_4_split_goal_4 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  ((b ÷ 2 ) <= INT_MAX)
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  ((b_2 ÷ 2 ) <= INT_MAX)
 .
 
 Definition modular_mul_entail_wit_2_4_split_goal_5 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : ((b % ( 2 ) ) <> 1)) (PreH2 : (b > 0)) (PreH3 : (0 < modulus_pre)) (PreH4 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH5 : (0 <= b)) (PreH6 : (b <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus_pre ) < a)) (PreH9 : (a < modulus_pre)) (PreH10 : ((0 - modulus_pre ) < res)) (PreH11 : (res < modulus_pre)) (PreH12 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (0 <= (b ÷ 2 ))
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : ((b_2 % ( 2 ) ) <> 1)) (PreH2 : (b_2 > 0)) (PreH3 : (0 < modulus)) (PreH4 : ((modulus * 2 ) <= INT_MAX)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= INT_MAX)) (PreH7 : (flag = 1)) (PreH8 : ((0 - modulus ) < a_2)) (PreH9 : (a_2 < modulus)) (PreH10 : ((0 - modulus ) < res)) (PreH11 : (res < modulus)) (PreH12 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (0 <= (b_2 ÷ 2 ))
 .
 
 Definition modular_mul_return_wit_1 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMul a_pre b_pre modulus_pre (res * flag ) ) ”
+  “ (ModularMul a b modulus (res * flag ) ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMul a_pre b_pre modulus_pre (res * (0 - 1 ) ) ) ”
+  “ (ModularMul a b modulus (res * (0 - 1 ) ) ) ”
   &&  emp
 ).
 
 Definition modular_mul_return_wit_1_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (ModularMul a_pre b_pre modulus_pre (res * (0 - 1 ) ) )
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = (0 - 1 ))) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (ModularMul a b modulus (res * (0 - 1 ) ) )
 .
 
 Definition modular_mul_return_wit_2 :=
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMul a_pre b_pre modulus_pre (res * flag ) ) ”
+  “ (ModularMul a b modulus (res * flag ) ) ”
   &&  emp
 ) \/
 (
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
   TT && emp 
 |--
-  “ (ModularMul a_pre b_pre modulus_pre (res * 1 ) ) ”
+  “ (ModularMul a b modulus (res * 1 ) ) ”
   &&  emp
 ).
 
 Definition modular_mul_return_wit_2_split_goal_1 :=
-forall (a_pre: Z) (b_pre: Z) (modulus_pre: Z) (res: Z) (a: Z) (flag: Z) (b: Z) (PreH1 : (b <= 0)) (PreH2 : (0 < modulus_pre)) (PreH3 : ((modulus_pre * 2 ) <= INT_MAX)) (PreH4 : (0 <= b)) (PreH5 : (b <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus_pre ) < a)) (PreH8 : (a < modulus_pre)) (PreH9 : ((0 - modulus_pre ) < res)) (PreH10 : (res < modulus_pre)) (PreH11 : (ModularMulProgress a_pre b_pre modulus_pre a b res flag )),
-  (ModularMul a_pre b_pre modulus_pre (res * 1 ) )
+forall (a: Z) (b: Z) (modulus: Z) (b_2: Z) (flag: Z) (a_2: Z) (res: Z)  (PreH1 : (b_2 <= 0)) (PreH2 : (0 < modulus)) (PreH3 : ((modulus * 2 ) <= INT_MAX)) (PreH4 : (0 <= b_2)) (PreH5 : (b_2 <= INT_MAX)) (PreH6 : (flag = 1)) (PreH7 : ((0 - modulus ) < a_2)) (PreH8 : (a_2 < modulus)) (PreH9 : ((0 - modulus ) < res)) (PreH10 : (res < modulus)) (PreH11 : (ModularMulProgress a b modulus a_2 b_2 res flag )),
+  (ModularMul a b modulus (res * 1 ) )
 .
 
 Module Type VC_Correct.

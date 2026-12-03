@@ -12,6 +12,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open integer_divide_goal integer_divide_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 theorem proof_of_divide_entail_wit_1 : divide_entail_wit_1 := by
   unfold divide_entail_wit_1
@@ -19,10 +21,10 @@ theorem proof_of_divide_entail_wit_1 : divide_entail_wit_1 := by
   intro original n p heq ho hb
   Exists ([] : List Int)
   split_pure_spatial
-  · sep_apply (naive_C_Rules.IntArray.undef_full_split_to_undef_seg p 1 original (by omega))
+  · sep_apply (intArray.undef_full_split_to_undef_seg p 1 original (by omega))
     simp only [Int.add_zero]
     sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (naive_C_Rules.IntArray.seg_empty p 1 1)).2)
+      (intArray.seg_empty p 1 1)).2)
     split_pure_spatial
     · cancel
     · dump_pre_spatial
@@ -37,7 +39,7 @@ theorem proof_of_divide_entail_wit_1 : divide_entail_wit_1 := by
 
 theorem proof_of_divide_entail_wit_3_1 : divide_entail_wit_3_1 := by
   unfold divide_entail_wit_3_1
-  intro original p factors cnt i n hm ho hb hn hno hi hio h1 hc hco hl hp
+  intro original p factors n i cnt hm ho hb hn hno hi hio h1 hc hco hl hp
   have hrem : Z.rem n i = 1 := by
     subst n
     exact Int.tmod_eq_of_lt (by decide) (by omega)
@@ -45,7 +47,7 @@ theorem proof_of_divide_entail_wit_3_1 : divide_entail_wit_3_1 := by
 
 theorem proof_of_divide_entail_wit_3_2 : divide_entail_wit_3_2 := by
   unfold divide_entail_wit_3_2
-  intro original p factors cnt i n hm ho hb hn hno hi hio hin hc hco hl hp
+  intro original p factors n i cnt hm ho hb hn hno hi hio hin hc hco hl hp
   have hroom := factorization_progress_room__progress_transitions original factors n i hi hin hp
   Right
   split_pure_spatial
@@ -54,7 +56,7 @@ theorem proof_of_divide_entail_wit_3_2 : divide_entail_wit_3_2 := by
 
 theorem proof_of_divide_entail_wit_4_1 : divide_entail_wit_4_1 := by
   unfold divide_entail_wit_4_1
-  intro original p factors cnt i n hroom hib hnb hii hni hm ho hb hn hno hi hio h1 hc hco hl hp
+  intro original p factors n i cnt hroom hib hnb hii hni hm ho hb hn hno hi hio h1 hc hco hl hp
   have hrem : Z.rem n i = 1 := by
     subst n
     exact Int.tmod_eq_of_lt (by decide) (by omega)
@@ -62,7 +64,7 @@ theorem proof_of_divide_entail_wit_4_1 : divide_entail_wit_4_1 := by
 
 theorem proof_of_divide_entail_wit_4_2 : divide_entail_wit_4_2 := by
   unfold divide_entail_wit_4_2
-  intro original p factors cnt i n hroom hib hnb hii hni hm ho hb hn hno hi hio hin hc hco hl hp
+  intro original p factors n i cnt hroom hib hnb hii hni hm ho hb hn hno hi hio hin hc hco hl hp
   obtain ⟨hprogress, hcases⟩ :=
     factorization_progress_extract__progress_transitions original factors n i hn hi hin hm hp
   have hqpos : 1 ≤ Z.quot n i := Z.quot_le_lower_bound n i 1 (by omega) (by omega)
@@ -89,7 +91,7 @@ theorem proof_of_divide_entail_wit_4_2 : divide_entail_wit_4_2 := by
 
 theorem proof_of_divide_entail_wit_5_split_goal_1 : divide_entail_wit_5_split_goal_1 := by
   unfold divide_entail_wit_5_split_goal_1
-  intro original factors cnt i n hcb hib hnb hci hii hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
+  intro original factors n i cnt hcb hib hnb hci hii hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
   have hne : i ≠ n := by
     intro heq
     subst n
@@ -99,32 +101,32 @@ theorem proof_of_divide_entail_wit_5_split_goal_1 : divide_entail_wit_5_split_go
 theorem proof_of_divide_entail_wit_5 : divide_entail_wit_5 := by
   unfold divide_entail_wit_5
   right
-  intro original factors cnt i n hcb hib hnb hci hii hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
+  intro original factors n i cnt hcb hib hnb hci hii hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
   split_pure_spatial
   · cancel
   · dump_pre_spatial
-    exact proof_of_divide_entail_wit_5_split_goal_1 original factors cnt i n
+    exact proof_of_divide_entail_wit_5_split_goal_1 original factors n i cnt
       hcb hib hnb hci hii hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
 
 theorem proof_of_divide_entail_wit_6_split_goal_1 : divide_entail_wit_6_split_goal_1 := by
   unfold divide_entail_wit_6_split_goal_1
-  intro original factors cnt i n hib hcb hnb hci hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
+  intro original factors n i cnt hib hcb hnb hci hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
   exact factorization_progress_advance__progress_transitions original factors n i hi hm hp
 
 theorem proof_of_divide_entail_wit_6 : divide_entail_wit_6 := by
   unfold divide_entail_wit_6
   right
-  intro original factors cnt i n hib hcb hnb hci hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
+  intro original factors n i cnt hib hcb hnb hci hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
   split_pure_spatial
   · cancel
   · dump_pre_spatial
-    exact proof_of_divide_entail_wit_6_split_goal_1 original factors cnt i n
+    exact proof_of_divide_entail_wit_6_split_goal_1 original factors n i cnt
       hib hcb hnb hci hni hn1 hm ho hb hn hno hi hio hin hc hco hl hp
 
 theorem proof_of_divide_return_wit_1 : divide_return_wit_1 := by
   unfold divide_return_wit_1
   right
-  intro original p factors cnt i n hin ho hb hn hno hi hib hio hc hco hl hp
+  intro original p factors n i cnt hin ho hb hn hno hi hib hio hc hco hl hp
   Exists factors
   rw [hl]
   split_pure_spatial
@@ -137,7 +139,7 @@ theorem proof_of_divide_return_wit_1 : divide_return_wit_1 := by
 theorem proof_of_divide_return_wit_2 : divide_return_wit_2 := by
   unfold divide_return_wit_2
   right
-  intro original p factors cnt i n h1 hm ho hb hn hno hi hio h11 hc hco hl hp
+  intro original p factors n i cnt h1 hm ho hb hn hno hi hio h11 hc hco hl hp
   Exists factors
   rw [hl]
   split_pure_spatial

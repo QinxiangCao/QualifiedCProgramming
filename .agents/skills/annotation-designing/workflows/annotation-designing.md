@@ -1,5 +1,7 @@
 # Annotation 设计、填写与修正流程
 
+独立的规格审查按[只读规格审查](../docs/spec-review.md)交付发现；本流程的写入和 symexec 命令仅供 controller 派发的验证任务使用。
+
 一个 run 只使用一个 annotation owner：
 
     读 handoff、题意和当前文件

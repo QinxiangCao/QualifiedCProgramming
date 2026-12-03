@@ -43,30 +43,30 @@ Qed.
 Lemma proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = k_pre) by lia.
+  assert (Hi : i = k) by lia.
   subst i.
   subst total.
   unfold Spec.
-  assert (Hwk : 4 * k_pre <= w_pre + 1).
-  { pose proof (Z.le_min_l w_pre h_pre). lia. }
-  assert (Hhk : 4 * k_pre <= h_pre + 1).
-  { pose proof (Z.le_min_r w_pre h_pre). lia. }
+  assert (Hwk : 4 * k <= w + 1).
+  { pose proof (Z.le_min_l w h). lia. }
+  assert (Hhk : 4 * k <= h + 1).
+  { pose proof (Z.le_min_r w h). lia. }
   set (layer := fun j : Z =>
-    map (fun c => (2 * j, c)) (SumLib.ZRange.Zrange (2 * j) (h_pre - 2 * j)) ++
-    map (fun c => (w_pre - 1 - 2 * j, c)) (SumLib.ZRange.Zrange (2 * j) (h_pre - 2 * j)) ++
-    map (fun r => (r, 2 * j)) (SumLib.ZRange.Zrange (2 * j + 1) (w_pre - 1 - 2 * j)) ++
-    map (fun r => (r, h_pre - 1 - 2 * j))
-      (SumLib.ZRange.Zrange (2 * j + 1) (w_pre - 1 - 2 * j))).
-  assert (Hlayer_bounds : forall j, 0 <= j < k_pre ->
-      4 * j <= w_pre - 3 /\ 4 * j <= h_pre - 3).
+    map (fun c => (2 * j, c)) (SumLib.ZRange.Zrange (2 * j) (h - 2 * j)) ++
+    map (fun c => (w - 1 - 2 * j, c)) (SumLib.ZRange.Zrange (2 * j) (h - 2 * j)) ++
+    map (fun r => (r, 2 * j)) (SumLib.ZRange.Zrange (2 * j + 1) (w - 1 - 2 * j)) ++
+    map (fun r => (r, h - 1 - 2 * j))
+      (SumLib.ZRange.Zrange (2 * j + 1) (w - 1 - 2 * j))).
+  assert (Hlayer_bounds : forall j, 0 <= j < k ->
+      4 * j <= w - 3 /\ 4 * j <= h - 3).
   { intros j Hj. split; lia. }
-  assert (Hlayer_mem : forall j r c, 0 <= j < k_pre ->
+  assert (Hlayer_mem : forall j r c, 0 <= j < k ->
       In (r, c) (layer j) <->
-      0 <= r < w_pre /\ 0 <= c < h_pre /\
-      (((r = 2 * j \/ r = w_pre - 1 - 2 * j) /\
-          2 * j <= c < h_pre - 2 * j) \/
-       ((c = 2 * j \/ c = h_pre - 1 - 2 * j) /\
-          2 * j <= r < w_pre - 2 * j))).
+      0 <= r < w /\ 0 <= c < h /\
+      (((r = 2 * j \/ r = w - 1 - 2 * j) /\
+          2 * j <= c < h - 2 * j) \/
+       ((c = 2 * j \/ c = h - 1 - 2 * j) /\
+          2 * j <= r < w - 2 * j))).
   {
     intros j r c Hj.
     pose proof (Hlayer_bounds j Hj) as [Hjw Hjh].
@@ -79,22 +79,22 @@ Proof.
         inversion E; subst; clear E.
       + rewrite <- SumLib.ZRange.In_Zrange in Hx.
         split.
-        * change (0 <= 2 * j < w_pre). lia.
+        * change (0 <= 2 * j < w). lia.
         * split; [lia |].
           left. split; [left; reflexivity | lia].
       + rewrite <- SumLib.ZRange.In_Zrange in Hx.
         split.
-        * change (0 <= w_pre - 1 - 2 * j < w_pre). lia.
+        * change (0 <= w - 1 - 2 * j < w). lia.
         * split; [lia |]. left. split; [right; reflexivity | lia].
       + rewrite <- SumLib.ZRange.In_Zrange in Hx.
         split; [lia |].
         split.
-        * change (0 <= 2 * j < h_pre). lia.
+        * change (0 <= 2 * j < h). lia.
         * right. split; [left; reflexivity | lia].
       + rewrite <- SumLib.ZRange.In_Zrange in Hx.
         split; [lia |].
         split.
-        * change (0 <= h_pre - 1 - 2 * j < h_pre). lia.
+        * change (0 <= h - 1 - 2 * j < h). lia.
         * right. split; [right; reflexivity | lia].
     - intros [Hr [Hc [Hhor | Hvert]]].
       + destruct Hhor as [[Er | Er] Hcr]; subst r.
@@ -106,21 +106,21 @@ Proof.
         * destruct (Z.eq_dec r (2 * j)) as [Er | Er].
           -- subst r. left. exists (2 * j). split; [reflexivity |].
              rewrite <- SumLib.ZRange.In_Zrange. lia.
-          -- destruct (Z.eq_dec r (w_pre - 1 - 2 * j)) as [Er' | Er'].
+          -- destruct (Z.eq_dec r (w - 1 - 2 * j)) as [Er' | Er'].
              ++ subst r. right; left. exists (2 * j). split; [reflexivity |].
                 rewrite <- SumLib.ZRange.In_Zrange. lia.
              ++ right; right; left. exists r. split; [reflexivity |].
                 rewrite <- SumLib.ZRange.In_Zrange. lia.
         * destruct (Z.eq_dec r (2 * j)) as [Er | Er].
-          -- subst r. left. exists (h_pre - 1 - 2 * j).
+          -- subst r. left. exists (h - 1 - 2 * j).
              split; [reflexivity |]. rewrite <- SumLib.ZRange.In_Zrange. lia.
-          -- destruct (Z.eq_dec r (w_pre - 1 - 2 * j)) as [Er' | Er'].
-             ++ subst r. right; left. exists (h_pre - 1 - 2 * j).
+          -- destruct (Z.eq_dec r (w - 1 - 2 * j)) as [Er' | Er'].
+             ++ subst r. right; left. exists (h - 1 - 2 * j).
                 split; [reflexivity |]. rewrite <- SumLib.ZRange.In_Zrange. lia.
              ++ right; right; right. exists r. split; [reflexivity |].
                 rewrite <- SumLib.ZRange.In_Zrange. lia.
   }
-  assert (Hlayer_nodup : forall j, 0 <= j < k_pre -> NoDup (layer j)).
+  assert (Hlayer_nodup : forall j, 0 <= j < k -> NoDup (layer j)).
   {
     intros j Hj.
     pose proof (Hlayer_bounds j Hj) as [Hjw Hjh].
@@ -148,7 +148,7 @@ Proof.
           pose proof (f_equal (@snd Z Z) ED) as E2.
           simpl in E1, E2.
           change (2 * j = c) in E1.
-          change (h_pre - 1 - 2 * j = c) in E2. lia.
+          change (h - 1 - 2 * j = c) in E2. lia.
       + intros [r c] HB HCD.
         apply in_map_iff in HB as [x [EB HB]].
         rewrite <- SumLib.ZRange.In_Zrange in HB.
@@ -158,13 +158,13 @@ Proof.
           pose proof (f_equal (@fst Z Z) EB) as E1.
           pose proof (f_equal (@fst Z Z) EC) as E2.
           simpl in E1, E2.
-          change (w_pre - 1 - 2 * j = r) in E1.
+          change (w - 1 - 2 * j = r) in E1.
           change (y = r) in E2. lia.
         * destruct HD as [y [ED HD]]. rewrite <- SumLib.ZRange.In_Zrange in HD.
           pose proof (f_equal (@fst Z Z) EB) as E1.
           pose proof (f_equal (@fst Z Z) ED) as E2.
           simpl in E1, E2.
-          change (w_pre - 1 - 2 * j = r) in E1.
+          change (w - 1 - 2 * j = r) in E1.
           change (y = r) in E2. lia.
     - intros [r c] HA HBCD.
       apply in_map_iff in HA as [x [EA HA]].
@@ -176,7 +176,7 @@ Proof.
         pose proof (f_equal (@fst Z Z) EB) as E2.
         simpl in E1, E2.
         change (2 * j = r) in E1.
-        change (w_pre - 1 - 2 * j = r) in E2. lia.
+        change (w - 1 - 2 * j = r) in E2. lia.
       + apply in_map_iff in HC as [y [EC HC]]. rewrite <- SumLib.ZRange.In_Zrange in HC.
         pose proof (f_equal (@fst Z Z) EA) as E1.
         pose proof (f_equal (@fst Z Z) EC) as E2.
@@ -191,7 +191,7 @@ Proof.
         change (y = r) in E2. lia.
   }
   assert (Hunique_layer : forall j l r c,
-      0 <= j < k_pre -> 0 <= l < k_pre ->
+      0 <= j < k -> 0 <= l < k ->
       In (r, c) (layer j) -> In (r, c) (layer l) -> j = l).
   {
     intros j l r c Hj Hl Hjm Hlm.
@@ -208,10 +208,10 @@ Proof.
     - destruct Hjvert as [[E1 | E1] R1];
       destruct Hlvert as [[E2 | E2] R2]; lia.
   }
-  set (pairs := flat_map layer (SumLib.ZRange.Zrange 0 k_pre)).
+  set (pairs := flat_map layer (SumLib.ZRange.Zrange 0 k)).
   assert (Hflat_nodup : forall xs : list Z,
       NoDup xs ->
-      (forall j, In j xs -> 0 <= j < k_pre) ->
+      (forall j, In j xs -> 0 <= j < k) ->
       NoDup (flat_map layer xs)).
   {
     intros xs Hnd.
@@ -246,9 +246,9 @@ Proof.
     { induction n; intros; simpl; [reflexivity | now rewrite IHn]. }
     rewrite Haux, Z2Nat.id by lia. reflexivity.
   }
-  assert (Hlayer_count : forall j, 0 <= j < k_pre ->
+  assert (Hlayer_count : forall j, 0 <= j < k ->
       Z.of_nat (length (layer j)) =
-      2 * (w_pre + h_pre) - 16 * j - 4).
+      2 * (w + h) - 16 * j - 4).
   {
     intros j Hj.
     pose proof (Hlayer_bounds j Hj) as [Hjw Hjh].
@@ -259,9 +259,9 @@ Proof.
     ring.
   }
   assert (Hpair_count_aux : forall n low,
-      0 <= low -> low + Z.of_nat n <= k_pre ->
+      0 <= low -> low + Z.of_nat n <= k ->
       Z.of_nat (length (flat_map layer (SumLib.ZRange.Zrange_aux low n))) =
-      Z.of_nat n * (2 * (w_pre + h_pre) - 16 * low - 4) -
+      Z.of_nat n * (2 * (w + h) - 16 * low - 4) -
       8 * Z.of_nat n * (Z.of_nat n - 1)).
   {
     induction n as [|n IH]; intros low Hlow Hbound.
@@ -271,7 +271,7 @@ Proof.
            (length
               (layer low ++
                flat_map layer (SumLib.ZRange.Zrange_aux (low + 1) n))) =
-         Z.of_nat (S n) * (2 * (w_pre + h_pre) - 16 * low - 4) -
+         Z.of_nat (S n) * (2 * (w + h) - 16 * low - 4) -
          8 * Z.of_nat (S n) * (Z.of_nat (S n) - 1)).
       rewrite length_app, Nat2Z.inj_add.
       rewrite Hlayer_count by lia.
@@ -280,15 +280,15 @@ Proof.
       ring.
   }
   assert (Hpairs_count : Z.of_nat (length pairs) =
-      2 * k_pre * (w_pre + h_pre - 2) -
-      8 * k_pre * (k_pre - 1)).
+      2 * k * (w + h - 2) -
+      8 * k * (k - 1)).
   {
     unfold pairs, SumLib.ZRange.Zrange.
     rewrite Hpair_count_aux by lia.
     rewrite Z2Nat.id by lia.
     ring.
   }
-  set (encoded := map (fun p : Z * Z => fst p * h_pre + snd p) pairs).
+  set (encoded := map (fun p : Z * Z => fst p * h + snd p) pairs).
   assert (Hencoded_nodup : NoDup encoded).
   {
     unfold encoded.
@@ -308,8 +308,8 @@ Proof.
   }
   assert (Hencoded_mem : forall z,
       In z encoded <->
-      0 <= z < w_pre * h_pre /\
-      RingCell w_pre h_pre k_pre (z / h_pre) (z mod h_pre)).
+      0 <= z < w * h /\
+      RingCell w h k (z / h) (z mod h)).
   {
     intros z.
     unfold encoded.
@@ -321,9 +321,9 @@ Proof.
       rewrite <- SumLib.ZRange.In_Zrange in Hj.
       apply Hlayer_mem in Hrc; [|exact Hj].
       destruct Hrc as [Hr [Hc Hside]].
-      assert (Hdiv : (r * h_pre + c) / h_pre = r).
+      assert (Hdiv : (r * h + c) / h = r).
       { symmetry. apply Z.div_unique with (r := c); lia. }
-      assert (Hmod : (r * h_pre + c) mod h_pre = c).
+      assert (Hmod : (r * h + c) mod h = c).
       { symmetry. apply Z.mod_unique with (q := r); lia. }
       split; [nia |].
       unfold RingCell. rewrite Hdiv, Hmod.
@@ -332,7 +332,7 @@ Proof.
     - intros [Hz Hring].
       unfold RingCell in Hring.
       destruct Hring as [Hr [Hc [j [Hj Hside]]]].
-      exists (z / h_pre, z mod h_pre). simpl.
+      exists (z / h, z mod h). simpl.
       split.
       + symmetry. rewrite Z.mul_comm. apply Z.div_mod. lia.
       + unfold pairs. apply in_flat_map.
@@ -342,10 +342,10 @@ Proof.
           split; [exact Hr |]. split; assumption.
   }
   set (P := fun z : Z =>
-    0 <= z < w_pre * h_pre /\
-    RingCell w_pre h_pre k_pre (z / h_pre) (z mod h_pre)).
-  pose (FP := SumLib.ZRange.finite_Z_range' 0 (w_pre * h_pre)
-    (fun z : Z => RingCell w_pre h_pre k_pre (z / h_pre) (z mod h_pre))).
+    0 <= z < w * h /\
+    RingCell w h k (z / h) (z mod h)).
+  pose (FP := SumLib.ZRange.finite_Z_range' 0 (w * h)
+    (fun z : Z => RingCell w h k (z / h) (z mod h))).
   assert (Hperm : Permutation (@SumLib.Sum.enum Z P FP) encoded).
   {
     apply NoDup_Permutation.
@@ -363,8 +363,8 @@ Proof.
         Z.of_nat (S (length xs))).
       rewrite IH, Nat2Z.inj_succ. lia.
   }
-  change (2 * k_pre * (w_pre + h_pre - 2) -
-      8 * k_pre * (k_pre - 1) = @SpecHelpers.set_card Z P FP).
+  change (2 * k * (w + h - 2) -
+      8 * k * (k - 1) = @SpecHelpers.set_card Z P FP).
   unfold SpecHelpers.set_card, SumLib.Sum.sum.
   rewrite Hfold_ones.
   rewrite (Permutation_length Hperm).

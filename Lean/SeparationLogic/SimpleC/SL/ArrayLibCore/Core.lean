@@ -48,7 +48,6 @@ structure ELEMENT_STORE
     CRules.derivable1 (storeA x lo a) (store_align_n Arch CRules sizeA)
   undefstore_to_align : forall x lo,
     CRules.derivable1 (undefstoreA x lo) (store_align_n Arch CRules sizeA)
-  sizeA_valid : 0 < sizeA ∧ sizeA < Int.max_unsigned
 
 end ArrayLibCoreSig
 

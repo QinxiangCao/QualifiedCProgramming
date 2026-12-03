@@ -1,3 +1,6 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib */
+/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec */
 /*
  * Codeforces 26/A - Almost Prime  (rating 900, NUMBER THEORY)
  *

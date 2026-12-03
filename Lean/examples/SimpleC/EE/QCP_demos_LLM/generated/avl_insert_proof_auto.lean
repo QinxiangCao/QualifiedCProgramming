@@ -169,16 +169,10 @@ theorem proof_of_rotateRL_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.avl_
 theorem proof_of_rotateRL_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateRL_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_rotateRL_partial_solve_wit_2_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateRL_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_rotateRL_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateRL_partial_solve_wit_2 := by
   sorry
 
 theorem proof_of_rotateRL_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateRL_partial_solve_wit_3 := by
-  sorry
-
-theorem proof_of_rotateRL_partial_solve_wit_4_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateRL_partial_solve_wit_4_pure := by
   sorry
 
 theorem proof_of_rotateRL_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateRL_partial_solve_wit_4 := by
@@ -190,16 +184,10 @@ theorem proof_of_rotateLR_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.avl_
 theorem proof_of_rotateLR_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateLR_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_rotateLR_partial_solve_wit_2_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateLR_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_rotateLR_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateLR_partial_solve_wit_2 := by
   sorry
 
 theorem proof_of_rotateLR_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateLR_partial_solve_wit_3 := by
-  sorry
-
-theorem proof_of_rotateLR_partial_solve_wit_4_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateLR_partial_solve_wit_4_pure := by
   sorry
 
 theorem proof_of_rotateLR_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.rotateLR_partial_solve_wit_4 := by
@@ -601,49 +589,25 @@ theorem proof_of_balance_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generate
 theorem proof_of_balance_partial_solve_wit_5 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_5 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_6_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_6_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_6 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_6 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_7_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_7_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_7 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_7 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_8_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_8_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_8 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_8 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_9_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_9_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_9 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_9 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_10_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_10_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_10 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_10 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_11_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_11_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_11 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_11 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_12_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_12_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_12 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_12 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_13_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_13_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_13 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_13 := by
@@ -661,49 +625,25 @@ theorem proof_of_balance_partial_solve_wit_16 : SimpleC.EE.QCP_demos_LLM.generat
 theorem proof_of_balance_partial_solve_wit_17 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_17 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_18_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_18_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_18 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_18 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_19_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_19_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_19 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_19 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_20_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_20_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_20 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_20 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_21_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_21_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_21 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_21 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_22_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_22_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_22 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_22 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_23_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_23_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_23 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_23 := by
   sorry
 
-theorem proof_of_balance_partial_solve_wit_24_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_24_pure := by
-  sorry
-
 theorem proof_of_balance_partial_solve_wit_24 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_24 := by
-  sorry
-
-theorem proof_of_balance_partial_solve_wit_25_pure : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_25_pure := by
   sorry
 
 theorem proof_of_balance_partial_solve_wit_25 : SimpleC.EE.QCP_demos_LLM.generated.avl_insert_goal.balance_partial_solve_wit_25 := by

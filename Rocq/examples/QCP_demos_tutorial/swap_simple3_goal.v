@@ -8,42 +8,42 @@ From SimpleC.EE.QCP_demos_tutorial Require Import swap_simple3_strategy_proof.
 (*----- Function swap_int_pair -----*)
 
 Definition swap_int_pair_return_wit_1 :=
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre y x )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p y x )
 |--
-  (store_int_pair p_pre y x )
+  (store_int_pair p y x )
 .
 
 Definition swap_int_pair_partial_solve_wit_1 :=
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre x y )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p x y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> x)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
 .
 
 Definition swap_int_pair_partial_solve_wit_2 :=
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre x y )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p x y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> y)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  **  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
 .
 
 Definition swap_int_pair_partial_solve_wit_3 :=
-forall (y: Z) (x: Z) (p_pre: Z),
-  (store_int_pair p_pre x y )
+forall (x: Z) (y: Z) (p: Z) ,
+  (store_int_pair p x y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |->_)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |->_)
+  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
 .
 
 Definition swap_int_pair_partial_solve_wit_4 :=
-forall (y: Z) (p_pre: Z),
-  (store_int_pair p_pre y y )
+forall (y: Z) (p: Z) ,
+  (store_int_pair p y y )
 |--
-  ((&((p_pre)  # "int_pair" ->ₛ "b")) # Int  |->_)
-  **  ((&((p_pre)  # "int_pair" ->ₛ "a")) # Int  |-> y)
+  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |->_)
+  **  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> y)
 .
 
 Module Type VC_Correct.

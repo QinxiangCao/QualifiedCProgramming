@@ -412,7 +412,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
   apply (proj1 (Z.lt_succ_r _ _)).
-  change (y_pre mod 10 < 10).
+  change (y mod 10 < 10).
   apply Z.mod_pos_bound; lia.
 Qed.
 
@@ -420,7 +420,7 @@ Lemma proof_of_next_year_entail_wit_1_split_goal_2 : next_year_entail_wit_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  apply (proj1 (Z.mod_pos_bound y_pre 10 ltac:(lia))).
+  apply (proj1 (Z.mod_pos_bound y 10 ltac:(lia))).
 Qed.
 
 Lemma proof_of_next_year_entail_wit_1_split_goal_3 : next_year_entail_wit_1_split_goal_3.
@@ -428,7 +428,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
   apply (proj1 (Z.lt_succ_r _ _)).
-  change ((y_pre / 10) mod 10 < 10).
+  change ((y / 10) mod 10 < 10).
   apply Z.mod_pos_bound; lia.
 Qed.
 
@@ -436,7 +436,7 @@ Lemma proof_of_next_year_entail_wit_1_split_goal_4 : next_year_entail_wit_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  apply (proj1 (Z.mod_pos_bound (y_pre / 10) 10 ltac:(lia))).
+  apply (proj1 (Z.mod_pos_bound (y / 10) 10 ltac:(lia))).
 Qed.
 
 Lemma proof_of_next_year_entail_wit_1_split_goal_5 : next_year_entail_wit_1_split_goal_5.
@@ -444,7 +444,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
   apply (proj1 (Z.lt_succ_r _ _)).
-  change ((y_pre / 100) mod 10 < 10).
+  change ((y / 100) mod 10 < 10).
   apply Z.mod_pos_bound; lia.
 Qed.
 
@@ -452,7 +452,7 @@ Lemma proof_of_next_year_entail_wit_1_split_goal_6 : next_year_entail_wit_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  apply (proj1 (Z.mod_pos_bound (y_pre / 100) 10 ltac:(lia))).
+  apply (proj1 (Z.mod_pos_bound (y / 100) 10 ltac:(lia))).
 Qed.
 
 Lemma proof_of_next_year_entail_wit_1_split_goal_7 : next_year_entail_wit_1_split_goal_7.
@@ -460,7 +460,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
   apply (proj1 (Z.lt_succ_r _ _)).
-  change (y_pre / 1000 < 10).
+  change (y / 1000 < 10).
   apply Z.div_lt_upper_bound; lia.
 Qed.
 
@@ -488,13 +488,13 @@ Qed.
 Lemma proof_of_next_year_entail_wit_1_split_goal_10 : next_year_entail_wit_1_split_goal_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hy100 : 0 <= y_pre / 100) by (apply Z.div_pos; lia).
-  assert (Hy10 : 0 <= y_pre / 10) by (apply Z.div_pos; lia).
+  assert (Hy100 : 0 <= y / 100) by (apply Z.div_pos; lia).
+  assert (Hy10 : 0 <= y / 10) by (apply Z.div_pos; lia).
   unfold YearDigits.
   repeat rewrite Z.quot_div_nonneg by lia.
-  rewrite (Z.rem_mod_nonneg y_pre 10) by lia.
-  rewrite (Z.rem_mod_nonneg (y_pre / 10) 10) by lia.
-  rewrite (Z.rem_mod_nonneg (y_pre / 100) 10) by lia.
+  rewrite (Z.rem_mod_nonneg y 10) by lia.
+  rewrite (Z.rem_mod_nonneg (y / 10) 10) by lia.
+  rewrite (Z.rem_mod_nonneg (y / 100) 10) by lia.
   reflexivity.
 Qed.
 
@@ -517,7 +517,7 @@ Lemma proof_of_next_year_entail_wit_2_1 : next_year_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Left.
-  Exists (YearDigits y_pre).
+  Exists (YearDigits y).
   subst pos.
   unfold DigitLower in *; simpl in *.
   split_pure_spatial.
@@ -530,7 +530,7 @@ Lemma proof_of_next_year_entail_wit_2_2 : next_year_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Left.
-  Exists (YearDigits y_pre).
+  Exists (YearDigits y).
   unfold DigitLower in *.
   destruct (Z.eq_dec pos 0); [contradiction |].
   split_pure_spatial.
@@ -544,13 +544,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -563,13 +563,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -582,13 +582,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -601,13 +601,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -620,13 +620,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -639,13 +639,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -658,13 +658,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -677,13 +677,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -694,17 +694,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_1_split_goal_9 : next_year_entail_wit_3_1_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) cand).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) cand).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_accept_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   unfold LegalNext. split; [lia |]. split; [lia |].
   rewrite Hcand_value.
   apply at_most_one_digit_candidate__candidate_scan; try lia.
@@ -714,7 +714,7 @@ Lemma proof_of_next_year_entail_wit_3_1_split_goal_10 : next_year_entail_wit_3_1
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -738,13 +738,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -757,13 +757,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -776,13 +776,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -795,13 +795,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -814,13 +814,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -833,13 +833,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -852,13 +852,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -871,13 +871,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -888,17 +888,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_2_split_goal_9 : next_year_entail_wit_3_2_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) cand).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) cand).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_accept_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   unfold LegalNext. split; [lia |]. split; [lia |].
   rewrite Hcand_value.
   apply at_most_one_digit_candidate__candidate_scan; try lia.
@@ -908,7 +908,7 @@ Lemma proof_of_next_year_entail_wit_3_2_split_goal_10 : next_year_entail_wit_3_2
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -932,13 +932,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -951,13 +951,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -970,13 +970,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -989,13 +989,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1008,13 +1008,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1027,13 +1027,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1046,13 +1046,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1065,13 +1065,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1082,17 +1082,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_3_split_goal_9 : next_year_entail_wit_3_3_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) cand).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) cand).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_accept_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   unfold LegalNext. split; [lia |]. split; [lia |].
   rewrite Hcand_value.
   apply at_most_one_digit_candidate__candidate_scan; try lia.
@@ -1102,7 +1102,7 @@ Lemma proof_of_next_year_entail_wit_3_3_split_goal_10 : next_year_entail_wit_3_3
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -1126,13 +1126,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1145,13 +1145,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1164,13 +1164,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1183,13 +1183,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1202,13 +1202,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1221,13 +1221,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1240,13 +1240,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1259,13 +1259,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1276,17 +1276,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_4_split_goal_9 : next_year_entail_wit_3_4_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) cand).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) cand).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_accept_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   unfold LegalNext. split; [lia |]. split; [lia |].
   rewrite Hcand_value.
   apply at_most_one_digit_candidate__candidate_scan; try lia.
@@ -1296,7 +1296,7 @@ Lemma proof_of_next_year_entail_wit_3_4_split_goal_10 : next_year_entail_wit_3_4
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -1320,13 +1320,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1339,13 +1339,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1358,13 +1358,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1377,13 +1377,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1396,13 +1396,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1415,13 +1415,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1434,13 +1434,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1453,13 +1453,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1470,17 +1470,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_5_split_goal_9 : next_year_entail_wit_3_5_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   left. unfold LegalNext. intros [[_ _] [Hprev _]]. unfold cand in *. lia.
 Qed.
 
@@ -1488,7 +1488,7 @@ Lemma proof_of_next_year_entail_wit_3_5_split_goal_10 : next_year_entail_wit_3_5
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -1512,13 +1512,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1531,13 +1531,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1550,13 +1550,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1569,13 +1569,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1588,13 +1588,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1607,13 +1607,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1626,13 +1626,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1645,13 +1645,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1662,17 +1662,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_6_split_goal_9 : next_year_entail_wit_3_6_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   left. unfold LegalNext. intros [[_ _] [Hprev _]]. unfold cand in *. lia.
 Qed.
 
@@ -1680,7 +1680,7 @@ Lemma proof_of_next_year_entail_wit_3_6_split_goal_10 : next_year_entail_wit_3_6
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -1704,13 +1704,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1723,13 +1723,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1742,13 +1742,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1761,13 +1761,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1780,13 +1780,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1799,13 +1799,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1818,13 +1818,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1837,13 +1837,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1854,17 +1854,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_7_split_goal_9 : next_year_entail_wit_3_7_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   left. unfold LegalNext. intros [[Hmin _] _]. unfold cand in *. lia.
 Qed.
 
@@ -1872,7 +1872,7 @@ Lemma proof_of_next_year_entail_wit_3_7_split_goal_10 : next_year_entail_wit_3_7
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -1896,13 +1896,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1915,13 +1915,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1934,13 +1934,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1953,13 +1953,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1972,13 +1972,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -1991,13 +1991,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2010,13 +2010,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2029,13 +2029,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2046,17 +2046,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_8_split_goal_9 : next_year_entail_wit_3_8_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   left. unfold LegalNext. intros [[Hmin _] _]. unfold cand in *. lia.
 Qed.
 
@@ -2064,7 +2064,7 @@ Lemma proof_of_next_year_entail_wit_3_8_split_goal_10 : next_year_entail_wit_3_8
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -2088,13 +2088,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2107,13 +2107,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2126,13 +2126,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2145,13 +2145,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2164,13 +2164,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2183,13 +2183,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2202,13 +2202,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2221,13 +2221,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2238,17 +2238,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_9_split_goal_9 : next_year_entail_wit_3_9_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   left. unfold LegalNext. intros [[_ Hmax] _]. unfold cand in *. lia.
 Qed.
 
@@ -2256,7 +2256,7 @@ Lemma proof_of_next_year_entail_wit_3_9_split_goal_10 : next_year_entail_wit_3_9
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -2280,13 +2280,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2299,13 +2299,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2318,13 +2318,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2337,13 +2337,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2356,13 +2356,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2375,13 +2375,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2394,13 +2394,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2413,13 +2413,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2430,17 +2430,17 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_10_split_goal_9 : next_year_entail_wit_3_10_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
   left. unfold LegalNext. intros [[_ Hmax] _]. unfold cand in *. lia.
 Qed.
 
@@ -2448,7 +2448,7 @@ Lemma proof_of_next_year_entail_wit_3_10_split_goal_10 : next_year_entail_wit_3_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -2472,13 +2472,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2491,13 +2491,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2510,13 +2510,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2529,13 +2529,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2548,13 +2548,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2567,13 +2567,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2586,13 +2586,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2605,13 +2605,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2622,24 +2622,24 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_11_split_goal_9 : next_year_entail_wit_3_11_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_3_11_split_goal_10 : next_year_entail_wit_3_11_split_goal_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -2663,13 +2663,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2682,13 +2682,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 3) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2701,13 +2701,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2720,13 +2720,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 2) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2739,13 +2739,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2758,13 +2758,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 1) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2777,13 +2777,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2796,13 +2796,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
   match goal with
-  | H : digits_2 = replace_Znth pos ?old (YearDigits y_pre) |- _ =>
-      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y_pre));
+  | H : digits = replace_Znth pos ?old (YearDigits y) |- _ =>
+      rewrite <- (replace_Znth_overwrite__candidate_scan pos v old (YearDigits y));
       rewrite <- H
   | _ => idtac
   end.
-  assert (Zlength digits_2 = 4) as Hlen.
-  { match goal with H : digits_2 = _ |- _ => rewrite H end.
+  assert (Zlength digits = 4) as Hlen.
+  { match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite Zlength_replace_Znth. reflexivity. }
   destruct (Z.eq_dec pos 0) as [-> | Hneq].
   - rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
@@ -2813,24 +2813,24 @@ Qed.
 Lemma proof_of_next_year_entail_wit_3_12_split_goal_9 : next_year_entail_wit_3_12_split_goal_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  set (cand := Znth 0 (replace_Znth pos v digits_2) 0 * 1000 +
-    Znth 1 (replace_Znth pos v digits_2) 0 * 100 +
-    Znth 2 (replace_Znth pos v digits_2) 0 * 10 +
-    Znth 3 (replace_Znth pos v digits_2) 0).
-  change (BestScanned y_pre prev_pre pos (v + 1) best).
-  assert (Hcand_value : cand = CandidateValue y_pre pos v).
+  set (cand := Znth 0 (replace_Znth pos v digits) 0 * 1000 +
+    Znth 1 (replace_Znth pos v digits) 0 * 100 +
+    Znth 2 (replace_Znth pos v digits) 0 * 10 +
+    Znth 3 (replace_Znth pos v digits) 0).
+  change (BestScanned y prev pos (v + 1) best).
+  assert (Hcand_value : cand = CandidateValue y pos v).
   { unfold cand, CandidateValue, DigitsValue.
-    match goal with H : digits_2 = _ |- _ => rewrite H end.
+    match goal with H : digits = _ |- _ => rewrite H end.
     repeat rewrite replace_Znth_overwrite__candidate_scan. ring. }
   eapply (best_scanned_reject_candidate__candidate_scan
-            y_pre prev_pre pos v best cand); try eassumption; try lia.
+            y prev pos v best cand); try eassumption; try lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_3_12_split_goal_10 : next_year_entail_wit_3_12_split_goal_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (v + 1 - 1) with v by lia.
-  match goal with H : digits_2 = _ |- _ => rewrite H end.
+  match goal with H : digits = _ |- _ => rewrite H end.
   repeat rewrite replace_Znth_overwrite__candidate_scan. reflexivity.
 Qed.
 
@@ -2874,56 +2874,56 @@ Lemma proof_of_next_year_entail_wit_4_2_split_goal_1 : next_year_entail_wit_4_2_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (y_pre mod 10 <= 9).
-  destruct (Z.mod_pos_bound y_pre 10 ltac:(lia)); lia.
+  change (y mod 10 <= 9).
+  destruct (Z.mod_pos_bound y 10 ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_4_2_split_goal_2 : next_year_entail_wit_4_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (0 <= y_pre mod 10).
-  destruct (Z.mod_pos_bound y_pre 10 ltac:(lia)); lia.
+  change (0 <= y mod 10).
+  destruct (Z.mod_pos_bound y 10 ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_4_2_split_goal_3 : next_year_entail_wit_4_2_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (y_pre / 10 mod 10 <= 9).
-  destruct (Z.mod_pos_bound (y_pre / 10) 10 ltac:(lia)); lia.
+  change (y / 10 mod 10 <= 9).
+  destruct (Z.mod_pos_bound (y / 10) 10 ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_4_2_split_goal_4 : next_year_entail_wit_4_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (0 <= y_pre / 10 mod 10).
-  destruct (Z.mod_pos_bound (y_pre / 10) 10 ltac:(lia)); lia.
+  change (0 <= y / 10 mod 10).
+  destruct (Z.mod_pos_bound (y / 10) 10 ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_4_2_split_goal_5 : next_year_entail_wit_4_2_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (y_pre / 100 mod 10 <= 9).
-  destruct (Z.mod_pos_bound (y_pre / 100) 10 ltac:(lia)); lia.
+  change (y / 100 mod 10 <= 9).
+  destruct (Z.mod_pos_bound (y / 100) 10 ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_4_2_split_goal_6 : next_year_entail_wit_4_2_split_goal_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (0 <= y_pre / 100 mod 10).
-  destruct (Z.mod_pos_bound (y_pre / 100) 10 ltac:(lia)); lia.
+  change (0 <= y / 100 mod 10).
+  destruct (Z.mod_pos_bound (y / 100) 10 ltac:(lia)); lia.
 Qed.
 
 Lemma proof_of_next_year_entail_wit_4_2_split_goal_7 : next_year_entail_wit_4_2_split_goal_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (y_pre / 1000 <= 9).
-  pose proof (Z.div_lt_upper_bound y_pre 1000 10 ltac:(lia) ltac:(lia)).
+  change (y / 1000 <= 9).
+  pose proof (Z.div_lt_upper_bound y 1000 10 ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -2931,8 +2931,8 @@ Lemma proof_of_next_year_entail_wit_4_2_split_goal_8 : next_year_entail_wit_4_2_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold YearDigits; simpl.
-  change (0 <= y_pre / 1000).
-  pose proof (Z.div_pos y_pre 1000 ltac:(lia) ltac:(lia)).
+  change (0 <= y / 1000).
+  pose proof (Z.div_pos y 1000 ltac:(lia) ltac:(lia)).
   lia.
 Qed.
 
@@ -2945,15 +2945,15 @@ Proof.
   - left; split; [exact Hbest|].
     intros cand Hcand.
     apply Hnone.
-    apply (proj2 (cursor_finished_position_equiv__cursor_completion y_pre pos cand ltac:(lia))).
+    apply (proj2 (cursor_finished_position_equiv__cursor_completion y pos cand ltac:(lia))).
     exact Hcand.
   - right; split.
-    + apply (proj1 (cursor_finished_position_equiv__cursor_completion y_pre pos best ltac:(lia))).
+    + apply (proj1 (cursor_finished_position_equiv__cursor_completion y pos best ltac:(lia))).
       exact Hcursor.
     + split; [exact Hlegal|].
       intros cand Hcand Hcandlegal.
       apply Hmin; [|exact Hcandlegal].
-      apply (proj2 (cursor_finished_position_equiv__cursor_completion y_pre pos cand ltac:(lia))).
+      apply (proj2 (cursor_finished_position_equiv__cursor_completion y pos cand ltac:(lia))).
       exact Hcand.
 Qed.
 
@@ -3016,17 +3016,20 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (IntArray.full_shape_to_seg_shape out_pre n_pre).
-  cancel (IntArray.seg_shape out_pre 0 n_pre).
+  sep_apply_l_atomic (IntArray.full_shape_to_seg_shape out n).
+  cancel (IntArray.seg_shape out 0 n).
 Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
@@ -3035,29 +3038,24 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
-Qed.
-
-Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_spatial : solver_entail_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite (IntArray.missing_i_shape_unfold out_pre i i n_pre) by lia.
+  rewrite (IntArray.missing_i_shape_unfold out i i n) by lia.
   Left.
   split_pure_spatial.
-  - cancel (IntArray.seg_shape out_pre (i + 1) n_pre).
+  - cancel (IntArray.seg_shape out (i + 1) n).
   - dump_pre_spatial. lia.
 Qed.
+
+
 
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_split_goal_spatial.
-  - Goal_apply proof_of_solver_entail_wit_2_split_goal_1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
@@ -3065,62 +3063,62 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst i prev.
   assert (Hreplace :
-    replace_Znth (Zlength done_2) retval (done_2 ++ (old_out :: nil)) =
-    done_2 ++ (retval :: nil)).
+    replace_Znth (Zlength done) retval (done ++ (old_out :: nil)) =
+    done ++ (retval :: nil)).
   {
     apply replace_Znth_at_snoc_slot__solver_prefix_extension.
   }
   rewrite Hreplace in PreH1 |-.
   assert (Hretval_nonneg : 0 <= retval).
   {
-    rewrite (app_Znth2 0 done_2 (retval :: nil) (Zlength done_2)) in PreH1 by lia.
-    replace (Zlength done_2 - Zlength done_2) with 0 in PreH1 by lia.
+    rewrite (app_Znth2 0 done (retval :: nil) (Zlength done)) in PreH1 by lia.
+    replace (Zlength done - Zlength done) with 0 in PreH1 by lia.
     change (retval >= 0) in PreH1.
     lia.
   }
   assert (Hminimal :
-    MinimalNext (Znth (Zlength done_2) input_years 0)
-      (PreviousYear done_2) retval).
+    MinimalNext (Znth (Zlength done) input_years 0)
+      (PreviousYear done) retval).
   {
     unfold NextYearResult in PreH2.
     destruct PreH2 as [[Hminus _] | Hminimal]; [lia | exact Hminimal].
   }
-  assert (Hgreedy : GreedyPrefix input_years (done_2 ++ (retval :: nil))).
+  assert (Hgreedy : GreedyPrefix input_years (done ++ (retval :: nil))).
   {
     apply greedy_prefix_snoc__solver_prefix_extension; auto.
     rewrite <- PreH5.
     lia.
   }
-  assert (Hlen : Zlength (done_2 ++ (retval :: nil)) = Zlength done_2 + 1).
+  assert (Hlen : Zlength (done ++ (retval :: nil)) = Zlength done + 1).
   {
     rewrite Zlength_app, Zlength_cons, Zlength_nil.
     lia.
   }
-  assert (Hprevious : PreviousYear (done_2 ++ (retval :: nil)) = retval).
+  assert (Hprevious : PreviousYear (done ++ (retval :: nil)) = retval).
   {
     apply previous_year_snoc__solver_prefix_extension.
   }
   assert (Hlast :
-    Znth (Zlength done_2) (done_2 ++ (retval :: nil)) 0 = retval).
+    Znth (Zlength done) (done ++ (retval :: nil)) 0 = retval).
   {
-    rewrite (app_Znth2 0 done_2 (retval :: nil) (Zlength done_2)) by lia.
-    replace (Zlength done_2 - Zlength done_2) with 0 by lia.
+    rewrite (app_Znth2 0 done (retval :: nil) (Zlength done)) by lia.
+    replace (Zlength done - Zlength done) with 0 by lia.
     reflexivity.
   }
   rewrite Hreplace.
-  Exists (done_2 ++ (retval :: nil)).
+  Exists (done ++ (retval :: nil)).
   split_pure_spatial.
   - sep_apply_l_atomic
-      (IntArray.full_to_seg out_pre (Zlength done_2 + 1)
-         (done_2 ++ (retval :: nil))).
+      (IntArray.full_to_seg out (Zlength done + 1)
+         (done ++ (retval :: nil))).
     sep_apply_l_atomic
       (IntArray.missing_i_shape_to_seg_shape_head
-         out_pre (Zlength done_2) n_pre).
+         out (Zlength done) n).
     + dump_pre_spatial. lia.
-    + cancel (IntArray.full years_pre n_pre input_years).
-      cancel (IntArray.seg out_pre 0 (Zlength done_2 + 1)
-        (done_2 ++ (retval :: nil))).
-      cancel (IntArray.seg_shape out_pre (Zlength done_2 + 1) n_pre).
+    + cancel (IntArray.full years n input_years).
+      cancel (IntArray.seg out 0 (Zlength done + 1)
+        (done ++ (retval :: nil))).
+      cancel (IntArray.seg_shape out (Zlength done + 1) n).
   - split_pures.
     + dump_pre_spatial. exact PreH3.
     + dump_pre_spatial. exact PreH4.
@@ -3136,7 +3134,7 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   assert (Hvalid : ValidYears input_years done).
   { eapply greedy_prefix_full_valid_years__solver_results; eauto; lia. }
@@ -3146,11 +3144,11 @@ Proof.
   split_pure_spatial.
   - rewrite Hi.
     rewrite IntArray.seg_shape_empty.
-    sep_apply_l_atomic (IntArray.seg_to_full out_pre 0 n_pre done).
-    replace (out_pre + 0 * sizeof(INT)) with out_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
-    cancel (IntArray.full out_pre n_pre done).
-    cancel (IntArray.full years_pre n_pre input_years).
+    sep_apply_l_atomic (IntArray.seg_to_full out 0 n done).
+    replace (out + 0 * sizeof(INT)) with out by lia.
+    replace (n - 0) with n by lia.
+    cancel (IntArray.full out n done).
+    cancel (IntArray.full years n input_years).
   - split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -3178,18 +3176,18 @@ Lemma proof_of_solver_return_wit_2_split_goal_spatial : solver_return_wit_2_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply_l_atomic
-    (IntArray.full_to_full_shape out_pre (i + 1)
+    (IntArray.full_to_full_shape out (i + 1)
       (replace_Znth i retval (done ++ old_out :: nil))).
   sep_apply_l_atomic
-    (IntArray.missing_i_shape_to_seg_shape_head out_pre i n_pre ltac:(lia)).
-  sep_apply_l_atomic (IntArray.full_shape_to_seg_shape out_pre (i + 1)).
+    (IntArray.missing_i_shape_to_seg_shape_head out i n ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_shape_to_seg_shape out (i + 1)).
   sep_apply_l_atomic
-    (IntArray.seg_shape_merge_to_seg_shape out_pre 0 (i + 1) n_pre
+    (IntArray.seg_shape_merge_to_seg_shape out 0 (i + 1) n
       ltac:(lia)).
-  sep_apply_l_atomic (IntArray.seg_shape_to_full_shape out_pre 0 n_pre).
-  replace (out_pre + 0 * sizeof(INT)) with out_pre by lia.
-  replace (n_pre - 0) with n_pre by lia.
-  cancel (IntArray.full_shape out_pre n_pre).
+  sep_apply_l_atomic (IntArray.seg_shape_to_full_shape out 0 n).
+  replace (out + 0 * sizeof(INT)) with out by lia.
+  replace (n - 0) with n by lia.
+  cancel (IntArray.full_shape out n).
 Qed.
 
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.

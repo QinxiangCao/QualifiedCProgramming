@@ -93,7 +93,7 @@ Proof.
   unfold LayerSumPrefix in PreH18.
   destruct PreH18 as [_ [_ [_ [_ [_ Hnext]]]]].
   specialize (Hnext ltac:(lia)).
-  assert (Hprod_layer : prod = LayerValue ps es k).
+  assert (Hprod_layer : prod_2 = LayerValue ps es k).
   { unfold LayerValue. rewrite PreH8. exact Hprod_eq. }
   rewrite Hprod_layer.
   dump_pre_spatial.
@@ -149,9 +149,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (factor_scan_divisible_starts_extract__extraction_start
-      n_pre n d ps_2 es_2 PreH14 PreH1 PreH2)
+      n n_2 d ps es PreH14 PreH1 PreH2)
     as [Hscale Hextract].
-  Exists 0 es_2 ps_2.
+  Exists ps es 0.
   split_pure_spatial.
   - repeat cancel.
   - split_pures; dump_pre_spatial;
@@ -163,7 +163,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (factor_extract_divide_step__extraction_start
-      n_pre n d ps_2 es_2 e_2 PreH13 PreH12 PreH1)
+      n n_2 d ps es e PreH13 PreH12 PreH1)
     as [Hscale Hextract].
   pose proof Hextract as Hextract_fields.
   unfold FactorExtract in Hextract_fields.
@@ -171,17 +171,17 @@ Proof.
     (Horig & Hremb & Hd & Hcap & Hprof & Hlt & Hprime & He & Heq & Hscan & Hzero).
   destruct Hremb as [Hqpos Hqbound].
   assert (Hreplace :
-    replace_Znth m (Znth (m - 0) (es_2 ++ (e_2 :: nil)) 0 + 1)
-      (es_2 ++ (e_2 :: nil)) = es_2 ++ ((e_2 + 1) :: nil)).
+    replace_Znth m (Znth (m - 0) (es ++ (e :: nil)) 0 + 1)
+      (es ++ (e :: nil)) = es ++ ((e + 1) :: nil)).
   { replace (m - 0) with m by lia.
     rewrite <- PreH11.
     apply replace_Znth_last_increment__extraction_start. }
   rewrite Hreplace.
-  Exists (e_2 + 1) es_2 ps_2.
+  Exists ps es (e + 1).
   split_pure_spatial.
   - sep_apply_l_atomic
       (Int64Array.full_to_seg (&( "ex" )) (m + 1)
-        (es_2 ++ ((e_2 + 1) :: nil))).
+        (es ++ ((e + 1) :: nil))).
     repeat cancel.
   - split_pures; dump_pre_spatial;
       try lia; try assumption; try reflexivity.
@@ -191,7 +191,7 @@ Lemma proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (factor_extract_nondividing_to_scan__scan_completion
-    n_pre n d ps_2 es_2 e PreH13 PreH12 PreH1) as Hclose.
+    n n_2 d ps es e PreH13 PreH12 PreH1) as Hclose.
   exact (proj1 Hclose).
 Qed.
 
@@ -211,7 +211,7 @@ Lemma proof_of_solver_entail_wit_4_1_split_goal_4 : solver_entail_wit_4_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (factor_extract_nondividing_to_scan__scan_completion
-    n_pre n d ps_2 es_2 e PreH13 PreH12 PreH1) as Hclose.
+    n n_2 d ps es e PreH13 PreH12 PreH1) as Hclose.
   destruct Hclose as [_ [Hcapacity _]]. lia.
 Qed.
 
@@ -219,7 +219,7 @@ Lemma proof_of_solver_entail_wit_4_1_split_goal_5 : solver_entail_wit_4_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (factor_extract_nondividing_to_scan__scan_completion
-    n_pre n d ps_2 es_2 e PreH13 PreH12 PreH1) as Hclose.
+    n n_2 d ps es e PreH13 PreH12 PreH1) as Hclose.
   destruct Hclose as [_ [_ Hdnext]].
   nia.
 Qed.
@@ -228,7 +228,7 @@ Lemma proof_of_solver_entail_wit_4_1_split_goal_6 : solver_entail_wit_4_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (factor_extract_nondividing_to_scan__scan_completion
-    n_pre n d ps_2 es_2 e PreH13 PreH12 PreH1) as Hclose.
+    n n_2 d ps es e PreH13 PreH12 PreH1) as Hclose.
   destruct Hclose as [_ [_ Hdnext]]. exact Hdnext.
 Qed.
 
@@ -265,7 +265,7 @@ Lemma proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   exact (factor_scan_finish_prime__scan_completion
-    n_pre n d ps_2 es_2 ltac:(lia) ltac:(lia) PreH14).
+    n n_2 d ps es ltac:(lia) ltac:(lia) PreH14).
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1_split_goal_2 : solver_entail_wit_5_1_split_goal_2.
@@ -292,7 +292,7 @@ Lemma proof_of_solver_entail_wit_5_2_split_goal_1 : solver_entail_wit_5_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (factor_scan_finish_unit__scan_completion
-    n_pre n d ps_2 es_2 PreH1 PreH14) as Hfinish.
+    n n_2 d ps es PreH1 PreH14) as Hfinish.
   tauto.
 Qed.
 
@@ -300,7 +300,7 @@ Lemma proof_of_solver_entail_wit_5_2_split_goal_2 : solver_entail_wit_5_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (factor_scan_finish_unit__scan_completion
-    n_pre n d ps_2 es_2 PreH1 PreH14) as Hfinish.
+    n n_2 d ps es PreH1 PreH14) as Hfinish.
   lia.
 Qed.
 
@@ -366,12 +366,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (prefix_scan_completion__maximum_scan
-       n_pre ps_2 es_2 m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
+       n ps es m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
     as (_ & Hmaximum & Hmx).
   pose proof PreH13 as Hfactor_copy.
   unfold PrimeFactorization in Hfactor_copy.
   destruct Hfactor_copy as (_ & _ & Hprofile & Hfactorpower).
-  pose proof (layer_value_le_factor_power__prefix_maximum ps_2 es_2 Hprofile)
+  pose proof (layer_value_le_factor_power__prefix_maximum ps es Hprofile)
     as Hlayer.
   unfold LayerSumPrefix.
   split; [exact PreH13 |].
@@ -388,7 +388,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (prefix_scan_completion__maximum_scan
-       n_pre ps_2 es_2 m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
+       n ps es m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
     as (_ & Hmaximum & _).
   apply LayerOptimalityCertificate_proved; assumption.
 Qed.
@@ -398,7 +398,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (prefix_scan_completion__maximum_scan
-       n_pre ps_2 es_2 m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
+       n ps es m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
     as (_ & Hmaximum & _).
   exact Hmaximum.
 Qed.
@@ -408,7 +408,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (prefix_scan_completion__maximum_scan
-       n_pre ps_2 es_2 m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
+       n ps es m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
     as (_ & _ & Hmx).
   lia.
 Qed.
@@ -418,7 +418,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (prefix_scan_completion__maximum_scan
-       n_pre ps_2 es_2 m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
+       n ps es m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
     as (_ & _ & Hmx).
   lia.
 Qed.
@@ -428,7 +428,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof
     (prefix_scan_completion__maximum_scan
-       n_pre ps_2 es_2 m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
+       n ps es m i maxe PreH13 PreH6 PreH1 PreH11 PreH9 PreH12)
     as (_ & _ & Hmx).
   lia.
 Qed.
@@ -448,7 +448,7 @@ Lemma proof_of_solver_entail_wit_9_split_goal_1 : solver_entail_wit_9_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   exact (layer_product_prefix_zero__layer_accumulation
-    n_pre ps_2 es_2 maxe k total PreH1 PreH16).
+    n ps es maxe k total PreH1 PreH16).
 Qed.
 
 Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
@@ -462,7 +462,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (i - 0) with i in * by lia.
   exact (layer_product_prefix_step_in__layer_accumulation
-    n_pre ps_2 es_2 k i prod PreH20 ltac:(lia) ltac:(lia)).
+    n ps es k i prod_2 PreH20 ltac:(lia) ltac:(lia)).
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_1 : solver_entail_wit_10_1.
@@ -476,7 +476,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (i - 0) with i in * by lia.
   exact (layer_product_prefix_step_out__layer_accumulation
-    n_pre ps_2 es_2 k i prod PreH20 ltac:(lia) ltac:(lia)).
+    n ps es k i prod_2 PreH20 ltac:(lia) ltac:(lia)).
 Qed.
 
 Lemma proof_of_solver_entail_wit_10_2 : solver_entail_wit_10_2.
@@ -501,18 +501,18 @@ Lemma proof_of_solver_entail_wit_12 : solver_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (layer_sum_completion_answer__final_result
-    n_pre ps_2 es_2 maxe k total ltac:(lia) PreH13 PreH16) as Hanswer.
+    n ps es maxe k total ltac:(lia) PreH13 PreH16) as Hanswer.
   assert (Hk : k = maxe + 1) by lia.
   rewrite Hk in PreH16.
-  Exists es_2 ps_2.
+  Exists ps es.
   split_pure_spatial.
   - sep_apply_l_atomic
-      (Int64Array.seg_to_undef_seg (&( "pr" )) 0 m ps_2).
+      (Int64Array.seg_to_undef_seg (&( "pr" )) 0 m ps).
     sep_apply_l_atomic
       (Int64Array.undef_seg_merge_to_undef_full (&( "pr" )) 0 m 40).
     + dump_pre_spatial. lia.
     + sep_apply_l_atomic
-        (Int64Array.seg_to_undef_seg (&( "ex" )) 0 m es_2).
+        (Int64Array.seg_to_undef_seg (&( "ex" )) 0 m es).
       sep_apply_l_atomic
         (Int64Array.undef_seg_merge_to_undef_full (&( "ex" )) 0 m 40).
       * dump_pre_spatial. lia.

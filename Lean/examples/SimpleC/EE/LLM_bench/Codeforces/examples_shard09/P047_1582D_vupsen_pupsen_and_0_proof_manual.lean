@@ -9,8 +9,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
-private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
 
 private theorem first_three (values : List Int) (h : 3 ≤ Zlength values) :
     sublist 0 3 values=[Znth 0 values 0,Znth 1 values 0,Znth 2 values 0] := by
@@ -28,7 +28,7 @@ private theorem two_cells (out a b : Int) :
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (int64Array.seg_empty out 2 2)).2)
   Intros
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals solve | assumption | trivial | rfl
 
@@ -43,7 +43,7 @@ private theorem three_cells (out a b c : Int) :
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (int64Array.seg_empty out 3 3)).2)
   Intros
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals solve | assumption | trivial | rfl
 
@@ -57,7 +57,7 @@ theorem proof_of_llabs_return_wit_1 : llabs_return_wit_1 := by
   right
   intro x_pre PreH1 PreH2 PreH3
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial
     all_goals first
       | exact proof_of_llabs_return_wit_1_split_goal_1 x_pre PreH1 PreH2 PreH3
@@ -71,41 +71,41 @@ theorem proof_of_llabs_return_wit_2 : llabs_return_wit_2 := by
   right
   intro x_pre PreH1 PreH2 PreH3
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial
     all_goals first
       | exact proof_of_llabs_return_wit_2_split_goal_1 x_pre PreH1 PreH2 PreH3
 
 theorem proof_of_gcdll_entail_wit_2_split_goal_1 : gcdll_entail_wit_2_split_goal_1 := by
-  intro a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   unfold GcdValue at *
   rw [Z.gcd_comm b (Z.rem a b),Z.gcd_rem a b PreH6,Z.gcd_comm b a]
   exact PreH5
 
 theorem proof_of_gcdll_entail_wit_2_split_goal_2 : gcdll_entail_wit_2_split_goal_2 := by
-  intro a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   have hr := Z.rem_bound_pos_pos a b (by omega) (by omega)
   omega
 
 theorem proof_of_gcdll_entail_wit_2_split_goal_3 : gcdll_entail_wit_2_split_goal_3 := by
-  intro a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   have hr := Z.rem_bound_pos_pos a b (by omega) (by omega)
   omega
 
 theorem proof_of_gcdll_entail_wit_2 : gcdll_entail_wit_2 := by
   unfold gcdll_entail_wit_2
   right
-  intro a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  intro a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
-      | exact proof_of_gcdll_entail_wit_2_split_goal_1 a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-      | exact proof_of_gcdll_entail_wit_2_split_goal_2 a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
-      | exact proof_of_gcdll_entail_wit_2_split_goal_3 a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+      | exact proof_of_gcdll_entail_wit_2_split_goal_1 a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+      | exact proof_of_gcdll_entail_wit_2_split_goal_2 a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+      | exact proof_of_gcdll_entail_wit_2_split_goal_3 a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
 
 theorem proof_of_gcdll_return_wit_1_split_goal_1 : gcdll_return_wit_1_split_goal_1 := by
-  intro a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  intro a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   subst b
   unfold GcdValue at *
   rw [Z.gcd_0_r,(Z.abs_eq_iff a).mpr PreH1] at PreH6
@@ -114,20 +114,20 @@ theorem proof_of_gcdll_return_wit_1_split_goal_1 : gcdll_return_wit_1_split_goal
 theorem proof_of_gcdll_return_wit_1 : gcdll_return_wit_1 := by
   unfold gcdll_return_wit_1
   right
-  intro a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  intro a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial
     all_goals first
-      | exact proof_of_gcdll_return_wit_1_split_goal_1 a_pre b_pre b a PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+      | exact proof_of_gcdll_return_wit_1_split_goal_1 a_pre b_pre a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
 
 theorem proof_of_pair_fill_safety_wit_2_split_goal_1 : pair_fill_safety_wit_2_split_goal_1 := by
-  intro a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   left; omega
 
 theorem proof_of_pair_fill_safety_wit_2_split_goal_2 : pair_fill_safety_wit_2_split_goal_2 := by
-  intro a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   unfold GcdValue at PreH1
   rw [PreH1,PreH2,PreH3]
@@ -137,19 +137,19 @@ theorem proof_of_pair_fill_safety_wit_2_split_goal_2 : pair_fill_safety_wit_2_sp
 theorem proof_of_pair_fill_safety_wit_2 : pair_fill_safety_wit_2 := by
   unfold pair_fill_safety_wit_2
   right
-  intro a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   split_pures
   all_goals first
-    | exact proof_of_pair_fill_safety_wit_2_split_goal_1 a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-    | exact proof_of_pair_fill_safety_wit_2_split_goal_2 a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+    | exact proof_of_pair_fill_safety_wit_2_split_goal_1 a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+    | exact proof_of_pair_fill_safety_wit_2_split_goal_2 a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
 
 theorem proof_of_pair_fill_safety_wit_4_split_goal_1 : pair_fill_safety_wit_4_split_goal_1 := by
-  intro a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   left; omega
 
 theorem proof_of_pair_fill_safety_wit_4_split_goal_2 : pair_fill_safety_wit_4_split_goal_2 := by
-  intro a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   unfold GcdValue at PreH1
   rw [PreH1,PreH2,PreH3]
@@ -159,11 +159,11 @@ theorem proof_of_pair_fill_safety_wit_4_split_goal_2 : pair_fill_safety_wit_4_sp
 theorem proof_of_pair_fill_safety_wit_4 : pair_fill_safety_wit_4 := by
   unfold pair_fill_safety_wit_4
   right
-  intro a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   split_pures
   all_goals first
-    | exact proof_of_pair_fill_safety_wit_4_split_goal_1 a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-    | exact proof_of_pair_fill_safety_wit_4_split_goal_2 a_pre b_pre out_pre retval_2 retval_3 retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+    | exact proof_of_pair_fill_safety_wit_4_split_goal_1 a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+    | exact proof_of_pair_fill_safety_wit_4_split_goal_2 a_pre b_pre out_pre retval retval_2 retval_3 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
 
 theorem proof_of_pair_fill_return_wit_1 : pair_fill_return_wit_1 := by
   left
@@ -174,7 +174,7 @@ theorem proof_of_pair_fill_return_wit_1 : pair_fill_return_wit_1 := by
   split_pure_spatial
   · Intros
     split_pure_spatial
-    · cancel
+    · cancel <;> try exact fun _ h => h
     · split_pures <;> dump_pre_spatial
       all_goals assumption
   · dump_pre_spatial
@@ -279,15 +279,10 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   right
   intro values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial
     all_goals first
       | exact proof_of_solver_entail_wit_1_split_goal_1 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-
-theorem proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1 := by
-  intro values n_pre b_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  dump_pre_spatial
-  exact PreH10
 
 theorem proof_of_solver_entail_wit_2_split_goal_spatial : solver_entail_wit_2_split_goal_spatial := by
   intro values n_pre b_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
@@ -310,15 +305,12 @@ theorem proof_of_solver_entail_wit_2_split_goal_spatial : solver_entail_wit_2_sp
   have hs2 := int64Array.seg_single b_pre 2 (Znth 1 values (0 : Int))
   change ((b_pre+16) # Int64 |-> Znth 1 values (0 : Int)) |-- int64Array.seg b_pre 2 3 [Znth 1 values (0 : Int)] at hs2
   sep_apply hs2
-  cancel
+  cancel <;> try exact fun _ h => h
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
-  unfold solver_entail_wit_2
   right
-  intro values n_pre b_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  split_pure_spatial
-  · exact proof_of_solver_entail_wit_2_split_goal_spatial values n_pre b_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  · exact proof_of_solver_entail_wit_2_split_goal_1 values n_pre b_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  exact proof_of_solver_entail_wit_2_split_goal_spatial
+
 
 theorem proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1 := by
   left
@@ -338,7 +330,7 @@ theorem proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1 := by
   split_pure_spatial
   · Intros
     split_pure_spatial
-    · simp only [show (1+1+1 : Int)=3 from rfl]; cancel
+    · simp only [show (1+1+1 : Int)=3 from rfl]; cancel <;> try exact fun _ h => h
     · split_pures <;> dump_pre_spatial
       all_goals assumption
   · split_pures <;> dump_pre_spatial
@@ -361,7 +353,7 @@ theorem proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2 := by
   simp only [show (1+1 : Int)=2 from rfl,List.cons_append,List.nil_append]
   sep_apply (int64Array.seg_merge_to_seg b_pre 0 2 3 [y,-(x+z)] [y] (by omega))
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals solve | assumption | omega | trivial | exact hp | change Z.rem n_pre 2=1; omega
 
@@ -391,7 +383,7 @@ theorem proof_of_solver_entail_wit_3_3 : solver_entail_wit_3_3 := by
   sep_apply (int64Array.mixed_seg_to_undef_seg b_pre 3 n_pre (List.replicate (n_pre-3).toNat None))
   sep_apply (three_cells b_pre (-(Znth 1 values (0 : Int)+Znth 2 values (0 : Int))) (Znth 0 values (0 : Int)) (Znth 0 values (0 : Int)))
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals solve | assumption | omega | trivial | exact hp | change Z.rem n_pre 2=1; omega
 
@@ -399,90 +391,58 @@ theorem proof_of_solver_entail_wit_3_4_split_goal_1 : solver_entail_wit_3_4_spli
   intro values n_pre PreH1 PreH2 PreH3 PreH4 PreH5
   simp [OutputPrefix,sublist,Forall.nil,Zlength,Z.quot]
 
-theorem proof_of_solver_entail_wit_3_4_split_goal_2 : solver_entail_wit_3_4_split_goal_2 := by
-  intro values n_pre PreH1 PreH2 PreH3 PreH4 PreH5
-  exact PreH3
-
 theorem proof_of_solver_entail_wit_3_4 : solver_entail_wit_3_4 := by
   unfold solver_entail_wit_3_4
   right
   intro values n_pre PreH1 PreH2 PreH3 PreH4 PreH5
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first
       | exact proof_of_solver_entail_wit_3_4_split_goal_1 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5
-      | exact proof_of_solver_entail_wit_3_4_split_goal_2 values n_pre PreH1 PreH2 PreH3 PreH4 PreH5
 
-theorem proof_of_solver_entail_wit_4_1_split_goal_1 : solver_entail_wit_4_1_split_goal_1 := by
-  intro values n_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-  exact PreH4
 
 theorem proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1 := by
   unfold solver_entail_wit_4_1
-  right
-  intro values n_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro values a_pre n_pre b_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  Exists written_2
   split_pure_spatial
-  · cancel
-  · dump_pre_spatial
-    all_goals first
-      | exact proof_of_solver_entail_wit_4_1_split_goal_1 values n_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-
-theorem proof_of_solver_entail_wit_4_2_split_goal_1 : solver_entail_wit_4_2_split_goal_1 := by
-  intro values n_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-  exact PreH4
+  · cancel <;> try exact fun _ h => h
+  · split_pures <;> dump_pre_spatial
+    all_goals first | assumption | omega | simpa only [Int.sub_self] using (show Z.rem 0 2 = 0 from rfl)
 
 theorem proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2 := by
   unfold solver_entail_wit_4_2
-  right
-  intro values n_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro values a_pre n_pre b_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  Exists written_2
   split_pure_spatial
-  · cancel
-  · dump_pre_spatial
-    all_goals first
-      | exact proof_of_solver_entail_wit_4_2_split_goal_1 values n_pre written_2 start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-
-theorem proof_of_solver_entail_wit_5_1_split_goal_1 : solver_entail_wit_5_1_split_goal_1 := by
-  intro values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  dump_pre_spatial
-  exact PreH5
+  · cancel <;> try exact fun _ h => h
+  · split_pures <;> dump_pre_spatial
+    all_goals first | assumption | omega | simpa only [Int.sub_self] using (show Z.rem 0 2 = 0 from rfl)
 
 theorem proof_of_solver_entail_wit_5_1_split_goal_spatial : solver_entail_wit_5_1_split_goal_spatial := by
-  intro values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro values n_pre b_pre written_2 start i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   sep_apply (int64Array.undef_seg_split_to_undef_seg b_pre i (i+2) n_pre (by omega))
   sep_apply (int64Array.undef_seg_to_undef_full b_pre i (i+2))
   simp only [show i+2-i=2 by omega,show int64Array.elementStore.sizeA=sizeof(INT64) from rfl]
-  cancel
-  exact naive_C_Rules.toContext.derivable1_refl _
+  cancel <;> try exact fun _ h => h
 
 theorem proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 := by
-  unfold solver_entail_wit_5_1
   right
-  intro values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  split_pure_spatial
-  · exact proof_of_solver_entail_wit_5_1_split_goal_spatial values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  · exact proof_of_solver_entail_wit_5_1_split_goal_1 values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  exact proof_of_solver_entail_wit_5_1_split_goal_spatial
 
-theorem proof_of_solver_entail_wit_5_2_split_goal_1 : solver_entail_wit_5_2_split_goal_1 := by
-  intro values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  dump_pre_spatial
-  exact PreH5
 
 theorem proof_of_solver_entail_wit_5_2_split_goal_spatial : solver_entail_wit_5_2_split_goal_spatial := by
-  intro values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro values n_pre b_pre written_2 start i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   sep_apply (int64Array.undef_seg_split_to_undef_seg b_pre i (i+2) n_pre (by omega))
   sep_apply (int64Array.undef_seg_to_undef_full b_pre i (i+2))
   simp only [show i+2-i=2 by omega,show int64Array.elementStore.sizeA=sizeof(INT64) from rfl]
-  cancel
-  exact naive_C_Rules.toContext.derivable1_refl _
+  cancel <;> try exact fun _ h => h
 
 theorem proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 := by
-  unfold solver_entail_wit_5_2
   right
-  intro values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  split_pure_spatial
-  · exact proof_of_solver_entail_wit_5_2_split_goal_spatial values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  · exact proof_of_solver_entail_wit_5_2_split_goal_1 values n_pre b_pre written_2 i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  exact proof_of_solver_entail_wit_5_2_split_goal_spatial
+
 
 theorem proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1 := by
   left
@@ -502,7 +462,7 @@ theorem proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1 := by
   simp only [Int.add_zero]
   sep_apply (int64Array.seg_merge_to_seg b_pre 0 i (i+2) written_2 pair_out (by omega))
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals solve | assumption | omega | trivial
 
@@ -524,13 +484,13 @@ theorem proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2 := by
   simp only [Int.add_zero]
   sep_apply (int64Array.seg_merge_to_seg b_pre 0 i (i+2) written_2 pair_out (by omega))
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals solve | assumption | omega | trivial
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   left
-  intro values a_pre n_pre b_pre written i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro values a_pre n_pre b_pre written start i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   obtain ⟨he,hspec⟩ := output_prefix_to_spec_by_parity__final_result n_pre values written i start PreH1 PreH2 PreH3 PreH4 (Or.inl PreH6) PreH8 PreH9 PreH10 PreH11 PreH12
   subst i
   Exists written
@@ -538,12 +498,12 @@ theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   sep_apply (int64Array.seg_to_full b_pre 0 n_pre written)
   simp only [Int.zero_mul,Int.add_zero,Int.sub_zero]
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial; exact hspec
 
 theorem proof_of_solver_return_wit_2 : solver_return_wit_2 := by
   left
-  intro values a_pre n_pre b_pre written i start PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  intro values a_pre n_pre b_pre written start i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   obtain ⟨he,hspec⟩ := output_prefix_to_spec_by_parity__final_result n_pre values written i start PreH1 PreH2 PreH3 PreH4 (Or.inr PreH6) PreH8 PreH9 PreH10 PreH11 PreH12
   subst i
   Exists written
@@ -551,7 +511,7 @@ theorem proof_of_solver_return_wit_2 : solver_return_wit_2 := by
   sep_apply (int64Array.seg_to_full b_pre 0 n_pre written)
   simp only [Int.zero_mul,Int.add_zero,Int.sub_zero]
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial; exact hspec
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_manual

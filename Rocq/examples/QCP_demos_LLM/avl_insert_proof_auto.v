@@ -169,16 +169,10 @@ Proof. Admitted.
 Lemma proof_of_rotateRL_partial_solve_wit_1 : rotateRL_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_rotateRL_partial_solve_wit_2_pure : rotateRL_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_rotateRL_partial_solve_wit_2 : rotateRL_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_rotateRL_partial_solve_wit_3 : rotateRL_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_rotateRL_partial_solve_wit_4_pure : rotateRL_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_rotateRL_partial_solve_wit_4 : rotateRL_partial_solve_wit_4.
@@ -190,16 +184,10 @@ Proof. Admitted.
 Lemma proof_of_rotateLR_partial_solve_wit_1 : rotateLR_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_rotateLR_partial_solve_wit_2_pure : rotateLR_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_rotateLR_partial_solve_wit_2 : rotateLR_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_rotateLR_partial_solve_wit_3 : rotateLR_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_rotateLR_partial_solve_wit_4_pure : rotateLR_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_rotateLR_partial_solve_wit_4 : rotateLR_partial_solve_wit_4.
@@ -601,49 +589,25 @@ Proof. Admitted.
 Lemma proof_of_balance_partial_solve_wit_5 : balance_partial_solve_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_6_pure : balance_partial_solve_wit_6_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_6 : balance_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_7_pure : balance_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_7 : balance_partial_solve_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_8_pure : balance_partial_solve_wit_8_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_8 : balance_partial_solve_wit_8.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_9_pure : balance_partial_solve_wit_9_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_9 : balance_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_10_pure : balance_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_10 : balance_partial_solve_wit_10.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_11_pure : balance_partial_solve_wit_11_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_11 : balance_partial_solve_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_12_pure : balance_partial_solve_wit_12_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_12 : balance_partial_solve_wit_12.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_13_pure : balance_partial_solve_wit_13_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_13 : balance_partial_solve_wit_13.
@@ -661,49 +625,25 @@ Proof. Admitted.
 Lemma proof_of_balance_partial_solve_wit_17 : balance_partial_solve_wit_17.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_18_pure : balance_partial_solve_wit_18_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_18 : balance_partial_solve_wit_18.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_19_pure : balance_partial_solve_wit_19_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_19 : balance_partial_solve_wit_19.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_20_pure : balance_partial_solve_wit_20_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_20 : balance_partial_solve_wit_20.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_21_pure : balance_partial_solve_wit_21_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_21 : balance_partial_solve_wit_21.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_22_pure : balance_partial_solve_wit_22_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_22 : balance_partial_solve_wit_22.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_23_pure : balance_partial_solve_wit_23_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_23 : balance_partial_solve_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_balance_partial_solve_wit_24_pure : balance_partial_solve_wit_24_pure.
-Proof. Admitted.
-
 Lemma proof_of_balance_partial_solve_wit_24 : balance_partial_solve_wit_24.
-Proof. Admitted.
-
-Lemma proof_of_balance_partial_solve_wit_25_pure : balance_partial_solve_wit_25_pure.
 Proof. Admitted.
 
 Lemma proof_of_balance_partial_solve_wit_25 : balance_partial_solve_wit_25.

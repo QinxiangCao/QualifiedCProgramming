@@ -1,237 +1,195 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_human Require Import bst_delete_rec_goal.
-From SimpleC.EE.QCP_demos_human Require Import bst_lib.
-Import get_right_most.
+From SimpleC.EE.QCP_demos_human Require Import bst_delete_rec_proof_auto.
 Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.bst_lib.
+Import get_right_most.
 Local Open Scope sac.
-
-Lemma proof_of_get_pre_return_wit_2 : get_pre_return_wit_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst t_right.
-  destruct r0 as [| rl rk rv rr].
-  - simpl store_tree.
-    Exists t_left. Exists 0. Exists (@nil half_tree).
-    Exists l0. Exists t_key. Exists t_value.
-    repeat (split_pure_spatial || split_pures).
-    + simpl store_pt.
-      split_pure_spatial.
-      * Intros_p Hzero.
-        cancel (&(t_pre # "tree" ->ₛ "value") # Int |-> t_value).
-        cancel (&(t_pre # "tree" ->ₛ "key") # Int |-> t_key).
-        cancel (&(t_pre # "tree" ->ₛ "right") # Ptr |-> 0).
-        cancel (&(t_pre # "tree" ->ₛ "left") # Ptr |-> t_left).
-        cancel.
-      * dump_pre_spatial. reflexivity.
-    + dump_pre_spatial. exact PreH5.
-    + dump_pre_spatial. subst tr. simpl. intros tr_ret_right. reflexivity.
-    + dump_pre_spatial. reflexivity.
-    + dump_pre_spatial. exact PreH2.
-    + dump_pre_spatial. exact PreH3.
-  - simpl store_tree.
-    Intros pl pr.
-    unfold NULL in H.
-    lia.
-Qed.
 
 Lemma proof_of_get_pre_return_wit_1 : get_pre_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  subst tr.
-  Exists retval_left_2. Exists retval_right_2.
-  Exists (pt_2 ++ (RH t_key t_value l0 :: nil)).
-  Exists tr_ret_left_2. Exists retval_key_2. Exists retval_value_2.
+  Exists (pt_2 ++ (RH t_key t_value l0 :: nil)) tr_ret_left retval_value retval_key retval_right retval_left.
   repeat (split_pure_spatial || split_pures).
-  + cancel (&(retval # "tree" ->ₛ "value") # Int |-> retval_value_2).
-    cancel (&(retval # "tree" ->ₛ "key") # Int |-> retval_key_2).
-    cancel (&(retval # "tree" ->ₛ "right") # Ptr |-> retval_right_2).
-    cancel (&(retval # "tree" ->ₛ "left") # Ptr |-> retval_left_2).
-    cancel (store_tree retval_left_2 tr_ret_left_2).
-    sep_apply_l_atomic (store_pt_RH t_right t_pre t_left t_key t_value l0).
-    * dump_pre_spatial. exact PreH10.
-    * dump_pre_spatial. split; [exact PreH7 | exact PreH8].
-    * sep_apply_l_atomic (store_pt_app retval t_right t_pre pt_2 (RH t_key t_value l0 :: nil)).
+  - cancel (&(retval # "tree" ->ₛ "value") # Int |-> retval_value).
+    cancel (&(retval # "tree" ->ₛ "key") # Int |-> retval_key).
+    cancel (&(retval # "tree" ->ₛ "right") # Ptr |-> retval_right).
+    cancel (&(retval # "tree" ->ₛ "left") # Ptr |-> retval_left).
+    cancel (store_tree retval_left tr_ret_left).
+    sep_apply_l_atomic (store_pt_RH t_right t t_left t_key t_value l0).
+    + dump_pre_spatial. exact PreH10.
+    + dump_pre_spatial. split; [exact PreH7 | exact PreH8].
+    + sep_apply_l_atomic (store_pt_app retval t_right t pt_2 (RH t_key t_value l0 :: nil)).
       cancel.
-  + dump_pre_spatial. exact PreH1.
-  + dump_pre_spatial.
-    intros tr0.
-    pose proof PreH2 tr0 as Hmerge.
-    pose proof combine_tree_pt_assoc
-      (RH t_key t_value l0 :: nil) pt_2
-      (make_tree tr_ret_left_2 retval_key_2 retval_value_2 tr0) as Hassoc.
-    rewrite <- Hassoc.
-    transitivity (make_tree l0 t_key t_value (tree_pre_merge r0 tr0)); simpl.
-    - destruct r0; simpl; reflexivity.
-    - f_equal. exact Hmerge.
-  + dump_pre_spatial. exact PreH3.
-  + dump_pre_spatial. exact PreH4.
-  + dump_pre_spatial. exact PreH5.
+  - dump_pre_spatial. exact PreH1.
+  - dump_pre_spatial. intros tr0.
+    rewrite PreH9, combine_tree_make_tree. simpl.
+    rewrite PreH2. reflexivity.
+  - dump_pre_spatial. exact PreH3.
+  - dump_pre_spatial. exact PreH4.
+  - dump_pre_spatial. exact PreH5.
 Qed.
 
+Lemma proof_of_get_pre_return_wit_2 : get_pre_return_wit_2.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  sep_apply_l_atomic (store_tree_zero t_right r0 PreH1).
+  Intros_p Hr0.
+  Exists (@nil half_tree) l0 t_value t_key t_right t_left.
+  repeat (split_pure_spatial || split_pures).
+  - simpl store_pt.
+    split_pure_spatial.
+    + cancel (&(t # "tree" ->ₛ "value") # Int |-> t_value).
+      cancel (&(t # "tree" ->ₛ "key") # Int |-> t_key).
+      cancel (&(t # "tree" ->ₛ "right") # Ptr |-> t_right).
+      cancel (&(t # "tree" ->ₛ "left") # Ptr |-> t_left).
+      cancel.
+    + dump_pre_spatial. reflexivity.
+  - dump_pre_spatial. exact PreH5.
+  - dump_pre_spatial. rewrite PreH4, Hr0. intros tr0. reflexivity.
+  - dump_pre_spatial. exact PreH1.
+  - dump_pre_spatial. exact PreH2.
+  - dump_pre_spatial. exact PreH3.
+Qed.
 
 Lemma proof_of_get_pre_which_implies_wit_1 : get_pre_which_implies_wit_1.
-Proof. 
-  LLM_pre_process ltac:(int_auto).
-  sep_apply store_tree_not_zero; [ | tauto].
-  Intros x k v r0.
-  Intros pl pr.
-  Exists pr pl x v.
-  Exists r0 k.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (store_tree_not_zero t tr PreH1).
+  Intros l0 k v r0 pl pr.
+  Exists l0 r0 k v pl pr.
   split_pure_spatial.
-  - cancel (&(t # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(t # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(t # "tree" ->ₛ "left") # Ptr |-> pl).
-    cancel (store_tree pl x).
-    cancel (&(t # "tree" ->ₛ "right") # Ptr |-> pr).
-    cancel.
-  - split_pures.
-    + dump_pre_spatial.
-      lia.
-    + dump_pre_spatial.
-      lia.
-    + dump_pre_spatial.
-      exact H0.
+  - cbn [poly_store poly_undef_store]. sepcon_right_assoc. cancel.
+  - split_pures; dump_pre_spatial; tauto.
 Qed.
 
+Lemma proof_of_delete_return_wit_1_split_goal_1 : delete_return_wit_1_split_goal_1.
+Proof. Abort.
 
 Lemma proof_of_delete_return_wit_1 : delete_return_wit_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst b_v_2.
-  destruct tr_low_level_spec as [| rl rk rv rr].
-  - simpl store_tree.
-    Exists 0.
-    simpl.
-    split_pure_spatial.
-    + Intros_p Hzero. cancel.
-    + dump_pre_spatial. reflexivity.
-  - simpl store_tree.
-    Intros pl pr.
-    unfold NULL in H.
-    lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (store_tree_zero b_v tr PreH1).
+  Intros_p Htr.
+  subst tr.
+  Exists b_v.
+  simpl.
+  split_pure_spatial.
+  - cbn [poly_store poly_undef_store]. sepcon_right_assoc. cancel.
+  - split_pures; dump_pre_spatial; auto.
+Qed.
+
+Lemma proof_of_delete_return_wit_2_split_goal_spatial : delete_return_wit_2_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst tr.
+  cbn [tree_delete].
+  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try (unfold Key.lt, Key.eq in *; lia).
+  sep_apply_r_atomic (store_tree_make_tree b_v p_key p_value b_v_2 p_right
+    (tree_delete x l0) r0 ltac:(lia) ltac:(lia)).
+  repeat progress cancel.
 Qed.
 
 Lemma proof_of_delete_return_wit_2 : delete_return_wit_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst tr_low_level_spec.
-  Exists b_v_2.
-  assert (Hdel: tree_delete x_pre (make_tree l0 p_key p_value r0)
-        = make_tree (tree_delete x_pre l0) p_key p_value r0).
-  { simpl. destruct (Key.dec x_pre p_key) as [[Hlt | Hgt] | Heq]; try lia; reflexivity. }
-  rewrite Hdel.
-  cancel (b_pre # Ptr |-> b_v_2).
-  sep_apply_l_atomic (store_tree_make_tree b_v_2 p_key p_value b_v_3 p_right
-    (tree_delete x_pre l0) r0).
-  - dump_pre_spatial. exact PreH5.
-  - dump_pre_spatial. split; [exact PreH2 | exact PreH3].
-  - cancel.
+  aggressive_pre_process.
+  Goal_apply proof_of_delete_return_wit_2_split_goal_spatial.
+Qed.
+
+Lemma proof_of_delete_return_wit_3_split_goal_spatial : delete_return_wit_3_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst tr.
+  cbn [tree_delete].
+  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try (unfold Key.lt, Key.eq in *; lia).
+  sep_apply_r_atomic (store_tree_make_tree b_v p_key p_value p_left b_v_2
+    l0 (tree_delete x r0) ltac:(lia) ltac:(lia)).
+  repeat progress cancel.
 Qed.
 
 Lemma proof_of_delete_return_wit_3 : delete_return_wit_3.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  subst tr_low_level_spec.
-  Exists b_v_2.
-  assert (Hdel: tree_delete x_pre (make_tree l0 p_key p_value r0)
-        = make_tree l0 p_key p_value (tree_delete x_pre r0)).
-  { simpl. destruct (Key.dec x_pre p_key) as [[Hlt | Hgt] | Heq]; try lia; reflexivity. }
-  rewrite Hdel.
-  cancel (b_pre # Ptr |-> b_v_2).
-  sep_apply_l_atomic (store_tree_make_tree b_v_2 p_key p_value p_left b_v_3
-    l0 (tree_delete x_pre r0)).
-  - dump_pre_spatial. exact PreH6.
-  - dump_pre_spatial. split; [exact PreH3 | exact PreH4].
-  - cancel.
+  aggressive_pre_process.
+  Goal_apply proof_of_delete_return_wit_3_split_goal_spatial.
+Qed.
+
+Lemma proof_of_delete_return_wit_4_split_goal_1 : delete_return_wit_4_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (store_tree_zero p_left l0 PreH1).
+  Intros_p Hl.
+  dump_pre_spatial.
+  rewrite PreH6, Hl.
+  simpl.
+  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try lia.
+  reflexivity.
+Qed.
+
+Lemma proof_of_delete_return_wit_4_split_goal_spatial : delete_return_wit_4_split_goal_spatial.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (store_tree_zero p_left l0 PreH1).
+  Intros_p Hl.
+  normalize. asrt_simpl_pure. cancel.
 Qed.
 
 Lemma proof_of_delete_return_wit_4 : delete_return_wit_4.
 Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_delete_return_wit_4_split_goal_spatial.
+  - Goal_apply proof_of_delete_return_wit_4_split_goal_1.
+Qed.
+
+Lemma proof_of_delete_return_wit_5_split_goal_spatial : delete_return_wit_5_split_goal_spatial.
+Proof.
   LLM_pre_process ltac:(int_auto).
-  subst tr_low_level_spec.
-  Exists p_right.
-  cancel (b_pre # Ptr |-> p_right).
-  sep_apply (store_tree_zero p_left l0); [ | tauto].
-  Intros_p Hl0.
-    assert (x_pre = p_key) by lia.
-    subst x_pre.
-    simpl.
-    destruct (Key.dec p_key p_key) as [[Hlt | Hgt] | Heq]; try lia.
-    rewrite Hl0.
-    simpl.
+  assert (Hx : x = p_key) by lia.
+  assert (Hdel : tree_delete x (make_tree l0 p_key p_value r0) = tree_pre_merge l0 r0).
+  { simpl. destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try lia; reflexivity. }
+  rewrite PreH14, Hdel, PreH5.
+  sep_apply_l_atomic (store_tree_make_tree retval retval_key retval_value retval_left p_right tr_ret_left r0).
+  - dump_pre_spatial. exact PreH4.
+  - dump_pre_spatial. split; [exact PreH7 | exact PreH8].
+  - sep_apply_l_atomic (store_combine p_left retval pt_2 (make_tree tr_ret_left retval_key retval_value r0)).
     cancel.
 Qed.
 
 Lemma proof_of_delete_return_wit_5 : delete_return_wit_5.
-Proof. 
-  LLM_pre_process ltac:(int_auto).
-  assert (x_pre = p_key) by lia.
-  subst x_pre.
-  Exists p_left.
-  assert (Hdel: tree_delete p_key (make_tree l0 p_key p_value r0) = tree_pre_merge l0 r0).
-  { simpl. destruct (Key.dec p_key p_key) as [[Hlt | Hgt] | Heq].
-    - lia.
-    - lia.
-    - reflexivity.
-  }
-  rewrite PreH11, Hdel.
-  assert (Hmerge: tree_pre_merge l0 r0 =
-    combine_tree pt0 (make_tree tr_ret_left retval_key retval_value r0)).
-  { apply PreH2. }
-  rewrite Hmerge.
-  cancel (b_pre # Ptr |-> p_left).
-  sep_apply_l_atomic (store_tree_make_tree retval retval_key retval_value
-    retval_left p_right tr_ret_left r0).
-  - dump_pre_spatial. exact PreH1.
-  - dump_pre_spatial. split; [exact PreH4 | exact PreH5].
-  - sep_apply_l_atomic (store_combine p_left retval pt0
-      (make_tree tr_ret_left retval_key retval_value r0)).
-    cancel.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_delete_return_wit_5_split_goal_spatial.
 Qed.
 
 Lemma proof_of_delete_which_implies_wit_1 : delete_which_implies_wit_1.
-Proof. 
-  LLM_pre_process ltac:(int_auto).
-  sep_apply store_tree_not_zero; [ | tauto].
-  Intros x k v r0. 
-  Intros pl pr.
-  Exists pr pl x v.
-  Exists r0 k.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (store_tree_not_zero p tr PreH1).
+  Intros l0 k v r0 pl pr.
+  Exists l0 r0 k v pl pr.
   split_pure_spatial.
-  - cancel (&(p # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p # "tree" ->ₛ "left") # Ptr |-> pl).
-    cancel (store_tree pl x).
-    cancel (&(p # "tree" ->ₛ "right") # Ptr |-> pr).
-    cancel (store_tree pr r0).
-  - split_pures.
-    + dump_pre_spatial.
-      lia.
-    + dump_pre_spatial.
-      lia.
-    + dump_pre_spatial.
-      exact H0.
+  - cbn [poly_store poly_undef_store]. sepcon_right_assoc. cancel.
+  - split_pures; dump_pre_spatial; tauto.
 Qed.
 
 Lemma proof_of_delete_low_level_spec_entail_high_level_spec : delete_low_level_spec_entail_high_level_spec.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  Intros b_pre_v.
+  Intros b_v.
   unfold Bst.store_map.
   Intros tr.
   Exists tr.
-  Exists b_pre_v.
+  Exists b_v.
   split_pure_spatial.
-  - cancel (store_tree b_pre_v tr).
-    cancel (b_pre # Ptr |-> b_pre_v).
+  - cancel (store_tree b_v tr).
+    cancel (b # Ptr |-> b_v).
     apply derivable1_wand_sepcon_adjoint.
     Intros b_callee_v_2.
     Exists b_callee_v_2.
     unfold Bst.store_map.
-    Exists (tree_delete x_pre tr).
+    Exists (tree_delete x tr).
     repeat (split_pure_spatial || split_pures).
-    + cancel (b_pre # Ptr |-> b_callee_v_2).
-      cancel (store_tree b_callee_v_2 (tree_delete x_pre tr)).
+    + cancel (b # Ptr |-> b_callee_v_2).
+      cancel (store_tree b_callee_v_2 (tree_delete x tr)).
     + dump_pre_spatial.
       apply delete_SearchTree.
       exact H1.
@@ -241,3 +199,4 @@ Proof.
     + dump_pre_spatial. exact H.
     + dump_pre_spatial. exact H0.
 Qed.
+

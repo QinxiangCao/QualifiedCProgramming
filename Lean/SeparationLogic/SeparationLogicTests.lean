@@ -269,3 +269,31 @@ example (m : mem) (h : mem_empty m) : m = m := by
 #print axioms AUXLib.functional_extensionality
 #print axioms AUXLib.propositional_extensionality
 #print axioms mem_join_assoc1
+
+-- Source update: domains forget initialization and byte values, but retain ownership.
+example : mem_domain_eq (fun _ => Noninit) (fun _ => value 7) := by
+  intro p
+  trivial
+
+example : ¬mem_domain_eq empty_mem (single_Noninit_mem 0) := by
+  intro h
+  have hp := mem_domain_eq_None1 _ _ 0 h rfl
+  simp [single_Noninit_mem, addr_eqb] at hp
+
+example (m1 m1' m2 m2' m m' : mem)
+    (h1 : mem_domain_eq m1 m1') (h2 : mem_domain_eq m2 m2')
+    (hj : mem_join m1 m2 m) (hj' : mem_join m1' m2' m') : mem_domain_eq m m' :=
+  mem_domain_eq_join m1 m1' m2 m2' m m' h1 h2 hj hj'
+
+example (m1 m2 r1 r2 m : mem) (hd : mem_domain_eq m1 m2)
+    (h1 : mem_join m1 r1 m) (h2 : mem_join m2 r2 m) : r1 = r2 :=
+  mem_join_domain_eq_cancel hd h1 h2
+
+example (m1 m2 : mem) (p : addr) (h : mem_domain_eq m1 m2) (hp : m2 p = Noperm) :
+    m1 p = Noperm := mem_domain_eq_None2 m1 m2 p h hp
+
+example (a b : Int) : mem_join (fun _ => value a) empty_mem (fun _ => value b) ↔ a = b := by
+  simp [mem_join_iff, empty_mem]
+
+#print axioms mem_join_domain_eq_cancel
+#print axioms mem_domain_eq_join

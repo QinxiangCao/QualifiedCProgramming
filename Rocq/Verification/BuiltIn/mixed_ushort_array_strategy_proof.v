@@ -3,6 +3,14 @@ From SimpleC.Verification.BuiltIn Require Import mixed_ushort_array_strategy_goa
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Lemma mixed_ushort_array_strategy104_correctness : mixed_ushort_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply (UShortArray.mixed_full_to_undef_full p n l).
+  cancel.
+Qed.
+
+
 Lemma mixed_ushort_array_strategy101_correctness : mixed_ushort_array_strategy101.
 Proof.
   pre_process_default.
@@ -33,12 +41,12 @@ Proof.
   sep_apply (UShortArray.mixed_full_split_to_mixed_missing_i p i n l None).
   2: lia.
   cancel (UShortArray.mixed_missing_i p i 0 n l).
-  Intros_r v v1 d.
+  Intros_r v v1.
   apply_sepcon_adjoint.
   Intros_p Heq.
   Intros_p Hv.
   subst v.
-  rewrite (Znth_indep l i None d) by lia.
+  rewrite (Znth_indep l i None inhabitant) by lia.
   rewrite Heq.
   cbn [UShortArray.mixedstoreA].
   cancel.
@@ -74,12 +82,12 @@ Proof.
   sep_apply (UShortArray.mixed_seg_split_to_mixed_missing_i p x i y l None).
   2: lia.
   cancel (UShortArray.mixed_missing_i p i x y l).
-  Intros_r v v1 d.
+  Intros_r v v1.
   apply_sepcon_adjoint.
   Intros_p Heq.
   Intros_p Hv.
   subst v.
-  rewrite (Znth_indep l (i - x) None d) by lia.
+  rewrite (Znth_indep l (i - x) None inhabitant) by lia.
   rewrite <- Heq.
   cbn [UShortArray.mixedstoreA].
   cancel.
@@ -150,7 +158,7 @@ Proof.
   cbn [UShortArray.mixedstoreA] in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
-  rewrite H1.
+  match goal with Hread : Some v = Znth _ l _ |- _ => rewrite Hread end.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.
@@ -165,7 +173,7 @@ Proof.
   cbn [UShortArray.mixedstoreA] in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
-  rewrite H1.
+  match goal with Hread : Some v = Znth _ l _ |- _ => rewrite Hread end.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.

@@ -59,28 +59,6 @@ axiom sizeof_union_type : String -> Int
 axiom sizeof_enum_type : String -> Int
 axiom sizeof_alias_type : String -> Int
 
-noncomputable def sizeof_front_end_type_of_ptr_size
-    (ptr_size : Int) (ty : front_end_type) : Int :=
-  match ty with
-  | FET_struct x => sizeof_struct_type x
-  | FET_union x => sizeof_union_type x
-  | FET_enum x => sizeof_enum_type x
-  | FET_alias x => sizeof_alias_type x
-  | FET_bool => 1
-  | FET_int => 4
-  | FET_char => 1
-  | FET_int64 => 8
-  | FET_short => 2
-  | FET_uint => 4
-  | FET_uchar => 1
-  | FET_uint64 => 8
-  | FET_int128 => 16
-  | FET_uint128 => 16
-  | FET_ushort => 2
-  | FET_float => 4
-  | FET_double => 8
-  | FET_long_double => 16
-  | FET_ptr => ptr_size
 
 inductive struct_or_union : Type where
   | Struct
@@ -232,8 +210,26 @@ namespace CNotationSig
 
 noncomputable def sizeof_front_end_type
     (Arch : SimpleC.SL.CArch.CArchSig) (ty : front_end_type) : Int :=
-  sizeof_front_end_type_of_ptr_size
-    (SimpleC.SL.CArch.CArchSig.ptr_size_Z Arch) ty
+  match ty with
+  | FET_struct x => sizeof_struct_type x
+  | FET_union x => sizeof_union_type x
+  | FET_enum x => sizeof_enum_type x
+  | FET_alias x => sizeof_alias_type x
+  | FET_bool => 1
+  | FET_int => 4
+  | FET_char => 1
+  | FET_int64 => 8
+  | FET_short => 2
+  | FET_uint => 4
+  | FET_uchar => 1
+  | FET_uint64 => 8
+  | FET_int128 => 16
+  | FET_uint128 => 16
+  | FET_ushort => 2
+  | FET_float => 4
+  | FET_double => 8
+  | FET_long_double => 16
+  | FET_ptr => Arch.ptr_size_Z
 
 theorem sizeof_bool (Arch : SimpleC.SL.CArch.CArchSig) :
     sizeof_front_end_type Arch FET_bool = 1 := rfl
@@ -280,6 +276,59 @@ theorem sizeof_long_double (Arch : SimpleC.SL.CArch.CArchSig) :
 theorem sizeof_ptr (Arch : SimpleC.SL.CArch.CArchSig) :
     sizeof_front_end_type Arch FET_ptr =
       SimpleC.SL.CArch.CArchSig.ptr_size_Z Arch := rfl
+
+theorem sizeof_ptr_pos (Arch : SimpleC.SL.CArch.CArchSig) :
+    0 < sizeof_front_end_type Arch FET_ptr := Arch.ptr_size_pos
+
+-- Perform only the definitional replacement requested by the source tactic.
+-- In particular, preserve a reflexive equality for the caller's next step.
+open Lean Meta Elab Tactic in
+private def rewritePointerSizes (foldSize : Bool) : TacticM Unit := withMainContext do
+  let sizeName := ``SimpleC.SL.CArch.CArchSig.ptr_size_Z
+  let transform (e : Expr) : MetaM Expr := do
+    Meta.transform e (pre := fun node => do
+      if foldSize then
+        if node.isAppOfArity sizeName 1 then
+          return .done (mkApp2 (mkConst ``sizeof_front_end_type) node.appArg! (mkConst ``FET_ptr))
+      else
+        let arch? := if node.isAppOfArity sizeName 1 then some node.appArg!
+          else if node.isAppOfArity ``sizeof_front_end_type 2 && node.appArg!.isConstOf ``FET_ptr then
+            some node.appFn!.appArg!
+          else none
+        if let some arch := arch? then
+          let width ← whnf (mkApp (mkConst ``SimpleC.SL.CArch.CArchSig.ptr_size) arch)
+          return .done (mkApp (mkConst ``Int.ofNat) width)
+      return .continue)
+  let mut goal ← getMainGoal
+  for decl in ← getLCtx do
+    unless decl.isImplementationDetail do
+      let ty ← transform decl.type
+      if ty != decl.type then goal ← goal.replaceLocalDeclDefEq decl.fvarId ty
+  let ty ← goal.getType
+  let newTy ← transform ty
+  if ty != newTy then goal ← goal.replaceTargetDefEq newTy
+  replaceMainGoal [goal]
+
+elab "normalize_ptr_size" : tactic => rewritePointerSizes true
+
+macro "simpl_nonptr_sizeof" : tactic =>
+  `(tactic| repeat first
+    | rewrite [CNotationSig.sizeof_bool] at *
+    | rewrite [CNotationSig.sizeof_int] at *
+    | rewrite [CNotationSig.sizeof_char] at *
+    | rewrite [CNotationSig.sizeof_int64] at *
+    | rewrite [CNotationSig.sizeof_short] at *
+    | rewrite [CNotationSig.sizeof_uint] at *
+    | rewrite [CNotationSig.sizeof_uchar] at *
+    | rewrite [CNotationSig.sizeof_uint64] at *
+    | rewrite [CNotationSig.sizeof_int128] at *
+    | rewrite [CNotationSig.sizeof_uint128] at *
+    | rewrite [CNotationSig.sizeof_ushort] at *
+    | rewrite [CNotationSig.sizeof_float] at *
+    | rewrite [CNotationSig.sizeof_double] at *
+    | rewrite [CNotationSig.sizeof_long_double] at *)
+
+elab "eval_ptr_size" : tactic => rewritePointerSizes false
 
 axiom eval_addr (Arch : SimpleC.SL.CArch.CArchSig) : forall R t,
   rvalue_expr_equiv (RE_const (eval_addr_expr R) t) R
@@ -366,7 +415,7 @@ end CNotationContext
 -- Transitional 32-bit exports keep the already-migrated facade building until
 -- the Arch parameter reaches CommonAssertion and its dependents.
 noncomputable abbrev sizeof_front_end_type : front_end_type -> Int :=
-  sizeof_front_end_type_of_ptr_size 4
+  CNotationSig.sizeof_front_end_type SimpleC.SL.CArch.Arch32
 
 theorem sizeof_bool : sizeof_front_end_type FET_bool = 1 := rfl
 
@@ -481,7 +530,7 @@ namespace SimpleC.SL.CNotation
 
 axiom addr_of_arrow_field_inv : forall x y F,
   eval_addr_expr (RE_addr_of (LE_arrow_field x F)) =
-    eval_addr_expr (RE_addr_of (LE_arrow_field y F)) -> x = y
+    eval_addr_expr (RE_addr_of (LE_arrow_field y F)) -> eval_addr_expr x = eval_addr_expr y
 
 axiom addr_of_LE_var_not_zero : forall x,
   Not (eval_addr_expr (RE_addr_of (LE_var x)) = 0)

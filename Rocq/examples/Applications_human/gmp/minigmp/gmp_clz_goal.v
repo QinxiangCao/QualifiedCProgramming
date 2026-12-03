@@ -10,38 +10,38 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 (*----- Function gmp_clz -----*)
 
 Definition gmp_clz_safety_wit_1 :=
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |->_)
   **  ((( &( "c" ) )) # UInt  |->_)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition gmp_clz_safety_wit_2 :=
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |->_)
   **  ((( &( "c" ) )) # UInt  |-> 0)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (8 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 8) ”
 .
 
 Definition gmp_clz_safety_wit_3 :=
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> 8)
   **  ((( &( "c" ) )) # UInt  |-> 0)
-  **  ((( &( "x" ) )) # UInt  |-> x_pre)
+  **  ((( &( "x" ) )) # UInt  |-> x)
 |--
   “ (32 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 32) ”
 .
 
 Definition gmp_clz_safety_wit_4 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -50,8 +50,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_5 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -60,8 +60,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_6 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -70,8 +70,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_7 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -80,8 +80,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_8 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : ((c % ( 8 ) ) = 0)) (PreH3 : (0 <= c)) (PreH4 : (c <= 24)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -90,8 +90,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_9 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -100,8 +100,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shi
 .
 
 Definition gmp_clz_safety_wit_10 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> (c + 8 ))
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -110,8 +110,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shi
 .
 
 Definition gmp_clz_safety_wit_11 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x)) (PreH5 : (x < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x_2)) (PreH5 : (x_2 < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -120,8 +120,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_12 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x)) (PreH5 : (x < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x_2)) (PreH5 : (x_2 < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -130,8 +130,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_13 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x)) (PreH5 : (x < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x_2)) (PreH5 : (x_2 < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -140,8 +140,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_14 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x)) (PreH5 : (x < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x_2)) (PreH5 : (x_2 < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -150,8 +150,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_15 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x)) (PreH5 : (x < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x_2)) (PreH5 : (x_2 < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -160,8 +160,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : (x = (x_pre * (Z.
 .
 
 Definition gmp_clz_safety_wit_16 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> c)
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -170,8 +170,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shi
 .
 
 Definition gmp_clz_safety_wit_17 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> (c + 1 ))
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -180,8 +180,8 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shi
 .
 
 Definition gmp_clz_safety_wit_18 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((( &( "x" ) )) # UInt  |-> x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((( &( "x" ) )) # UInt  |-> x_2)
   **  ((( &( "c" ) )) # UInt  |-> (c + 1 ))
   **  ((( &( "LOCAL_SHIFT_BITS" ) )) # Int  |-> LOCAL_SHIFT_BITS)
 |--
@@ -191,180 +191,180 @@ forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shi
 
 Definition gmp_clz_entail_wit_1 :=
 (
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   TT && emp 
 |--
-  “ (x_pre = (x_pre * (Z.pow (2) (0)) )) ”
+  “ (x = (x * (Z.pow (2) (0)) )) ”
   &&  “ ((0 % ( 8 ) ) = 0) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 24) ”
-  &&  “ (0 < x_pre) ”
-  &&  “ (x_pre < (Z.pow (2) (32))) ”
+  &&  “ (0 < x) ”
+  &&  “ (x < (Z.pow (2) (32))) ”
   &&  “ (8 = 8) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
   TT && emp 
 |--
-  “ (x_pre < (Z.pow (2) (32))) ”
-  &&  “ (x_pre = (x_pre * (Z.pow (2) (0)) )) ”
+  “ (x < (Z.pow (2) (32))) ”
+  &&  “ (x = (x * (Z.pow (2) (0)) )) ”
   &&  emp
 ).
 
 Definition gmp_clz_entail_wit_1_split_goal_1 :=
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
-  (x_pre < (Z.pow (2) (32)))
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
+  (x < (Z.pow (2) (32)))
 .
 
 Definition gmp_clz_entail_wit_1_split_goal_2 :=
-forall (x_pre: Z) (PreH1 : (0 < x_pre)) (PreH2 : (x_pre <= UINT_MAX)),
-  (x_pre = (x_pre * (Z.pow (2) (0)) ))
+forall (x: Z)  (PreH1 : (0 < x)) (PreH2 : (x <= UINT_MAX)),
+  (x = (x * (Z.pow (2) (0)) ))
 .
 
 Definition gmp_clz_entail_wit_2 :=
 (
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ ((unsigned_last_nbits ((Z.shiftl x LOCAL_SHIFT_BITS)) (32)) = (x_pre * (Z.pow (2) ((c + 8 ))) )) ”
+  “ ((unsigned_last_nbits ((Z.shiftl x_2 LOCAL_SHIFT_BITS)) (32)) = (x * (Z.pow (2) ((c + 8 ))) )) ”
   &&  “ (((c + 8 ) % ( 8 ) ) = 0) ”
   &&  “ (0 <= (c + 8 )) ”
   &&  “ ((c + 8 ) <= 24) ”
-  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x LOCAL_SHIFT_BITS)) (32))) ”
-  &&  “ ((unsigned_last_nbits ((Z.shiftl x LOCAL_SHIFT_BITS)) (32)) < (Z.pow (2) (32))) ”
+  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x_2 LOCAL_SHIFT_BITS)) (32))) ”
+  &&  “ ((unsigned_last_nbits ((Z.shiftl x_2 LOCAL_SHIFT_BITS)) (32)) < (Z.pow (2) (32))) ”
   &&  “ (LOCAL_SHIFT_BITS = 8) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ ((unsigned_last_nbits ((Z.shiftl x 8)) (32)) < (Z.pow (2) (32))) ”
-  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x 8)) (32))) ”
+  “ ((unsigned_last_nbits ((Z.shiftl x_2 8)) (32)) < (Z.pow (2) (32))) ”
+  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x_2 8)) (32))) ”
   &&  “ ((c + 8 ) <= 24) ”
   &&  “ (((c + 8 ) % ( 8 ) ) = 0) ”
-  &&  “ ((unsigned_last_nbits ((Z.shiftl x 8)) (32)) = (x_pre * (Z.pow (2) ((c + 8 ))) )) ”
+  &&  “ ((unsigned_last_nbits ((Z.shiftl x_2 8)) (32)) = (x * (Z.pow (2) ((c + 8 ))) )) ”
   &&  emp
 ).
 
 Definition gmp_clz_entail_wit_2_split_goal_1 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
-  ((unsigned_last_nbits ((Z.shiftl x 8)) (32)) < (Z.pow (2) (32)))
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+  ((unsigned_last_nbits ((Z.shiftl x_2 8)) (32)) < (Z.pow (2) (32)))
 .
 
 Definition gmp_clz_entail_wit_2_split_goal_2 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
-  (0 < (unsigned_last_nbits ((Z.shiftl x 8)) (32)))
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+  (0 < (unsigned_last_nbits ((Z.shiftl x_2 8)) (32)))
 .
 
 Definition gmp_clz_entail_wit_2_split_goal_3 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
   ((c + 8 ) <= 24)
 .
 
 Definition gmp_clz_entail_wit_2_split_goal_4 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
   (((c + 8 ) % ( 8 ) ) = 0)
 .
 
 Definition gmp_clz_entail_wit_2_split_goal_5 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
-  ((unsigned_last_nbits ((Z.shiftl x 8)) (32)) = (x_pre * (Z.pow (2) ((c + 8 ))) ))
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+  ((unsigned_last_nbits ((Z.shiftl x_2 8)) (32)) = (x * (Z.pow (2) ((c + 8 ))) ))
 .
 
 Definition gmp_clz_entail_wit_3 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 255 (32 - 8 ))) <> 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x)) (PreH7 : (x < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 255 (32 - 8 ))) <> 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : ((c % ( 8 ) ) = 0)) (PreH4 : (0 <= c)) (PreH5 : (c <= 24)) (PreH6 : (0 < x_2)) (PreH7 : (x_2 < (Z.pow (2) (32)))) (PreH8 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ (x = (x_pre * (Z.pow (2) (c)) )) ”
+  “ (x_2 = (x * (Z.pow (2) (c)) )) ”
   &&  “ (0 <= c) ”
   &&  “ (c <= 31) ”
-  &&  “ (0 < x) ”
-  &&  “ (x < (Z.pow (2) (32))) ”
+  &&  “ (0 < x_2) ”
+  &&  “ (x_2 < (Z.pow (2) (32))) ”
   &&  “ (LOCAL_SHIFT_BITS = 8) ”
   &&  emp
 .
 
 Definition gmp_clz_entail_wit_4 :=
-forall (x_pre: Z) (x: Z) (c: Z) (LOCAL_SHIFT_BITS: Z) (PreH1 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x)) (PreH5 : (x < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH2 : (0 <= c)) (PreH3 : (c <= 31)) (PreH4 : (0 < x_2)) (PreH5 : (x_2 < (Z.pow (2) (32)))) (PreH6 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ (x = (x_pre * (Z.pow (2) (c)) )) ”
+  “ (x_2 = (x * (Z.pow (2) (c)) )) ”
   &&  “ (0 <= c) ”
   &&  “ (c <= 31) ”
-  &&  “ (0 < x) ”
-  &&  “ (x < (Z.pow (2) (32))) ”
+  &&  “ (0 < x_2) ”
+  &&  “ (x_2 < (Z.pow (2) (32))) ”
   &&  “ (LOCAL_SHIFT_BITS = 8) ”
   &&  emp
 .
 
 Definition gmp_clz_entail_wit_5 :=
 (
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ ((unsigned_last_nbits ((Z.shiftl x 1)) (32)) = (x_pre * (Z.pow (2) ((c + 1 ))) )) ”
+  “ ((unsigned_last_nbits ((Z.shiftl x_2 1)) (32)) = (x * (Z.pow (2) ((c + 1 ))) )) ”
   &&  “ (0 <= (c + 1 )) ”
   &&  “ ((c + 1 ) <= 31) ”
-  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x 1)) (32))) ”
-  &&  “ ((unsigned_last_nbits ((Z.shiftl x 1)) (32)) < (Z.pow (2) (32))) ”
+  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x_2 1)) (32))) ”
+  &&  “ ((unsigned_last_nbits ((Z.shiftl x_2 1)) (32)) < (Z.pow (2) (32))) ”
   &&  “ (LOCAL_SHIFT_BITS = 8) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ ((unsigned_last_nbits ((Z.shiftl x 1)) (32)) < (Z.pow (2) (32))) ”
-  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x 1)) (32))) ”
+  “ ((unsigned_last_nbits ((Z.shiftl x_2 1)) (32)) < (Z.pow (2) (32))) ”
+  &&  “ (0 < (unsigned_last_nbits ((Z.shiftl x_2 1)) (32))) ”
   &&  “ ((c + 1 ) <= 31) ”
-  &&  “ ((unsigned_last_nbits ((Z.shiftl x 1)) (32)) = (x_pre * (Z.pow (2) ((c + 1 ))) )) ”
+  &&  “ ((unsigned_last_nbits ((Z.shiftl x_2 1)) (32)) = (x * (Z.pow (2) ((c + 1 ))) )) ”
   &&  emp
 ).
 
 Definition gmp_clz_entail_wit_5_split_goal_1 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((unsigned_last_nbits ((Z.shiftl x 1)) (32)) < (Z.pow (2) (32)))
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((unsigned_last_nbits ((Z.shiftl x_2 1)) (32)) < (Z.pow (2) (32)))
 .
 
 Definition gmp_clz_entail_wit_5_split_goal_2 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  (0 < (unsigned_last_nbits ((Z.shiftl x 1)) (32)))
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  (0 < (unsigned_last_nbits ((Z.shiftl x_2 1)) (32)))
 .
 
 Definition gmp_clz_entail_wit_5_split_goal_3 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
   ((c + 1 ) <= 31)
 .
 
 Definition gmp_clz_entail_wit_5_split_goal_4 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((unsigned_last_nbits ((Z.shiftl x 1)) (32)) = (x_pre * (Z.pow (2) ((c + 1 ))) ))
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) = 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((unsigned_last_nbits ((Z.shiftl x_2 1)) (32)) = (x * (Z.pow (2) ((c + 1 ))) ))
 .
 
 Definition gmp_clz_return_wit_1 :=
 (
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) <> 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) <> 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
   “ (0 <= c) ”
   &&  “ (c < 32) ”
-  &&  “ ((Z.pow (2) (31)) <= (x_pre * (Z.pow (2) (c)) )) ”
-  &&  “ ((x_pre * (Z.pow (2) (c)) ) < (Z.pow (2) (32))) ”
+  &&  “ ((Z.pow (2) (31)) <= (x * (Z.pow (2) (c)) )) ”
+  &&  “ ((x * (Z.pow (2) (c)) ) < (Z.pow (2) (32))) ”
   &&  emp
 ) \/
 (
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) <> 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) <> 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
   TT && emp 
 |--
-  “ ((Z.pow (2) (31)) <= x) ”
+  “ ((Z.pow (2) (31)) <= x_2) ”
   &&  emp
 ).
 
 Definition gmp_clz_return_wit_1_split_goal_1 :=
-forall (x_pre: Z) (LOCAL_SHIFT_BITS: Z) (c: Z) (x: Z) (PreH1 : ((Z.land x (Z.shiftl 1 (32 - 1 ))) <> 0)) (PreH2 : (x = (x_pre * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x)) (PreH6 : (x < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
-  ((Z.pow (2) (31)) <= x)
+forall (x: Z) (x_2: Z) (c: Z) (LOCAL_SHIFT_BITS: Z)  (PreH1 : ((Z.land x_2 (Z.shiftl 1 (32 - 1 ))) <> 0)) (PreH2 : (x_2 = (x * (Z.pow (2) (c)) ))) (PreH3 : (0 <= c)) (PreH4 : (c <= 31)) (PreH5 : (0 < x_2)) (PreH6 : (x_2 < (Z.pow (2) (32)))) (PreH7 : (LOCAL_SHIFT_BITS = 8)),
+  ((Z.pow (2) (31)) <= x_2)
 .
 
 Module Type VC_Correct.

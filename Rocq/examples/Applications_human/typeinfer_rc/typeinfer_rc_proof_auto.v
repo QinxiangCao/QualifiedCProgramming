@@ -101,9 +101,6 @@ Proof. Admitted.
 Lemma proof_of_atype_unify_partial_solve_wit_2 : atype_unify_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify_partial_solve_wit_3_pure : atype_unify_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify_partial_solve_wit_3 : atype_unify_partial_solve_wit_3.
 Proof. Admitted.
 
@@ -144,9 +141,6 @@ Lemma proof_of_atype_unify1_partial_solve_wit_1 : atype_unify1_partial_solve_wit
 Proof. Admitted.
 
 Lemma proof_of_atype_unify1_partial_solve_wit_2 : atype_unify1_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify1_partial_solve_wit_3_pure : atype_unify1_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify1_partial_solve_wit_3 : atype_unify1_partial_solve_wit_3.
@@ -323,16 +317,10 @@ Proof. Admitted.
 Lemma proof_of_atype_unify2_partial_solve_wit_3_same_node : atype_unify2_partial_solve_wit_3_same_node.
 Proof. Admitted.
 
-Lemma proof_of_atype_unify2_partial_solve_wit_4_same_node_pure : atype_unify2_partial_solve_wit_4_same_node_pure.
-Proof. Admitted.
-
 Lemma proof_of_atype_unify2_partial_solve_wit_4_same_node : atype_unify2_partial_solve_wit_4_same_node.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_5_distinct_nodes : atype_unify2_partial_solve_wit_5_distinct_nodes.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify2_partial_solve_wit_6_distinct_nodes_pure : atype_unify2_partial_solve_wit_6_distinct_nodes_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_6_distinct_nodes : atype_unify2_partial_solve_wit_6_distinct_nodes.
@@ -357,9 +345,6 @@ Lemma proof_of_atype_unify2_partial_solve_wit_12_distinct_nodes : atype_unify2_p
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_13_distinct_nodes : atype_unify2_partial_solve_wit_13_distinct_nodes.
-Proof. Admitted.
-
-Lemma proof_of_atype_unify2_partial_solve_wit_14_distinct_nodes_pure : atype_unify2_partial_solve_wit_14_distinct_nodes_pure.
 Proof. Admitted.
 
 Lemma proof_of_atype_unify2_partial_solve_wit_14_distinct_nodes : atype_unify2_partial_solve_wit_14_distinct_nodes.

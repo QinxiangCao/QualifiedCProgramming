@@ -1,0 +1,9 @@
+import SimpleC.stdlib.string_strategy_proof
+
+namespace SimpleC.stdlib.string_strategy_goal_check
+
+def string_Strategy_Correctness : SimpleC.stdlib.string_strategy_goal.string_Strategy_Correct where
+  string_strategy1_correctness := SimpleC.stdlib.string_strategy_proof.string_strategy1_correctness
+  string_strategy2_correctness := SimpleC.stdlib.string_strategy_proof.string_strategy2_correctness
+
+end SimpleC.stdlib.string_strategy_goal_check

@@ -22,7 +22,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cur_2.
+  Exists cur.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia; try reflexivity; try assumption.
@@ -33,7 +33,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cur_2.
+  Exists cur.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia; try reflexivity; try assumption.
@@ -44,7 +44,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  Exists cur_2.
+  Exists cur.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; try lia; try reflexivity; try assumption.
@@ -55,22 +55,22 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hj : j = n_pre) by lia.
+  assert (Hj : j = n) by lia.
   subst j.
-  assert (Hreachable : ReachableFirstMaximum cur_2 i k best).
+  assert (Hreachable : ReachableFirstMaximum cur i k_2 best).
   {
     unfold ReachableFirstMaximum.
     rewrite PreH8.
     rewrite Z.min_l by lia.
     exact PreH19.
   }
-  assert (Hclosure : GreedyExchangeClosure cur_2 i k best).
+  assert (Hclosure : GreedyExchangeClosure cur i k_2 best).
   {
     eapply GreedySelectionReady_specialize; eauto.
   }
-  pose proof (move_left_same__selection_exchange cur_2 best ltac:(lia))
+  pose proof (move_left_same__selection_exchange cur best ltac:(lia))
     as Hsame.
-  Exists cur_2 cur_2 k.
+  Exists cur cur k_2.
   rewrite Hsame.
   split_pure_spatial.
   - cancel.
@@ -83,22 +83,22 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hj : j = i + k + 1) by lia.
+  assert (Hj : j = i + k_2 + 1) by lia.
   subst j.
-  assert (Hreachable : ReachableFirstMaximum cur_2 i k best).
+  assert (Hreachable : ReachableFirstMaximum cur i k_2 best).
   {
     unfold ReachableFirstMaximum.
     rewrite PreH9.
     rewrite Z.min_r by lia.
     exact PreH20.
   }
-  assert (Hclosure : GreedyExchangeClosure cur_2 i k best).
+  assert (Hclosure : GreedyExchangeClosure cur i k_2 best).
   {
     eapply GreedySelectionReady_specialize; eauto.
   }
-  pose proof (move_left_same__selection_exchange cur_2 best ltac:(lia))
+  pose proof (move_left_same__selection_exchange cur best ltac:(lia))
     as Hsame.
-  Exists cur_2 cur_2 k.
+  Exists cur cur k_2.
   rewrite Hsame.
   split_pure_spatial.
   - cancel.
@@ -111,21 +111,21 @@ Qed.
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst cur_2.
+  subst cur.
   assert (Hstep :
     replace_Znth (j - 1)
-      (Znth j (move_left before_2 best j ++ (@cons Z 0 (@nil Z))) 0)
+      (Znth j (move_left before best j ++ (@cons Z 0 (@nil Z))) 0)
       (replace_Znth j
         (Znth (j - 1)
-          (move_left before_2 best j ++ (@cons Z 0 (@nil Z))) 0)
-        (move_left before_2 best j ++ (@cons Z 0 (@nil Z)))) =
-    move_left before_2 best (j - 1) ++ (@cons Z 0 (@nil Z))).
+          (move_left before best j ++ (@cons Z 0 (@nil Z))) 0)
+        (move_left before best j ++ (@cons Z 0 (@nil Z)))) =
+    move_left before best (j - 1) ++ (@cons Z 0 (@nil Z))).
   { apply move_left_step_padded__bubble_transition. lia. }
-  Exists (move_left before_2 best (j - 1)) before_2 start_k_2.
+  Exists before (move_left before best (j - 1)) start_k.
   rewrite Hstep.
   split_pure_spatial.
-  - cancel (CharArray.full d_pre (n_pre + 1)
-      (move_left before_2 best (j - 1) ++ (@cons Z 0 (@nil Z)))).
+  - cancel (CharArray.full d (n + 1)
+      (move_left before best (j - 1) ++ (@cons Z 0 (@nil Z)))).
   - split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
     + rewrite move_left_Zlength__bubble_transition by lia.
@@ -142,23 +142,23 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hji : j = i) by lia.
   subst j.
-  subst cur_2.
+  subst cur.
   pose proof PreH24 as Hprogress_fields.
   unfold GreedyProgress in Hprogress_fields.
   destruct Hprogress_fields as
     [_ [_ [_ [Hreach_before _]]]].
   assert (Hreach_after :
     SwapReach digits (move_left before best i)
-      (k_pre - (start_k - (best - i)))).
+      (k - (start_k - (best - i)))).
   {
-    replace (k_pre - (start_k - (best - i))) with
-      ((k_pre - start_k) + (best - i)) by lia.
+    replace (k - (start_k - (best - i))) with
+      ((k - start_k) + (best - i)) by lia.
     eapply swap_reach_move_left_after__bubble_transition.
     - lia.
     - exact Hreach_before.
   }
   assert (Hprogress_after :
-    GreedyProgress digits k_pre (move_left before best i) (i + 1) k).
+    GreedyProgress digits k (move_left before best i) (i + 1) k_2).
   {
     rewrite PreH20.
     eapply GreedyExchangeClosure_preserves_progress.
@@ -170,7 +170,7 @@ Proof.
   }
   Exists (move_left before best i).
   split_pure_spatial.
-  - cancel (CharArray.full d_pre (n_pre + 1)
+  - cancel (CharArray.full d (n + 1)
       (move_left before best i ++ (@cons Z 0 (@nil Z)))).
   - split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
@@ -185,7 +185,7 @@ Proof.
   - cancel.
   - split_pures.
     dump_pre_spatial.
-    apply greedy_progress_terminal_spec__final_result with (pos := i) (remaining := k).
+    apply greedy_progress_terminal_spec__final_result with (pos := i) (remaining := k_2).
     + exact PreH14.
     + left. lia.
 Qed.
@@ -198,7 +198,7 @@ Proof.
   - cancel.
   - split_pures.
     dump_pre_spatial.
-    apply greedy_progress_terminal_spec__final_result with (pos := i) (remaining := k).
+    apply greedy_progress_terminal_spec__final_result with (pos := i) (remaining := k_2).
     + exact PreH15.
     + right. lia.
 Qed.

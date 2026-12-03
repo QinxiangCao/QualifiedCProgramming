@@ -40,35 +40,35 @@ Qed.
 Lemma proof_of_maxSlidingWindow_entail_wit_1 : maxSlidingWindow_entail_wit_1.
 Proof.
   unfold maxSlidingWindow_entail_wit_1. right. intros.
-  sep_apply (IntArray.undef_full_split_to_undef_seg (&("q")) n_pre 100000); try lia.
-  entailer!.
+  sep_apply (IntArray.undef_full_split_to_undef_seg (&("q")) n 100000); try lia.
+  (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]).
 Qed.
 
 Lemma proof_of_maxSlidingWindow_entail_wit_2 : maxSlidingWindow_entail_wit_2.
 Proof.
   unfold maxSlidingWindow_entail_wit_2. right. intros.
-  rewrite Zlength_app_cons. entailer!.
+  rewrite Zlength_app_cons. (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]).
 Qed.
 
 Lemma proof_of_maxSlidingWindow_entail_wit_3 : maxSlidingWindow_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  replace z with n_pre in * by lia. Exists (@nil Z) q_init.
-  rewrite (IntArray.undef_seg_empty (&("q")) n_pre).
-  sep_apply (IntArray.undef_full_split_to_undef_seg out_pre 0 (n_pre - k_pre + 1)); try lia.
-  rewrite (IntArray.undef_seg_empty out_pre 0).
-  rewrite (IntArray.seg_empty out_pre 0 0).
-  sep_apply (IntArray.seg_to_full (&("q")) 0 n_pre q_init).
+  replace z with n in * by lia. Exists (@nil Z) q_init.
+  rewrite (IntArray.undef_seg_empty (&("q")) n).
+  sep_apply (IntArray.undef_full_split_to_undef_seg out 0 (n - k + 1)); try lia.
+  rewrite (IntArray.undef_seg_empty out 0).
+  rewrite (IntArray.seg_empty out 0 0).
+  sep_apply (IntArray.seg_to_full (&("q")) 0 n q_init).
   repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r. repeat rewrite Z.sub_0_r.
-  assert (Hqueue : SWMQueueState l q_init 0 0 0 k_pre).
+  assert (Hqueue : SWMQueueState l q_init 0 0 0 k).
   { unfold SWMQueueState, SWMQueueEntriesInWindow,
       SWMQueueIndexIncreasing, SWMQueueValueDecreasing, SWMQueueCoversWindow.
     rewrite Zsublist_nil by lia. split; [constructor |].
     repeat split; intros; lia. }
-  assert (Hout : SWMOutputPrefix l k_pre 0 (@nil Z)) by
+  assert (Hout : SWMOutputPrefix l k 0 (@nil Z)) by
     (unfold SWMOutputPrefix; intros; lia).
   rewrite Zsublist_nil by lia.
-  entailer!; try constructor; lia.
+  (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia]); try constructor; lia.
 Qed.
 
 Lemma proof_of_maxSlidingWindow_entail_wit_4_split_goal_1 : maxSlidingWindow_entail_wit_4_split_goal_1.
@@ -274,7 +274,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   match goal with H : SWMQueueState _ _ _ _ _ _ |- _ =>
     destruct H as (_ & _ & _ & _ & Hmax) end.
-  replace (i-k_pre+1) with (i+1-k_pre) by lia.
+  replace (i-k+1) with (i+1-k) by lia.
   apply Hmax. split; lia.
 Qed.
 
@@ -304,8 +304,8 @@ Proof.
   eapply SWMOutputPrefix_app_single__window_output_append.
   - unfold SWMOutputPrefixShape. repeat split; lia.
   - match goal with H : SWMOutputPrefix _ _ _ _ |- _ =>
-      replace (i-k_pre+1) with out_idx by lia; exact H end.
-  - replace (i-k_pre+1+k_pre) with (i+1) by lia. assumption.
+      replace (i-k+1) with out_idx by lia; exact H end.
+  - replace (i-k+1+k) with (i+1) by lia. assumption.
 Qed.
 
 Lemma proof_of_maxSlidingWindow_entail_wit_10_1_split_goal_2 : maxSlidingWindow_entail_wit_10_1_split_goal_2.
@@ -324,14 +324,14 @@ Qed.
 Lemma proof_of_maxSlidingWindow_entail_wit_12 : maxSlidingWindow_entail_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  replace i with n_pre in * by lia.
-  replace out_idx with (n_pre - k_pre + 1) in * by lia.
-  Exists out_l_2.
-  sep_apply (IntArray.seg_to_full out_pre 0 (n_pre - k_pre + 1) out_l_2).
-  sep_apply (IntArray.full_to_undef_full (&("q")) n_pre q_l).
-  sep_apply (IntArray.undef_full_to_undef_seg (&("q")) n_pre).
-  sep_apply (IntArray.undef_seg_merge_to_undef_full (&("q")) 0 n_pre 100000); try lia.
-  rewrite (IntArray.undef_seg_empty out_pre (n_pre - k_pre + 1)).
+  replace i with n in * by lia.
+  replace out_idx with (n - k + 1) in * by lia.
+  Exists out_l.
+  sep_apply (IntArray.seg_to_full out 0 (n - k + 1) out_l).
+  sep_apply (IntArray.full_to_undef_full (&("q")) n q_l).
+  sep_apply (IntArray.undef_full_to_undef_seg (&("q")) n).
+  sep_apply (IntArray.undef_seg_merge_to_undef_full (&("q")) 0 n 100000); try lia.
+  rewrite (IntArray.undef_seg_empty out (n - k + 1)).
   repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r. repeat rewrite Z.sub_0_r.
   split_pure_spatial.
   - cancel.

@@ -26,6 +26,8 @@
       (TravelSumPrefix : Z -> list Z -> list Z -> list Z -> Z -> Z -> Prop)
  */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_model */
+/*@ Import Lean open SightseeingBus */
 
 int solve(int n, int m, int k, int *d, int *t, int *a, int *b)
 /*@ With (dist times origins destinations : list Z)

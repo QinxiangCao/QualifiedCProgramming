@@ -1,6 +1,10 @@
 # Annotation 自检清单
 
+只读审查只使用本清单的 Spec、Predicate、Function spec 和相关资源项，按[审查记录](spec-review.md)区分各类证据。
+
 本清单用于核对[知识规则](spec-and-contract-knowledge.md)中的产物要求，不增加 workflow 阶段或报告字段。
+
+由同一 annotation owner 分别检查数学语义与资源，再检查 contract 如何连接二者。首次逐项检查；修改后复查变化及受影响的 predicate、调用和路径，handoff 要求的工具检查仍照常执行。必要结论写入现有 `agent_output.md`，不另设 review 状态、报告或审批步骤。
 
 ## Spec
 
@@ -17,6 +21,7 @@
 ## Predicate
 
 - 写新 definition 前已经搜索当前 dependency、canonical case lib 和公共库。
+- 已核对复用定义的签名、适用条件与证明依据，没有把示例或待证明接口当作已证明结论，也没有自行扩大 trusted 边界。
 - list、Forall、Permutation、单调性、sum、最值、路径和数组资源复用已有接口。
 - 最值使用 MaxMinLib 的 min_value_of_subset / max_value_of_subset，没有自定义 IsMinimum / IsMaximum；必要的 case predicate 直接复用库语义，空候选分支符合题意。
 - 求和与枚举使用 sum_range / sum / sum_set_R、Zrange，没有重复递归定义；已确认 import、参数类型、Finite 和闭区间/半开区间端点。
@@ -32,16 +37,26 @@
 - 每个新 predicate 都表示明确数学性质，名称说明题目或接口，或替代重复公式，且参数最小。
 - 同一性质在 spec、helper 和 invariant 中引用同一个定义。
 - 结果、helper、进度 pure predicate 及 Record 不混入空间 ownership、输入范围集合或实现安全条件；没有用另一种名称隐藏范围包装。
+- 非平凡或跨函数使用的定义有紧邻注释，说明参数、对应对象和适用限制；正式定义未复制到报告。
 
 ## Function spec
 
+- 展开 Require 中的纯谓词，代入数组资源给出的长度，逐项记录规模界的来源。分别核对元素值域、量化下标和跨数组端点；重复约束说明用途，获准调整时核对整个入口输入域等价。
+
 - With、Require 和 Ensure 的逻辑值与资源对应。
+- 先从题面列保证并映射到生效子句；省略完整 Pre 调用时有等价展开覆盖记录，没有据此自动删改定义。逻辑 binder 与实际作用域中的 C 名称无捕获或歧义。
+- 按知识规则 §6.2 核对下标基准、字符码、单位、终止符和 sentinel；bridge 保持全部合法输入、顺序及 old/new 含义，每个输出连接真实 channel。
 - 输入范围、元素范围、overflow 和执行安全条件直接展开。
-- Require 含入口资源，Ensure 归还资源。
+- Require 含入口资源，Ensure 说明应归还、释放或转移的资源。
 - 顶层函数直接连接题目 Spec。
+- 调用方按返回值分支且各结果对应不同数学结论或资源时，Ensure 顶层使用 `||`，每支列出实际返回值判据、数学结论和资源；核对成功/失败及空/非空路径。直接转发且资源相同时可保留整体关系；已足够的精确值等式或直接标量关系按 §6.8 核对。记录真实或最小调用例中分支事实是否可见，以及静态核对或实际执行的证据。
 - Ensure 的数学部分只承诺所需最终性质，没有复制输入范围、循环控制状态、安全条件或中间构造过程；必要资源单独归还。
 - Helper 只承诺 caller 使用的抽象结果。
 - Workspace 内容只有在 caller 依赖时才成为对外数学承诺。
+- 当前配置和 Require 下的相关返回路径均已核对，old/new 与输出 channel 一致，没有遗漏必要的失败结果和资源变化。
+- 每个实际 load/store 都有匹配的 ownership；涉及初始化或回收时，没有混淆未知值、未初始化和无权限，也没有重复 owner 或遗漏资源。
+- 指针已区分 cell、buffer 和地址值；每项出口资源有保持、写入或 callee 依据。已写范围连接实际数量，部分初始化不冒充全区间 full_shape，未写内容按接口保持；二维接口以当前导出为准。
+- Caller 使用的 callee contract 与正式接口一致，未解析的调用或缺少的接口已明确记录，没有将当前 case 冒充完整模块验证。
 
 ## Loop invariant
 

@@ -240,7 +240,7 @@ theorem poly_store_unfold_int :
     poly_store Arch Endian CRules FET_int = store_int Arch Endian CRules := rfl
 
 theorem poly_store_unfold_char :
-    poly_store Arch Endian CRules FET_char = store_char Arch CRules := rfl
+    poly_store Arch Endian CRules FET_char = store_char Arch Endian CRules := rfl
 
 theorem poly_store_unfold_int64 :
     poly_store Arch Endian CRules FET_int64 = store_int64 Arch Endian CRules := rfl
@@ -252,7 +252,7 @@ theorem poly_store_unfold_uint :
     poly_store Arch Endian CRules FET_uint = store_uint Arch Endian CRules := rfl
 
 theorem poly_store_unfold_uchar :
-    poly_store Arch Endian CRules FET_uchar = store_uchar Arch CRules := rfl
+    poly_store Arch Endian CRules FET_uchar = store_uchar Arch Endian CRules := rfl
 
 theorem poly_store_unfold_uint64 :
     poly_store Arch Endian CRules FET_uint64 = store_uint64 Arch Endian CRules := rfl
@@ -288,7 +288,7 @@ theorem typed_poly_store_unfold_int :
     typed_poly_store Arch Endian CRules FET_int = store_int Arch Endian CRules := rfl
 
 theorem typed_poly_store_unfold_char :
-    typed_poly_store Arch Endian CRules FET_char = store_char Arch CRules := rfl
+    typed_poly_store Arch Endian CRules FET_char = store_char Arch Endian CRules := rfl
 
 theorem typed_poly_store_unfold_int64 :
     typed_poly_store Arch Endian CRules FET_int64 = store_int64 Arch Endian CRules := rfl
@@ -300,7 +300,7 @@ theorem typed_poly_store_unfold_uint :
     typed_poly_store Arch Endian CRules FET_uint = store_uint Arch Endian CRules := rfl
 
 theorem typed_poly_store_unfold_uchar :
-    typed_poly_store Arch Endian CRules FET_uchar = store_uchar Arch CRules := rfl
+    typed_poly_store Arch Endian CRules FET_uchar = store_uchar Arch Endian CRules := rfl
 
 theorem typed_poly_store_unfold_uint64 :
     typed_poly_store Arch Endian CRules FET_uint64 = store_uint64 Arch Endian CRules := rfl
@@ -711,9 +711,9 @@ scoped notation "Assertion" => SacContext.Assertion
 scoped notation:60 x:61 " # " "BOOL" " |-> " value:60 =>
   store_bool SacContext.arch SacContext.rules x value
 scoped notation:60 x:61 " # " "CHAR" " |-> " value:60 =>
-  store_char SacContext.arch SacContext.rules x value
+  store_char SacContext.arch SacContext.endian SacContext.rules x value
 scoped notation:60 x:61 " # " "UCHAR" " |-> " value:60 =>
-  store_uchar SacContext.arch SacContext.rules x value
+  store_uchar SacContext.arch SacContext.endian SacContext.rules x value
 scoped notation:60 x:61 " # " "SHORT" " |-> " value:60 =>
   store_short SacContext.arch SacContext.endian SacContext.rules x value
 scoped notation:60 x:61 " # " "USHORT" " |-> " value:60 =>
@@ -739,9 +739,9 @@ scoped macro_rules (kind := rocqDataAt)
   | `($x:term # Bool |-> $value:term) =>
       `(store_bool SacContext.arch SacContext.rules $x $value)
   | `($x:term # Char |-> $value:term) =>
-      `(store_char SacContext.arch SacContext.rules $x $value)
+      `(store_char SacContext.arch SacContext.endian SacContext.rules $x $value)
   | `($x:term # UChar |-> $value:term) =>
-      `(store_uchar SacContext.arch SacContext.rules $x $value)
+      `(store_uchar SacContext.arch SacContext.endian SacContext.rules $x $value)
   | `($x:term # Short |-> $value:term) =>
       `(store_short SacContext.arch SacContext.endian SacContext.rules $x $value)
   | `($x:term # UShort |-> $value:term) =>
@@ -961,6 +961,7 @@ private def storeFacadeBaseName? (expression : Expr) : Option String :=
         | .str _ base => base
         | _ => ""
       if #["storeA", "undefstoreA",
+       "store_integer", "store_uinteger", "undef_store_integer",
        "store_char", "undef_store_char",
        "store_uchar", "undef_store_uchar", "store_bool", "undef_store_bool",
        "store_short", "undef_store_short",
@@ -989,7 +990,8 @@ private def isStoreFacadeAtom (expression : Expr) : Bool :=
 private def isDynamicStoreWrapper (expression : Expr) : Bool :=
   match expression.getAppFn.consumeMData with
   | .const name _ =>
-      [``store_char, ``undef_store_char,
+      [``store_integer, ``store_uinteger, ``undef_store_integer,
+       ``store_char, ``undef_store_char,
        ``store_uchar, ``undef_store_uchar, ``store_bool, ``undef_store_bool,
        ``store_short, ``undef_store_short,
        ``store_ushort, ``undef_store_ushort,
@@ -1049,7 +1051,8 @@ private def isDefEqStoreWrapperAtom (lhs rhs : Expr) : MetaM (Option Bool) := do
 private def isLowLevelStoreAtom (expression : Expr) : Bool :=
   match expression.getAppFn.consumeMData with
   | .const name _ =>
-      [``store_2byte, ``store_4byte, ``store_8byte, ``store_16byte,
+      [``store_bytes_Z, ``store_bytes, ``undef_store_bytes, ``store_bytes_noninit,
+       ``store_2byte, ``store_4byte, ``store_8byte, ``store_16byte,
        ``store_2byte_noninit, ``store_4byte_noninit,
        ``store_8byte_noninit, ``store_16byte_noninit,
        ``DerivedPredSigCompat.store_2byte,
@@ -1058,9 +1061,35 @@ private def isLowLevelStoreAtom (expression : Expr) : Bool :=
        ``DerivedPredSigCompat.store_16byte].contains name
   | _ => false
 
+private def canonicalByteStoreHead (expression : Expr) : Expr :=
+  if expression.isAppOf ``undef_store_bytes then
+    mkAppN (mkConst ``store_bytes_noninit) expression.getAppArgs
+  else
+    expression
+
 private def isDefEqAtom (lhs rhs : Expr) : MetaM Bool := do
+  let lhs := canonicalByteStoreHead lhs
+  let rhs := canonicalByteStoreHead rhs
   if lhs == rhs then
     return true
+  -- A concrete sizeof(PTR) may occur as a byte-count argument. Compare the
+  -- arguments without unfolding the storage predicate (which could be False
+  -- in a client model and would erase the identity of the stored resource).
+  if isLowLevelStoreAtom lhs && isLowLevelStoreAtom rhs &&
+      lhs.getAppFn.consumeMData == rhs.getAppFn.consumeMData then
+    let saved ← saveState
+    let leftArgs := lhs.getAppArgs
+    let rightArgs := rhs.getAppArgs
+    if leftArgs.size == rightArgs.size then
+      let mut allMatch := true
+      for i in [:leftArgs.size] do
+        unless ← withTransparency .all <| isDefEq leftArgs[i]! rightArgs[i]! do
+          allMatch := false
+          break
+      if allMatch then
+        return true
+    restoreState saved
+    return false
   let saved <- saveState
   if <- withTransparency .instances <| isDefEq lhs rhs then
     return true
@@ -1203,7 +1232,8 @@ private def getOps : TacticM Ops := do
 private def isCanonicalStoreWrapper (expression : Expr) : Bool :=
   match expression.getAppFn.consumeMData with
   | .const name _ =>
-      [``store_char, ``undef_store_char,
+      [``store_integer, ``store_uinteger, ``undef_store_integer,
+       ``store_char, ``undef_store_char,
        ``store_uchar, ``undef_store_uchar, ``store_bool, ``undef_store_bool,
        ``store_short, ``undef_store_short,
        ``store_ushort, ``undef_store_ushort,
@@ -3012,6 +3042,20 @@ def closeSyntacticReflexiveEntailment : TacticM Bool := withMainContext do
     exact SacContext.rules.toContext.derivable1_refl _))
   return true
 
+private partial def containsSepconLeaf (ops : Ops) (needle tree : Expr) : MetaM Bool := do
+  if let some (left, right) ← matchBinary ops.sepcon tree then
+    if ← containsSepconLeaf ops needle left then return true
+    return ← containsSepconLeaf ops needle right
+  return needle.consumeMData == tree.consumeMData
+
+elab "sepcon_contains " leaf:term:max tree:term:max : tactic => withMainContext do
+  let ops ← getOps
+  let ty ← Lean.Elab.Term.elabTerm (← `(SacContext.Assertion)) none
+  let needle ← elabTerm leaf (some ty)
+  let expression ← elabTerm tree (some ty)
+  unless ← containsSepconLeaf ops (← instantiateMVars needle) (← instantiateMVars expression) do
+    throwError "sepcon_contains: assertion is absent"
+
 end SpatialAutomation
 
 syntax "set_String_name" : tactic
@@ -3019,6 +3063,15 @@ syntax "subst_all_strings" : tactic
 syntax "poly_store_unfold" : tactic
 syntax "TT_simpl" : tactic
 syntax "andp_assoc_change" : tactic
+macro "sepcon_assoc_change_in " h:ident : tactic =>
+  `(tactic| repeat (rel_rw [← SacContext.rules.toContext.logic_equiv_sepcon_assoc] at $h:ident))
+
+macro "apply_exp_left" : tactic =>
+  `(tactic| refine Automation.exp_left_rule (CRules := SacContext.rules) ?_)
+
+macro "apply_allp_right" : tactic =>
+  `(tactic| refine Automation.allp_right_rule (CRules := SacContext.rules) ?_)
+
 syntax "sepcon_assoc_change" : tactic
 syntax "coq_prop_lift" : tactic
 syntax "asrt_easysimpl" : tactic
@@ -3535,6 +3588,7 @@ elab_rules : tactic
       tryAutomationStep (← `(tactic|
         simp only [SimpleC.SL.CArch.CArchSig.ptr_width_Z,
           SimpleC.SL.CArch.CArchSig.ptr_size_Z] at *))
+      tryAutomationStep (← `(tactic| eval_ptr_size))
   | `(tactic| fold_arch) => do
       tryAutomationStep (← `(tactic| rw [AutomationHelpers.fold_aligned] at *))
       tryAutomationStep
@@ -3543,6 +3597,7 @@ elab_rules : tactic
       tryAutomationStep (← `(tactic| rw [AutomationHelpers.fold_ptr_size] at *))
       tryAutomationStep (← `(tactic| rw [AutomationHelpers.fold_ptr_size_Z] at *))
       tryAutomationStep (← `(tactic| rw [AutomationHelpers.fold_ptr_width_Z] at *))
+      tryAutomationStep (← `(tactic| normalize_ptr_size))
   | `(tactic| _empty_resource_cleanup) => SpatialAutomation.runEmptyResourceCleanup
   | `(tactic| entailer_with ($tac:tacticSeq)) => do
       evalTactic (← `(tactic| set_String_name))
@@ -3623,6 +3678,7 @@ elab_rules : tactic
       automationStep (← `(tactic| andp_assoc_change))
       automationStep (← `(tactic| coq_prop_lift))
   | `(tactic| asrt_simpl_pure) => do
+      automationStep (← `(tactic| normalize_ptr_size))
       automationStep (← `(tactic| _sac_normalize))
   | `(tactic| asrt_simpl) => do
       tryAutomationStep (← `(tactic| _sac_unfold_transparent))

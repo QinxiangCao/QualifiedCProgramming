@@ -172,9 +172,6 @@ Proof. Admitted.
 Lemma proof_of_sort_people_partial_solve_wit_9 : sort_people_partial_solve_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_sort_people_partial_solve_wit_10_pure : sort_people_partial_solve_wit_10_pure.
-Proof. Admitted.
-
 Lemma proof_of_sort_people_partial_solve_wit_10 : sort_people_partial_solve_wit_10.
 Proof. Admitted.
 
@@ -460,10 +457,28 @@ Proof. Admitted.
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
+Proof. Admitted.
+
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
+Lemma proof_of_solver_entail_wit_12_1 : solver_entail_wit_12_1.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_12_2 : solver_entail_wit_12_2.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_12_3 : solver_entail_wit_12_3.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_12_4 : solver_entail_wit_12_4.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_12_5 : solver_entail_wit_12_5.
+Proof. Admitted.
+
+Lemma proof_of_solver_entail_wit_12_6 : solver_entail_wit_12_6.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
@@ -482,9 +497,6 @@ Lemma proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_7_pure : solver_partial_solve_wit_7_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7.

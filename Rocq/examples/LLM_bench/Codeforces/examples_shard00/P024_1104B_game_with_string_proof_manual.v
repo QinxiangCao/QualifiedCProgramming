@@ -38,19 +38,15 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH3.
-  assumption.
-Qed.
+
+
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
@@ -66,23 +62,23 @@ Proof.
     rewrite (sublist_single 0 i text) by lia.
     reflexivity. }
   assert (Hstate : PrefixGameState (sublist 0 (i + 1) text)
-    (sublist 0 (top - 1) reduced_2) (moves + 1)).
+    (sublist 0 (top - 1) reduced) (moves + 1)).
   { rewrite Hprefix, PreH10.
     apply prefix_game_state_pop_pair__stack_transitions.
     - exact PreH14.
     - rewrite <- PreH10. lia.
     - rewrite <- PreH10.
       exact PreH1. }
-  Exists (sublist 0 (top - 1) reduced_2).
+  Exists (sublist 0 (top - 1) reduced).
   split_pure_spatial.
-  - cancel (CharArray.full s_pre (Zlength text + 1) (text ++ (0 :: nil))).
+  - cancel (CharArray.full s (Zlength text + 1) (text ++ (0 :: nil))).
     sep_apply_l_atomic
-      (CharArray.full_split_to_full (&( "stack" )) (top - 1) top reduced_2).
+      (CharArray.full_split_to_full (&( "stack" )) (top - 1) top reduced).
     + dump_pre_spatial. lia.
     + sep_apply_l_atomic
         (CharArray.full_to_undef_full
           ((&( "stack" )) + (top - 1) * 1) (top - (top - 1))
-          (sublist (top - 1) top reduced_2)).
+          (sublist (top - 1) top reduced)).
       replace (top - (top - 1)) with 1 by lia.
       rewrite <- (CharArray.undef_seg_shift (&( "stack" )) (top - 1) 0 1).
       replace (top - 1 + 0) with (top - 1) by lia.
@@ -104,8 +100,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hi : i < Zlength text).
   { eapply sentinel_nonzero_index_bound__stack_transitions; eauto; lia. }
-  assert (Hempty : reduced_2 = (@nil Z)).
-  { destruct reduced_2 as [|x xs]; [reflexivity|].
+  assert (Hempty : reduced = (@nil Z)).
+  { destruct reduced as [|x xs]; [reflexivity|].
     rewrite Zlength_cons in PreH9.
     pose proof (Zlength_nonneg xs).
     lia. }

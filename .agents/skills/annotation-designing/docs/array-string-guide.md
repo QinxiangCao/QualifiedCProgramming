@@ -10,8 +10,9 @@
 
 - `TArray::full(p, n, l)`：地址 `p` 开始、长度 `n`、精确内容为 `l` 的数组。
 - `TArray::seg(p, lo, hi, l)`：同一基址上 `[lo, hi)` 区间，精确内容为 `l`。
-- `TArray::full_shape(p, n)` / `seg_shape(p, lo, hi)`：只描述可访问 shape。
+- `TArray::full_shape(p, n)` / `seg_shape(p, lo, hi)`：已初始化、内容存在但未命名的数组或区间，不是未初始化权限。
 - `TArray::undef_full(p, n)` / `undef_seg(p, lo, hi)`：未初始化数组或区间。
+- `TArray::mixed_full(p, n, l)`：用 `list (option A)` 区分已初始化内容与未初始化位置；须先核对当前模块的定义、导出声明及策略。
 - `missing_i` family：策略打开单个元素时的中间形态，默认不手写。
 
 数组读写通常需要显式 bounds，例如 `0 <= i && i < n`。
@@ -38,11 +39,11 @@ new_l == replace_Znth(i, v, l)
 
 选 `TArray::full_shape(p, n)` 或 `seg_shape(p, lo, hi)`：
 
-- 只关心内存存在、长度和可访问性。
+- 已知区间内每个元素均已初始化，只关心长度和可访问性。
 - 程序读写元素，但目标不依赖具体值。
 - postcondition 只要求目标 buffer 合法。
 
-shape 谓词适合 memory-layout 或 buffer-exists goals。若后续需要 `sum(l)`、`Permutation`、`sublist` 或元素范围，shape 已经不够，必须用精确内容谓词。
+shape 谓词适合已初始化缓冲区的 memory-layout goals；初始化依据可以是入口保持、完整写入或 callee contract。若后续需要 `sum(l)`、`Permutation`、`sublist` 或元素范围，shape 已经不够，必须用精确内容谓词。
 
 选 `TArray::seg(p, lo, hi, l)`：
 
@@ -60,7 +61,11 @@ IntArray::seg(a, j, n, right_part)
 
 当循环有多个游标 `i / j / k`，并且每个游标对应不同逻辑区间时，`seg` 通常比一个巨大 `full` 加纯 `sublist` 等式更稳。
 
-未初始化后逐步写满：初始用 `TArray::undef_full(p, n)`，循环中维护已写前缀 `seg` / `seg_shape` 和未写后缀 `undef_seg`。离开函数或 local scope 前，应能看到完整 `full` 或 `undef_full`。
+未初始化后逐步写入：初始用 `TArray::undef_full(p, n)`，循环中维护已写前缀 `seg` / `seg_shape` 和未写后缀 `undef_seg`。出口按实际初始化状态归还资源；只写前缀时仍可保留分段形态，不能为了合并而声称整块已初始化。若入口后缀本来有值且接口需要保持，归还该后缀原有资源。
+
+返回值表示写入数量时，把已写前缀端点连接到该次 `__return`，并核对 `0 <= __return <= capacity`。精确输出内容由对应的 `seg` 或 `full` 绑定，无需再重复资源已有的长度等式。只访问 `[1, n + 1)` 的输入可用该区间的 `seg`，不能据此假定第 0 项已初始化；该逻辑列表的位置与 C 下标按[知识规则 §6.2](spec-and-contract-knowledge.md)连接。
+
+散点或部分初始化可使用当前模块支持的 `mixed_full` 等 mixed 资源。二维对象仍按实际连续块或行指针布局选择接口；不得从一维模块推断二维一定具有 `seg` / `shape`，也不得把其他环境中“二维只能 mixed”的清单当作本仓库事实。核对实际 import、头文件声明、参数和策略后选型。
 
 偏移指针作为新基址：若后续主要通过 `p + i * sizeof(T)` 访问 suffix，可直接用偏移指针作基址；若还要和原数组其他区间组合，`seg(p, i, n, suffix)` 通常更合适。
 

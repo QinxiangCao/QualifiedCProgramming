@@ -61,13 +61,7 @@ Proof. Admitted.
 Lemma proof_of_partition_intervals_partial_solve_wit_2 : partition_intervals_partial_solve_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_partition_intervals_partial_solve_wit_3_pure : partition_intervals_partial_solve_wit_3_pure.
-Proof. Admitted.
-
 Lemma proof_of_partition_intervals_partial_solve_wit_3 : partition_intervals_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_partition_intervals_partial_solve_wit_4_pure : partition_intervals_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_partition_intervals_partial_solve_wit_4 : partition_intervals_partial_solve_wit_4.
@@ -85,16 +79,10 @@ Proof. Admitted.
 Lemma proof_of_quicksort_intervals_range_safety_wit_4 : quicksort_intervals_range_safety_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_quicksort_intervals_range_partial_solve_wit_1_pure : quicksort_intervals_range_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_quicksort_intervals_range_partial_solve_wit_1 : quicksort_intervals_range_partial_solve_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_intervals_range_partial_solve_wit_2 : quicksort_intervals_range_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_intervals_range_partial_solve_wit_3_pure : quicksort_intervals_range_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_intervals_range_partial_solve_wit_3 : quicksort_intervals_range_partial_solve_wit_3.
@@ -107,9 +95,6 @@ Lemma proof_of_quicksort_intervals_safety_wit_2 : quicksort_intervals_safety_wit
 Proof. Admitted.
 
 Lemma proof_of_quicksort_intervals_safety_wit_3 : quicksort_intervals_safety_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_quicksort_intervals_partial_solve_wit_1_pure : quicksort_intervals_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_quicksort_intervals_partial_solve_wit_1 : quicksort_intervals_partial_solve_wit_1.
@@ -140,9 +125,6 @@ Lemma proof_of_eraseOverlapIntervals_safety_wit_8 : eraseOverlapIntervals_safety
 Proof. Admitted.
 
 Lemma proof_of_eraseOverlapIntervals_safety_wit_9 : eraseOverlapIntervals_safety_wit_9.
-Proof. Admitted.
-
-Lemma proof_of_eraseOverlapIntervals_partial_solve_wit_1_pure : eraseOverlapIntervals_partial_solve_wit_1_pure.
 Proof. Admitted.
 
 Lemma proof_of_eraseOverlapIntervals_partial_solve_wit_1 : eraseOverlapIntervals_partial_solve_wit_1.

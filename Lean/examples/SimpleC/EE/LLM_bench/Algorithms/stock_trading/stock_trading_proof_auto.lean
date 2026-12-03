@@ -565,13 +565,7 @@ theorem proof_of_maximum_profit_entail_wit_33_1 : SimpleC.EE.LLM_bench.Algorithm
 theorem proof_of_maximum_profit_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_goal.maximum_profit_return_wit_1 := by
   sorry
 
-theorem proof_of_maximum_profit_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_goal.maximum_profit_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_maximum_profit_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_goal.maximum_profit_partial_solve_wit_1 := by
-  sorry
-
-theorem proof_of_maximum_profit_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_goal.maximum_profit_partial_solve_wit_2_pure := by
   sorry
 
 theorem proof_of_maximum_profit_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_goal.maximum_profit_partial_solve_wit_2 := by

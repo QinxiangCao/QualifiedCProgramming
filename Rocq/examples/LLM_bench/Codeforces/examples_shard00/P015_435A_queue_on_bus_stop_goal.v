@@ -6,50 +6,50 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z)  (PreH1 : (1 <= ((@Zlength Z) (groups_data)))) (PreH2 : (((@Zlength Z) (groups_data)) <= 100)) (PreH3 : (1 <= capacity)) (PreH4 : (capacity <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity)))) (PreH6 : (n = ((@Zlength Z) (groups_data)))),
   ((( &( "used" ) )) # Int  |->_)
   **  ((( &( "buses" ) )) # Int  |-> 1)
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
-  **  (IntArray.full groups_pre n_pre groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntArray.full groups n groups_data )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z)  (PreH1 : (1 <= ((@Zlength Z) (groups_data)))) (PreH2 : (((@Zlength Z) (groups_data)) <= 100)) (PreH3 : (1 <= capacity)) (PreH4 : (capacity <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity)))) (PreH6 : (n = ((@Zlength Z) (groups_data)))),
   ((( &( "buses" ) )) # Int  |->_)
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
-  **  (IntArray.full groups_pre n_pre groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntArray.full groups n groups_data )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z)  (PreH1 : (1 <= ((@Zlength Z) (groups_data)))) (PreH2 : (((@Zlength Z) (groups_data)) <= 100)) (PreH3 : (1 <= capacity)) (PreH4 : (capacity <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity)))) (PreH6 : (n = ((@Zlength Z) (groups_data)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "used" ) )) # Int  |-> 0)
   **  ((( &( "buses" ) )) # Int  |-> 1)
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
-  **  (IntArray.full groups_pre n_pre groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntArray.full groups n groups_data )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (groups_data)))) (PreH3 : ((Zlength (groups_data)) <= 100)) (PreH4 : (1 <= capacity_pre)) (PreH5 : (capacity_pre <= 100)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH7 : (n_pre = (Zlength (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity_pre)) (PreH14 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (groups_data)))) (PreH3 : (((@Zlength Z) (groups_data)) <= 100)) (PreH4 : (1 <= capacity)) (PreH5 : (capacity <= 100)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH7 : (n = ((@Zlength Z) (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity)) (PreH14 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> buses)
   **  ((( &( "used" ) )) # Int  |-> used)
@@ -59,11 +59,11 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 .
 
 Definition solver_safety_wit_5 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> buses)
   **  ((( &( "used" ) )) # Int  |-> used)
@@ -73,11 +73,11 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 .
 
 Definition solver_safety_wit_6 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> (buses + 1 ))
   **  ((( &( "used" ) )) # Int  |-> used)
@@ -87,11 +87,11 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 .
 
 Definition solver_safety_wit_7 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> (buses + 1 ))
   **  ((( &( "used" ) )) # Int  |-> 0)
@@ -101,11 +101,11 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 .
 
 Definition solver_safety_wit_8 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> buses)
   **  ((( &( "used" ) )) # Int  |-> used)
@@ -115,11 +115,11 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 .
 
 Definition solver_safety_wit_9 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> (buses + 1 ))
   **  ((( &( "used" ) )) # Int  |-> (0 + (Znth i groups_data 0) ))
@@ -129,11 +129,11 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 .
 
 Definition solver_safety_wit_10 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
-  **  ((( &( "groups" ) )) # Ptr  |-> groups_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity_pre)
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
+  **  ((( &( "groups" ) )) # Ptr  |-> groups)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "buses" ) )) # Int  |-> buses)
   **  ((( &( "used" ) )) # Int  |-> (used + (Znth i groups_data 0) ))
@@ -144,196 +144,190 @@ forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (us
 
 Definition solver_entail_wit_1 :=
 (
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z)  (PreH1 : (1 <= ((@Zlength Z) (groups_data)))) (PreH2 : (((@Zlength Z) (groups_data)) <= 100)) (PreH3 : (1 <= capacity)) (PreH4 : (capacity <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity)))) (PreH6 : (n = ((@Zlength Z) (groups_data)))),
+  (IntArray.full groups n groups_data )
 |--
-  “ (1 <= (Zlength (groups_data))) ”
-  &&  “ ((Zlength (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity_pre) ”
-  &&  “ (capacity_pre <= 100) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
-  &&  “ (n_pre = (Zlength (groups_data))) ”
+  “ (1 <= ((@Zlength Z) (groups_data))) ”
+  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 100) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity))) ”
+  &&  “ (n = ((@Zlength Z) (groups_data))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
+  &&  “ (0 <= n) ”
   &&  “ (1 <= 1) ”
   &&  “ (1 <= (0 + 1 )) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= capacity_pre) ”
-  &&  “ (GreedyPrefixState (sublist (0) (0) (groups_data)) capacity_pre 1 0 ) ”
-  &&  (IntArray.full groups_pre n_pre groups_data )
+  &&  “ (0 <= capacity) ”
+  &&  “ (GreedyPrefixState ((@sublist Z) (0) (0) (groups_data)) capacity 1 0 ) ”
+  &&  (IntArray.full groups n groups_data )
 ) \/
 (
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z)  (PreH1 : (1 <= ((@Zlength Z) (groups_data)))) (PreH2 : (((@Zlength Z) (groups_data)) <= 100)) (PreH3 : (1 <= capacity)) (PreH4 : (capacity <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity)))) (PreH6 : (n = ((@Zlength Z) (groups_data)))),
   TT && emp 
 |--
-  “ (GreedyPrefixState (sublist (0) (0) (groups_data)) capacity_pre 1 0 ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
+  “ (GreedyPrefixState ((@sublist Z) (0) (0) (groups_data)) capacity 1 0 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
-  (GreedyPrefixState (sublist (0) (0) (groups_data)) capacity_pre 1 0 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (PreH1 : (1 <= (Zlength (groups_data)))) (PreH2 : ((Zlength (groups_data)) <= 100)) (PreH3 : (1 <= capacity_pre)) (PreH4 : (capacity_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity_pre)))) (PreH6 : (n_pre = (Zlength (groups_data)))),
-  forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z)  (PreH1 : (1 <= ((@Zlength Z) (groups_data)))) (PreH2 : (((@Zlength Z) (groups_data)) <= 100)) (PreH3 : (1 <= capacity)) (PreH4 : (capacity <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity)))) (PreH6 : (n = ((@Zlength Z) (groups_data)))),
+  (GreedyPrefixState ((@sublist Z) (0) (0) (groups_data)) capacity 1 0 )
 .
 
 Definition solver_entail_wit_2_1 :=
 (
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
 |--
-  “ (1 <= (Zlength (groups_data))) ”
-  &&  “ ((Zlength (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity_pre) ”
-  &&  “ (capacity_pre <= 100) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
-  &&  “ (n_pre = (Zlength (groups_data))) ”
+  “ (1 <= ((@Zlength Z) (groups_data))) ”
+  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 100) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity))) ”
+  &&  “ (n = ((@Zlength Z) (groups_data))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (1 <= (buses + 1 )) ”
   &&  “ ((buses + 1 ) <= ((i + 1 ) + 1 )) ”
   &&  “ (0 <= (0 + (Znth i groups_data 0) )) ”
-  &&  “ ((0 + (Znth i groups_data 0) ) <= capacity_pre) ”
-  &&  “ (GreedyPrefixState (sublist (0) ((i + 1 )) (groups_data)) capacity_pre (buses + 1 ) (0 + (Znth i groups_data 0) ) ) ”
-  &&  (IntArray.full groups_pre n_pre groups_data )
+  &&  “ ((0 + (Znth i groups_data 0) ) <= capacity) ”
+  &&  “ (GreedyPrefixState ((@sublist Z) (0) ((i + 1 )) (groups_data)) capacity (buses + 1 ) (0 + (Znth i groups_data 0) ) ) ”
+  &&  (IntArray.full groups n groups_data )
 ) \/
 (
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
   TT && emp 
 |--
-  “ (GreedyPrefixState (sublist (0) ((i + 1 )) (groups_data)) capacity_pre (buses + 1 ) (0 + (Znth i groups_data 0) ) ) ”
+  “ (GreedyPrefixState ((@sublist Z) (0) ((i + 1 )) (groups_data)) capacity (buses + 1 ) (0 + (Znth i groups_data 0) ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_1_split_goal_1 :=
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (GreedyPrefixState (sublist (0) ((i + 1 )) (groups_data)) capacity_pre (buses + 1 ) (0 + (Znth i groups_data 0) ) )
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (GreedyPrefixState ((@sublist Z) (0) ((i + 1 )) (groups_data)) capacity (buses + 1 ) (0 + (Znth i groups_data 0) ) )
 .
 
 Definition solver_entail_wit_2_2 :=
 (
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
 |--
-  “ (1 <= (Zlength (groups_data))) ”
-  &&  “ ((Zlength (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity_pre) ”
-  &&  “ (capacity_pre <= 100) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
-  &&  “ (n_pre = (Zlength (groups_data))) ”
+  “ (1 <= ((@Zlength Z) (groups_data))) ”
+  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 100) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity))) ”
+  &&  “ (n = ((@Zlength Z) (groups_data))) ”
   &&  “ (0 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
+  &&  “ ((i + 1 ) <= n) ”
   &&  “ (1 <= buses) ”
   &&  “ (buses <= ((i + 1 ) + 1 )) ”
   &&  “ (0 <= (used + (Znth i groups_data 0) )) ”
-  &&  “ ((used + (Znth i groups_data 0) ) <= capacity_pre) ”
-  &&  “ (GreedyPrefixState (sublist (0) ((i + 1 )) (groups_data)) capacity_pre buses (used + (Znth i groups_data 0) ) ) ”
-  &&  (IntArray.full groups_pre n_pre groups_data )
+  &&  “ ((used + (Znth i groups_data 0) ) <= capacity) ”
+  &&  “ (GreedyPrefixState ((@sublist Z) (0) ((i + 1 )) (groups_data)) capacity buses (used + (Znth i groups_data 0) ) ) ”
+  &&  (IntArray.full groups n groups_data )
 ) \/
 (
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
   TT && emp 
 |--
-  “ (GreedyPrefixState (sublist (0) ((i + 1 )) (groups_data)) capacity_pre buses (used + (Znth i groups_data 0) ) ) ”
+  “ (GreedyPrefixState ((@sublist Z) (0) ((i + 1 )) (groups_data)) capacity buses (used + (Znth i groups_data 0) ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_2_split_goal_1 :=
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (GreedyPrefixState (sublist (0) ((i + 1 )) (groups_data)) capacity_pre buses (used + (Znth i groups_data 0) ) )
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (GreedyPrefixState ((@sublist Z) (0) ((i + 1 )) (groups_data)) capacity buses (used + (Znth i groups_data 0) ) )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= (Zlength (groups_data)))) (PreH3 : ((Zlength (groups_data)) <= 100)) (PreH4 : (1 <= capacity_pre)) (PreH5 : (capacity_pre <= 100)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH7 : (n_pre = (Zlength (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity_pre)) (PreH14 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Z) (groups_data)))) (PreH3 : (((@Zlength Z) (groups_data)) <= 100)) (PreH4 : (1 <= capacity)) (PreH5 : (capacity <= 100)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH7 : (n = ((@Zlength Z) (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity)) (PreH14 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
 |--
-  “ (Spec capacity_pre groups_data buses ) ”
-  &&  (IntArray.full groups_pre n_pre groups_data )
+  “ (Spec capacity groups_data buses ) ”
+  &&  (IntArray.full groups n groups_data )
 ) \/
 (
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= (Zlength (groups_data)))) (PreH3 : ((Zlength (groups_data)) <= 100)) (PreH4 : (1 <= capacity_pre)) (PreH5 : (capacity_pre <= 100)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH7 : (n_pre = (Zlength (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity_pre)) (PreH14 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Z) (groups_data)))) (PreH3 : (((@Zlength Z) (groups_data)) <= 100)) (PreH4 : (1 <= capacity)) (PreH5 : (capacity <= 100)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH7 : (n = ((@Zlength Z) (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity)) (PreH14 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
   TT && emp 
 |--
-  “ (Spec capacity_pre groups_data buses ) ”
+  “ (Spec capacity groups_data buses ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (groups_data: (@list Z)) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : (i >= n_pre)) (PreH2 : (1 <= (Zlength (groups_data)))) (PreH3 : ((Zlength (groups_data)) <= 100)) (PreH4 : (1 <= capacity_pre)) (PreH5 : (capacity_pre <= 100)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH7 : (n_pre = (Zlength (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity_pre)) (PreH14 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (Spec capacity_pre groups_data buses )
+forall (groups_data: (@list Z)) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Z) (groups_data)))) (PreH3 : (((@Zlength Z) (groups_data)) <= 100)) (PreH4 : (1 <= capacity)) (PreH5 : (capacity <= 100)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH7 : (n = ((@Zlength Z) (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity)) (PreH14 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (Spec capacity groups_data buses )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : (i < n_pre)) (PreH2 : (1 <= (Zlength (groups_data)))) (PreH3 : ((Zlength (groups_data)) <= 100)) (PreH4 : (1 <= capacity_pre)) (PreH5 : (capacity_pre <= 100)) (PreH6 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH7 : (n_pre = (Zlength (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n_pre)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity_pre)) (PreH14 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= ((@Zlength Z) (groups_data)))) (PreH3 : (((@Zlength Z) (groups_data)) <= 100)) (PreH4 : (1 <= capacity)) (PreH5 : (capacity <= 100)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH7 : (n = ((@Zlength Z) (groups_data)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= buses)) (PreH11 : (buses <= (i + 1 ))) (PreH12 : (0 <= used)) (PreH13 : (used <= capacity)) (PreH14 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
 |--
-  “ (i < n_pre) ”
-  &&  “ (1 <= (Zlength (groups_data))) ”
-  &&  “ ((Zlength (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity_pre) ”
-  &&  “ (capacity_pre <= 100) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
-  &&  “ (n_pre = (Zlength (groups_data))) ”
+  “ (i < n) ”
+  &&  “ (1 <= ((@Zlength Z) (groups_data))) ”
+  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 100) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity))) ”
+  &&  “ (n = ((@Zlength Z) (groups_data))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (1 <= buses) ”
   &&  “ (buses <= (i + 1 )) ”
   &&  “ (0 <= used) ”
-  &&  “ (used <= capacity_pre) ”
-  &&  “ (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used ) ”
-  &&  (((groups_pre + (i * sizeof(INT)))) # Int  |-> (Znth i groups_data 0))
-  **  (IntArray.missing_i groups_pre i 0 n_pre groups_data )
+  &&  “ (used <= capacity) ”
+  &&  “ (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used ) ”
+  &&  (((groups + (i * sizeof(INT)))) # Int  |-> (Znth i groups_data 0))
+  **  (IntArray.missing_i groups i 0 n groups_data )
 .
 
 Definition solver_partial_solve_wit_2 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) > capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
 |--
-  “ ((used + (Znth i groups_data 0) ) > capacity_pre) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= (Zlength (groups_data))) ”
-  &&  “ ((Zlength (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity_pre) ”
-  &&  “ (capacity_pre <= 100) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
-  &&  “ (n_pre = (Zlength (groups_data))) ”
+  “ ((used + (Znth i groups_data 0) ) > capacity) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= ((@Zlength Z) (groups_data))) ”
+  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 100) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity))) ”
+  &&  “ (n = ((@Zlength Z) (groups_data))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (1 <= buses) ”
   &&  “ (buses <= (i + 1 )) ”
   &&  “ (0 <= used) ”
-  &&  “ (used <= capacity_pre) ”
-  &&  “ (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used ) ”
-  &&  (((groups_pre + (i * sizeof(INT)))) # Int  |-> (Znth i groups_data 0))
-  **  (IntArray.missing_i groups_pre i 0 n_pre groups_data )
+  &&  “ (used <= capacity) ”
+  &&  “ (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used ) ”
+  &&  (((groups + (i * sizeof(INT)))) # Int  |-> (Znth i groups_data 0))
+  **  (IntArray.missing_i groups i 0 n groups_data )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (groups_data: (@list Z)) (groups_pre: Z) (n_pre: Z) (capacity_pre: Z) (used: Z) (buses: Z) (i: Z) (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity_pre)) (PreH2 : (i < n_pre)) (PreH3 : (1 <= (Zlength (groups_data)))) (PreH4 : ((Zlength (groups_data)) <= 100)) (PreH5 : (1 <= capacity_pre)) (PreH6 : (capacity_pre <= 100)) (PreH7 : forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre)))) (PreH8 : (n_pre = (Zlength (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n_pre)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity_pre)) (PreH15 : (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used )),
-  (IntArray.full groups_pre n_pre groups_data )
+forall (groups_data: (@list Z)) (groups: Z) (n: Z) (capacity: Z) (i: Z) (buses: Z) (used: Z)  (PreH1 : ((used + (Znth i groups_data 0) ) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (groups_data)))) (PreH4 : (((@Zlength Z) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity)))) (PreH8 : (n = ((@Zlength Z) (groups_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1 ))) (PreH13 : (0 <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used )),
+  (IntArray.full groups n groups_data )
 |--
-  “ ((used + (Znth i groups_data 0) ) <= capacity_pre) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (1 <= (Zlength (groups_data))) ”
-  &&  “ ((Zlength (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity_pre) ”
-  &&  “ (capacity_pre <= 100) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < (Zlength (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity_pre))) ”
-  &&  “ (n_pre = (Zlength (groups_data))) ”
+  “ ((used + (Znth i groups_data 0) ) <= capacity) ”
+  &&  “ (i < n) ”
+  &&  “ (1 <= ((@Zlength Z) (groups_data))) ”
+  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 100) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth k groups_data 0)) /\ ((Znth k groups_data 0) <= capacity))) ”
+  &&  “ (n = ((@Zlength Z) (groups_data))) ”
   &&  “ (0 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (1 <= buses) ”
   &&  “ (buses <= (i + 1 )) ”
   &&  “ (0 <= used) ”
-  &&  “ (used <= capacity_pre) ”
-  &&  “ (GreedyPrefixState (sublist (0) (i) (groups_data)) capacity_pre buses used ) ”
-  &&  (((groups_pre + (i * sizeof(INT)))) # Int  |-> (Znth i groups_data 0))
-  **  (IntArray.missing_i groups_pre i 0 n_pre groups_data )
+  &&  “ (used <= capacity) ”
+  &&  “ (GreedyPrefixState ((@sublist Z) (0) (i) (groups_data)) capacity buses used ) ”
+  &&  (((groups + (i * sizeof(INT)))) # Int  |-> (Znth i groups_data 0))
+  **  (IntArray.missing_i groups i 0 n groups_data )
 .
 
 Module Type VC_Correct.

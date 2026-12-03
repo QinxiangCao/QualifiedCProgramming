@@ -53,16 +53,16 @@ Qed.
 Lemma proof_of_euler_phi_entail_wit_2_split_goal_1 : euler_phi_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hmod : value mod factor = 0).
+  assert (Hmod : value_2 mod factor = 0).
   {
     apply
       (proj1
-         (Coq.ZArith.Zquot.Zrem_Zmod_zero value factor ltac:(lia))).
+         (Coq.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
     exact PreH1.
   }
   exact
     (euler_phi_removal_start__euler_phi_setup_removal
-       value_pre factor value result PreH3 PreH5 PreH7 PreH9 Hmod PreH11).
+       value factor value_2 result PreH3 PreH5 PreH7 PreH9 Hmod PreH11).
 Qed.
 
 Lemma proof_of_euler_phi_entail_wit_2 : euler_phi_entail_wit_2.
@@ -75,20 +75,20 @@ Lemma proof_of_euler_phi_entail_wit_3_split_goal_1 : euler_phi_entail_wit_3_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Coq.ZArith.Zquot.Zquot_Zdiv_pos by lia.
-  assert (Hmod : value mod factor = 0).
+  assert (Hmod : value_2 mod factor = 0).
   {
     apply
       (proj1
-         (Coq.ZArith.Zquot.Zrem_Zmod_zero value factor ltac:(lia))).
+         (Coq.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
     exact PreH1.
   }
   unfold EulerPhiRemovalProgress in *.
   destruct PreH10 as
     (before & removed & Hremoved & Hbefore & Hfactor_before &
      Hfactor_result & Hprogress & Hcompletion).
-  assert (Hexact : value = (value / factor) * factor).
+  assert (Hexact : value_2 = (value_2 / factor) * factor).
   {
-    pose proof (Z.div_mod value factor ltac:(lia)) as Hdivision.
+    pose proof (Z.div_mod value_2 factor ltac:(lia)) as Hdivision.
     rewrite Hmod, Z.add_0_r in Hdivision.
     nia.
   }
@@ -117,14 +117,14 @@ Lemma proof_of_euler_phi_entail_wit_3_split_goal_3 : euler_phi_entail_wit_3_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Coq.ZArith.Zquot.Zquot_Zdiv_pos by lia.
-  assert (Hmod : value mod factor = 0).
+  assert (Hmod : value_2 mod factor = 0).
   {
     apply
       (proj1
-         (Coq.ZArith.Zquot.Zrem_Zmod_zero value factor ltac:(lia))).
+         (Coq.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
     exact PreH1.
   }
-  pose proof (Z.div_mod value factor ltac:(lia)) as Hdivision.
+  pose proof (Z.div_mod value_2 factor ltac:(lia)) as Hdivision.
   rewrite Hmod, Z.add_0_r in Hdivision.
   nia.
 Qed.
@@ -182,7 +182,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   exact
     (euler_progress_advance_nondivisor__euler_phi_factor_completion
-       value_pre factor value result PreH9 PreH1 PreH11).
+       value factor value_2 result PreH9 PreH1 PreH11).
 Qed.
 
 Lemma proof_of_euler_phi_entail_wit_4_2 : euler_phi_entail_wit_4_2.
@@ -196,18 +196,18 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof PreH10 as Hprogress.
   destruct PreH10 as [[[q Hresult] Hresidual] Hno_small].
-  assert (Hrem : Z.rem result value = 0).
+  assert (Hrem : Z.rem result value_2 = 0).
   {
-    apply (proj2 (Z.rem_divide result value ltac:(lia))).
+    apply (proj2 (Z.rem_divide result value_2 ltac:(lia))).
     exists q.
     exact Hresult.
   }
-  assert (Hquot : Z.quot result value = q).
+  assert (Hquot : Z.quot result value_2 = q).
   {
     rewrite Hresult, Z.quot_mul by lia.
     reflexivity.
   }
-  destruct (Z.eq_dec value 1) as [Hunit | Hnonunit].
+  destruct (Z.eq_dec value_2 1) as [Hunit | Hnonunit].
   - Right.
     Exists factor.
     split_pure_spatial.
@@ -291,7 +291,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (result * base) modulus_pre ltac:(lia)) as Hresult_mod.
+    (Z.mod_pos_bound (result * base_2) modulus ltac:(lia)) as Hresult_mod.
   lia.
 Qed.
 
@@ -300,7 +300,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (result * base) modulus_pre ltac:(lia)) as Hresult_mod.
+    (Z.mod_pos_bound (result * base_2) modulus ltac:(lia)) as Hresult_mod.
   lia.
 Qed.
 
@@ -316,7 +316,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (base * base) modulus_pre ltac:(lia)) as Hbase_mod.
+    (Z.mod_pos_bound (base_2 * base_2) modulus ltac:(lia)) as Hbase_mod.
   lia.
 Qed.
 
@@ -325,7 +325,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (base * base) modulus_pre ltac:(lia)) as Hbase_mod.
+    (Z.mod_pos_bound (base_2 * base_2) modulus ltac:(lia)) as Hbase_mod.
   lia.
 Qed.
 
@@ -361,7 +361,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (base * base) modulus_pre ltac:(lia)) as Hbase_mod.
+    (Z.mod_pos_bound (base_2 * base_2) modulus ltac:(lia)) as Hbase_mod.
   lia.
 Qed.
 
@@ -370,7 +370,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite !Z.rem_mod_nonneg by lia.
   pose proof
-    (Z.mod_pos_bound (base * base) modulus_pre ltac:(lia)) as Hbase_mod.
+    (Z.mod_pos_bound (base_2 * base_2) modulus ltac:(lia)) as Hbase_mod.
   lia.
 Qed.
 
@@ -386,8 +386,8 @@ Qed.
 Lemma proof_of_modular_power_return_wit_1_split_goal_1 : modular_power_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (exponent = 0) by lia.
-  subst exponent.
+  assert (exponent_2 = 0) by lia.
+  subst exponent_2.
   eapply euler_modular_progress_zero_finish__modular_power_final; eauto.
 Qed.
 
@@ -400,7 +400,7 @@ Qed.
 Lemma proof_of_euler_theorem_inverse_return_wit_1_split_goal_1 : euler_theorem_inverse_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  exact (proj2 (euler_totient_inverse_theorem__inverse_final_result value_pre modulus_pre retval_2 retval PreH7 PreH8 PreH9 PreH11 PreH6 PreH3)).
+  exact (proj2 (euler_totient_inverse_theorem__inverse_final_result value modulus retval retval_2 PreH7 PreH8 PreH9 PreH11 PreH6 PreH3)).
 Qed.
 
 Lemma proof_of_euler_theorem_inverse_return_wit_1 : euler_theorem_inverse_return_wit_1.

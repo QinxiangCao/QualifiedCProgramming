@@ -123,6 +123,15 @@ Proof. Admitted.
 Lemma proof_of_check_dict_case_safety_wit_42 : check_dict_case_safety_wit_42.
 Proof. Admitted.
 
+Lemma proof_of_check_dict_case_entail_wit_1 : check_dict_case_entail_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_check_dict_case_entail_wit_3 : check_dict_case_entail_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_check_dict_case_entail_wit_7 : check_dict_case_entail_wit_7.
+Proof. Admitted.
+
 Lemma proof_of_check_dict_case_return_wit_1 : check_dict_case_return_wit_1.
 Proof. Admitted.
 

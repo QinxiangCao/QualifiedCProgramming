@@ -6,65 +6,65 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (PreH1 : (Pre k_pre values )) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n_pre = (Zlength (values)))),
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z)  (PreH1 : (Pre k values )) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n = ((@Zlength Z) (values)))),
   ((( &( "changes" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  (IntArray.full a_pre n_pre values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.full a n values )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (PreH1 : (Pre k_pre values )) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n_pre = (Zlength (values)))),
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z)  (PreH1 : (Pre k values )) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n = ((@Zlength Z) (values)))),
   ((( &( "r" ) )) # Int  |->_)
   **  ((( &( "changes" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
-  **  (IntArray.full a_pre n_pre values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.full a n values )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r < k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r < k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
   ((( &( "twos" ) )) # Int  |->_)
   **  ((( &( "ones" ) )) # Int  |-> 0)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
-  **  (IntArray.full a_pre n_pre values )
+  **  (IntArray.full a n values )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r < k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r < k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
   ((( &( "ones" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
-  **  (IntArray.full a_pre n_pre values )
+  **  (IntArray.full a n values )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (i < n_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r < k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )) (PreH13 : (0 <= q)) (PreH14 : (i = (r + (q * k_pre ) ))) (PreH15 : (r <= i)) (PreH16 : (i <= (n_pre + r ))) (PreH17 : (0 <= ones)) (PreH18 : (0 <= twos)) (PreH19 : ((ones + twos ) <= n_pre)) (PreH20 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (i < n)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r < k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )) (PreH13 : (0 <= q)) (PreH14 : (i = (r + (q * k ) ))) (PreH15 : (r <= i)) (PreH16 : (i <= (n + r ))) (PreH17 : (0 <= ones)) (PreH18 : (0 <= twos)) (PreH19 : ((ones + twos ) <= n)) (PreH20 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -76,11 +76,11 @@ forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) 
 .
 
 Definition solver_safety_wit_6 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -92,11 +92,11 @@ forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) 
 .
 
 Definition solver_safety_wit_7 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -108,88 +108,88 @@ forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) 
 .
 
 Definition solver_safety_wit_8 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ones" ) )) # Int  |-> (ones + 1 ))
   **  ((( &( "twos" ) )) # Int  |-> twos)
 |--
-  “ ((i + k_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + k_pre )) ”
+  “ ((i + k ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + k )) ”
 .
 
 Definition solver_safety_wit_9 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ones" ) )) # Int  |-> ones)
   **  ((( &( "twos" ) )) # Int  |-> (twos + 1 ))
 |--
-  “ ((i + k_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + k_pre )) ”
+  “ ((i + k ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + k )) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "ones" ) )) # Int  |-> ones)
   **  ((( &( "twos" ) )) # Int  |-> twos)
-  **  (IntArray.full a_pre n_pre values )
+  **  (IntArray.full a n values )
 |--
   “ ((changes + twos ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (changes + twos )) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> changes)
   **  ((( &( "ones" ) )) # Int  |-> ones)
   **  ((( &( "twos" ) )) # Int  |-> twos)
-  **  (IntArray.full a_pre n_pre values )
+  **  (IntArray.full a n values )
 |--
   “ ((changes + ones ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (changes + ones )) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> (changes + ones ))
-  **  (IntArray.full a_pre n_pre values )
+  **  (IntArray.full a n values )
 |--
   “ ((r + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
 Definition solver_safety_wit_13 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  ((( &( "k" ) )) # Int  |-> k_pre)
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "changes" ) )) # Int  |-> (changes + twos ))
-  **  (IntArray.full a_pre n_pre values )
+  **  (IntArray.full a n values )
 |--
   “ ((r + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (r + 1 )) ”
@@ -197,301 +197,283 @@ forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) 
 
 Definition solver_entail_wit_1 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (PreH1 : (Pre k_pre values )) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n_pre = (Zlength (values)))),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z)  (PreH1 : (Pre k values )) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n = ((@Zlength Z) (values)))),
+  (IntArray.full a n values )
 |--
-  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= k_pre) ”
+  &&  “ (0 <= k) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= n_pre) ”
-  &&  “ (PrefixCost k_pre 0 values 0 ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  &&  “ (0 <= n) ”
+  &&  “ (PrefixCost k 0 values 0 ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (PreH1 : (Pre k_pre values )) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n_pre = (Zlength (values)))),
+forall (values: (@list Z)) (n: Z) (k: Z)  (PreH1 : (Pre k values )) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n = ((@Zlength Z) (values)))),
   TT && emp 
 |--
-  “ (PrefixCost k_pre 0 values 0 ) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (PrefixCost k 0 values 0 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (PreH1 : (Pre k_pre values )) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n_pre = (Zlength (values)))),
-  (PrefixCost k_pre 0 values 0 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (PreH1 : (Pre k_pre values )) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100)) (PreH5 : forall (i: Z), (((0 <= i) /\ (i < n_pre)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n_pre = (Zlength (values)))),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))
+forall (values: (@list Z)) (n: Z) (k: Z)  (PreH1 : (Pre k values )) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2)))) (PreH6 : (n = ((@Zlength Z) (values)))),
+  (PrefixCost k 0 values 0 )
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r < k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r < k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
+  (IntArray.full a n values )
 |--
-  EX (q: Z),
-  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  EX (q: Z) ,
+  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= r) ”
-  &&  “ (r < k_pre) ”
+  &&  “ (r < k) ”
   &&  “ (0 <= changes) ”
-  &&  “ (changes <= n_pre) ”
-  &&  “ (PrefixCost k_pre r values changes ) ”
+  &&  “ (changes <= n) ”
+  &&  “ (PrefixCost k r values changes ) ”
   &&  “ (0 <= q) ”
-  &&  “ (r = (r + (q * k_pre ) )) ”
+  &&  “ (r = (r + (q * k ) )) ”
   &&  “ (r <= r) ”
-  &&  “ (r <= (n_pre + r )) ”
+  &&  “ (r <= (n + r )) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 0) ”
-  &&  “ ((0 + 0 ) <= n_pre) ”
-  &&  “ (ResidueScan k_pre r r values 0 0 ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  &&  “ ((0 + 0 ) <= n) ”
+  &&  “ (ResidueScan k r r values 0 0 ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r < k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
+forall (values: (@list Z)) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r < k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
   TT && emp 
 |--
-  EX (q: Z),
+  EX (q: Z) ,
   “ (0 <= q) ”
-  &&  “ (r = (r + (q * k_pre ) )) ”
+  &&  “ (r = (r + (q * k ) )) ”
   &&  “ (r <= r) ”
-  &&  “ (r <= ((Zlength (values)) + r )) ”
+  &&  “ (r <= (((@Zlength Z) (values)) + r )) ”
   &&  “ (0 <= 0) ”
   &&  “ (0 <= 0) ”
-  &&  “ ((0 + 0 ) <= (Zlength (values))) ”
-  &&  “ (ResidueScan k_pre r r values 0 0 ) ”
+  &&  “ ((0 + 0 ) <= ((@Zlength Z) (values))) ”
+  &&  “ (ResidueScan k r r values 0 0 ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_1 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q_2: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q_2)) (PreH15 : (i = (r + (q_2 * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
 |--
-  EX (q: Z),
-  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  EX (q_2: Z) ,
+  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= r) ”
-  &&  “ (r < k_pre) ”
+  &&  “ (r < k) ”
   &&  “ (0 <= changes) ”
-  &&  “ (changes <= n_pre) ”
-  &&  “ (PrefixCost k_pre r values changes ) ”
-  &&  “ (0 <= q) ”
-  &&  “ ((i + k_pre ) = (r + (q * k_pre ) )) ”
-  &&  “ (r <= (i + k_pre )) ”
-  &&  “ ((i + k_pre ) <= (n_pre + r )) ”
+  &&  “ (changes <= n) ”
+  &&  “ (PrefixCost k r values changes ) ”
+  &&  “ (0 <= q_2) ”
+  &&  “ ((i + k ) = (r + (q_2 * k ) )) ”
+  &&  “ (r <= (i + k )) ”
+  &&  “ ((i + k ) <= (n + r )) ”
   &&  “ (0 <= (ones + 1 )) ”
   &&  “ (0 <= twos) ”
-  &&  “ (((ones + 1 ) + twos ) <= n_pre) ”
-  &&  “ (ResidueScan k_pre r (i + k_pre ) values (ones + 1 ) twos ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  &&  “ (((ones + 1 ) + twos ) <= n) ”
+  &&  “ (ResidueScan k r (i + k ) values (ones + 1 ) twos ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q_2: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q_2)) (PreH15 : (i = (r + (q_2 * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   TT && emp 
 |--
-  EX (q: Z),
-  “ (0 <= q) ”
-  &&  “ (((r + (q_2 * k_pre ) ) + k_pre ) = (r + (q * k_pre ) )) ”
-  &&  “ (r <= ((r + (q_2 * k_pre ) ) + k_pre )) ”
-  &&  “ (((r + (q_2 * k_pre ) ) + k_pre ) <= ((Zlength (values)) + r )) ”
+  EX (q_2: Z) ,
+  “ (0 <= q_2) ”
+  &&  “ (((r + (q * k ) ) + k ) = (r + (q_2 * k ) )) ”
+  &&  “ (r <= ((r + (q * k ) ) + k )) ”
+  &&  “ (((r + (q * k ) ) + k ) <= (((@Zlength Z) (values)) + r )) ”
   &&  “ (0 <= (ones + 1 )) ”
-  &&  “ (((ones + 1 ) + twos ) <= (Zlength (values))) ”
-  &&  “ (ResidueScan k_pre r ((r + (q_2 * k_pre ) ) + k_pre ) values (ones + 1 ) twos ) ”
+  &&  “ (((ones + 1 ) + twos ) <= ((@Zlength Z) (values))) ”
+  &&  “ (ResidueScan k r ((r + (q * k ) ) + k ) values (ones + 1 ) twos ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_2 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q_2: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q_2)) (PreH15 : (i = (r + (q_2 * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
 |--
-  EX (q: Z),
-  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  EX (q_2: Z) ,
+  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= r) ”
-  &&  “ (r < k_pre) ”
+  &&  “ (r < k) ”
   &&  “ (0 <= changes) ”
-  &&  “ (changes <= n_pre) ”
-  &&  “ (PrefixCost k_pre r values changes ) ”
-  &&  “ (0 <= q) ”
-  &&  “ ((i + k_pre ) = (r + (q * k_pre ) )) ”
-  &&  “ (r <= (i + k_pre )) ”
-  &&  “ ((i + k_pre ) <= (n_pre + r )) ”
+  &&  “ (changes <= n) ”
+  &&  “ (PrefixCost k r values changes ) ”
+  &&  “ (0 <= q_2) ”
+  &&  “ ((i + k ) = (r + (q_2 * k ) )) ”
+  &&  “ (r <= (i + k )) ”
+  &&  “ ((i + k ) <= (n + r )) ”
   &&  “ (0 <= ones) ”
   &&  “ (0 <= (twos + 1 )) ”
-  &&  “ ((ones + (twos + 1 ) ) <= n_pre) ”
-  &&  “ (ResidueScan k_pre r (i + k_pre ) values ones (twos + 1 ) ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  &&  “ ((ones + (twos + 1 ) ) <= n) ”
+  &&  “ (ResidueScan k r (i + k ) values ones (twos + 1 ) ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q_2: Z) (changes: Z) (r: Z) (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q_2)) (PreH15 : (i = (r + (q_2 * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   TT && emp 
 |--
-  EX (q: Z),
-  “ (0 <= q) ”
-  &&  “ (((r + (q_2 * k_pre ) ) + k_pre ) = (r + (q * k_pre ) )) ”
-  &&  “ (r <= ((r + (q_2 * k_pre ) ) + k_pre )) ”
-  &&  “ (((r + (q_2 * k_pre ) ) + k_pre ) <= ((Zlength (values)) + r )) ”
+  EX (q_2: Z) ,
+  “ (0 <= q_2) ”
+  &&  “ (((r + (q * k ) ) + k ) = (r + (q_2 * k ) )) ”
+  &&  “ (r <= ((r + (q * k ) ) + k )) ”
+  &&  “ (((r + (q * k ) ) + k ) <= (((@Zlength Z) (values)) + r )) ”
   &&  “ (0 <= (twos + 1 )) ”
-  &&  “ ((ones + (twos + 1 ) ) <= (Zlength (values))) ”
-  &&  “ (ResidueScan k_pre r ((r + (q_2 * k_pre ) ) + k_pre ) values ones (twos + 1 ) ) ”
+  &&  “ ((ones + (twos + 1 ) ) <= ((@Zlength Z) (values))) ”
+  &&  “ (ResidueScan k r ((r + (q * k ) ) + k ) values ones (twos + 1 ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_1 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
 |--
-  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= (r + 1 )) ”
-  &&  “ ((r + 1 ) <= k_pre) ”
+  &&  “ ((r + 1 ) <= k) ”
   &&  “ (0 <= (changes + ones )) ”
-  &&  “ ((changes + ones ) <= n_pre) ”
-  &&  “ (PrefixCost k_pre (r + 1 ) values (changes + ones ) ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  &&  “ ((changes + ones ) <= n) ”
+  &&  “ (PrefixCost k (r + 1 ) values (changes + ones ) ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   TT && emp 
 |--
-  “ (PrefixCost k_pre (r + 1 ) values (changes + ones ) ) ”
-  &&  “ ((changes + ones ) <= n_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (PrefixCost k (r + 1 ) values (changes + ones ) ) ”
+  &&  “ ((changes + ones ) <= n) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_1_split_goal_1 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (PrefixCost k_pre (r + 1 ) values (changes + ones ) )
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (PrefixCost k (r + 1 ) values (changes + ones ) )
 .
 
 Definition solver_entail_wit_4_1_split_goal_2 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  ((changes + ones ) <= n_pre)
-.
-
-Definition solver_entail_wit_4_1_split_goal_3 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones < twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((changes + ones ) <= n)
 .
 
 Definition solver_entail_wit_4_2 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
 |--
-  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= (r + 1 )) ”
-  &&  “ ((r + 1 ) <= k_pre) ”
+  &&  “ ((r + 1 ) <= k) ”
   &&  “ (0 <= (changes + twos )) ”
-  &&  “ ((changes + twos ) <= n_pre) ”
-  &&  “ (PrefixCost k_pre (r + 1 ) values (changes + twos ) ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  &&  “ ((changes + twos ) <= n) ”
+  &&  “ (PrefixCost k (r + 1 ) values (changes + twos ) ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   TT && emp 
 |--
-  “ (PrefixCost k_pre (r + 1 ) values (changes + twos ) ) ”
-  &&  “ ((changes + twos ) <= n_pre) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (PrefixCost k (r + 1 ) values (changes + twos ) ) ”
+  &&  “ ((changes + twos ) <= n) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_4_2_split_goal_1 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  (PrefixCost k_pre (r + 1 ) values (changes + twos ) )
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (PrefixCost k (r + 1 ) values (changes + twos ) )
 .
 
 Definition solver_entail_wit_4_2_split_goal_2 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  ((changes + twos ) <= n_pre)
-.
-
-Definition solver_entail_wit_4_2_split_goal_3 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (ones >= twos)) (PreH2 : (i >= n_pre)) (PreH3 : (Pre k_pre values )) (PreH4 : (1 <= k_pre)) (PreH5 : (k_pre <= n_pre)) (PreH6 : (n_pre <= 100)) (PreH7 : (n_pre = (Zlength (values)))) (PreH8 : forall (j_2: Z), (((0 <= j_2) /\ (j_2 < n_pre)) -> (((Znth j_2 values 0) = 1) \/ ((Znth j_2 values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k_pre)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n_pre)) (PreH13 : (PrefixCost k_pre r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k_pre ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n_pre + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n_pre)) (PreH21 : (ResidueScan k_pre r i values ones twos )),
-  forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))
+forall (values: (@list Z)) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((changes + twos ) <= n)
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r >= k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r >= k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
+  (IntArray.full a n values )
 |--
-  “ (Spec k_pre values changes ) ”
-  &&  (IntArray.full a_pre n_pre values )
+  “ (Spec k values changes ) ”
+  &&  (IntArray.full a n values )
 ) \/
 (
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r >= k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
+forall (values: (@list Z)) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r >= k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
   TT && emp 
 |--
-  “ (Spec k_pre values changes ) ”
+  “ (Spec k values changes ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (values: (@list Z)) (n_pre: Z) (k_pre: Z) (changes: Z) (r: Z) (PreH1 : (r >= k_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )),
-  (Spec k_pre values changes )
+forall (values: (@list Z)) (n: Z) (k: Z) (r: Z) (changes: Z)  (PreH1 : (r >= k)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r <= k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )),
+  (Spec k values changes )
 .
 
 Definition solver_partial_solve_wit_1 :=
-forall (values: (@list Z)) (a_pre: Z) (n_pre: Z) (k_pre: Z) (twos: Z) (ones: Z) (i: Z) (q: Z) (changes: Z) (r: Z) (PreH1 : (i < n_pre)) (PreH2 : (Pre k_pre values )) (PreH3 : (1 <= k_pre)) (PreH4 : (k_pre <= n_pre)) (PreH5 : (n_pre <= 100)) (PreH6 : (n_pre = (Zlength (values)))) (PreH7 : forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r < k_pre)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n_pre)) (PreH12 : (PrefixCost k_pre r values changes )) (PreH13 : (0 <= q)) (PreH14 : (i = (r + (q * k_pre ) ))) (PreH15 : (r <= i)) (PreH16 : (i <= (n_pre + r ))) (PreH17 : (0 <= ones)) (PreH18 : (0 <= twos)) (PreH19 : ((ones + twos ) <= n_pre)) (PreH20 : (ResidueScan k_pre r i values ones twos )),
-  (IntArray.full a_pre n_pre values )
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (i < n)) (PreH2 : (Pre k values )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH8 : (0 <= r)) (PreH9 : (r < k)) (PreH10 : (0 <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes )) (PreH13 : (0 <= q)) (PreH14 : (i = (r + (q * k ) ))) (PreH15 : (r <= i)) (PreH16 : (i <= (n + r ))) (PreH17 : (0 <= ones)) (PreH18 : (0 <= twos)) (PreH19 : ((ones + twos ) <= n)) (PreH20 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
 |--
-  “ (i < n_pre) ”
-  &&  “ (Pre k_pre values ) ”
-  &&  “ (1 <= k_pre) ”
-  &&  “ (k_pre <= n_pre) ”
-  &&  “ (n_pre <= 100) ”
-  &&  “ (n_pre = (Zlength (values))) ”
-  &&  “ forall (j: Z), (((0 <= j) /\ (j < n_pre)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
+  “ (i < n) ”
+  &&  “ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2))) ”
   &&  “ (0 <= r) ”
-  &&  “ (r < k_pre) ”
+  &&  “ (r < k) ”
   &&  “ (0 <= changes) ”
-  &&  “ (changes <= n_pre) ”
-  &&  “ (PrefixCost k_pre r values changes ) ”
+  &&  “ (changes <= n) ”
+  &&  “ (PrefixCost k r values changes ) ”
   &&  “ (0 <= q) ”
-  &&  “ (i = (r + (q * k_pre ) )) ”
+  &&  “ (i = (r + (q * k ) )) ”
   &&  “ (r <= i) ”
-  &&  “ (i <= (n_pre + r )) ”
+  &&  “ (i <= (n + r )) ”
   &&  “ (0 <= ones) ”
   &&  “ (0 <= twos) ”
-  &&  “ ((ones + twos ) <= n_pre) ”
-  &&  “ (ResidueScan k_pre r i values ones twos ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i values 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre values )
+  &&  “ ((ones + twos ) <= n) ”
+  &&  “ (ResidueScan k r i values ones twos ) ”
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i values 0))
+  **  (IntArray.missing_i a i 0 n values )
 .
 
 Module Type VC_Correct.

@@ -77,9 +77,6 @@ Proof. Admitted.
 Lemma proof_of_mpn_cmp4_safety_wit_3 : mpn_cmp4_safety_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_mpn_cmp4_partial_solve_wit_1_pure : mpn_cmp4_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_mpn_cmp4_partial_solve_wit_1 : mpn_cmp4_partial_solve_wit_1.
 Proof. Admitted.
 

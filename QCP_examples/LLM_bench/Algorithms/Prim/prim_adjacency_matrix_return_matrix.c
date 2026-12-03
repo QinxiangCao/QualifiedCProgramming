@@ -1,3 +1,5 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_lib */
 #include "verification_stdlib.h"
 #include "verification_list.h"
 #include "int_ptr_array2_def.h"

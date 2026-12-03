@@ -11,6 +11,7 @@ Require Export SimpleC.EE.Applications_human.minisat.solver_qcp_proof_common.
 
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_analysis_goal.
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_proof_automation.
+Set Default Goal Selector "!".
 Lemma proof_of_solver_analyze_which_implies_wit_7 : solver_analyze_which_implies_wit_7.
 Proof.
   LLM_pre_process ltac:(lia).
@@ -78,7 +79,7 @@ Proof.
     words_compact 0 1 PreH1 ltac:(lia)) as Hlit.
   replace (1 - 0) with 1 by lia.
   pose proof (lit_var_c_in_range anz_n _ Hlit) as Hrange.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 
@@ -95,14 +96,15 @@ Proof.
   bind_fact ( removable_reason_focus lrm_n M0 (Znth (Zlength stack_now - 1) stack_now 0) (Znth (Znth (Zlength
       stack_now - 1) stack_now 0) (ms_reason_words M0) 0) Cnext ) as H_removable_reason_focus.
   bind_fact ( incl stack_now (map lit_var_c (mt_trail (ms_core M0))) ) as H_incl.
-  bind_fact ( removable_dfs_loop_inv lrm_n M0 l_pre minl_pre (ms_tagged M0) tags_now tagged_now stack_now done ) as
+  bind_fact ( removable_dfs_loop_inv lrm_n M0 l minl (ms_tagged M0) tags_now tagged_now stack_now done ) as
       H_removable_dfs_loop_inv.
-  replace (retval_5 - 1) with (Zlength stack_now - 1) in * by lia.
+  replace (retval_3 - 1) with (Zlength stack_now - 1) in * by lia.
   set (v_now := Znth (Zlength stack_now - 1) stack_now 0) in *.
   set (stack_prefix := sublist 0 (Zlength stack_now - 1) stack_now) in *.
   rewrite H_stack_after in H_stack_now.
-  assert (Hshape : stack_now = stack_prefix ++ v_now :: nil) by exact H_stack_now.
-  assert (Hstack : removable_dfs_loop_inv lrm_n M0 l_pre minl_pre
+  assert (Hshape : stack_now = stack_prefix ++ v_now :: nil).
+  { exact H_stack_now. }
+  assert (Hstack : removable_dfs_loop_inv lrm_n M0 l minl
     (ms_tagged M0) tags_now tagged_now (v_now :: stack_prefix) done).
   { eapply removable_dfs_loop_inv_stack_perm__lit_removable
       with (stack := stack_now).
@@ -134,7 +136,7 @@ Proof.
         (Znth v_now (ms_reason_words M0) 0) co Hdb Hin)
         as [Hlen _].
       unfold denote_obj. rewrite lits_denote_length. lia. }
-  assert (Hscan : removable_reason_scan_inv lrm_n M0 l_pre minl_pre
+  assert (Hscan : removable_reason_scan_inv lrm_n M0 l minl
     (ms_tagged M0) done stack_prefix tags_now tagged_now Cnext v_now
     (Znth v_now (ms_reason_words M0) 0) 1).
   { unfold removable_reason_scan_inv.
@@ -167,7 +169,7 @@ Proof.
   { apply Z.rem_divide; [lia |].
     apply Z.mod_divide; [lia | exact Hmod]. }
   sep_apply Veci.rep_ptr_rep.
-  Exists done stack_prefix tags_now tagged_now.
+  Exists tags_now tagged_now stack_prefix done.
   split_pure_spatial.
   - cancel (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words M0)).
     cancel.
@@ -180,7 +182,7 @@ Lemma proof_of_solver_lit_removable_partial_solve_wit_29_pure : solver_lit_remov
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   split_pures;
-  (dump_pre_spatial; subst retval retval_7; lia).
+  (dump_pre_spatial; subst retval_6 retval_5; lia).
 Qed.
 
 
@@ -213,14 +215,19 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_22 : solver_analyze_entail_wit_22.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (analyze_resolution_exit_uip__analyze _ _ _ _ _ _ _ _ PreH8) as Huip.
+  pose proof (analyze_resolution_exit_uip__analyze _ _ _ _ _ _ _ _ PreH7) as Huip.
   cbv zeta in Huip.
   destruct Huip as [Hready [Hlen [Hwf [Hnd [Hcert [Htags [Hincl Hscope]]]]]]].
-  assert (HlenR : Zlength (replace_Znth 0 (lit_neg_c p) words_before) = Zlength words_before)
-    by (rewrite Zlength_replace_Znth; reflexivity).
-  sep_apply (Veci.rep_ptr_intro learnt_pre learnt_ptr_uip
-    (replace_Znth 0 (lit_neg_c p) words_before) cap);
-    [| solve [exact PreH1 | lia] ..].
+  assert (HlenR : Zlength (replace_Znth 0 (lit_neg_c p) words_before) = Zlength words_before).
+  { rewrite Zlength_replace_Znth. reflexivity. }
+  sep_apply (Veci.rep_ptr_intro learnt learnt_ptr_uip
+    (replace_Znth 0 (lit_neg_c p) words_before) cap).
+  2: { solve [exact PreH1 | lia]. }
+  2: { solve [exact PreH1 | lia]. }
+  2: { solve [exact PreH1 | lia]. }
+  2: { solve [exact PreH1 | lia]. }
+  2: { solve [exact PreH1 | lia]. }
+  2: { solve [exact PreH1 | lia]. }
   Exists (replace_Znth 0 (lit_neg_c p) words_before).
   msat_manual_entailer_with ltac:(lia).
 Qed.
@@ -231,7 +238,7 @@ Lemma proof_of_solver_analyze_entail_wit_24 : solver_analyze_entail_wit_24.
 Proof.
   LLM_pre_process ltac:(lia).
   set (bit := unsigned_last_nbits
-    (Z.shiftl 1 (Z.land (Znth (retval - 0)
+    (Z.shiftl 1 (Z.land (Znth (retval_2 - 0)
       (mt_levels (ms_core Mresolution)) 0) 31)) 32).
   assert (Hbit : 0 <= bit < 2 ^ 32).
   { subst bit. apply unsigned_Lastnbits_range. lia. }
@@ -246,7 +253,7 @@ Proof.
     rewrite E in Hr.
     change (0 <= Z.lor minl bit < 4294967296) in Hr.
     lia. }
-  sep_apply (Veci.rep_ptr_intro learnt_pre lits words_uip cap
+  sep_apply (Veci.rep_ptr_intro learnt lits words_uip cap
     (Zlength words_uip) (Zlength words_uip) (Zlength words_uip)
     eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) PreH2).
   msat_manual_entailer_with ltac:(lia).
@@ -257,48 +264,46 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_26_1 : solver_analyze_entail_wit_26_1.
 Proof.
   LLM_pre_process ltac:(lia).
-  bind_fact ( solver_shape Mmin_2 ) as H_solver_shape.
-  bind_fact ( analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin_2 anz_focus ) as H_analysis_cancel_ready.
-  bind_fact ( analyze_minimize_loop_inv anz_n Mmin_2 words_uip kept_2 removed_2 words_min_2 T_2 i j ) as
+  bind_fact ( solver_shape Mmin ) as H_solver_shape.
+  bind_fact ( analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus ) as H_analysis_cancel_ready.
+  bind_fact ( analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j ) as
       H_analyze_minimize_loop_inv.
   bind_fact ( 1 <= j ) as H_j.
   bind_fact ( j <= i ) as H_j_2.
-  bind_fact ( incl (map lit_var_c words_min_2) (map lit_var_c (mt_trail (ms_core Mmin_2))) ) as H_incl.
-  bind_fact ( incl (map lit_var_c words_min_2) (ms_tagged Mmin_2) ) as H_incl_2.
+  bind_fact ( incl (map lit_var_c words_min) (map lit_var_c (mt_trail (ms_core Mmin))) ) as H_incl.
+  bind_fact ( incl (map lit_var_c words_min) (ms_tagged Mmin) ) as H_incl_2.
   replace (i - 0) with i in * by lia.
-  assert (Hcur_in : In (Znth i words_min_2 0) words_min_2).
+  assert (Hcur_in : In (Znth i words_min 0) words_min).
   { apply Znth_In. lia. }
   pose proof (replace_Znth_incl_self__analyze
-    words_min_2 j (Znth i words_min_2 0) ltac:(lia) Hcur_in) as Hself.
+    words_min j (Znth i words_min 0) ltac:(lia) Hcur_in) as Hself.
   pose proof (incl_map_of_incl__analyze
     lit_var_c _ _ Hself) as Hmap.
   assert (Htagged : incl
-    (map lit_var_c (replace_Znth j (Znth i words_min_2 0) words_min_2))
-    (ms_tagged Mmin_2)).
+    (map lit_var_c (replace_Znth j (Znth i words_min 0) words_min))
+    (ms_tagged Mmin)).
   { intros x Hx. apply H_incl_2, Hmap, Hx. }
   assert (Htrail : incl
-    (map lit_var_c (replace_Znth j (Znth i words_min_2 0) words_min_2))
-    (map lit_var_c (mt_trail (ms_core Mmin_2)))).
+    (map lit_var_c (replace_Znth j (Znth i words_min 0) words_min))
+    (map lit_var_c (mt_trail (ms_core Mmin)))).
   { intros x Hx. apply H_incl, Hmap, Hx. }
   pose proof (analyze_minimize_keep__analyze
-    anz_n Mmin_2 words_uip kept_2 removed_2 words_min_2 T_2 i j
+    anz_n Mmin words_uip kept removed words_min T i j
     H_analyze_minimize_loop_inv ltac:(lia) H_j H_j_2) as Hkeep.
   destruct (analysis_cancel_ready_reason_core
-    anz_n anz_F anz_A_arr K Mmin_2 anz_focus H_analysis_cancel_ready) as [Hsize _].
+    anz_n anz_F anz_A_arr K Mmin anz_focus H_analysis_cancel_ready) as [Hsize _].
   assert (Hreplen :
-    Zlength (replace_Znth j (Znth i words_min_2 0) words_min_2) =
-    Zlength words_min_2) by apply Zlength_replace_Znth.
+    Zlength (replace_Znth j (Znth i words_min 0) words_min) =
+    Zlength words_min).
+  { apply Zlength_replace_Znth. }
   unfold analyze_minimize_loop_inv in Hkeep.
-  sep_apply (IntArray.full_to_seg lits (Zlength words_min_2)
-    (replace_Znth j (Znth i words_min_2 0) words_min_2)).
-  sep_apply (Veci.rep_ptr_intro learnt_pre lits
-    (replace_Znth j (Znth i words_min_2 0) words_min_2) cap
-    (Zlength words_min_2) (Zlength words_min_2) (Zlength words_min_2)
+  sep_apply (IntArray.full_to_seg lits (Zlength words_min)
+    (replace_Znth j (Znth i words_min 0) words_min)).
+  sep_apply (Veci.rep_ptr_intro learnt lits
+    (replace_Znth j (Znth i words_min 0) words_min) cap
+    (Zlength words_min) (Zlength words_min) (Zlength words_min)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
-  Exists (kept_2 ++ Znth i words_min_2 0 :: nil)
-    removed_2
-    (replace_Znth j (Znth i words_min_2 0) words_min_2)
-    T_2 Mmin_2.
+  Exists Mmin (kept ++ Znth i words_min 0 :: nil) removed T (replace_Znth j (Znth i words_min 0) words_min).
   (Intros; split_pure_spatial; [| split_pures; dump_pre_spatial; solve [auto | lia | (int_auto)] ..]).
   rewrite Hsize.
   unfold solver_reason_levels_frame_at, solver_removable_frame_at,
@@ -315,14 +320,14 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_26_2 : solver_analyze_entail_wit_26_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  bind_fact ( analysis_tags_exact anz_n (ms_tags Mmin_2) (ms_tagged Mmin_2) ) as H_analysis_tags_exact.
-  bind_fact ( analyze_minimize_loop_inv anz_n Mmin_2 words_uip kept_2 removed_2 words_min_2 T_2 i j ) as
+  bind_fact ( analysis_tags_exact anz_n (ms_tags Mmin) (ms_tagged Mmin) ) as H_analysis_tags_exact.
+  bind_fact ( analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j ) as
       H_analyze_minimize_loop_inv.
   bind_fact ( 1 <= j ) as H_j.
   bind_fact ( j <= i ) as H_j_2.
-  bind_fact ( Forall (lit_wf_c anz_n) words_min_2 ) as H_Forall.
-  bind_fact ( incl (map lit_var_c words_min_2) (map lit_var_c (mt_trail (ms_core Mmin_2))) ) as H_incl.
-  bind_fact ( incl (map lit_var_c words_min_2) (ms_tagged Mmin_2) ) as H_incl_2.
+  bind_fact ( Forall (lit_wf_c anz_n) words_min ) as H_Forall.
+  bind_fact ( incl (map lit_var_c words_min) (map lit_var_c (mt_trail (ms_core Mmin))) ) as H_incl.
+  bind_fact ( incl (map lit_var_c words_min) (ms_tagged Mmin) ) as H_incl_2.
   unfold solver_lit_removable_post.
   Intros Mpost.
   Intros.
@@ -331,35 +336,35 @@ Proof.
   destruct Hret as [(Hret & Etags & Etagged) | (Hret & Hstack & Hfresh)].
   - replace (i - 0) with i in * by lia.
     pose proof (analyze_minimize_keep__analyze
-      anz_n Mmin_2 words_uip kept_2 removed_2 words_min_2 T_2 i j
+      anz_n Mmin words_uip kept removed words_min T i j
       H_analyze_minimize_loop_inv ltac:(lia) H_j H_j_2) as Hkeep.
     pose proof (analyze_minimize_loop_inv_transport__analyze
-      anz_n Mmin_2 Mpost words_uip
-      (kept_2 ++ Znth i words_min_2 0 :: nil) removed_2
-      (replace_Znth j (Znth i words_min_2 0) words_min_2) T_2
+      anz_n Mmin Mpost words_uip
+      (kept ++ Znth i words_min 0 :: nil) removed
+      (replace_Znth j (Znth i words_min 0) words_min) T
       (i + 1) (j + 1) Hequiv' Etags Etagged Hkeep) as Hkeep'.
-    assert (Hcur : In (Znth i words_min_2 0) words_min_2).
+    assert (Hcur : In (Znth i words_min 0) words_min).
     { apply Znth_In. lia. }
     pose proof (replace_Znth_incl_self__analyze
-      words_min_2 j (Znth i words_min_2 0) ltac:(lia) Hcur) as Hincl.
+      words_min j (Znth i words_min 0) ltac:(lia) Hcur) as Hincl.
     pose proof (incl_map_of_incl__analyze lit_var_c _ _ Hincl)
       as Hmap.
     assert (Hinc_tag : incl
-      (map lit_var_c (replace_Znth j (Znth i words_min_2 0) words_min_2))
+      (map lit_var_c (replace_Znth j (Znth i words_min 0) words_min))
       (ms_tagged Mpost)).
     { rewrite Etagged. intros x Hx. apply H_incl_2, Hmap, Hx. }
-    assert (Ecore : ms_core Mpost = ms_core Mmin_2).
+    assert (Ecore : ms_core Mpost = ms_core Mmin).
     { unfold analysis_core_equiv in Hequiv'. tauto. }
     assert (Hinc_trail : incl
-      (map lit_var_c (replace_Znth j (Znth i words_min_2 0) words_min_2))
+      (map lit_var_c (replace_Znth j (Znth i words_min 0) words_min))
       (map lit_var_c (mt_trail (ms_core Mpost)))).
     { rewrite Ecore. intros x Hx. apply H_incl, Hmap, Hx. }
     assert (Hwfwords : Forall (lit_wf_c anz_n)
-      (replace_Znth j (Znth i words_min_2 0) words_min_2)).
+      (replace_Znth j (Znth i words_min 0) words_min)).
     { apply Forall_replace_Znth; [exact H_Forall|].
       eapply Forall_Znth_elim; [exact H_Forall|lia]. }
     assert (Hbound : i + 1 <=
-      Zlength (replace_Znth j (Znth i words_min_2 0) words_min_2)).
+      Zlength (replace_Znth j (Znth i words_min 0) words_min)).
     { rewrite Zlength_replace_Znth. lia. }
     assert (Hcert : analyze_clause_cert anz_n anz_F Mpost words_uip).
     { eapply analyze_clause_cert_transport__analyze; eauto. }
@@ -369,20 +374,18 @@ Proof.
     assert (Hcore : analysis_core_equiv M0 Mpost).
     { eapply analysis_core_equiv_trans__analyze; eauto. }
     sep_apply (solver_rep_analyze_at_shape__analyze
-      s_pre Mpost reasons levels_ptr trail tags anz_wl).
+      s Mpost reasons levels_ptr trail tags anz_wl).
     Intros.
-    sep_apply (IntArray.full_to_seg lits (Zlength words_min_2)
-      (replace_Znth j (Znth i words_min_2 0) words_min_2)).
-    assert (Hlen : Zlength words_min_2 =
-      Zlength (replace_Znth j (Znth i words_min_2 0) words_min_2)).
+    sep_apply (IntArray.full_to_seg lits (Zlength words_min)
+      (replace_Znth j (Znth i words_min 0) words_min)).
+    assert (Hlen : Zlength words_min =
+      Zlength (replace_Znth j (Znth i words_min 0) words_min)).
     { rewrite Zlength_replace_Znth. reflexivity. }
-    sep_apply (Veci.rep_ptr_intro learnt_pre lits
-      (replace_Znth j (Znth i words_min_2 0) words_min_2) cap
-      (Zlength words_min_2) (Zlength words_min_2) (Zlength words_min_2)
+    sep_apply (Veci.rep_ptr_intro learnt lits
+      (replace_Znth j (Znth i words_min 0) words_min) cap
+      (Zlength words_min) (Zlength words_min) (Zlength words_min)
       Hlen Hlen Hlen ltac:(lia) ltac:(lia) PreH4).
-    Exists (kept_2 ++ Znth i words_min_2 0 :: nil)
-      removed_2 (replace_Znth j (Znth i words_min_2 0) words_min_2)
-      T_2 Mpost.
+    Exists Mpost (kept ++ Znth i words_min 0 :: nil) removed T (replace_Znth j (Znth i words_min 0) words_min).
     (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
   - lia.
 Qed.
@@ -392,11 +395,11 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_26_3 : solver_analyze_entail_wit_26_3.
 Proof.
   LLM_pre_process ltac:(lia).
-  bind_fact ( analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin_2 anz_focus ) as H_analysis_cancel_ready.
-  bind_fact ( analyze_minimize_loop_inv anz_n Mmin_2 words_uip kept_2 removed_2 words_min_2 T_2 i j ) as
+  bind_fact ( analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus ) as H_analysis_cancel_ready.
+  bind_fact ( analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j ) as
       H_analyze_minimize_loop_inv.
-  bind_fact ( incl (map lit_var_c words_min_2) (map lit_var_c (mt_trail (ms_core Mmin_2))) ) as H_incl.
-  bind_fact ( incl (map lit_var_c words_min_2) (ms_tagged Mmin_2) ) as H_incl_2.
+  bind_fact ( incl (map lit_var_c words_min) (map lit_var_c (mt_trail (ms_core Mmin))) ) as H_incl.
+  bind_fact ( incl (map lit_var_c words_min) (ms_tagged Mmin) ) as H_incl_2.
   bind_fact ( vec_buf_ok cap lits ) as H_buf.
   unfold solver_lit_removable_post.
   Intros Mpost.
@@ -408,15 +411,15 @@ Proof.
   - destruct Hfresh as [fresh [Etagged [Htags' [Hwit Hbelow]]]].
     replace (i - 0) with i in * by lia.
     pose proof (analyze_minimize_remove__analyze
-      anz_n anz_F anz_A_arr K anz_focus Mmin_2 Mpost words_uip kept_2 removed_2
-      words_min_2 T_2 i j fresh H_analyze_minimize_loop_inv ltac:(lia) H_analysis_cancel_ready Hequiv'
+      anz_n anz_F anz_A_arr K anz_focus Mmin Mpost words_uip kept removed
+      words_min T i j fresh H_analyze_minimize_loop_inv ltac:(lia) H_analysis_cancel_ready Hequiv'
       Etagged Htags' Hwit Hbelow) as Hremove.
-    assert (Ecore : ms_core Mpost = ms_core Mmin_2).
+    assert (Ecore : ms_core Mpost = ms_core Mmin).
     { unfold analysis_core_equiv in Hequiv'. tauto. }
-    assert (Hinc_trail : incl (map lit_var_c words_min_2)
+    assert (Hinc_trail : incl (map lit_var_c words_min)
       (map lit_var_c (mt_trail (ms_core Mpost)))).
     { rewrite Ecore. exact H_incl. }
-    assert (Hinc_tag : incl (map lit_var_c words_min_2)
+    assert (Hinc_tag : incl (map lit_var_c words_min)
       (ms_tagged Mpost)).
     { rewrite Etagged. intros x Hx. apply in_or_app. left.
       exact (H_incl_2 x Hx). }
@@ -425,14 +428,12 @@ Proof.
     assert (Hcore : analysis_core_equiv M0 Mpost).
     { eapply analysis_core_equiv_trans__analyze; eauto. }
     sep_apply (solver_rep_analyze_at_shape__analyze
-      s_pre Mpost reasons levels_ptr trail tags anz_wl).
+      s Mpost reasons levels_ptr trail tags anz_wl).
     Intros.
-    sep_apply (Veci.rep_ptr_intro learnt_pre lits words_min_2 cap
-      (Zlength words_min_2) (Zlength words_min_2) (Zlength words_min_2)
+    sep_apply (Veci.rep_ptr_intro learnt lits words_min cap
+      (Zlength words_min) (Zlength words_min) (Zlength words_min)
       eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) H_buf).
-    Exists kept_2
-      (removed_2 ++ Znth i words_min_2 0 :: nil) words_min_2
-      (T_2 ++ lit_var_c (Znth i words_min_2 0) :: fresh) Mpost.
+    Exists Mpost kept (removed ++ Znth i words_min 0 :: nil) (T ++ lit_var_c (Znth i words_min 0) :: fresh) words_min.
     (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
 
@@ -450,12 +451,13 @@ Proof.
       H_analyze_minimize_loop_inv_2.
   assert (Horiglen : Zlength words_min = Zlength words_uip).
   { unfold analyze_minimize_loop_inv in H_analyze_minimize_loop_inv_2. tauto. }
-  assert (Hdone : Zlength words_uip <= i) by lia.
+  assert (Hdone : Zlength words_uip <= i).
+  { lia. }
   pose proof (analyze_minimize_finish__analyze
     anz_n anz_F anz_A_arr K Mstats_upd anz_focus words_uip kept_done removed_done
     words_done T_done i j H_analysis_cancel_ready H_analyze_clause_cert H_analyze_minimize_loop_inv Hdone) as Hfinish.
   destruct Hfinish as [Hpositive [Hbounded [Hwf [Hnodup Hcert]]]].
-  Exists (sublist 0 j words_done) Mstats_upd.
+  Exists Mstats_upd (sublist 0 j words_done).
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
 
@@ -464,17 +466,17 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_34_1 : solver_analyze_entail_wit_34_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( Znth (retval_3 - 0) (mt_levels (ms_core Mclear)) 0 > max ) as H_Znth.
-  bind_fact ( retval_3 = lit_var_c (Znth (i - 0) words_compact 0) ) as H_retval_3.
-  bind_fact ( retval = lit_var_c (Znth (i - 0) words_compact 0) ) as H_retval.
-  bind_fact ( analyze_max_loop_inv anz_n Mclear words_compact i max_i max ) as H_analyze_max_loop_inv.
+  bind_fact ( Znth (retval_2 - 0) (mt_levels (ms_core Mclear)) 0 > max_2 ) as H_Znth.
+  bind_fact ( retval_2 = lit_var_c (Znth (i - 0) words_compact 0) ) as H_retval_3.
+  bind_fact ( retval_3 = lit_var_c (Znth (i - 0) words_compact 0) ) as H_retval.
+  bind_fact ( analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 ) as H_analyze_max_loop_inv.
   unfold analyze_max_loop_inv in *.
   destruct H_analyze_max_loop_inv as [Hi [Hmi [Hwf [Hmaxeq Hmaxbound]]]].
   replace (i - 0) with i in H_retval_3, H_retval by lia.
   rewrite H_retval_3 in H_Znth.
   replace (lit_var_c (Znth i words_compact 0) - 0)
     with (lit_var_c (Znth i words_compact 0)) in H_Znth by lia.
-  sep_apply (Veci.rep_ptr_intro learnt_pre lits words_compact cap
+  sep_apply (Veci.rep_ptr_intro learnt lits words_compact cap
     (Zlength words_compact) (Zlength words_compact) (Zlength words_compact)
     eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   split_pure_spatial.
@@ -498,16 +500,16 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_34_2 : solver_analyze_entail_wit_34_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( Znth (retval_2 - 0) (mt_levels (ms_core Mclear)) 0 <= max ) as H_Znth.
+  bind_fact ( Znth (retval_2 - 0) (mt_levels (ms_core Mclear)) 0 <= max_2 ) as H_Znth.
   bind_fact ( retval_2 = lit_var_c (Znth (i - 0) words_compact 0) ) as H_retval_2.
-  bind_fact ( analyze_max_loop_inv anz_n Mclear words_compact i max_i max ) as H_analyze_max_loop_inv.
+  bind_fact ( analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 ) as H_analyze_max_loop_inv.
   unfold analyze_max_loop_inv in *.
   destruct H_analyze_max_loop_inv as [Hi [Hmi [Hwf [Hmaxeq Hmaxbound]]]].
   replace (i - 0) with i in H_retval_2 by lia.
   rewrite H_retval_2 in H_Znth.
   replace (lit_var_c (Znth i words_compact 0) - 0)
     with (lit_var_c (Znth i words_compact 0)) in H_Znth by lia.
-  sep_apply (Veci.rep_ptr_intro learnt_pre lits words_compact cap);
+  sep_apply (Veci.rep_ptr_intro learnt lits words_compact cap);
     [ | first [reflexivity | lia | exact PreH3] .. ].
   split_pure_spatial.
   - cancel.
@@ -534,7 +536,7 @@ Proof.
   assert (Hlen : Zlength sw = Zlength words_compact).
   { subst sw. rewrite !Zlength_replace_Znth. reflexivity. }
   sep_apply (IntArray.full_to_seg lits (Zlength words_compact) sw).
-  sep_apply (Veci.rep_ptr_intro learnt_pre lits sw cap
+  sep_apply (Veci.rep_ptr_intro learnt lits sw cap
     (Zlength words_compact) (Zlength words_compact) (Zlength words_compact)
     ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   Exists sw.
@@ -546,7 +548,7 @@ Qed.
 Lemma proof_of_solver_analyze_entail_wit_36_1 : solver_analyze_entail_wit_36_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  bind_fact ( analyze_max_loop_inv anz_n Mclear words_compact i max_i max ) as H_analyze_max_loop_inv.
+  bind_fact ( analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 ) as H_analyze_max_loop_inv.
   bind_fact ( Forall (lit_wf_c anz_n) words_compact ) as H_Forall.
   bind_fact ( analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus ) as H_analysis_cancel_ready.
   bind_fact ( analyze_clause_cert anz_n anz_F Mclear words_compact ) as H_analyze_clause_cert.
@@ -580,12 +582,12 @@ Proof.
       Hnodup Hall) as Hle.
     rewrite length_map in Hle. rewrite Zlength_correct. exact Hle. }
   assert (Hback : analyze_backjump_cert anz_n Mclear sw
-    (Z.max (ms_root_level Mclear) max)).
+    (Z.max (ms_root_level Mclear) max_2)).
   { subst sw. exact (analyze_backjump_swap_complete__analyze
-      anz_n anz_F anz_A_arr K Mclear anz_focus words_compact i max_i max
+      anz_n anz_F anz_A_arr K Mclear anz_focus words_compact i max_i max_2
       Hi H_analysis_cancel_ready H_analyze_max_loop_inv H_analyze_clause_cert). }
-  sep_apply (Veci.rep_ptr_rep learnt_pre lits sw).
-  Exists (Z.max (ms_root_level Mclear) max) sw Mclear.
+  sep_apply (Veci.rep_ptr_rep learnt lits sw).
+  Exists Mclear sw (Z.max (ms_root_level Mclear) max_2).
   msat_manual_entailer_with ltac:(lia).
 Qed.
 
@@ -598,8 +600,8 @@ Proof.
   assert (Hlen : Zlength words_compact = 1) by lia.
   pose proof (analyze_backjump_singleton__analyze
     anz_n anz_F Mclear words_compact Hlen H_analyze_clause_cert) as [Hnodup Hback].
-  sep_apply (Veci.rep_ptr_rep learnt_pre lits words_compact).
-  Exists (ms_root_level Mclear) words_compact Mclear.
+  sep_apply (Veci.rep_ptr_rep learnt lits words_compact).
+  Exists Mclear words_compact (ms_root_level Mclear).
   msat_manual_entailer_with ltac:(lia).
 Qed.
 
@@ -624,3 +626,10 @@ Proof.
 Qed.
 
 
+
+Lemma proof_of_solver_analyze_entail_wit_19_2 : solver_analyze_entail_wit_19_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists Mresolved phase Ccur words_resolved.
+  msat_manual_entailer_with ltac:(first [assumption | lia]).
+Qed.

@@ -7,7 +7,8 @@ WORKDIR /home/coq/qcp
 # Copy project files and adjust permissions
 COPY . /home/coq/qcp
 USER root
-RUN chown -R coq:coq /home/coq/qcp && chmod -R u+w /home/coq/qcp && chmod +x /home/coq/qcp/bin/linux/*
+RUN chown -R coq:coq /home/coq/qcp && chmod -R u+w /home/coq/qcp \
+    && if [ -d /home/coq/qcp/bin/linux ]; then chmod +x /home/coq/qcp/bin/linux/*; fi
 USER coq
 
 # Build Rocq Library

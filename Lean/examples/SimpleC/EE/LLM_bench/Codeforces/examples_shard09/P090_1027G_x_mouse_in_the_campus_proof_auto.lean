@@ -94,19 +94,10 @@ theorem proof_of_powmod_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_powmod_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_safety_wit_8 := by
   sorry
 
-theorem proof_of_powmod_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_partial_solve_wit_1_pure := by
-  sorry
-
 theorem proof_of_powmod_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_powmod_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_powmod_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_powmod_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_powmod_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.powmod_partial_solve_wit_3 := by
@@ -212,9 +203,6 @@ theorem proof_of_walk_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   sorry
 
 theorem proof_of_walk_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.walk_safety_wit_13 := by
-  sorry
-
-theorem proof_of_walk_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.walk_partial_solve_wit_1_pure := by
   sorry
 
 theorem proof_of_walk_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.walk_partial_solve_wit_1 := by

@@ -1,0 +1,7 @@
+; Shared representation-independent SAT/CDCL semantics.
+; - root _CoqProject: -R Rocq/examples/Applications_human/cdcllib CDCLLib
+(coq.theory
+ (name CDCLLib)
+ (theories ListLib))
+
+(include_subdirs qualified)

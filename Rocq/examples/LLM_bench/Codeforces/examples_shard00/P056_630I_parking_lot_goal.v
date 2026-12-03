@@ -6,17 +6,17 @@ Local Open Scope sac.
 (*----- Function power4 -----*)
 
 Definition power4_safety_wit_1 :=
-forall (e_pre: Z) (PreH1 : ((-1) <= e_pre)) (PreH2 : (e_pre <= 27)),
+forall (e: Z)  (PreH1 : ((-1) <= e)) (PreH2 : (e <= 27)),
   ((( &( "r" ) )) # Int64  |->_)
-  **  ((( &( "e" ) )) # Int  |-> e_pre)
+  **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition power4_safety_wit_2 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e_pre = (-1))) (PreH2 : (e = (-1))) (PreH3 : (r = 1)),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e = (-1))) (PreH2 : (e_2 = (-1))) (PreH3 : (r = 1)),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ (0 <= INT_MAX) ”
@@ -24,8 +24,8 @@ forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e_pre = (-1))) (PreH2 : (e = (-1))) (P
 .
 
 Definition power4_safety_wit_3 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (0 <= e)) (PreH2 : (e <= e_pre)) (PreH3 : (e_pre <= 27)) (PreH4 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH5 : (1 <= r)) (PreH6 : (r <= (Z.pow (4) (27)))) (PreH7 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (0 <= e_2)) (PreH2 : (e_2 <= e)) (PreH3 : (e <= 27)) (PreH4 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH5 : (1 <= r)) (PreH6 : (r <= (Z.pow (4) (27)))) (PreH7 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ (0 <= INT_MAX) ”
@@ -33,8 +33,8 @@ forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (0 <= e)) (PreH2 : (e <= e_pre)) (PreH3
 .
 
 Definition power4_safety_wit_4 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (e_pre = (-1))) (PreH3 : (e = (-1))) (PreH4 : (r = 1)),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (e = (-1))) (PreH3 : (e_2 = (-1))) (PreH4 : (r = 1)),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ False ”
@@ -42,16 +42,16 @@ forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (e_pre = (-1))) (PreH
 
 Definition power4_safety_wit_5 :=
 (
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ ((r * 4 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (r * 4 )) ”
 ) \/
 (
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ ((r * 4 ) <= INT64_MAX) ”
@@ -59,24 +59,24 @@ forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e
 ).
 
 Definition power4_safety_wit_5_split_goal_1 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ ((r * 4 ) <= INT64_MAX) ”
 .
 
 Definition power4_safety_wit_5_split_goal_2 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ ((INT64_MIN) <= (r * 4 )) ”
 .
 
 Definition power4_safety_wit_6 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> r)
 |--
   “ (4 <= INT_MAX) ”
@@ -84,17 +84,17 @@ forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e
 .
 
 Definition power4_safety_wit_7 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> (r * 4 ))
 |--
-  “ ((e - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (e - 1 )) ”
+  “ ((e_2 - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (e_2 - 1 )) ”
 .
 
 Definition power4_safety_wit_8 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((( &( "e" ) )) # Int  |-> e)
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((( &( "e" ) )) # Int  |-> e_2)
   **  ((( &( "r" ) )) # Int64  |-> (r * 4 ))
 |--
   “ (1 <= INT_MAX) ”
@@ -102,137 +102,137 @@ forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e
 .
 
 Definition power4_entail_wit_1 :=
-forall (e_pre: Z) (PreH1 : ((-1) <= e_pre)) (PreH2 : (e_pre <= 27)),
+forall (e: Z)  (PreH1 : ((-1) <= e)) (PreH2 : (e <= 27)),
   TT && emp 
 |--
-  (“ (e_pre = (-1)) ”
-  &&  “ (e_pre = (-1)) ”
+  (“ (e = (-1)) ”
+  &&  “ (e = (-1)) ”
   &&  “ (1 = 1) ”
   &&  emp)
   ||
-  (“ (0 <= e_pre) ”
-  &&  “ (e_pre <= e_pre) ”
-  &&  “ (e_pre <= 27) ”
-  &&  “ (1 = (Z.pow (4) ((e_pre - e_pre )))) ”
+  (“ (0 <= e) ”
+  &&  “ (e <= e) ”
+  &&  “ (e <= 27) ”
+  &&  “ (1 = (Z.pow (4) ((e - e )))) ”
   &&  “ (1 <= 1) ”
   &&  “ (1 <= (Z.pow (4) (27))) ”
-  &&  “ ((0 < e_pre) -> (1 <= (Z.pow (4) (26)))) ”
+  &&  “ ((0 < e) -> (1 <= (Z.pow (4) (26)))) ”
   &&  emp)
 .
 
 Definition power4_entail_wit_2 :=
 (
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
   TT && emp 
 |--
-  “ (0 <= (e - 1 )) ”
-  &&  “ ((e - 1 ) <= e_pre) ”
-  &&  “ (e_pre <= 27) ”
-  &&  “ ((r * 4 ) = (Z.pow (4) ((e_pre - (e - 1 ) )))) ”
+  “ (0 <= (e_2 - 1 )) ”
+  &&  “ ((e_2 - 1 ) <= e) ”
+  &&  “ (e <= 27) ”
+  &&  “ ((r * 4 ) = (Z.pow (4) ((e - (e_2 - 1 ) )))) ”
   &&  “ (1 <= (r * 4 )) ”
   &&  “ ((r * 4 ) <= (Z.pow (4) (27))) ”
-  &&  “ ((0 < (e - 1 )) -> ((r * 4 ) <= (Z.pow (4) (26)))) ”
+  &&  “ ((0 < (e_2 - 1 )) -> ((r * 4 ) <= (Z.pow (4) (26)))) ”
   &&  emp
 ) \/
 (
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
   TT && emp 
 |--
-  “ ((0 < (e - 1 )) -> ((r * 4 ) <= (Z.pow (4) (26)))) ”
+  “ ((0 < (e_2 - 1 )) -> ((r * 4 ) <= (Z.pow (4) (26)))) ”
   &&  “ ((r * 4 ) <= (Z.pow (4) (27))) ”
-  &&  “ ((r * 4 ) = (Z.pow (4) ((e_pre - (e - 1 ) )))) ”
+  &&  “ ((r * 4 ) = (Z.pow (4) ((e - (e_2 - 1 ) )))) ”
   &&  emp
 ).
 
 Definition power4_entail_wit_2_split_goal_1 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((0 < (e - 1 )) -> ((r * 4 ) <= (Z.pow (4) (26))))
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((0 < (e_2 - 1 )) -> ((r * 4 ) <= (Z.pow (4) (26))))
 .
 
 Definition power4_entail_wit_2_split_goal_2 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
   ((r * 4 ) <= (Z.pow (4) (27)))
 .
 
 Definition power4_entail_wit_2_split_goal_3 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e > 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  ((r * 4 ) = (Z.pow (4) ((e_pre - (e - 1 ) ))))
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 > 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  ((r * 4 ) = (Z.pow (4) ((e - (e_2 - 1 ) ))))
 .
 
 Definition power4_return_wit_1 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e <= 0)) (PreH2 : (e_pre = (-1))) (PreH3 : (e = (-1))) (PreH4 : (r = 1)),
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 <= 0)) (PreH2 : (e = (-1))) (PreH3 : (e_2 = (-1))) (PreH4 : (r = 1)),
   TT && emp 
 |--
-  “ (e_pre = (-1)) ”
+  “ (e = (-1)) ”
   &&  “ (r = 1) ”
   &&  emp
 .
 
 Definition power4_return_wit_2 :=
 (
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e <= 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 <= 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
   TT && emp 
 |--
-  “ (0 <= e_pre) ”
-  &&  “ (r = (Z.pow (4) (e_pre))) ”
+  “ (0 <= e) ”
+  &&  “ (r = (Z.pow (4) (e))) ”
   &&  emp
 ) \/
 (
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e <= 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 <= 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
   TT && emp 
 |--
-  “ (r = (Z.pow (4) (e_pre))) ”
+  “ (r = (Z.pow (4) (e))) ”
   &&  emp
 ).
 
 Definition power4_return_wit_2_split_goal_1 :=
-forall (e_pre: Z) (r: Z) (e: Z) (PreH1 : (e <= 0)) (PreH2 : (0 <= e)) (PreH3 : (e <= e_pre)) (PreH4 : (e_pre <= 27)) (PreH5 : (r = (Z.pow (4) ((e_pre - e ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e) -> (r <= (Z.pow (4) (26))))),
-  (r = (Z.pow (4) (e_pre)))
+forall (e: Z) (e_2: Z) (r: Z)  (PreH1 : (e_2 <= 0)) (PreH2 : (0 <= e_2)) (PreH3 : (e_2 <= e)) (PreH4 : (e <= 27)) (PreH5 : (r = (Z.pow (4) ((e - e_2 ))))) (PreH6 : (1 <= r)) (PreH7 : (r <= (Z.pow (4) (27)))) (PreH8 : ((0 < e_2) -> (r <= (Z.pow (4) (26))))),
+  (r = (Z.pow (4) (e)))
 .
 
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (n_pre: Z) (PreH1 : (3 <= n_pre)) (PreH2 : (n_pre <= 30)),
+forall (n: Z)  (PreH1 : (3 <= n)) (PreH2 : (n <= 30)),
   ((( &( "first" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((n_pre - 3 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 3 )) ”
+  “ ((n - 3 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 3 )) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (n_pre: Z) (PreH1 : (3 <= n_pre)) (PreH2 : (n_pre <= 30)),
+forall (n: Z)  (PreH1 : (3 <= n)) (PreH2 : (n <= 30)),
   ((( &( "first" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (n_pre: Z) (retval: Z) (PreH1 : ((n_pre - 3 ) = (-1))) (PreH2 : (retval = 1)) (PreH3 : (3 <= n_pre)) (PreH4 : (n_pre <= 30)),
+forall (n: Z) (retval: Z)  (PreH1 : ((n - 3 ) = (-1))) (PreH2 : (retval = 1)) (PreH3 : (3 <= n)) (PreH4 : (n <= 30)),
   ((( &( "first" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ False ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (n_pre: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH3 : (3 <= n_pre)) (PreH4 : (n_pre <= 30)),
+forall (n: Z) (retval: Z)  (PreH1 : (0 <= (n - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH3 : (3 <= n)) (PreH4 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |->_)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((n_pre - 4 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 4 )) ”
+  “ ((n - 4 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 4 )) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (n_pre: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH3 : (3 <= n_pre)) (PreH4 : (n_pre <= 30)),
+forall (n: Z) (retval: Z)  (PreH1 : (0 <= (n - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH3 : (3 <= n)) (PreH4 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |->_)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (4 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 4) ”
@@ -240,299 +240,299 @@ forall (n_pre: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 3 ))) (PreH2 : (retval = (
 
 Definition solver_safety_wit_6 :=
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) )) ”
+  “ (((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) )) ”
 ) \/
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) )) ”
+  “ (((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) )) ”
 ).
 
 Definition solver_safety_wit_6_split_goal_1 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
+  “ (((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_6_split_goal_2 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((INT64_MIN) <= ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) )) ”
+  “ ((INT64_MIN) <= ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) )) ”
 .
 
 Definition solver_safety_wit_7 :=
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) )) ”
+  “ (((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) )) ”
 ) \/
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) )) ”
+  “ (((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) )) ”
 ).
 
 Definition solver_safety_wit_7_split_goal_1 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
+  “ (((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_7_split_goal_2 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((INT64_MIN) <= ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) )) ”
+  “ ((INT64_MIN) <= ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) )) ”
 .
 
 Definition solver_safety_wit_8 :=
-forall (n_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval_2 = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  ((( &( "second" ) )) # Int64  |-> retval)
-  **  ((( &( "first" ) )) # Int64  |-> retval_2)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  ((( &( "second" ) )) # Int64  |-> retval_2)
+  **  ((( &( "first" ) )) # Int64  |-> retval)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((((n_pre - 3 ) * 36 ) * retval ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (((n_pre - 3 ) * 36 ) * retval )) ”
+  “ ((((n - 3 ) * 36 ) * retval_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (((n - 3 ) * 36 ) * retval_2 )) ”
 .
 
 Definition solver_safety_wit_9 :=
 (
-forall (n_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval_2 = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  ((( &( "second" ) )) # Int64  |-> retval)
-  **  ((( &( "first" ) )) # Int64  |-> retval_2)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  ((( &( "second" ) )) # Int64  |-> retval_2)
+  **  ((( &( "first" ) )) # Int64  |-> retval)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((((n_pre - 3 ) * 36 ) * retval ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (((n_pre - 3 ) * 36 ) * retval )) ”
+  “ ((((n - 3 ) * 36 ) * retval_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (((n - 3 ) * 36 ) * retval_2 )) ”
 ) \/
 (
-forall (n_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval_2 = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  ((( &( "second" ) )) # Int64  |-> retval)
-  **  ((( &( "first" ) )) # Int64  |-> retval_2)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  ((( &( "second" ) )) # Int64  |-> retval_2)
+  **  ((( &( "first" ) )) # Int64  |-> retval)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((((n_pre - 3 ) * 36 ) * retval ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (((n_pre - 3 ) * 36 ) * retval )) ”
+  “ ((((n - 3 ) * 36 ) * retval_2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (((n - 3 ) * 36 ) * retval_2 )) ”
 ).
 
 Definition solver_safety_wit_9_split_goal_1 :=
-forall (n_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval_2 = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  ((( &( "second" ) )) # Int64  |-> retval)
-  **  ((( &( "first" ) )) # Int64  |-> retval_2)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  ((( &( "second" ) )) # Int64  |-> retval_2)
+  **  ((( &( "first" ) )) # Int64  |-> retval)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((((n_pre - 3 ) * 36 ) * retval ) <= INT64_MAX) ”
+  “ ((((n - 3 ) * 36 ) * retval_2 ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_9_split_goal_2 :=
-forall (n_pre: Z) (retval_2: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval_2 = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  ((( &( "second" ) )) # Int64  |-> retval)
-  **  ((( &( "first" ) )) # Int64  |-> retval_2)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  ((( &( "second" ) )) # Int64  |-> retval_2)
+  **  ((( &( "first" ) )) # Int64  |-> retval)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((INT64_MIN) <= (((n_pre - 3 ) * 36 ) * retval )) ”
+  “ ((INT64_MIN) <= (((n - 3 ) * 36 ) * retval_2 )) ”
 .
 
 Definition solver_safety_wit_10 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((n_pre - 3 ) * 36 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((n_pre - 3 ) * 36 )) ”
+  “ (((n - 3 ) * 36 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((n - 3 ) * 36 )) ”
 .
 
 Definition solver_safety_wit_11 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ (((n_pre - 3 ) * 36 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((n_pre - 3 ) * 36 )) ”
+  “ (((n - 3 ) * 36 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((n - 3 ) * 36 )) ”
 .
 
 Definition solver_safety_wit_12 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((n_pre - 3 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 3 )) ”
+  “ ((n - 3 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 3 )) ”
 .
 
 Definition solver_safety_wit_13 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
-  “ ((n_pre - 3 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre - 3 )) ”
+  “ ((n - 3 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 3 )) ”
 .
 
 Definition solver_safety_wit_14 :=
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((24 * retval ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (24 * retval )) ”
 ) \/
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((24 * retval ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (24 * retval )) ”
 ).
 
 Definition solver_safety_wit_14_split_goal_1 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((24 * retval ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_14_split_goal_2 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((INT64_MIN) <= (24 * retval )) ”
 .
 
 Definition solver_safety_wit_15 :=
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((24 * retval ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (24 * retval )) ”
 ) \/
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((24 * retval ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (24 * retval )) ”
 ).
 
 Definition solver_safety_wit_15_split_goal_1 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((24 * retval ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_15_split_goal_2 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ ((INT64_MIN) <= (24 * retval )) ”
 .
 
 Definition solver_safety_wit_16 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (24 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 24) ”
 .
 
 Definition solver_safety_wit_17 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (24 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 24) ”
 .
 
 Definition solver_safety_wit_18 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
 .
 
 Definition solver_safety_wit_19 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
 .
 
 Definition solver_safety_wit_20 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (36 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 36) ”
 .
 
 Definition solver_safety_wit_21 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   ((( &( "second" ) )) # Int64  |-> retval_2)
   **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (36 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 36) ”
@@ -540,92 +540,69 @@ forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (Pre
 
 Definition solver_return_wit_1 :=
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   TT && emp 
 |--
-  “ (Spec n_pre ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) ) ”
+  “ (Spec n ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   TT && emp 
 |--
-  “ (Spec n_pre ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) ) ”
+  “ (Spec n ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (0 <= (n_pre - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n_pre - 4 ))))) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  (Spec n_pre ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) )
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (0 <= (n - 4 ))) (PreH2 : (retval_2 = (Z.pow (4) ((n - 4 ))))) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  (Spec n ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   TT && emp 
 |--
-  “ (Spec n_pre ((24 * retval ) + (((n_pre - 3 ) * 36 ) * retval_2 ) ) ) ”
+  “ (Spec n ((24 * retval ) + (((n - 3 ) * 36 ) * retval_2 ) ) ) ”
   &&  emp
 ) \/
 (
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
   TT && emp 
 |--
-  “ (Spec n_pre ((24 * retval ) + (((n_pre - 3 ) * 36 ) * 1 ) ) ) ”
+  “ (Spec n ((24 * retval ) + (((n - 3 ) * 36 ) * 1 ) ) ) ”
   &&  emp
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (n_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : ((n_pre - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n_pre - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH5 : (3 <= n_pre)) (PreH6 : (n_pre <= 30)),
-  (Spec n_pre ((24 * retval ) + (((n_pre - 3 ) * 36 ) * 1 ) ) )
+forall (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((n - 4 ) = (-1))) (PreH2 : (retval_2 = 1)) (PreH3 : (0 <= (n - 3 ))) (PreH4 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH5 : (3 <= n)) (PreH6 : (n <= 30)),
+  (Spec n ((24 * retval ) + (((n - 3 ) * 36 ) * 1 ) ) )
 .
 
-Definition solver_partial_solve_wit_1_pure :=
-forall (n_pre: Z) (PreH1 : (3 <= n_pre)) (PreH2 : (n_pre <= 30)),
-  ((( &( "first" ) )) # Int64  |->_)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-|--
-  “ ((-1) <= (n_pre - 3 )) ”
-  &&  “ ((n_pre - 3 ) <= 27) ”
-.
-
-Definition solver_partial_solve_wit_1_aux :=
-forall (n_pre: Z) (PreH1 : (3 <= n_pre)) (PreH2 : (n_pre <= 30)),
+Definition solver_partial_solve_wit_1 :=
+forall (n: Z)  (PreH1 : (3 <= n)) (PreH2 : (n <= 30)),
   TT && emp 
 |--
-  “ ((-1) <= (n_pre - 3 )) ”
-  &&  “ ((n_pre - 3 ) <= 27) ”
-  &&  “ (3 <= n_pre) ”
-  &&  “ (n_pre <= 30) ”
+  “ ((-1) <= (n - 3 )) ”
+  &&  “ ((n - 3 ) <= 27) ”
+  &&  “ (3 <= n) ”
+  &&  “ (n <= 30) ”
   &&  emp
 .
 
-Definition solver_partial_solve_wit_1 := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux.
-
-Definition solver_partial_solve_wit_2_pure :=
-forall (n_pre: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH3 : (3 <= n_pre)) (PreH4 : (n_pre <= 30)),
-  ((( &( "second" ) )) # Int64  |->_)
-  **  ((( &( "first" ) )) # Int64  |-> retval)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-|--
-  “ ((-1) <= (n_pre - 4 )) ”
-  &&  “ ((n_pre - 4 ) <= 27) ”
-.
-
-Definition solver_partial_solve_wit_2_aux :=
-forall (n_pre: Z) (retval: Z) (PreH1 : (0 <= (n_pre - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n_pre - 3 ))))) (PreH3 : (3 <= n_pre)) (PreH4 : (n_pre <= 30)),
+Definition solver_partial_solve_wit_2 :=
+forall (n: Z) (retval: Z)  (PreH1 : (0 <= (n - 3 ))) (PreH2 : (retval = (Z.pow (4) ((n - 3 ))))) (PreH3 : (3 <= n)) (PreH4 : (n <= 30)),
   TT && emp 
 |--
-  “ ((-1) <= (n_pre - 4 )) ”
-  &&  “ ((n_pre - 4 ) <= 27) ”
-  &&  “ (0 <= (n_pre - 3 )) ”
-  &&  “ (retval = (Z.pow (4) ((n_pre - 3 )))) ”
-  &&  “ (3 <= n_pre) ”
-  &&  “ (n_pre <= 30) ”
+  “ ((-1) <= (n - 4 )) ”
+  &&  “ ((n - 4 ) <= 27) ”
+  &&  “ (0 <= (n - 3 )) ”
+  &&  “ (retval = (Z.pow (4) ((n - 3 )))) ”
+  &&  “ (3 <= n) ”
+  &&  “ (n <= 30) ”
   &&  emp
 .
-
-Definition solver_partial_solve_wit_2 := solver_partial_solve_wit_2_pure -> solver_partial_solve_wit_2_aux.
 
 Module Type VC_Correct.
 
@@ -665,9 +642,7 @@ Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
 Axiom proof_of_solver_return_wit_2 : solver_return_wit_2.
-Axiom proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
-Axiom proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 
 End VC_Correct.

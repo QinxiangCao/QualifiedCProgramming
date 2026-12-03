@@ -242,7 +242,6 @@ private def shapeElementStore
     apply Automation.exp_left_rule
     intro a
     exact ES.store_to_align x i a
-  sizeA_valid := ES.sizeA_valid
 
 theorem seg_shape_split_to_missing_i_shape
     (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
@@ -403,7 +402,6 @@ private def mixedElementStore
       (mixedstoreA_to_undefstoreA ES x i a)
       (ES.undefstore_to_align x i)
   undefstore_to_align := ES.undefstore_to_align
-  sizeA_valid := ES.sizeA_valid
 
 theorem mixed_seg_split_to_mixed_seg
     (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)

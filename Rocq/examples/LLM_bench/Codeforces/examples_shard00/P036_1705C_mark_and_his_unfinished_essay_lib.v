@@ -319,3 +319,58 @@ Proof.
   apply nth_indep.
   rewrite Zlength_correct in Hi. lia.
 Qed.
+
+
+Lemma StateLengthsPrefix_snoc__copy_transition :
+ forall states i before len, 0 <= i -> StateLengthsPrefix states i before ->
+ len = Zlength (Znth i states nil) ->
+ StateLengthsPrefix states (i+1) (before ++ len :: nil).
+Proof.
+ intros states i before len Hi [HL HE] Hlen.
+ split.
+ - rewrite Zlength_app, Zlength_cons, Zlength_nil; lia.
+ - intros j Hj. destruct (Z_lt_dec j i).
+   + rewrite Znth_app_left__copy_state_transition by lia. apply HE; lia.
+   + assert (j=i) by lia. subst j. rewrite <- HL.
+     rewrite Znth_app_last__copy_state_transition. rewrite HL. exact Hlen.
+Qed.
+Lemma AnswerPrefix_snoc__answer_completion :
+ forall s ops queries z out answer,
+ AnswerPrefix s ops queries z out -> 0 <= z < Zlength queries ->
+ FinalCharacter s ops (Znth z queries 0) answer ->
+ AnswerPrefix s ops queries (z+1) (out ++ answer :: nil).
+Proof.
+ intros s ops queries z out answer [Hz [Hl Hnth]] Hbound Hanswer.
+ unfold AnswerPrefix; simpl.
+ split; [lia|]. split.
+ - rewrite Zlength_app, Zlength_cons, Zlength_nil; lia.
+ - intros j Hj. destruct (Z_lt_dec j z) as [Hjz|Hjz].
+   + rewrite Znth_app_left__copy_state_transition by lia.
+     apply Hnth; lia.
+   + assert (j=z) by lia; subst j.
+     rewrite <- Hl, Znth_app_last__copy_state_transition.
+     rewrite Hl. exact Hanswer.
+Qed.
+Lemma AnswerPrefix_complete__answer_completion :
+ forall s ops queries out,
+ AnswerPrefix s ops queries (Zlength queries) out -> Spec s ops queries out.
+Proof.
+ intros s ops queries out [_ [Hl Hnth]].
+ unfold Spec.
+ assert (Hlen : Datatypes.length queries = Datatypes.length out).
+ { rewrite !Zlength_correct in Hl; lia. }
+ assert (HN : forall n, (n < Datatypes.length queries)%nat ->
+   nth n out 0 = Znth (nth n queries 0 - 1) (fold_left CopyPasteStep ops s) 0).
+ { intros n Hn. specialize (Hnth (Z.of_nat n)).
+   unfold Znth in Hnth |- *.
+   rewrite Nat2Z.id in Hnth.
+   apply Hnth. rewrite Zlength_correct; lia. }
+ clear Hl Hnth.
+ revert out Hlen HN.
+ induction queries as [|q qs IH]; intros out Hlen HN; destruct out as [|a ans]; simpl in Hlen; try discriminate.
+ - constructor.
+ - constructor.
+   + exact (HN 0%nat ltac:(simpl; lia)).
+   + apply IH; [lia|]. intros n Hn.
+     exact (HN (S n) ltac:(simpl; lia)).
+Qed.

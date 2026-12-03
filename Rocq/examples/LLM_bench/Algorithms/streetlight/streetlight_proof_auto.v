@@ -352,6 +352,9 @@ Proof. Admitted.
 Lemma proof_of_solve_safety_wit_141 : solve_safety_wit_141.
 Proof. Admitted.
 
+Lemma proof_of_solve_entail_wit_1 : solve_entail_wit_1.
+Proof. Admitted.
+
 Lemma proof_of_solve_entail_wit_2 : solve_entail_wit_2.
 Proof. Admitted.
 

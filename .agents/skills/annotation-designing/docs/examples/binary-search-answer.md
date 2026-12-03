@@ -6,13 +6,9 @@
 
 ## 示例文件
 
-本目录中的相关文件：
+参照[分段案例说明](split-array-largest-sum.md)和[当前 C 契约](../../../../../QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c)。相邻的教学快照仍使用旧谓词。
 
-- `binary-search-annotation.md`：二分答案正例解析，说明 `CanX` / `CannotX` / `OptimalX` 的设计方式。
-- `split_array_largest_sum/binary-search-annotation.md`：完整教学说明，展示最大段和最小值问题如何拆分 spec、判定函数和二分 invariant。
-- `split_array_largest_sum/split_array_largest_sum.c`：配套 C annotation 示例，用于观察 `Require`、`Ensure` 和 `Inv Assert` 的组织方式。
-
-学习这些例子时，只复用 spec 拆分、已有 predicate、array predicate 选型和 loop invariant 形状；不要把 proof script、generated artifact 或其他 case 的 formal 文件机械复制到当前 case。
+链接的正式 C 契约目前采用共用资源与两个蕴含；下文展示按返回值拆开的推荐写法，该源码的分支表达已列入审查清单。
 
 ## 适用模式
 
@@ -29,11 +25,11 @@
 
 ## 推荐的 Spec 形式
 
-最值性必须复用 `MaxMinLib` 的 `min_value_of_subset` / `max_value_of_subset`。`CanSplit`、`CannotSplit` 和 `MinimizedMaxSegmentSum` 分别表示判定、否定判定和最终最优值，是题目与 helper 需要的一层接口；不要再为它们增加同义 wrapper：
+最值性必须复用 `MaxMinLib` 的 `min_value_of_subset` / `max_value_of_subset`。`SplitFeasible`、`SplitInfeasible` 和 `MinimizedMaxSegmentSum` 分别表示判定、否定判定和最终最优值，是题目与 helper 需要的一层接口；不要再为它们增加同义 wrapper：
 
 ```coq
-Definition CanSplit (l : list Z) (m cap : Z) : Prop := ...
-Definition CannotSplit (l : list Z) (m cap : Z) : Prop := ...
+Definition SplitFeasible (l : list Z) (m cap : Z) : Prop := ...
+Definition SplitInfeasible (l : list Z) (m cap : Z) : Prop := ...
 Definition MinimizedMaxSegmentSum (l : list Z) (m ans : Z) : Prop := ...
 ```
 
@@ -41,8 +37,8 @@ Definition MinimizedMaxSegmentSum (l : list Z) (m ans : Z) : Prop := ...
 
 ```c
 /*@ Extern Coq
-      (CanSplit : list Z -> Z -> Z -> Prop)
-      (CannotSplit : list Z -> Z -> Z -> Prop)
+      (SplitFeasible : list Z -> Z -> Z -> Prop)
+      (SplitInfeasible : list Z -> Z -> Z -> Prop)
       (MinimizedMaxSegmentSum : list Z -> Z -> Z -> Prop)
  */
 ```
@@ -53,9 +49,10 @@ Definition MinimizedMaxSegmentSum (l : list Z) (m ans : Z) : Prop := ...
 
 ```c
 Ensure
-  (__return == 1 => CanSplit(l, m, cap)) &&
-  (__return == 0 => CannotSplit(l, m, cap)) &&
-  IntArray::full(arr, n, l)
+  (__return == 1 && SplitFeasible(l, m, cap) &&
+   IntArray::full(arr, n, l)) ||
+  (__return == 0 && SplitInfeasible(l, m, cap) &&
+   IntArray::full(arr, n, l))
 ```
 
 内部循环用一个前缀状态连接局部变量和数学含义：
@@ -66,11 +63,11 @@ Inv Assert
   0 <= i && i <= n &&
   1 <= cnt && cnt <= i + 1 &&
   0 <= cur && cur <= cap &&
-  PrefixSplitState(l, cap, i, cnt, cur) &&
+  SplitProgress(sublist(0, i, l), cap, cnt, cur) &&
   IntArray::full(arr, n, l)
 ```
 
-`PrefixSplitState` 描述“扫描到前缀 `i` 时已经形成的段满足 cap 约束”，不是一份 Rocq 版 `check` 程序。
+在上限内的前缀分段中，`SplitProgress` 先最小化段数，再最小化末段和。
 
 ## 主循环
 
@@ -88,8 +85,8 @@ Inv Assert
 
 这里 `ans` 是数学答案，不是程序变量。循环保持只需证明：
 
-- `CanSplit(l, m, mid)` 推出 `ans <= mid`，所以可令 `right = mid`。
-- `CannotSplit(l, m, mid)` 推出 `mid < ans`，所以可令 `left = mid + 1`。
+- `SplitFeasible(l, m, mid)` 推出 `ans <= mid`，所以可令 `right = mid`。
+- `SplitInfeasible(l, m, mid)` 推出 `mid < ans`，所以可令 `left = mid + 1`。
 
 这些连接事实应在 proof side 作为 helper lemma 证明；annotation 只保留调用 helper 所需的前提。
 
@@ -106,8 +103,8 @@ Inv Assert
 遇到二分答案、可行性判定、最大最小值优化或 `check` helper 函数时：
 
 1. 先读本文件，确定当前 case 是否属于同一算法形态。
-2. 再读 `split_array_largest_sum/binary-search-annotation.md`，学习如何把 `check` 的前缀状态、候选可行性和真实答案边界分离。
-3. 最后查看 `split_array_largest_sum/split_array_largest_sum.c` 中的 C annotation，重点观察函数 spec、主循环 invariant 和 `check` invariant。
+2. 再读 `split-array-largest-sum.md`，学习如何把 `check` 的前缀状态、候选可行性和真实答案边界分离。
+3. 最后查看 [split_array_largest_sum.c](../../../../../QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c) 中的 C annotation，重点观察函数 spec、主循环 invariant 和 `check` invariant。
 
 核心判断标准：
 

@@ -211,19 +211,10 @@ Proof. Admitted.
 Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_3_pure : solver_partial_solve_wit_3_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.
@@ -262,19 +253,10 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_15_pure : solver_partial_solve_wit_15_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_16_pure : solver_partial_solve_wit_16_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_17_pure : solver_partial_solve_wit_17_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17.
@@ -316,9 +298,6 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_29 : solver_partial_solve_wit_29.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_30_pure : solver_partial_solve_wit_30_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_30 : solver_partial_solve_wit_30.
 Proof. Admitted.
 
@@ -328,19 +307,10 @@ Proof. Admitted.
 Lemma proof_of_solver_partial_solve_wit_32 : solver_partial_solve_wit_32.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_33_pure : solver_partial_solve_wit_33_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_33 : solver_partial_solve_wit_33.
 Proof. Admitted.
 
-Lemma proof_of_solver_partial_solve_wit_34_pure : solver_partial_solve_wit_34_pure.
-Proof. Admitted.
-
 Lemma proof_of_solver_partial_solve_wit_34 : solver_partial_solve_wit_34.
-Proof. Admitted.
-
-Lemma proof_of_solver_partial_solve_wit_35_pure : solver_partial_solve_wit_35_pure.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_35 : solver_partial_solve_wit_35.

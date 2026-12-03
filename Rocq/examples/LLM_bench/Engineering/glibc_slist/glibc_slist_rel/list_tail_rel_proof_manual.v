@@ -18,15 +18,15 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
   Exists nil.
-  Exists l1_low_level_spec.
+  Exists l1.
   split_pure_spatial.
-  - simpl (sllseg x_pre x_pre nil).
+  - simpl (sllseg x x nil).
     cancel.
     split_pure_spatial.
     + cancel.
     + dump_pre_spatial. reflexivity.
   - split_pure_and_solve.
-    prop_apply (sll_not_zero' x_pre l1_low_level_spec PreH1).
+    prop_apply (sll_not_zero' x l1 PreH1).
     Intros.
     unfold list_tail_M in PreH2 at 1.
     prog_nf in PreH2.
@@ -44,12 +44,12 @@ Lemma proof_of_list_tail_entail_wit_2 : list_tail_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
-  Exists (l1_2 ++ x_2 :: nil).
+  Exists (l1 ++ x_3 :: nil).
   Exists l0.
   split_pure_spatial.
-  - sep_apply_right (sllseg_sllseg x_pre x y l1_2 (x_2 :: nil)).
+  - sep_apply_right (sllseg_sllseg x x_2 y l1 (x_3 :: nil)).
     cancel.
-    sep_apply_right (sllseg_len1 x x_2 y PreH4).
+    sep_apply_right (sllseg_len1 x_2 x_3 y PreH4).
     cancel.
   - split_pure_and_solve.
     prop_apply (sll_not_zero' y l0 PreH1).
@@ -79,7 +79,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst_eqs.
   Exists l1.
-  Exists x_2.
+  Exists x_3.
   split_pure_spatial.
   - sep_apply_left (sll_zero 0 l0 eq_refl).
     Intros.
@@ -111,17 +111,17 @@ Qed.
 Lemma proof_of_list_tail_low_level_spec_entail_high_level_spec : list_tail_low_level_spec_entail_high_level_spec.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (sll_not_zero' x_pre l1_high_level_spec H).
+  prop_apply (sll_not_zero' x l1 H).
   Intros.
   rename H0 into Hnonempty.
-  Exists (MonadErr.nrm (list_tail_M l1_high_level_spec) tt).
-  Exists l1_high_level_spec.
+  Exists (MonadErr.nrm (list_tail_M l1) tt).
+  Exists l1.
   apply sepcon_cancel_end.
   - repeat (split_pure_spatial || split_pures).
     + cancel.
     + dump_pre_spatial.
       apply safeExec_monad_Atrue_finnal.
-      destruct (list_tail_M_Hoare l1_high_level_spec Hnonempty) as [_ Herr].
+      destruct (list_tail_M_Hoare l1 Hnonempty) as [_ Herr].
       intro Herr0.
       eapply Herr; [exact I | exact Herr0].
     + dump_pre_spatial. exact H.
@@ -135,10 +135,10 @@ Proof.
     Exists v_2.
     destruct (@Hoare_safeexec_compose unit (list Z * Z)
                 ATrue
-                (list_tail_M l1_high_level_spec)
+                (list_tail_M l1)
                 (fun r _ => let '(prefix, last) := r in
-                            l1_high_level_spec = prefix ++ (last :: nil))
-                (list_tail_M_Hoare l1_high_level_spec Hnonempty)
+                            l1 = prefix ++ (last :: nil))
+                (list_tail_M_Hoare l1 Hnonempty)
                 ATrue (maketuple l2_2 v_2) tt H0 I) as [sigma' [Hret _]].
     simpl in Hret.
     split_pure_spatial.

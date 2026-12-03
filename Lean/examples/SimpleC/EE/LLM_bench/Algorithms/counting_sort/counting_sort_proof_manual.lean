@@ -11,7 +11,8 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open counting_sort_goal counting_sort_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray :=
+  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem nth_mem (l : List Int) (i : Int) (h : 0 ≤ i ∧ i < Zlength l) :
     Znth i l 0 ∈ l := by
@@ -104,7 +105,7 @@ private theorem value_bounds (l : List Int) (i : Int)
 
 theorem proof_of_sort_entail_wit_2_split_goal_1 : sort_entail_wit_2_split_goal_1 := by
   unfold sort_entail_wit_2_split_goal_1
-  intro input n_pre value count_mixed_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro input n_pre output_mixed_2 count_mixed_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   first
   | assumption
   | omega
@@ -118,7 +119,7 @@ theorem proof_of_sort_entail_wit_2_split_goal_1 : sort_entail_wit_2_split_goal_1
 
 theorem proof_of_sort_entail_wit_2_split_goal_2 : sort_entail_wit_2_split_goal_2 := by
   unfold sort_entail_wit_2_split_goal_2
-  intro input n_pre value count_mixed_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro input n_pre output_mixed_2 count_mixed_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   first
   | assumption
   | omega
@@ -129,7 +130,7 @@ theorem proof_of_sort_entail_wit_2_split_goal_2 : sort_entail_wit_2_split_goal_2
 
 theorem proof_of_sort_entail_wit_5_split_goal_1 : sort_entail_wit_5_split_goal_1 := by
   unfold sort_entail_wit_5_split_goal_1
-  intro input n_pre i output_mixed_2 counts_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  intro input n_pre counts_2 output_mixed_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   first
   | assumption
   | omega
@@ -149,7 +150,7 @@ theorem proof_of_sort_entail_wit_5_split_goal_1 : sort_entail_wit_5_split_goal_1
 
 theorem proof_of_sort_entail_wit_5_split_goal_4 : sort_entail_wit_5_split_goal_4 := by
   unfold sort_entail_wit_5_split_goal_4
-  intro input n_pre i output_mixed_2 counts_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  intro input n_pre counts_2 output_mixed_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   first
   | assumption
   | omega
@@ -160,7 +161,7 @@ theorem proof_of_sort_entail_wit_5_split_goal_4 : sort_entail_wit_5_split_goal_4
 
 theorem proof_of_sort_entail_wit_6_split_goal_1 : sort_entail_wit_6_split_goal_1 := by
   unfold sort_entail_wit_6_split_goal_1
-  intro input n_pre i counts output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro input n_pre output_mixed_2 counts i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -184,7 +185,7 @@ theorem proof_of_sort_entail_wit_6_split_goal_1 : sort_entail_wit_6_split_goal_1
 
 theorem proof_of_sort_entail_wit_6_split_goal_2 : sort_entail_wit_6_split_goal_2 := by
   unfold sort_entail_wit_6_split_goal_2
-  intro input n_pre i counts output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+  intro input n_pre output_mixed_2 counts i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
   | omega
@@ -206,7 +207,7 @@ theorem proof_of_sort_entail_wit_6_split_goal_2 : sort_entail_wit_6_split_goal_2
 
 theorem proof_of_sort_entail_wit_7_split_goal_1 : sort_entail_wit_7_split_goal_1 := by
   unfold sort_entail_wit_7_split_goal_1
-  intro input n_pre value positions_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+  intro input n_pre output_mixed_2 positions_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
   first
   | assumption
   | omega
@@ -231,7 +232,7 @@ theorem proof_of_sort_entail_wit_7_split_goal_1 : sort_entail_wit_7_split_goal_1
 
 theorem proof_of_sort_entail_wit_7_split_goal_2 : sort_entail_wit_7_split_goal_2 := by
   unfold sort_entail_wit_7_split_goal_2
-  intro input n_pre value positions_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+  intro input n_pre output_mixed_2 positions_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
   first
   | assumption
   | omega
@@ -254,7 +255,7 @@ theorem proof_of_sort_entail_wit_7_split_goal_2 : sort_entail_wit_7_split_goal_2
 
 theorem proof_of_sort_entail_wit_7_split_goal_5 : sort_entail_wit_7_split_goal_5 := by
   unfold sort_entail_wit_7_split_goal_5
-  intro input n_pre value positions_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
+  intro input n_pre output_mixed_2 positions_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15
   first
   | assumption
   | omega
@@ -265,7 +266,7 @@ theorem proof_of_sort_entail_wit_7_split_goal_5 : sort_entail_wit_7_split_goal_5
 
 theorem proof_of_sort_entail_wit_9_split_goal_1 : sort_entail_wit_9_split_goal_1 := by
   unfold sort_entail_wit_9_split_goal_1
-  intro input n_pre i output_mixed bucket_ends sorted positions NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25
+  intro input n_pre positions bucket_ends output_mixed sorted i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25
   first
   | assumption
   | omega
@@ -287,7 +288,7 @@ theorem proof_of_sort_entail_wit_9_split_goal_1 : sort_entail_wit_9_split_goal_1
 
 theorem proof_of_sort_entail_wit_4_split_goal_3 : sort_entail_wit_4_split_goal_3 := by
   unfold sort_entail_wit_4_split_goal_3
-  intro input n_pre i output_mixed counts NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18
+  intro input n_pre counts output_mixed i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18
   first
   | assumption
   | omega
@@ -304,7 +305,7 @@ theorem proof_of_sort_entail_wit_4_split_goal_3 : sort_entail_wit_4_split_goal_3
 
 theorem proof_of_sort_entail_wit_4_split_goal_4 : sort_entail_wit_4_split_goal_4 := by
   unfold sort_entail_wit_4_split_goal_4
-  intro input n_pre i output_mixed counts NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18
+  intro input n_pre counts output_mixed i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18
   first
   | assumption
   | omega
@@ -321,7 +322,7 @@ theorem proof_of_sort_entail_wit_4_split_goal_4 : sort_entail_wit_4_split_goal_4
 
 theorem proof_of_sort_entail_wit_10_split_goal_1 : sort_entail_wit_10_split_goal_1 := by
   unfold sort_entail_wit_10_split_goal_1
-  intro input n_pre i output_mixed bucket_ends sorted positions NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29
+  intro input n_pre positions bucket_ends output_mixed sorted i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29
   first
   | assumption
   | omega
@@ -332,7 +333,7 @@ theorem proof_of_sort_entail_wit_10_split_goal_1 : sort_entail_wit_10_split_goal
 
 theorem proof_of_sort_entail_wit_10_split_goal_2 : sort_entail_wit_10_split_goal_2 := by
   unfold sort_entail_wit_10_split_goal_2
-  intro input n_pre i output_mixed bucket_ends sorted positions NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29
+  intro input n_pre positions bucket_ends output_mixed sorted i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20 NewPreH21 NewPreH22 NewPreH23 NewPreH24 NewPreH25 NewPreH26 NewPreH27 NewPreH28 NewPreH29
   first
   | assumption
   | omega
@@ -343,7 +344,7 @@ theorem proof_of_sort_entail_wit_10_split_goal_2 : sort_entail_wit_10_split_goal
 
 theorem proof_of_sort_entail_wit_13_split_goal_1 : sort_entail_wit_13_split_goal_1 := by
   unfold sort_entail_wit_13_split_goal_1
-  intro input n_pre i bucket_starts_2 live_2 sorted_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
+  intro input n_pre sorted_2 live_2 bucket_starts_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   first
   | assumption
   | omega
@@ -355,7 +356,7 @@ theorem proof_of_sort_entail_wit_13_split_goal_1 : sort_entail_wit_13_split_goal
 
 theorem proof_of_sort_entail_wit_13_split_goal_2 : sort_entail_wit_13_split_goal_2 := by
   unfold sort_entail_wit_13_split_goal_2
-  intro input n_pre i bucket_starts_2 live_2 sorted_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
+  intro input n_pre sorted_2 live_2 bucket_starts_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   first
   | assumption
   | omega
@@ -366,7 +367,7 @@ theorem proof_of_sort_entail_wit_13_split_goal_2 : sort_entail_wit_13_split_goal
 
 theorem proof_of_sort_entail_wit_14_split_goal_1 : sort_entail_wit_14_split_goal_1 := by
   unfold sort_entail_wit_14_split_goal_1
-  intro input n_pre i bucket_starts live sorted_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
+  intro input n_pre sorted_2 live bucket_starts i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   first
   | assumption
   | omega
@@ -383,23 +384,12 @@ theorem proof_of_sort_entail_wit_14_split_goal_1 : sort_entail_wit_14_split_goal
 
 theorem proof_of_sort_entail_wit_14_split_goal_spatial : sort_entail_wit_14_split_goal_spatial := by
   unfold sort_entail_wit_14_split_goal_spatial
-  intro input n_pre i bucket_starts live sorted_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
+  intro input n_pre sorted_2 live bucket_starts i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   have PreH2 : ((0 : Int) <= n_pre) := NewPreH2
   have PreH3 : (n_pre <= 100) := NewPreH3
-  have hout : intArray.seg (&("output")) 0 n_pre sorted_2 ** intArray.undef_seg (&("output")) n_pre 100
-      |-- intArray.undef_full (&("output")) 100 := by
-    refine naive_C_Rules.toContext.derivable1_trans _ _ _
-      (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-        (intArray.seg_to_undef_seg (&("output")) 0 n_pre sorted_2)
-        (naive_C_Rules.toContext.derivable1_refl _)) ?_
-    simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using
-      intArray.undef_seg_merge_to_undef_full (&("output")) 0 n_pre 100 ⟨PreH2, PreH3⟩
-  refine naive_C_Rules.toContext.derivable1_trans _
-    ((intArray.seg (&("output")) 0 n_pre sorted_2 ** intArray.undef_seg (&("output")) n_pre 100) **
-      intArray.full (&("count")) 100 bucket_starts) _ ?_ ?_
-  · cancel
-  · exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ hout
-      (intArray.full_to_undef_full (&("count")) 100 bucket_starts)
+  sep_apply (intArray.seg_to_undef_seg (&("output")) 0 n_pre sorted_2)
+  simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using
+    intArray.undef_seg_merge_to_undef_full (&("output")) 0 n_pre 100 ⟨PreH2, PreH3⟩
 
 
 theorem proof_of_sort_return_wit_1_split_goal_1 : sort_return_wit_1_split_goal_1 := by
@@ -427,7 +417,7 @@ theorem proof_of_sort_return_wit_1_split_goal_2 : sort_return_wit_1_split_goal_2
 theorem proof_of_sort_safety_wit_10 : sort_safety_wit_10 := by
   unfold sort_safety_wit_10
   right
-  intro input a_pre n_pre value positions output_mixed PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro input a_pre n_pre output_mixed positions value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have h0 := bounds_index positions 0 n_pre value PreH11 PreH12 ⟨by omega, by omega⟩
   have h1 := bounds_index positions 0 n_pre (value-1) PreH11 PreH12 ⟨by omega, by omega⟩
   have hb := PreH13 PreH1
@@ -444,9 +434,13 @@ theorem proof_of_sort_entail_wit_1 : sort_entail_wit_1 := by
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (List.replicate 100 (none : Option Int)) ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (List.replicate 100 (none : Option Int)) ?_
   split_pure_spatial
-  · exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-      (intArray.undef_full_to_mixed_full (&("output")) 100)
-      (intArray.undef_full_to_mixed_full (&("count")) 100)
+  · sep_apply (intArray.undef_full_to_mixed_full (&("output")) 100)
+    sep_apply (intArray.undef_full_to_mixed_full (&("count")) 100)
+    change intArray.mixed_full (&("count")) 100 (List.replicate 100 (none : Option Int)) **
+        intArray.mixed_full (&("output")) 100 (List.replicate 100 (none : Option Int)) |--
+      intArray.mixed_full (&("output")) 100 (List.replicate 100 (none : Option Int)) **
+        intArray.mixed_full (&("count")) 100 (List.replicate 100 (none : Option Int))
+    cancel
   · split_pures <;> dump_pre_spatial
     all_goals first
       | assumption
@@ -462,7 +456,7 @@ theorem proof_of_sort_entail_wit_1 : sort_entail_wit_1 := by
 theorem proof_of_sort_entail_wit_2 : sort_entail_wit_2 := by
   unfold sort_entail_wit_2
   right
-  intro input n_pre value count_mixed_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro input n_pre output_mixed_2 count_mixed_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   have PreH1 : (value < 100) := NewPreH1
   have PreH2 : ((0 : Int) <= n_pre) := NewPreH2
   have PreH3 : (n_pre <= 100) := NewPreH3
@@ -488,14 +482,14 @@ theorem proof_of_sort_entail_wit_2 : sort_entail_wit_2 := by
       | assumption
       | omega
       | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-      | exact proof_of_sort_entail_wit_2_split_goal_1 input n_pre value count_mixed_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
-      | exact proof_of_sort_entail_wit_2_split_goal_2 input n_pre value count_mixed_2 output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+      | exact proof_of_sort_entail_wit_2_split_goal_1 input n_pre output_mixed_2 count_mixed_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+      | exact proof_of_sort_entail_wit_2_split_goal_2 input n_pre output_mixed_2 count_mixed_2 value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
 
 
 theorem proof_of_sort_entail_wit_3 : sort_entail_wit_3 := by
   unfold sort_entail_wit_3
   right
-  intro input n_pre value count_mixed output_mixed_2 NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
+  intro input n_pre output_mixed_2 count_mixed value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
   let value_2 : Int := value
   have PreH6 : ((Zlength (count_mixed)) = 100) := NewPreH6
   have PreH11 : (CountingZeroedPrefix count_mixed value_2) := by first | assumption | omega
@@ -520,7 +514,7 @@ theorem proof_of_sort_entail_wit_3 : sort_entail_wit_3 := by
 theorem proof_of_sort_entail_wit_4 : sort_entail_wit_4 := by
   unfold sort_entail_wit_4
   right
-  intro input n_pre i output_mixed counts PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro input n_pre counts output_mixed i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   have hv := value_bounds input i PreH13 PreH14 ⟨PreH11, by omega⟩
   have hc := bounds_index counts 0 i (Znth i input 0) PreH15 PreH16 ⟨hv.1, by omega⟩
   split_pure_spatial
@@ -531,15 +525,15 @@ theorem proof_of_sort_entail_wit_4 : sort_entail_wit_4 := by
 theorem proof_of_sort_entail_wit_5 : sort_entail_wit_5 := by
   unfold sort_entail_wit_5
   right
-  intro input n_pre i output_mixed_2 counts_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  intro input n_pre counts_2 output_mixed_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   have hc := bounds_index counts_2 0 i (Znth i input 0) PreH17 PreH18 ⟨PreH1, by omega⟩
   have hu : Forall (GE.ge (i+1)) counts_2 := forall_weaken PreH18 (by intro x hx; omega)
   have hl := forall_replace (LE.le (0 : Int)) 0 (Znth (Znth i input 0) counts_2 0+1) counts_2
     (Znth i input 0) ⟨PreH1, by omega⟩ PreH17 (by omega)
   have hh := forall_replace (GE.ge (i+1)) 0 (Znth (Znth i input 0) counts_2 0+1) counts_2
     (Znth i input 0) ⟨PreH1, by omega⟩ hu (by omega)
-  have hp := proof_of_sort_entail_wit_5_split_goal_1 input n_pre i output_mixed_2 counts_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-  have hlen := proof_of_sort_entail_wit_5_split_goal_4 input n_pre i output_mixed_2 counts_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  have hp := proof_of_sort_entail_wit_5_split_goal_1 input n_pre counts_2 output_mixed_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  have hlen := proof_of_sort_entail_wit_5_split_goal_4 input n_pre counts_2 output_mixed_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -548,12 +542,12 @@ theorem proof_of_sort_entail_wit_5 : sort_entail_wit_5 := by
 theorem proof_of_sort_entail_wit_6 : sort_entail_wit_6 := by
   unfold sort_entail_wit_6
   right
-  intro input n_pre i counts output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro input n_pre output_mixed_2 counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hh : Forall (GE.ge n_pre) counts := by
     have hi : i = n_pre := by omega
     simpa only [hi] using PreH12
-  have hc := proof_of_sort_entail_wit_6_split_goal_1 input n_pre i counts output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
-  have hb := proof_of_sort_entail_wit_6_split_goal_2 input n_pre i counts output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  have hc := proof_of_sort_entail_wit_6_split_goal_1 input n_pre output_mixed_2 counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  have hb := proof_of_sort_entail_wit_6_split_goal_2 input n_pre output_mixed_2 counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -562,7 +556,7 @@ theorem proof_of_sort_entail_wit_6 : sort_entail_wit_6 := by
 theorem proof_of_sort_entail_wit_7 : sort_entail_wit_7 := by
   unfold sort_entail_wit_7
   right
-  intro input n_pre value positions_2 output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro input n_pre output_mixed_2 positions_2 value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hv := bounds_index positions_2 0 n_pre value PreH11 PreH12 ⟨by omega, by omega⟩
   have hp := bounds_index positions_2 0 n_pre (value-1) PreH11 PreH12 ⟨by omega, by omega⟩
   have hs := PreH13 PreH1
@@ -572,9 +566,9 @@ theorem proof_of_sort_entail_wit_7 : sort_entail_wit_7 := by
   have hh := forall_replace (GE.ge n_pre) 0
     (Znth value positions_2 0+Znth (value-1) positions_2 0) positions_2 value
     ⟨by omega, by omega⟩ PreH12 hs
-  have hc := proof_of_sort_entail_wit_7_split_goal_1 input n_pre value positions_2 output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  have hb := proof_of_sort_entail_wit_7_split_goal_2 input n_pre value positions_2 output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
-  have hlen := proof_of_sort_entail_wit_7_split_goal_5 input n_pre value positions_2 output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  have hc := proof_of_sort_entail_wit_7_split_goal_1 input n_pre output_mixed_2 positions_2 value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  have hb := proof_of_sort_entail_wit_7_split_goal_2 input n_pre output_mixed_2 positions_2 value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  have hlen := proof_of_sort_entail_wit_7_split_goal_5 input n_pre output_mixed_2 positions_2 value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -582,8 +576,8 @@ theorem proof_of_sort_entail_wit_7 : sort_entail_wit_7 := by
 
 theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
   unfold sort_entail_wit_8
-  right
-  intro input n_pre value positions_2 output_mixed_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  left
+  intro input a_pre n_pre output_mixed_2 positions_2 value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have he : value = 100 := by omega
   subst value
   have hinput : ∀ x, In x input → 0 ≤ x ∧ x < 100 := by
@@ -604,7 +598,8 @@ theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
     apply Forall.iff_forall_mem.mpr
     intro x hx
     exact PreH14.mem (List.mem_of_mem_take (List.mem_of_mem_drop hx))
-  Exists positions_2 sorted
+  simp only [PreH4] at hplacement hsuffix hpositive
+  Exists positions_2 positions_2 output_mixed_2 sorted
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -613,7 +608,7 @@ theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
 theorem proof_of_sort_entail_wit_9 : sort_entail_wit_9 := by
   unfold sort_entail_wit_9
   right
-  intro input n_pre i output_mixed bucket_ends sorted positions PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  intro input n_pre positions bucket_ends output_mixed sorted i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hv := value_bounds input i PreH17 PreH18 ⟨PreH7, by omega⟩
   have hc := bounds_index positions 0 n_pre (Znth i input 0) PreH21 PreH22 ⟨hv.1, by omega⟩
   split_pure_spatial
@@ -624,7 +619,7 @@ theorem proof_of_sort_entail_wit_9 : sort_entail_wit_9 := by
 theorem proof_of_sort_entail_wit_10 : sort_entail_wit_10 := by
   unfold sort_entail_wit_10
   right
-  intro input n_pre i output_mixed bucket_ends sorted positions PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  intro input n_pre positions bucket_ends output_mixed sorted i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have he := Znth_replace_Znth_Same 0 positions (Znth i input 0)
     (Znth (Znth i input 0) positions 0-1) ⟨PreH5, by omega⟩
   split_pure_spatial
@@ -633,8 +628,8 @@ theorem proof_of_sort_entail_wit_10 : sort_entail_wit_10 := by
 
 theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
   unfold sort_entail_wit_11
-  right
-  intro input n_pre i output_mixed_2 bucket_ends_2 sorted_2 positions_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  left
+  intro input a_pre n_pre positions_2 bucket_ends_2 output_mixed_2 sorted_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have hbi : ∀ k, 0 ≤ k ∧ k < n_pre → 0 ≤ Znth k input 0 ∧ Znth k input 0 < 100 :=
     by intro k hk; exact value_bounds input k PreH21 PreH22 ⟨hk.1, by omega⟩
   have hbs : ∀ k, 0 ≤ k ∧ k < n_pre → 0 ≤ Znth k sorted_2 0 ∧ Znth k sorted_2 0 < 100 :=
@@ -658,7 +653,8 @@ theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
     apply (forall_sublist_index (Eq (none : Option Int)) none no (Zlength input) 100
       ⟨by omega, by omega⟩ (by omega)).mpr
     intro k hk; exact (hsuffix k ⟨by omega, hk.2⟩).symm
-  Exists bucket_ends_2 sorted_2
+  simp only [PreH14] at hos hpb
+  Exists np bucket_ends_2 no sorted_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -674,7 +670,7 @@ theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
 theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
   unfold sort_entail_wit_12
   right
-  intro input n_pre i output_mixed bucket_ends positions sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  intro input n_pre positions bucket_ends output_mixed sorted_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have he : i = -1 := by omega
   subst i
   have hinput : ∀ x, In x input → 0 ≤ x ∧ x < 100 := by
@@ -697,9 +693,9 @@ theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
 theorem proof_of_sort_entail_wit_13 : sort_entail_wit_13 := by
   unfold sort_entail_wit_13
   right
-  intro input n_pre i bucket_starts_2 live_2 sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  have hc := proof_of_sort_entail_wit_13_split_goal_1 input n_pre i bucket_starts_2 live_2 sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  have hl := proof_of_sort_entail_wit_13_split_goal_2 input n_pre i bucket_starts_2 live_2 sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro input n_pre sorted_2 live_2 bucket_starts_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  have hc := proof_of_sort_entail_wit_13_split_goal_1 input n_pre sorted_2 live_2 bucket_starts_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  have hl := proof_of_sort_entail_wit_13_split_goal_2 input n_pre sorted_2 live_2 bucket_starts_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
@@ -708,10 +704,10 @@ theorem proof_of_sort_entail_wit_13 : sort_entail_wit_13 := by
 theorem proof_of_sort_entail_wit_14 : sort_entail_wit_14 := by
   unfold sort_entail_wit_14
   right
-  intro input n_pre i bucket_starts live sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro input n_pre sorted_2 live bucket_starts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   split_pure_spatial
-  · exact proof_of_sort_entail_wit_14_split_goal_spatial input n_pre i bucket_starts live sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  · exact proof_of_sort_entail_wit_14_split_goal_1 input n_pre i bucket_starts live sorted_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  · exact proof_of_sort_entail_wit_14_split_goal_spatial input n_pre sorted_2 live bucket_starts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  · exact proof_of_sort_entail_wit_14_split_goal_1 input n_pre sorted_2 live bucket_starts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
 
 theorem proof_of_sort_return_wit_1 : sort_return_wit_1 := by
   unfold sort_return_wit_1

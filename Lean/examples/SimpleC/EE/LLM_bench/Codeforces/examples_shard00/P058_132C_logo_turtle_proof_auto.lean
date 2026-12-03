@@ -466,22 +466,13 @@ theorem proof_of_solver_entail_wit_7_6 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_1 := by
   sorry
 
-theorem proof_of_solver_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_2_pure := by
-  sorry
-
 theorem proof_of_solver_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_3_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_3 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_4 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_5_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_5_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_5 := by
@@ -512,9 +503,6 @@ theorem proof_of_solver_partial_solve_wit_13 : SimpleC.EE.LLM_bench.Codeforces.e
   sorry
 
 theorem proof_of_solver_partial_solve_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_14 := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_15_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_15_pure := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_partial_solve_wit_15 := by

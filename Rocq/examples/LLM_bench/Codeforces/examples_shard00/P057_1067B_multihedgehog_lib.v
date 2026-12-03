@@ -2586,3 +2586,62 @@ Proof.
       * intros Hall. exfalso. apply Hcurrent_minus.
         apply Hall. lia.
 Qed.
+
+
+Lemma solver_rejection_complete__solver_result :
+  forall n k edges sp sd endpoint center cp cd degrees done,
+  done <= n ->
+  SolverDecision n k edges sp sd endpoint center cp cd degrees done 0 ->
+  SolverDecision n k edges sp sd endpoint center cp cd degrees n 0.
+Proof.
+  intros n k edges sp sd endpoint center cp cd degrees done Hbound Hdecision.
+  unfold SolverDecision in *.
+  destruct Hdecision as [Hbad | [Hdiam [Hancestor [Hbfs Hprefix]]]].
+  - left. exact Hbad.
+  - right. split; [exact Hdiam|]. split; [exact Hancestor|].
+    split; [exact Hbfs|].
+    unfold DecisionPrefix in *.
+    destruct Hprefix as [Hrange Hiff].
+    split; [exact Hrange|]. split.
+    + intros H; discriminate.
+    + intros Hall. apply (proj2 Hiff).
+      intros v Hv. apply Hall. lia.
+Qed.
+Lemma solver_certificate_spec__solver_result :
+  forall n k edges fp fd a sp sd b center cp cd degrees out,
+  GraphPre n edges -> 1 <= k <= 1000000000 ->
+  SolverCertificate n k edges fp fd a sp sd b center cp cd degrees out ->
+  Spec n k edges out.
+Proof.
+  intros n k edges fp fd a sp sd b center cp cd degrees out Hgraph Hk Hcert.
+  destruct Hcert as [Hfirst [Hsecond [Hdegree Hdecision]]].
+  destruct Hgraph as [Htree [Hfront Hcomplete]].
+  destruct (Z.eq_dec out 0) as [Hzero | Hnonzero].
+  - subst out.
+    pose proof (Hcomplete k Hk fp fd a sp sd b center cp cd degrees
+      Hfirst Hsecond Hdegree Hdecision) as Hnone.
+    unfold Spec. split; [left; reflexivity|]. split.
+    + intros H; discriminate.
+    + intros H; contradiction.
+  - unfold SolverDecision in Hdecision.
+    destruct Hdecision as [[Hzero Hbad] | [Hdiam [Hancestor [Hbfs Hprefix]]]].
+    + contradiction.
+    + destruct Hprefix as [Hrange Hiff].
+      assert (Hone : out = 1) by (destruct Hrange; tauto).
+      unfold Spec. split; [right; exact Hone|]. split; [intros _|intros _; exact Hone].
+      exists (center + 1).
+      destruct Hbfs as [Hcp [Hcd [Hcenter [Hparents Hdist]]]].
+      destruct Hdegree as [Hdegrees Hdegree].
+      destruct Htree as [Hn [Hedges Hrest]].
+      unfold HedgehogLayers. split; [lia|].
+      intros vertex Hvertex.
+      exists (Znth (vertex - 1) cd (-1)). split.
+      * replace vertex with ((vertex - 1) + 1) at 1 by lia.
+        apply Hdist. lia.
+      * replace (center + 1 - 1) with center by lia.
+        pose proof (proj1 Hiff Hone (vertex - 1) ltac:(lia)) as Hok.
+        rewrite (Hdegree (vertex - 1) ltac:(lia)) in Hok.
+        rewrite (sublist_self edges (n - 1) (eq_sym Hedges)) in Hok.
+        replace (vertex - 1 + 1) with vertex in Hok by lia.
+        exact Hok.
+Qed.

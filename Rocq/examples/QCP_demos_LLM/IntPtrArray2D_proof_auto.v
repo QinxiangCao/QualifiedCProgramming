@@ -39,6 +39,12 @@ Proof. Admitted.
 Lemma proof_of_max_fill_safety_wit_15 : max_fill_safety_wit_15.
 Proof. Admitted.
 
+Lemma proof_of_max_fill_entail_wit_1 : max_fill_entail_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_max_fill_entail_wit_3 : max_fill_entail_wit_3.
+Proof. Admitted.
+
 Lemma proof_of_max_fill_return_wit_1 : max_fill_return_wit_1.
 Proof. Admitted.
 

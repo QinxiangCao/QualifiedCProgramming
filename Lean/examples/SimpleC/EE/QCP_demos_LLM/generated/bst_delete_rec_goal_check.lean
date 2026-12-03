@@ -7,29 +7,27 @@ open SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto
 open SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual
 
 def VC_Correctness : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_goal.VC_Correct where
-  proof_of_get_pre_safety_wit_1 := proof_of_get_pre_safety_wit_1
-  proof_of_get_pre_partial_solve_wit_1_pure := proof_of_get_pre_partial_solve_wit_1_pure
-  proof_of_get_pre_partial_solve_wit_1 := proof_of_get_pre_partial_solve_wit_1
-  proof_of_delete_safety_wit_1 := proof_of_delete_safety_wit_1
-  proof_of_delete_safety_wit_2 := proof_of_delete_safety_wit_2
-  proof_of_delete_safety_wit_3 := proof_of_delete_safety_wit_3
-  proof_of_delete_partial_solve_wit_1_pure := proof_of_delete_partial_solve_wit_1_pure
-  proof_of_delete_partial_solve_wit_1 := proof_of_delete_partial_solve_wit_1
-  proof_of_delete_partial_solve_wit_2_pure := proof_of_delete_partial_solve_wit_2_pure
-  proof_of_delete_partial_solve_wit_2 := proof_of_delete_partial_solve_wit_2
-  proof_of_delete_partial_solve_wit_3 := proof_of_delete_partial_solve_wit_3
-  proof_of_delete_partial_solve_wit_4_pure := proof_of_delete_partial_solve_wit_4_pure
-  proof_of_delete_partial_solve_wit_4 := proof_of_delete_partial_solve_wit_4
-  proof_of_delete_partial_solve_wit_5 := proof_of_delete_partial_solve_wit_5
-  proof_of_get_pre_entail_wit_1 := proof_of_get_pre_entail_wit_1
-  proof_of_get_pre_return_wit_1 := proof_of_get_pre_return_wit_1
-  proof_of_get_pre_return_wit_2 := proof_of_get_pre_return_wit_2
-  proof_of_delete_entail_wit_1 := proof_of_delete_entail_wit_1
-  proof_of_delete_return_wit_1 := proof_of_delete_return_wit_1
-  proof_of_delete_return_wit_2 := proof_of_delete_return_wit_2
-  proof_of_delete_return_wit_3 := proof_of_delete_return_wit_3
-  proof_of_delete_return_wit_4 := proof_of_delete_return_wit_4
-  proof_of_delete_return_wit_5 := proof_of_delete_return_wit_5
-  proof_of_delete_low_level_spec_entail_high_level_spec := proof_of_delete_low_level_spec_entail_high_level_spec
+  proof_of_get_pre_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_get_pre_safety_wit_1
+  proof_of_get_pre_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_get_pre_partial_solve_wit_1
+  proof_of_delete_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_safety_wit_1
+  proof_of_delete_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_safety_wit_2
+  proof_of_delete_safety_wit_3 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_safety_wit_3
+  proof_of_delete_partial_solve_wit_1_pure := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_1_pure
+  proof_of_delete_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_1
+  proof_of_delete_partial_solve_wit_2_pure := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_2_pure
+  proof_of_delete_partial_solve_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_2
+  proof_of_delete_partial_solve_wit_3 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_3
+  proof_of_delete_partial_solve_wit_4 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_4
+  proof_of_delete_partial_solve_wit_5 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_partial_solve_wit_5
+  proof_of_get_pre_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_get_pre_entail_wit_1
+  proof_of_get_pre_return_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_get_pre_return_wit_1
+  proof_of_get_pre_return_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_get_pre_return_wit_2
+  proof_of_delete_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_entail_wit_1
+  proof_of_delete_return_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_return_wit_1
+  proof_of_delete_return_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_return_wit_2
+  proof_of_delete_return_wit_3 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_return_wit_3
+  proof_of_delete_return_wit_4 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_return_wit_4
+  proof_of_delete_return_wit_5 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_return_wit_5
+  proof_of_delete_low_level_spec_entail_high_level_spec := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual.proof_of_delete_low_level_spec_entail_high_level_spec
 
 end SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_goal_check

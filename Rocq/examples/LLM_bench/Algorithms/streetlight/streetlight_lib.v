@@ -7008,3 +7008,77 @@ Proof.
     unfold StreetlightTourEnergy in Hbound |- *. rewrite Hrun. cbn [snd]. lia.
   - unfold StreetlightTourEnergy. rewrite Hrun. reflexivity.
 Qed.
+
+
+Lemma streetlight_candidate_bounds__left_candidates :
+  forall powers positions prefix n total left len j prev,
+    Zlength powers = n -> Zlength positions = n ->
+    Forall (Z.le 1) powers -> Forall (Z.ge 100) powers ->
+    Forall (Z.le 0) positions -> Forall (Z.ge 8000) positions ->
+    (forall k, 0 <= k /\ k+1 < n ->
+      Znth k positions 0 < Znth (k+1) positions 0) ->
+    StreetlightPrefixProgress powers prefix n -> Zlength prefix = n+1 ->
+    total = Znth n prefix 0 -> total <= 5000 ->
+    0 <= left -> 2 <= len -> left+len-1 < n ->
+    left < j -> j < n ->
+    0 <= prev -> prev <= (len-2)*40000000 ->
+    0 <= prev + (Znth j positions 0 - Znth left positions 0) *
+      (total - (Znth (left+len-1+1) prefix 0 - Znth (left+1) prefix 0)) /\
+    prev + (Znth j positions 0 - Znth left positions 0) *
+      (total - (Znth (left+len-1+1) prefix 0 - Znth (left+1) prefix 0))
+      <= (len-1)*40000000.
+Proof.
+  intros powers positions prefix n total left len j prev
+    Hwlen Hplen Hwlo Hwhi Hplo Hphi Hsort Hprefix Hqlen Htotal Htotalhi
+    Hleft Hlen Hright Hj Hjn Hprev Hprevhi.
+  assert (Hw : forall k, 0 <= k < n -> 1 <= Znth k powers 0 <= 100).
+  { intros k Hk.
+    pose proof (proj1 (Forall_Znth (Z.le 1) 0 powers) Hwlo k ltac:(lia)) as Hwlower.
+    pose proof (proj1 (Forall_Znth (Z.ge 100) 0 powers) Hwhi k ltac:(lia)) as Hwupper.
+    apply Z.ge_le in Hwupper. lia. }
+  assert (Hprefixfacts : StreetlightPrefixProgressFacts powers prefix n).
+  { apply streetlight_prefix_equiv. split; assumption. }
+  pose proof (streetlight_remaining_bounds__left_remain powers prefix n total
+    left (left+len-1) Hwlen Hw Hprefixfacts Htotal Hleft ltac:(lia) Hright) as Hr.
+  pose proof (streetlight_adjacent_positions_strict__left_compare_a positions n
+    Hsort left j Hleft Hj Hjn) as Horder.
+  pose proof (proj1 (Forall_Znth (Z.le 0) 0 positions) Hplo left ltac:(lia)) as Hp0.
+  pose proof (proj1 (Forall_Znth (Z.ge 8000) 0 positions) Hphi j ltac:(lia)) as Hp8.
+  apply Z.ge_le in Hp8.
+  apply streetlight_left_candidate_bounds__left_compare_a; lia.
+Qed.
+Lemma streetlight_candidate_bound__right_candidates
+    powers positions prefix n total left right endpoint prev len :
+  Zlength powers = n -> Zlength positions = n ->
+  Forall (Z.le 1) powers -> Forall (Z.ge 100) powers ->
+  Forall (Z.le 0) positions -> Forall (Z.ge 8000) positions ->
+  (forall k, 0 <= k /\ k + 1 < n ->
+    Znth k positions 0 < Znth (k + 1) positions 0) ->
+  StreetlightPrefixProgress powers prefix n ->
+  Zlength prefix = n + 1 -> total = Znth n prefix 0 -> total <= 5000 ->
+  0 <= left -> left <= right -> right < n ->
+  0 <= endpoint -> endpoint < right ->
+  0 <= prev -> prev <= (len - 2) * 40000000 ->
+  0 <= prev + (Znth right positions 0 - Znth endpoint positions 0) *
+    (total - (Znth right prefix 0 - Znth left prefix 0)) /\
+  prev + (Znth right positions 0 - Znth endpoint positions 0) *
+    (total - (Znth right prefix 0 - Znth left prefix 0)) <= (len - 1) * 40000000.
+Proof.
+  intros Hp Hpos HpLo HpHi HposLo HposHi Hsorted Hprefix Hprefixlen Htotal
+    HtotalHi Hleft Hlr Hright Hep HepR HprevLo HprevHi.
+  assert (Hpower : forall k, 0 <= k < n -> 1 <= Znth k powers 0 <= 100).
+  { intros k Hk.
+    pose proof (proj1 (Forall_Znth (Z.le 1) 0 powers) HpLo k ltac:(lia)).
+    pose proof (proj1 (Forall_Znth (Z.ge 100) 0 powers) HpHi k ltac:(lia)) as Hupper.
+    apply Z.ge_le in Hupper. lia. }
+  assert (Hprogress : StreetlightPrefixProgressFacts powers prefix n).
+  { split; assumption. }
+  pose proof (streetlight_prefix_remaining_bounds__right_first powers prefix n
+    left right total Hp Hpower Hprogress Htotal Hleft Hlr Hright HtotalHi) as Hremain.
+  pose proof (streetlight_strict_positions_between__left_compare_b positions n
+    endpoint right Hpos Hsorted Hep HepR Hright) as Horder.
+  pose proof (proj1 (Forall_Znth (Z.le 0) 0 positions) HposLo endpoint ltac:(lia)) as Hlo.
+  pose proof (proj1 (Forall_Znth (Z.ge 8000) 0 positions) HposHi right ltac:(lia)) as Hhi.
+  apply Z.ge_le in Hhi.
+  apply streetlight_left_candidate_bounds__left_compare_a; lia.
+Qed.

@@ -8,7 +8,7 @@ Require Export Coq.Classes.RelationClasses.
 Require Export Coq.Classes.Morphisms.
 Require Export Coq.micromega.Psatz.
 Require Export Coq.Sorting.Permutation.
-From AUXLib Require Export int_auto Axioms Feq Idents ListLib VMap.
+From AUXLib Require Export int_auto Axioms Feq Inhabited ListLib VMap.
 Require Export SetsClass.SetsClass.
 From SimpleC.SL Require Export Mem SeparationLogic.
 Require Export Logic.LogicGenerator.demo932.Interface.

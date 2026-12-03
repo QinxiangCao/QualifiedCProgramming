@@ -19,6 +19,10 @@ Local Open Scope string.
 Import ListNotations.
 Local Open Scope list.
 
+(* Pure membership obligation used by the builtin strategy traversal. *)
+Definition StringNotIn (s : string) (xs : list string) : Prop := ~ List.In s xs.
+Definition StringLookup (_ : string) (_ : list string) : Prop := True.
+
 Module Type StringLibSig (ArchImpl : CArchSig) (Endian : CEndianSig) (CRules: SeparationLogicSig) (DePredSig : DerivedPredSig ArchImpl Endian CRules) (SLibSig : StoreLibSig ArchImpl Endian CRules DePredSig) (ALibSig : ArrayLibSig ArchImpl Endian CRules DePredSig SLibSig).
 
 Import CRules.

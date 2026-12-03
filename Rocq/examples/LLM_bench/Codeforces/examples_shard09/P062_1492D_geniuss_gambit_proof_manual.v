@@ -35,9 +35,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_spatial : solver_entail_wit_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hi : i = b_pre) by lia.
+  assert (Hi : i = b) by lia.
   subst i.
-  replace (b_pre - b_pre) with 0 by lia.
+  replace (b - b) with 0 by lia.
   replace (repeat_Z 48 0) with (@nil Z) by
     (unfold repeat_Z; reflexivity).
   rewrite app_nil_r.
@@ -53,7 +53,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (i + 1 - b_pre) with ((i - b_pre) + 1) by lia.
+  replace (i + 1 - b) with ((i - b) + 1) by lia.
   unfold repeat_Z.
   rewrite repeat_Z_succ_app__initialization by lia.
   rewrite app_assoc.
@@ -83,33 +83,33 @@ Proof.
   dump_pre_spatial.
   unfold all_ascii.
   intros j Hj.
-  assert (Hb : Zlength (repeat_Z 49 b_pre) = b_pre).
+  assert (Hb : Zlength (repeat_Z 49 b) = b).
   {
     unfold repeat_Z.
     rewrite Zlength_correct, repeat_length, Z2Nat.id by lia.
     reflexivity.
   }
-  assert (Ha : Zlength (repeat_Z 48 a_pre) = a_pre).
+  assert (Ha : Zlength (repeat_Z 48 a) = a).
   {
     unfold repeat_Z.
     rewrite Zlength_correct, repeat_length, Z2Nat.id by lia.
     reflexivity.
   }
-  destruct (Z_lt_ge_dec j b_pre) as [Hjb | Hjb].
+  destruct (Z_lt_ge_dec j b) as [Hjb | Hjb].
   - rewrite app_Znth1 by (rewrite Hb; lia).
     unfold repeat_Z.
     rewrite Znth_repeat_lt by (rewrite Z2Nat.id; lia).
     lia.
   - rewrite app_Znth2 by (rewrite Hb; lia).
     rewrite Hb.
-    destruct (Z_lt_ge_dec (j - b_pre) a_pre) as [Hja | Hja].
+    destruct (Z_lt_ge_dec (j - b) a) as [Hja | Hja].
     + rewrite app_Znth1 by (rewrite Ha; lia).
       unfold repeat_Z.
       rewrite Znth_repeat_lt by (rewrite Z2Nat.id; lia).
       lia.
     + rewrite app_Znth2 by (rewrite Ha; lia).
       rewrite Ha.
-      replace (j - b_pre - a_pre) with 0.
+      replace (j - b - a) with 0.
       * rewrite Znth0_cons.
         simpl. lia.
       * rewrite !Zlength_app, Hb, Ha, !Zlength_cons, Zlength_nil in Hj.
@@ -121,7 +121,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hi : i = n) by lia.
   subst i.
-  replace (n - b_pre) with a_pre by lia.
+  replace (n - b) with a by lia.
   rewrite app_assoc.
   cancel.
 Qed.
@@ -173,7 +173,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_7_3_split_goal_1 : solver_entail_wit_7_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply (gambit_impossible_span__impossibility a_pre b_pre k_pre n); lia.
+  apply (gambit_impossible_span__impossibility a b k n); lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_7_3 : solver_entail_wit_7_3.
@@ -209,45 +209,42 @@ Qed.
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n. subst j. subst i_2.
-  destruct (encode_gambit_x__successful_returns a_pre b_pre) as
+  subst n. subst j. subst i.
+  destruct (encode_gambit_x__successful_returns a b) as
       [HX [HLX HPX]]; try lia.
   pose proof (Zlength_gambit_y__successful_returns
-    a_pre b_pre k_pre ltac:(lia) ltac:(lia)) as HLY.
-  assert (HLGX : Zlength (GambitX a_pre b_pre) = a_pre + b_pre).
+    a b k ltac:(lia) ltac:(lia)) as HLY.
+  assert (HLGX : Zlength (GambitX a b) = a + b).
   {
     unfold GambitX. rewrite Zlength_app.
     rewrite !Zlength_correct, !repeat_length. lia.
   }
-  assert (HLEY : Zlength (EncodeDigits (GambitY a_pre b_pre k_pre)) =
-      a_pre + b_pre).
+  assert (HLEY : Zlength (EncodeDigits (GambitY a b k)) =
+      a + b).
   { unfold EncodeDigits. rewrite Zlength_map__successful_returns. exact HLY. }
-  assert (HPY : forall i, 0 <= i < a_pre + b_pre ->
-      Znth i (EncodeDigits (GambitY a_pre b_pre k_pre)) 0 =
-      Znth i (GambitY a_pre b_pre k_pre) 0 + 48).
+  assert (HPY : forall i, 0 <= i < a + b ->
+      Znth i (EncodeDigits (GambitY a b k)) 0 =
+      Znth i (GambitY a b k) 0 + 48).
   {
     intros i Hi. unfold EncodeDigits.
     rewrite (Znth_map__successful_returns (fun d : Z => d + 48)
-      (GambitY a_pre b_pre k_pre) 0 0 i); [reflexivity|lia].
+      (GambitY a b k) 0 0 i); [reflexivity|lia].
   }
   pose proof (encode_gambit_y_gt__successful_returns
-    a_pre b_pre k_pre ltac:(lia) ltac:(lia) ltac:(lia)) as HY.
+    a b k ltac:(lia) ltac:(lia) ltac:(lia)) as HY.
   unfold repeat_Z in HX.
   unfold repeat_Z.
-  assert (HXT : EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil) =
-      repeat 49 (Z.to_nat b_pre) ++
-        (repeat 48 (Z.to_nat a_pre) ++ (0 :: nil))).
+  assert (HXT : EncodeDigits (GambitX a b) ++ (0 :: nil) =
+      repeat 49 (Z.to_nat b) ++
+        (repeat 48 (Z.to_nat a) ++ (0 :: nil))).
   { rewrite HX, app_assoc. reflexivity. }
   rewrite <- HXT, <- HY.
-  Exists (EncodeDigits (GambitY a_pre b_pre k_pre))
-    (EncodeDigits (GambitX a_pre b_pre))
-    (GambitX a_pre b_pre) (GambitY a_pre b_pre k_pre)
-    (Some (pair (GambitX a_pre b_pre) (GambitY a_pre b_pre k_pre))).
+  Exists (Some (pair (GambitX a b) (GambitY a b k))) (GambitX a b) (GambitY a b k) (EncodeDigits (GambitX a b)) (EncodeDigits (GambitY a b k)).
   split_pure_spatial.
-  - cancel (CharArray.full x_pre (a_pre + b_pre + 1)
-      (EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil))).
-    cancel (CharArray.full y_pre (a_pre + b_pre + 1)
-      (EncodeDigits (GambitY a_pre b_pre k_pre) ++ (0 :: nil))).
+  - cancel (CharArray.full x (a + b + 1)
+      (EncodeDigits (GambitX a b) ++ (0 :: nil))).
+    cancel (CharArray.full y (a + b + 1)
+      (EncodeDigits (GambitY a b k) ++ (0 :: nil))).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia.
@@ -257,7 +254,7 @@ Proof.
     all: try exact HLY.
     all: try exact HLEY.
     all: try (unfold Spec; right;
-      exists (GambitX a_pre b_pre, GambitY a_pre b_pre k_pre);
+      exists (GambitX a b, GambitY a b k);
       split; [reflexivity|exact PreH18]).
     all: intros i Hi; split; [apply HPX | apply HPY]; lia.
 Qed.
@@ -265,45 +262,42 @@ Qed.
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n. subst i_2. subst j.
-  destruct (encode_gambit_x__successful_returns a_pre b_pre) as
+  subst n. subst i. subst j.
+  destruct (encode_gambit_x__successful_returns a b) as
       [HX [HLX HPX]]; try lia.
   pose proof (Zlength_gambit_y__successful_returns
-    a_pre b_pre k_pre ltac:(lia) ltac:(lia)) as HLY.
-  assert (HLGX : Zlength (GambitX a_pre b_pre) = a_pre + b_pre).
+    a b k ltac:(lia) ltac:(lia)) as HLY.
+  assert (HLGX : Zlength (GambitX a b) = a + b).
   {
     unfold GambitX. rewrite Zlength_app.
     rewrite !Zlength_correct, !repeat_length. lia.
   }
-  assert (HLEY : Zlength (EncodeDigits (GambitY a_pre b_pre k_pre)) =
-      a_pre + b_pre).
+  assert (HLEY : Zlength (EncodeDigits (GambitY a b k)) =
+      a + b).
   { unfold EncodeDigits. rewrite Zlength_map__successful_returns. exact HLY. }
-  assert (HPY : forall i, 0 <= i < a_pre + b_pre ->
-      Znth i (EncodeDigits (GambitY a_pre b_pre k_pre)) 0 =
-      Znth i (GambitY a_pre b_pre k_pre) 0 + 48).
+  assert (HPY : forall i, 0 <= i < a + b ->
+      Znth i (EncodeDigits (GambitY a b k)) 0 =
+      Znth i (GambitY a b k) 0 + 48).
   {
     intros i Hi. unfold EncodeDigits.
     rewrite (Znth_map__successful_returns (fun d : Z => d + 48)
-      (GambitY a_pre b_pre k_pre) 0 0 i); [reflexivity|lia].
+      (GambitY a b k) 0 0 i); [reflexivity|lia].
   }
   pose proof (encode_gambit_y_le__successful_returns
-    a_pre b_pre k_pre ltac:(lia) ltac:(lia)) as HY.
+    a b k ltac:(lia) ltac:(lia)) as HY.
   unfold repeat_Z in HX.
   unfold repeat_Z.
-  assert (HXT : EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil) =
-      repeat 49 (Z.to_nat b_pre) ++
-        (repeat 48 (Z.to_nat a_pre) ++ (0 :: nil))).
+  assert (HXT : EncodeDigits (GambitX a b) ++ (0 :: nil) =
+      repeat 49 (Z.to_nat b) ++
+        (repeat 48 (Z.to_nat a) ++ (0 :: nil))).
   { rewrite HX, app_assoc. reflexivity. }
   rewrite <- HXT, <- HY.
-  Exists (EncodeDigits (GambitY a_pre b_pre k_pre))
-    (EncodeDigits (GambitX a_pre b_pre))
-    (GambitX a_pre b_pre) (GambitY a_pre b_pre k_pre)
-    (Some (pair (GambitX a_pre b_pre) (GambitY a_pre b_pre k_pre))).
+  Exists (Some (pair (GambitX a b) (GambitY a b k))) (GambitX a b) (GambitY a b k) (EncodeDigits (GambitX a b)) (EncodeDigits (GambitY a b k)).
   split_pure_spatial.
-  - cancel (CharArray.full x_pre (a_pre + b_pre + 1)
-      (EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil))).
-    cancel (CharArray.full y_pre (a_pre + b_pre + 1)
-      (EncodeDigits (GambitY a_pre b_pre k_pre) ++ (0 :: nil))).
+  - cancel (CharArray.full x (a + b + 1)
+      (EncodeDigits (GambitX a b) ++ (0 :: nil))).
+    cancel (CharArray.full y (a + b + 1)
+      (EncodeDigits (GambitY a b k) ++ (0 :: nil))).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia.
@@ -313,7 +307,7 @@ Proof.
     all: try exact HLY.
     all: try exact HLEY.
     all: try (unfold Spec; right;
-      exists (GambitX a_pre b_pre, GambitY a_pre b_pre k_pre);
+      exists (GambitX a b, GambitY a b k);
       split; [reflexivity|exact PreH18]).
     all: intros i Hi; split; [apply HPX | apply HPY]; lia.
 Qed.
@@ -331,11 +325,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n.
   sep_apply_l_atomic
-    (CharArray.full_to_full_shape x_pre (a_pre + b_pre + 1)
-      (app (repeat_Z 49 b_pre) (app (repeat_Z 48 a_pre) (cons 0 nil)))).
+    (CharArray.full_to_full_shape x (a + b + 1)
+      (app (repeat_Z 49 b) (app (repeat_Z 48 a) (cons 0 nil)))).
   sep_apply_l_atomic
-    (CharArray.full_to_full_shape y_pre (a_pre + b_pre + 1)
-      (app (repeat_Z 49 b_pre) (app (repeat_Z 48 a_pre) (cons 0 nil)))).
+    (CharArray.full_to_full_shape y (a + b + 1)
+      (app (repeat_Z 49 b) (app (repeat_Z 48 a) (cons 0 nil)))).
   cancel.
 Qed.
 
@@ -359,11 +353,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n.
   sep_apply_l_atomic
-    (CharArray.full_to_full_shape x_pre (a_pre + b_pre + 1)
-      (app (repeat_Z 49 b_pre) (app (repeat_Z 48 a_pre) (cons 0 nil)))).
+    (CharArray.full_to_full_shape x (a + b + 1)
+      (app (repeat_Z 49 b) (app (repeat_Z 48 a) (cons 0 nil)))).
   sep_apply_l_atomic
-    (CharArray.full_to_full_shape y_pre (a_pre + b_pre + 1)
-      (app (repeat_Z 49 b_pre) (app (repeat_Z 48 a_pre) (cons 0 nil)))).
+    (CharArray.full_to_full_shape y (a + b + 1)
+      (app (repeat_Z 49 b) (app (repeat_Z 48 a) (cons 0 nil)))).
   cancel.
 Qed.
 
@@ -377,7 +371,7 @@ Qed.
 Lemma proof_of_solver_return_wit_5_split_goal_1 : solver_return_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst a_pre.
+  subst a.
   dump_pre_spatial.
   apply spec_none_of_impossible__impossible_returns.
   auto.
@@ -388,11 +382,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst n.
   sep_apply_l_atomic
-    (CharArray.full_to_full_shape x_pre (a_pre + b_pre + 1)
-      (app (repeat_Z 49 b_pre) (app (repeat_Z 48 a_pre) (cons 0 nil)))).
+    (CharArray.full_to_full_shape x (a + b + 1)
+      (app (repeat_Z 49 b) (app (repeat_Z 48 a) (cons 0 nil)))).
   sep_apply_l_atomic
-    (CharArray.full_to_full_shape y_pre (a_pre + b_pre + 1)
-      (app (repeat_Z 49 b_pre) (app (repeat_Z 48 a_pre) (cons 0 nil)))).
+    (CharArray.full_to_full_shape y (a + b + 1)
+      (app (repeat_Z 49 b) (app (repeat_Z 48 a) (cons 0 nil)))).
   cancel.
 Qed.
 
@@ -406,32 +400,29 @@ Qed.
 Lemma proof_of_solver_return_wit_6 : solver_return_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst n. subst k_pre.
-  destruct (encode_gambit_x__successful_returns a_pre b_pre) as
+  subst n. subst k.
+  destruct (encode_gambit_x__successful_returns a b) as
       [HX [HLX HPX]]; try lia.
-  assert (HLGX : Zlength (GambitX a_pre b_pre) = a_pre + b_pre).
+  assert (HLGX : Zlength (GambitX a b) = a + b).
   {
     unfold GambitX. rewrite Zlength_app.
     rewrite !Zlength_correct, !repeat_length. lia.
   }
-  assert (HG : GambitY a_pre b_pre 0 = GambitX a_pre b_pre).
+  assert (HG : GambitY a b 0 = GambitX a b).
   { unfold GambitY. reflexivity. }
   unfold repeat_Z in HX.
   unfold repeat_Z.
-  assert (HXT : EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil) =
-      repeat 49 (Z.to_nat b_pre) ++
-        (repeat 48 (Z.to_nat a_pre) ++ (0 :: nil))).
+  assert (HXT : EncodeDigits (GambitX a b) ++ (0 :: nil) =
+      repeat 49 (Z.to_nat b) ++
+        (repeat 48 (Z.to_nat a) ++ (0 :: nil))).
   { rewrite HX, app_assoc. reflexivity. }
   rewrite <- HXT.
-  Exists (EncodeDigits (GambitX a_pre b_pre))
-    (EncodeDigits (GambitX a_pre b_pre))
-    (GambitX a_pre b_pre) (GambitX a_pre b_pre)
-    (Some (pair (GambitX a_pre b_pre) (GambitX a_pre b_pre))).
+  Exists (Some (pair (GambitX a b) (GambitX a b))) (GambitX a b) (GambitX a b) (EncodeDigits (GambitX a b)) (EncodeDigits (GambitX a b)).
   split_pure_spatial.
-  - cancel (CharArray.full x_pre (a_pre + b_pre + 1)
-      (EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil))).
-    cancel (CharArray.full y_pre (a_pre + b_pre + 1)
-      (EncodeDigits (GambitX a_pre b_pre) ++ (0 :: nil))).
+  - cancel (CharArray.full x (a + b + 1)
+      (EncodeDigits (GambitX a b) ++ (0 :: nil))).
+    cancel (CharArray.full y (a + b + 1)
+      (EncodeDigits (GambitX a b) ++ (0 :: nil))).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia.
@@ -439,7 +430,7 @@ Proof.
     all: try exact HLGX.
     all: try exact HLX.
     all: try (unfold Spec; right;
-      exists (GambitX a_pre b_pre, GambitX a_pre b_pre);
+      exists (GambitX a b, GambitX a b);
       split; [reflexivity|rewrite <- HG; exact PreH8]).
     all: intros i Hi; split; apply HPX; lia.
 Qed.

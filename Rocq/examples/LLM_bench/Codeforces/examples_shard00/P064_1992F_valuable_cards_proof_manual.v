@@ -13,9 +13,9 @@ Proof.
   destruct PreH28 as [Hproduct_pos Hproduct_bound].
   assert (Hmul :
     Znth (j - 0) products_before_append 0 * v <=
-    (x_pre ÷ v) * v).
+    (x ÷ v) * v).
   { apply Z.mul_le_mono_nonneg_r; lia. }
-  pose proof (Z.mul_quot_le x_pre v ltac:(lia) ltac:(lia)) as Hquot.
+  pose proof (Z.mul_quot_le x v ltac:(lia) ltac:(lia)) as Hquot.
   dump_pre_spatial.
   lia.
 Qed.
@@ -44,9 +44,9 @@ Proof.
   destruct PreH28 as [Hproduct_pos Hproduct_bound].
   assert (Hmul :
     Znth (j - 0) products_before_append 0 * v <=
-    (x_pre ÷ v) * v).
+    (x ÷ v) * v).
   { apply Z.mul_le_mono_nonneg_r; lia. }
-  pose proof (Z.mul_quot_le x_pre v ltac:(lia) ltac:(lia)) as Hquot.
+  pose proof (Z.mul_quot_le x v ltac:(lia) ltac:(lia)) as Hquot.
   dump_pre_spatial.
   lia.
 Qed.
@@ -75,9 +75,9 @@ Proof.
   destruct PreH29 as [Hproduct_pos Hproduct_bound].
   assert (Hmul :
     Znth (j - 0) products_before_append 0 * v <=
-    (x_pre ÷ v) * v).
+    (x ÷ v) * v).
   { apply Z.mul_le_mono_nonneg_r; lia. }
-  pose proof (Z.mul_quot_le x_pre v ltac:(lia) ltac:(lia)) as Hquot.
+  pose proof (Z.mul_quot_le x v ltac:(lia) ltac:(lia)) as Hquot.
   dump_pre_spatial.
   lia.
 Qed.
@@ -106,9 +106,9 @@ Proof.
   destruct PreH29 as [Hproduct_pos Hproduct_bound].
   assert (Hmul :
     Znth (j - 0) products_before_append 0 * v <=
-    (x_pre ÷ v) * v).
+    (x ÷ v) * v).
   { apply Z.mul_le_mono_nonneg_r; lia. }
-  pose proof (Z.mul_quot_le x_pre v ltac:(lia) ltac:(lia)) as Hquot.
+  pose proof (Z.mul_quot_le x v ltac:(lia) ltac:(lia)) as Hquot.
   dump_pre_spatial.
   lia.
 Qed.
@@ -134,18 +134,17 @@ Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold repeat_Z.
-  Exists (replace_Znth 1 1 (repeat 0 (Z.to_nat (x_pre + 1))))
-    (1 :: nil).
+  Exists (1 :: nil) (replace_Znth 1 1 (repeat 0 (Z.to_nat (x + 1)))).
   split_pure_spatial.
   - sep_apply (IntArray.seg_single retval_2 0 1).
     replace (retval_2 + 0 * sizeof (INT)) with retval_2 by lia.
     replace (0 + 1) with 1 by lia.
-    cancel (IntArray.full a_pre n_pre values).
+    cancel (IntArray.full a n values).
     cancel (IntArray.seg retval_2 0 1 (1 :: nil)).
-    cancel (IntArray.undef_seg retval_2 1 (x_pre + 1)).
-    cancel (UCharArray.full retval (x_pre + 1)
-      (replace_Znth 1 1 (repeat 0 (Z.to_nat (x_pre + 1))))).
-  - pose proof (valuable_initial_states__initialization x_pre values PreH3)
+    cancel (IntArray.undef_seg retval_2 1 (x + 1)).
+    cancel (UCharArray.full retval (x + 1)
+      (replace_Znth 1 1 (repeat 0 (Z.to_nat (x + 1))))).
+  - pose proof (valuable_initial_states__initialization x values PreH3)
       as [Houter [Hforced [Haligned [Hbitmap_len Hbitmap]]]].
     split_pures; dump_pre_spatial; try assumption; try lia.
     + reflexivity.
@@ -161,16 +160,16 @@ Proof.
   pose proof (PreH7 i ltac:(lia)) as Hvalue.
   destruct Hvalue as [Hvalue_pos Hvalue_bound].
   pose proof (positive_remainder_divisor_le__initialization
-    x_pre (Znth i values 0) ltac:(lia) ltac:(lia) PreH22) as Hvalue_x.
+    x (Znth i values 0) ltac:(lia) ltac:(lia) PreH22) as Hvalue_x.
   destruct (valuable_closure_initial__initialization
-    x_pre values i segments products_2 (Znth i values 0) PreH20)
+    x values i segments products (Znth i values 0) PreH20)
     as [segment Hclosure].
-  Exists segment bitmap_2 products_2 products_2.
+  Exists segment products products bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
-    cancel (IntArray.seg products_buf 0 count products_2).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+  - cancel (IntArray.full a n values).
+    cancel (IntArray.seg products_buf 0 count products).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures; dump_pre_spatial; try assumption; try lia.
     rewrite PreH13.
     symmetry. apply sublist_self. reflexivity.
@@ -183,7 +182,7 @@ Proof.
   replace (j - 0) with j in * by lia.
   pose proof (PreH29 j ltac:(lia)) as Hjbound.
   pose proof (valuable_product_quot_bound__control_routing
-    x_pre v (Znth j products_before_append 0)
+    x v (Znth j products_before_append 0)
     ltac:(lia) ltac:(lia) PreH2) as Hproduct.
   split_pure_spatial.
   - cancel.
@@ -194,10 +193,10 @@ Lemma proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Right.
-  replace (j_2 - 0) with j_2 in * by lia.
-  pose proof (PreH29 j_2 ltac:(lia)) as Hjbound.
+  replace (j - 0) with j in * by lia.
+  pose proof (PreH29 j ltac:(lia)) as Hjbound.
   pose proof (valuable_product_quot_bound__control_routing
-    x_pre v_2 (Znth j_2 products_before_append 0)
+    x v (Znth j products_before_append 0)
     ltac:(lia) ltac:(lia) PreH2) as Hproduct.
   split_pure_spatial.
   - cancel.
@@ -209,12 +208,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (j = old) by lia.
   subst j.
-  Exists segment_2 bitmap_2 products_2 base_products_2.
+  Exists segment base_products products bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
-    cancel (IntArray.seg products_buf 0 count products_2).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+  - cancel (IntArray.full a n values).
+    cancel (IntArray.seg products_buf 0 count products).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -223,12 +222,12 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (j = old) by lia.
   subst j.
-  Exists segment_2 bitmap_2 products_2 base_products_2.
+  Exists segment base_products products bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
-    cancel (IntArray.seg products_buf 0 count products_2).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+  - cancel (IntArray.full a n values).
+    cancel (IntArray.seg products_buf 0 count products).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -236,75 +235,72 @@ Lemma proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hp : Znth j products_before_append 0 * v = x_pre) by exact PreH1.
-  assert (Hzero : Znth (Znth j products_before_append 0 * v) bitmap_2 0 = 0)
+  assert (Hp : Znth j products_before_append 0 * v = x) by exact PreH1.
+  assert (Hzero : Znth (Znth j products_before_append 0 * v) bitmap 0 = 0)
     by exact PreH2.
   assert (Hbase : sublist 0 old (products_before_append ++
-      (Znth j products_before_append 0 * v) :: nil) = base_products_2).
+      (Znth j products_before_append 0 * v) :: nil) = base_products).
   { rewrite sublist_split_app_l by lia. symmetry. exact PreH40. }
   assert (Hfresh : ~ In (Znth j products_before_append 0 * v)
       products_before_append).
   {
     intro Hin.
-    assert (Hpbound : 0 <= Znth j products_before_append 0 * v <= x_pre)
+    assert (Hpbound : 0 <= Znth j products_before_append 0 * v <= x)
       by (rewrite Hp; lia).
     specialize (PreH54 (Znth j products_before_append 0 * v) Hpbound).
     destruct (in_dec Z.eq_dec (Znth j products_before_append 0 * v)
       products_before_append); [rewrite PreH54 in Hzero; discriminate | contradiction].
   }
-  assert (Hdiv : exists k, x_pre =
+  assert (Hdiv : exists k, x =
       (Znth j products_before_append 0 * v) * k) by (exists 1; nia).
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) (products_before_append ++
         (Znth j products_before_append 0 * v) :: nil) 1).
   {
-    assert (Hbase_z : Znth j base_products_2 0 =
+    assert (Hbase_z : Znth j base_products 0 =
         Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
     pose proof (valuable_closure_append_fresh__append_cycle
-      x_pre segment_2 v base_products_2 j products_before_append reaches
+      x segment v base_products j products_before_append reaches
       (Znth j products_before_append 0 * v)) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(rewrite Hbase_z; reflexivity)
       ltac:(rewrite Hp; lia) Hdiv Hfresh PreH53).
-    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x_pre);
+    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x);
       [exact Hstep | lia].
   }
-  assert (Hbitmap : ValuableBitmap x_pre
+  assert (Hbitmap : ValuableBitmap x
       (products_before_append ++ (Znth j products_before_append 0 * v) :: nil)
-      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap_2)).
+      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap)).
   { eapply valuable_bitmap_fresh__append_cycle; eauto; lia. }
-  assert (Hcount_lt : count < x_pre).
+  assert (Hcount_lt : count < x).
   {
-    assert (Hxnot : ~ In x_pre products_before_append)
+    assert (Hxnot : ~ In x products_before_append)
       by (rewrite <- Hp; exact Hfresh).
     pose proof PreH53 as Hstate.
     unfold ValuableClosureState in Hstate.
     destruct Hstate as [Hreachable [Hnodup [Hmembers Hreaches]]].
     destruct Hreachable as [Hbase_nodup Hbase_members].
-    assert (Hrange : forall p, In p products_before_append -> 1 <= p < x_pre).
+    assert (Hrange : forall p, In p products_before_append -> 1 <= p < x).
     {
       intros p Hin.
-      assert (Hpne : p <> x_pre) by (intro Heq; subst p; contradiction).
+      assert (Hpne : p <> x) by (intro Heq; subst p; contradiction).
       apply Hmembers in Hin.
       destruct Hin as [Hinbase | [q [Hinq [Heq [Hbounds Hdivides]]]]].
       - apply Hbase_members in Hinbase. lia.
       - lia.
     }
     pose proof (valuable_nodup_positive_bounded_length__append_cycle
-      x_pre products_before_append ltac:(lia) Hnodup Hrange) as Hlen.
+      x products_before_append ltac:(lia) Hnodup Hrange) as Hlen.
     lia.
   }
-  Exists segment_2
-    (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap_2)
-    (products_before_append ++ (Znth j products_before_append 0 * v) :: nil)
-    base_products_2.
+  Exists segment base_products (products_before_append ++ (Znth j products_before_append 0 * v) :: nil) (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 (count + 1)
       (products_before_append ++ (Znth j products_before_append 0 * v) :: nil)).
-    cancel (IntArray.undef_seg products_buf (count + 1) (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1)
-      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap_2)).
+    cancel (IntArray.undef_seg products_buf (count + 1) (x + 1)).
+    cancel (UCharArray.full used (x + 1)
+      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap)).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -328,75 +324,72 @@ Lemma proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hp : Znth j products_before_append 0 * v = x_pre) by exact PreH1.
-  assert (Hzero : Znth (Znth j products_before_append 0 * v) bitmap_2 0 = 0)
+  assert (Hp : Znth j products_before_append 0 * v = x) by exact PreH1.
+  assert (Hzero : Znth (Znth j products_before_append 0 * v) bitmap 0 = 0)
     by exact PreH2.
   assert (Hbase : sublist 0 old (products_before_append ++
-      (Znth j products_before_append 0 * v) :: nil) = base_products_2).
+      (Znth j products_before_append 0 * v) :: nil) = base_products).
   { rewrite sublist_split_app_l by lia. symmetry. exact PreH40. }
   assert (Hfresh : ~ In (Znth j products_before_append 0 * v)
       products_before_append).
   {
     intro Hin.
-    assert (Hpbound : 0 <= Znth j products_before_append 0 * v <= x_pre)
+    assert (Hpbound : 0 <= Znth j products_before_append 0 * v <= x)
       by (rewrite Hp; lia).
     specialize (PreH54 (Znth j products_before_append 0 * v) Hpbound).
     destruct (in_dec Z.eq_dec (Znth j products_before_append 0 * v)
       products_before_append); [rewrite PreH54 in Hzero; discriminate | contradiction].
   }
-  assert (Hdiv : exists k, x_pre =
+  assert (Hdiv : exists k, x =
       (Znth j products_before_append 0 * v) * k) by (exists 1; nia).
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) (products_before_append ++
         (Znth j products_before_append 0 * v) :: nil) 1).
   {
-    assert (Hbase_z : Znth j base_products_2 0 =
+    assert (Hbase_z : Znth j base_products 0 =
         Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
     pose proof (valuable_closure_append_fresh__append_cycle
-      x_pre segment_2 v base_products_2 j products_before_append reaches
+      x segment v base_products j products_before_append reaches
       (Znth j products_before_append 0 * v)) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(rewrite Hbase_z; reflexivity)
       ltac:(rewrite Hp; lia) Hdiv Hfresh PreH53).
-    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x_pre);
+    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x);
       [exact Hstep | lia].
   }
-  assert (Hbitmap : ValuableBitmap x_pre
+  assert (Hbitmap : ValuableBitmap x
       (products_before_append ++ (Znth j products_before_append 0 * v) :: nil)
-      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap_2)).
+      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap)).
   { eapply valuable_bitmap_fresh__append_cycle; eauto; lia. }
-  assert (Hcount_lt : count < x_pre).
+  assert (Hcount_lt : count < x).
   {
-    assert (Hxnot : ~ In x_pre products_before_append)
+    assert (Hxnot : ~ In x products_before_append)
       by (rewrite <- Hp; exact Hfresh).
     pose proof PreH53 as Hstate.
     unfold ValuableClosureState in Hstate.
     destruct Hstate as [Hreachable [Hnodup [Hmembers Hreaches]]].
     destruct Hreachable as [Hbase_nodup Hbase_members].
-    assert (Hrange : forall p, In p products_before_append -> 1 <= p < x_pre).
+    assert (Hrange : forall p, In p products_before_append -> 1 <= p < x).
     {
       intros p Hin.
-      assert (Hpne : p <> x_pre) by (intro Heq; subst p; contradiction).
+      assert (Hpne : p <> x) by (intro Heq; subst p; contradiction).
       apply Hmembers in Hin.
       destruct Hin as [Hinbase | [q [Hinq [Heq [Hbounds Hdivides]]]]].
       - apply Hbase_members in Hinbase. lia.
       - lia.
     }
     pose proof (valuable_nodup_positive_bounded_length__append_cycle
-      x_pre products_before_append ltac:(lia) Hnodup Hrange) as Hlen.
+      x products_before_append ltac:(lia) Hnodup Hrange) as Hlen.
     lia.
   }
-  Exists segment_2
-    (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap_2)
-    (products_before_append ++ (Znth j products_before_append 0 * v) :: nil)
-    base_products_2.
+  Exists segment base_products (products_before_append ++ (Znth j products_before_append 0 * v) :: nil) (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 (count + 1)
       (products_before_append ++ (Znth j products_before_append 0 * v) :: nil)).
-    cancel (IntArray.undef_seg products_buf (count + 1) (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1)
-      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap_2)).
+    cancel (IntArray.undef_seg products_buf (count + 1) (x + 1)).
+    cancel (UCharArray.full used (x + 1)
+      (replace_Znth (Znth j products_before_append 0 * v) 1 bitmap)).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -420,7 +413,7 @@ Lemma proof_of_solver_entail_wit_6_3 : solver_entail_wit_6_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hp : Znth j products_before_append 0 * v = x_pre) by exact PreH1.
+  assert (Hp : Znth j products_before_append 0 * v = x) by exact PreH1.
   assert (Hin : In (Znth j products_before_append 0 * v)
       products_before_append).
   {
@@ -430,26 +423,26 @@ Proof.
     - exact Hin.
     - rewrite PreH54 in PreH2. contradiction.
   }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append 1).
   {
-    assert (Hbase_z : Znth j base_products_2 0 =
+    assert (Hbase_z : Znth j base_products 0 =
         Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
     pose proof (valuable_closure_duplicate__append_cycle
-      x_pre segment_2 v base_products_2 j products_before_append reaches
+      x segment v base_products j products_before_append reaches
       (Znth j products_before_append 0 * v)) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(rewrite Hbase_z; reflexivity)
       Hin PreH53).
-    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x_pre);
+    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x);
       [exact Hstep | lia].
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -461,7 +454,7 @@ Lemma proof_of_solver_entail_wit_6_4 : solver_entail_wit_6_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hp : Znth j products_before_append 0 * v = x_pre) by exact PreH1.
+  assert (Hp : Znth j products_before_append 0 * v = x) by exact PreH1.
   assert (Hin : In (Znth j products_before_append 0 * v)
       products_before_append).
   {
@@ -471,26 +464,26 @@ Proof.
     - exact Hin.
     - rewrite PreH54 in PreH2. contradiction.
   }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append 1).
   {
-    assert (Hbase_z : Znth j base_products_2 0 =
+    assert (Hbase_z : Znth j base_products 0 =
         Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
     pose proof (valuable_closure_duplicate__append_cycle
-      x_pre segment_2 v base_products_2 j products_before_append reaches
+      x segment v base_products j products_before_append reaches
       (Znth j products_before_append 0 * v)) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(rewrite Hbase_z; reflexivity)
       Hin PreH53).
-    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x_pre);
+    destruct (Z.eq_dec (Znth j products_before_append 0 * v) x);
       [exact Hstep | lia].
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -504,7 +497,7 @@ Proof.
   replace (j - 0) with j in * by lia.
   set (p := Znth j products_before_append 0 * v) in *.
   assert (Hbase : sublist 0 old (products_before_append ++ p :: nil) =
-      base_products_2).
+      base_products).
   { rewrite sublist_split_app_l by lia. symmetry. exact PreH40. }
   assert (Hfresh : ~ In p products_before_append).
   {
@@ -513,47 +506,46 @@ Proof.
     - rewrite PreH54 in PreH2. discriminate.
     - contradiction.
   }
-  assert (Hdiv : exists k, x_pre = p * k).
-  { exists (Z.quot x_pre p). pose proof (Z.quot_rem x_pre p ltac:(lia)); nia. }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hdiv : exists k, x = p * k).
+  { exists (Z.quot x p). pose proof (Z.quot_rem x p ltac:(lia)); nia. }
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) (products_before_append ++ p :: nil) reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
-    pose proof (valuable_closure_append_fresh__append_cycle x_pre segment_2 v
-      base_products_2 j products_before_append reaches p) as Hstep.
+    pose proof (valuable_closure_append_fresh__append_cycle x segment v
+      base_products j products_before_append reaches p) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(unfold p; rewrite Hbase_z; reflexivity)
       ltac:(lia) Hdiv Hfresh PreH53).
-    destruct (Z.eq_dec p x_pre); [contradiction | exact Hstep].
+    destruct (Z.eq_dec p x); [contradiction | exact Hstep].
   }
-  assert (Hbitmap : ValuableBitmap x_pre (products_before_append ++ p :: nil)
-      (replace_Znth p 1 bitmap_2)).
+  assert (Hbitmap : ValuableBitmap x (products_before_append ++ p :: nil)
+      (replace_Znth p 1 bitmap)).
   { eapply valuable_bitmap_fresh__append_cycle; eauto; lia. }
-  assert (Hcount_bound : count + 1 <= x_pre).
+  assert (Hcount_bound : count + 1 <= x).
   {
     pose proof Hclosure as Hstate. unfold ValuableClosureState in Hstate.
     destruct Hstate as [Hreachable [Hnodup [Hmembers Hreaches]]].
     destruct Hreachable as [Hbase_nodup Hbase_members].
     assert (Hrange : forall z, In z (products_before_append ++ p :: nil) ->
-        1 <= z <= x_pre).
+        1 <= z <= x).
     {
       intros z Hin. apply Hmembers in Hin.
       destruct Hin as [Hinbase | [q [Hinq [Heq [Hbounds Hdivides]]]]].
       - apply Hbase_members in Hinbase. lia.
       - lia.
     }
-    pose proof (valuable_nodup_bounded_length__append_cycle x_pre
+    pose proof (valuable_nodup_bounded_length__append_cycle x
       (products_before_append ++ p :: nil) ltac:(lia) Hnodup Hrange) as Hlen.
     rewrite Zlength_app_cons in Hlen. lia.
   }
-  Exists segment_2 (replace_Znth p 1 bitmap_2)
-    (products_before_append ++ p :: nil) base_products_2.
+  Exists segment base_products (products_before_append ++ p :: nil) (replace_Znth p 1 bitmap).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 (count + 1)
       (products_before_append ++ p :: nil)).
-    cancel (IntArray.undef_seg products_buf (count + 1) (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) (replace_Znth p 1 bitmap_2)).
+    cancel (IntArray.undef_seg products_buf (count + 1) (x + 1)).
+    cancel (UCharArray.full used (x + 1) (replace_Znth p 1 bitmap)).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -578,7 +570,7 @@ Proof.
   replace (j - 0) with j in * by lia.
   set (p := Znth j products_before_append 0 * v) in *.
   assert (Hbase : sublist 0 old (products_before_append ++ p :: nil) =
-      base_products_2).
+      base_products).
   { rewrite sublist_split_app_l by lia. symmetry. exact PreH40. }
   assert (Hfresh : ~ In p products_before_append).
   {
@@ -587,47 +579,46 @@ Proof.
     - rewrite PreH54 in PreH2. discriminate.
     - contradiction.
   }
-  assert (Hdiv : exists k, x_pre = p * k).
-  { exists (Z.quot x_pre p). pose proof (Z.quot_rem x_pre p ltac:(lia)); nia. }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hdiv : exists k, x = p * k).
+  { exists (Z.quot x p). pose proof (Z.quot_rem x p ltac:(lia)); nia. }
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) (products_before_append ++ p :: nil) reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
-    pose proof (valuable_closure_append_fresh__append_cycle x_pre segment_2 v
-      base_products_2 j products_before_append reaches p) as Hstep.
+    pose proof (valuable_closure_append_fresh__append_cycle x segment v
+      base_products j products_before_append reaches p) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(unfold p; rewrite Hbase_z; reflexivity)
       ltac:(lia) Hdiv Hfresh PreH53).
-    destruct (Z.eq_dec p x_pre); [contradiction | exact Hstep].
+    destruct (Z.eq_dec p x); [contradiction | exact Hstep].
   }
-  assert (Hbitmap : ValuableBitmap x_pre (products_before_append ++ p :: nil)
-      (replace_Znth p 1 bitmap_2)).
+  assert (Hbitmap : ValuableBitmap x (products_before_append ++ p :: nil)
+      (replace_Znth p 1 bitmap)).
   { eapply valuable_bitmap_fresh__append_cycle; eauto; lia. }
-  assert (Hcount_bound : count + 1 <= x_pre).
+  assert (Hcount_bound : count + 1 <= x).
   {
     pose proof Hclosure as Hstate. unfold ValuableClosureState in Hstate.
     destruct Hstate as [Hreachable [Hnodup [Hmembers Hreaches]]].
     destruct Hreachable as [Hbase_nodup Hbase_members].
     assert (Hrange : forall z, In z (products_before_append ++ p :: nil) ->
-        1 <= z <= x_pre).
+        1 <= z <= x).
     {
       intros z Hin. apply Hmembers in Hin.
       destruct Hin as [Hinbase | [q [Hinq [Heq [Hbounds Hdivides]]]]].
       - apply Hbase_members in Hinbase. lia.
       - lia.
     }
-    pose proof (valuable_nodup_bounded_length__append_cycle x_pre
+    pose proof (valuable_nodup_bounded_length__append_cycle x
       (products_before_append ++ p :: nil) ltac:(lia) Hnodup Hrange) as Hlen.
     rewrite Zlength_app_cons in Hlen. lia.
   }
-  Exists segment_2 (replace_Znth p 1 bitmap_2)
-    (products_before_append ++ p :: nil) base_products_2.
+  Exists segment base_products (products_before_append ++ p :: nil) (replace_Znth p 1 bitmap).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 (count + 1)
       (products_before_append ++ p :: nil)).
-    cancel (IntArray.undef_seg products_buf (count + 1) (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) (replace_Znth p 1 bitmap_2)).
+    cancel (IntArray.undef_seg products_buf (count + 1) (x + 1)).
+    cancel (UCharArray.full used (x + 1) (replace_Znth p 1 bitmap)).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -658,23 +649,23 @@ Proof.
     - exact Hin.
     - rewrite PreH54 in PreH2. contradiction.
   }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
-    pose proof (valuable_closure_duplicate__append_cycle x_pre segment_2 v
-      base_products_2 j products_before_append reaches p) as Hstep.
+    pose proof (valuable_closure_duplicate__append_cycle x segment v
+      base_products j products_before_append reaches p) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(unfold p; rewrite Hbase_z; reflexivity)
       Hin PreH53).
-    destruct (Z.eq_dec p x_pre); [contradiction | exact Hstep].
+    destruct (Z.eq_dec p x); [contradiction | exact Hstep].
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -694,23 +685,23 @@ Proof.
     - exact Hin.
     - rewrite PreH54 in PreH2. contradiction.
   }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH40, Znth_sublist0 by lia. reflexivity. }
-    pose proof (valuable_closure_duplicate__append_cycle x_pre segment_2 v
-      base_products_2 j products_before_append reaches p) as Hstep.
+    pose proof (valuable_closure_duplicate__append_cycle x segment v
+      base_products j products_before_append reaches p) as Hstep.
     specialize (Hstep ltac:(lia) ltac:(unfold p; rewrite Hbase_z; reflexivity)
       Hin PreH53).
-    destruct (Z.eq_dec p x_pre); [contradiction | exact Hstep].
+    destruct (Z.eq_dec p x); [contradiction | exact Hstep].
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -722,7 +713,7 @@ Lemma proof_of_solver_entail_wit_6_9 : solver_entail_wit_6_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hlarge : x_pre < Znth j products_before_append 0 * v).
+  assert (Hlarge : x < Znth j products_before_append 0 * v).
   {
     eapply quotient_and_remainder_product_bounds__append_cycle.
     - lia.
@@ -730,22 +721,22 @@ Proof.
     - exact PreH15.
     - lia.
   }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH19, Znth_sublist0 by lia. reflexivity. }
     eapply valuable_closure_skip__append_cycle.
     - lia.
     - exact PreH32.
     - left. rewrite Hbase_z. exact Hlarge.
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -757,7 +748,7 @@ Lemma proof_of_solver_entail_wit_6_10 : solver_entail_wit_6_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hlarge : x_pre < Znth j products_before_append 0 * v).
+  assert (Hlarge : x < Znth j products_before_append 0 * v).
   {
     eapply quotient_and_remainder_product_bounds__append_cycle.
     - lia.
@@ -765,22 +756,22 @@ Proof.
     - exact PreH15.
     - lia.
   }
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH19, Znth_sublist0 by lia. reflexivity. }
     eapply valuable_closure_skip__append_cycle.
     - lia.
     - exact PreH32.
     - left. rewrite Hbase_z. exact Hlarge.
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -792,22 +783,22 @@ Lemma proof_of_solver_entail_wit_6_11 : solver_entail_wit_6_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH20, Znth_sublist0 by lia. reflexivity. }
     eapply valuable_closure_skip__append_cycle.
     - lia.
     - exact PreH33.
     - right. rewrite Hbase_z. exact PreH1.
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -819,22 +810,22 @@ Lemma proof_of_solver_entail_wit_6_12 : solver_entail_wit_6_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (j - 0) with j in * by lia.
-  assert (Hclosure : ValuableClosureState x_pre segment_2 v base_products_2
+  assert (Hclosure : ValuableClosureState x segment v base_products
       (j + 1) products_before_append reaches).
   {
-    assert (Hbase_z : Znth j base_products_2 0 = Znth j products_before_append 0).
+    assert (Hbase_z : Znth j base_products 0 = Znth j products_before_append 0).
     { rewrite PreH20, Znth_sublist0 by lia. reflexivity. }
     eapply valuable_closure_skip__append_cycle.
     - lia.
     - exact PreH33.
     - right. rewrite Hbase_z. exact PreH1.
   }
-  Exists segment_2 bitmap_2 products_before_append base_products_2.
+  Exists segment base_products products_before_append bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
+  - cancel (IntArray.full a n values).
     cancel (IntArray.seg products_buf 0 count products_before_append).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -846,19 +837,19 @@ Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst reaches.
-  assert (Hclearing : ValuableClearingState x_pre products_2 0 bitmap_2).
+  assert (Hclearing : ValuableClearingState x products 0 bitmap).
   {
     unfold ValuableClearingState.
     rewrite sublist_self by reflexivity.
     exact PreH29.
   }
   replace (segments + 1 - 1) with segments by lia.
-  Exists segment_2 bitmap_2 products_2 base_products_2.
+  Exists segment base_products products bitmap.
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
-    cancel (IntArray.seg products_buf 0 count products_2).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1) bitmap_2).
+  - cancel (IntArray.full a n values).
+    cancel (IntArray.seg products_buf 0 count products).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1) bitmap).
   - repeat split_pures.
     all: dump_pre_spatial.
     all: try assumption; try reflexivity; try lia.
@@ -867,10 +858,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hnodup : NoDup products_2).
+  assert (Hnodup : NoDup products).
   { unfold ValuableClosureState in PreH30. tauto. }
-  assert (Hstep : ValuableClearingState x_pre products_2 (j + 1)
-      (replace_Znth (Znth j products_2 0) 0 bitmap_2)).
+  assert (Hstep : ValuableClearingState x products (j + 1)
+      (replace_Znth (Znth j products 0) 0 bitmap)).
   {
     eapply valuable_clearing_step__clearing_reset.
     - lia.
@@ -880,15 +871,13 @@ Proof.
     - exact PreH31.
   }
   replace (j - 0) with j by lia.
-  Exists segment_2
-    (replace_Znth (Znth j products_2 0) 0 bitmap_2)
-    products_2 base_products_2.
+  Exists segment base_products products (replace_Znth (Znth j products 0) 0 bitmap).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
-    cancel (IntArray.seg products_buf 0 count products_2).
-    cancel (IntArray.undef_seg products_buf count (x_pre + 1)).
-    cancel (UCharArray.full used (x_pre + 1)
-      (replace_Znth (Znth j products_2 0) 0 bitmap_2)).
+  - cancel (IntArray.full a n values).
+    cancel (IntArray.seg products_buf 0 count products).
+    cancel (IntArray.undef_seg products_buf count (x + 1)).
+    cancel (UCharArray.full used (x + 1)
+      (replace_Znth (Znth j products 0) 0 bitmap)).
   - repeat split_pures.
     all: dump_pre_spatial.
     all: try assumption; try reflexivity; try lia;
@@ -899,11 +888,11 @@ Lemma proof_of_solver_entail_wit_11 : solver_entail_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hreset :
-      Zlength (replace_Znth 1 1 bitmap_2) = x_pre + 1 /\
-      ValuableBitmap x_pre (1 :: nil) (replace_Znth 1 1 bitmap_2)).
+      Zlength (replace_Znth 1 1 bitmap) = x + 1 /\
+      ValuableBitmap x (1 :: nil) (replace_Znth 1 1 bitmap)).
   {
     apply (valuable_clearing_reset__clearing_reset
-      x_pre products bitmap_2 j).
+      x products bitmap j).
     - lia.
     - exact PreH25.
     - lia.
@@ -920,11 +909,11 @@ Proof.
     rewrite Znth_replace_Znth_Same by lia.
     reflexivity.
   }
-  Exists (replace_Znth 1 1 bitmap_2) segment_2 products base_products_2.
+  Exists segment base_products products (replace_Znth 1 1 bitmap).
   split_pure_spatial.
-  - cancel (IntArray.full a_pre n_pre values).
-    cancel (UCharArray.full used (x_pre + 1)
-      (replace_Znth 1 1 bitmap_2)).
+  - cancel (IntArray.full a n values).
+    cancel (UCharArray.full used (x + 1)
+      (replace_Znth 1 1 bitmap)).
     sep_apply_l_atomic
       (IntArray.full_split_to_seg products_buf 1 count
         (replace_Znth 0 1 products)).
@@ -935,10 +924,10 @@ Proof.
           (sublist 1 count (replace_Znth 0 1 products))).
       sep_apply_l_atomic
         (IntArray.undef_seg_merge_to_undef_seg
-          products_buf 1 count (x_pre + 1)).
+          products_buf 1 count (x + 1)).
       * dump_pre_spatial. lia.
       * cancel (IntArray.seg products_buf 0 1 (1 :: nil)).
-        cancel (IntArray.undef_seg products_buf 1 (x_pre + 1)).
+        cancel (IntArray.undef_seg products_buf 1 (x + 1)).
   - repeat split_pures.
     all: dump_pre_spatial.
     all: try assumption; try reflexivity; try lia.
@@ -963,11 +952,11 @@ Proof.
   destruct (Z.eq_dec p v) as [Heq | Hneq].
   - subst p.
     rewrite Znth_replace_Znth_Same by (rewrite PreH41; lia).
-    destruct (in_dec Z.eq_dec v (1 :: v :: nil)); [reflexivity|].
-    exfalso. apply n. simpl. tauto.
-  - assert (Hvbound : 0 <= v < Zlength bitmap_2) by
+    destruct (in_dec Z.eq_dec v (1 :: v :: nil)) as [Hin | Hnotin]; [reflexivity|].
+    exfalso. apply Hnotin. simpl. tauto.
+  - assert (Hvbound : 0 <= v < Zlength bitmap) by
       (rewrite PreH41; lia).
-    assert (Hpbound : 0 <= p < Zlength bitmap_2) by
+    assert (Hpbound : 0 <= p < Zlength bitmap) by
       (rewrite PreH41; lia).
     rewrite Znth_replace_Znth_Diff by auto.
     specialize (PreH42 p Hp).
@@ -987,7 +976,7 @@ Lemma proof_of_solver_entail_wit_14_1_split_goal_2 : solver_entail_wit_14_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hi : 0 <= i < Zlength values) by lia.
-  assert (Hvnotx : v <> x_pre).
+  assert (Hvnotx : v <> x).
   {
     rewrite PreH25.
     apply pre_value_not_x__outer_transition with (i := i); assumption.
@@ -996,12 +985,12 @@ Proof.
   {
     intro Heq. subst v.
     pose proof (valuable_bitmap_zero_not_member__outer_transition
-      x_pre (1 :: nil) bitmap_2 1 PreH42) as Hnotin.
+      x (1 :: nil) bitmap 1 PreH42) as Hnotin.
     specialize (Hnotin ltac:(lia)).
     apply Hnotin. rewrite <- Heq. exact PreH1.
     simpl. auto.
   }
-  assert (Hdiv : exists k, x_pre = v * k).
+  assert (Hdiv : exists k, x = v * k).
   { apply rem_zero_divides__outer_transition. exact PreH28. }
   assert (Hsingle : sublist i (i + 1) values = v :: nil).
   {
@@ -1009,12 +998,12 @@ Proof.
     rewrite <- PreH25. reflexivity.
   }
   pose proof (reachable_singleton_products__outer_transition
-    x_pre v PreH17 ltac:(lia) Hdiv) as Htables.
+    x v PreH17 ltac:(lia) Hdiv) as Htables.
   destruct Htables as [Hfresh _]. specialize (Hfresh Hvnotone).
-  assert (Hnewreach : ReachableDivisorProducts x_pre
+  assert (Hnewreach : ReachableDivisorProducts x
     (sublist i (i + 1) values) (1 :: v :: nil)).
   { rewrite Hsingle. exact Hfresh. }
-  assert (Hnewbad : BadCardSegment x_pre (sublist i (i + 1) values)).
+  assert (Hnewbad : BadCardSegment x (sublist i (i + 1) values)).
   {
     eapply reachable_table_absent_bad__outer_transition.
     - lia.
@@ -1022,13 +1011,13 @@ Proof.
     - simpl. intros [Heq | [Heq | []]]; lia.
   }
   assert (Htrigger : forall starts,
-    ValuablePrefixCuts x_pre values i (segments - 1) starts ->
-    ReachableDivisorProducts x_pre
+    ValuablePrefixCuts x values i (segments - 1) starts ->
+    ReachableDivisorProducts x
       (sublist (Znth (Zlength starts - 1) starts 0) i values)
       base_products ->
     ProductReachable
       (sublist (Znth (Zlength starts - 1) starts 0) (i + 1) values)
-      x_pre).
+      x).
   {
     intros starts Hcuts Hreach.
     pose proof Hcuts as Hcuts0.
@@ -1038,7 +1027,7 @@ Proof.
     pose proof PreH40 as Hclosure.
     rewrite PreH31 in Hclosure.
     pose proof (closure_to_reachable_snoc__outer_transition
-      x_pre
+      x
       (sublist (Znth (Zlength starts - 1) starts 0) i values)
       segment v base_products old_products 1
       PreH17 PreH26 Hclosure Hreach Hbadlive) as Hextended.
@@ -1059,8 +1048,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply valuable_aligned_history_to_forced.
   exact (proof_of_solver_entail_wit_14_1_split_goal_2
-    values n_pre x_pre segment base_products old_products bitmap_2 i
-    v segments old count reaches
+    values n x segment base_products old_products bitmap i v segments old count reaches
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
     PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
@@ -1073,8 +1061,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply valuable_aligned_history_to_outer.
   exact (proof_of_solver_entail_wit_14_1_split_goal_2
-    values n_pre x_pre segment base_products old_products bitmap_2 i
-    v segments old count reaches
+    values n x segment base_products old_products bitmap i v segments old count reaches
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
     PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
@@ -1085,7 +1072,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_1_split_goal_5 : solver_entail_wit_14_1_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (k_2 = 0 \/ k_2 = 1) as [-> | ->] by lia.
+  assert (k = 0 \/ k = 1) as [-> | ->] by lia.
   - rewrite Znth0_cons. lia.
   - rewrite Znth_cons by lia.
     replace (1 - 1) with 0 by lia.
@@ -1105,11 +1092,19 @@ Proof.
   all: reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_1_split_goal_8 : solver_entail_wit_14_1_split_goal_8.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH21. assumption.
-Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1.
 Proof.
@@ -1121,7 +1116,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_5.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_6.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_7.
-  - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_8.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_1 : solver_entail_wit_14_2_split_goal_1.
@@ -1131,10 +1125,10 @@ Proof.
   assert (Hvone : v = 1).
   {
     pose proof (valuable_bitmap_nonzero_member__outer_transition
-      x_pre (1 :: nil) bitmap_2 v PreH42 ltac:(lia) PreH1) as Hin.
+      x (1 :: nil) bitmap v PreH42 ltac:(lia) PreH1) as Hin.
     simpl in Hin. destruct Hin as [Heq | []]. symmetry. exact Heq.
   }
-  assert (Hdiv : exists k, x_pre = v * k).
+  assert (Hdiv : exists k, x = v * k).
   { apply rem_zero_divides__outer_transition. exact PreH28. }
   assert (Hsingle : sublist i (i + 1) values = v :: nil).
   {
@@ -1142,12 +1136,12 @@ Proof.
     rewrite <- PreH25. reflexivity.
   }
   pose proof (reachable_singleton_products__outer_transition
-    x_pre v PreH17 ltac:(lia) Hdiv) as Htables.
+    x v PreH17 ltac:(lia) Hdiv) as Htables.
   destruct Htables as [_ Hduplicate]. specialize (Hduplicate Hvone).
-  assert (Hnewreach : ReachableDivisorProducts x_pre
+  assert (Hnewreach : ReachableDivisorProducts x
     (sublist i (i + 1) values) (1 :: nil)).
   { rewrite Hsingle. exact Hduplicate. }
-  assert (Hnewbad : BadCardSegment x_pre (sublist i (i + 1) values)).
+  assert (Hnewbad : BadCardSegment x (sublist i (i + 1) values)).
   {
     eapply reachable_table_absent_bad__outer_transition.
     - lia.
@@ -1155,13 +1149,13 @@ Proof.
     - simpl. intros [Heq | []]. lia.
   }
   assert (Htrigger : forall starts,
-    ValuablePrefixCuts x_pre values i (segments - 1) starts ->
-    ReachableDivisorProducts x_pre
+    ValuablePrefixCuts x values i (segments - 1) starts ->
+    ReachableDivisorProducts x
       (sublist (Znth (Zlength starts - 1) starts 0) i values)
       base_products ->
     ProductReachable
       (sublist (Znth (Zlength starts - 1) starts 0) (i + 1) values)
-      x_pre).
+      x).
   {
     intros starts Hcuts Hreach.
     pose proof Hcuts as Hcuts0.
@@ -1171,7 +1165,7 @@ Proof.
     pose proof PreH40 as Hclosure.
     rewrite PreH31 in Hclosure.
     pose proof (closure_to_reachable_snoc__outer_transition
-      x_pre
+      x
       (sublist (Znth (Zlength starts - 1) starts 0) i values)
       segment v base_products old_products 1
       PreH17 PreH26 Hclosure Hreach Hbadlive) as Hextended.
@@ -1192,8 +1186,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply valuable_aligned_history_to_forced.
   exact (proof_of_solver_entail_wit_14_2_split_goal_1
-    values n_pre x_pre segment base_products old_products bitmap_2 i
-    v segments old count reaches
+    values n x segment base_products old_products bitmap i v segments old count reaches
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
     PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
@@ -1206,8 +1199,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply valuable_aligned_history_to_outer.
   exact (proof_of_solver_entail_wit_14_2_split_goal_1
-    values n_pre x_pre segment base_products old_products bitmap_2 i
-    v segments old count reaches
+    values n x segment base_products old_products bitmap i v segments old count reaches
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
     PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
@@ -1218,7 +1210,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_14_2_split_goal_4 : solver_entail_wit_14_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (k_2 = 0) by lia. subst k_2. rewrite Znth0_cons. lia.
+  assert (k = 0) by lia. subst k. rewrite Znth0_cons. lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_5 : solver_entail_wit_14_2_split_goal_5.
@@ -1227,11 +1219,15 @@ Proof.
   all: reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_2_split_goal_6 : solver_entail_wit_14_2_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH21. assumption.
-Qed.
+
+
+
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2.
 Proof.
@@ -1241,7 +1237,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_4.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_5.
-  - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_6.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_3_split_goal_1 : solver_entail_wit_14_3_split_goal_1.
@@ -1259,9 +1254,9 @@ Proof.
     pose proof PreH28 as Hclosure.
     rewrite PreH16 in Hclosure.
     pose proof (closure_to_reachable_snoc__outer_transition
-      x_pre
+      x
       (sublist (Znth (Zlength starts - 1) starts 0) i values)
-      segment v base_products products_2 reaches
+      segment v base_products products reaches
       PreH2 PreH11 Hclosure Hreach Hbadlive) as Hextended.
     destruct Hextended as [Hreach' [Hbad' _]].
     specialize (Hbad' PreH22).
@@ -1275,8 +1270,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply valuable_aligned_history_to_forced.
   exact (proof_of_solver_entail_wit_14_3_split_goal_1
-    values n_pre x_pre segment base_products products_2 bitmap_2 i v
-    segments old count reaches
+    values n x segment base_products products bitmap i v segments old count reaches
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
     PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
@@ -1288,25 +1282,20 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply valuable_aligned_history_to_outer.
   exact (proof_of_solver_entail_wit_14_3_split_goal_1
-    values n_pre x_pre segment base_products products_2 bitmap_2 i v
-    segments old count reaches
+    values n x segment base_products products bitmap i v segments old count reaches
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
     PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
     PreH29 PreH30).
 Qed.
 
-Lemma proof_of_solver_entail_wit_14_3_split_goal_4 : solver_entail_wit_14_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH24. assumption.
-Qed.
 
-Lemma proof_of_solver_entail_wit_14_3_split_goal_5 : solver_entail_wit_14_3_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH6. assumption.
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3.
 Proof.
@@ -1314,8 +1303,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_14_3_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_4_split_goal_1 : solver_entail_wit_14_4_split_goal_1.
@@ -1331,7 +1318,7 @@ Proof.
     unfold ValuablePrefixCuts in Hcuts0.
     destruct Hcuts0 as
       (_ & _ & _ & _ & Hlast & _ & _ & Hbadlive & _).
-    assert (Habsent : ~ In x_pre products_2).
+    assert (Habsent : ~ In x products).
     {
       intro Hin.
       pose proof Hreach as Hreach0.
@@ -1340,16 +1327,16 @@ Proof.
       destruct Hin as [_ [_ [ids Hids]]].
       exact (Hbadlive ids Hids).
     }
-    assert (Hreach' : ReachableDivisorProducts x_pre
+    assert (Hreach' : ReachableDivisorProducts x
       (sublist (Znth (Zlength starts - 1) starts 0) i values ++
-       Znth i values 0 :: nil) products_2).
+       Znth i values 0 :: nil) products).
     {
       eapply reachable_products_nondivisible_snoc__outer_transition.
       - lia.
       - exact PreH22.
       - exact Hreach.
     }
-    assert (Hbad' : BadCardSegment x_pre
+    assert (Hbad' : BadCardSegment x
       (sublist (Znth (Zlength starts - 1) starts 0) i values ++
        Znth i values 0 :: nil)).
     {
@@ -1390,7 +1377,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_15_split_goal_1 : solver_entail_wit_15_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (i = n_pre) by lia.
+  assert (i = n) by lia.
   subst i.
   exact PreH20.
 Qed.

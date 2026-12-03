@@ -1114,3 +1114,27 @@ Proof.
 Qed.
 
 End ForsetRangeIterRefinement.
+
+
+Lemma state_of_matrix_model__spec_result :
+  forall rows,
+    FloydAdjacencyMatrix2Darray.matrix_values_safe rows ->
+    FloydAdjacencyMatrix2Darray.state_model rows
+      (FloydAdjacencyMatrix2Darray.state_of_matrix rows).
+Proof.
+  intros rows Hvalues u v Hu Hv.
+  pose proof (Hvalues u v Hu Hv) as Hcell.
+  unfold FloydAdjacencyMatrix2Darray.state_of_matrix,
+    FloydAdjacencyMatrix2Darray.matrix_distance,
+    FloydGraph.matrix_distance, FloydGraph.cell_as_distance.
+  simpl.
+  unfold FloydAdjacencyMatrix2Darray.physical_cell in Hcell |- *.
+  destruct (Z.eq_dec (Znth v (Znth u rows nil) FloydGraph.infinity)
+    FloydGraph.infinity) as [Heq | Hneq];
+    unfold FloydAdjacencyMatrix2Darray.abstract_distance_nonnegative,
+      FloydAdjacencyMatrix2Darray.distance_as_observed_cell.
+  - split; [exact I | exact Heq].
+  - split; [lia |].
+    destruct (Z_lt_dec (Znth v (Znth u rows nil) FloydGraph.infinity)
+      FloydGraph.infinity); lia.
+Qed.

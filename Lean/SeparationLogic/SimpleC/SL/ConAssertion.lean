@@ -1,5 +1,8 @@
 import SetsClass.SetsClass
 import SimpleC.SL.CommonAssertion
+import SimpleC.CoreLang.CTypes
+import SimpleC.SL.CValueType
+import MonadLib.MonadErr.MonadErrHoare
 
 namespace SimpleC.SL.ConAssertion
 
@@ -289,7 +292,7 @@ theorem empty_state_is_empty {S : STS} : state_empty (empty_state : Lstate S) :=
 structure STS_def : Type 1 where
   sts : STS
 
-namespace CSLImpl
+namespace ResourceCSLImpl
 
 def Names (spec : STS_def) : LanguageSig.{0} where
   model := Lstate spec.sts
@@ -483,17 +486,376 @@ def SeparationLogic (spec : STS_def) : SeparationLogicSig where
   mstore_eqm := mstore_eqm spec
   dup_mstore_noninit := dup_mstore_noninit spec
 
+end ResourceCSLImpl
+
+/-! The function environment is shared by separating conjunction. Function
+semantics operate on the complete memory/STS/token resource. -/
+namespace CSLImpl
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes MonadLib
+
+abbrev ParamSig := List SimpleCtype
+abbrev FuncSig := ParamSig × SimpleCtype
+
+abbrev RetType := CValueType.ValueType
+abbrev ParamTuple := CValueType.ParamTuple
+
+abbrev resource (spec : STS_def) := Lstate spec.sts
+
+abbrev FunSem (spec : STS_def) (s : FuncSig) := ParamTuple s.1 → program (resource spec) (RetType s.2)
+abbrev FunEnv (spec : STS_def) := (s : FuncSig) → Int → Option (FunSem spec s)
+
+structure state (spec : STS_def) where
+  /-- The complete memory/STS/token resource. -/
+  st_mem : resource spec
+  st_χ : FunEnv spec
+
+abbrev model (spec : STS_def) := (state spec)
+abbrev expr (spec : STS_def) := (state spec) → Prop
+abbrev Assertion (spec : STS_def) := (expr spec)
+
+def join (spec : STS_def) (left right result : state spec) : Prop :=
+  state_join left.st_mem right.st_mem result.st_mem ∧
+    result.st_χ = left.st_χ ∧ result.st_χ = right.st_χ
+
+def is_unit (spec : STS_def) (st : state spec) : Prop := state_empty st.st_mem
+
+def Names (spec : STS_def) : LanguageSig.{0} where
+  model := (state spec)
+  join := (join spec)
+  is_unit := (is_unit spec)
+
+def DerivedNames (spec : STS_def) : DerivedNamesSig (Names spec) := {}
+
+def PrimitiveRules (spec : STS_def) : PrimitiveRuleSig (Names spec) (DerivedNames spec) where
+  unit_join := by
+    intro st
+    obtain ⟨u, hu, hj⟩ := (ResourceCSLImpl.PrimitiveRules spec).unit_join st.st_mem
+    exact ⟨⟨u, st.st_χ⟩, hu, hj, rfl, rfl⟩
+  unit_spec := by
+    rintro ⟨r, chi⟩ ⟨r', chi'⟩ ⟨u, _⟩ hu ⟨hj, hchi, _⟩
+    have heq := (ResourceCSLImpl.PrimitiveRules spec).unit_spec r r' u hu hj
+    cases heq
+    cases hchi
+    rfl
+  join_comm := by
+    intro l r st hj
+    exact ⟨(ResourceCSLImpl.PrimitiveRules spec).join_comm _ _ _ hj.1, hj.2.2, hj.2.1⟩
+  join_assoc := by
+    intro l m r lm st hl hr
+    obtain ⟨mr, hm, hfinal⟩ :=
+      (ResourceCSLImpl.PrimitiveRules spec).join_assoc _ _ _ _ _ hl.1 hr.1
+    refine ⟨⟨mr, l.st_χ⟩, ⟨hm, ?_, ?_⟩, ⟨hfinal, ?_, ?_⟩⟩
+    · exact hl.2.1.symm.trans hl.2.2
+    · exact hl.2.1.symm.trans (hr.2.1.symm.trans hr.2.2)
+    · exact hr.2.1.trans hl.2.1
+    · exact hr.2.1.trans hl.2.1
+
+def Context (spec : STS_def) : Facade.Context.{0, 0} where
+  Names := (Names spec)
+  DerivedNames := (DerivedNames spec)
+  Rules := (PrimitiveRules spec)
+
+abbrev derivable1 (spec : STS_def) := (Context spec).derivable1
+abbrev logic_equiv (spec : STS_def) := (Context spec).logic_equiv
+abbrev sepcon (spec : STS_def) := (Context spec).sepcon
+abbrev andp (spec : STS_def) := (Context spec).andp
+abbrev coq_prop (spec : STS_def) := (Context spec).coq_prop
+abbrev emp (spec : STS_def) := (Context spec).emp
+abbrev wand (spec : STS_def) := (Context spec).wand
+
+def mstore (spec : STS_def) (p v : Int) : expr spec := fun st => ResourceCSLImpl.mstore spec p v st.st_mem
+def mstore_noninit (spec : STS_def) (p : Int) : expr spec := fun st => ResourceCSLImpl.mstore_noninit spec p st.st_mem
+
+def SeparationLogic (spec : STS_def) : SeparationLogicSig where
+  toContext := (Context spec)
+  mstore := (mstore spec)
+  mstore_noninit := (mstore_noninit spec)
+  mstore_mstore_noninit := by
+    intro p v st h
+    exact ResourceCSLImpl.mstore_mstore_noninit spec p v st.st_mem h
+  mstore_eqm := by
+    intro p v v' heq st h
+    exact ResourceCSLImpl.mstore_eqm spec p v v' heq st.st_mem h
+  dup_mstore_noninit := by
+    intro p st h
+    rcases h with ⟨left, right, hj, hl, hr⟩
+    exact ResourceCSLImpl.dup_mstore_noninit spec p st.st_mem
+      ⟨left.st_mem, right.st_mem, hj.1, hl, hr⟩
+
+abbrev mstore_mstore_noninit (spec : STS_def) := (SeparationLogic spec).mstore_mstore_noninit
+abbrev mstore_eqm (spec : STS_def) := (SeparationLogic spec).mstore_eqm
+abbrev dup_mstore_noninit (spec : STS_def) := (SeparationLogic spec).dup_mstore_noninit
+
+abbrev Spec (spec : STS_def) (s : FuncSig) := FunSem spec s → (Assertion spec)
+
+def HoareExpr_raw (spec : STS_def) {R : Type} (P : Assertion spec) (c : program (resource spec) R)
+    (Q : R → (Assertion spec)) : Assertion spec := fun st =>
+  Hoare (fun m => P ⟨m, st.st_χ⟩) c (fun r m => Q r ⟨m, st.st_χ⟩)
+
+def HoareExpr (spec : STS_def) {R : Type} (P : Assertion spec) (c : program (resource spec) R)
+    (Q : R → (Assertion spec)) : Assertion spec := fun st =>
+  ∀ frame : Assertion spec, HoareExpr_raw spec (sepcon spec P frame) c (fun r => sepcon spec (Q r) frame) st
+
+def func_ptr_spec (spec : STS_def) {s : FuncSig} (f : Int) (S : Spec spec s) : Assertion spec := fun st =>
+  f ≠ 0 ∧ ∃ F, st.st_χ s f = some F ∧ S F st
+
+def HoareFun (spec : STS_def) (s : FuncSig) (P : ParamTuple s.1 → (Assertion spec))
+    (Q : ParamTuple s.1 → RetType s.2 → (Assertion spec)) : Spec spec s := fun F st =>
+  ∀ θ, HoareExpr spec (P θ) (F θ) (Q θ) st
+
+def corable (spec : STS_def) (P : Assertion spec) : Prop :=
+  ∀ st1 st2 st, join spec st1 st2 st → (P st1 ↔ P st)
+
+theorem func_ptr_spec_mono (spec : STS_def) {s : FuncSig} (f : Int) (S1 S2 : Spec spec s)
+    (h : ∀ F, derivable1 spec (S1 F) (S2 F)) :
+    derivable1 spec (func_ptr_spec spec f S1) (func_ptr_spec spec f S2) := by
+  rintro st ⟨hn, F, hf, hs⟩
+  exact ⟨hn, F, hf, h F st hs⟩
+
+theorem func_ptr_spec_nonzero (spec : STS_def) {s : FuncSig} (f : Int) (S : Spec spec s) :
+    derivable1 spec (func_ptr_spec spec f S) (coq_prop spec (f ≠ 0)) := by
+  intro st h
+  exact h.1
+
+theorem func_ptr_spec_nonzero' (spec : STS_def) {s : FuncSig} (f : Int) (S : Spec spec s) :
+    derivable1 spec (func_ptr_spec spec f S) (andp spec (coq_prop spec (f ≠ 0)) (func_ptr_spec spec f S)) := by
+  intro st h
+  exact ⟨h.1, h⟩
+
+theorem HoareExpr_corable (spec : STS_def) {R : Type} (P : Assertion spec) (c : program (resource spec) R)
+    (Q : R → (Assertion spec)) : corable spec (HoareExpr spec P c Q) := by
+  intro st1 st2 st hj
+  unfold HoareExpr HoareExpr_raw
+  simp only [hj.2.1]
+
+theorem HoareFun_corable (spec : STS_def) {s : FuncSig} (P : ParamTuple s.1 → (Assertion spec))
+    (Q : ParamTuple s.1 → RetType s.2 → (Assertion spec)) (F : FunSem spec s) :
+    corable spec (HoareFun spec s P Q F) := by
+  intro st1 st2 st hj
+  exact ⟨fun h θ => (HoareExpr_corable spec (P θ) (F θ) (Q θ) st1 st2 st hj).mp (h θ),
+    fun h θ => (HoareExpr_corable spec (P θ) (F θ) (Q θ) st1 st2 st hj).mpr (h θ)⟩
+
+theorem func_ptr_spec_corable (spec : STS_def) {s : FuncSig} (f : Int) (S : Spec spec s)
+    (h : ∀ F, corable spec (S F)) : corable spec (func_ptr_spec spec f S) := by
+  intro st1 st2 st hj
+  constructor
+  · rintro ⟨hn, F, hf, hs⟩
+    exact ⟨hn, F, by simpa only [hj.2.1] using hf, (h F st1 st2 st hj).mp hs⟩
+  · rintro ⟨hn, F, hf, hs⟩
+    exact ⟨hn, F, by simpa only [hj.2.1] using hf, (h F st1 st2 st hj).mpr hs⟩
+
+def func_ptr_hoare (spec : STS_def) (f : Int) (s : FuncSig) (P : ParamTuple s.1 → (Assertion spec))
+    (Q : ParamTuple s.1 → RetType s.2 → (Assertion spec)) : Assertion spec :=
+  func_ptr_spec spec f (HoareFun spec s P Q)
+
+theorem func_ptr_hoare_corable (spec : STS_def) {s : FuncSig} (f : Int) (P : ParamTuple s.1 → (Assertion spec))
+    (Q : ParamTuple s.1 → RetType s.2 → (Assertion spec)) : corable spec (func_ptr_hoare spec f s P Q) :=
+  func_ptr_spec_corable spec f _ (HoareFun_corable spec P Q)
+
+
+abbrev exp (spec : STS_def) (P : α → (Assertion spec)) : Assertion spec := fun st => ∃ a, P a st
+abbrev allp (spec : STS_def) (P : α → (Assertion spec)) : Assertion spec := fun st => ∀ a, P a st
+
+theorem allp_corable (spec : STS_def) (P : α → (Assertion spec)) (h : ∀ a, corable spec (P a)) :
+    corable spec (allp spec P) := by
+  intro l r st hj
+  exact ⟨fun hp a => (h a l r st hj).mp (hp a),
+    fun hp a => (h a l r st hj).mpr (hp a)⟩
+
+theorem HoareExpr_raw_monotone (spec : STS_def) {R : Type} {P1 P2 : Assertion spec}
+    {c : program (resource spec) R} {Q1 Q2 : R → (Assertion spec)}
+    (hP : derivable1 spec P2 P1) (hQ : ∀ r, derivable1 spec (Q1 r) (Q2 r)) :
+    derivable1 spec (HoareExpr_raw spec P1 c Q1) (HoareExpr_raw spec P2 c Q2) := by
+  intro st h
+  exact ⟨fun a m1 m2 hp hc => hQ a _ (h.1 a m1 m2 (hP _ hp) hc),
+    fun m hp => h.2 m (hP _ hp)⟩
+
+theorem HoareExpr_monotone (spec : STS_def) {R : Type} {P1 P2 : Assertion spec}
+    {c : program (resource spec) R} {Q1 Q2 : R → (Assertion spec)}
+    (hP : derivable1 spec P2 P1) (hQ : ∀ r, derivable1 spec (Q1 r) (Q2 r)) :
+    derivable1 spec (HoareExpr spec P1 c Q1) (HoareExpr spec P2 c Q2) := by
+  intro st h frame
+  apply HoareExpr_raw_monotone spec (P1 := sepcon spec P1 frame) (Q1 := fun r => sepcon spec (Q1 r) frame) _ _ st (h frame)
+  · rintro s ⟨l, r, hj, hp, hf⟩
+    exact ⟨l, r, hj, hP l hp, hf⟩
+  · rintro a s ⟨l, r, hj, hq, hf⟩
+    exact ⟨l, r, hj, hQ a l hq, hf⟩
+
+instance func_ptr_spec_derivable1_Proper (spec : STS_def) {s : FuncSig} :
+    Proper (respectful Eq (respectful (pointwise_relation (FunSem spec s) (derivable1 spec))
+      (derivable1 spec))) (@func_ptr_spec spec s) where
+  proper := by
+    rintro f _ rfl S T h
+    exact func_ptr_spec_mono spec f S T h
+
+instance HoareExpr_raw_mono (spec : STS_def) {R : Type} :
+    Proper (respectful (flipRel (derivable1 spec)) (respectful Eq
+      (respectful (pointwise_relation R (derivable1 spec)) (derivable1 spec))))
+      (@HoareExpr_raw spec R) where
+  proper := by
+    rintro P1 P2 hp c _ rfl Q1 Q2 hq
+    exact HoareExpr_raw_monotone spec hp hq
+
+instance HoareExpr_mono (spec : STS_def) {R : Type} :
+    Proper (respectful (flipRel (derivable1 spec)) (respectful Eq
+      (respectful (pointwise_relation R (derivable1 spec)) (derivable1 spec))))
+      (@HoareExpr spec R) where
+  proper := by
+    rintro P1 P2 hp c _ rfl Q1 Q2 hq
+    exact HoareExpr_monotone spec hp hq
+
+theorem HoareExpr_exists (spec : STS_def) {A R : Type} (P : A → (Assertion spec))
+    (c : program (resource spec) R) (Q : R → (Assertion spec)) :
+    logic_equiv spec (HoareExpr spec (exp spec P) c Q) (allp spec (fun a => HoareExpr spec (P a) c Q)) := by
+  constructor
+  · intro st h x
+    apply HoareExpr_monotone spec (P1 := exp spec P) (Q1 := Q) _ (fun _ _ hq => hq) st h
+    intro s hp
+    exact ⟨x, hp⟩
+  · intro st h frame
+    constructor
+    · rintro a m1 m2 ⟨l, r, hj, ⟨x, hp⟩, hf⟩ hc
+      exact (h x frame).1 a m1 m2 ⟨l, r, hj, hp, hf⟩ hc
+    · rintro m ⟨l, r, hj, ⟨x, hp⟩, hf⟩ hc
+      exact (h x frame).2 m ⟨l, r, hj, hp, hf⟩ hc
+
+theorem HoareExpr_forget_frame (spec : STS_def) {A : Type} (P : Assertion spec)
+    (c : program (resource spec) A) (Q : A → (Assertion spec)) :
+    derivable1 spec (HoareExpr spec P c Q) (HoareExpr_raw spec P c Q) := by
+  intro st h
+  exact HoareExpr_raw_monotone spec ((Context spec).derivable1_sepcon_emp_r P)
+    (fun a => (Context spec).derivable1_sepcon_emp_l (Q a)) st (h (emp spec))
+
+theorem frame_rule_sound (spec : STS_def) {A : Type} (c : program (resource spec) A)
+    (P : Assertion spec) (Q : A → (Assertion spec)) (R : Assertion spec) :
+    derivable1 spec (HoareExpr spec P c Q)
+      (HoareExpr spec (sepcon spec P R) c (fun a => sepcon spec (Q a) R)) := by
+  intro st h frame
+  exact HoareExpr_raw_monotone spec (((Context spec).logic_equiv_sepcon_assoc P R frame).2)
+    (fun a => (Context spec).derivable1_sepcon_assoc1 (Q a) R frame) st (h (sepcon spec R frame))
+
+theorem HoareFun_exists (spec : STS_def) {A : Type} {s : FuncSig}
+    (P : A → ParamTuple s.1 → (Assertion spec))
+    (Q : ParamTuple s.1 → RetType s.2 → (Assertion spec)) (F : FunSem spec s) :
+    logic_equiv spec (HoareFun spec s (fun θ => exp spec (fun a => P a θ)) Q F)
+      (allp spec (fun a => HoareFun spec s (P a) Q F)) := by
+  constructor
+  · intro st h a θ
+    exact (HoareExpr_exists spec (fun a => P a θ) (F θ) (Q θ)).1 st (h θ) a
+  · intro st h θ
+    exact (HoareExpr_exists spec (fun a => P a θ) (F θ) (Q θ)).2 st (fun a => h a θ)
+
+def resource_incl (spec : STS_def) (r1 r2 : resource spec) : Prop :=
+  ∃ frame, state_join r1 frame r2
+
+def safety_mono (spec : STS_def) {A : Type} (c : program (resource spec) A) : Prop :=
+  ∀ m1, ¬ c.err m1 → ∀ m2, resource_incl spec m1 m2 → ¬ c.err m2
+
+def frame_property (spec : STS_def) {A : Type} (c : program (resource spec) A) : Prop :=
+  ∀ m a m', c.nrm m a m' → ∀ m1 m2, state_join m1 m2 m → ¬ c.err m1 →
+    ∃ m1', state_join m1' m2 m' ∧ c.nrm m1 a m1'
+
+def frame_properties (spec : STS_def) {A : Type} (c : program (resource spec) A) : Prop :=
+  safety_mono spec c ∧ frame_property spec c
+
+def funsem_frame_properties (spec : STS_def) {s : FuncSig} (F : FunSem spec s) : Prop :=
+  ∀ θ, frame_properties spec (F θ)
+
+theorem HoareExpr_raw_frame_rule (spec : STS_def) {A : Type} (c : program (resource spec) A)
+    (P : Assertion spec) (Q : A → (Assertion spec)) (R : Assertion spec) (hlocal : frame_properties spec c) :
+    derivable1 spec (HoareExpr_raw spec P c Q)
+      (HoareExpr_raw spec (sepcon spec P R) c (fun a => sepcon spec (Q a) R)) := by
+  rintro ⟨m, χ⟩ ⟨hnrm, herr⟩
+  constructor
+  · rintro a m0 m' ⟨⟨m1, χ1⟩, ⟨m2, χ2⟩, ⟨hj, hχ1, hχ2⟩, hp, hr⟩ hc
+    change χ = χ1 at hχ1
+    change χ = χ2 at hχ2
+    subst χ1
+    subst χ2
+    obtain ⟨m1', hj', hc'⟩ := hlocal.2 m0 a m' hc m1 m2 hj (herr m1 hp)
+    exact ⟨⟨m1', χ⟩, ⟨m2, χ⟩, ⟨hj', rfl, rfl⟩, hnrm a m1 m1' hp hc', hr⟩
+  · rintro m0 ⟨⟨m1, χ1⟩, ⟨m2, χ2⟩, ⟨hj, hχ1, hχ2⟩, hp, _⟩ hc
+    change χ = χ1 at hχ1
+    subst χ1
+    exact hlocal.1 m1 (herr m1 hp) m0 ⟨m2, hj⟩ hc
+
+theorem HoareExpr_of_raw (spec : STS_def) {A : Type} (P : Assertion spec) (c : program (resource spec) A)
+    (Q : A → (Assertion spec)) (hlocal : frame_properties spec c) :
+    derivable1 spec (HoareExpr_raw spec P c Q) (HoareExpr spec P c Q) := by
+  intro st h frame
+  exact HoareExpr_raw_frame_rule spec c P Q frame hlocal st h
+
+theorem HoareFun_conseq (spec : STS_def) {s : FuncSig} (Pbase Pderived : ParamTuple s.1 → (Assertion spec))
+    (Qbase Qderived : ParamTuple s.1 → RetType s.2 → (Assertion spec))
+    (hp : ∀ θ, derivable1 spec (Pderived θ) (Pbase θ))
+    (hq : ∀ θ r, derivable1 spec (Qbase θ r) (Qderived θ r)) (F : FunSem spec s) :
+    derivable1 spec (HoareFun spec s Pbase Qbase F) (HoareFun spec s Pderived Qderived F) := by
+  intro st h θ
+  exact HoareExpr_monotone spec (hp θ) (hq θ) st (h θ)
+
+theorem HoareFun_ramification (spec : STS_def) {s : FuncSig}
+    (Pbase Pderived : ParamTuple s.1 → (Assertion spec))
+    (Qbase Qderived : ParamTuple s.1 → RetType s.2 → (Assertion spec))
+    (hram : ∀ θ, derivable1 spec (Pderived θ)
+      (sepcon spec (Pbase θ) (allp spec (fun r => wand spec (Qbase θ r) (Qderived θ r)))))
+    (F : FunSem spec s) :
+    derivable1 spec (HoareFun spec s Pbase Qbase F) (HoareFun spec s Pderived Qderived F) := by
+  intro st h θ
+  have hpost : ∀ r, (derivable1 spec)
+      (sepcon spec (Qbase θ r) (allp spec (fun r' => wand spec (Qbase θ r') (Qderived θ r'))))
+      (Qderived θ r) := by
+    rintro r st ⟨l, rr, hj, hq, hw⟩
+    exact hw r l st ((PrimitiveRules spec).join_comm _ _ _ hj) hq
+  exact HoareExpr_monotone spec (hram θ) hpost st
+    (frame_rule_sound spec (F θ) (Pbase θ) (Qbase θ) _ st (h θ))
+
+def at_states (spec : STS_def) (states : spec.sts.STS_state → Prop) : expr spec :=
+  fun st => ResourceCSLImpl.at_states spec states st.st_mem
+
+def has_tokens (spec : STS_def) (tokens : TokenSet spec.sts) : expr spec :=
+  fun st => ResourceCSLImpl.has_tokens spec tokens st.st_mem
+
 end CSLImpl
+
+/-- Resource-only logic used by the concurrent logic's Resource module. -/
+structure ResourceRules (spec : STS_def) extends SeparationLogicSig where
+  at_states : (spec.sts.STS_state → Prop) → toSeparationLogicSig.expr
+  has_tokens : TokenSet spec.sts → toSeparationLogicSig.expr
+
+def ResourceCSL (spec : STS_def) : ResourceRules spec where
+  toSeparationLogicSig := ResourceCSLImpl.SeparationLogic spec
+  at_states := ResourceCSLImpl.at_states spec
+  has_tokens := ResourceCSLImpl.has_tokens spec
+
+namespace ResourceCSL
+export ResourceCSLImpl (Names DerivedNames PrimitiveRules Context mstore mstore_noninit
+  mstore_mstore_noninit mstore_eqm dup_mstore_noninit at_states has_tokens)
+abbrev iter_sepcon_remove_nth (spec : STS_def) := (ResourceCSL spec).iter_sepcon_remove_nth
+abbrev iter_sepcon_replace_nth (spec : STS_def) := (ResourceCSL spec).iter_sepcon_replace_nth
+abbrev iter_sepcon_split_remove_nth (spec : STS_def) := (ResourceCSL spec).iter_sepcon_split_remove_nth
+abbrev iter_sepcon_merge_remove_nth (spec : STS_def) := (ResourceCSL spec).iter_sepcon_merge_remove_nth
+abbrev iter_sepcon_split_remove_Znth (spec : STS_def) := (ResourceCSL spec).iter_sepcon_split_remove_Znth
+abbrev iter_sepcon_merge_remove_Znth (spec : STS_def) := (ResourceCSL spec).iter_sepcon_merge_remove_Znth
+end ResourceCSL
 
 structure CSL (_spec : STS_def) : Type 1 where
   mk ::
 
 def CSL.canonical (spec : STS_def) : CSL spec := .mk
 
-abbrev CSL.toSeparationLogicSig {spec : STS_def} (_logic : CSL spec) :
-    SeparationLogicSig := CSLImpl.SeparationLogic spec
+abbrev CSL.Resource {spec : STS_def} (_logic : CSL spec) := ResourceCSL spec
 
-abbrev CSL.toContext {spec : STS_def} (_logic : CSL spec) := CSLImpl.Context spec
+abbrev CSL.toSeparationLogicSig {spec : STS_def} (_logic : CSL spec) :
+    SeparationLogicSig := @CSLImpl.SeparationLogic spec
+
+abbrev CSL.iter_sepcon_remove_nth {spec : STS_def} (logic : CSL spec) := logic.toSeparationLogicSig.iter_sepcon_remove_nth
+abbrev CSL.iter_sepcon_replace_nth {spec : STS_def} (logic : CSL spec) := logic.toSeparationLogicSig.iter_sepcon_replace_nth
+abbrev CSL.iter_sepcon_split_remove_nth {spec : STS_def} (logic : CSL spec) := logic.toSeparationLogicSig.iter_sepcon_split_remove_nth
+abbrev CSL.iter_sepcon_merge_remove_nth {spec : STS_def} (logic : CSL spec) := logic.toSeparationLogicSig.iter_sepcon_merge_remove_nth
+abbrev CSL.iter_sepcon_split_remove_Znth {spec : STS_def} (logic : CSL spec) := logic.toSeparationLogicSig.iter_sepcon_split_remove_Znth
+abbrev CSL.iter_sepcon_merge_remove_Znth {spec : STS_def} (logic : CSL spec) := logic.toSeparationLogicSig.iter_sepcon_merge_remove_Znth
+
+abbrev CSL.toContext {spec : STS_def} (_logic : CSL spec) := @CSLImpl.Context spec
 abbrev CSL.model {spec : STS_def} (logic : CSL spec) := logic.toContext.model
 abbrev CSL.expr {spec : STS_def} (logic : CSL spec) := logic.toContext.expr
 abbrev CSL.join {spec : STS_def} (logic : CSL spec) := logic.toContext.join
@@ -511,7 +873,7 @@ abbrev CSL.truep {spec : STS_def} (logic : CSL spec) := logic.toContext.truep
 abbrev CSL.derivable1 {spec : STS_def} (logic : CSL spec) := logic.toContext.derivable1
 abbrev CSL.logic_equiv {spec : STS_def} (logic : CSL spec) := logic.toContext.logic_equiv
 
-abbrev CSL.mstore {spec : STS_def} (_logic : CSL spec) := CSLImpl.mstore spec
+abbrev CSL.mstore {spec : STS_def} (_logic : CSL spec) := @CSLImpl.mstore spec
 abbrev CSL.mstore_noninit {spec : STS_def} (_logic : CSL spec) :=
   CSLImpl.mstore_noninit spec
 abbrev CSL.mstore_mstore_noninit {spec : STS_def} (_logic : CSL spec) :=
@@ -520,8 +882,49 @@ abbrev CSL.mstore_eqm {spec : STS_def} (_logic : CSL spec) :=
   CSLImpl.mstore_eqm spec
 abbrev CSL.dup_mstore_noninit {spec : STS_def} (_logic : CSL spec) :=
   CSLImpl.dup_mstore_noninit spec
-abbrev CSL.at_states {spec : STS_def} (_logic : CSL spec) := CSLImpl.at_states spec
-abbrev CSL.has_tokens {spec : STS_def} (_logic : CSL spec) := CSLImpl.has_tokens spec
+abbrev CSL.at_states {spec : STS_def} (_logic : CSL spec) := @CSLImpl.at_states spec
+abbrev CSL.has_tokens {spec : STS_def} (_logic : CSL spec) := @CSLImpl.has_tokens spec
+
+abbrev CSL.ParamSig {spec : STS_def} (_logic : CSL spec) := @CSLImpl.ParamSig
+abbrev CSL.FuncSig {spec : STS_def} (_logic : CSL spec) := @CSLImpl.FuncSig
+abbrev CSL.RetType {spec : STS_def} (_logic : CSL spec) := @CSLImpl.RetType
+abbrev CSL.ParamTuple {spec : STS_def} (_logic : CSL spec) := @CSLImpl.ParamTuple
+abbrev CSL.resource {spec : STS_def} (_logic : CSL spec) := @CSLImpl.resource spec
+abbrev CSL.FunSem {spec : STS_def} (_logic : CSL spec) := @CSLImpl.FunSem spec
+abbrev CSL.FunEnv {spec : STS_def} (_logic : CSL spec) := @CSLImpl.FunEnv spec
+abbrev CSL.Assertion {spec : STS_def} (_logic : CSL spec) := @CSLImpl.Assertion spec
+abbrev CSL.Spec {spec : STS_def} (_logic : CSL spec) := @CSLImpl.Spec spec
+abbrev CSL.HoareExpr_raw {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_raw spec
+abbrev CSL.HoareExpr {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr spec
+abbrev CSL.func_ptr_spec {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_spec spec
+abbrev CSL.HoareFun {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareFun spec
+abbrev CSL.corable {spec : STS_def} (_logic : CSL spec) := @CSLImpl.corable spec
+abbrev CSL.func_ptr_spec_mono {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_spec_mono spec
+abbrev CSL.func_ptr_spec_derivable1_Proper {spec : STS_def} (_logic : CSL spec) :=
+  @CSLImpl.func_ptr_spec_derivable1_Proper spec
+abbrev CSL.func_ptr_spec_nonzero {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_spec_nonzero spec
+abbrev CSL.func_ptr_spec_nonzero' {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_spec_nonzero' spec
+abbrev CSL.HoareExpr_corable {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_corable spec
+abbrev CSL.HoareFun_corable {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareFun_corable spec
+abbrev CSL.func_ptr_spec_corable {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_spec_corable spec
+abbrev CSL.func_ptr_hoare {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_hoare spec
+abbrev CSL.func_ptr_hoare_corable {spec : STS_def} (_logic : CSL spec) := @CSLImpl.func_ptr_hoare_corable spec
+abbrev CSL.allp_corable {spec : STS_def} (_logic : CSL spec) {α : Type} := @CSLImpl.allp_corable α spec
+abbrev CSL.HoareExpr_raw_mono {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_raw_mono spec
+abbrev CSL.HoareExpr_mono {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_mono spec
+abbrev CSL.HoareExpr_exists {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_exists spec
+abbrev CSL.HoareExpr_forget_frame {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_forget_frame spec
+abbrev CSL.frame_rule_sound {spec : STS_def} (_logic : CSL spec) := @CSLImpl.frame_rule_sound spec
+abbrev CSL.HoareFun_exists {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareFun_exists spec
+abbrev CSL.resource_incl {spec : STS_def} (_logic : CSL spec) := @CSLImpl.resource_incl spec
+abbrev CSL.safety_mono {spec : STS_def} (_logic : CSL spec) := @CSLImpl.safety_mono spec
+abbrev CSL.frame_property {spec : STS_def} (_logic : CSL spec) := @CSLImpl.frame_property spec
+abbrev CSL.frame_properties {spec : STS_def} (_logic : CSL spec) := @CSLImpl.frame_properties spec
+abbrev CSL.funsem_frame_properties {spec : STS_def} (_logic : CSL spec) := @CSLImpl.funsem_frame_properties spec
+abbrev CSL.HoareExpr_raw_frame_rule {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_raw_frame_rule spec
+abbrev CSL.HoareExpr_of_raw {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareExpr_of_raw spec
+abbrev CSL.HoareFun_conseq {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareFun_conseq spec
+abbrev CSL.HoareFun_ramification {spec : STS_def} (_logic : CSL spec) := @CSLImpl.HoareFun_ramification spec
 
 def naive_S : STS where
   token := PEmpty

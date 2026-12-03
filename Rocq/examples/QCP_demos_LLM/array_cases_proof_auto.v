@@ -118,6 +118,9 @@ Proof. Admitted.
 Lemma proof_of_array_max_safety_wit_5 : array_max_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_array_max_entail_wit_1 : array_max_entail_wit_1.
+Proof. Admitted.
+
 Lemma proof_of_array_max_partial_solve_wit_1 : array_max_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -151,16 +154,10 @@ Proof. Admitted.
 Lemma proof_of_array_to_list_partial_solve_wit_1 : array_to_list_partial_solve_wit_1.
 Proof. Admitted.
 
-Lemma proof_of_array_to_list_partial_solve_wit_2_pure : array_to_list_partial_solve_wit_2_pure.
-Proof. Admitted.
-
 Lemma proof_of_array_to_list_partial_solve_wit_2 : array_to_list_partial_solve_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_array_to_list_partial_solve_wit_3 : array_to_list_partial_solve_wit_3.
-Proof. Admitted.
-
-Lemma proof_of_array_to_list_partial_solve_wit_4_pure : array_to_list_partial_solve_wit_4_pure.
 Proof. Admitted.
 
 Lemma proof_of_array_to_list_partial_solve_wit_4 : array_to_list_partial_solve_wit_4.

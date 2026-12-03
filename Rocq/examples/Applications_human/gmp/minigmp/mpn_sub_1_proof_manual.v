@@ -15,9 +15,7 @@ Proof.
   rename PreH15 into Hbound_l.
   rename PreH18 into Hrec.
   set (new := Znth (i - i) (sublist i (Zlength l) l) 0 - b).
-  Exists (list_to_Z UINT_MOD (l'_2 ++ new :: nil)).
-  Exists (list_to_Z UINT_MOD (sublist 0 (i + 1) l)).
-  Exists (l'_2 ++ new :: nil).
+  Exists (l' ++ new :: nil) (list_to_Z UINT_MOD (sublist 0 (i + 1) l)) (list_to_Z UINT_MOD (l' ++ new :: nil)).
   Intros.
   assert (Hsub_i: Znth (i - i) (sublist i (Zlength l) l) 0 = Znth i l 0).
   { rewrite Znth_sublist by lia. f_equal; lia. }
@@ -27,19 +25,19 @@ Proof.
   { subst new. rewrite Hsub_i. unfold UINT_MOD in *. lia. }
   assert (Hsingle_bound: list_within_bound UINT_MOD (new :: nil)).
   { simpl. split; [exact Hnew_range | tauto]. }
-  assert (Happend_bound: list_within_bound UINT_MOD (l'_2 ++ new :: nil)).
+  assert (Happend_bound: list_within_bound UINT_MOD (l' ++ new :: nil)).
   { apply list_within_bound_concat; try exact Hbound_l'. exact Hsingle_bound. }
-  assert (Hlen_app: Zlength (l'_2 ++ new :: nil) = i + 1).
+  assert (Hlen_app: Zlength (l' ++ new :: nil) = i + 1).
   { rewrite Zlength_app, Zlength_cons, Zlength_nil. lia. }
   assert (Hval_app:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) = val2_2 + new * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l' ++ new :: nil) = val2 + new * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_concat UINT_MOD ltac:(unfold UINT_MOD; lia));
       try exact Hbound_l'; try exact Hsingle_bound.
     rewrite Hlen_l'. rewrite list_to_Z_cons, list_to_Z_nil. rewrite Hval_l'. ring.
   }
   assert (Hsub_val:
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1_2 + Znth i l 0 * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1 + Znth i l 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD ltac:(unfold UINT_MOD; lia) l i).
     - rewrite Hval_sub. nia.
@@ -47,14 +45,14 @@ Proof.
     - exact Hbound_l.
   }
   assert (Hmain:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) - 0 * UINT_MOD ^ (i + 1) =
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0_rp_eq_ap).
+    list_to_Z UINT_MOD (l' ++ new :: nil) - 0 * UINT_MOD ^ (i + 1) =
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0).
   {
     rewrite Hval_app, Hsub_val.
     subst new.
     rewrite Hsub_i.
-    replace (val2_2 + (Znth i l 0 - b) * UINT_MOD ^ i)
-      with ((val2_2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
+    replace (val2 + (Znth i l 0 - b) * UINT_MOD ^ i)
+      with ((val2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
     rewrite Hrec.
     ring.
   }
@@ -72,19 +70,19 @@ Proof.
     with (replace_Znth (i - i) new (sublist i (Zlength l) l)).
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre i (i + 1) (Zlength l)
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp i (i + 1) (Zlength l)
       (new :: sublist (i + 1) (Zlength l) l)).
-    dump_pre_spatial; lia.
-    replace (i + 1 - i) with 1 by lia.
-    assert (Hlen_cons:
-      Zlength l - i = Zlength (new :: sublist (i + 1) (Zlength l) l)).
-    { rewrite Zlength_cons, Zlength_sublist; lia. }
-    rewrite Hlen_cons.
-    rewrite sublist_cons_head.
-    rewrite sublist_cons_tail_all.
-    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp_pre 0 i (i + 1) l'_2 (new :: nil)).
-    dump_pre_spatial; lia.
-    cancel.
+    + dump_pre_spatial; lia.
+    + replace (i + 1 - i) with 1 by lia.
+      assert (Hlen_cons:
+        Zlength l - i = Zlength (new :: sublist (i + 1) (Zlength l) l)).
+      { rewrite Zlength_cons, Zlength_sublist; lia. }
+      rewrite Hlen_cons.
+      rewrite sublist_cons_head.
+      rewrite sublist_cons_tail_all.
+      sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp 0 i (i + 1) l' (new :: nil)).
+      * dump_pre_spatial; lia.
+      * cancel.
   - Intros.
     repeat split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
@@ -99,9 +97,7 @@ Proof.
   rename PreH15 into Hbound_l.
   rename PreH18 into Hrec.
   set (new := unsigned_last_nbits (Znth (i - i) (sublist i (Zlength l) l) 0 - b) 32).
-  Exists (list_to_Z UINT_MOD (l'_2 ++ new :: nil)).
-  Exists (list_to_Z UINT_MOD (sublist 0 (i + 1) l)).
-  Exists (l'_2 ++ new :: nil).
+  Exists (l' ++ new :: nil) (list_to_Z UINT_MOD (sublist 0 (i + 1) l)) (list_to_Z UINT_MOD (l' ++ new :: nil)).
   Intros.
   assert (Hsub_i: Znth (i - i) (sublist i (Zlength l) l) 0 = Znth i l 0).
   { rewrite Znth_sublist by lia. f_equal; lia. }
@@ -111,19 +107,19 @@ Proof.
   { subst new. change UINT_MOD with (2 ^ 32). apply unsigned_Lastnbits_range. lia. }
   assert (Hsingle_bound: list_within_bound UINT_MOD (new :: nil)).
   { simpl. split; [exact Hnew_range | tauto]. }
-  assert (Happend_bound: list_within_bound UINT_MOD (l'_2 ++ new :: nil)).
+  assert (Happend_bound: list_within_bound UINT_MOD (l' ++ new :: nil)).
   { apply list_within_bound_concat; try exact Hbound_l'. exact Hsingle_bound. }
-  assert (Hlen_app: Zlength (l'_2 ++ new :: nil) = i + 1).
+  assert (Hlen_app: Zlength (l' ++ new :: nil) = i + 1).
   { rewrite Zlength_app, Zlength_cons, Zlength_nil. lia. }
   assert (Hval_app:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) = val2_2 + new * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l' ++ new :: nil) = val2 + new * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_concat UINT_MOD ltac:(unfold UINT_MOD; lia));
       try exact Hbound_l'; try exact Hsingle_bound.
     rewrite Hlen_l'. rewrite list_to_Z_cons, list_to_Z_nil. rewrite Hval_l'. ring.
   }
   assert (Hsub_val:
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1_2 + Znth i l 0 * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1 + Znth i l 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD ltac:(unfold UINT_MOD; lia) l i).
     - rewrite Hval_sub. nia.
@@ -141,17 +137,17 @@ Proof.
     - rewrite Z.mod_small by (unfold UINT_MOD in *; lia). lia.
   }
   assert (Hmain:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) - 1 * UINT_MOD ^ (i + 1) =
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0_rp_eq_ap).
+    list_to_Z UINT_MOD (l' ++ new :: nil) - 1 * UINT_MOD ^ (i + 1) =
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0).
   {
     rewrite Hval_app, Hsub_val.
     replace (UINT_MOD ^ (i + 1)) with (UINT_MOD * UINT_MOD ^ i).
     2:{ rewrite Z.pow_add_r; unfold UINT_MOD; try lia; ring. }
-    replace (val2_2 + new * UINT_MOD ^ i - 1 * (UINT_MOD * UINT_MOD ^ i))
-      with (val2_2 + (new - UINT_MOD) * UINT_MOD ^ i) by ring.
+    replace (val2 + new * UINT_MOD ^ i - 1 * (UINT_MOD * UINT_MOD ^ i))
+      with (val2 + (new - UINT_MOD) * UINT_MOD ^ i) by ring.
     rewrite Hborrow.
-    replace (val2_2 + (Znth i l 0 - b) * UINT_MOD ^ i)
-      with ((val2_2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
+    replace (val2 + (Znth i l 0 - b) * UINT_MOD ^ i)
+      with ((val2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
     rewrite Hrec.
     ring.
   }
@@ -169,19 +165,19 @@ Proof.
     with (replace_Znth (i - i) new (sublist i (Zlength l) l)).
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre i (i + 1) (Zlength l)
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp i (i + 1) (Zlength l)
       (new :: sublist (i + 1) (Zlength l) l)).
-    dump_pre_spatial; lia.
-    replace (i + 1 - i) with 1 by lia.
-    assert (Hlen_cons:
-      Zlength l - i = Zlength (new :: sublist (i + 1) (Zlength l) l)).
-    { rewrite Zlength_cons, Zlength_sublist; lia. }
-    rewrite Hlen_cons.
-    rewrite sublist_cons_head.
-    rewrite sublist_cons_tail_all.
-    sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp_pre 0 i (i + 1) l'_2 (new :: nil)).
-    dump_pre_spatial; lia.
-    cancel.
+    + dump_pre_spatial; lia.
+    + replace (i + 1 - i) with 1 by lia.
+      assert (Hlen_cons:
+        Zlength l - i = Zlength (new :: sublist (i + 1) (Zlength l) l)).
+      { rewrite Zlength_cons, Zlength_sublist; lia. }
+      rewrite Hlen_cons.
+      rewrite sublist_cons_head.
+      rewrite sublist_cons_tail_all.
+      sep_apply_l_atomic (UIntArray.seg_merge_to_seg rp 0 i (i + 1) l' (new :: nil)).
+      * dump_pre_spatial; lia.
+      * cancel.
   - Intros.
     repeat split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
@@ -202,12 +198,12 @@ Proof.
   { subst new. unfold UINT_MOD in *. lia. }
   assert (Hsingle_bound: list_within_bound UINT_MOD (new :: nil)).
   { simpl. split; [exact Hnew_range | tauto]. }
-  assert (Happend_bound: list_within_bound UINT_MOD (l'_2 ++ new :: nil)).
+  assert (Happend_bound: list_within_bound UINT_MOD (l' ++ new :: nil)).
   { apply list_within_bound_concat; try exact Hbound_l'. exact Hsingle_bound. }
-  assert (Hlen_app: Zlength (l'_2 ++ new :: nil) = i + 1).
+  assert (Hlen_app: Zlength (l' ++ new :: nil) = i + 1).
   { rewrite Zlength_app, Zlength_cons, Zlength_nil. lia. }
   assert (Hval_app:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) = val2_2 + new * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l' ++ new :: nil) = val2 + new * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_concat UINT_MOD ltac:(unfold UINT_MOD; lia)); try tauto.
     rewrite Hlen_l'.
@@ -216,7 +212,7 @@ Proof.
     ring.
   }
   assert (Hsub_val:
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1_2 + Znth i l 0 * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1 + Znth i l 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD ltac:(unfold UINT_MOD; lia) l i).
     - rewrite Hval_sub. nia.
@@ -224,13 +220,13 @@ Proof.
     - exact Hbound_l.
   }
   assert (Hmain:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) - 0 * UINT_MOD ^ (i + 1) =
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0_non_alias).
+    list_to_Z UINT_MOD (l' ++ new :: nil) - 0 * UINT_MOD ^ (i + 1) =
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0).
   {
     rewrite Hval_app, Hsub_val.
     subst new.
-    replace (val2_2 + (Znth i l 0 - b) * UINT_MOD ^ i)
-      with ((val2_2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
+    replace (val2 + (Znth i l 0 - b) * UINT_MOD ^ i)
+      with ((val2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
     rewrite Hrec.
     ring.
   }
@@ -282,19 +278,19 @@ Proof.
   { subst new. change UINT_MOD with (2 ^ 32). apply unsigned_Lastnbits_range. lia. }
   assert (Hsingle_bound: list_within_bound UINT_MOD (new :: nil)).
   { simpl. split; [exact Hnew_range | tauto]. }
-  assert (Happend_bound: list_within_bound UINT_MOD (l'_2 ++ new :: nil)).
+  assert (Happend_bound: list_within_bound UINT_MOD (l' ++ new :: nil)).
   { apply list_within_bound_concat; try exact Hbound_l'. exact Hsingle_bound. }
-  assert (Hlen_app: Zlength (l'_2 ++ new :: nil) = i + 1).
+  assert (Hlen_app: Zlength (l' ++ new :: nil) = i + 1).
   { rewrite Zlength_app, Zlength_cons, Zlength_nil. lia. }
   assert (Hval_app:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) = val2_2 + new * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (l' ++ new :: nil) = val2 + new * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_concat UINT_MOD ltac:(unfold UINT_MOD; lia));
       try exact Hbound_l'; try exact Hsingle_bound.
     rewrite Hlen_l'. rewrite list_to_Z_cons, list_to_Z_nil. rewrite Hval_l'. ring.
   }
   assert (Hsub_val:
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1_2 + Znth i l 0 * UINT_MOD ^ i).
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) = val1 + Znth i l 0 * UINT_MOD ^ i).
   {
     rewrite (list_to_Z_list_append UINT_MOD ltac:(unfold UINT_MOD; lia) l i).
     - rewrite Hval_sub. nia.
@@ -311,17 +307,17 @@ Proof.
     - rewrite Z.mod_small by (unfold UINT_MOD in *; lia). lia.
   }
   assert (Hmain:
-    list_to_Z UINT_MOD (l'_2 ++ new :: nil) - 1 * UINT_MOD ^ (i + 1) =
-    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0_non_alias).
+    list_to_Z UINT_MOD (l' ++ new :: nil) - 1 * UINT_MOD ^ (i + 1) =
+    list_to_Z UINT_MOD (sublist 0 (i + 1) l) - b0).
   {
     rewrite Hval_app, Hsub_val.
     replace (UINT_MOD ^ (i + 1)) with (UINT_MOD * UINT_MOD ^ i).
     2:{ rewrite Z.pow_add_r; unfold UINT_MOD; try lia; ring. }
-    replace (val2_2 + new * UINT_MOD ^ i - 1 * (UINT_MOD * UINT_MOD ^ i))
-      with (val2_2 + (new - UINT_MOD) * UINT_MOD ^ i) by ring.
+    replace (val2 + new * UINT_MOD ^ i - 1 * (UINT_MOD * UINT_MOD ^ i))
+      with (val2 + (new - UINT_MOD) * UINT_MOD ^ i) by ring.
     rewrite Hborrow.
-    replace (val2_2 + (Znth i l 0 - b) * UINT_MOD ^ i)
-      with ((val2_2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
+    replace (val2 + (Znth i l 0 - b) * UINT_MOD ^ i)
+      with ((val2 - b * UINT_MOD ^ i) + Znth i l 0 * UINT_MOD ^ i) by ring.
     rewrite Hrec.
     ring.
   }
@@ -359,10 +355,8 @@ Lemma proof_of_mpn_sub_1_entail_wit_5_1_rp_eq_ap : mpn_sub_1_entail_wit_5_1_rp_e
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst i.
-  set (new := Znth 0 l 0 - b0_rp_eq_ap).
-  Exists (list_to_Z UINT_MOD (new :: nil)).
-  Exists (list_to_Z UINT_MOD (sublist 0 1 l)).
-  Exists (new :: nil).
+  set (new := Znth 0 l 0 - b0).
+  Exists (new :: nil) (list_to_Z UINT_MOD (sublist 0 1 l)) (list_to_Z UINT_MOD (new :: nil)).
   assert (Hsub_0: Znth (0 - 0) (sublist 0 (Zlength l) l) 0 = Znth 0 l 0).
   { rewrite Znth_sublist by lia. f_equal; lia. }
   assert (Hz_bound: 0 <= Znth 0 l 0 < UINT_MOD).
@@ -377,7 +371,7 @@ Proof.
   { rewrite (sublist_single 0); try lia. rewrite list_to_Z_cons, list_to_Z_nil. ring. }
   assert (Hmain:
     list_to_Z UINT_MOD (new :: nil) - 0 * UINT_MOD ^ (0 + 1) =
-    list_to_Z UINT_MOD (sublist 0 1 l) - b0_rp_eq_ap).
+    list_to_Z UINT_MOD (sublist 0 1 l) - b0).
   { rewrite Hval_single, Hsub_val. subst new. ring. }
   assert (Hreplace_tail:
     replace_Znth 0 new (sublist 0 (Zlength l) l) =
@@ -385,30 +379,30 @@ Proof.
   { apply replace_Znth_sublist_head. split; [lia | split; [lia | lia]]. }
   rewrite Hsub_0.
   change (replace_Znth (0 - 0)
-            (Znth 0 l 0 - b0_rp_eq_ap)
+            (Znth 0 l 0 - b0)
             (sublist 0 (Zlength l) l))
     with (replace_Znth 0 new (sublist 0 (Zlength l) l)).
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre 0 1 (Zlength l)
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp 0 1 (Zlength l)
       (new :: sublist 1 (Zlength l) l)).
-    dump_pre_spatial; lia.
-    replace (1 - 0) with 1 by lia.
-    assert (Hlen_cons:
-      Zlength l = Zlength (new :: sublist 1 (Zlength l) l)).
-    { rewrite Zlength_cons, Zlength_sublist; lia. }
-    rewrite sublist_cons_head.
-    replace (sublist 1 (Zlength l) (new :: sublist 1 (Zlength l) l))
-      with (sublist 1 (Zlength (new :: sublist 1 (Zlength l) l))
-        (new :: sublist 1 (Zlength l) l))
-      by (rewrite <- Hlen_cons; reflexivity).
-    replace (Zlength l - 0) with (Zlength (new :: sublist 1 (Zlength l) l))
-      by (rewrite <- Hlen_cons; lia).
-    rewrite sublist_cons_tail_all.
-    replace (0 + 1) with 1 by lia.
-    rewrite UIntArray.seg_empty.
-    Intros.
-    repeat cancel.
+    + dump_pre_spatial; lia.
+    + replace (1 - 0) with 1 by lia.
+      assert (Hlen_cons:
+        Zlength l = Zlength (new :: sublist 1 (Zlength l) l)).
+      { rewrite Zlength_cons, Zlength_sublist; lia. }
+      rewrite sublist_cons_head.
+      replace (sublist 1 (Zlength l) (new :: sublist 1 (Zlength l) l))
+        with (sublist 1 (Zlength (new :: sublist 1 (Zlength l) l))
+          (new :: sublist 1 (Zlength l) l))
+        by (rewrite <- Hlen_cons; reflexivity).
+      replace (Zlength l - 0) with (Zlength (new :: sublist 1 (Zlength l) l))
+        by (rewrite <- Hlen_cons; lia).
+      rewrite sublist_cons_tail_all.
+      replace (0 + 1) with 1 by lia.
+      rewrite UIntArray.seg_empty.
+      Intros.
+      repeat cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia;
       try (replace (0 + 1) with 1 by lia; reflexivity);
       try (rewrite Zlength_cons, Zlength_nil; lia).
@@ -418,10 +412,8 @@ Lemma proof_of_mpn_sub_1_entail_wit_5_2_rp_eq_ap : mpn_sub_1_entail_wit_5_2_rp_e
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst i.
-  set (new := unsigned_last_nbits (Znth 0 l 0 - b0_rp_eq_ap) 32).
-  Exists (list_to_Z UINT_MOD (new :: nil)).
-  Exists (list_to_Z UINT_MOD (sublist 0 1 l)).
-  Exists (new :: nil).
+  set (new := unsigned_last_nbits (Znth 0 l 0 - b0) 32).
+  Exists (new :: nil) (list_to_Z UINT_MOD (sublist 0 1 l)) (list_to_Z UINT_MOD (new :: nil)).
   assert (Hsub_0: Znth (0 - 0) (sublist 0 (Zlength l) l) 0 = Znth 0 l 0).
   { rewrite Znth_sublist by lia. f_equal; lia. }
   assert (Hz_bound: 0 <= Znth 0 l 0 < UINT_MOD).
@@ -434,20 +426,20 @@ Proof.
   { rewrite list_to_Z_cons, list_to_Z_nil. ring. }
   assert (Hsub_val: list_to_Z UINT_MOD (sublist 0 1 l) = Znth 0 l 0).
   { rewrite (sublist_single 0); try lia. rewrite list_to_Z_cons, list_to_Z_nil. ring. }
-  assert (Hborrow: new - UINT_MOD = Znth 0 l 0 - b0_rp_eq_ap).
+  assert (Hborrow: new - UINT_MOD = Znth 0 l 0 - b0).
   {
     subst new.
     unfold unsigned_last_nbits.
     change (2 ^ 32) with UINT_MOD.
-    replace (Znth 0 l 0 - b0_rp_eq_ap)
-      with (-(b0_rp_eq_ap - Znth 0 l 0)) by ring.
+    replace (Znth 0 l 0 - b0)
+      with (-(b0 - Znth 0 l 0)) by ring.
     rewrite Z_mod_nz_opp_full.
     - rewrite Z.mod_small by (unfold UINT_MOD in *; lia). ring.
     - rewrite Z.mod_small by (unfold UINT_MOD in *; lia). lia.
   }
   assert (Hmain:
     list_to_Z UINT_MOD (new :: nil) - 1 * UINT_MOD ^ (0 + 1) =
-    list_to_Z UINT_MOD (sublist 0 1 l) - b0_rp_eq_ap).
+    list_to_Z UINT_MOD (sublist 0 1 l) - b0).
   {
     rewrite Hval_single, Hsub_val.
     replace (UINT_MOD ^ (0 + 1)) with UINT_MOD by (unfold UINT_MOD; reflexivity).
@@ -459,30 +451,30 @@ Proof.
   { apply replace_Znth_sublist_head. split; [lia | split; [lia | lia]]. }
   rewrite Hsub_0.
   change (replace_Znth (0 - 0)
-            (unsigned_last_nbits (Znth 0 l 0 - b0_rp_eq_ap) 32)
+            (unsigned_last_nbits (Znth 0 l 0 - b0) 32)
             (sublist 0 (Zlength l) l))
     with (replace_Znth 0 new (sublist 0 (Zlength l) l)).
   rewrite Hreplace_tail.
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp_pre 0 1 (Zlength l)
+  - sep_apply_l_atomic (UIntArray.seg_split_to_seg rp 0 1 (Zlength l)
       (new :: sublist 1 (Zlength l) l)).
-    dump_pre_spatial; lia.
-    replace (1 - 0) with 1 by lia.
-    assert (Hlen_cons:
-      Zlength l = Zlength (new :: sublist 1 (Zlength l) l)).
-    { rewrite Zlength_cons, Zlength_sublist; lia. }
-    rewrite sublist_cons_head.
-    replace (sublist 1 (Zlength l) (new :: sublist 1 (Zlength l) l))
-      with (sublist 1 (Zlength (new :: sublist 1 (Zlength l) l))
-        (new :: sublist 1 (Zlength l) l))
-      by (rewrite <- Hlen_cons; reflexivity).
-    replace (Zlength l - 0) with (Zlength (new :: sublist 1 (Zlength l) l))
-      by (rewrite <- Hlen_cons; lia).
-    rewrite sublist_cons_tail_all.
-    replace (0 + 1) with 1 by lia.
-    rewrite UIntArray.seg_empty.
-    Intros.
-    repeat cancel.
+    + dump_pre_spatial; lia.
+    + replace (1 - 0) with 1 by lia.
+      assert (Hlen_cons:
+        Zlength l = Zlength (new :: sublist 1 (Zlength l) l)).
+      { rewrite Zlength_cons, Zlength_sublist; lia. }
+      rewrite sublist_cons_head.
+      replace (sublist 1 (Zlength l) (new :: sublist 1 (Zlength l) l))
+        with (sublist 1 (Zlength (new :: sublist 1 (Zlength l) l))
+          (new :: sublist 1 (Zlength l) l))
+        by (rewrite <- Hlen_cons; reflexivity).
+      replace (Zlength l - 0) with (Zlength (new :: sublist 1 (Zlength l) l))
+        by (rewrite <- Hlen_cons; lia).
+      rewrite sublist_cons_tail_all.
+      replace (0 + 1) with 1 by lia.
+      rewrite UIntArray.seg_empty.
+      Intros.
+      repeat cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia;
       try (replace (0 + 1) with 1 by lia; reflexivity);
       try (rewrite Zlength_cons, Zlength_nil; lia).
@@ -492,15 +484,13 @@ Lemma proof_of_mpn_sub_1_entail_wit_6_1_non_alias : mpn_sub_1_entail_wit_6_1_non
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst i.
-  set (new := Znth 0 l 0 - b0_non_alias).
+  set (new := Znth 0 l 0 - b0).
   rewrite UIntArray.seg_single.
   rewrite UIntArray.seg_to_full.
-  replace (rp_pre + 0 * sizeof ( UINT )) with rp_pre by lia.
+  replace (rp + 0 * sizeof ( UINT )) with rp by lia.
   replace (0 + 1 - 0) with 1 by lia.
   replace (0 + 1) with 1 by lia.
-  Exists (list_to_Z UINT_MOD (new :: nil)).
-  Exists (list_to_Z UINT_MOD (sublist 0 1 l)).
-  Exists (new :: nil).
+  Exists (new :: nil) (list_to_Z UINT_MOD (sublist 0 1 l)) (list_to_Z UINT_MOD (new :: nil)).
   assert (Hz_bound: 0 <= Znth 0 l 0 < UINT_MOD).
   { apply (list_within_bound_Znth_bound UINT_MOD l 0); try exact PreH9; lia. }
   assert (Hnew_range: 0 <= new < UINT_MOD).
@@ -509,7 +499,7 @@ Proof.
   { simpl. split; [exact Hnew_range | tauto]. }
   assert (Hmain:
     list_to_Z UINT_MOD (new :: nil) - 0 * UINT_MOD ^ 1 =
-    list_to_Z UINT_MOD (sublist 0 1 l) - b0_non_alias).
+    list_to_Z UINT_MOD (sublist 0 1 l) - b0).
   {
     subst new.
     rewrite (sublist_single 0); try lia.
@@ -517,7 +507,7 @@ Proof.
     ring.
   }
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.full_to_seg rp_pre 1 (new :: nil)).
+  - sep_apply_l_atomic (UIntArray.full_to_seg rp 1 (new :: nil)).
     repeat cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia;
       try (rewrite Zlength_cons, Zlength_nil; lia).
@@ -527,34 +517,32 @@ Lemma proof_of_mpn_sub_1_entail_wit_6_2_non_alias : mpn_sub_1_entail_wit_6_2_non
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst i.
-  set (new := unsigned_last_nbits (Znth 0 l 0 - b0_non_alias) 32).
+  set (new := unsigned_last_nbits (Znth 0 l 0 - b0) 32).
   rewrite UIntArray.seg_single.
   rewrite UIntArray.seg_to_full.
-  replace (rp_pre + 0 * sizeof ( UINT )) with rp_pre by lia.
+  replace (rp + 0 * sizeof ( UINT )) with rp by lia.
   replace (0 + 1 - 0) with 1 by lia.
   replace (0 + 1) with 1 by lia.
-  Exists (list_to_Z UINT_MOD (new :: nil)).
-  Exists (list_to_Z UINT_MOD (sublist 0 1 l)).
-  Exists (new :: nil).
+  Exists (new :: nil) (list_to_Z UINT_MOD (sublist 0 1 l)) (list_to_Z UINT_MOD (new :: nil)).
   assert (Hz_bound: 0 <= Znth 0 l 0 < UINT_MOD).
   { apply (list_within_bound_Znth_bound UINT_MOD l 0); try exact PreH9; lia. }
   assert (Hnew_range: 0 <= new < UINT_MOD).
   { subst new. change UINT_MOD with (2 ^ 32). apply unsigned_Lastnbits_range. lia. }
   assert (Hsingle_bound: list_within_bound UINT_MOD (new :: nil)).
   { simpl. split; [exact Hnew_range | tauto]. }
-  assert (Hborrow: new - UINT_MOD = Znth 0 l 0 - b0_non_alias).
+  assert (Hborrow: new - UINT_MOD = Znth 0 l 0 - b0).
   {
     subst new. unfold unsigned_last_nbits.
     change (2 ^ 32) with UINT_MOD.
-    replace (Znth 0 l 0 - b0_non_alias)
-      with (-(b0_non_alias - Znth 0 l 0)) by ring.
+    replace (Znth 0 l 0 - b0)
+      with (-(b0 - Znth 0 l 0)) by ring.
     rewrite Z_mod_nz_opp_full.
     - rewrite Z.mod_small by (unfold UINT_MOD in *; lia). ring.
     - rewrite Z.mod_small by (unfold UINT_MOD in *; lia). lia.
   }
   assert (Hmain:
     list_to_Z UINT_MOD (new :: nil) - 1 * UINT_MOD ^ 1 =
-    list_to_Z UINT_MOD (sublist 0 1 l) - b0_non_alias).
+    list_to_Z UINT_MOD (sublist 0 1 l) - b0).
   {
     rewrite (sublist_single 0); try lia.
     rewrite !list_to_Z_cons, !list_to_Z_nil.
@@ -562,7 +550,7 @@ Proof.
     lia.
   }
   split_pure_spatial.
-  - sep_apply_l_atomic (UIntArray.full_to_seg rp_pre 1 (new :: nil)).
+  - sep_apply_l_atomic (UIntArray.full_to_seg rp 1 (new :: nil)).
     repeat cancel.
   - repeat split_pures; dump_pre_spatial; try assumption; try lia;
       try (rewrite Zlength_cons, Zlength_nil; lia).
@@ -571,20 +559,20 @@ Qed.
 Lemma proof_of_mpn_sub_1_return_wit_1_rp_eq_ap : mpn_sub_1_return_wit_1_rp_eq_ap.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   Exists val2.
   split_pure_spatial.
   - rewrite Zsublist_nil by lia.
-    replace (Zlength l') with n_pre by lia.
-    replace (Zlength l) with n_pre by lia.
+    replace (Zlength l') with n by lia.
+    replace (Zlength l) with n by lia.
     sep_apply_l_atomic
-      (UIntArray.seg_merge_to_seg rp_pre 0 n_pre n_pre l' (@nil Z)).
+      (UIntArray.seg_merge_to_seg rp 0 n n l' (@nil Z)).
     + dump_pre_spatial; lia.
     + rewrite app_nil_r.
-      sep_apply_l_atomic (UIntArray.seg_to_full rp_pre 0 n_pre l').
-      replace (rp_pre + 0 * sizeof(UINT)) with rp_pre by lia.
-      replace (n_pre - 0) with n_pre by lia.
+      sep_apply_l_atomic (UIntArray.seg_to_full rp 0 n l').
+      replace (rp + 0 * sizeof(UINT)) with rp by lia.
+      replace (n - 0) with n by lia.
       unfold mpd_store_Z, mpd_store_list.
       Exists l'.
       split_pure_spatial.
@@ -594,7 +582,7 @@ Proof.
           try (split; assumption).
   - Intros.
     rewrite Hi in PreH9, PreH15.
-    rewrite (sublist_self l n_pre) in PreH9 by lia.
+    rewrite (sublist_self l n) in PreH9 by lia.
     rewrite PreH14 in PreH9.
     repeat split_pures; dump_pre_spatial; try assumption; try lia;
       try (split; assumption).
@@ -603,7 +591,7 @@ Qed.
 Lemma proof_of_mpn_sub_1_return_wit_2_non_alias : mpn_sub_1_return_wit_2_non_alias.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hi : i = n_pre) by lia.
+  assert (Hi : i = n) by lia.
   subst i.
   Exists val2.
   rewrite Hi.
@@ -611,14 +599,14 @@ Proof.
   unfold mpd_store_Z, mpd_store_list.
   Exists l l'.
   split_pure_spatial.
-  - sep_apply (UIntArray.seg_to_full rp_pre 0 n_pre l').
-    replace (rp_pre + 0 * sizeof(UINT)) with rp_pre by lia.
-    replace (n_pre - 0) with n_pre by lia.
+  - sep_apply (UIntArray.seg_to_full rp 0 n l').
+    replace (rp + 0 * sizeof(UINT)) with rp by lia.
+    replace (n - 0) with n by lia.
     rewrite Hi.
     rewrite PreH13.
     cancel.
   - rewrite Hi in PreH9, PreH15.
-    rewrite (sublist_self l n_pre) in PreH9 by lia.
+    rewrite (sublist_self l n) in PreH9 by lia.
     rewrite PreH14 in PreH9.
     repeat split_pures; dump_pre_spatial; try assumption; try lia;
       try (split; assumption).
@@ -678,13 +666,13 @@ Proof.
   Intros.
   unfold mpd_store_list.
   rewrite <- H3.
-  prop_apply_p (UIntArray_undef_full_full_base_neq rp_pre ap_pre n_pre l ltac:(lia) ltac:(lia)).
+  prop_apply_p (UIntArray_undef_full_full_base_neq rp ap n l ltac:(lia) ltac:(lia)).
   Intros_p Hneq.
-  sep_apply (UIntArray_full_to_mpd_store_Z_exact ap_pre n_pre l val_basic ltac:(lia) ltac:(tauto) ltac:(tauto)).
-  Exists val_basic b_pre.
+  sep_apply (UIntArray_full_to_mpd_store_Z_exact ap n l val ltac:(lia) ltac:(tauto) ltac:(tauto)).
+  Exists val b.
   split_pure_spatial.
-  - cancel (mpd_store_Z UINT_MOD ap_pre val_basic n_pre).
-    cancel (UIntArray.undef_full rp_pre n_pre).
+  - cancel (mpd_store_Z UINT_MOD ap val n).
+    cancel (UIntArray.undef_full rp n).
     Intros_r retval.
     apply derivable1_wand_sepcon_adjoint.
     Intros val'.
@@ -692,4 +680,3 @@ Proof.
     split_pure_spatial; [cancel | repeat split_pures; dump_pre_spatial; assumption].
   - repeat split_pures; dump_pre_spatial; auto; lia.
 Qed.
-

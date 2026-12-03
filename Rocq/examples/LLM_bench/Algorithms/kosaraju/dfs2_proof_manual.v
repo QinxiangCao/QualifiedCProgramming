@@ -322,62 +322,48 @@ Proof.
   dfs2_solve_split.
 Qed.
 
-Lemma proof_of_dfs2_entail_wit_2_split_goal_3 : dfs2_entail_wit_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
 
-Lemma proof_of_dfs2_entail_wit_2_split_goal_4 : dfs2_entail_wit_2_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
 
-Lemma proof_of_dfs2_entail_wit_2_split_goal_5 : dfs2_entail_wit_2_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
 
-Lemma proof_of_dfs2_entail_wit_2_split_goal_6 : dfs2_entail_wit_2_split_goal_6.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
+
+
+
+
+
+
 
 Lemma proof_of_dfs2_entail_wit_2 : dfs2_entail_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_dfs2_entail_wit_2_split_goal_1.
   - Goal_apply proof_of_dfs2_entail_wit_2_split_goal_2.
-  - Goal_apply proof_of_dfs2_entail_wit_2_split_goal_3.
-  - Goal_apply proof_of_dfs2_entail_wit_2_split_goal_4.
-  - Goal_apply proof_of_dfs2_entail_wit_2_split_goal_5.
-  - Goal_apply proof_of_dfs2_entail_wit_2_split_goal_6.
 Qed. 
 
 Lemma proof_of_dfs2_entail_wit_3_1_split_goal_1 : dfs2_entail_wit_3_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z.eq_dec (Znth w_3 vis2_m_2 0) 0) as [Hmid_zero | Hmid_marked].
-  - pose proof (PreH7 w_3 H H0 Hmid_zero) as Hsid_out_midroot.
+  destruct (Z.eq_dec (Znth w vis2_m 0) 0) as [Hmid_zero | Hmid_marked].
+  - pose proof (PreH7 w H H0 Hmid_zero) as Hsid_out_midroot.
     assert (Hsid_midroot_oldroot :
-      Znth root0_low_level_spec sid_m_2 0 =
-      Znth root0_low_level_spec sid_l_low_level_spec 0).
+      Znth root0 sid_m 0 =
+      Znth root0 sid_l 0).
     { destruct (Z.eq_dec
-        (Znth root0_low_level_spec vis2_l_low_level_spec 0) 0)
+        (Znth root0 vis2_l 0) 0)
         as [Hroot_old_zero | Hroot_old_marked].
       - apply PreH29; try assumption; lia.
       - apply PreH28; try assumption; lia. }
     congruence.
-  - pose proof (PreH6 w_3 H Hmid_marked) as Hsid_out_mid.
-    pose proof (PreH29 w_3 H Hmid_marked H1) as Hsid_mid_oldroot.
+  - pose proof (PreH6 w H Hmid_marked) as Hsid_out_mid.
+    pose proof (PreH29 w H Hmid_marked H1) as Hsid_mid_oldroot.
     congruence.
 Qed.
 
 Lemma proof_of_dfs2_entail_wit_3_1_split_goal_2 : dfs2_entail_wit_3_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH27 w_2 H H0) as Hmid_marked.
-  pose proof (PreH6 w_2 H Hmid_marked) as Hout_mid.
-  pose proof (PreH28 w_2 H H0) as Hmid_old.
+  pose proof (PreH27 w H H0) as Hmid_marked.
+  pose proof (PreH6 w H Hmid_marked) as Hout_mid.
+  pose proof (PreH28 w H H0) as Hmid_old.
   congruence.
 Qed.
 
@@ -433,21 +419,6 @@ Qed.
 
 Lemma proof_of_dfs2_entail_wit_3_2_split_goal_1 : dfs2_entail_wit_3_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
-
-Lemma proof_of_dfs2_entail_wit_3_2_split_goal_2 : dfs2_entail_wit_3_2_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
-
-Lemma proof_of_dfs2_entail_wit_3_2_split_goal_3 : dfs2_entail_wit_3_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
-
-Lemma proof_of_dfs2_entail_wit_3_2_split_goal_4 : dfs2_entail_wit_3_2_split_goal_4.
-Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (Z_lt_ge_dec j i) as [Hlt | Hge].
   - apply PreH19; lia.
@@ -457,58 +428,47 @@ Proof.
     exact PreH1.
 Qed.
 
-Lemma proof_of_dfs2_entail_wit_3_2_split_goal_5 : dfs2_entail_wit_3_2_split_goal_5.
+Lemma proof_of_dfs2_entail_wit_3_2_split_goal_2 : dfs2_entail_wit_3_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  eapply dfs2_skip_close.
-  - rewrite <- PreH7. exact PreH10.
-  - rewrite PreH4. lia.
-  - rewrite <- PreH26. exact PreH1.
-  - exact PreH5.
+  eapply dfs2_skip_close; eauto.
+  - rewrite <- PreH7; exact PreH10.
+  - rewrite <- PreH26, PreH4; lia.
+  - rewrite <- PreH26; exact PreH1.
 Qed.
+
+
+
+
+
+
+
+
 
 Lemma proof_of_dfs2_entail_wit_3_2 : dfs2_entail_wit_3_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_1.
   - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_2.
-  - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_3.
-  - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_4.
-  - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_5.
 Qed. 
 
 Lemma proof_of_dfs2_return_wit_1_split_goal_1 : dfs2_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
+  eapply dfs2_return_close; eauto.
+  rewrite <- PreH7; lia.
 Qed.
 
-Lemma proof_of_dfs2_return_wit_1_split_goal_2 : dfs2_return_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
 
-Lemma proof_of_dfs2_return_wit_1_split_goal_3 : dfs2_return_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-Qed.
 
-Lemma proof_of_dfs2_return_wit_1_split_goal_4 : dfs2_return_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  eapply (dfs2_return_close g_low_level_spec fadj_col_l_low_level_spec
-    fadj_row_l_low_level_spec root0_low_level_spec u0_low_level_spec i
-    vis2_m sid_m root_v_low_level_spec X_low_level_spec).
-  - rewrite <- PreH7. lia.
-  - exact PreH5.
-Qed.
+
+
+
 
 Lemma proof_of_dfs2_return_wit_1 : dfs2_return_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_dfs2_return_wit_1_split_goal_1.
-  - Goal_apply proof_of_dfs2_return_wit_1_split_goal_2.
-  - Goal_apply proof_of_dfs2_return_wit_1_split_goal_3.
-  - Goal_apply proof_of_dfs2_return_wit_1_split_goal_4.
 Qed. 
 
 Lemma proof_of_dfs2_partial_solve_wit_13_pure_split_goal_1 : dfs2_partial_solve_wit_13_pure_split_goal_1.
@@ -517,16 +477,16 @@ Proof.
   subst v.
   assert (Hrecurse :
     safeExec
-      (pre_dfs2 g_low_level_spec fadj_col_l_low_level_spec
-         fadj_row_l_low_level_spec vis2_m sid_m root_v_low_level_spec)
-      (bind (dfs_scc g_low_level_spec root0_low_level_spec
-        (Znth i fadj_col_l_low_level_spec 0))
-        (dfs_scc_fromK g_low_level_spec fadj_col_l_low_level_spec
-          fadj_row_l_low_level_spec root0_low_level_spec
-          u0_low_level_spec (i + 1))) X_low_level_spec).
-  { eapply (dfs2_recurse_close g_low_level_spec fadj_col_l_low_level_spec
-      fadj_row_l_low_level_spec root0_low_level_spec u0_low_level_spec i
-      vis2_m sid_m root_v_low_level_spec X_low_level_spec).
+      (pre_dfs2 g fadj_col_l
+         fadj_row_l vis2_m sid_m root_v)
+      (bind (dfs_scc g root0
+        (Znth i fadj_col_l 0))
+        (dfs_scc_fromK g fadj_col_l
+          fadj_row_l root0
+          u0 (i + 1))) X).
+  { eapply (dfs2_recurse_close g fadj_col_l
+      fadj_row_l root0 u0 i
+      vis2_m sid_m root_v X).
     - rewrite <- PreH21. exact PreH24.
     - rewrite PreH18. lia.
     - exact PreH15.
@@ -542,40 +502,35 @@ Proof.
 Qed. 
 Lemma proof_of_dfs2_low_level_spec_entail_bind_spec : dfs2_low_level_spec_entail_bind_spec.
 Proof.
-  unfold dfs2_low_level_spec_entail_bind_spec.
-  intros B root u_pre n_pre fadj_col_pre fadj_row_pre vis2_pre sid_pre g_bind_spec fadj_col_l_bind_spec fadj_row_l_bind_spec vis2_l_bind_spec sid_l_bind_spec root_v_bind_spec root0_bind_spec X_bind_spec f_bind_spec.
-  LLM_pre_process ltac:(lia || nia || int_auto).
+  LLM_pre_process ltac:(lia || int_auto).
   match goal with
   | Hsafe : safeExec _ (bind _ _) _ |- _ =>
       apply safeExec_bind in Hsafe as
         (X_low_level_spec & Hsafe_first & Hsafe_cont)
   end.
-  Exists g_bind_spec fadj_col_l_bind_spec fadj_row_l_bind_spec
-    vis2_l_bind_spec sid_l_bind_spec root_v_bind_spec X_low_level_spec
-    root0_bind_spec n_pre u_pre fadj_col_pre fadj_row_pre vis2_pre sid_pre.
-  eapply derivable1_trans.
-  { apply derivable1_sepcon_emp_r. }
-  apply derivable1_sepcon_mono.
-  - Right.
-    split_pure_spatial.
-    + cancel (IntArray.full fadj_col_pre
-        (m_of fadj_row_l_bind_spec) fadj_col_l_bind_spec).
-      cancel (IntArray.full fadj_row_pre
-        (n_pre + 1) fadj_row_l_bind_spec).
-      cancel (IntArray.full vis2_pre n_pre vis2_l_bind_spec).
-      cancel (IntArray.full sid_pre n_pre sid_l_bind_spec).
-    + split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
-  - apply derivable1_wand_sepcon_adjoint.
+  Exists g fadj_col_l fadj_row_l
+    vis2_l sid_l root_v X_low_level_spec
+    root0 n u fadj_col fadj_row vis2 sid.
+  Right.
+  split_pure_spatial.
+  2: { split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia. }
+  cancel (IntArray.full fadj_col
+        (m_of fadj_row_l) fadj_col_l).
+      cancel (IntArray.full fadj_row
+        (n + 1) fadj_row_l).
+      cancel (IntArray.full vis2 n vis2_l).
+      cancel (IntArray.full sid n sid_l).
+  apply derivable1_wand_sepcon_adjoint.
     Intros vis2_l_out sid_l_out.
     Exists vis2_l_out sid_l_out.
     split_pure_spatial.
-    + cancel (IntArray.full fadj_col_pre
-        (m_of fadj_row_l_bind_spec) fadj_col_l_bind_spec).
-      cancel (IntArray.full fadj_row_pre
-        (n_pre + 1) fadj_row_l_bind_spec).
-      cancel (IntArray.full vis2_pre n_pre vis2_l_out).
-      cancel (IntArray.full sid_pre n_pre sid_l_out).
-    + split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
+    - cancel (IntArray.full fadj_col
+        (m_of fadj_row_l) fadj_col_l).
+      cancel (IntArray.full fadj_row
+        (n + 1) fadj_row_l).
+      cancel (IntArray.full vis2 n vis2_l_out).
+      cancel (IntArray.full sid n sid_l_out).
+    - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
       match goal with
       | Hret : safeExec _ (return tt) X_low_level_spec |- _ =>
           exact (Hsafe_cont _ tt Hret)
@@ -584,56 +539,51 @@ Qed.
 
 Lemma proof_of_dfs2_low_level_spec_entail_phase2_spec : dfs2_low_level_spec_entail_phase2_spec.
 Proof.
-  unfold dfs2_low_level_spec_entail_phase2_spec.
-  intros root_pre u_pre n_pre fadj_col_pre fadj_row_pre vis2_pre sid_pre g_phase2_spec fadj_col_l_phase2_spec fadj_row_l_phase2_spec vis1_l_phase2_spec vis2_l_phase2_spec sid_before_l_phase2_spec sid_l_phase2_spec fin_l_phase2_spec order_l_phase2_spec timer_v_phase2_spec k_phase2_spec.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists g_phase2_spec fadj_col_l_phase2_spec
-    fadj_row_l_phase2_spec vis2_l_phase2_spec
-    sid_l_phase2_spec root_pre
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists g fadj_col_l
+    fadj_row_l vis2_l
+    sid_l root
     (fun _ st' =>
-       dfs2_phase2_state_post g_phase2_spec fin_l_phase2_spec
-         vis2_l_phase2_spec sid_l_phase2_spec n_pre root_pre st')
-    root_pre n_pre u_pre fadj_col_pre fadj_row_pre vis2_pre sid_pre.
-  eapply derivable1_trans.
-  { apply derivable1_sepcon_emp_r. }
-  apply derivable1_sepcon_mono.
-  - Left.
-    split_pure_spatial.
-    + cancel (IntArray.full fadj_col_pre
-        (m_of fadj_row_l_phase2_spec) fadj_col_l_phase2_spec).
-      cancel (IntArray.full fadj_row_pre
-        (n_pre + 1) fadj_row_l_phase2_spec).
-      cancel (IntArray.full vis2_pre n_pre vis2_l_phase2_spec).
-      cancel (IntArray.full sid_pre n_pre sid_l_phase2_spec).
-    + split_pures; dump_pre_spatial;
+       dfs2_phase2_state_post g fin_l
+         vis2_l sid_l n root st')
+    root n u fadj_col fadj_row vis2 sid.
+  Left.
+  split_pure_spatial.
+  2: { split_pures; dump_pre_spatial;
         try solve [assumption | reflexivity | lia |
-          eapply dfs2_phase2_safeExec_state_post; eauto; lia].
-  - apply derivable1_wand_sepcon_adjoint.
+          eapply dfs2_phase2_safeExec_state_post; eauto; lia]. }
+  cancel (IntArray.full fadj_col
+        (m_of fadj_row_l) fadj_col_l).
+      cancel (IntArray.full fadj_row
+        (n + 1) fadj_row_l).
+      cancel (IntArray.full vis2 n vis2_l).
+      cancel (IntArray.full sid n sid_l).
+  apply derivable1_wand_sepcon_adjoint.
     Intros vis2_l_out sid_l_out.
     assert (Hphase2_pair :
-      dfs2_phase2_post g_phase2_spec n_pre vis2_l_phase2_spec
-        sid_l_phase2_spec vis2_l_out sid_l_out root_pre /\
-      phase2_sequence_residual_refinement g_phase2_spec
-        fin_l_phase2_spec order_l_phase2_spec vis1_l_phase2_spec
-        vis2_l_out sid_l_out timer_v_phase2_spec n_pre
-        (k_phase2_spec + 1)).
+      dfs2_phase2_post g n vis2_l
+        sid_l vis2_l_out sid_l_out root /\
+      phase2_sequence_residual_refinement g
+        fin_l order_l vis1_l
+        vis2_l_out sid_l_out timer_v n
+        (k + 1)).
     {
       match goal with
       | Hret : safeExec
-          (pre_dfs2 g_phase2_spec fadj_col_l_phase2_spec
-            fadj_row_l_phase2_spec vis2_l_out sid_l_out _)
+          (pre_dfs2 g fadj_col_l
+            fadj_row_l vis2_l_out sid_l_out _)
           (return tt)
           (fun _ st' =>
-             dfs2_phase2_state_post g_phase2_spec fin_l_phase2_spec
-               vis2_l_phase2_spec sid_l_phase2_spec n_pre root_pre st')
+             dfs2_phase2_state_post g fin_l
+               vis2_l sid_l n root st')
           |- _ =>
           eapply dfs2_phase2_post_and_residual_from_return; eauto; lia
       end.
     }
     assert (Hhigh :
-      dfs2_high_level_post g_phase2_spec fadj_col_l_phase2_spec
-        fadj_row_l_phase2_spec vis2_l_phase2_spec sid_l_phase2_spec
-        vis2_l_out sid_l_out root_pre root_pre n_pre).
+      dfs2_high_level_post g fadj_col_l
+        fadj_row_l vis2_l sid_l
+        vis2_l_out sid_l_out root root n).
     {
       unfold dfs2_high_level_post.
       split; [assumption |].
@@ -654,13 +604,13 @@ Proof.
     }
     Exists vis2_l_out sid_l_out.
     split_pure_spatial.
-    + cancel (IntArray.full fadj_col_pre
-        (m_of fadj_row_l_phase2_spec) fadj_col_l_phase2_spec).
-      cancel (IntArray.full fadj_row_pre
-        (n_pre + 1) fadj_row_l_phase2_spec).
-      cancel (IntArray.full vis2_pre n_pre vis2_l_out).
-      cancel (IntArray.full sid_pre n_pre sid_l_out).
-    + split_pures; dump_pre_spatial;
+    - cancel (IntArray.full fadj_col
+        (m_of fadj_row_l) fadj_col_l).
+      cancel (IntArray.full fadj_row
+        (n + 1) fadj_row_l).
+      cancel (IntArray.full vis2 n vis2_l_out).
+      cancel (IntArray.full sid n sid_l_out).
+    - split_pures; dump_pre_spatial;
         try solve [assumption | reflexivity | lia |
           exact Hhigh |
           exact (proj1 Hphase2_pair) |
@@ -669,68 +619,60 @@ Qed.
 
 Lemma proof_of_dfs2_low_level_spec_entail_high_level_spec : dfs2_low_level_spec_entail_high_level_spec.
 Proof.
-  unfold dfs2_low_level_spec_entail_high_level_spec.
-  intros root_pre u_pre n_pre fadj_col_pre fadj_row_pre vis2_pre sid_pre g_high_level_spec fadj_col_l_high_level_spec fadj_row_l_high_level_spec vis2_l_high_level_spec sid_l_high_level_spec.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  Exists g_high_level_spec fadj_col_l_high_level_spec
-    fadj_row_l_high_level_spec vis2_l_high_level_spec
-    sid_l_high_level_spec root_pre (fun _ _ => True)
-    root_pre n_pre u_pre fadj_col_pre fadj_row_pre vis2_pre sid_pre.
+  LLM_pre_process ltac:(lia || int_auto).
+  Exists g fadj_col_l
+    fadj_row_l vis2_l
+    sid_l root (fun _ _ => True)
+    root n u fadj_col fadj_row vis2 sid.
   apply derivable1_orp_elim.
-  - pre_process.
-    eapply derivable1_trans.
-    { apply derivable1_sepcon_emp_r. }
-    apply derivable1_sepcon_mono.
-    + Left.
-      split_pure_spatial.
-      * cancel (IntArray.full fadj_col_pre
-          (m_of fadj_row_l_high_level_spec) fadj_col_l_high_level_spec).
-        cancel (IntArray.full fadj_row_pre
-          (n_pre + 1) fadj_row_l_high_level_spec).
-        cancel (IntArray.full vis2_pre n_pre vis2_l_high_level_spec).
-        cancel (IntArray.full sid_pre n_pre sid_l_high_level_spec).
-      * split_pures; dump_pre_spatial;
+  - LLM_pre_process ltac:(lia || int_auto).
+  Left.
+  split_pure_spatial.
+  2: { split_pures; dump_pre_spatial;
           try solve [assumption | reflexivity | lia |
-            eapply dfs2_safeExec_true; eauto; lia].
-    + apply derivable1_wand_sepcon_adjoint.
+            eapply dfs2_safeExec_true; eauto; lia]. }
+  cancel (IntArray.full fadj_col
+          (m_of fadj_row_l) fadj_col_l).
+        cancel (IntArray.full fadj_row
+          (n + 1) fadj_row_l).
+        cancel (IntArray.full vis2 n vis2_l).
+        cancel (IntArray.full sid n sid_l).
+  apply derivable1_wand_sepcon_adjoint.
       Intros vis2_l_out sid_l_out.
       Exists vis2_l_out sid_l_out.
       split_pure_spatial.
-      * cancel (IntArray.full fadj_col_pre
-          (m_of fadj_row_l_high_level_spec) fadj_col_l_high_level_spec).
-        cancel (IntArray.full fadj_row_pre
-          (n_pre + 1) fadj_row_l_high_level_spec).
-        cancel (IntArray.full vis2_pre n_pre vis2_l_out).
-        cancel (IntArray.full sid_pre n_pre sid_l_out).
-      * split_pures; dump_pre_spatial;
+      + cancel (IntArray.full fadj_col
+          (m_of fadj_row_l) fadj_col_l).
+        cancel (IntArray.full fadj_row
+          (n + 1) fadj_row_l).
+        cancel (IntArray.full vis2 n vis2_l_out).
+        cancel (IntArray.full sid n sid_l_out).
+      + split_pures; dump_pre_spatial;
           try solve [assumption | reflexivity | lia |
             eapply dfs2_low_level_to_high_level; eauto; lia].
-  - pre_process.
-    eapply derivable1_trans.
-  { apply derivable1_sepcon_emp_r. }
-    apply derivable1_sepcon_mono.
-    + Right.
-    split_pure_spatial.
-      * cancel (IntArray.full fadj_col_pre
-        (m_of fadj_row_l_high_level_spec) fadj_col_l_high_level_spec).
-      cancel (IntArray.full fadj_row_pre
-        (n_pre + 1) fadj_row_l_high_level_spec).
-      cancel (IntArray.full vis2_pre n_pre vis2_l_high_level_spec).
-      cancel (IntArray.full sid_pre n_pre sid_l_high_level_spec).
-      * split_pures; dump_pre_spatial;
+  - LLM_pre_process ltac:(lia || int_auto).
+  Right.
+  split_pure_spatial.
+  2: { split_pures; dump_pre_spatial;
         try solve [assumption | reflexivity | lia |
-          eapply dfs2_safeExec_true; eauto; lia].
-    + apply derivable1_wand_sepcon_adjoint.
+          eapply dfs2_safeExec_true; eauto; lia]. }
+  cancel (IntArray.full fadj_col
+        (m_of fadj_row_l) fadj_col_l).
+      cancel (IntArray.full fadj_row
+        (n + 1) fadj_row_l).
+      cancel (IntArray.full vis2 n vis2_l).
+      cancel (IntArray.full sid n sid_l).
+  apply derivable1_wand_sepcon_adjoint.
     Intros vis2_l_out sid_l_out.
     Exists vis2_l_out sid_l_out.
     split_pure_spatial.
-      * cancel (IntArray.full fadj_col_pre
-        (m_of fadj_row_l_high_level_spec) fadj_col_l_high_level_spec).
-      cancel (IntArray.full fadj_row_pre
-        (n_pre + 1) fadj_row_l_high_level_spec).
-      cancel (IntArray.full vis2_pre n_pre vis2_l_out).
-      cancel (IntArray.full sid_pre n_pre sid_l_out).
-      * split_pures; dump_pre_spatial;
+      + cancel (IntArray.full fadj_col
+        (m_of fadj_row_l) fadj_col_l).
+      cancel (IntArray.full fadj_row
+        (n + 1) fadj_row_l).
+      cancel (IntArray.full vis2 n vis2_l_out).
+      cancel (IntArray.full sid n sid_l_out).
+      + split_pures; dump_pre_spatial;
         try solve [assumption | reflexivity | lia |
           eapply dfs2_low_level_to_high_level; eauto; lia].
 Qed. 

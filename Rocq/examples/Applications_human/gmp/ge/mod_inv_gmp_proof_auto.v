@@ -80,25 +80,16 @@ Proof. Admitted.
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_8 : mod_inv_gmp_partial_solve_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_9_pure : mod_inv_gmp_partial_solve_wit_9_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_9 : mod_inv_gmp_partial_solve_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_10 : mod_inv_gmp_partial_solve_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_11_pure : mod_inv_gmp_partial_solve_wit_11_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_11 : mod_inv_gmp_partial_solve_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_12 : mod_inv_gmp_partial_solve_wit_12.
-Proof. Admitted.
-
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_13_pure : mod_inv_gmp_partial_solve_wit_13_pure.
 Proof. Admitted.
 
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_13 : mod_inv_gmp_partial_solve_wit_13.
@@ -113,9 +104,6 @@ Proof. Admitted.
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_16 : mod_inv_gmp_partial_solve_wit_16.
 Proof. Admitted.
 
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_17_pure : mod_inv_gmp_partial_solve_wit_17_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_17 : mod_inv_gmp_partial_solve_wit_17.
 Proof. Admitted.
 
@@ -125,37 +113,19 @@ Proof. Admitted.
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_19 : mod_inv_gmp_partial_solve_wit_19.
 Proof. Admitted.
 
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_20_pure : mod_inv_gmp_partial_solve_wit_20_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_20 : mod_inv_gmp_partial_solve_wit_20.
-Proof. Admitted.
-
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_21_pure : mod_inv_gmp_partial_solve_wit_21_pure.
 Proof. Admitted.
 
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_21 : mod_inv_gmp_partial_solve_wit_21.
 Proof. Admitted.
 
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_22_pure : mod_inv_gmp_partial_solve_wit_22_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_22 : mod_inv_gmp_partial_solve_wit_22.
-Proof. Admitted.
-
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_23_pure : mod_inv_gmp_partial_solve_wit_23_pure.
 Proof. Admitted.
 
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_23 : mod_inv_gmp_partial_solve_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_24_pure : mod_inv_gmp_partial_solve_wit_24_pure.
-Proof. Admitted.
-
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_24 : mod_inv_gmp_partial_solve_wit_24.
-Proof. Admitted.
-
-Lemma proof_of_mod_inv_gmp_partial_solve_wit_25_pure : mod_inv_gmp_partial_solve_wit_25_pure.
 Proof. Admitted.
 
 Lemma proof_of_mod_inv_gmp_partial_solve_wit_25 : mod_inv_gmp_partial_solve_wit_25.

@@ -313,9 +313,9 @@ Proof.
   aggressive_pre_process.
   Exists (1 :: nil).
   split_pure_spatial.
-  - sep_apply (IntArray.seg_single power_pre 0 1).
+  - sep_apply (IntArray.seg_single power 0 1).
     simpl Z.add.
-    cancel (IntArray.seg power_pre 0 1 (1 :: nil)).
+    cancel (IntArray.seg power 0 1 (1 :: nil)).
   - split_pures; dump_pre_spatial.
     + lia.
     + lia.
@@ -334,8 +334,8 @@ Proof.
   pose proof PreH5 as Hprefix.
   replace
     (signed_last_nbits
-      ((Znth (i - 1 - 0) power_l_2 0 * 10) % 1000000007) 32)
-    with ((Znth (i - 1) power_l_2 0 * 10) mod 1000000007).
+      ((Znth (i - 1 - 0) power_l 0 * 10) % 1000000007) 32)
+    with ((Znth (i - 1) power_l 0 * 10) mod 1000000007).
   - (*intros power_l i Hi_lt Hi_lo Hi_hi Hprefix.*)
     rewrite PowerPrefix_view in * by view_bounds.
     destruct Hprefix as [Hlen [Hbounds Hpower]].
@@ -349,7 +349,7 @@ Proof.
       * rewrite Znth_app_left__digits_power_and_zero_init by lia.
         apply Hpower; lia.
       * assert (idx = i) by lia; subst idx.
-        replace i with (Zlength power_l_2) at 1 by lia.
+        replace i with (Zlength power_l) at 1 by lia.
         rewrite Znth_app_last__digits_power_and_zero_init.
         rewrite Hpower by lia.
         unfold digit_sum_modulus.
@@ -390,10 +390,10 @@ Proof.
   aggressive_pre_process.
   Exists (@nil Z).
   split_pure_spatial.
-  - sep_apply (IntArray.undef_full_to_undef_seg dp_pre 200).
+  - sep_apply (IntArray.undef_full_to_undef_seg dp 200).
     simpl Z.mul.
     rewrite IntArray.seg_empty.
-    cancel (IntArray.undef_seg dp_pre 0 200).
+    cancel (IntArray.undef_seg dp 0 200).
     split_pure_spatial.
     + easy.
     + dump_pre_spatial; lia.
@@ -414,20 +414,20 @@ Qed.
 Lemma proof_of_digits_sum_init_entail_wit_4 : digits_sum_init_entail_wit_4.
 Proof.
   aggressive_pre_process.
-  Exists dp_l_2.
+  Exists dp_l.
   replace (i * 10 + 0) with (i * 10) by lia.
   split_pure_spatial.
-  - cancel (IntArray.seg dp_pre 0 (i * 10) dp_l_2).
+  - cancel (IntArray.seg dp 0 (i * 10) dp_l).
   - split_pures; dump_pre_spatial; first [lia | assumption].
 Qed.
 
 Lemma proof_of_digits_sum_init_entail_wit_5 : digits_sum_init_entail_wit_5.
 Proof.
   aggressive_pre_process.
-  Exists (dp_l_2 ++ 0 :: nil).
+  Exists (dp_l ++ 0 :: nil).
   split_pure_spatial.
   - replace (i * 10 + (j + 1)) with (i * 10 + j + 1) by lia.
-    cancel (IntArray.seg dp_pre 0 (i * 10 + j + 1) (dp_l_2 ++ 0 :: nil)).
+    cancel (IntArray.seg dp 0 (i * 10 + j + 1) (dp_l ++ 0 :: nil)).
   - split_pures; dump_pre_spatial; try view_bounds; try assumption.
     apply Forall_app. split; [assumption|]. repeat constructor.
 Qed.
@@ -435,11 +435,11 @@ Qed.
 Lemma proof_of_digits_sum_init_entail_wit_6 : digits_sum_init_entail_wit_6.
 Proof.
   aggressive_pre_process.
-  Exists dp_l_2.
+  Exists dp_l.
   assert (j = 10) by lia; subst j.
   replace ((i + 1) * 10) with (i * 10 + 10) by lia.
   split_pure_spatial.
-  - cancel (IntArray.seg dp_pre 0 (i * 10 + 10) dp_l_2).
+  - cancel (IntArray.seg dp 0 (i * 10 + 10) dp_l).
   - split_pures; dump_pre_spatial; try lia; assumption.
 Qed.
 
@@ -448,7 +448,7 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   rewrite DigitDPBaseProgress_view by view_bounds.
   repeat split; try lia.
-  intros k Hk _. symmetry. exact ((proj1 (Forall_Znth (eq 0) 0 dp_l_2)) PreH5 k ltac:(lia)).
+  intros k Hk _. symmetry. exact ((proj1 (Forall_Znth (eq 0) 0 dp_l)) PreH5 k ltac:(lia)).
 Qed.
 
 Lemma proof_of_digits_sum_init_entail_wit_7 : digits_sum_init_entail_wit_7.
@@ -462,26 +462,26 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   rewrite DigitDPBaseProgress_view in * by view_bounds.
   repeat split; try lia.
-  - replace 200 with (Zlength dp_l_2) by lia.
-    apply (Zlength_replace_Znth dp_l_2 (10+j) j).
+  - replace 200 with (Zlength dp_l) by lia.
+    apply (Zlength_replace_Znth dp_l (10+j) j).
   - intros j0 Hj0.
     destruct PreH5 as [Hlength [_ [Hforall1 _]]].
     destruct (Z.eq_dec j j0) as [Heq | Hneq].
     + subst j0.
-      apply (Znth_replace_Znth_Same 0 dp_l_2 (10+j) j); lia.
+      apply (Znth_replace_Znth_Same 0 dp_l (10+j) j); lia.
     + assert (Hj0': 0 <= j0 < j) by lia.
-      assert (Hreplace: Znth (10 + j0) (replace_Znth (10 + j) j dp_l_2) 0 = Znth (10 + j0) dp_l_2 0).
+      assert (Hreplace: Znth (10 + j0) (replace_Znth (10 + j) j dp_l) 0 = Znth (10 + j0) dp_l 0).
       {
-        apply (Znth_replace_Znth_Diff 0 dp_l_2 (10+j) (10+j0) j); lia.
+        apply (Znth_replace_Znth_Diff 0 dp_l (10+j) (10+j0) j); lia.
       }
-      replace (Znth (10 + j0) (replace_Znth (10 + j) j dp_l_2) 0) with (Znth (10 + j0) dp_l_2 0) by lia.
+      replace (Znth (10 + j0) (replace_Znth (10 + j) j dp_l) 0) with (Znth (10 + j0) dp_l 0) by lia.
       apply Hforall1; lia.
   - intros k Hk1 Hk2.
-    assert (Hreplace : Znth k (replace_Znth (10 + j) j dp_l_2) 0 = Znth k dp_l_2 0).
+    assert (Hreplace : Znth k (replace_Znth (10 + j) j dp_l) 0 = Znth k dp_l 0).
     {
-      apply (Znth_replace_Znth_Diff 0 dp_l_2 (10+j) k j); lia.
+      apply (Znth_replace_Znth_Diff 0 dp_l (10+j) k j); lia.
     }
-    replace (Znth k (replace_Znth (10 + j) j dp_l_2) 0) with (Znth k dp_l_2 0) by lia.
+    replace (Znth k (replace_Znth (10 + j) j dp_l) 0) with (Znth k dp_l 0) by lia.
     destruct PreH5 as [_ [_ [_ Hforall2]]].
     apply Hforall2; lia.
 Qed.
@@ -513,7 +513,7 @@ Proof.
     destruct (Z.eq_dec places 1) as [H_places_eq1 | H_places_neq1].
     + subst places.
       specialize (Hdpold leading Hleading).
-      replace (Znth (1 * 10 + leading) dp_l_2 0) with leading.
+      replace (Znth (1 * 10 + leading) dp_l 0) with leading.
       unfold digit_sum_modulus.
       pose proof Z.mod_small as Hmod.
       assert (Hleading': 0 <= leading < 1000000007) by lia.
@@ -593,45 +593,45 @@ Proof.
   unfold PowerTable in PreH10.
   rename PreH10 into Hpower.
   specialize (Hpower (i - 2) ltac:(lia)).
-  assert (Hpower_nonnegative : 0 <= Znth (i - 2) power_l_2 0).
+  assert (Hpower_nonnegative : 0 <= Znth (i - 2) power_l 0).
   { rewrite Hpower.
     exact (proj1 (Z.mod_pos_bound (10 ^ (i - 2))
       digit_sum_modulus ltac:(unfold digit_sum_modulus; lia))). }
   assert (Hprevious_nonnegative :
-    0 <= Znth ((i - 1) * 10 + k) dp_l_2 0).
+    0 <= Znth ((i - 1) * 10 + k) dp_l 0).
   { rewrite Hprevious by lia.
     unfold DigitDPValue.
     destruct (Z.eq_dec (i - 1) 1);
       exact (proj1 (Z.mod_pos_bound _ digit_sum_modulus
         ltac:(unfold digit_sum_modulus; lia))). }
-  assert (Hcell_nonnegative : 0 <= Znth (i * 10 + j) dp_l_2 0).
+  assert (Hcell_nonnegative : 0 <= Znth (i * 10 + j) dp_l 0).
   { rewrite Hcell.
     exact (proj1 (Z.mod_pos_bound
       (partial + k * 10 ^ (i - 2) * j) digit_sum_modulus
       ltac:(unfold digit_sum_modulus; lia))). }
   rewrite (Z.rem_mod_nonneg
-    (Znth (i - 2) power_l_2 0 * j) 1000000007) by nia.
+    (Znth (i - 2) power_l 0 * j) 1000000007) by nia.
   pose proof (Z.mod_pos_bound
-    (Znth (i - 2) power_l_2 0 * j) 1000000007 ltac:(lia)) as Hinner_mod.
+    (Znth (i - 2) power_l 0 * j) 1000000007 ltac:(lia)) as Hinner_mod.
   rewrite (Z.rem_mod_nonneg
-    (Znth ((i - 1) * 10 + k) dp_l_2 0 +
-     (Znth (i - 2) power_l_2 0 * j) mod 1000000007)
+    (Znth ((i - 1) * 10 + k) dp_l 0 +
+     (Znth (i - 2) power_l 0 * j) mod 1000000007)
     1000000007) by nia.
   pose proof (Z.mod_pos_bound
-    (Znth ((i - 1) * 10 + k) dp_l_2 0 +
-     (Znth (i - 2) power_l_2 0 * j) mod 1000000007)
+    (Znth ((i - 1) * 10 + k) dp_l 0 +
+     (Znth (i - 2) power_l 0 * j) mod 1000000007)
     1000000007 ltac:(lia)) as Hmiddle_mod.
   rewrite (Z.rem_mod_nonneg
-    (Znth (i * 10 + j) dp_l_2 0 +
-     (Znth ((i - 1) * 10 + k) dp_l_2 0 +
-      (Znth (i - 2) power_l_2 0 * j) mod 1000000007) mod
+    (Znth (i * 10 + j) dp_l 0 +
+     (Znth ((i - 1) * 10 + k) dp_l 0 +
+      (Znth (i - 2) power_l 0 * j) mod 1000000007) mod
       1000000007)
     1000000007) by nia.
   unfold signed_last_nbits.
   set (raw :=
-    ((Znth (i * 10 + j) dp_l_2 0 +
-      (Znth ((i - 1) * 10 + k) dp_l_2 0 +
-       (Znth (i - 2) power_l_2 0 * j) mod 1000000007) mod
+    ((Znth (i * 10 + j) dp_l 0 +
+      (Znth ((i - 1) * 10 + k) dp_l 0 +
+       (Znth (i - 2) power_l 0 * j) mod 1000000007) mod
        1000000007) mod 1000000007)).
   set (cell :=
     (let v := raw mod (2 ^ 32) in
@@ -654,10 +654,10 @@ Proof.
   - intros p d Hp Hd.
     rewrite Znth_replace_Znth_Diff by (try rewrite Hlen; lia).
     apply Hlater; assumption.
-  - exists ((partial + Znth ((i - 1) * 10 + k) dp_l_2 0) mod
+  - exists ((partial + Znth ((i - 1) * 10 + k) dp_l 0) mod
       digit_sum_modulus).
     split.
-    + rewrite <- (Znth_replace_Znth_Diff 0 dp_l_2
+    + rewrite <- (Znth_replace_Znth_Diff 0 dp_l
         (i * 10 + j) ((i - 1) * 10 + k) cell)
         by (try rewrite Hlen; lia).
       apply InnerCandidateDigitSum_step.
@@ -679,7 +679,7 @@ Proof.
       rewrite Hcell, Hpower.
       unfold digit_sum_modulus.
       apply (digit_dp_cell_mod_update__digits_dp_cell
-        partial (Znth ((i - 1) * 10 + k) dp_l_2 0)
+        partial (Znth ((i - 1) * 10 + k) dp_l 0)
         (10 ^ (i - 2)) k j 1000000007).
       lia.
 Qed.
@@ -721,7 +721,7 @@ Proof.
       subst d.
       rewrite Hcell.
       pose proof (InnerCandidateDigitSum_ten__digits_dp_row
-        dp_l_2 (i - 1) partial ltac:(lia)
+        dp_l (i - 1) partial ltac:(lia)
         (fun suffix Hsuffix =>
           Hprevious (i - 1) suffix ltac:(lia) Hsuffix)
         Hinner) as Hpartial.
@@ -923,9 +923,9 @@ Proof.
     assert (Hbound : 10 ^ (i - 1) <= 10 ^ 18).
     { apply Z.pow_le_mono_r; lia. }
     change (10 ^ (i - 1) <= 1000000000000000000) in Hbound.
-    assert (Hxpos : 0 < x_pre).
+    assert (Hxpos : 0 < x).
     { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x_pre (10 ^ (i - 1)) Hpos ltac:(lia)) as Hrem.
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hrem.
     lia.
 Qed.
 
@@ -941,9 +941,9 @@ Proof.
   - subst power_ll.
     assert (Hpos : 0 < 10 ^ (i - 1)).
     { apply Z.pow_pos_nonneg; lia. }
-    assert (Hxpos : 0 < x_pre).
+    assert (Hxpos : 0 < x).
     { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x_pre (10 ^ (i - 1)) Hpos ltac:(lia)) as Hrem.
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hrem.
     lia.
 Qed.
 
@@ -990,13 +990,13 @@ Proof.
   - lia.
   - subst power_ll.
     assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
-    assert (Hxpos : 0 < x_pre).
+    assert (Hxpos : 0 < x).
     { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x_pre (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
-    pose proof (Z.rem_bound_pos_pos (Z.rem x_pre (10 ^ (i - 1)) + 1)
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
+    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
       1000000007 ltac:(lia) ltac:(lia)) as Hlow.
-    assert (Hquot : 0 <= Z.quot x_pre (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
-    pose proof (Z.rem_bound_pos_pos (Z.quot x_pre (10 ^ (i - 1))) 10
+    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
+    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
       ltac:(lia) ltac:(lia)) as Hdigit.
     nia.
 Qed.
@@ -1012,13 +1012,13 @@ Proof.
   - lia.
   - subst power_ll.
     assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
-    assert (Hxpos : 0 < x_pre).
+    assert (Hxpos : 0 < x).
     { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x_pre (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
-    pose proof (Z.rem_bound_pos_pos (Z.rem x_pre (10 ^ (i - 1)) + 1)
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
+    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
       1000000007 ltac:(lia) ltac:(lia)) as Hlow.
-    assert (Hquot : 0 <= Z.quot x_pre (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
-    pose proof (Z.rem_bound_pos_pos (Z.quot x_pre (10 ^ (i - 1))) 10
+    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
+    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
       ltac:(lia) ltac:(lia)) as Hdigit.
     nia.
 Qed.
@@ -1041,17 +1041,17 @@ Proof.
   - lia.
   - subst power_ll.
     assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
-    assert (Hxpos : 0 < x_pre).
+    assert (Hxpos : 0 < x).
     { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x_pre (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
-    pose proof (Z.rem_bound_pos_pos (Z.rem x_pre (10 ^ (i - 1)) + 1)
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
+    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
       1000000007 ltac:(lia) ltac:(lia)) as Hlow.
-    assert (Hquot : 0 <= Z.quot x_pre (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
-    pose proof (Z.rem_bound_pos_pos (Z.quot x_pre (10 ^ (i - 1))) 10
+    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
+    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
       ltac:(lia) ltac:(lia)) as Hdigit.
     pose proof (Z.rem_bound_pos_pos
-      (Z.rem (Z.rem x_pre (10 ^ (i - 1)) + 1) 1000000007 *
-       Z.rem (Z.quot x_pre (10 ^ (i - 1))) 10)
+      (Z.rem (Z.rem x (10 ^ (i - 1)) + 1) 1000000007 *
+       Z.rem (Z.quot x (10 ^ (i - 1))) 10)
       1000000007 ltac:(nia) ltac:(lia)) as Hmoving.
     lia.
 Qed.
@@ -1067,17 +1067,17 @@ Proof.
   - lia.
   - subst power_ll.
     assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
-    assert (Hxpos : 0 < x_pre).
+    assert (Hxpos : 0 < x).
     { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x_pre (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
-    pose proof (Z.rem_bound_pos_pos (Z.rem x_pre (10 ^ (i - 1)) + 1)
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
+    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
       1000000007 ltac:(lia) ltac:(lia)) as Hlow.
-    assert (Hquot : 0 <= Z.quot x_pre (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
-    pose proof (Z.rem_bound_pos_pos (Z.quot x_pre (10 ^ (i - 1))) 10
+    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
+    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
       ltac:(lia) ltac:(lia)) as Hdigit.
     pose proof (Z.rem_bound_pos_pos
-      (Z.rem (Z.rem x_pre (10 ^ (i - 1)) + 1) 1000000007 *
-       Z.rem (Z.quot x_pre (10 ^ (i - 1))) 10)
+      (Z.rem (Z.rem x (10 ^ (i - 1)) + 1) 1000000007 *
+       Z.rem (Z.quot x (10 ^ (i - 1))) 10)
       1000000007 ltac:(nia) ltac:(lia)) as Hmoving.
     lia.
 Qed.
@@ -1127,16 +1127,16 @@ Lemma proof_of_prefix_digits_sum_entail_wit_3_split_goal_1 : prefix_digits_sum_e
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   rewrite ExtractedDigitBuffer_view by view_bounds.
-  assert (Hzero : forall k, 0 <= k < Zlength digits_l_2 -> Znth k digits_l_2 0 = 0).
-  { intros k Hk. symmetry. exact ((proj1 (Forall_Znth (eq 0) 0 digits_l_2)) PreH10 k Hk). }
+  assert (Hzero : forall k, 0 <= k < Zlength digits_l -> Znth k digits_l 0 = 0).
+  { intros k Hk. symmetry. exact ((proj1 (Forall_Znth (eq 0) 0 digits_l)) PreH10 k Hk). }
   assert (Hi : i = 20) by lia.
-  assert (Hlen20 : Zlength digits_l_2 = 20) by lia.
+  assert (Hlen20 : Zlength digits_l = 20) by lia.
   subst m.
   split; [exact Hlen20 |].
   split.
   - split; lia.
   - split.
-    + change (x_pre = x_pre / 1).
+    + change (x = x / 1).
       rewrite Z.div_1_r. reflexivity.
     + split.
       * intros k Hk. lia.
@@ -1206,8 +1206,8 @@ Proof.
   pose proof (Z.div_mod tmpx 10 ltac:(lia)) as Htmp_decomp.
   destruct (Z.mod_pos_bound tmpx 10 ltac:(lia)) as [Htmp_mod0 Htmp_mod10].
   assert (Htmp_ten : tmpx < 10) by nia.
-  pose proof (Z.div_mod x_pre (10 ^ m) ltac:(lia)) as Hx_decomp.
-  destruct (Z.mod_pos_bound x_pre (10 ^ m) Hp) as [Hx_mod0 Hx_modp].
+  pose proof (Z.div_mod x (10 ^ m) ltac:(lia)) as Hx_decomp.
+  destruct (Z.mod_pos_bound x (10 ^ m) Hp) as [Hx_mod0 Hx_modp].
   split; [lia|].
   split.
   - replace (m + 1 - 1) with m by lia. nia.
@@ -1323,7 +1323,7 @@ Proof.
   rewrite ExtractedDigitBuffer_view in Hbuffer by view_bounds.
   destruct Hbuffer as [_ [_ [_ [Hdigits _]]]].
   specialize (Hdigits i ltac:(lia)).
-  pose proof (Z.mod_pos_bound (x_pre / 10 ^ (i - 1)) 10 ltac:(lia)) as Hdigit_bounds.
+  pose proof (Z.mod_pos_bound (x / 10 ^ (i - 1)) 10 ltac:(lia)) as Hdigit_bounds.
   rewrite <- Hdigits in Hdigit_bounds.
   Exists ans.
   split_pure_spatial.
@@ -1351,7 +1351,7 @@ Proof.
   rewrite <- Htable in Hdp_nonneg.
   pose proof (Z.mod_pos_bound
     (ans + Znth (i * 10 + j) dp_l 0) 1000000007 ltac:(lia)) as Hmod_bounds.
-  Exists answer_before_2.
+  Exists answer_before.
   split_pure_spatial.
   - easy.
   - split_pures; dump_pre_spatial;
@@ -1381,17 +1381,17 @@ Qed.
 Lemma proof_of_prefix_digits_sum_entail_wit_10_split_goal_2 : prefix_digits_sum_entail_wit_10_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  assert (Hjeq : j = Znth i digits_l_2 0) by lia.
+  assert (Hjeq : j = Znth i digits_l 0) by lia.
   unfold InnerCandidateDigitProgress in PreH17.
   destruct PreH17 as [choice_sum [Hchoice HansEq]].
   assert (Hsemantic :
-    AccumulatedDigitSumCorrect x_pre (i - 1)
+    AccumulatedDigitSumCorrect x (i - 1)
       ((answer_before + choice_sum +
-        (((x_pre mod 10 ^ (i - 1)) + 1) mod digit_sum_modulus) *
-          Znth i digits_l_2 0) mod digit_sum_modulus)).
+        (((x mod 10 ^ (i - 1)) + 1) mod digit_sum_modulus) *
+          Znth i digits_l 0) mod digit_sum_modulus)).
   {
     eapply AccumulatedDigitSumCorrect_step
-      with (count := m) (dp := dp_l) (digits := digits_l_2)
+      with (count := m) (dp := dp_l) (digits := digits_l)
         (choice_sum := choice_sum).
     - exact PreH2.
     - lia.
@@ -1416,62 +1416,62 @@ Proof.
       (Z.rem
         (ans +
          Z.rem
-           (Z.rem (Z.rem x_pre (10 ^ (i - 1)) + 1) 1000000007 *
-            Z.rem (Z.quot x_pre (10 ^ (i - 1))) 10)
+           (Z.rem (Z.rem x (10 ^ (i - 1)) + 1) 1000000007 *
+            Z.rem (Z.quot x (10 ^ (i - 1))) 10)
            1000000007)
         1000000007) 32 =
     (answer_before + choice_sum +
-      (((x_pre mod 10 ^ (i - 1)) + 1) mod digit_sum_modulus) *
-        Znth i digits_l_2 0) mod digit_sum_modulus).
+      (((x mod 10 ^ (i - 1)) + 1) mod digit_sum_modulus) *
+        Znth i digits_l 0) mod digit_sum_modulus).
   {
-    rewrite (Z.rem_mod_nonneg x_pre (10 ^ (i - 1))) by lia.
-    rewrite (Z.quot_div_nonneg x_pre (10 ^ (i - 1))) by lia.
-    assert (Hdivnonneg : 0 <= x_pre / 10 ^ (i - 1)).
+    rewrite (Z.rem_mod_nonneg x (10 ^ (i - 1))) by lia.
+    rewrite (Z.quot_div_nonneg x (10 ^ (i - 1))) by lia.
+    assert (Hdivnonneg : 0 <= x / 10 ^ (i - 1)).
     { apply Z.div_pos; lia. }
-    rewrite (Z.rem_mod_nonneg (x_pre / 10 ^ (i - 1)) 10) by lia.
-    pose proof (Z.mod_pos_bound x_pre (10 ^ (i - 1)) Hpowpos)
+    rewrite (Z.rem_mod_nonneg (x / 10 ^ (i - 1)) 10) by lia.
+    pose proof (Z.mod_pos_bound x (10 ^ (i - 1)) Hpowpos)
       as Hxmod.
     rewrite (Z.rem_mod_nonneg
-      (x_pre mod 10 ^ (i - 1) + 1) 1000000007) by lia.
+      (x mod 10 ^ (i - 1) + 1) 1000000007) by lia.
     rewrite (Z.rem_mod_nonneg
-      (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007) *
-       ((x_pre / 10 ^ (i - 1)) mod 10)) 1000000007).
+      (((x mod 10 ^ (i - 1) + 1) mod 1000000007) *
+       ((x / 10 ^ (i - 1)) mod 10)) 1000000007).
     2: {
       pose proof (Z.mod_pos_bound
-        (x_pre mod 10 ^ (i - 1) + 1) 1000000007 ltac:(lia))
+        (x mod 10 ^ (i - 1) + 1) 1000000007 ltac:(lia))
         as Hlowmod.
       pose proof (Z.mod_pos_bound
-        (x_pre / 10 ^ (i - 1)) 10 ltac:(lia)) as Hdigitmod.
+        (x / 10 ^ (i - 1)) 10 ltac:(lia)) as Hdigitmod.
       nia.
     }
     rewrite (Z.rem_mod_nonneg
       (ans +
-       (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007 *
-         ((x_pre / 10 ^ (i - 1)) mod 10)) mod 1000000007))
+       (((x mod 10 ^ (i - 1) + 1) mod 1000000007 *
+         ((x / 10 ^ (i - 1)) mod 10)) mod 1000000007))
       1000000007).
     2: {
       pose proof (Z.mod_pos_bound
-        (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007 *
-          ((x_pre / 10 ^ (i - 1)) mod 10)))
+        (((x mod 10 ^ (i - 1) + 1) mod 1000000007 *
+          ((x / 10 ^ (i - 1)) mod 10)))
         1000000007 ltac:(lia)).
       lia.
     }
     unfold digit_sum_modulus in *.
     pose proof (Z.mod_pos_bound
       (ans +
-        (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007 *
-          ((x_pre / 10 ^ (i - 1)) mod 10)) mod 1000000007))
+        (((x mod 10 ^ (i - 1) + 1) mod 1000000007 *
+          ((x / 10 ^ (i - 1)) mod 10)) mod 1000000007))
       1000000007 ltac:(lia)) as Houtermod.
     replace
       (signed_last_nbits
         ((ans +
-          (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007 *
-            ((x_pre / 10 ^ (i - 1)) mod 10)) mod 1000000007))
+          (((x mod 10 ^ (i - 1) + 1) mod 1000000007 *
+            ((x / 10 ^ (i - 1)) mod 10)) mod 1000000007))
          mod 1000000007) 32)
       with
       ((ans +
-        (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007 *
-          ((x_pre / 10 ^ (i - 1)) mod 10)) mod 1000000007))
+        (((x mod 10 ^ (i - 1) + 1) mod 1000000007 *
+          ((x / 10 ^ (i - 1)) mod 10)) mod 1000000007))
        mod 1000000007).
     2: {
       symmetry.
@@ -1479,8 +1479,8 @@ Proof.
       - lia.
       - change (-2147483648 <=
           (ans +
-            (((x_pre mod 10 ^ (i - 1) + 1) mod 1000000007 *
-              ((x_pre / 10 ^ (i - 1)) mod 10)) mod 1000000007))
+            (((x mod 10 ^ (i - 1) + 1) mod 1000000007 *
+              ((x / 10 ^ (i - 1)) mod 10)) mod 1000000007))
             mod 1000000007 < 2147483648).
         lia.
     }
@@ -1506,28 +1506,28 @@ Proof.
     - subst power_ll.
       apply Z.pow_pos_nonneg; lia.
   }
-  pose proof (Z.rem_bound_pos_pos x_pre power_ll Hpower_pos ltac:(lia))
+  pose proof (Z.rem_bound_pos_pos x power_ll Hpower_pos ltac:(lia))
     as Hx_rem.
   pose proof (Z.rem_bound_pos_pos
-    (Z.rem x_pre power_ll + 1) 1000000007 ltac:(lia) ltac:(lia))
+    (Z.rem x power_ll + 1) 1000000007 ltac:(lia) ltac:(lia))
     as Hlower_digits.
-  assert (Hquot_nonnegative : 0 <= Z.quot x_pre power_ll).
+  assert (Hquot_nonnegative : 0 <= Z.quot x power_ll).
   {
     apply Z.quot_pos; lia.
   }
   pose proof (Z.rem_bound_pos_pos
-    (Z.quot x_pre power_ll) 10 ltac:(lia) Hquot_nonnegative)
+    (Z.quot x power_ll) 10 ltac:(lia) Hquot_nonnegative)
     as Hcurrent_digit.
   pose proof (Z.rem_bound_pos_pos
-    (Z.rem (Z.rem x_pre power_ll + 1) 1000000007 *
-     Z.rem (Z.quot x_pre power_ll) 10)
+    (Z.rem (Z.rem x power_ll + 1) 1000000007 *
+     Z.rem (Z.quot x power_ll) 10)
     1000000007 ltac:(lia) ltac:(nia))
     as Hmoving.
   pose proof (Z.rem_bound_pos_pos
     (ans +
      Z.rem
-       (Z.rem (Z.rem x_pre power_ll + 1) 1000000007 *
-        Z.rem (Z.quot x_pre power_ll) 10)
+       (Z.rem (Z.rem x power_ll + 1) 1000000007 *
+        Z.rem (Z.quot x power_ll) 10)
        1000000007)
     1000000007 ltac:(lia) ltac:(lia))
     as Hanswer.
@@ -1539,8 +1539,8 @@ Proof.
        Z.rem
          (ans +
           Z.rem
-            (Z.rem (Z.rem x_pre power_ll + 1) 1000000007 *
-             Z.rem (Z.quot x_pre power_ll) 10)
+            (Z.rem (Z.rem x power_ll + 1) 1000000007 *
+             Z.rem (Z.quot x power_ll) 10)
             1000000007)
          1000000007 < 2147483648).
     lia.
@@ -1557,28 +1557,28 @@ Proof.
     - subst power_ll.
       apply Z.pow_pos_nonneg; lia.
   }
-  pose proof (Z.rem_bound_pos_pos x_pre power_ll Hpower_pos ltac:(lia))
+  pose proof (Z.rem_bound_pos_pos x power_ll Hpower_pos ltac:(lia))
     as Hx_rem.
   pose proof (Z.rem_bound_pos_pos
-    (Z.rem x_pre power_ll + 1) 1000000007 ltac:(lia) ltac:(lia))
+    (Z.rem x power_ll + 1) 1000000007 ltac:(lia) ltac:(lia))
     as Hlower_digits.
-  assert (Hquot_nonnegative : 0 <= Z.quot x_pre power_ll).
+  assert (Hquot_nonnegative : 0 <= Z.quot x power_ll).
   {
     apply Z.quot_pos; lia.
   }
   pose proof (Z.rem_bound_pos_pos
-    (Z.quot x_pre power_ll) 10 ltac:(lia) Hquot_nonnegative)
+    (Z.quot x power_ll) 10 ltac:(lia) Hquot_nonnegative)
     as Hcurrent_digit.
   pose proof (Z.rem_bound_pos_pos
-    (Z.rem (Z.rem x_pre power_ll + 1) 1000000007 *
-     Z.rem (Z.quot x_pre power_ll) 10)
+    (Z.rem (Z.rem x power_ll + 1) 1000000007 *
+     Z.rem (Z.quot x power_ll) 10)
     1000000007 ltac:(lia) ltac:(nia))
     as Hmoving.
   pose proof (Z.rem_bound_pos_pos
     (ans +
      Z.rem
-       (Z.rem (Z.rem x_pre power_ll + 1) 1000000007 *
-        Z.rem (Z.quot x_pre power_ll) 10)
+       (Z.rem (Z.rem x power_ll + 1) 1000000007 *
+        Z.rem (Z.quot x power_ll) 10)
        1000000007)
     1000000007 ltac:(lia) ltac:(lia))
     as Hanswer.
@@ -1590,8 +1590,8 @@ Proof.
        Z.rem
          (ans +
           Z.rem
-            (Z.rem (Z.rem x_pre power_ll + 1) 1000000007 *
-             Z.rem (Z.quot x_pre power_ll) 10)
+            (Z.rem (Z.rem x power_ll + 1) 1000000007 *
+             Z.rem (Z.quot x power_ll) 10)
             1000000007)
          1000000007 < 2147483648).
     lia.
@@ -1609,24 +1609,15 @@ Qed.
 Lemma proof_of_prefix_digits_sum_return_wit_1_split_goal_1 : prefix_digits_sum_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  split_pures; dump_pre_spatial.
   unfold AccumulatedDigitSumCorrect in PreH13.
   destruct PreH13 as [[Hi Hprefix_sum] | [Hi Hremaining]].
   - exact Hprefix_sum.
   - lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_return_wit_1_split_goal_spatial : prefix_digits_sum_return_wit_1_split_goal_spatial.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  aggressive_pre_process.
-  sep_apply (IntArray.full_to_undef_full digits_pre 20 digits_l); easy.
-Qed.
-
 Lemma proof_of_prefix_digits_sum_return_wit_1 : prefix_digits_sum_return_wit_1.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_return_wit_1_split_goal_spatial.
   - Goal_apply proof_of_prefix_digits_sum_return_wit_1_split_goal_1.
 Qed.
 
@@ -1711,7 +1702,7 @@ Qed.
 Lemma proof_of_interval_digits_sum_entail_wit_1 : interval_digits_sum_entail_wit_1.
 Proof.
   unfold interval_digits_sum_entail_wit_1. left. intros.
-  repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r. entailer!.
+  repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r. LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 Lemma proof_of_interval_digits_sum_entail_wit_2 : interval_digits_sum_entail_wit_2.
 Proof.
@@ -1719,5 +1710,5 @@ Proof.
   repeat rewrite Z.mul_0_l. repeat rewrite Z.add_0_r.
   sep_apply (IntArray.full_to_undef_full (&("dp")) 200 dp_l).
   sep_apply (IntArray.full_to_undef_full (&("power")) 20 power_l).
-  entailer!.
+  LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.

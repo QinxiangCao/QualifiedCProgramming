@@ -6,8 +6,7 @@ namespace CArchTests
 open CompCert
 open SimpleC.SL.CArch
 
--- CArchSig: three parameters, three derived definitions, seven laws, and
--- three validity predicates.
+-- Generic architecture: three parameters and four implementation laws.
 #check CArchSig
 #check CArchSig.ptr_size
 #check CArchSig.ptr_align
@@ -16,15 +15,33 @@ open SimpleC.SL.CArch
 #check CArchSig.ptr_width_Z
 #check CArchSig.aligned
 #check CArchSig.ptr_size_pos
-#check CArchSig.ptr_size_32_or_64
 #check CArchSig.ptr_align_pos
-#check CArchSig.ptr_aligned_aligned_4
-#check CArchSig.addr_max_unsigned_ge_7
-#check CArchSig.ptr_size_fits_addr
-#check CArchSig.int_max_fits_addr
 #check CArchSig.valid_addr_range
 #check CArchSig.valid_object
 #check CArchSig.valid_ptr_value
+
+#check CArchSig.ptr_align_power_two
+#check CArchSig.addr_max_unsigned_nonneg
+#check CArchSig.addr_max_unsigned_fits_ptr
+#check CArchSig.valid_ptr_value_range
+#check CArchSig.aligned_weaken
+
+-- Neither a 4/8-byte restriction nor a large address-space assumption is needed.
+private def tinyArch : CArchSig where
+  ptr_size := 1
+  ptr_align := 1
+  addr_max_unsigned := 0
+  ptr_size_pos := by decide
+  ptr_align_power_two := ⟨0, rfl⟩
+  addr_max_unsigned_nonneg := by decide
+  addr_max_unsigned_fits_ptr := by decide
+
+example : tinyArch.valid_ptr_value 0 := ⟨by decide, by decide⟩
+example : tinyArch.ptr_align > 0 := tinyArch.ptr_align_pos
+example (E : CEndianSig) (n : Nat) (bytes : Vector Int n) :
+    0 ≤ E.n_bytes_to_Z n bytes ∧ E.n_bytes_to_Z n bytes < Z.pow 2 (8 * Int.ofNat n) :=
+  E.n_bytes_to_Z_range n bytes
+#print axioms CEndianSig.n_bytes_to_Z_range
 
 -- Both concrete architectures retain the complete source module surface.
 #check Arch32
@@ -63,7 +80,7 @@ open SimpleC.SL.CArch
 #check Arch64.valid_object
 #check Arch64.valid_ptr_value
 
--- CEndianSig: seven operations and thirteen laws.
+-- Endian implementations supply two operations and three laws; the rest are derived.
 #check CEndianSig
 #check CEndianSig.bytes_eqm
 #check CEndianSig.n_bytes_to_Z

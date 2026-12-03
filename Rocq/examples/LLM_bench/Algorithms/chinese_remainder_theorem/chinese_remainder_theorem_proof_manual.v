@@ -133,7 +133,7 @@ Proof.
   pose proof NewPreH17 as PreH10.
   pose proof NewPreH18 as PreH11.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH19) as PreH12.
-  assert (PreH13 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH13 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH20) as Hzero.
     intros k Hk. apply Hzero. lia. }
   unfold CRTInputValid in PreH3.
@@ -190,7 +190,7 @@ Proof.
   pose proof NewPreH19 as PreH12.
   pose proof NewPreH20 as PreH13.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH21) as PreH14.
-  assert (PreH15 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH15 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH22) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -249,7 +249,7 @@ Proof.
   pose proof NewPreH19 as PreH12.
   pose proof NewPreH20 as PreH13.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH21) as PreH14.
-  assert (PreH15 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH15 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH22) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -317,7 +317,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -350,18 +350,12 @@ Proof.
   all: try (rewrite crt_reduced_int_cast in * by lia).
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_2 : chinese_remainder_theorem_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: try (rewrite crt_reduced_int_cast in * by lia).
-  all: match goal with H : forall x : Z, _ |- _ => solve [eapply H; eassumption] end.
-Qed.
+
 
 Lemma proof_of_chinese_remainder_theorem_entail_wit_1 : chinese_remainder_theorem_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_chinese_remainder_theorem_entail_wit_2_split_goal_1 : chinese_remainder_theorem_entail_wit_2_split_goal_1.
@@ -557,19 +551,14 @@ Proof.
   pose proof NewPreH15 as PreH8.
   pose proof NewPreH16 as PreH9.
   pose proof NewPreH10 as PreH10.
-  assert (i = n_pre) as Hi by lia.
+  assert (i = n) as Hi by lia.
   subst i.
   rewrite PreH2 in PreH7.
   rewrite sublist_self in PreH7 by reflexivity.
   exact PreH7.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_4 : chinese_remainder_theorem_entail_wit_3_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: try (rewrite crt_reduced_int_cast in * by lia).
-  all: match goal with H : forall x : Z, _ |- _ => solve [eapply H; eassumption] end.
-Qed.
+
 
 Lemma proof_of_chinese_remainder_theorem_entail_wit_3 : chinese_remainder_theorem_entail_wit_3.
 Proof.
@@ -577,7 +566,6 @@ Proof.
   - Goal_apply proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_1.
   - Goal_apply proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_2.
   - Goal_apply proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_3.
-  - Goal_apply proof_of_chinese_remainder_theorem_entail_wit_3_split_goal_4.
 Qed.
 
 Lemma proof_of_chinese_remainder_theorem_entail_wit_4_1_split_goal_1 : chinese_remainder_theorem_entail_wit_4_1_split_goal_1.
@@ -622,7 +610,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   match goal with |- CRTUnprocessedZero _ _ (Z.rem ?sum product) =>
@@ -674,7 +662,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   match goal with |- CRTConsistentPrefix ?rs ?ms ?k ?r => apply (proj2 (crt_prefix_indexed rs ms k r ltac:(lia) ltac:(lia))) end.
@@ -827,7 +815,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -896,7 +884,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -974,7 +962,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   match goal with |- CRTUnprocessedZero _ _ (Z.rem ?sum product) =>
@@ -1026,7 +1014,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   match goal with |- CRTConsistentPrefix ?rs ?ms ?k ?r => apply (proj2 (crt_prefix_indexed rs ms k r ltac:(lia) ltac:(lia))) end.
@@ -1142,7 +1130,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -1198,7 +1186,7 @@ Proof.
   pose proof NewPreH20 as PreH13.
   pose proof NewPreH21 as PreH14.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH22) as PreH15.
-  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH16 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH23) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -1257,7 +1245,7 @@ Proof.
   pose proof NewPreH17 as PreH10.
   pose proof NewPreH18 as PreH11.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH19) as PreH12.
-  assert (PreH13 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH13 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH20) as Hzero.
     intros k Hk. apply Hzero. lia. }
   unfold CanonicalCRTSolution.
@@ -1332,7 +1320,7 @@ Proof.
   pose proof NewPreH27 as PreH20.
   pose proof NewPreH28 as PreH21.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH29) as PreH22.
-  assert (PreH23 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH23 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH30) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof
@@ -1401,7 +1389,7 @@ Proof.
   pose proof NewPreH27 as PreH20.
   pose proof NewPreH28 as PreH21.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH29) as PreH22.
-  assert (PreH23 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH23 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH30) as Hzero.
     intros k Hk. apply Hzero. lia. }
   destruct PreH13 as [_ [_ [Hvalues _]]].
@@ -1467,7 +1455,7 @@ Proof.
   pose proof NewPreH27 as PreH20.
   pose proof NewPreH28 as PreH21.
   pose proof (proj1 (crt_prefix_indexed remainders_l moduli_l i result ltac:(lia) ltac:(lia)) NewPreH29) as PreH22.
-  assert (PreH23 : forall (k: Z) , (((i <= k) /\ (k < n_pre)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
+  assert (PreH23 : forall (k: Z) , (((i <= k) /\ (k < n)) -> ((result % ( (Znth (k) (moduli_l) (0)) ) ) = 0))).
   { pose proof (proj1 (crt_unprocessed_zero_indexed moduli_l i result ltac:(lia)) NewPreH30) as Hzero.
     intros k Hk. apply Hzero. lia. }
   pose proof

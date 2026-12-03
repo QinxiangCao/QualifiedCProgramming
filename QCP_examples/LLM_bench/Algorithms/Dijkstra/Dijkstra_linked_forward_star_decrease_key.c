@@ -1,3 +1,7 @@
+/*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_lib */
+/*@ Import Lean open DijkstraLinkedForwardStar */
+/*@ Import Lean open DijkstraDecreaseKey */
 #include "safeexec_def.h"
 #include "Data_structures/priority_queue_decrease_key/priority_queue_decrease_key_def.h"
 

@@ -256,6 +256,23 @@ Definition char_array_strategy13 :=
       ((CharArray.full p n l))
       ).
 
+Definition char_array_strategy104 :=
+  forall (p : Z) (l : (@list Z)) (n : Z),
+    TT &&
+    emp **
+    ((CharArray.full p n l))
+    |--
+    (
+    TT &&
+    emp
+    ) ** (
+    TT &&
+    emp -*
+    TT &&
+    emp **
+    ((CharArray.undef_full p n))
+    ).
+
 Definition char_array_strategy2 :=
   forall (i : Z) (n : Z) (l : (@list Z)) (p : Z),
     TT &&
@@ -428,6 +445,7 @@ Module Type char_array_Strategy_Correct.
   Axiom char_array_strategy9_correctness : char_array_strategy9.
   Axiom char_array_strategy10_correctness : char_array_strategy10.
   Axiom char_array_strategy13_correctness : char_array_strategy13.
+  Axiom char_array_strategy104_correctness : char_array_strategy104.
   Axiom char_array_strategy2_correctness : char_array_strategy2.
   Axiom char_array_strategy11_correctness : char_array_strategy11.
   Axiom char_array_strategy31_correctness : char_array_strategy31.

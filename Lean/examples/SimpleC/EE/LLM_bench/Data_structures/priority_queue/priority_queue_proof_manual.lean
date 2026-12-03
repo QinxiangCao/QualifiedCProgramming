@@ -10,7 +10,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open priority_queue_goal priority_queue_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
 private theorem cell_to_seg (p i value : Int) :
     ((p+i*sizeof(INT)) # Int |-> value) |-- intArray.seg p i (i+1) [value] := by
@@ -31,19 +31,19 @@ theorem proof_of_push_entail_wit_1 : push_entail_wit_1 := by
   sep_apply (intArray.seg_merge_to_full heap_pre 0 n_pre (n_pre+1) base [x_pre] (by omega))
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
 theorem proof_of_push_entail_wit_2 : push_entail_wit_2 := by
   unfold push_entail_wit_2
   left
-  intro S_before heap_pre n_pre x_pre current_2 written_2 child PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  intro S_before heap_pre n_pre x_pre written_2 current_2 child PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   obtain ⟨h0,h1,h2⟩ := heap_parent_positive_bounds__push_sift_up child n_pre PreH1 PreH5
   unfold heap_parent at h0 h1 h2
-  Exists current_2 written_2
+  Exists written_2 current_2
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto
@@ -53,22 +53,22 @@ theorem proof_of_push_entail_wit_3 : push_entail_wit_3 := by
   left
   intro S_before heap_pre n_pre x_pre written_2 current_2 child parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   obtain ⟨hv,hl⟩ := push_swap_advances_loop__push_sift_up written_2 current_2 n_pre child parent x_pre PreH11 PreH4 PreH9 PreH1
-  Exists (replace_Znth child (Znth parent current_2 0) (replace_Znth parent (Znth child current_2 0) current_2)) written_2
+  Exists written_2 (replace_Znth child (Znth parent current_2 0) (replace_Znth parent (Znth child current_2 0) current_2))
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
 theorem proof_of_push_return_wit_1_split_goal_spatial : push_return_wit_1_split_goal_spatial := by
   unfold push_return_wit_1_split_goal_spatial
-  intro S_before heap_pre n_pre x_pre current written child PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  intro S_before heap_pre n_pre x_pre written current child PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   have hz : child = 0 := by omega
   have hresult := push_zero_exit_result__push_finalization S_before written current n_pre x_pre PreH6 (by simpa only [hz] using PreH7)
   have hr := push_result_representation__push_finalization S_before current n_pre x_pre PreH3 hresult
   unfold store_heap
   Exists current
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
@@ -85,7 +85,7 @@ theorem proof_of_push_return_wit_2_split_goal_spatial : push_return_wit_2_split_
   unfold store_heap
   Exists current
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
@@ -100,7 +100,7 @@ theorem proof_of_build_entail_wit_1 : build_entail_wit_1 := by
   by_cases hz : n_pre = 0
   · Left
     split_pure_spatial
-    · cancel
+    · cancel <;> try exact fun _ h => h
     · split_pures
       all_goals dump_pre_spatial
       all_goals first | assumption | trivial | omega
@@ -112,7 +112,7 @@ theorem proof_of_build_entail_wit_1 : build_entail_wit_1 := by
     sep_apply (intArray.seg_to_full heap_pre 0 1 (sublist 0 1 input))
     simp only [Int.zero_mul,Int.add_zero,Int.sub_zero]
     split_pure_spatial
-    · cancel
+    · cancel <;> try exact fun _ h => h
     · split_pures
       all_goals dump_pre_spatial
       all_goals first | assumption | trivial | omega
@@ -128,25 +128,22 @@ theorem proof_of_build_entail_wit_2 : build_entail_wit_2 := by
   sep_apply (build_split_next_cell__build_progress heap_pre i n_pre input (by omega) (by omega))
   unfold heap_spare
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto
-
-theorem proof_of_build_entail_wit_3_split_goal_1 : build_entail_wit_3_split_goal_1 := by
-  unfold build_entail_wit_3_split_goal_1
-  intro input n_pre S_prefix_2 i x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
-  exact build_prefix_extend__build_progress S_prefix_2 input i x PreH3 (by omega) PreH5 PreH7
 
 theorem proof_of_build_entail_wit_3 : build_entail_wit_3 := by
   unfold build_entail_wit_3
   right
   intro input n_pre S_prefix_2 i x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   have h := build_prefix_extend__build_progress S_prefix_2 input i x PreH3 (by omega) PreH5 PreH7
+  rw [PreH5] at h
+  Exists (multiset_insert S_prefix_2 x)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | rfl | omega | int_auto
+    all_goals first | exact h.2.2 | assumption | rfl | omega | int_auto
 
 theorem proof_of_build_return_wit_1_split_goal_spatial : build_return_wit_1_split_goal_spatial := by
   unfold build_return_wit_1_split_goal_spatial
@@ -163,7 +160,7 @@ theorem proof_of_build_return_wit_1_split_goal_spatial : build_return_wit_1_spli
   unfold store_heap
   Exists ([] : List Int)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto
@@ -188,7 +185,7 @@ theorem proof_of_build_return_wit_2_split_goal_spatial : build_return_wit_2_spli
   sep_apply ((intArray.seg_empty heap_pre n_pre n_pre).1)
   Intros
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto
@@ -209,7 +206,7 @@ theorem proof_of_pop_entail_wit_1 : pop_entail_wit_1 := by
   obtain ⟨hp,hroot,hm⟩ := heap_root_is_multiset_max__pop_initialization S_before before n_pre PreH1 hr
   Exists before
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto
@@ -219,46 +216,46 @@ theorem proof_of_pop_entail_wit_2 : pop_entail_wit_2 := by
   left
   intro S_before heap_pre n_pre before PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   have hloop := pop_root_replacement_loop_state__pop_initialization before n_pre (by omega) PreH4.2.2.2.1 PreH4.2.2.2.2.2
-  Exists (replace_Znth 0 (Znth (n_pre-1) before 0) before) before
+  Exists before (replace_Znth 0 (Znth (n_pre-1) before 0) before)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
 theorem proof_of_pop_entail_wit_3_1 : pop_entail_wit_3_1 := by
   unfold pop_entail_wit_3_1
   left
-  intro S_before heap_pre n_pre current_2 idx before_2 ret PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro S_before heap_pre n_pre before_2 current_2 ret idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hsel := pop_select_right__pop_child_selection current_2 (n_pre-1) idx PreH11 (by unfold heap_right_child; omega)
     (by simpa only [heap_left_child, heap_right_child, show idx*2+2=idx*2+1+1 by omega] using PreH1)
   simp only [heap_left_child, heap_right_child, show idx*2+2=idx*2+1+1 by omega] at hsel
-  Exists current_2 before_2
+  Exists before_2 current_2
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
 theorem proof_of_pop_entail_wit_3_2 : pop_entail_wit_3_2 := by
   unfold pop_entail_wit_3_2
   left
-  intro S_before heap_pre n_pre current_2 idx before_2 ret PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  intro S_before heap_pre n_pre before_2 current_2 ret idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hsel := pop_select_left__pop_child_selection current_2 (n_pre-1) idx PreH10 (by unfold heap_left_child; omega) (Or.inl (by unfold heap_right_child; omega))
   simp only [heap_left_child, heap_right_child, show idx*2+2=idx*2+1+1 by omega] at hsel
-  Exists current_2 before_2
+  Exists before_2 current_2
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
 theorem proof_of_pop_entail_wit_3_3 : pop_entail_wit_3_3 := by
   unfold pop_entail_wit_3_3
   left
-  intro S_before heap_pre n_pre current_2 idx before_2 ret PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  intro S_before heap_pre n_pre before_2 current_2 ret idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hsel := pop_select_left__pop_child_selection current_2 (n_pre-1) idx PreH11 (by unfold heap_left_child; omega) (Or.inr (by simpa only [heap_left_child, heap_right_child, show idx*2+2=idx*2+1+1 by omega] using PreH1))
   simp only [heap_left_child, heap_right_child, show idx*2+2=idx*2+1+1 by omega] at hsel
-  Exists current_2 before_2
+  Exists before_2 current_2
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
@@ -275,20 +272,20 @@ theorem proof_of_pop_entail_wit_4 : pop_entail_wit_4 := by
   have hidx := PreH15.2.2.1
   have hcap : n_pre ≤ 100000 := PreH3
   have hmax : INT_MAX = 2147483647 := rfl
-  Exists (replace_Znth largest (Znth idx current_2 0) (replace_Znth idx (Znth largest current_2 0) current_2)) before_2
+  Exists before_2 (replace_Znth largest (Znth idx current_2 0) (replace_Znth idx (Znth largest current_2 0) current_2))
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto
 
 theorem proof_of_pop_return_wit_1_split_goal_spatial : pop_return_wit_1_split_goal_spatial := by
   unfold pop_return_wit_1_split_goal_spatial
-  intro S_before heap_pre n_pre current idx before ret PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  intro S_before heap_pre n_pre before current ret idx PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have hready := pop_leaf_ready__pop_ready_exit before current n_pre ret idx PreH7 PreH13 PreH1
   have hresult := pop_ready_write_result__pop_finalization S_before before current n_pre ret PreH5 PreH6 hready
   sep_apply (pop_result_store_retired__pop_finalization heap_pre S_before before current n_pre ret PreH3 hresult)
-  cancel
+  cancel <;> try exact fun _ h => h
 
 theorem proof_of_pop_return_wit_1 : pop_return_wit_1 := by
   unfold pop_return_wit_1
@@ -301,7 +298,7 @@ theorem proof_of_pop_return_wit_2_split_goal_spatial : pop_return_wit_2_split_go
   have hready := pop_comparison_ready__pop_ready_exit before current n_pre ret idx largest PreH7 PreH16 PreH15 PreH1
   have hresult := pop_ready_write_result__pop_finalization S_before before current n_pre ret PreH5 PreH6 hready
   sep_apply (pop_result_store_retired__pop_finalization heap_pre S_before before current n_pre ret PreH3 hresult)
-  cancel
+  cancel <;> try exact fun _ h => h
 
 theorem proof_of_pop_return_wit_2 : pop_return_wit_2 := by
   unfold pop_return_wit_2
@@ -325,7 +322,7 @@ theorem proof_of_pop_return_wit_3_split_goal_spatial : pop_return_wit_3_split_go
   Exists ([] : List Int)
   simp only [Int.zero_add,Int.sub_self]
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · dump_pre_spatial
     simpa only [PreH6] using hrep
 
@@ -339,13 +336,13 @@ theorem proof_of_heap_sort_entail_wit_1 : heap_sort_entail_wit_1 := by
   left
   intro input heap_pre n_pre PreH1 PreH2 PreH3
   have h := heap_sort_initial_state__heap_sort_setup input
-  Exists ([] : List Int) (list_to_multiset input)
+  Exists (list_to_multiset input) ([] : List Int)
   simp only [Zlength_nil, Int.sub_self]
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
     refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ ((intArray.seg_empty heap_pre n_pre n_pre).2)
     split_pure_spatial
-    · cancel
+    · cancel <;> try exact fun _ h => h
     · dump_pre_spatial; rfl
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
@@ -353,7 +350,7 @@ theorem proof_of_heap_sort_entail_wit_1 : heap_sort_entail_wit_1 := by
 theorem proof_of_heap_sort_entail_wit_2 : heap_sort_entail_wit_2 := by
   unfold heap_sort_entail_wit_2
   left
-  intro input heap_pre n_pre suffix_2 active_2 i retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  intro input heap_pre n_pre active_2 suffix_2 i retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have hne : mlist active_2 ≠ [] := by
     intro he
     have hm := PreH1.1
@@ -365,20 +362,20 @@ theorem proof_of_heap_sort_entail_wit_2 : heap_sort_entail_wit_2 := by
   obtain ⟨hsize,hstate⟩ := heap_sort_extract_step__heap_sort_transition input active_2 suffix_2 retval he PreH1 PreH10
   rw [← he] at hsize hstate
   have hlen : Zlength (retval::suffix_2) = n_pre-(i-1) := by rw [Zlength_cons,PreH9]; omega
-  Exists (retval::suffix_2) (multiset_remove active_2 retval)
+  Exists (multiset_remove active_2 retval) (retval::suffix_2)
   sep_apply (intArray.seg_single heap_pre (i-1) retval)
   rw [show i-1+1=i by omega]
   sep_apply (intArray.seg_merge_to_seg heap_pre (i-1) i n_pre [retval] suffix_2 (by omega))
   simp only [List.singleton_append]
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | int_auto
 
 theorem proof_of_heap_sort_return_wit_1 : heap_sort_return_wit_1 := by
   unfold heap_sort_return_wit_1
   left
-  intro input heap_pre n_pre suffix active i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  intro input heap_pre n_pre active suffix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   have hi : i = 0 := by omega
   have hsize : multiset_size active = 0 := by omega
   obtain ⟨hnil,hperm,hincr⟩ := heap_sort_empty_state_output__heap_sort_finalization input active suffix hsize PreH9
@@ -386,7 +383,7 @@ theorem proof_of_heap_sort_return_wit_1 : heap_sort_return_wit_1 := by
   Exists suffix
   sep_apply (heap_sort_zero_store_join__heap_sort_finalization heap_pre n_pre active suffix PreH2)
   split_pure_spatial
-  · cancel
+  · cancel <;> try exact fun _ h => h
   · split_pures
     all_goals dump_pre_spatial
     all_goals first | assumption | trivial | omega | int_auto

@@ -8,63 +8,63 @@ Local Open Scope sac.
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : (Permutation input sorted )) (PreH2 : (increasing sorted )) (PreH3 : ((Zlength (sorted)) = n_pre)) (PreH4 : (FullDecisionSpecBridge input sorted )) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (1 <= (Zlength (input)))) (PreH7 : ((Zlength (input)) <= 200000)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : (Permutation input sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = n)) (PreH4 : (FullDecisionSpecBridge input sorted )) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (1 <= ((@Zlength Z) (input)))) (PreH7 : (((@Zlength Z) (input)) <= 200000)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : (Permutation input sorted )) (PreH2 : (increasing sorted )) (PreH3 : ((Zlength (sorted)) = n_pre)) (PreH4 : (FullDecisionSpecBridge input sorted )) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (1 <= (Zlength (input)))) (PreH7 : ((Zlength (input)) <= 200000)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : (Permutation input sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = n)) (PreH4 : (FullDecisionSpecBridge input sorted )) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (1 <= ((@Zlength Z) (input)))) (PreH7 : (((@Zlength Z) (input)) <= 200000)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : ((Zlength (sorted)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : ((Zlength (sorted)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
   ((( &( "sum" ) )) # Int64  |->_)
-  **  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_5 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : ((Zlength (sorted)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "sum" ) )) # Int64  |-> 1)
-  **  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_6 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int64  |-> sum)
 |--
@@ -73,10 +73,10 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list 
 .
 
 Definition solver_safety_wit_7 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int64  |-> sum)
 |--
@@ -85,10 +85,10 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list 
 .
 
 Definition solver_safety_wit_8 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int64  |-> (sum + (Znth i sorted 0) ))
 |--
@@ -97,11 +97,11 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list 
 .
 
 Definition solver_safety_wit_9 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted)) = n_pre)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "sum" ) )) # Int64  |-> sum)
-  **  (IntArray.full a_pre n_pre sorted )
+  **  (IntArray.full a n sorted )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -109,89 +109,89 @@ forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list 
 
 Definition solver_entail_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth 0 sorted_2 0) = 1)) (PreH2 : (Permutation input sorted_2 )) (PreH3 : (increasing sorted_2 )) (PreH4 : ((Zlength (sorted_2)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted_2 )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre sorted_2 )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n sorted )
 |--
-  EX (sorted: (@list Z)),
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted)) = n_pre) ”
-  &&  “ (Permutation input sorted ) ”
-  &&  “ (increasing sorted ) ”
-  &&  “ (FullDecisionSpecBridge input sorted ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
+  EX (sorted_2: (@list Z)) ,
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_2)) = n) ”
+  &&  “ (Permutation input sorted_2 ) ”
+  &&  “ (increasing sorted_2 ) ”
+  &&  “ (FullDecisionSpecBridge input sorted_2 ) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000))) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= n_pre) ”
+  &&  “ (1 <= n) ”
   &&  “ (1 <= 1) ”
   &&  “ (1 <= (200000 * 1 )) ”
-  &&  “ (PrefixAdditionState sorted 1 1 ) ”
-  &&  (IntArray.full a_pre n_pre sorted )
+  &&  “ (PrefixAdditionState sorted_2 1 1 ) ”
+  &&  (IntArray.full a n sorted_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth 0 sorted_2 0) = 1)) (PreH2 : (Permutation input sorted_2 )) (PreH3 : (increasing sorted_2 )) (PreH4 : ((Zlength (sorted_2)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted_2 )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
   TT && emp 
 |--
-  “ (PrefixAdditionState sorted_2 1 1 ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000))) ”
+  “ (PrefixAdditionState sorted 1 1 ) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth 0 sorted_2 0) = 1)) (PreH2 : (Permutation input sorted_2 )) (PreH3 : (increasing sorted_2 )) (PreH4 : ((Zlength (sorted_2)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted_2 )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (PrefixAdditionState sorted_2 1 1 )
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (PrefixAdditionState sorted 1 1 )
 .
 
 Definition solver_entail_wit_1_split_goal_2 :=
-forall (input: (@list Z)) (n_pre: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth 0 sorted_2 0) = 1)) (PreH2 : (Permutation input sorted_2 )) (PreH3 : (increasing sorted_2 )) (PreH4 : ((Zlength (sorted_2)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted_2 )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000)))
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) = 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))
 .
 
 Definition solver_entail_wit_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth i sorted_2 0) <= sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_2)) = n_pre)) (PreH7 : (Permutation input sorted_2 )) (PreH8 : (increasing sorted_2 )) (PreH9 : (FullDecisionSpecBridge input sorted_2 )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted_2 i sum )),
-  (IntArray.full a_pre n_pre sorted_2 )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
 |--
-  EX (sorted: (@list Z)),
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted)) = n_pre) ”
-  &&  “ (Permutation input sorted ) ”
-  &&  “ (increasing sorted ) ”
-  &&  “ (FullDecisionSpecBridge input sorted ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
+  EX (sorted_2: (@list Z)) ,
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted_2)) = n) ”
+  &&  “ (Permutation input sorted_2 ) ”
+  &&  “ (increasing sorted_2 ) ”
+  &&  “ (FullDecisionSpecBridge input sorted_2 ) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000))) ”
   &&  “ (1 <= (i + 1 )) ”
-  &&  “ ((i + 1 ) <= n_pre) ”
-  &&  “ (1 <= (sum + (Znth i sorted_2 0) )) ”
-  &&  “ ((sum + (Znth i sorted_2 0) ) <= (200000 * (i + 1 ) )) ”
-  &&  “ (PrefixAdditionState sorted (i + 1 ) (sum + (Znth i sorted_2 0) ) ) ”
-  &&  (IntArray.full a_pre n_pre sorted )
+  &&  “ ((i + 1 ) <= n) ”
+  &&  “ (1 <= (sum + (Znth i sorted 0) )) ”
+  &&  “ ((sum + (Znth i sorted 0) ) <= (200000 * (i + 1 ) )) ”
+  &&  “ (PrefixAdditionState sorted_2 (i + 1 ) (sum + (Znth i sorted 0) ) ) ”
+  &&  (IntArray.full a n sorted_2 )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth i sorted_2 0) <= sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_2)) = n_pre)) (PreH7 : (Permutation input sorted_2 )) (PreH8 : (increasing sorted_2 )) (PreH9 : (FullDecisionSpecBridge input sorted_2 )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted_2 i sum )),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
   TT && emp 
 |--
-  “ (PrefixAdditionState sorted_2 (i + 1 ) (sum + (Znth i sorted_2 0) ) ) ”
+  “ (PrefixAdditionState sorted (i + 1 ) (sum + (Znth i sorted 0) ) ) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted_2: (@list Z)) (PreH1 : ((Znth i sorted_2 0) <= sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted_2)) = n_pre)) (PreH7 : (Permutation input sorted_2 )) (PreH8 : (increasing sorted_2 )) (PreH9 : (FullDecisionSpecBridge input sorted_2 )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted_2 0)) /\ ((Znth k sorted_2 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted_2 i sum )),
-  (PrefixAdditionState sorted_2 (i + 1 ) (sum + (Znth i sorted_2 0) ) )
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (PrefixAdditionState sorted (i + 1 ) (sum + (Znth i sorted 0) ) )
 .
 
 Definition solver_return_wit_1 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted)) = n_pre)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
 |--
-  EX (post: (@list Z)),
+  EX (post: (@list Z)) ,
   “ (Spec input 1 ) ”
-  &&  (IntArray.full a_pre n_pre post )
+  &&  (IntArray.full a n post )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted)) = n_pre)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
   TT && emp 
 |--
   “ (Spec input 1 ) ”
@@ -199,21 +199,21 @@ forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 
 ).
 
 Definition solver_return_wit_1_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : (i >= n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted)) = n_pre)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
   (Spec input 1 )
 .
 
 Definition solver_return_wit_2 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
 |--
-  EX (post: (@list Z)),
+  EX (post: (@list Z)) ,
   “ (Spec input 0 ) ”
-  &&  (IntArray.full a_pre n_pre post )
+  &&  (IntArray.full a n post )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
   TT && emp 
 |--
   “ (Spec input 0 ) ”
@@ -221,21 +221,21 @@ forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 
 ).
 
 Definition solver_return_wit_2_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) > sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
   (Spec input 0 )
 .
 
 Definition solver_return_wit_3 :=
 (
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : ((Zlength (sorted)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre sorted )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n sorted )
 |--
-  EX (post: (@list Z)),
+  EX (post: (@list Z)) ,
   “ (Spec input 0 ) ”
-  &&  (IntArray.full a_pre n_pre post )
+  &&  (IntArray.full a n post )
 ) \/
 (
-forall (input: (@list Z)) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : ((Zlength (sorted)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
   TT && emp 
 |--
   “ (Spec input 0 ) ”
@@ -243,92 +243,81 @@ forall (input: (@list Z)) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorte
 ).
 
 Definition solver_return_wit_3_split_goal_1 :=
-forall (input: (@list Z)) (n_pre: Z) (sorted: (@list Z)) (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : ((Zlength (sorted)) = n_pre)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n_pre = (Zlength (input)))) (PreH7 : (1 <= (Zlength (input)))) (PreH8 : ((Zlength (input)) <= 200000)) (PreH9 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+forall (input: (@list Z)) (n: Z) (sorted: (@list Z))  (PreH1 : ((Znth 0 sorted 0) <> 1)) (PreH2 : (Permutation input sorted )) (PreH3 : (increasing sorted )) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (FullDecisionSpecBridge input sorted )) (PreH6 : (n = ((@Zlength Z) (input)))) (PreH7 : (1 <= ((@Zlength Z) (input)))) (PreH8 : (((@Zlength Z) (input)) <= 200000)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
   (Spec input 0 )
 .
 
-Definition solver_partial_solve_wit_1_pure :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "n" ) )) # Int  |-> n_pre)
-  **  (IntArray.full a_pre n_pre input )
+Definition solver_partial_solve_wit_1 :=
+forall (input: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (1 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 200000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n input )
 |--
-  “ (n_pre = (Zlength (input))) ”
+  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= ((@Zlength Z) (input))) ”
+  &&  “ (((@Zlength Z) (input)) <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000))) ”
+  &&  (IntArray.full a n input )
 .
-
-Definition solver_partial_solve_wit_1_aux :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (PreH1 : (n_pre = (Zlength (input)))) (PreH2 : (1 <= (Zlength (input)))) (PreH3 : ((Zlength (input)) <= 200000)) (PreH4 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre input )
-|--
-  “ (n_pre = (Zlength (input))) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= (Zlength (input))) ”
-  &&  “ ((Zlength (input)) <= 200000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000))) ”
-  &&  (IntArray.full a_pre n_pre input )
-.
-
-Definition solver_partial_solve_wit_1 := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux.
 
 Definition solver_partial_solve_wit_2 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sorted: (@list Z)) (PreH1 : (Permutation input sorted )) (PreH2 : (increasing sorted )) (PreH3 : ((Zlength (sorted)) = n_pre)) (PreH4 : (FullDecisionSpecBridge input sorted )) (PreH5 : (n_pre = (Zlength (input)))) (PreH6 : (1 <= (Zlength (input)))) (PreH7 : ((Zlength (input)) <= 200000)) (PreH8 : forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
-  (IntArray.full a_pre n_pre sorted )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z))  (PreH1 : (Permutation input sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = n)) (PreH4 : (FullDecisionSpecBridge input sorted )) (PreH5 : (n = ((@Zlength Z) (input)))) (PreH6 : (1 <= ((@Zlength Z) (input)))) (PreH7 : (((@Zlength Z) (input)) <= 200000)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000)))),
+  (IntArray.full a n sorted )
 |--
   “ (Permutation input sorted ) ”
   &&  “ (increasing sorted ) ”
-  &&  “ ((Zlength (sorted)) = n_pre) ”
+  &&  “ (((@Zlength Z) (sorted)) = n) ”
   &&  “ (FullDecisionSpecBridge input sorted ) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= (Zlength (input))) ”
-  &&  “ ((Zlength (input)) <= 200000) ”
-  &&  “ forall (i: Z), (((0 <= i) /\ (i < (Zlength (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000))) ”
-  &&  (((a_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 sorted 0))
-  **  (IntArray.missing_i a_pre 0 0 n_pre sorted )
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= ((@Zlength Z) (input))) ”
+  &&  “ (((@Zlength Z) (input)) <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000))) ”
+  &&  (((a + (0 * sizeof(INT)))) # Int  |-> (Znth 0 sorted 0))
+  **  (IntArray.missing_i a 0 0 n sorted )
 .
 
 Definition solver_partial_solve_wit_3 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : (i < n_pre)) (PreH2 : (n_pre = (Zlength (input)))) (PreH3 : (1 <= n_pre)) (PreH4 : (n_pre <= 200000)) (PreH5 : ((Zlength (sorted)) = n_pre)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n_pre)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
 |--
-  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted)) = n_pre) ”
+  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted)) = n) ”
   &&  “ (Permutation input sorted ) ”
   &&  “ (increasing sorted ) ”
   &&  “ (FullDecisionSpecBridge input sorted ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (1 <= sum) ”
   &&  “ (sum <= (200000 * i )) ”
   &&  “ (PrefixAdditionState sorted i sum ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i sorted 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre sorted )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i sorted 0))
+  **  (IntArray.missing_i a i 0 n sorted )
 .
 
 Definition solver_partial_solve_wit_4 :=
-forall (input: (@list Z)) (a_pre: Z) (n_pre: Z) (sum: Z) (i: Z) (sorted: (@list Z)) (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n_pre)) (PreH3 : (n_pre = (Zlength (input)))) (PreH4 : (1 <= n_pre)) (PreH5 : (n_pre <= 200000)) (PreH6 : ((Zlength (sorted)) = n_pre)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n_pre)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
-  (IntArray.full a_pre n_pre sorted )
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
 |--
   “ ((Znth i sorted 0) <= sum) ”
-  &&  “ (i < n_pre) ”
-  &&  “ (n_pre = (Zlength (input))) ”
-  &&  “ (1 <= n_pre) ”
-  &&  “ (n_pre <= 200000) ”
-  &&  “ ((Zlength (sorted)) = n_pre) ”
+  &&  “ (i < n) ”
+  &&  “ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (sorted)) = n) ”
   &&  “ (Permutation input sorted ) ”
   &&  “ (increasing sorted ) ”
   &&  “ (FullDecisionSpecBridge input sorted ) ”
-  &&  “ forall (k: Z), (((0 <= k) /\ (k < n_pre)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000))) ”
   &&  “ (1 <= i) ”
-  &&  “ (i <= n_pre) ”
+  &&  “ (i <= n) ”
   &&  “ (1 <= sum) ”
   &&  “ (sum <= (200000 * i )) ”
   &&  “ (PrefixAdditionState sorted i sum ) ”
-  &&  (((a_pre + (i * sizeof(INT)))) # Int  |-> (Znth i sorted 0))
-  **  (IntArray.missing_i a_pre i 0 n_pre sorted )
+  &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i sorted 0))
+  **  (IntArray.missing_i a i 0 n sorted )
 .
 
 Module Type VC_Correct.
@@ -348,7 +337,6 @@ Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.
 Axiom proof_of_solver_return_wit_2 : solver_return_wit_2.
 Axiom proof_of_solver_return_wit_3 : solver_return_wit_3.
-Axiom proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Axiom proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Axiom proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2.
 Axiom proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3.

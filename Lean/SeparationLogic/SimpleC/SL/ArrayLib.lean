@@ -40,7 +40,7 @@ private abbrev mkElementStore {A : Type}
       CRules.derivable1 (store p a) (store_align_n Arch CRules size))
     (hundefAlign : forall p,
       CRules.derivable1 (undefstore p) (store_align_n Arch CRules size))
-    (hvalid : 0 < size ∧ size < Int.max_unsigned) :
+    :
     ELEMENT_STORE Arch Endian CRules DePredSig SLibSig where
   A := A
   sizeA := size
@@ -83,7 +83,6 @@ private abbrev mkElementStore {A : Type}
   undefstore_to_align := by
     intro x lo
     exact hundefAlign (x + lo * stride)
-  sizeA_valid := hvalid
 
 private theorem store_align4_as_align
     (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig) (p a size blocks : Int)
@@ -117,7 +116,6 @@ noncomputable abbrev StoreBoolAsElement (Arch : CArchSig) (Endian : CEndianSig) 
     (store_bool_undef_store_bool (Arch := Arch) CRules)
     (by intro p a; simpa [DerivedPredSig.sizeof_bool Arch] using store_bool_align CRules p a)
     (by intro p; simpa [DerivedPredSig.sizeof_bool Arch] using undef_store_bool_align CRules p)
-    (by rw [DerivedPredSig.sizeof_bool Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreCharAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -125,11 +123,10 @@ noncomputable abbrev StoreCharAsElement (Arch : CArchSig) (Endian : CEndianSig) 
     ELEMENT_STORE Arch Endian CRules DePredSig SLibSig :=
   mkElementStore Arch Endian CRules DePredSig SLibSig
     (sizeof_front_end_type Arch FET_char) (sizeof_front_end_type Arch FET_char) rfl
-    (store_char Arch CRules) (undef_store_char Arch CRules)
+    (store_char Arch Endian CRules) (undef_store_char Arch CRules)
     (store_char_undef_store_char (Arch := Arch) CRules)
     (by intro p a; simpa [DerivedPredSig.sizeof_char Arch] using store_char_align CRules p a)
     (by intro p; simpa [DerivedPredSig.sizeof_char Arch] using undef_store_char_align CRules p)
-    (by rw [DerivedPredSig.sizeof_char Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreUCharAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -137,11 +134,10 @@ noncomputable abbrev StoreUCharAsElement (Arch : CArchSig) (Endian : CEndianSig)
     ELEMENT_STORE Arch Endian CRules DePredSig SLibSig :=
   mkElementStore Arch Endian CRules DePredSig SLibSig
     (sizeof_front_end_type Arch FET_uchar) (sizeof_front_end_type Arch FET_uchar) rfl
-    (store_uchar Arch CRules) (undef_store_uchar Arch CRules)
+    (store_uchar Arch Endian CRules) (undef_store_uchar Arch CRules)
     (store_uchar_undef_store_uchar (Arch := Arch) CRules)
     (by intro p a; simpa [DerivedPredSig.sizeof_uchar Arch] using store_uchar_align CRules p a)
     (by intro p; simpa [DerivedPredSig.sizeof_uchar Arch] using undef_store_uchar_align CRules p)
-    (by rw [DerivedPredSig.sizeof_uchar Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreShortAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -153,7 +149,6 @@ noncomputable abbrev StoreShortAsElement (Arch : CArchSig) (Endian : CEndianSig)
     (store_short_undef_store_short (Arch := Arch) (Endian := Endian) CRules)
     (by intro p a; simpa [DerivedPredSig.sizeof_short Arch] using store_short_align CRules p a)
     (by intro p; simpa [DerivedPredSig.sizeof_short Arch] using undef_store_short_align CRules p)
-    (by rw [DerivedPredSig.sizeof_short Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreUShortAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -165,7 +160,6 @@ noncomputable abbrev StoreUShortAsElement (Arch : CArchSig) (Endian : CEndianSig
     (store_ushort_undef_store_ushort (Arch := Arch) (Endian := Endian) CRules)
     (by intro p a; simpa [DerivedPredSig.sizeof_ushort Arch] using store_ushort_align CRules p a)
     (by intro p; simpa [DerivedPredSig.sizeof_ushort Arch] using undef_store_ushort_align CRules p)
-    (by rw [DerivedPredSig.sizeof_ushort Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreIntAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -185,7 +179,6 @@ noncomputable abbrev StoreIntAsElement (Arch : CArchSig) (Endian : CEndianSig) (
       apply undef_align4_as_align Arch CRules (undef_store_int Arch CRules p) _ 1
       · rw [DerivedPredSig.sizeof_int Arch]; decide
       · exact undef_store_int_align4 CRules p)
-    (by rw [DerivedPredSig.sizeof_int Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreUIntAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -205,7 +198,6 @@ noncomputable abbrev StoreUIntAsElement (Arch : CArchSig) (Endian : CEndianSig) 
       apply undef_align4_as_align Arch CRules (undef_store_uint Arch CRules p) _ 1
       · rw [DerivedPredSig.sizeof_uint Arch]; decide
       · exact undef_store_uint_align4 CRules p)
-    (by rw [DerivedPredSig.sizeof_uint Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreInt64AsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -225,7 +217,6 @@ noncomputable abbrev StoreInt64AsElement (Arch : CArchSig) (Endian : CEndianSig)
       apply undef_align4_as_align Arch CRules (undef_store_int64 Arch CRules p) _ 2
       · rw [DerivedPredSig.sizeof_int64 Arch]; decide
       · exact undef_store_int64_align4 CRules p)
-    (by rw [DerivedPredSig.sizeof_int64 Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreUInt64AsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -245,7 +236,6 @@ noncomputable abbrev StoreUInt64AsElement (Arch : CArchSig) (Endian : CEndianSig
       apply undef_align4_as_align Arch CRules (undef_store_uint64 Arch CRules p) _ 2
       · rw [DerivedPredSig.sizeof_uint64 Arch]; decide
       · exact undef_store_uint64_align4 CRules p)
-    (by rw [DerivedPredSig.sizeof_uint64 Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreInt128AsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -264,7 +254,6 @@ noncomputable abbrev StoreInt128AsElement (Arch : CArchSig) (Endian : CEndianSig
       intro p
       simpa [DerivedPredSig.sizeof_int128 Arch] using
         undef_store_int128_align (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_int128 Arch]; constructor <;> decide)
 
 noncomputable abbrev StoreUInt128AsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -283,24 +272,19 @@ noncomputable abbrev StoreUInt128AsElement (Arch : CArchSig) (Endian : CEndianSi
       intro p
       simpa [DerivedPredSig.sizeof_uint128 Arch] using
         undef_store_uint128_align (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_uint128 Arch]; constructor <;> decide)
 
 noncomputable abbrev StorePtrAsElement (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
     (SLibSig : StoreLibSig Arch Endian CRules DePredSig) :
     ELEMENT_STORE Arch Endian CRules DePredSig SLibSig :=
   mkElementStore Arch Endian CRules DePredSig SLibSig
-    Arch.ptr_size_Z Arch.ptr_size_Z rfl
+    (DerivedPredSig.sizeof_front_end_type Arch FET_ptr)
+    (DerivedPredSig.sizeof_front_end_type Arch FET_ptr) rfl
     (store_ptr Arch Endian CRules) (undef_store_ptr Arch CRules)
     (store_ptr_undef_store_ptr (Arch := Arch) (Endian := Endian) CRules)
     (store_ptr_align (Arch := Arch) (Endian := Endian) CRules)
     (undef_store_ptr_align (Arch := Arch) CRules)
-    (by
-      rcases Arch.ptr_size_32_or_64 with h | h
-      · simp [CArchSig.ptr_size_Z, h, Int.max_unsigned, Int.modulus,
-          Int.wordsize, Wordsize_32.wordsize]
-      · simp [CArchSig.ptr_size_Z, h, Int.max_unsigned, Int.modulus,
-          Int.wordsize, Wordsize_32.wordsize])
+
 
 noncomputable def StoreFloatAsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -321,7 +305,6 @@ noncomputable def StoreFloatAsElement (Arch : CArchSig) (Endian : CEndianSig)
       · rw [DerivedPredSig.sizeof_float Arch]
         decide
       · exact undef_store_float_align4 (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_float Arch]; constructor <;> decide)
 
 noncomputable def StoreDoubleAsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -342,7 +325,6 @@ noncomputable def StoreDoubleAsElement (Arch : CArchSig) (Endian : CEndianSig)
       · rw [DerivedPredSig.sizeof_double Arch]
         decide
       · exact undef_store_double_align4 (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_double Arch]; constructor <;> decide)
 
 noncomputable def StoreLongDoubleAsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -362,7 +344,6 @@ noncomputable def StoreLongDoubleAsElement (Arch : CArchSig) (Endian : CEndianSi
       intro p
       simpa [DerivedPredSig.sizeof_long_double Arch] using
         undef_store_long_double_align (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_long_double Arch]; constructor <;> decide)
 
 noncomputable def StoreFiniteFloatAsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -383,7 +364,6 @@ noncomputable def StoreFiniteFloatAsElement (Arch : CArchSig) (Endian : CEndianS
       · rw [DerivedPredSig.sizeof_float Arch]
         decide
       · exact undef_store_float_align4 (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_float Arch]; constructor <;> decide)
 
 noncomputable def StoreFiniteDoubleAsElement (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -404,7 +384,6 @@ noncomputable def StoreFiniteDoubleAsElement (Arch : CArchSig) (Endian : CEndian
       · rw [DerivedPredSig.sizeof_double Arch]
         decide
       · exact undef_store_double_align4 (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_double Arch]; constructor <;> decide)
 
 noncomputable def StoreFiniteLongDoubleAsElement (Arch : CArchSig)
     (Endian : CEndianSig) (CRules : SeparationLogicSig)
@@ -426,7 +405,6 @@ noncomputable def StoreFiniteLongDoubleAsElement (Arch : CArchSig)
       intro p
       simpa [DerivedPredSig.sizeof_long_double Arch] using
         undef_store_long_double_align (Arch := Arch) CRules p)
-    (by rw [DerivedPredSig.sizeof_long_double Arch]; constructor <;> decide)
 
 structure ArrayFacade (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)

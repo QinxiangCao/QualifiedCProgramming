@@ -11,16 +11,17 @@ CURRENT_DIR = .
 -include CONFIGURE
 COQC = $(COQBIN)coqc
 COQDEP = $(COQBIN)coqdep
-COQ_FLAG = -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R Verification SimpleC.Verification -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R CoreLang SimpleC.CoreLang -R cdcllib CDCLLib -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms
+COQ_FLAG = -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R Verification SimpleC.Verification -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R CoreLang SimpleC.CoreLang -R examples/Applications_human/cdcllib CDCLLib -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms
 DEP_FLAG = $(COQ_FLAG)
 
 # Mirror the coq.theory roots and include_subdirs settings in dune.
-RECURSIVE_ROOTS = Common cdcllib auxlibs compcert_lib sets unifysl \
+RECURSIVE_ROOTS = Common auxlibs compcert_lib sets unifysl \
   StrategyLib fixedpoints MonadLib MaxMinLib GraphLib SumLib listlib stdlib Verification \
   tracelib algorithms
 FLAT_ROOTS = CoreLang SeparationLogic coq-record-update/src
 EXAMPLE_ROOTS = examples/Applications_human examples/LLM_bench \
-  examples/QCP_demos_LLM examples/QCP_demos_human examples/QCP_demos_tutorial
+  examples/QCP_demos_LLM examples/QCP_demos_human examples/QCP_demos_tutorial \
+  examples/test_code_verify
 CORE_ROOTS = $(RECURSIVE_ROOTS) $(FLAT_ROOTS) flocq/src
 
 # Keep these exclusions in sync with (dirs ...) and (modules ...) in dune.
@@ -112,14 +113,15 @@ ALL_FILES := $(CORE_FILES) $(EXAMPLE_FILES)
 
 # Public build groups. coqdep supplies all transitive and cross-group edges.
 GROUPS = core examples examples-applications examples-qcp-democases \
-  examples-qcp-demo-tutorial examples-qcp-demo-feature-cases \
+  examples-qcp-demo-tutorial examples-qcp-demo-feature-cases examples-function-pointers \
   examples-llm-friendly-cases examples-llm-bench coq-record-update tracelib algorithms convex-hull
 core_FILES := $(CORE_FILES)
 examples_FILES := $(EXAMPLE_FILES)
 examples-applications_FILES := $(filter examples/Applications_human/%,$(EXAMPLE_FILES))
 examples-qcp-democases_FILES := $(filter examples/QCP_demos_human/%,$(EXAMPLE_FILES))
 examples-qcp-demo-tutorial_FILES := $(filter examples/QCP_demos_tutorial/%,$(EXAMPLE_FILES))
-examples-qcp-demo-feature-cases_FILES := $(filter $(addprefix examples/QCP_demos_tutorial/,branch_destruct% branch_join_private_condition% multiinv_examples%),$(EXAMPLE_FILES))
+examples-qcp-demo-feature-cases_FILES := $(filter $(addprefix examples/QCP_demos_tutorial/,branch_destruct% branch_join_private_condition% multiinv_examples% func_ptr_%),$(EXAMPLE_FILES))
+examples-function-pointers_FILES := $(filter examples/QCP_demos_tutorial/func_ptr_% examples/LLM_bench/Algorithms/quicksort_func_ptr/%,$(EXAMPLE_FILES))
 examples-llm-friendly-cases_FILES := $(filter examples/QCP_demos_LLM/%,$(EXAMPLE_FILES))
 examples-llm-bench_FILES := $(filter examples/LLM_bench/%,$(EXAMPLE_FILES))
 coq-record-update_FILES := $(filter coq-record-update/src/%,$(CORE_FILES))
@@ -221,11 +223,12 @@ coq-record-update_DIR = coq-record-update/src
 tracelib_DIR = tracelib
 algorithms_DIR = algorithms
 convex-hull_DIR = examples/Applications_human/convex_hull
-TREE_GROUPS = $(filter-out core examples examples-qcp-demo-feature-cases,$(GROUPS))
+FILE_GROUPS = examples-qcp-demo-feature-cases examples-function-pointers
+TREE_GROUPS = $(filter-out core examples $(FILE_GROUPS),$(GROUPS))
 $(addprefix clean-,$(TREE_GROUPS)):
 	@$(call REMOVE_TREE_OUTPUTS,$($(patsubst clean-%,%,$@)_DIR))
-clean-examples-qcp-demo-feature-cases:
-	@$(call REMOVE_FILES,$(foreach f,$(examples-qcp-demo-feature-cases_FILES),$(f:.v=.vo) $(f:.v=.vos) $(f:.v=.vok) $(f:.v=.glob) $(dir $(f)).$(notdir $(f:.v=.aux))))
+$(addprefix clean-,$(FILE_GROUPS)):
+	@$(call REMOVE_FILES,$(foreach f,$($(patsubst clean-%,%,$@)_FILES),$(f:.v=.vo) $(f:.v=.vos) $(f:.v=.vok) $(f:.v=.glob) $(dir $(f)).$(notdir $(f:.v=.aux))))
 clean-deps:
 	@$(call REMOVE_FILES,$(sort .depend $(wildcard .depend.* .coqdep.*.tmp)))
 clean-tmp:

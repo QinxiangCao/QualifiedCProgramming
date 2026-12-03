@@ -1,6 +1,8 @@
 #include "glibc_slist_clean_data.h"
 
 /*@ Import Coq Require Import glibc_slist_iter_back_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_rel_lib */
+/*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_rel_lib */
 /*@ Extern Coq (early_result :: * => * => *) */
 /*@ Extern Coq 
                (maketuple: {A} {B} -> A -> B -> (A * B))

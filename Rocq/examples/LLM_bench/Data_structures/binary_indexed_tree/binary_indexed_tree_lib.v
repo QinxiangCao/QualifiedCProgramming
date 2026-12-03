@@ -579,3 +579,46 @@ Proof.
     (Hsafe (cursor - FenwickLowbit cursor + 1) target ltac:(lia)).
   lia.
 Qed.
+
+
+Lemma FenwickAddProgress_step__add_progress :
+  forall entry current n target cursor delta,
+    Zlength entry = n + 1 ->
+    1 <= cursor <= n ->
+    FenwickAddProgress entry current n target cursor delta ->
+    FenwickAddProgress entry
+      (replace_Znth cursor (Znth cursor current 0 + delta) current)
+      n target (cursor + FenwickLowbit cursor) delta.
+Proof.
+  intros entry current n target cursor delta Hentry Hcursor Hprogress.
+  apply FenwickAddProgress_unfold in Hprogress.
+  destruct Hprogress as [Hlength [Hzero [Hlive Hnodes]]].
+  assert (Hcover : FenwickCovers cursor target) by (apply Hlive; lia).
+  pose proof (FenwickLowbit_positive cursor ltac:(lia)) as Hpositive.
+  apply FenwickAddProgress_unfold.
+  split; [rewrite Zlength_replace_Znth; exact Hlength |].
+  split; [rewrite Znth_replace_Znth_Diff by lia; exact Hzero |].
+  split.
+  - intro Hnext.
+    apply Fenwick_add_successor_covers__add_progress_bitwise; [lia | exact Hcover].
+  - intros node Hnode.
+    destruct (Z.eq_dec node cursor) as [Heq | Hneq].
+    + subst node.
+      rewrite (Znth_replace_Znth_Same 0) by lia.
+      destruct (Hnodes cursor Hcursor) as [Hupdated Hunchanged].
+      rewrite Hunchanged by (right; lia).
+      split; [intros; reflexivity |].
+      intros [Hnotcover | Hge]; [contradiction | lia].
+    + rewrite Znth_replace_Znth_Diff by lia.
+      destruct (Hnodes node Hnode) as [Hupdated Hunchanged].
+      split.
+      * intros [Hnodecover Hbefore].
+        apply Hupdated. split; [exact Hnodecover |].
+        destruct (Z_lt_ge_dec node cursor); [assumption |].
+        pose proof (Fenwick_add_successor_gap__add_progress_bitwise
+          cursor node ltac:(lia) ltac:(lia)) as Hgap.
+        unfold FenwickCovers in Hnodecover, Hcover. lia.
+      * intros [Hnotcover | Hafter].
+        -- apply Hunchanged; left; exact Hnotcover.
+        -- apply Hunchanged; right; lia.
+Qed.
